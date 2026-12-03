@@ -8,6 +8,7 @@ tiny-platform 是一个面向业务应用的多租户平台。它采用模块化
 - **调度任务链与运行历史｜示例已验证** · MySQL 上的调度示例门禁检查任务、链版本、节点依赖、运行记录和任务历史。[调度示例门禁](.github/workflows/verify-scheduling-demo.yml)
 - **MySQL 8.4 空库安装｜已验证** · `fresh-install` 通过首次启动、重启及初始授权状态检查。[空库安装门禁](.github/workflows/verify-migration-smoke-mysql.yml)
 - **既有数据库升级｜部分验证** · 授权历史门禁覆盖到迁移 `461`。`462` 及之后的完整升级仍待验收。[历史授权门禁](.github/workflows/verify-auth-db-residuals.yml)
+- **数据权限｜未完成** · 部分业务场景已有行级或字段级权限控制。统一配置、行级与字段级约束的组合，以及查询、写入和导出的一致性仍待完成和验收。[授权任务清单](docs/TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md)
 
 其他能力的实现、验收与待办见[文档总入口](docs/README.md)和[授权状态与验收索引](docs/TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md)。
 
