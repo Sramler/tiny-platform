@@ -714,6 +714,11 @@ class StandaloneNumberingApplicationMySqlIT {
         var headers=new Metadata();headers.put(Metadata.Key.of("authorization",Metadata.ASCII_STRING_MARSHALLER),"Bearer "+token);return NumberingServiceGrpc.newBlockingStub(channel).withDeadlineAfter(10,TimeUnit.SECONDS).withInterceptors(MetadataUtils.newAttachHeadersInterceptor(headers));
     }
     @TestConfiguration(proxyBeanMethods=false) public static class OwnedJwtDecoder {
+        @Bean Clock mysqlPrecisionClock() {
+            // Created and reloaded protobufs must agree at MySQL DATETIME(6) precision.
+            return Clock.tick(Clock.systemUTC(), Duration.ofNanos(1_000));
+        }
+
         @Bean public JwtDecoder jwtDecoder(RSAKey key)throws Exception {var decoder=NimbusJwtDecoder.withPublicKey(key.toRSAPublicKey()).build();decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(ISSUER));return decoder;}
     }
     private static String env(String name,String fallback){String value=System.getenv(name);return value==null||value.isBlank()?fallback:value;}
