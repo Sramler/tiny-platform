@@ -1740,6 +1740,15 @@ databaseChangeLog:
       file: 461-native-demo-api-carrier-closure.json
       relativeToChangelogFile: true
 
+  # Last reproducible upgrade state before deployment-specific lineage repair.
+  - changeSet:
+      id: authorization-rollout-verification-checkpoint
+      author: tiny-platform
+      contextFilter: "@authorization-rollout-ci"
+      changes:
+        - tagDatabase:
+            tag: authorization-rollout-before-lineage
+
   - include:
       file: 462-resource-presentation-lineage-repair.yaml
       relativeToChangelogFile: true

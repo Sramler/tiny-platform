@@ -476,6 +476,21 @@ if table_exists "role" && table_exists "role_permission" && table_exists "permis
        AND r.permission_id = m.required_permission_id
       WHERE m.required_permission_id IS NOT NULL
         AND r.id IS NULL
+        -- 443 replaces the scalar mirror for this page with three exact native requirements.
+        AND NOT (
+          m.tenant_id IS NULL AND m.resource_level <=> 'PLATFORM'
+          AND m.name <=> 'platformUsers' AND m.path <=> '/platform/users'
+          AND (SELECT COUNT(*) FROM DATABASECHANGELOG
+               WHERE ID = '443-platform-user-presentation' AND EXECTYPE = 'EXECUTED') = 1
+          AND (SELECT COUNT(*) FROM menu_permission_requirement k WHERE k.menu_id = m.id) = 3
+          AND (SELECT COUNT(DISTINCT p.permission_code)
+               FROM menu_permission_requirement k JOIN permission p ON p.id = k.permission_id
+               WHERE k.menu_id = m.id AND k.tenant_id IS NULL AND p.tenant_id IS NULL
+                 AND k.negated = FALSE AND p.enabled = TRUE
+                 AND ((k.requirement_group = 1 AND k.sort_order = 0 AND p.permission_code = 'platform:user:read')
+                   OR (k.requirement_group = 2 AND k.sort_order = 0 AND p.permission_code = 'platform:tenant:list')
+                   OR (k.requirement_group = 2 AND k.sort_order = 1 AND p.permission_code = 'platform:tenant:user:list'))) = 3
+        )
     ")
     missing_ui_action_compatibility_requirement_count=$(query "
       SELECT COUNT(*)

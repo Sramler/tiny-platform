@@ -58,6 +58,10 @@ IDEA 日常 DEBUG 关闭 Settings → Build Tools → Maven → Runner 的 **Del
 
 614 之后需要两条路径执行的 changeset 放入同一个稳定路径，从两个主 changelog 引用。重新发布基线前验证结构、契约目录、全新库、重启及既有库升级行为。历史迁移的正文、标识及校验和按原样保留。
 
+调度示例门禁在全新安装完成后，从 `.github/scripts/fixtures/scheduling-demo.sql` 加载只用于展示检查的已结束运行。示例链、任务和任务类型均禁用，由 runner 销毁数据库。
+
+授权历史一致性门禁使用独立的 `tiny_rollout_ci` 数据库。SpringLiquibase 显式启用 `authorization-rollout-ci` context，运行历史主 changelog 至 461 后的检查点，再执行现有只读数据断言。该检查点只在 CI context 生效，覆盖可从仓库重放的历史回填。462 及之后依赖特定历史部署的升级仍需用对应版本的隔离夹具验证。
+
 ### 1.2 `verify-platform-dev-bootstrap.sh`：环境前置与退出码（2026-03-30）
 
 **前置条件（正式契约）**：

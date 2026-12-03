@@ -43,8 +43,8 @@ jobs:
       mysql:
         image: mysql:8.4
         env:
-          MYSQL_ROOT_PASSWORD: ${{ secrets.E2E_DB_PASSWORD }}
-          MYSQL_DATABASE: tiny_web
+          MYSQL_ROOT_PASSWORD: ci
+          MYSQL_DATABASE: tiny_rollout_ci
         ports:
           - 3306:3306
         options: >-
@@ -54,16 +54,13 @@ jobs:
           --health-retries=20
 
     env:
-      E2E_BACKEND_PORT: 9000
-      E2E_BACKEND_BASE_URL: http://localhost:9000
-      E2E_BACKEND_PROFILE: e2e
-
-      E2E_DB_HOST: 127.0.0.1
-      E2E_DB_PORT: 3306
-      E2E_DB_NAME: tiny_web
-      E2E_DB_USER: root
-      E2E_DB_PASSWORD: ${{ secrets.E2E_DB_PASSWORD }}
-      MYSQL_ROOT_PASSWORD: ${{ secrets.E2E_DB_PASSWORD }}
+      ROLLOUT_MYSQL_PORT: 3306
+      ROLLOUT_MYSQL_PASSWORD: ci
+      VERIFY_DB_HOST: 127.0.0.1
+      VERIFY_DB_PORT: 3306
+      VERIFY_DB_NAME: tiny_rollout_ci
+      VERIFY_DB_USER: root
+      VERIFY_DB_PASSWORD: ci
       CAMUNDA_FORK_LOCAL_INSTALL_ENABLED: ${{ vars.CAMUNDA_FORK_LOCAL_INSTALL_ENABLED || 'false' }}
       CAMUNDA_FORK_REPOSITORY: Sramler/camunda-bpm-platform
       CAMUNDA_FORK_REF: ${{ vars.CAMUNDA_FORK_REF || '' }}
@@ -127,62 +124,11 @@ jobs:
           fork-path: camunda-bpm-platform-fork
           maven-repo-local: ${{ env.MAVEN_REPO_LOCAL }}
 
-      - name: Prepare disposable Boot JWT key pair on the fallback path
-        if: env.CAMUNDA_FORK_LOCAL_INSTALL_ENABLED == 'true'
-        run: bash scripts/platform/bootstrap/prepare-local-jwt-keys.sh
-
-      - name: Prime backend Maven dependencies
-        shell: bash
-        run: |
-          set -euo pipefail
-          mvn -pl tiny-platform-boot -am -DskipTests package
+      - name: Replay real Liquibase migrations through the authorization rollout checkpoint
+        run: mvn -B -pl tiny-platform-boot -am -Dsurefire.failIfNoSpecifiedTests=false -Dtest=AuthorizationRolloutCheckpointMySqlIT test
 
       - name: Install MySQL client
         run: sudo apt-get update && sudo apt-get install -y default-mysql-client
 
-      - name: Start backend
-        env:
-          TINY_EXPORT_NATIVE_STAGING_DIRECTORY: ${{ runner.temp }}/tiny-export/staging
-          TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY: ${{ runner.temp }}/tiny-export/scratch
-          TINY_SCHEDULING_WORKLOAD_PRINCIPAL: scheduling-worker
-          SPRING_PROFILES_ACTIVE: ${{ env.E2E_BACKEND_PROFILE }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/tiny-platform-auth-db-residuals
-          install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
-          java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar \
-            > /tmp/tiny-platform-auth-db-residuals/backend.log 2>&1 &
-          echo $! > /tmp/tiny-platform-auth-db-residuals/backend.pid
-
-          for _ in $(seq 1 120); do
-            if curl -fsS "http://127.0.0.1:${E2E_BACKEND_PORT}/login" >/dev/null 2>&1; then
-              exit 0
-            fi
-            if ! kill -0 "$(cat /tmp/tiny-platform-auth-db-residuals/backend.pid)" 2>/dev/null; then
-              echo "Backend exited before becoming ready."
-              tail -n 200 /tmp/tiny-platform-auth-db-residuals/backend.log || true
-              exit 1
-            fi
-            sleep 2
-          done
-
-          echo "Backend did not become ready in time."
-          tail -n 200 /tmp/tiny-platform-auth-db-residuals/backend.log || true
-          exit 1
-
-      - name: Verify authorization model rollout + DB consistency
-        shell: bash
-        run: |
-          set -euo pipefail
-          bash scripts/platform/verify-authorization-model-rollout.sh
-
-      - name: Stop started backend
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -f /tmp/tiny-platform-auth-db-residuals/backend.pid ]; then
-            pid="$(cat /tmp/tiny-platform-auth-db-residuals/backend.pid)"
-            kill "$pid" 2>/dev/null || true
-          fi
+      - name: Verify historical authorization rollout data
+        run: bash scripts/platform/verify-authorization-model-rollout.sh

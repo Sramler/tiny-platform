@@ -1,5 +1,5 @@
 # 调度中心示例数据自动化验证
-# 流程：启动 MySQL → 构建应用 → 启动应用（执行 Liquibase + data.sql）→ 运行验证脚本
+# 空库初始化后加载独立的调度展示夹具。
 name: Verify scheduling demo data
 
 on:
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mysql:
-        image: mysql:8
+        image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: ci
           MYSQL_DATABASE: tiny_web
@@ -60,17 +60,19 @@ jobs:
 
       - name: Run app and verify scheduling demo data
         run: |
-          set -e
+          set -euo pipefail
           export TINY_EXPORT_NATIVE_STAGING_DIRECTORY="$RUNNER_TEMP/tiny-export/staging"
           export TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY="$RUNNER_TEMP/tiny-export/scratch"
           export TINY_SCHEDULING_WORKLOAD_PRINCIPAL=scheduling-worker
           install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
-          SPRING_PROFILES_ACTIVE=ci java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar > /tmp/verify-scheduling-demo-backend.log 2>&1 &
+          export CAMUNDA_BPM_JOB_EXECUTION_ENABLED=false
+          SPRING_PROFILES_ACTIVE=ci,fresh-install java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar > /tmp/verify-scheduling-demo-backend.log 2>&1 &
           APP_PID=$!
           trap "kill $APP_PID 2>/dev/null || true" EXIT
-          for i in $(seq 1 60); do
+          ready=false
+          for _ in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:9000/csrf >/dev/null 2>&1; then
-              echo "App ready."
+              ready=true
               break
             fi
             if ! kill -0 $APP_PID 2>/dev/null; then
@@ -80,5 +82,11 @@ jobs:
             fi
             sleep 2
           done
-          ./scripts/platform/verify-scheduling-demo.sh
+          if [[ "$ready" != true ]]; then
+            tail -n 200 /tmp/verify-scheduling-demo-backend.log
+            exit 1
+          fi
+          MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -P "$MYSQL_PORT" -uroot tiny_web \
+            < .github/scripts/fixtures/scheduling-demo.sql
+          bash scripts/platform/verify-scheduling-demo.sh
         working-directory: ${{ github.workspace }}
