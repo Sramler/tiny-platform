@@ -1,0 +1,6 @@
+id	status	staged_rows	expected_rows
+5b4ea0be-3be3-4a5f-b57f-c03de3447072	PUBLISHED	1	1
+ff9caed3-d1fe-4f3e-990c-d58eb4beb9b8	PUBLISHED	1	1
+test_rows
+2
+

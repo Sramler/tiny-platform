@@ -1,0 +1,30 @@
+本轮中间失败与最终运行摘录；没有将中间成功子模块冒充最终构建成功。
+
+/private/tmp/resource-action-relations-backend.log
+日志 SHA-256：72c0e3c02b541fcb3ebfd35150876fa26635634e071c4bfceffca52d51bf6c81
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 6.847 s <<< FAILURE! -- in com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.NavigationBusinessRequirementsTest
+[ERROR]   NavigationBusinessRequirementsTest.linkedApiRequiresCanonicalActionAndExplicitRequirementsTogether:21 expected: <> but was: <关联接口未启用，或缺少当前作用域的正式业务动作与权限映射>
+[ERROR]   NavigationBusinessRequirementsTest.managedOptionalGestureIsValidatedButDoesNotDeriveAnyPermission:59 expected: <> but was: <关联接口未启用，或缺少当前作用域的正式业务动作与权限映射>
+[ERROR] Tests run: 29, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+
+/private/tmp/resource-action-relations-backend-delivery.log
+日志 SHA-256：fce528c593b22cb8caae17d745fa5229efef5a1ab8587d6487a126c5300bcb7a
+[ERROR] COMPILATION ERROR : 
+[ERROR] /Users/bliu/code/tiny-platform/tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java:[2309,16] 无法将记录 com.tiny.platform.accesscontrol.adapter.web.dto.MenuCommands.Mutation中的构造器 Mutation应用到给定类型;
+[ERROR] /Users/bliu/code/tiny-platform/tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java:[2335,233] 无法将记录 com.tiny.platform.accesscontrol.adapter.web.dto.MenuCommands.Mutation中的构造器 Mutation应用到给定类型;
+[INFO] BUILD FAILURE
+
+/private/tmp/resource-action-relations-dev.log
+日志 SHA-256：bae9da77cd69cf9ce2115799d64448d2f3201864f856950f0c1763e7f50c6ebe
+01:58:55.360 [main] INFO  liquibase.changelog.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - ChangeSet db/changelog/505-api-dependency-semantics.json::505-api-dependency-semantics-schema::tiny-platform ran successfully in 294ms
+01:58:56.282 [main] ERROR liquibase.changelog.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - ChangeSet db/changelog/505-api-dependency-semantics.json::505-api-dependency-semantics-migrate::tiny-platform encountered an exception.
+01:58:56.335 [main] INFO  liquibase.ui.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - ERROR: Exception Primary Reason:  Illegal mix of collations (utf8mb4_0900_ai_ci,IMPLICIT) and (utf8mb4_general_ci,IMPLICIT) for operation '='
+
+/private/tmp/resource-action-relations-dev-final.log
+日志 SHA-256：e752984eca499d1263a872d5a9c5f45e9c91510b33044214f6817f97f9181756
+02:20:38.948 [main] INFO  liquibase.changelog.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - ChangeSet db/changelog/505-api-dependency-semantics.json::505-api-dependency-semantics-migrate::tiny-platform ran successfully in 1310ms
+
+说明：后端两处旧 MenuCommands.Mutation 构造的测试夹具已同步新版DTO，最终构建和72项回归成功。
+早期菜单验收夹具查询遗漏 parentId，StopIteration发生在写入前；修正后 live-contract.json 的63项通过。
+菜单测试定义频繁变化期间出现菜单树409及浏览器503；重新进入后恢复，不能据此推断后端宕机，也不将该中间状态标为通过。

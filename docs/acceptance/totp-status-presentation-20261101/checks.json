@@ -1,0 +1,8 @@
+{
+  "tests": 15,
+  "typecheck": "vue-tsc --noEmit -p tsconfig.app.json passed",
+  "unchangedFingerprints": 12,
+  "factorWrites": 0,
+  "tenantState": "ACTIVE",
+  "platformState": "DISABLED"
+}

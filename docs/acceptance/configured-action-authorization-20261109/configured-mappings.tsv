@@ -1,0 +1,38 @@
+execution_point	action	revision
+api-endpoint.edit-read	access:api-endpoint:edit	5
+identity.global.edit-read	platform:identity:update	5
+menu.carrier.edit-read	access:menu:update	5
+platform-tenant.profile.edit-read	platform:tenant:profile:update	5
+ui-action.edit-read	access:ui-action:edit	5
+binding_row_id	command_key	tenant_execution_point	platform_execution_point
+184	PAUSE	tenant.scheduling.execution.pause	platform.scheduling.execution.pause
+184	RESUME	tenant.scheduling.execution.resume	platform.scheduling.execution.resume
+184	TERMINATE	tenant.scheduling.execution.terminate	platform.scheduling.execution.terminate
+id	tenant_id	resource_level	name	method	uri
+22248	NULL	PLATFORM	action-edit-read-589	GET	/sys/menus/{id}/edit
+22249	1	TENANT	action-edit-read-20109	GET	/sys/menus/{id}/edit
+22250	3	TENANT	action-edit-read-21187	GET	/sys/menus/{id}/edit
+22251	5	TENANT	action-edit-read-21188	GET	/sys/menus/{id}/edit
+22252	6	TENANT	action-edit-read-21189	GET	/sys/menus/{id}/edit
+22253	7	TENANT	action-edit-read-21190	GET	/sys/menus/{id}/edit
+22254	NULL	PLATFORM	action-edit-read-21253	GET	/sys/ui-actions/{id}/edit
+22255	7	TENANT	action-edit-read-21254	GET	/sys/ui-actions/{id}/edit
+22256	6	TENANT	action-edit-read-21255	GET	/sys/ui-actions/{id}/edit
+22257	5	TENANT	action-edit-read-21256	GET	/sys/ui-actions/{id}/edit
+22258	3	TENANT	action-edit-read-21257	GET	/sys/ui-actions/{id}/edit
+22259	1	TENANT	action-edit-read-21258	GET	/sys/ui-actions/{id}/edit
+22260	NULL	PLATFORM	action-edit-read-21301	GET	/sys/api-endpoints/{id}/edit
+22261	7	TENANT	action-edit-read-21302	GET	/sys/api-endpoints/{id}/edit
+22262	6	TENANT	action-edit-read-21303	GET	/sys/api-endpoints/{id}/edit
+22263	5	TENANT	action-edit-read-21304	GET	/sys/api-endpoints/{id}/edit
+22264	3	TENANT	action-edit-read-21305	GET	/sys/api-endpoints/{id}/edit
+22265	1	TENANT	action-edit-read-21306	GET	/sys/api-endpoints/{id}/edit
+22266	NULL	PLATFORM	action-edit-read-21800	GET	/platform/identities/{userId}/edit
+22267	NULL	PLATFORM	action-edit-read-566	GET	/sys/tenants/{id}/edit
+id	revision	digest
+1	5	81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886
+id	epoch
+1	17
+id	exectype	md5sum
+507-api-execution-selection	EXECUTED	9:1c58c8f0aaa97f2422ef9f4ecf6af0a9
+508-configured-action-authorization	EXECUTED	9:fd48a88e5b198f8948c4cd93939ea81e

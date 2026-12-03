@@ -1,0 +1,23 @@
+$kind: http-example
+id: 28429b82-77db-5063-b18d-c42192d9d314
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/join"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_membership_join"
+      }
+order: 2000

@@ -1,0 +1,39 @@
+$kind: http-example
+id: 422c9360-3e69-59a1-8f7e-f35ba69eed7b
+request:
+  url: "{{baseUrl}}/scheduling/chain/:chainId/run/:runId/control/pause"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: chainId
+      value: "81"
+      description: 必填 · Java 类型 long
+    - key: runId
+      value: "82"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000111",
+        "expectedVersion": "4",
+        "reason": "演示运行控制"
+      }
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "version": "5",
+        "phase": "PAUSING",
+        "inheritedPause": false,
+        "activeExecutions": "1",
+        "runStatus": "RUNNING"
+      }
+order: 1000

@@ -1,0 +1,119 @@
+{
+  "backend": {
+    "classes": 23,
+    "tests": 161,
+    "failures": 0,
+    "errors": 0,
+    "buildSuccess": true,
+    "suites": [
+      {
+        "class": "com.tiny.platform.accesscontrol.domain.navigation.NavigationRequirementGroupsTest",
+        "tests": 5
+      },
+      {
+        "class": "com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.JdbcNavigationBusinessRequirementsTest",
+        "tests": 9
+      },
+      {
+        "class": "com.tiny.platform.accesscontrol.spring.pbac.TinyObjectAuthorizationManagerTest",
+        "tests": 4
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.resource.pbac.ResourceTransactionPolicyDeadlineTest",
+        "tests": 12
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyValidationTest",
+        "tests": 4
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyReferenceTest",
+        "tests": 3
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDetailLockScopeTest",
+        "tests": 4
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierTransactionFreshnessTest",
+        "tests": 4
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.menu.pbac.MenuTransactionFreshnessTest",
+        "tests": 3
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.menu.pbac.MenuEditReadAuthorizationTest",
+        "tests": 1
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityEditReadBoundaryTest",
+        "tests": 2
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityActionBoundaryTest",
+        "tests": 10
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityEditPresentationTest",
+        "tests": 4
+      },
+      {
+        "class": "com.tiny.platform.tenantmanagement.infrastructure.spring.pbac.TenantProfileEditReadBoundaryTest",
+        "tests": 1
+      },
+      {
+        "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ObjectAuthorizationHttpResultTest",
+        "tests": 2
+      },
+      {
+        "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ApiDependenciesTest",
+        "tests": 7
+      },
+      {
+        "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManagerTest",
+        "tests": 8
+      },
+      {
+        "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.JdbcHttpResourceBindingSourceTest",
+        "tests": 24
+      },
+      {
+        "class": "com.tiny.platform.tenantmanagement.adapter.web.TenantControllerApiEndpointGuardRealControllerIntegrationTest",
+        "tests": 11
+      },
+      {
+        "class": "com.tiny.platform.migration.ConfiguredActionAuthorizationMigrationTest",
+        "tests": 2
+      },
+      {
+        "class": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest",
+        "tests": 18
+      },
+      {
+        "class": "com.tiny.platform.application.controller.user.NativeIdentityControllerTest",
+        "tests": 16
+      },
+      {
+        "class": "com.tiny.platform.application.controller.menu.runtime.MenuRuntimeTreeServiceTest",
+        "tests": 7
+      }
+    ]
+  },
+  "frontendTypeCheck": {
+    "exitCode": 0,
+    "command": "npm run type-check",
+    "log": "/private/tmp/tiny-configured-action-types-final.log"
+  },
+  "frontend": {
+    "files": 3,
+    "tests": 40,
+    "failures": 0,
+    "command": "npm run test:unit -- packages/access-control-ui/src/pages/resource/ApiDependencyEditor.test.ts packages/access-control-ui/src/pages/resource/HttpResourceAttributesPanel.test.ts packages/access-control-ui/src/pages/resource/HttpOperationVerificationPanel.test.ts",
+    "log": "/private/tmp/tiny-configured-action-ui-final.log"
+  },
+  "auditTests": {
+    "tests": 7,
+    "failures": 0
+  }
+}

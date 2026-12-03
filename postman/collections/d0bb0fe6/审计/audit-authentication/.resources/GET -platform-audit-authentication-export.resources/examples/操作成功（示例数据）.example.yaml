@@ -1,0 +1,53 @@
+$kind: http-example
+id: 9e3a9efb-44a2-585f-b6f2-8f4a5423df25
+request:
+  url: "{{baseUrl}}/platform/audit/authentication/export?reason=%E9%A2%84%E6%9C%9F%E5%AE%A1%E8%AE%A1%E6%A0%B8%E6%9F%A5&ticketId=DEMO-42"
+  method: GET
+  headers:
+    Accept: text/csv
+  queryParams:
+    - key: tenantId
+      value: "{{tenantId}}"
+      disabled: true
+      description: Long
+    - key: userId
+      value: "{{userId}}"
+      disabled: true
+      description: Long
+    - key: username
+      value: "{{username}}"
+      disabled: true
+      description: String
+    - key: eventType
+      value: "{{eventType}}"
+      disabled: true
+      description: String
+    - key: success
+      value: "{{success}}"
+      disabled: true
+      description: Boolean
+    - key: startTime
+      value: "{{startTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: endTime
+      value: "{{endTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: reason
+      value: 预期审计核查
+      description: String · 可选
+    - key: ticketId
+      value: DEMO-42
+      description: String · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv;charset=UTF-8
+    Content-Disposition: attachment; filename="authentication-audit-20261202_130000.csv"
+  body:
+    type: text
+    content: |
+      ﻿"ID","TenantId","UserId","Username","EventType","Success","AuthenticationProvider","AuthenticationFactor","IpAddress","UserAgent","SessionReference","TokenId","TenantResolutionCode","TenantResolutionSource","CreatedAt"
+order: 1000

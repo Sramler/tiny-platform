@@ -1,0 +1,54 @@
+$kind: http-example
+id: 09ff579d-55e2-541a-abea-27fb51dda148
+request:
+  url: "{{baseUrl}}/platform/tenants/:tenantId/users?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+    - key: size
+      value: "10"
+    - key: username
+      value: example
+      disabled: true
+      description: 可选，账号名，最多 50 字符
+    - key: displayName
+      value: 演示
+      disabled: true
+      description: 可选，显示名，最多 100 字符
+    - key: sort
+      value: id,desc
+      disabled: true
+      description: 可选，前端字段为 id、username、userCode、displayName，方向为 asc 或 desc
+  pathVariables:
+    - key: tenantId
+      value: "3"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "42",
+            "userCode": "EXAMPLE",
+            "username": "example-user",
+            "displayName": "演示成员",
+            "membershipId": "71",
+            "membershipStatus": "ACTIVE",
+            "effectiveActive": true,
+            "membershipRevision": "4"
+          }
+        ],
+        "totalElements": "1",
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

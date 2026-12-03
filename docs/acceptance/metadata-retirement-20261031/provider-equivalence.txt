@@ -1,0 +1,1 @@
+PASS: 79 retired classes; 501 literal execution points retain exact resource/type signatures in 10 module-owned providers

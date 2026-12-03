@@ -1,0 +1,50 @@
+$kind: http-example
+id: b409f9c9-ce3a-529f-8594-5adfd440ed9a
+request:
+  url: "{{baseUrl}}/sys/tenants/precheck"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "expectedDefinitionId": "platform_tenant_onboarding:1:example",
+        "input": {
+          "requestId": "00000000-0000-4000-8000-000000000092",
+          "requestTitle": "演示租户开通",
+          "requestReason": "Postman 演示",
+          "tenantCode": "example",
+          "tenantName": "演示租户",
+          "planCode": "standard",
+          "maxUsers": 10,
+          "maxStorageGb": 1,
+          "initialAdminUsername": "example-admin",
+          "initialAdminPassword": "{{tenantInitialAdminPassword}}",
+          "initialAdminConfirmPassword": "{{tenantInitialAdminPassword}}",
+          "templateAssetId": "12",
+          "templateVersion": "1",
+          "templateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "confirmationId": "00000000-0000-4000-8000-000000000093",
+        "processDefinitionId": "platform_tenant_onboarding:1:example",
+        "inputHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scopeType": "PLATFORM",
+        "recordTenantId": null,
+        "preview": {
+          "tenantCode": "example",
+          "tenantName": "演示租户"
+        }
+      }
+order: 1000

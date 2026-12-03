@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 540-tenant-membership-invitation
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE tenant_membership_invitation (
+                invitation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                tenant_id BIGINT NOT NULL,
+                user_id BIGINT NOT NULL,
+                inviter_id BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                accepted_at DATETIME(6) NULL,
+                INDEX ix_membership_invitation_target (tenant_id,user_id,accepted_at,expires_at),
+                CHECK (inviter_id<>user_id AND created_at<expires_at),
+                CHECK (accepted_at IS NULL OR (accepted_at>=created_at AND accepted_at<expires_at))
+              );

@@ -1,0 +1,57 @@
+databaseChangeLog:
+  - changeSet:
+      id: 592-role-edit-form
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,
+                tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission)
+              SELECT (SELECT MAX(existing.id)+1 FROM api_resource_binding existing),
+                'RoleEditForm','GET',CONCAT(b.route_template,'/edit'),b.variable_types,
+                b.tenant_execution_point,b.platform_execution_point,b.resource_expression,b.scope,b.credential_admission
+              FROM api_resource_binding b
+              WHERE b.http_method='PUT' AND b.tenant_execution_point='role.update' AND b.platform_execution_point='role.update';
+
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled)
+              SELECT e.tenant_id,e.resource_level,'managed-role-edit-form','读取角色编辑表单','/sys/roles/{id}/edit','GET',
+                e.permission,e.required_permission_id,e.enabled
+              FROM api_endpoint e
+              WHERE e.uri_shape='/sys/roles/{}' AND e.method='PUT' AND e.permission='access:role:edit';
+
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated)
+              SELECT q.tenant_id,form.id,q.requirement_group,q.sort_order,q.permission_id,q.negated
+              FROM api_endpoint_permission_requirement q
+              JOIN api_endpoint save ON save.id=q.api_endpoint_id AND save.method='PUT'
+                AND save.uri_shape='/sys/roles/{}' AND save.permission='access:role:edit'
+              JOIN api_endpoint form ON form.tenant_id <=> save.tenant_id AND form.resource_level=save.resource_level
+                AND form.name='managed-role-edit-form' AND form.method='GET';
+
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_purpose,authorization_relation,business_action)
+              SELECT u.id,e.id,'AUXILIARY_READ','CURRENT_ACTION','access:role:edit'
+              FROM ui_action u JOIN api_endpoint e ON e.tenant_id <=> u.tenant_id AND e.resource_level=u.resource_level
+              WHERE u.name='explicit-role-edit' AND u.action_key='edit' AND u.page_path='/system/role'
+                AND e.name='managed-role-edit-form' AND e.method='GET';
+
+              UPDATE ui_action_api_dependency d JOIN ui_action u ON u.id=d.ui_action_id
+              SET d.authorization_relation='INDEPENDENT_ACTION'
+              WHERE u.name='explicit-role-edit' AND u.action_key='edit' AND u.page_path='/system/role'
+                AND d.dependency_purpose='REFRESH' AND d.business_action='access:role:list';
+
+              UPDATE ui_action u
+              SET u.requirements_revision=u.requirements_revision+1,u.dependency_revision=u.dependency_revision+1
+              WHERE u.name='explicit-role-edit' AND u.action_key='edit' AND u.page_path='/system/role';
+
+              DELETE view_req FROM ui_action_permission_requirement view_req
+              JOIN ui_action u ON u.id=view_req.ui_action_id
+              JOIN permission view_perm ON view_perm.id=view_req.permission_id AND view_perm.permission_code='access:role:view'
+              JOIN ui_action_permission_requirement edit_req ON edit_req.ui_action_id=u.id
+                AND edit_req.requirement_group=view_req.requirement_group AND edit_req.negated=FALSE
+              JOIN permission edit_perm ON edit_perm.id=edit_req.permission_id AND edit_perm.permission_code='access:role:edit'
+              WHERE u.name='explicit-role-edit' AND u.action_key='edit' AND u.page_path='/system/role' AND view_req.negated=FALSE;
+
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='592-role-edit-form',updated_at=NOW()
+              WHERE version_domain IN ('MENU_CONFIG','AUTHORIZATION');

@@ -1,0 +1,97 @@
+[
+  {
+    "name": "revoke edit only",
+    "status": 200,
+    "body": {
+      "grants": [],
+      "removedPermissionIds": [
+        "22027"
+      ]
+    }
+  },
+  {
+    "name": "old-session prepared commit",
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: Current native demo authorization source required",
+      "instance": "/demo/export-usage/commit/update",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/demo/export-usage/commit/update",
+      "traceId": "547336ce41da0828b1ddcba02de18218",
+      "requestId": "695fa088bd0548cf9893db8a337c90b7"
+    }
+  },
+  {
+    "name": "old-session fresh prepare",
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: Current native demo authorization source required",
+      "instance": "/demo/export-usage/prepare/update",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/demo/export-usage/prepare/update",
+      "traceId": "5703022e411669b281c8dd97d335d258",
+      "requestId": "058f015d2ce54a30adc8f690f5323e8c"
+    }
+  },
+  {
+    "name": "old-session edit form",
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: Current native demo authorization source required",
+      "instance": "/demo/export-usage/6/edit",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/demo/export-usage/6/edit",
+      "traceId": "573df6432b4b50b6341a8f380371f39c",
+      "requestId": "6e30ebc23d42431992677d06ee3558ca"
+    }
+  },
+  {
+    "name": "independent view retained",
+    "status": 200,
+    "body": {
+      "id": "6",
+      "revision": "2",
+      "definition": {
+        "amount": 1,
+        "apiKey": "",
+        "attachmentInfo": [],
+        "billable": true,
+        "categoryPath": "[]",
+        "currency": "CNY",
+        "customerName": "",
+        "description": "",
+        "discountPercentage": 0,
+        "notes": "",
+        "paymentMethod": "ALIPAY",
+        "planTier": "standard",
+        "priority": "MEDIUM",
+        "productCode": "RV20261031DEMOAUTH",
+        "productName": "TEST_EDIT_FUNCTION_20261103_UPDATED",
+        "qualityScore": 0,
+        "region": "",
+        "searchKeyword": "",
+        "selectedFeatures": [],
+        "status": "UNBILLED",
+        "tags": [],
+        "themeColor": "#1890ff",
+        "unit": "次",
+        "unitPrice": 1,
+        "usageDate": "2026-11-03",
+        "usageQty": 1
+      }
+    }
+  },
+  {
+    "name": "same test session still authenticated",
+    "status": 200,
+    "body": {
+      "username": "test-edit-function-nov"
+    }
+  }
+]

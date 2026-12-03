@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 244-close-numbering-regulatory-api-carriers
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT s.code,s.title,'numbering',s.action,'OTHER',s.title,1,1,t.id,NOW(),NOW()
+              FROM (SELECT NULL id UNION ALL SELECT id FROM tenant) t JOIN (
+                SELECT 'numbering:regulatory:read' code,'查看监管编号账簿' title,'regulatory:read' action
+                UNION ALL SELECT 'numbering:regulatory:post','监管编号过账','regulatory:post'
+                UNION ALL SELECT 'numbering:regulatory:request','申请监管编号作废或红冲','regulatory:request'
+                UNION ALL SELECT 'numbering:regulatory:approve','审批监管编号作废或红冲','regulatory:approve') s
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code=s.code);
+              INSERT IGNORE INTO role_permission(tenant_id,role_id,permission_id,created_by,created_at)
+              SELECT r.tenant_id,r.id,p.id,NULL,NOW() FROM role r JOIN permission p ON p.tenant_id <=> r.tenant_id
+              WHERE r.code='ROLE_TENANT_ADMIN' AND p.permission_code IN
+                ('numbering:regulatory:read','numbering:regulatory:post','numbering:regulatory:request');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,
+                required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),s.name,s.title,s.uri,s.method,
+                p.permission_code,p.id,1,NOW(),NOW() FROM permission p JOIN (
+                SELECT 'numbering-regulatory-post' name,'监管编号过账' title,'/sys/numbering/regulatory/postings' uri,'POST' method,'numbering:regulatory:post' code
+                UNION ALL SELECT 'numbering-regulatory-request','申请作废或红冲','/sys/numbering/regulatory/actions','POST','numbering:regulatory:request'
+                UNION ALL SELECT 'numbering-regulatory-approve','审批作废或红冲','/sys/numbering/regulatory/actions/{id}/approve','POST','numbering:regulatory:approve'
+                UNION ALL SELECT 'numbering-regulatory-reject','拒绝作废或红冲','/sys/numbering/regulatory/actions/{id}/reject','POST','numbering:regulatory:approve'
+                UNION ALL SELECT 'numbering-regulatory-list','查看监管编号账簿','/sys/numbering/regulatory/entries','GET','numbering:regulatory:read') s
+                ON s.code=p.permission_code WHERE NOT EXISTS(SELECT 1 FROM api_endpoint e
+                  WHERE e.tenant_id <=> p.tenant_id AND e.method=s.method AND e.uri=s.uri);
+              INSERT IGNORE INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,created_by,updated_at,updated_by)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NULL,NOW(),NULL FROM api_endpoint e
+              WHERE e.uri LIKE '/sys/numbering/regulatory/%' AND e.required_permission_id IS NOT NULL;

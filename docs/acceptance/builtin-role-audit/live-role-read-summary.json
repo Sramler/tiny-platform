@@ -1,0 +1,74 @@
+[
+  {
+    "roleId": "1040",
+    "url": "http://localhost:5173/sys/roles/1040/permissions",
+    "status": 200,
+    "count": 190
+  },
+  {
+    "roleId": "1040",
+    "url": "http://localhost:5173/sys/roles/1040/navigation-grants",
+    "status": 200,
+    "count": 78
+  },
+  {
+    "roleId": "1378",
+    "url": "http://localhost:5173/sys/roles/1378/permissions",
+    "status": 200,
+    "count": 0
+  },
+  {
+    "roleId": "1378",
+    "url": "http://localhost:5173/sys/roles/1378/navigation-grants",
+    "status": 200,
+    "count": 4
+  },
+  {
+    "roleId": "1396",
+    "url": "http://localhost:5173/sys/roles/1396/permissions",
+    "status": 200,
+    "count": 117
+  },
+  {
+    "roleId": "1396",
+    "url": "http://localhost:5173/sys/roles/1396/navigation-grants",
+    "status": 200,
+    "count": 23
+  },
+  {
+    "roleId": "2018",
+    "url": "http://localhost:5173/sys/roles/2018/navigation-grants",
+    "status": 200,
+    "count": 4
+  },
+  {
+    "roleId": "2018",
+    "url": "http://localhost:5173/sys/roles/2018/permissions",
+    "status": 200,
+    "count": 4
+  },
+  {
+    "roleId": "2019",
+    "url": "http://localhost:5173/sys/roles/2019/permissions",
+    "status": 200,
+    "count": 1
+  },
+  {
+    "roleId": "2019",
+    "url": "http://localhost:5173/sys/roles/2019/navigation-grants",
+    "status": 200,
+    "count": 4
+  },
+  {
+    "roleId": "2020",
+    "url": "http://localhost:5173/sys/roles/2020/permissions",
+    "status": 200,
+    "count": 3
+  },
+  {
+    "roleId": "2020",
+    "url": "http://localhost:5173/sys/roles/2020/navigation-grants",
+    "status": 200,
+    "count": 4
+  }
+]

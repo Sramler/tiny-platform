@@ -1,0 +1,32 @@
+$kind: http-request
+id: da291471-2cc6-592c-ae2d-b856f5aee18e
+name: GET /sys/roles/{id}/edit
+description: |-
+  GET /sys/roles/{id}/edit
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取所编辑角色。使用此响应填充编辑表单。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleController.java:31`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id/edit"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().name).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-{id}-edit.resources/examples
+order: 1000

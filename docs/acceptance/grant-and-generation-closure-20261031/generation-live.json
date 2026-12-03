@@ -1,0 +1,200 @@
+{
+  "draft": {
+    "commandId": "55abe44e-df24-4bd8-a0ae-9af3648cf856",
+    "input": {
+      "firstDate": "2026-10-31",
+      "days": 1,
+      "rowsPerDay": 1,
+      "productCode": "RV20261031GRANT"
+    },
+    "expectedActorId": "3297",
+    "expectedScopeType": "PLATFORM",
+    "expectedScopeId": null
+  },
+  "missing": {
+    "status": 428,
+    "body": {
+      "revision": "1",
+      "code": "OPERATION_VERIFICATION_REQUIRED",
+      "action": "platform:demo:usage:generate",
+      "message": "Operation verification required; retain the draft and confirm submission after verification"
+    }
+  },
+  "subject": {
+    "id": "3297",
+    "factors": [
+      "FACTOR_PASSWORD"
+    ]
+  },
+  "verified": {
+    "status": 200,
+    "body": {
+      "verified": true,
+      "manualResubmitRequired": true
+    },
+    "observedAt": 1793448328636
+  },
+  "manualPrepare": {
+    "status": 200,
+    "body": {
+      "previewId": "c24141eb-35dc-4693-a136-6453f0f066d4",
+      "commandId": "55abe44e-df24-4bd8-a0ae-9af3648cf856",
+      "verb": "generate",
+      "inputHash": "99df0b1e1b75ac6e058f78137cb7a646172c36a9178fc2e50497007e588e1f4a",
+      "sourceHash": "15a4ac0751dbe4cd2cd5090a0fe7e0993501ec24e68d8cab4f257e41bbeacc0d",
+      "releaseEpoch": "15",
+      "expiresAt": "2026-10-31T12:10:43.180282Z"
+    }
+  },
+  "manualCommit": {
+    "status": 202,
+    "body": {
+      "generation": {
+        "jobId": "ff9caed3-d1fe-4f3e-990c-d58eb4beb9b8",
+        "revision": "2",
+        "status": "PENDING",
+        "expectedRows": "1",
+        "stagedRows": "0",
+        "authorityUntil": "2026-10-31T12:05:58.594786Z"
+      }
+    }
+  },
+  "worker": {
+    "status": 428,
+    "body": {
+      "revision": "1",
+      "code": "OPERATION_VERIFICATION_REQUIRED",
+      "action": "platform:demo:usage:generate",
+      "message": "Operation verification required; retain the draft and confirm submission after verification"
+    }
+  },
+  "expiredDraft": {
+    "commandId": "b7e0341e-7e46-49c8-b553-3bb0676f08c4",
+    "input": {
+      "firstDate": "2026-10-31",
+      "days": 1,
+      "rowsPerDay": 1,
+      "productCode": "RV20261031GRANT"
+    },
+    "expectedActorId": "3297",
+    "expectedScopeType": "PLATFORM",
+    "expectedScopeId": null
+  },
+  "expiredPrepare": {
+    "status": 428,
+    "body": {
+      "revision": "1",
+      "code": "OPERATION_VERIFICATION_REQUIRED",
+      "action": "platform:demo:usage:generate",
+      "message": "Operation verification required; retain the draft and confirm submission after verification"
+    },
+    "observedAt": 1793448385667
+  },
+  "totpChallenge": {
+    "status": 200,
+    "availableMethods": [],
+    "unavailableReason": "当前认证类型和已绑定因子没有满足此操作要求的验证方式，请联系治理负责人",
+    "revision": "2"
+  },
+  "challengeCleanup": {
+    "status": 204
+  },
+  "afterOff": {
+    "prepare": {
+      "status": 200,
+      "body": {
+        "previewId": "3115cd5b-56ed-441c-82a5-9c42c914beb6",
+        "commandId": "b7e0341e-7e46-49c8-b553-3bb0676f08c4",
+        "verb": "generate",
+        "inputHash": "5242d122c8b5b32104d2f0a6edf6b37efb13964a77ef0c6b3b96e52976768cb1",
+        "sourceHash": "15a4ac0751dbe4cd2cd5090a0fe7e0993501ec24e68d8cab4f257e41bbeacc0d",
+        "releaseEpoch": "15",
+        "expiresAt": "2026-10-31T12:15:35.185168Z"
+      }
+    },
+    "commit": {
+      "status": 202,
+      "body": {
+        "generation": {
+          "jobId": "c98d0116-e79f-42fd-9405-787c8e73998c",
+          "revision": "2",
+          "status": "PENDING",
+          "expectedRows": "1",
+          "stagedRows": "0",
+          "authorityUntil": "2026-10-31T12:34:07.342174Z"
+        }
+      }
+    },
+    "final": {
+      "status": 200,
+      "body": {
+        "jobId": "c98d0116-e79f-42fd-9405-787c8e73998c",
+        "revision": "5",
+        "status": "PUBLISHED",
+        "expectedRows": "1",
+        "stagedRows": "1",
+        "authorityUntil": "2026-10-31T12:34:07.342174Z"
+      }
+    }
+  },
+  "revokedGrant": {
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: Current grant-condition authority source required",
+      "instance": "/sys/roles/4187/permission-grants/21722",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/sys/roles/4187/permission-grants/21722",
+      "traceId": "f5b238ac1ad56b3d8f40840a273dd042",
+      "requestId": "804229e4fab84297a31855f2f8cb7abe"
+    }
+  },
+  "dataCleanup": [
+    {
+      "id": "3",
+      "prepareStatus": 200,
+      "commitStatus": 200,
+      "result": {
+        "mutation": {
+          "commandId": "8b723e33-9b2c-4626-96d0-d9903aedaea6",
+          "resultRevision": "2",
+          "affectedIds": [
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "4",
+      "prepareStatus": 200,
+      "commitStatus": 200,
+      "result": {
+        "mutation": {
+          "commandId": "48b6a1ed-189c-4521-9c01-36f198123b5e",
+          "resultRevision": "2",
+          "affectedIds": [
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "5",
+      "prepareStatus": 200,
+      "commitStatus": 200,
+      "result": {
+        "mutation": {
+          "commandId": "eb98c056-7016-48fc-9ad0-3d875f33c743",
+          "resultRevision": "2",
+          "affectedIds": [
+            "5"
+          ]
+        }
+      }
+    }
+  ],
+  "challengeCleanupFinal": {
+    "status": 204
+  }
+}

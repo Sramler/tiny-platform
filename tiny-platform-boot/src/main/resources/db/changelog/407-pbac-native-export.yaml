@@ -1,0 +1,424 @@
+databaseChangeLog:
+  - changeSet:
+      id: 407-pbac-native-export
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE pbac_export_prepared_budget (id TINYINT PRIMARY KEY,CONSTRAINT ck_export_prepared_budget CHECK(id=1));
+              INSERT INTO pbac_export_prepared_budget(id) VALUES(1);
+              CREATE TABLE pbac_export_prepared_command (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                scope_id BIGINT NULL,
+                scope_key VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                mode VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                reserved_job_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                input_document JSON NOT NULL,
+                input_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                release_epoch BIGINT NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                retain_until DATETIME(6) NOT NULL,
+                status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                result_document JSON NULL,
+                revision BIGINT NOT NULL DEFAULT 1,
+                created_at DATETIME(6) NOT NULL,
+                KEY ix_export_prepared_actor(subject_id,retain_until),
+                CONSTRAINT ck_export_prepared_scope CHECK(subject_id>0 AND ((scope_type='PLATFORM' AND scope_id IS NULL AND scope_key='PLATFORM') OR (scope_type='TENANT' AND scope_id>0 AND scope_key=CONCAT('TENANT:',scope_id)))),
+                CONSTRAINT ck_export_prepared_state CHECK(mode IN('SYNC','ASYNC') AND release_epoch>0 AND revision>0 AND expires_at>created_at AND retain_until>=expires_at AND ((status='READY' AND result_document IS NULL) OR (status='CONSUMED' AND result_document IS NOT NULL)))
+              );
+              CREATE TABLE pbac_export_job (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                scope_id BIGINT NULL,
+                scope_key VARCHAR(32) GENERATED ALWAYS AS (IF(scope_type='PLATFORM','PLATFORM',CONCAT('TENANT:',scope_id))) STORED,
+                storage_reservation_bytes BIGINT NOT NULL,
+                request_document JSON NOT NULL,
+                request_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                execution_document JSON NOT NULL,
+                input_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                lease_owner CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                lease_token BIGINT NOT NULL DEFAULT 0,
+                lease_until DATETIME(6) NULL,
+                authority_until DATETIME(6) NULL,
+                file_key CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                file_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                file_size BIGINT NULL,
+                manifest_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                row_count BIGINT NOT NULL DEFAULT 0,
+                error_code VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                expires_at DATETIME(6) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+                UNIQUE KEY uk_pbac_export_command(command_id),
+                KEY idx_pbac_export_recovery(status,lease_until,created_at),
+                KEY idx_pbac_export_scope(scope_type,scope_id,subject_id,created_at),
+                CONSTRAINT ck_pbac_export_scope CHECK ((scope_type='PLATFORM' AND scope_id IS NULL) OR (scope_type='TENANT' AND scope_id>0)),
+                CONSTRAINT ck_pbac_export_status CHECK (status IN ('PREPARING','PENDING','RUNNING','PUBLISHED','FAILED','EXPIRED')),
+                CONSTRAINT fk_pbac_export_delegation FOREIGN KEY(delegation_id) REFERENCES pbac_delegation(id)
+              ) ENGINE=InnoDB;
+              CREATE TABLE pbac_export_capacity (
+                slot_key VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY
+              ) ENGINE=InnoDB;
+              INSERT INTO pbac_export_capacity(slot_key) VALUES('GLOBAL');
+              CREATE TABLE pbac_export_sheet (
+                job_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                sheet_no INT NOT NULL,
+                dataset VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                range_document JSON NOT NULL,
+                range_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                last_row_id BIGINT NULL,
+                rows_written BIGINT NOT NULL DEFAULT 0,
+                complete BOOLEAN NOT NULL DEFAULT FALSE,
+                PRIMARY KEY(job_id,sheet_no),
+                CONSTRAINT fk_pbac_export_sheet FOREIGN KEY(job_id) REFERENCES pbac_export_job(id) ON DELETE CASCADE
+              ) ENGINE=InnoDB;
+              CREATE TABLE pbac_export_manifest (
+                job_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                sheet_no INT NOT NULL,
+                position_no BIGINT NOT NULL,
+                row_id BIGINT NOT NULL,
+                row_revision BIGINT NOT NULL,
+                row_valid_until DATETIME(6) NULL,
+                row_digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                PRIMARY KEY(job_id,sheet_no,position_no),
+                UNIQUE KEY uk_pbac_export_manifest_row(job_id,sheet_no,row_id),
+                CONSTRAINT fk_pbac_export_manifest_sheet FOREIGN KEY(job_id,sheet_no) REFERENCES pbac_export_sheet(job_id,sheet_no) ON DELETE CASCADE
+              ) ENGINE=InnoDB;
+              CREATE TABLE pbac_export_download (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                job_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                scope_id BIGINT NULL,
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                descriptor_document JSON NOT NULL,
+                verification_document JSON NULL,
+                verified_until DATETIME(6) NULL,
+                first_output_at DATETIME(6) NULL,
+                artifact_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                input_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                KEY idx_pbac_export_download_job(job_id,created_at),
+                CONSTRAINT ck_pbac_export_download_scope CHECK ((scope_type='PLATFORM' AND scope_id IS NULL) OR (scope_type='TENANT' AND scope_id>0)),
+                CONSTRAINT ck_pbac_export_download_status CHECK (status IN ('PREPARING','READY','VERIFIED','EXPIRED')),
+                CONSTRAINT fk_pbac_export_download_job FOREIGN KEY(job_id) REFERENCES pbac_export_job(id),
+                CONSTRAINT fk_pbac_export_download_delegate FOREIGN KEY(delegation_id) REFERENCES pbac_delegation(id)
+              ) ENGINE=InnoDB;
+              CREATE TABLE pbac_export_row_revision (
+                dataset VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                scope_key VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                row_id BIGINT NOT NULL,
+                revision BIGINT NOT NULL DEFAULT 1,
+                present BOOLEAN NOT NULL DEFAULT TRUE,
+                PRIMARY KEY(dataset,scope_key,row_id),
+                CONSTRAINT ck_pbac_export_row_generation CHECK(revision>0 AND row_id>0),
+                CONSTRAINT ck_pbac_export_row_dataset CHECK(dataset IN ('user','demo_export_usage'))
+              ) ENGINE=InnoDB;
+              CREATE TABLE pbac_export_dataset_watermark (
+                dataset VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                scope_key VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                revision BIGINT NOT NULL,
+                PRIMARY KEY(dataset,scope_key),
+                CONSTRAINT ck_pbac_export_watermark_revision CHECK(revision>0),
+                CONSTRAINT ck_pbac_export_watermark_dataset CHECK(dataset IN ('user','demo_export_usage'))
+              ) ENGINE=InnoDB;
+              CREATE TABLE pbac_export_artifact (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                job_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                lease_token BIGINT NOT NULL,
+                state VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                expected_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                expected_size BIGINT NOT NULL,
+                chunk_count INT NOT NULL DEFAULT 0,
+                stored_bytes BIGINT NOT NULL DEFAULT 0,
+                manifest_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                expires_at DATETIME(6) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                KEY idx_pbac_export_artifact_job(job_id),
+                KEY idx_pbac_export_artifact_expiry(expires_at,state),
+                CONSTRAINT fk_pbac_export_artifact_job FOREIGN KEY(job_id) REFERENCES pbac_export_job(id) ON DELETE CASCADE,
+                CONSTRAINT ck_pbac_export_artifact_budget CHECK(expected_size>0 AND expected_size<=1073741824 AND stored_bytes>=0 AND stored_bytes<=expected_size AND chunk_count>=0 AND chunk_count<=1024),
+                CONSTRAINT ck_pbac_export_artifact_state CHECK(state IN ('STAGING','SEALED'))
+              ) ENGINE=InnoDB;
+              CREATE TABLE pbac_export_artifact_chunk (
+                artifact_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                sequence_no INT NOT NULL,
+                sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                payload MEDIUMBLOB NOT NULL,
+                PRIMARY KEY(artifact_id,sequence_no),
+                CONSTRAINT fk_pbac_export_artifact_chunk FOREIGN KEY(artifact_id) REFERENCES pbac_export_artifact(id) ON DELETE CASCADE,
+                CONSTRAINT ck_pbac_export_chunk_budget CHECK(sequence_no>=0 AND sequence_no<1024 AND OCTET_LENGTH(payload)>0 AND OCTET_LENGTH(payload)<=1048576)
+              ) ENGINE=InnoDB;
+              INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id)
+                SELECT 'user','PLATFORM',id FROM `user`;
+              INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id)
+                SELECT 'user',CONCAT('TENANT:',m.tenant_id),m.user_id FROM tenant_user m JOIN user_scope_profile p ON p.user_id=m.user_id AND p.scope_type='TENANT' AND p.tenant_id=m.tenant_id;
+              INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id)
+                SELECT 'demo_export_usage','PLATFORM',id FROM demo_export_usage;
+              INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id)
+                SELECT 'demo_export_usage',CONCAT('TENANT:',tenant_id),id FROM demo_export_usage WHERE tenant_id IS NOT NULL;
+              INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision)
+                SELECT dataset,scope_key,1 FROM pbac_export_row_revision GROUP BY dataset,scope_key;
+              INSERT IGNORE INTO pbac_export_dataset_watermark(dataset,scope_key,revision) VALUES('user','PLATFORM',1),('demo_export_usage','PLATFORM',1);
+              INSERT IGNORE INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT 'user',CONCAT('TENANT:',id),1 FROM tenant;
+              INSERT IGNORE INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT 'demo_export_usage',CONCAT('TENANT:',id),1 FROM tenant;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_user_insert AFTER INSERT ON `user` FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user','PLATFORM',NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id=NEW.id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_user_update AFTER UPDATE ON `user` FOR EACH ROW
+              BEGIN
+                UPDATE pbac_export_row_revision SET revision=revision+1 WHERE dataset='user' AND row_id=OLD.id AND (scope_key='PLATFORM' OR (NOT(NEW.username<=>OLD.username) OR NOT(NEW.user_code<=>OLD.user_code) OR NOT(NEW.enabled<=>OLD.enabled) OR NOT(NEW.account_non_expired<=>OLD.account_non_expired) OR NOT(NEW.account_non_locked<=>OLD.account_non_locked) OR NOT(NEW.credentials_non_expired<=>OLD.credentials_non_expired)));
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user','PLATFORM',NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id=OLD.id AND (scope_key='PLATFORM' OR (NOT(NEW.username<=>OLD.username) OR NOT(NEW.user_code<=>OLD.user_code) OR NOT(NEW.enabled<=>OLD.enabled) OR NOT(NEW.account_non_expired<=>OLD.account_non_expired) OR NOT(NEW.account_non_locked<=>OLD.account_non_locked) OR NOT(NEW.credentials_non_expired<=>OLD.credentials_non_expired))) GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_user_delete AFTER DELETE ON `user` FOR EACH ROW
+              BEGIN
+                UPDATE pbac_export_row_revision SET revision=revision+1,present=FALSE WHERE dataset='user' AND row_id=OLD.id;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id=OLD.id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_member_insert AFTER INSERT ON tenant_user FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',CONCAT('TENANT:',NEW.tenant_id),NEW.user_id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id=NEW.user_id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_member_delete AFTER DELETE ON tenant_user FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',CONCAT('TENANT:',OLD.tenant_id),OLD.user_id,1,FALSE) ON DUPLICATE KEY UPDATE revision=revision+1,present=FALSE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id=OLD.user_id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_member_update AFTER UPDATE ON tenant_user FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',CONCAT('TENANT:',OLD.tenant_id),OLD.user_id,1,FALSE) ON DUPLICATE KEY UPDATE revision=revision+1,present=FALSE;
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',CONCAT('TENANT:',NEW.tenant_id),NEW.user_id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id IN (OLD.user_id,NEW.user_id) GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_profile_insert AFTER INSERT ON user_scope_profile FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',IF(NEW.scope_type='PLATFORM','PLATFORM',CONCAT('TENANT:',NEW.tenant_id)),NEW.user_id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id=NEW.user_id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_profile_delete AFTER DELETE ON user_scope_profile FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',IF(OLD.scope_type='PLATFORM','PLATFORM',CONCAT('TENANT:',OLD.tenant_id)),OLD.user_id,1,FALSE) ON DUPLICATE KEY UPDATE revision=revision+1,present=FALSE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id=OLD.user_id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_profile_update AFTER UPDATE ON user_scope_profile FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',IF(OLD.scope_type='PLATFORM','PLATFORM',CONCAT('TENANT:',OLD.tenant_id)),OLD.user_id,1,FALSE) ON DUPLICATE KEY UPDATE revision=revision+1,present=FALSE;
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('user',IF(NEW.scope_type='PLATFORM','PLATFORM',CONCAT('TENANT:',NEW.tenant_id)),NEW.user_id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='user' AND row_id IN (OLD.user_id,NEW.user_id) GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_usage_insert AFTER INSERT ON demo_export_usage FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage','PLATFORM',NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                IF NEW.tenant_id IS NOT NULL THEN
+                  INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage',CONCAT('TENANT:',NEW.tenant_id),NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                END IF;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='demo_export_usage' AND row_id=NEW.id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_usage_update AFTER UPDATE ON demo_export_usage FOR EACH ROW
+              BEGIN
+                IF OLD.id<>NEW.id THEN
+                  UPDATE pbac_export_row_revision SET revision=revision+1,present=FALSE WHERE dataset='demo_export_usage' AND scope_key='PLATFORM' AND row_id=OLD.id;
+                END IF;
+                INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage','PLATFORM',NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                IF OLD.tenant_id IS NOT NULL THEN
+                  INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage',CONCAT('TENANT:',OLD.tenant_id),OLD.id,1,FALSE) ON DUPLICATE KEY UPDATE revision=revision+1,present=FALSE;
+                END IF;
+                IF NEW.tenant_id IS NOT NULL THEN
+                  INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage',CONCAT('TENANT:',NEW.tenant_id),NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;
+                END IF;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='demo_export_usage' AND row_id IN (OLD.id,NEW.id) GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_usage_delete AFTER DELETE ON demo_export_usage FOR EACH ROW
+              BEGIN
+                UPDATE pbac_export_row_revision SET revision=revision+1,present=FALSE WHERE dataset='demo_export_usage' AND row_id=OLD.id;
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='demo_export_usage' AND row_id=OLD.id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_tenant_scope_insert AFTER INSERT ON tenant FOR EACH ROW
+              BEGIN
+                INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) VALUES('demo_export_usage',CONCAT('TENANT:',NEW.id),1),('user',CONCAT('TENANT:',NEW.id),1)
+                  ON DUPLICATE KEY UPDATE revision=GREATEST(pbac_export_dataset_watermark.revision,1);
+              END
+  - changeSet:
+      id: 407-native-export-carriers
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TEMPORARY TABLE native_export_operations AS SELECT 'platform:export:submit' permission_code,'PLATFORM' resource_level,'submit' action_code UNION ALL SELECT 'platform:export:execute' permission_code,'PLATFORM' resource_level,'execute' action_code UNION ALL SELECT 'platform:export:publish' permission_code,'PLATFORM' resource_level,'publish' action_code UNION ALL SELECT 'platform:export:download' permission_code,'PLATFORM' resource_level,'download' action_code UNION ALL SELECT 'platform:export:field' permission_code,'PLATFORM' resource_level,'field' action_code UNION ALL SELECT 'platform:export:user-row' permission_code,'PLATFORM' resource_level,'user-row' action_code UNION ALL SELECT 'platform:export:usage-row' permission_code,'PLATFORM' resource_level,'usage-row' action_code UNION ALL SELECT 'tenant:export:submit' permission_code,'TENANT' resource_level,'submit' action_code UNION ALL SELECT 'tenant:export:execute' permission_code,'TENANT' resource_level,'execute' action_code UNION ALL SELECT 'tenant:export:publish' permission_code,'TENANT' resource_level,'publish' action_code UNION ALL SELECT 'tenant:export:download' permission_code,'TENANT' resource_level,'download' action_code UNION ALL SELECT 'tenant:export:field' permission_code,'TENANT' resource_level,'field' action_code UNION ALL SELECT 'tenant:export:user-row' permission_code,'TENANT' resource_level,'user-row' action_code UNION ALL SELECT 'tenant:export:usage-row' permission_code,'TENANT' resource_level,'usage-row' action_code;
+              INSERT INTO permission(tenant_id,permission_code,permission_name,module_code,action_code,permission_type,enabled,built_in_flag,created_at,updated_at)
+              SELECT NULL,o.permission_code,o.permission_code,'native-export',o.action_code,'API',TRUE,TRUE,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP FROM native_export_operations o
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.normalized_tenant_id=0 AND BINARY p.permission_code=BINARY o.permission_code);
+              INSERT INTO permission(tenant_id,permission_code,permission_name,module_code,action_code,permission_type,enabled,built_in_flag,created_at,updated_at)
+              SELECT t.id,o.permission_code,o.permission_code,'native-export',o.action_code,'API',TRUE,TRUE,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP FROM tenant t JOIN native_export_operations o ON o.resource_level='TENANT'
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.normalized_tenant_id=t.id AND BINARY p.permission_code=BINARY o.permission_code);
+              CREATE TEMPORARY TABLE native_export_carriers AS SELECT 'PLATFORM' resource_level,'POST' method,'/export/prepare/sync' uri,'platform:export:submit' permission_code UNION ALL SELECT 'PLATFORM' resource_level,'POST' method,'/export/prepare/async' uri,'platform:export:submit' permission_code UNION ALL SELECT 'PLATFORM' resource_level,'POST' method,'/export/sync' uri,'platform:export:submit' permission_code UNION ALL SELECT 'PLATFORM' resource_level,'POST' method,'/export/async' uri,'platform:export:submit' permission_code UNION ALL SELECT 'PLATFORM' resource_level,'GET' method,'/export/task/{taskId}/download' uri,'platform:export:download' permission_code UNION ALL SELECT 'TENANT' resource_level,'POST' method,'/export/prepare/sync' uri,'tenant:export:submit' permission_code UNION ALL SELECT 'TENANT' resource_level,'POST' method,'/export/prepare/async' uri,'tenant:export:submit' permission_code UNION ALL SELECT 'TENANT' resource_level,'POST' method,'/export/sync' uri,'tenant:export:submit' permission_code UNION ALL SELECT 'TENANT' resource_level,'POST' method,'/export/async' uri,'tenant:export:submit' permission_code UNION ALL SELECT 'TENANT' resource_level,'GET' method,'/export/task/{taskId}/download' uri,'tenant:export:download' permission_code;
+              DELETE req FROM api_endpoint_permission_requirement req JOIN api_endpoint a ON a.id=req.api_endpoint_id WHERE a.uri IN('/export/prepare/sync','/export/prepare/async','/export/sync','/export/async','/export/async-servlet','/export/task/{jobId}/download','/export/task/{taskId}/download');
+              DELETE FROM api_endpoint WHERE uri IN('/export/prepare/sync','/export/prepare/async','/export/sync','/export/async','/export/async-servlet','/export/task/{jobId}/download','/export/task/{taskId}/download');
+              INSERT INTO api_endpoint(tenant_id,name,title,uri,method,resource_level,enabled,created_at,updated_at)
+              SELECT NULL,CONCAT('native.export.',LOWER(c.resource_level),'.',LOWER(c.method),'.',REPLACE(REPLACE(REPLACE(c.uri,'/','.'),'{',''),'}','')),c.permission_code,c.uri,c.method,c.resource_level,TRUE,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP FROM native_export_carriers c;
+              INSERT INTO api_endpoint(tenant_id,name,title,uri,method,resource_level,enabled,created_at,updated_at)
+              SELECT t.id,CONCAT('native.export.tenant.',LOWER(c.method),'.',REPLACE(REPLACE(REPLACE(c.uri,'/','.'),'{',''),'}','')),c.permission_code,c.uri,c.method,'TENANT',TRUE,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP FROM tenant t JOIN native_export_carriers c ON c.resource_level='TENANT';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,permission_id,requirement_group,negated,sort_order,created_at,updated_at)
+              SELECT a.tenant_id,a.id,p.id,0,FALSE,0,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP FROM api_endpoint a JOIN native_export_carriers c ON BINARY a.uri=BINARY c.uri AND BINARY a.method=BINARY c.method AND BINARY a.resource_level=BINARY c.resource_level JOIN permission p ON p.tenant_id <=> a.tenant_id AND BINARY p.permission_code=BINARY c.permission_code;
+              DROP TEMPORARY TABLE native_export_carriers;
+              DROP TEMPORARY TABLE native_export_operations;
+  - changeSet:
+      id: 407-native-export-manifest-immutability
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              ALTER TABLE pbac_export_manifest ADD COLUMN lease_token BIGINT NOT NULL DEFAULT 0;
+        - sql:
+            splitStatements: false
+            sql: |
+              ALTER TABLE pbac_export_sheet ADD COLUMN lease_token BIGINT NOT NULL DEFAULT 0;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_manifest_insert BEFORE INSERT ON pbac_export_manifest FOR EACH ROW
+              BEGIN
+                DECLARE phase VARCHAR(16); DECLARE token BIGINT; DECLARE done BOOLEAN; DECLARE written BIGINT; DECLARE sheet_token BIGINT;
+                SELECT status,lease_token INTO phase,token FROM pbac_export_job WHERE id=NEW.job_id FOR SHARE;
+                SELECT complete,rows_written,lease_token INTO done,written,sheet_token FROM pbac_export_sheet WHERE job_id=NEW.job_id AND sheet_no=NEW.sheet_no FOR SHARE;
+                IF phase<>'RUNNING' OR token<1 OR done OR sheet_token<>token OR NEW.position_no<written OR NEW.position_no>=written+256 THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native manifest requires current bounded incomplete lease';
+                END IF;
+                SET NEW.lease_token=token;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_manifest_immutable BEFORE UPDATE ON pbac_export_manifest FOR EACH ROW
+              BEGIN
+                SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native captured manifest is immutable';
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_manifest_delete BEFORE DELETE ON pbac_export_manifest FOR EACH ROW
+              BEGIN
+                DECLARE phase VARCHAR(16); DECLARE token BIGINT;
+                SELECT status,lease_token INTO phase,token FROM pbac_export_job WHERE id=OLD.job_id FOR SHARE;
+                IF NOT(phase IN('EXPIRED','FAILED') OR (phase='RUNNING' AND token>OLD.lease_token)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native manifest deletion requires terminal cleanup or newer lease';
+                END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_sheet_progress BEFORE UPDATE ON pbac_export_sheet FOR EACH ROW
+              BEGIN
+                DECLARE phase VARCHAR(16); DECLARE token BIGINT; DECLARE actual BIGINT; DECLARE first_pos BIGINT; DECLARE last_pos BIGINT; DECLARE last_id BIGINT;
+                SELECT status,lease_token INTO phase,token FROM pbac_export_job WHERE id=OLD.job_id FOR SHARE;
+                IF NOT(NEW.job_id<=>OLD.job_id) OR NOT(NEW.sheet_no<=>OLD.sheet_no) OR BINARY NEW.dataset<>BINARY OLD.dataset OR BINARY NEW.range_document<>BINARY OLD.range_document OR BINARY NEW.range_sha256<>BINARY OLD.range_sha256 THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native original sheet definition is immutable';
+                END IF;
+                IF phase<>'RUNNING' OR token<1 THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native sheet progress requires current running lease';
+                END IF;
+                IF token>OLD.lease_token THEN
+                  IF NEW.rows_written<>0 OR NEW.complete OR NEW.last_row_id IS NOT NULL THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='New lease must reset complete native output';
+                  END IF;
+                  SET NEW.lease_token=token;
+                ELSE
+                  IF OLD.lease_token<>token OR NEW.lease_token<>OLD.lease_token OR OLD.complete OR NEW.rows_written<OLD.rows_written THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Completed sheet or stale lease cannot mutate';
+                  END IF;
+                  IF NEW.rows_written-OLD.rows_written>256 THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native sheet progress exceeds fixed batch boundary';
+                  END IF;
+                  IF NEW.complete THEN
+                    SELECT COUNT(*),MIN(position_no),MAX(position_no) INTO actual,first_pos,last_pos FROM pbac_export_manifest WHERE job_id=OLD.job_id AND sheet_no=OLD.sheet_no AND lease_token=token;
+                    IF NEW.rows_written<>actual OR (actual>0 AND (first_pos<>0 OR last_pos<>actual-1)) THEN
+                      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native complete sheet requires exact contiguous manifest';
+                    END IF;
+                  ELSE
+                    SELECT COUNT(*),MIN(position_no),MAX(position_no) INTO actual,first_pos,last_pos FROM pbac_export_manifest WHERE job_id=OLD.job_id AND sheet_no=OLD.sheet_no AND lease_token=token AND position_no>=OLD.rows_written AND position_no<OLD.rows_written+256;
+                    IF NEW.rows_written-OLD.rows_written<>actual OR (actual>0 AND (first_pos<>OLD.rows_written OR last_pos<>NEW.rows_written-1)) THEN
+                      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native incremental sheet requires exact contiguous bounded manifest';
+                    END IF;
+                  END IF;
+                  IF NEW.rows_written>0 THEN
+                    SELECT row_id INTO last_id FROM pbac_export_manifest WHERE job_id=OLD.job_id AND sheet_no=OLD.sheet_no AND position_no=NEW.rows_written-1 AND lease_token=token;
+                    IF NOT(NEW.last_row_id<=>last_id) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native sheet final cursor differs'; END IF;
+                  ELSEIF NEW.last_row_id IS NOT NULL THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Empty sheet cursor must be null';
+                  END IF;
+                END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_native_export_sheet_delete BEFORE DELETE ON pbac_export_sheet FOR EACH ROW
+              BEGIN
+                DECLARE phase VARCHAR(16);
+                SELECT status INTO phase FROM pbac_export_job WHERE id=OLD.job_id FOR SHARE;
+                IF phase NOT IN('EXPIRED','FAILED') THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native sheet deletion requires terminal cleanup'; END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_export_prepared_immutable BEFORE UPDATE ON pbac_export_prepared_command FOR EACH ROW
+              BEGIN
+                IF NOT(NEW.id<=>OLD.id) OR NOT(NEW.command_id<=>OLD.command_id) OR NOT(NEW.subject_id<=>OLD.subject_id) OR NOT(NEW.scope_type<=>OLD.scope_type) OR NOT(NEW.scope_id<=>OLD.scope_id) OR NOT(NEW.scope_key<=>OLD.scope_key) OR NOT(NEW.mode<=>OLD.mode) OR NOT(NEW.reserved_job_id<=>OLD.reserved_job_id) OR NOT(NEW.input_document<=>OLD.input_document) OR NOT(NEW.input_hash<=>OLD.input_hash) OR NOT(NEW.source_hash<=>OLD.source_hash) OR NOT(NEW.release_epoch<=>OLD.release_epoch) OR NOT(NEW.expires_at<=>OLD.expires_at) OR NOT(NEW.retain_until<=>OLD.retain_until) OR NOT(NEW.created_at<=>OLD.created_at) OR OLD.status<>'READY' OR NEW.status<>'CONSUMED' OR NEW.revision<>OLD.revision+1 THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native original export preview cannot be renewed or replaced';
+                END IF;
+              END;

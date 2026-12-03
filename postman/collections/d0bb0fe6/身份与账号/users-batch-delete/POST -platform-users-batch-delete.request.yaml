@@ -1,0 +1,48 @@
+$kind: http-request
+id: f37126d9-850b-5091-bb5b-2b68b65fbf2f
+name: POST /platform/users/batch-delete
+description: |-
+  POST /platform/users/batch-delete
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `commandId`：`java.util.UUID`
+  - `targets`：`List<PlatformUserDeleteTarget>`
+
+  前端调用契约：Body：commandId 是本次操作的 UUID。targets 为待移除列表，每项的 userId 和 expectedRevision 来自同一批列表记录的 userId 和 revision。仅移除平台资格，保留统一账号和租户成员关系。
+
+  使用获准的平台活动作用域。写请求需要同一会话的 CSRF。示例中的账号、角色及修订号为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java:87`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/users/batch-delete"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{$guid}}",
+      "targets": [
+        {
+          "userId": {{platformUserId}},
+          "expectedRevision": "{{platformUserRevision}}"
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("平台用户响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/POST -platform-users-batch-delete.resources/examples
+order: 1000

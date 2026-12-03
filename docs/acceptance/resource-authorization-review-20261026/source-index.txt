@@ -1,0 +1,7 @@
+tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/TinyAuthorizationManager.java:209:        return authorizeResolved(authentication, context, match);
+tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/TinyAuthorizationManager.java:216:    private AuthorizationDecision authorizeResolved(Supplier<? extends Authentication> authentication, RequestAuthorizationContext context, Resolved binding) {
+tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/PbacMenuNavigation.java:77:                if (!satisfied(bindings, states)) continue;
+tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/PbacMenuNavigation.java:123:    private static boolean satisfied(List<Requirement> requirements,
+tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacUiActionNavigation.java:63:                if(!actionChainSelected(id,actionParents,actionMenus,menuParents,selected))continue;
+tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacUiActionNavigation.java:64:                var bindings=requirements.getOrDefault(id,List.of());if(bindings.isEmpty())continue;
+tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacUiActionNavigation.java:91:    static boolean actionChainSelected(long id,Map<Long,Long> actionParents,Map<Long,Long> actionMenus,Map<Long,Long> menuParents,Set<String> selected){

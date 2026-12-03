@@ -1,0 +1,21 @@
+id	username	enabled	builtin	deleted_at	identity_revision
+1481	platform_admin	1	1	NULL	1
+3289	platform_governance_reviewer	1	0	NULL	1
+3296	rbac3_dryrun_user_rv	0	0	2026-10-30 17:38:07.574593	3
+scope_type	token_version	token_not_before	reason
+GLOBAL	3	2026-10-30 17:38:07.575241	NATIVE_GLOBAL_IDENTITY_CHANGED
+PLATFORM	1	1970-01-01 00:00:00.000000	initial
+TENANT	1	1970-01-01 00:00:00.000000	verified_target_initialization
+id	status	left_at
+3715	LEFT	2026-10-30 21:57:42
+remaining_test_roles
+0
+remaining_test_assignments
+0
+remaining_test_sources
+0
+command_id	subject_id	operation_kind	target_user_id	result_revision
+901f96ac-aac2-4b2d-ae70-01b6b8307c35	1481	platform:identity:update	3296	2
+a30a165c-6db1-45ac-b8b7-9de231804871	1481	platform:identity:delete	3296	3
+
+

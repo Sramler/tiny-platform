@@ -1,0 +1,37 @@
+$kind: http-example
+id: bc2d27dc-411a-5593-a514-a1e698e15aa1
+request:
+  url: "{{baseUrl}}/platform/tenants/:tenantId/memberships/:membershipId/remove"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: tenantId
+      value: "3"
+      description: 必填 · Java 类型 String
+    - key: membershipId
+      value: "71"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "expectedRevision": "4"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "membershipId": "71",
+        "userId": "42",
+        "tenantId": "3",
+        "status": "LEFT",
+        "revision": "5"
+      }
+order: 1000

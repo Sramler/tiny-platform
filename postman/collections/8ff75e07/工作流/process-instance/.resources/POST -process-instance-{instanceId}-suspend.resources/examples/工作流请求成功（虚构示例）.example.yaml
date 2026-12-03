@@ -1,0 +1,23 @@
+$kind: http-example
+id: f3a7559d-0872-55f2-ace1-27e14b26ed6c
+request:
+  url: "{{baseUrl}}/process/instance/:instanceId/suspend"
+  method: POST
+  pathVariables:
+    - key: instanceId
+      value: example-instance
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "流程实例已挂起"
+      }
+order: 1000

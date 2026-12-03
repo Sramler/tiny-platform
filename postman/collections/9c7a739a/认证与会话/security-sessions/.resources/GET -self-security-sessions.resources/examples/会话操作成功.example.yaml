@@ -1,0 +1,33 @@
+$kind: http-example
+id: cd144d91-470f-5b54-8ef1-47def3e6754d
+request:
+  url: "{{baseUrl}}/self/security/sessions"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "currentSessionId": "demo-current-session",
+        "content": [
+          {
+            "sessionId": "demo-current-session",
+            "current": true,
+            "authenticationProvider": "LOCAL",
+            "authenticationFactor": "MFA",
+            "createdAt": "2026-12-02T13:30:00",
+            "lastSeenAt": "2026-12-02T13:31:00",
+            "expiresAt": "2026-12-02T14:00:00"
+          }
+        ],
+        "activeScopeType": "PLATFORM"
+      }
+order: 1000

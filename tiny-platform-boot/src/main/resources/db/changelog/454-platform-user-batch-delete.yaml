@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 454-platform-user-batch-delete
+      author: tiny-platform
+      comment: Define platform eligibility removal without granting any account or role new business privileges.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: "SELECT COUNT(*) FROM ui_action WHERE tenant_id IS NULL AND BINARY resource_level=BINARY 'PLATFORM' AND page_path='/platform/users' AND action_key='list' AND presentation_kind='TAB' AND enabled=1"
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              ALTER TABLE platform_user_profile ADD COLUMN revision BIGINT NOT NULL DEFAULT 1;
+              CREATE TABLE pbac_platform_user_delete_receipt (
+                command_id CHAR(36) NOT NULL PRIMARY KEY,
+                subject_id BIGINT NOT NULL,
+                payload_sha256 CHAR(64) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+              );
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:user:delete','删除平台用户资格','platform-user','delete','BUTTON','Remove platform eligibility only; unified account and tenant memberships are retained',TRUE,FALSE,NULL,NOW(),NOW()
+              WHERE NOT EXISTS(SELECT 1 FROM permission WHERE tenant_id IS NULL AND permission_code='platform:user:delete');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','platform.user.batch-delete','批量删除平台用户资格','/platform/users/batch-delete','POST',p.permission_code,p.id,TRUE,NOW(),NOW()
+              FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:user:delete'
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint WHERE tenant_id IS NULL AND uri='/platform/users/batch-delete' AND method='POST');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,a.id,0,0,p.id,FALSE,NOW(),NOW() FROM api_endpoint a JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:user:delete'
+              WHERE a.tenant_id IS NULL AND a.uri='/platform/users/batch-delete' AND a.method='POST'
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement q WHERE q.api_endpoint_id=a.id AND q.permission_id=p.id);
+              INSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,parent_ui_action_id,sort,enabled,presentation_kind,dependency_declared)
+              SELECT NULL,'PLATFORM','platform.user.batch-delete','批量删除','batch-delete','/platform/users',a.parent_menu_id,a.id,90,TRUE,'UI_ACTION',TRUE
+              FROM ui_action a WHERE a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND a.page_path='/platform/users' AND a.action_key='list' AND a.presentation_kind='TAB' AND a.enabled=1
+              AND NOT EXISTS(SELECT 1 FROM ui_action u WHERE u.tenant_id IS NULL AND BINARY u.resource_level=BINARY 'PLATFORM' AND u.page_path='/platform/users' AND u.action_key='batch-delete');
+              INSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,u.id,0,0,p.id,FALSE,NOW(),NOW() FROM ui_action u JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:user:delete'
+              WHERE u.tenant_id IS NULL AND BINARY u.resource_level=BINARY 'PLATFORM' AND u.page_path='/platform/users' AND u.action_key='batch-delete'
+              AND NOT EXISTS(SELECT 1 FROM ui_action_permission_requirement q WHERE q.ui_action_id=u.id AND q.permission_id=p.id);
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)
+              SELECT u.id,a.id FROM ui_action u JOIN api_endpoint a ON a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND a.uri='/platform/users/batch-delete' AND a.method='POST'
+              WHERE u.tenant_id IS NULL AND BINARY u.resource_level=BINARY 'PLATFORM' AND u.page_path='/platform/users' AND u.action_key='batch-delete'
+              AND NOT EXISTS(SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=CAST(version_seq AS CHAR),reason='platform-user-batch-delete',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND tenant_id IS NULL AND scope_type='PLATFORM';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Reconcile explicit grants, removal receipts and retained platform profiles before rollback'

@@ -1,0 +1,24 @@
+{
+  "$kind": "grpc-request",
+  "id": "466edb42-0a9c-5a92-b5bb-d90eb8629e3a",
+  "description": "来源：examples/scheduling-handler/src/main/resources/scheduling-demo/job.proto\n输入：google.protobuf.StringValue · ProtoJSON 字符串\n输出：google.protobuf.StringValue · ProtoJSON 字符串\n可选调度示例，必须先启动示例服务。\n消息是编辑模板，发送前填写实际业务值与清理措施。\n使用已获授权的业务对象。保存的示例使用虚构数据。\nStringValue 包装 JSON 字符串。以本地私有变量提供示例服务密钥。查询未登记的任务时，传输成功但业务状态为 UNKNOWN。",
+  "url": "{{demoGrpcUrl}}",
+  "methodPath": "tiny.demo.Job/Execute",
+  "methodDescriptor": "syntax = \"proto3\";\npackage tiny.demo;\nimport \"google/protobuf/wrappers.proto\";\n// Opt-in demo envelope; production contracts should use typed messages.\nservice Job { rpc Execute(google.protobuf.StringValue) returns (google.protobuf.StringValue); }\n",
+  "message": {
+    "content": "\"{{demoPayload}}\""
+  },
+  "metadata": [],
+  "settings": {
+    "secureConnection": true,
+    "strictSSL": true
+  },
+  "scripts": [
+    {
+      "type": "beforeInvoke",
+      "language": "text/javascript",
+      "code": "if (pm.variables.get('allowGrpcWrites') !== 'true') { throw new Error('Set allowGrpcWrites=true only for an explicitly prepared invocation'); }"
+    }
+  ],
+  "examples": "./.resources/Execute.resources/examples"
+}

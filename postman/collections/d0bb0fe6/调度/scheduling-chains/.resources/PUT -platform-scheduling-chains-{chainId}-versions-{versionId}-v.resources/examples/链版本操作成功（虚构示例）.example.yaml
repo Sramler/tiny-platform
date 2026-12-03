@@ -1,0 +1,41 @@
+$kind: http-example
+id: e05f9b6b-2b3b-55be-ac9f-1e7c176bb0a8
+request:
+  url: "{{baseUrl}}/platform/scheduling/chains/:chainId/versions/:versionId/viewport"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: chainId
+      value: "81"
+      description: 必填 · Java 类型 String
+    - key: versionId
+      value: "85"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000113",
+        "expectedVersionRevision": "5",
+        "expectedViewportRevision": "0",
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "scale": 1
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "versionId": "85",
+        "viewportRevision": "1"
+      }
+order: 1000

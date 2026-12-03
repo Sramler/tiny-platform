@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 526-native-demo-generation-reservation
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE native_demo_usage_generation
+                ADD COLUMN reservation_expires_at DATETIME(6) NULL,
+                ADD COLUMN reservation_source_hash CHAR(64) NULL,
+                ADD COLUMN reservation_release_epoch BIGINT NULL,
+                ADD INDEX idx_native_demo_reservation_expiry(status,reservation_expires_at,id),
+                DROP CHECK ck_native_demo_generation_state,
+                ADD CONSTRAINT ck_native_demo_generation_state CHECK(status IN('PREPARING','PENDING','RUNNING','PUBLISHED','FAILED','EXPIRED','CANCELLED')),
+                ADD CONSTRAINT ck_native_demo_reservation CHECK(
+                  (reservation_expires_at IS NULL AND reservation_source_hash IS NULL AND reservation_release_epoch IS NULL)
+                  OR (reservation_expires_at IS NOT NULL AND reservation_expires_at>created_at AND reservation_source_hash IS NOT NULL AND CHAR_LENGTH(reservation_source_hash)=64 AND reservation_release_epoch IS NOT NULL AND reservation_release_epoch>0));
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_native_demo_reservation_guard BEFORE UPDATE ON native_demo_usage_generation FOR EACH ROW
+              BEGIN
+                IF NOT(OLD.reservation_expires_at<=>NEW.reservation_expires_at)
+                  OR NOT(OLD.reservation_source_hash<=>NEW.reservation_source_hash)
+                  OR NOT(OLD.reservation_release_epoch<=>NEW.reservation_release_epoch) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Generation reservation cannot be extended or rebound';
+                END IF;
+                IF OLD.status='CANCELLED' AND NEW.status<>'CANCELLED' THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Cancelled reservation cannot revive';
+                END IF;
+                IF NEW.status='CANCELLED' AND OLD.status<>'CANCELLED' AND
+                  (OLD.status<>'PREPARING' OR NEW.staged_rows<>0 OR NEW.delegation_id IS NOT NULL OR NEW.lease_token<>0 OR NEW.lease_owner IS NOT NULL) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Only a non-executable reservation can be cancelled';
+                END IF;
+              END
+  - changeSet:
+      id: 526-native-demo-generation-reservation-configuration
+      author: tiny-platform
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.NativeDemoReservationConfigurationMigration

@@ -1,0 +1,35 @@
+$kind: http-example
+id: 65947c52-e86d-56ee-af73-cfc764509b11
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/schedule-publication"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: ruleCode
+      value: SO
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+  body:
+    type: json
+    content: |-
+      {
+        "expectedLockVersion": 0,
+        "publishAt": "2030-01-01T00:00:00Z"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "scheduleId": 42
+      }
+order: 1000

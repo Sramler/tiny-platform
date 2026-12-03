@@ -1,0 +1,10 @@
+scope	checked	unexpected
+platform	1	0
+scope	checked	unexpected
+tenant	1	0
+id	principal_id	role_id	end_time	expired
+4197	1	4075	2026-10-12 13:43:00	1
+4202	1481	4080	2026-10-12 13:43:00	1
+epoch
+17
+

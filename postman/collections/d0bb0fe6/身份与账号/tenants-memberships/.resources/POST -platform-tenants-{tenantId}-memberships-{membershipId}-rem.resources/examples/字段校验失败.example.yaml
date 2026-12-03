@@ -1,0 +1,30 @@
+$kind: http-example
+id: cc6c1eb7-4151-53e7-892f-2d29716e5225
+request:
+  url: "{{baseUrl}}/platform/tenants/:tenantId/memberships/:membershipId/remove"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: tenantId
+      value: "3"
+      description: 必填 · Java 类型 String
+    - key: membershipId
+      value: "71"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_platform_membership_command"
+      }
+order: 2000

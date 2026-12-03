@@ -1,0 +1,28 @@
+$kind: http-example
+id: ef063795-7e8e-5fec-8275-91b3ed4f0c5c
+request:
+  url: "{{baseUrl}}/sys/roles/:roleId/permission-grants"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: roleId
+      value: "7"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "status": 400,
+        "code": "INVALID_GRANT_CONFIGURATION"
+      }
+order: 2000

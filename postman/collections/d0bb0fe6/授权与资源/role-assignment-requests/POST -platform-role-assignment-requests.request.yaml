@@ -1,0 +1,50 @@
+$kind: http-request
+id: 35de6313-7bd2-575e-b920-ab695924cffe
+name: POST /platform/role-assignment-requests
+description: |-
+  POST /platform/role-assignment-requests
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `targetUserId`：`Long`
+  - `roleIds`：`java.util.List<Long>`
+  - `actionType`：`String`
+  - `reason`：`String`
+  - `activationReviewDigest`：`String`
+  - `requestedEndTime`：`String`
+  - `assignmentTargets`：`java.util.List<AssignmentTargetRequest>`
+
+  前端调用契约：Body：targetUserId 从账号搜索结果取得，roleIds 取选中的角色 ID，actionType 为 GRANT 或 REVOKE。reason 可用于说明申请。 GRANT 可传 requestedEndTime，使用带 Z 或偏移、秒精度的绝对时间。REVOKE 须对每个 roleId 提供 assignmentTargets 中的一条确切关系，assignmentId 和 expectedRevision 均为字符串。需要激活审查时传 activationReviewDigest。 返回申请数组。正式提交使用与预检一致的申请内容。
+
+  使用获准的平台活动作用域。POST 需要同一会话的 CSRF。示例 ID、审查意见和修订号为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleAssignmentRequestController.java:55`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/role-assignment-requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "targetUserId": {{approvalTargetUserId}},
+      "roleIds": [{{approvalRoleId}}],
+      "actionType": "GRANT",
+      "reason": "请填写申请原因"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色审批响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/POST -platform-role-assignment-requests.resources/examples
+order: 2000

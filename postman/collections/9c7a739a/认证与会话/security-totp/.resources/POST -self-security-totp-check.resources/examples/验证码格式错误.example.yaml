@@ -1,0 +1,28 @@
+$kind: http-example
+id: cc5ccd03-9134-573c-8a7b-4f339e4548e8
+request:
+  url: "{{baseUrl}}/self/security/totp/check"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "totpCode": "12345"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "error": "验证码格式错误"
+      }
+order: 2000

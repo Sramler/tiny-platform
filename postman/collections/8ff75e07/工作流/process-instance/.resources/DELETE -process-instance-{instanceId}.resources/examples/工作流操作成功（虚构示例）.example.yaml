@@ -1,0 +1,45 @@
+$kind: http-example
+id: 51528217-a035-51e5-b149-eca404205fea
+request:
+  url: "{{baseUrl}}/process/instance/:instanceId"
+  method: DELETE
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: instanceId
+      value: example-instance
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000097",
+        "expectedDefinitionId": "example_process:1:example",
+        "expectedEngineRevision": "4",
+        "expectedRequestRevision": null,
+        "expectedAuthorityStamp": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reason": "演示取消"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000097",
+        "instanceId": "example-instance",
+        "definitionId": "example_process:1:example",
+        "requestId": null,
+        "requestRevision": null,
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "scopeId": "3",
+        "cause": "USER_CANCEL",
+        "businessStatus": null,
+        "completedAt": "2026-12-02T12:01:00Z"
+      }
+order: 1000

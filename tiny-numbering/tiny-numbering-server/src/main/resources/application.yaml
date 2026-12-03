@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: tiny-numbering-server
+  grpc:
+    server:
+      port: ${NUMBERING_GRPC_PORT:9090}
+      ssl:
+        enabled: ${NUMBERING_GRPC_SSL_ENABLED:true}
+        bundle: ${NUMBERING_GRPC_SSL_BUNDLE}
+  datasource:
+    url: ${NUMBERING_DB_URL}
+    username: ${NUMBERING_DB_USERNAME}
+    password: ${NUMBERING_DB_PASSWORD}
+  # The platform composition root owns all migrations in this same authority schema.
+  # The standalone host verifies that schema and active policy at startup, and never runs a partial local master.
+  liquibase:
+    enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${NUMBERING_OAUTH2_ISSUER_URI}
+
+server:
+  port: ${NUMBERING_HTTP_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+tiny:
+  pbac:
+    stored-time-zone: ${NUMBERING_STORED_TIME_ZONE}
+  numbering:
+    authority-schema:
+      owner: ${NUMBERING_AUTHORITY_SCHEMA_OWNER}
+    grpc:
+      enabled: true
+      issuer: ${NUMBERING_OAUTH2_ISSUER_URI}
+
+security:
+  authentication:
+    freshness:
+      authentication: PT30M
+      sensitive-totp: PT5M

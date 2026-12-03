@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 333-retire-idempotent-metrics-alias
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/console/metrics';
+              DELETE FROM api_endpoint WHERE uri='/console/metrics';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore matching artifact and approved snapshot; no legacy metrics alias'

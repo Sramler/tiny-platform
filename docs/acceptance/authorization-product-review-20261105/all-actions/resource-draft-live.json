@@ -1,0 +1,18 @@
+{
+  "testResourceName": "acceptance-unregistered-api-20261105",
+  "request": "POST /sys/api-endpoints",
+  "status": 403,
+  "postCount": 1,
+  "pageStayed": "/system/resource/api-endpoints",
+  "draftRetained": {
+    "title": "验收无部署接口草稿",
+    "name": "acceptance-unregistered-api-20261105",
+    "uri": "/acceptance/unregistered-api-20261105",
+    "method": "GET",
+    "enabled": false
+  },
+  "databaseResidualCount": 0,
+  "screenshot": "output/playwright/all-actions-20261105/resource-create-403-draft-retained.png",
+  "noAutomaticReplay": true,
+  "existingResourcesChanged": false
+}

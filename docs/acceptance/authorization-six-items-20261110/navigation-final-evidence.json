@@ -1,0 +1,54 @@
+{
+  "scope": "Actual existing dev UI, local draft only; no grant save",
+  "sourceSha256": {
+    "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue": "03ec81f232d9cc31628a014b35cae5bcabfcb506422142e5aba51aadff2ffc01",
+    "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue": "69fa76bd2d7d383d20be985bcbb33bbf46d66ce9ed838d3589e456314f4a33fe",
+    "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.test.ts": "625a5f8e2d333656e877d3f6bdee003609690d6d4ebbe17ffe0839946f857592",
+    "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.drafts.test.ts": "c695a85466961bcee0fcaaed79b8fa6fd68dd5b82af34160cbd5273683528b74",
+    "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.test.ts": "3b6475e31e55a9100a1aab01aca71e7645cc300886c8fe807bddc69c5c3bbc32"
+  },
+  "unitTests": {
+    "tests": 39,
+    "files": 3,
+    "result": "passed",
+    "log": "navigation-final-tests.log"
+  },
+  "uiCases": [
+    {
+      "case": "unchanged disabled",
+      "snapshot": ".playwright-cli/page-2026-11-10T11-28-02-294Z.yml",
+      "result": "passed"
+    },
+    {
+      "case": "valid empty BOUNDED permits saving explicit empty ceiling",
+      "snapshot": ".playwright-cli/page-2026-11-10T11-30-16-518Z.yml",
+      "result": "passed"
+    },
+    {
+      "case": "incomplete new row disables save with reason",
+      "snapshot": ".playwright-cli/page-2026-11-10T11-30-33-010Z.yml",
+      "screenshot": "output/playwright/authorization-six-items-20261110/invalid-ceiling-save-disabled.png",
+      "result": "passed"
+    },
+    {
+      "case": "remove invalid row restores save availability",
+      "snapshot": ".playwright-cli/page-2026-11-10T11-31-46-936Z.yml",
+      "result": "passed"
+    },
+    {
+      "case": "close prompts discard; explicit discard closes editor",
+      "snapshots": [
+        ".playwright-cli/page-2026-11-10T11-32-20-995Z.yml",
+        ".playwright-cli/page-2026-11-10T11-32-38-177Z.yml"
+      ],
+      "result": "passed"
+    }
+  ],
+  "protectedTablesUnchanged": true,
+  "notProven": [
+    "actual grant write",
+    "403/409 atomic rollback",
+    "new restricted account lifecycle"
+  ],
+  "durableUiExcerpt": "navigation-ui-proof.txt"
+}

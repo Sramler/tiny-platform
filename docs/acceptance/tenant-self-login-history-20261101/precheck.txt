@@ -1,0 +1,5 @@
+all_login_rows	tenant_self_rows	tenant_other_user_rows	outside_tenant_rows
+1428	334	58	880
+id	exectype
+486-self-login-history-baseline	EXECUTED
+

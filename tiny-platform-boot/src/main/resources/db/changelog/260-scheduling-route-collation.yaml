@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 260-scheduling-route-collation
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE scheduling_worker_node CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+              ALTER TABLE scheduling_route_stat CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

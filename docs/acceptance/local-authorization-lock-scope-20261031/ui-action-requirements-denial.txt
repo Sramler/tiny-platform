@@ -1,0 +1,34 @@
+### Result
+{
+  "path": "/sys/ui-actions/330/requirements",
+  "status": 403,
+  "error": {
+    "detail": "拒绝访问: Current carrier source required",
+    "instance": "/sys/ui-actions/330/requirements",
+    "status": 403,
+    "title": "拒绝访问",
+    "code": 40301,
+    "path": "/sys/ui-actions/330/requirements",
+    "traceId": "206d1c55dd096c7d943a8bedb6ffda00",
+    "requestId": "eb2b81666bb549ff8c299e20d827905a"
+  },
+  "currentSubjectStatus": 200,
+  "currentUiActionPermissions": [
+    "access:ui-action:create",
+    "access:ui-action:delete",
+    "access:ui-action:edit",
+    "access:ui-action:list",
+    "access:ui-action:requirements:change",
+    "access:ui-action:view"
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r=await fetch("/sys/ui-actions/330/requirements",{credentials:"same-origin"}); const error=await r.json(); const u=await fetch("/sys/users/current",{credentials:"same-origin"}); const subject=await u.json(); const matches=new Set(); function scan(v){ if(typeof v==="string" && v.startsWith("access:ui-action:")) matches.add(v); else if(Array.isArray(v)) v.forEach(scan); else if(v && typeof v==="object") Object.values(v).forEach(scan); } scan(subject); return {path:"/sys/ui-actions/330/requirements",status:r.status,error,currentSubjectStatus:u.status,currentUiActionPermissions:[...matches].sort()}; }');
+```
+### Page
+- Page URL: http://localhost:5173/system/resource/ui-actions
+- Page Title: Tiny app
+- Console: 2 errors, 10 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T16-34-12-375Z.log#L545-L571

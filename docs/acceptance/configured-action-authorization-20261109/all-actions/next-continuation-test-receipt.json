@@ -1,0 +1,479 @@
+{
+  "capturedAt": "2026-11-09T20:40:16+08:00",
+  "reviewMode": "Independent read-only verification of existing final Maven log, Surefire XML, current source hashes and retired class absence. No build, database or browser calls during this verification.",
+  "backend": {
+    "uniqueTests": 154,
+    "suiteCount": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "buildSuccess": true,
+    "finishedAt": "2026-11-09T20:34:54+08:00",
+    "log": {
+      "file": "/private/tmp/tiny-authorization-next-tests-final.log",
+      "sha256": "53421554997b0da43741fbba41478542348847e2e5065a93c7645e20006330b1",
+      "modifiedAt": "2026-11-09T20:34:54+08:00"
+    },
+    "suites": [
+      {
+        "name": "com.tiny.platform.accesscontrol.application.pbac.OperationContractsTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.application.pbac.OperationContractsTest.xml",
+          "sha256": "6f78dd3e55412143acc8f2f237134d02b7e6993d806c3b3654ad153baecf1c62",
+          "modifiedAt": "2026-11-09T20:34:11+08:00"
+        },
+        "source": {
+          "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/OperationContractsTest.java",
+          "sha256": "47c2618d577462a1770748e840721532fbaa64b1afac1e2726a79fa5c5cb6119",
+          "modifiedAt": "2026-10-31T21:33:40+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.accesscontrol.domain.navigation.ApiExecutionRequirementContractTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.navigation.ApiExecutionRequirementContractTest.xml",
+          "sha256": "2391737902e8aed57dfd49e5b653fecfab02fac91b35aa6ef4b98386839b146c",
+          "modifiedAt": "2026-11-09T20:34:11+08:00"
+        },
+        "source": {
+          "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/navigation/ApiExecutionRequirementContractTest.java",
+          "sha256": "2ab283309a3c5bd4808e1f74c2a03ccd747588ee6c31166ad5143964fef4eff0",
+          "modifiedAt": "2026-11-09T18:08:15+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.authorization.contracts.AuditEntryChecksTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-identity-access/target/surefire-reports/TEST-com.tiny.platform.authorization.contracts.AuditEntryChecksTest.xml",
+          "sha256": "763ae6e9e79c9390a300cb3862b342f2c5809e46c87b50f75921882ed1655d8d",
+          "modifiedAt": "2026-11-09T20:34:13+08:00"
+        },
+        "source": {
+          "file": "tiny-identity-access/src/test/java/com/tiny/platform/authorization/contracts/AuditEntryChecksTest.java",
+          "sha256": "f3c8906b989c47ec623d842543554ae9db3f074ec8bd20a05b8b8f103c108f3e",
+          "modifiedAt": "2026-11-09T20:22:36+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.JdbcApiExecutionRequirementsTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-access-control-jpa/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.JdbcApiExecutionRequirementsTest.xml",
+          "sha256": "25be6f78350fbbeee07ecb100fa234a15fb47f2679fbf8cefe520428c1df2ed9",
+          "modifiedAt": "2026-11-09T20:34:14+08:00"
+        },
+        "source": {
+          "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/navigation/JdbcApiExecutionRequirementsTest.java",
+          "sha256": "36453cc111f0b9f191b1cff03358dacd0f9a434c8a01f3f3e403ca3fa49e5b5a",
+          "modifiedAt": "2026-11-09T18:49:29+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-access-control-jpa/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationTest.xml",
+          "sha256": "58ee22910fc83b13db8617e40e83630be98c65875fa6fb12a6dee477cafc7f85",
+          "modifiedAt": "2026-11-09T20:34:14+08:00"
+        },
+        "source": {
+          "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/JdbcOperationConfigurationTest.java",
+          "sha256": "3805b9b0555687ee2d8e27ff4bfe5f838d5067019610ce2622a0e462bdf55b3b",
+          "modifiedAt": "2026-11-05T13:46:56+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationPublicationTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-access-control-jpa/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationPublicationTest.xml",
+          "sha256": "5ca77f6944c413fd58dde3099930a0b06fb72f659517e5c2e73da141dfb621fa",
+          "modifiedAt": "2026-11-09T20:34:15+08:00"
+        },
+        "source": {
+          "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/JdbcOperationConfigurationPublicationTest.java",
+          "sha256": "eb07ff19ee9abf88e7e813fb2a99dcf41c7fac3f8d0a041eecd23eddc68680b3",
+          "modifiedAt": "2026-11-09T18:08:15+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierExecutionRequirementsTransactionTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.resource.pbac.CarrierExecutionRequirementsTransactionTest.xml",
+          "sha256": "3f094ea0fce150ae08f1310521b27845071fd52af218322feea24b1d36c96ef0",
+          "modifiedAt": "2026-11-09T20:34:17+08:00"
+        },
+        "source": {
+          "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierExecutionRequirementsTransactionTest.java",
+          "sha256": "30ad716ede47fb59eef4dd64b5b4a27aa6d4522055f87157a80201870df65d7c",
+          "modifiedAt": "2026-11-09T18:24:24+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.audit.pbac.AuditEntryDispatchTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-identity-access-management/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.pbac.AuditEntryDispatchTest.xml",
+          "sha256": "d5603e8b4998bb7472b039f941b4fdef947b0c0577fe70cc0d59e496a55d6435",
+          "modifiedAt": "2026-11-09T20:34:24+08:00"
+        },
+        "source": {
+          "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/audit/pbac/AuditEntryDispatchTest.java",
+          "sha256": "f7289676f602eaa63393c708342d36b7753c0f6a7e85d7afd0fb3f20757629bc",
+          "modifiedAt": "2026-11-09T20:24:31+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.tenantmanagement.infrastructure.spring.RetiredTenantTemplateConfigurationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-tenant-management-spring/target/surefire-reports/TEST-com.tiny.platform.tenantmanagement.infrastructure.spring.RetiredTenantTemplateConfigurationTest.xml",
+          "sha256": "859a2b5d375534324c49ba280fb284ec8698d242d359cebc1e19d0153bba4f4e",
+          "modifiedAt": "2026-11-09T20:34:25+08:00"
+        },
+        "source": {
+          "file": "tiny-tenant-management-spring/src/test/java/com/tiny/platform/tenantmanagement/infrastructure/spring/RetiredTenantTemplateConfigurationTest.java",
+          "sha256": "c4fb58eb0d29b0748cf8fe8b8b82bda44c08c4291ecee82b07f0a8ca89a4d6c3",
+          "modifiedAt": "2026-11-09T20:10:38+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.tenantmanagement.infrastructure.spring.pbac.NativeTenantBaselineExplicitGrantTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-tenant-management-spring/target/surefire-reports/TEST-com.tiny.platform.tenantmanagement.infrastructure.spring.pbac.NativeTenantBaselineExplicitGrantTest.xml",
+          "sha256": "bea747253fbfc4fe508739b414ae9aed1c298f7d6a1851f8b3ce81028a531e82",
+          "modifiedAt": "2026-11-09T20:34:27+08:00"
+        },
+        "source": {
+          "file": "tiny-tenant-management-spring/src/test/java/com/tiny/platform/tenantmanagement/infrastructure/spring/pbac/NativeTenantBaselineExplicitGrantTest.java",
+          "sha256": "28ac9a633b1ee06f3f4acd1a14692270daca885666bf9b56a3672e6b51ccd74c",
+          "modifiedAt": "2026-11-09T20:13:10+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.tenantmanagement.infrastructure.spring.pbac.TenantBaselineTemplateValidatorTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-tenant-management-spring/target/surefire-reports/TEST-com.tiny.platform.tenantmanagement.infrastructure.spring.pbac.TenantBaselineTemplateValidatorTest.xml",
+          "sha256": "327390328618a2023efd612f6874787afefd15b12e8cfd665f10bf6cafae8bc3",
+          "modifiedAt": "2026-11-09T20:34:27+08:00"
+        },
+        "source": {
+          "file": "tiny-tenant-management-spring/src/test/java/com/tiny/platform/tenantmanagement/infrastructure/spring/pbac/TenantBaselineTemplateValidatorTest.java",
+          "sha256": "48853e3b3413511827c8842e6deb5437721137f6d452043e925d34729b404d8a",
+          "modifiedAt": "2026-11-09T20:13:10+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.application.idempotent.pbac.IdempotentExecutionContractTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-idempotent/tiny-idempotent-web/target/surefire-reports/TEST-com.tiny.platform.application.idempotent.pbac.IdempotentExecutionContractTest.xml",
+          "sha256": "05e5d559f4304681e6a7f755aa3524acf5c30627af11ad22200de65d8110e9a4",
+          "modifiedAt": "2026-11-09T20:34:32+08:00"
+        },
+        "source": {
+          "file": "tiny-idempotent/tiny-idempotent-web/src/test/java/com/tiny/platform/application/idempotent/pbac/IdempotentExecutionContractTest.java",
+          "sha256": "8beaaa6478b08264e8dda60bc24f5157521b61741a44bde26ec976889bb68dba",
+          "modifiedAt": "2026-11-09T20:30:23+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.core.dict.pbac.TenantDictionaryReadAuthorizationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-dict/tiny-dict-spring/target/surefire-reports/TEST-com.tiny.platform.core.dict.pbac.TenantDictionaryReadAuthorizationTest.xml",
+          "sha256": "bcc38f3384571bb18ac000ffa4da278a67f71511a978d0bb503aa8fa6cc24121",
+          "modifiedAt": "2026-11-09T20:34:34+08:00"
+        },
+        "source": {
+          "file": "tiny-dict/tiny-dict-spring/src/test/java/com/tiny/platform/core/dict/pbac/TenantDictionaryReadAuthorizationTest.java",
+          "sha256": "780ff8712bea616341104140fd0fcff3e18b6425913fc029a8831cf265b5a4c9",
+          "modifiedAt": "2026-11-05T16:15:41+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.core.dict.pbac.PlatformDictionaryOverrideReadAuthorizationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-dict/tiny-dict-spring/target/surefire-reports/TEST-com.tiny.platform.core.dict.pbac.PlatformDictionaryOverrideReadAuthorizationTest.xml",
+          "sha256": "b06bc9666b792682767cafb678459b99637d9676315d012d33f65a356510c168",
+          "modifiedAt": "2026-11-09T20:34:34+08:00"
+        },
+        "source": {
+          "file": "tiny-dict/tiny-dict-spring/src/test/java/com/tiny/platform/core/dict/pbac/PlatformDictionaryOverrideReadAuthorizationTest.java",
+          "sha256": "cd475f648d50b76af983674725954ed3927df3d940051cc55d7f434c2969080c",
+          "modifiedAt": "2026-11-05T16:15:56+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.core.dict.pbac.PlatformDictionaryReadAuthorizationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-dict/tiny-dict-spring/target/surefire-reports/TEST-com.tiny.platform.core.dict.pbac.PlatformDictionaryReadAuthorizationTest.xml",
+          "sha256": "cce364b14c6ab1ad04cabe976fca5243ec355610541382cb0ba9a0139b86a3c4",
+          "modifiedAt": "2026-11-09T20:34:34+08:00"
+        },
+        "source": {
+          "file": "tiny-dict/tiny-dict-spring/src/test/java/com/tiny/platform/core/dict/pbac/PlatformDictionaryReadAuthorizationTest.java",
+          "sha256": "394c3134fc0712dd1d890301316ed0a9fa264271e7943b3d07d8056c008bb4f5",
+          "modifiedAt": "2026-11-05T16:15:41+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.core.dict.pbac.DictionaryExecutionContractTest",
+        "tests": 43,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-dict/tiny-dict-spring/target/surefire-reports/TEST-com.tiny.platform.core.dict.pbac.DictionaryExecutionContractTest.xml",
+          "sha256": "e84a327fbaff364ee9ad2a197fe9e8935192b5d6086a1f229e440bd85f4958b0",
+          "modifiedAt": "2026-11-09T20:34:34+08:00"
+        },
+        "source": {
+          "file": "tiny-dict/tiny-dict-spring/src/test/java/com/tiny/platform/core/dict/pbac/DictionaryExecutionContractTest.java",
+          "sha256": "889ef44375a7f83cae262e9e7ba8dc8b24ac6487877ebeb1bbb00359af1cafac",
+          "modifiedAt": "2026-11-09T20:29:10+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.boot.OperationContractOwnershipTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.boot.OperationContractOwnershipTest.xml",
+          "sha256": "6b37b8fc17cc5f04ecf035f82f82854d62afd9d7b42c18caf8fc6d5e58f7b1bc",
+          "modifiedAt": "2026-11-09T20:34:48+08:00"
+        },
+        "source": {
+          "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/OperationContractOwnershipTest.java",
+          "sha256": "b55d3e6fe7e813006e7435dc32b84c3be0c3d38691e69c3d9e7a537402e8a182",
+          "modifiedAt": "2026-11-09T20:22:36+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.boot.pbac.ApiExecutionContractReadOnlyMySqlIT",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.boot.pbac.ApiExecutionContractReadOnlyMySqlIT.xml",
+          "sha256": "8335bf2667c04840ffd4dbe4f0d7df1c6406df19d91884d324f1a042fdc43e0d",
+          "modifiedAt": "2026-11-09T20:34:52+08:00"
+        },
+        "source": {
+          "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/ApiExecutionContractReadOnlyMySqlIT.java",
+          "sha256": "2558b5b2f5130a79b1dfc373b543cae1738302f626b1e14c30c0cb125d047f65",
+          "modifiedAt": "2026-11-09T20:33:17+08:00"
+        }
+      },
+      {
+        "name": "com.tiny.platform.application.controller.resource.ApiExecutionRequirementsErrorMvcTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": {
+          "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.application.controller.resource.ApiExecutionRequirementsErrorMvcTest.xml",
+          "sha256": "65d3fbc2a79f7db30ee654036551176aad181066e445f6e512ad134df926fb31",
+          "modifiedAt": "2026-11-09T20:34:54+08:00"
+        },
+        "source": {
+          "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/resource/ApiExecutionRequirementsErrorMvcTest.java",
+          "sha256": "a4902e634c8ab9c66ccbe38725eedf4e40b5122cf0407fdaa39d114b830cadc6",
+          "modifiedAt": "2026-11-09T18:52:52+08:00"
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java",
+      "sha256": "4402fa9005fc4b679ba9e17a2e9ad5658513726f9fb4cde6d27b1abda03930b7",
+      "modifiedAt": "2026-11-09T20:11:54+08:00"
+    },
+    {
+      "file": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java",
+      "sha256": "4f23928b9af9efdd369ade9ff20542ab3d799c66a6789ec9b1bc8a25673236e7",
+      "modifiedAt": "2026-11-09T20:26:05+08:00"
+    },
+    {
+      "file": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java",
+      "sha256": "9fcdf0d9d21cd34ab2b1beb994ba35f0a2d03a8d7660629af1a03fe6a790a1f2",
+      "modifiedAt": "2026-11-09T20:22:36+08:00"
+    },
+    {
+      "file": "tiny-tenant-management-spring/src/main/java/com/tiny/platform/tenantmanagement/infrastructure/spring/configuration/RetiredTenantTemplateConfiguration.java",
+      "sha256": "df8a6f2f19400cc22d972244f36fc8ba3a97c0f4389c50372b3a727c0750c41d",
+      "modifiedAt": "2026-11-09T20:10:38+08:00"
+    },
+    {
+      "file": "tiny-tenant-management-spring/src/main/java/com/tiny/platform/tenantmanagement/infrastructure/spring/pbac/NativeTenantBaseline.java",
+      "sha256": "3426ccfb0978e0d6fd086517f5437538818fc1f02567be89846e9fc128c393a3",
+      "modifiedAt": "2026-10-31T21:36:19+08:00"
+    },
+    {
+      "file": "tiny-tenant-management-spring/src/main/java/com/tiny/platform/tenantmanagement/infrastructure/spring/pbac/TenantBaselineTemplateValidator.java",
+      "sha256": "065ec0454676656f433b80bc5a4fa26c135a0e1d63ddebf36de33daac27476ae",
+      "modifiedAt": "2026-11-05T13:44:01+08:00"
+    },
+    {
+      "file": "tiny-tenant-management-spring/src/main/java/com/tiny/platform/tenantmanagement/infrastructure/spring/pbac/JdbcTenantBaselineInstantiation.java",
+      "sha256": "6f3d3164f33161101cf778624ac4fbea3286b2ab4a9922fa58d5589111caaa61",
+      "modifiedAt": "2026-11-05T13:44:01+08:00"
+    },
+    {
+      "file": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/ExecutionContract.java",
+      "sha256": "9915f5ea77ea583abb26aa75d560470a94d3cf6a6fa573f4805699b3605d8f39",
+      "modifiedAt": "2026-11-09T18:13:52+08:00"
+    },
+    {
+      "file": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/OperationContracts.java",
+      "sha256": "4653e6695fa7ae2da28ee20e2d01218a2ace60aaa20cc9493cc2cd5ff3298f42",
+      "modifiedAt": "2026-11-09T17:58:16+08:00"
+    },
+    {
+      "file": "tiny-access-control-jpa/src/main/java/com/tiny/platform/accesscontrol/infrastructure/jpa/navigation/JdbcApiExecutionRequirements.java",
+      "sha256": "57d81466ce583e78589c619ecaf29cbb9caefc6359f9a6a2f5e2a8db1c947a31",
+      "modifiedAt": "2026-11-09T18:48:26+08:00"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/ApiExecutionContractReadOnlyMySqlIT.java",
+      "sha256": "2558b5b2f5130a79b1dfc373b543cae1738302f626b1e14c30c0cb125d047f65",
+      "modifiedAt": "2026-11-09T20:33:17+08:00"
+    },
+    {
+      "file": "tiny-tenant-management/pom.xml",
+      "sha256": "2a9d336d8e297a909775d3ed70174fbb6b8238f7e66117404a6b919253959fa3",
+      "modifiedAt": "2026-11-09T20:10:00+08:00"
+    },
+    {
+      "file": "tiny-tenant-management-spring/pom.xml",
+      "sha256": "9129ccf2878f0e69609f145509cae21f2ad3ac4d9f7241b3781be2d1fe2e840d",
+      "modifiedAt": "2026-11-09T20:10:00+08:00"
+    },
+    {
+      "file": "tiny-access-control/pom.xml",
+      "sha256": "3d1ee3ef41427796bb1eb1438e2be252c5fe126ec77923d1ffeb19774fc21feb",
+      "modifiedAt": "2026-11-09T20:10:00+08:00"
+    },
+    {
+      "file": "tiny-access-control-jpa/pom.xml",
+      "sha256": "f02619280ff2d24b8654abb6e236092a8f6688387042d3fe18dc36289296fcf4",
+      "modifiedAt": "2026-11-09T20:10:00+08:00"
+    },
+    {
+      "file": "tiny-access-control-spring/pom.xml",
+      "sha256": "b10498202cba832f54eaa0b0c8d833862a3ed922f6de34406145a365565d29a2",
+      "modifiedAt": "2026-11-09T20:10:00+08:00"
+    },
+    {
+      "file": "scripts/platform/verify-tenant-template-retirement.sh",
+      "sha256": "6a8d67d0f6d0e09fcd4976a3a9ac981520b5cc34aa68219f07ab67a5621e13d6",
+      "modifiedAt": "2026-11-09T20:11:55+08:00"
+    }
+  ],
+  "retirement": {
+    "manifest": {
+      "file": "scripts/platform/retired-tenant-template-types.txt",
+      "sha256": "c1f1f0dc3e4709202352ffdf408766fe316b1cdaba0b2ee3eefd6b3a6b7e5d92",
+      "modifiedAt": "2026-11-09T20:10:00+08:00"
+    },
+    "productionTypes": 31,
+    "historicalTestTypes": 4,
+    "allManifestSourcesAbsent": true,
+    "compiledNestedAndTopLevelClassesAbsent": true,
+    "dddAndSourceGateLog": {
+      "file": "/private/tmp/tiny-template-retirement-ddd-final.log",
+      "sha256": "11d8f678a5f9e046c18d8b09716bf1c6721bdc37b26ff14ad9cf3f9ca9294806",
+      "modifiedAt": "2026-11-09T20:37:22+08:00"
+    }
+  },
+  "readOnlyProbe": {
+    "report": {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/entry-contract-after.json",
+      "sha256": "964d18b661e16a899f4a33a615f4639d0612f2e68e2954bce9130ffceb5a645c",
+      "modifiedAt": "2026-11-09T20:34:52+08:00"
+    },
+    "mode": "read-only; rollback",
+    "configurationFingerprint": "5:81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886",
+    "installedPoints": 523,
+    "reviewedPoints": 123,
+    "enabledEndpointRows": 1607,
+    "classificationCounts": {
+      "AUTHENTICATION_PROTOCOL": 2,
+      "REVIEWED": 404,
+      "TEMPLATE_NOT_RUNTIME": 20,
+      "UNREVIEWED": 1181
+    },
+    "invalidCount": 0,
+    "initialProbe": {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/entry-contract-initial-probe.json",
+      "sha256": "9fbf1760201d76d0f0821e9c1c545ee95aff4709ed56bb2b58fca23b1cba6bce",
+      "modifiedAt": "2026-11-09T20:27:05+08:00"
+    },
+    "initial22Findings": "20 tenant-null TENANT templates were incorrectly treated as PLATFORM runtime carriers; 2 authentication protocols do not use business execution contracts. Final probe classifies both explicitly using resource_level and the real DefaultSecurityConfig classifier. No runtime endpoint is silently skipped."
+  },
+  "priorAttemptBoundary": "Initial lambda name-shadowing compile failure was fixed in the test probe. Earlier preliminary probe/classification output is preserved; only this final successful log and matching XML are acceptance evidence.",
+  "boundaries": [
+    "154 is the total of this final targeted run, not 154 new tests and not the full repository suite; do not add it to previous overlapping continuation totals.",
+    "API declaration consistency is not evidence of successful user flows, runtime authorization, target-data scope, concurrent revocation or external worker exit.",
+    "1181 enabled API carrier rows remain explicitly UNREVIEWED; 123 reviewed execution points do not imply all 523 installed points are reviewed.",
+    "Native template tests use recording JDBC and real transaction callbacks; they are not live tenant creation or MySQL concurrency acceptance.",
+    "This receipt contains no new live business mutations or grants. Scheduling 916/920 remain undisposed; previous receipt files remain historical."
+  ]
+}

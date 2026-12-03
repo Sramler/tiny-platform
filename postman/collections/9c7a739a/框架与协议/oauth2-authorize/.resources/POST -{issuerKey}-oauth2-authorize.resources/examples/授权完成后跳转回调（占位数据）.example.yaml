@@ -1,0 +1,24 @@
+$kind: http-example
+id: d7c4012f-6c4d-5fa9-a9c2-ce1f97c0e298
+request:
+  url: "{{baseUrl}}/:issuerKey/oauth2/authorize"
+  method: POST
+  pathVariables:
+    - key: issuerKey
+      value: "{{issuerKey}}"
+      description: 必填
+  body:
+    type: urlencoded
+    content:
+      client_id: "{{clientId}}"
+      state: "{{oauthConsentState}}"
+      scope: openid
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/callback?code=example-code&state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

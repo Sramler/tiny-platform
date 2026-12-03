@@ -1,0 +1,21 @@
+{
+  "actorId": 1481,
+  "scope": "PLATFORM",
+  "roleId": 1040,
+  "action": "unsaved draft only",
+  "steps": [
+    "打开展示与业务授权的数据权限页签",
+    "选择编辑示例数据，取消套餐档位修改的本地勾选",
+    "切换到查看示例数据，再回编辑示例数据，修改草稿仍保留",
+    "关闭并明确选择放弃更改，授权弹窗已关闭"
+  ],
+  "retainedSnapshot": ".playwright-cli/page-2026-11-10T10-56-41-978Z.yml",
+  "discardedSnapshot": ".playwright-cli/page-2026-11-10T11-01-15-768Z.yml",
+  "screenshot": "output/playwright/authorization-six-items-20261110/field-draft-retained.png",
+  "protectedFingerprintsEqual": true,
+  "saved": false,
+  "limitations": [
+    "未验收真实授权保存/403/409回滚",
+    "示例列表为空，未证明受限非空字段投影"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-10-31T08:47:40.353Z",
+  "results": [
+    {
+      "path": "/sys/menus?limit=20&offset=0",
+      "status": 200,
+      "count": 5,
+      "durationMs": 156
+    },
+    {
+      "path": "/sys/ui-actions?paged=true&limit=20&offset=0",
+      "status": 200,
+      "count": 20,
+      "total": "196",
+      "durationMs": 147
+    },
+    {
+      "path": "/sys/api-endpoints?paged=true&limit=20&offset=0",
+      "status": 200,
+      "count": 20,
+      "total": "280",
+      "durationMs": 284
+    },
+    {
+      "path": "/sys/api-endpoints/11",
+      "status": 200,
+      "count": 0,
+      "durationMs": 147,
+      "restoredTitle": "查询权限主数据列表"
+    }
+  ]
+}

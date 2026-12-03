@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-11-10T13:45:26.347393+00:00",
+  "kind": "independent-view-component-evidence",
+  "changes": [
+    "Preserve unresolved write drafts in memory while independently reading current detail through the existing read API.",
+    "Allow hiding and restoring a pending draft without clearing its actor/scope-bound command ID or enabling a new write.",
+    "Separate result-query busy state from actual-write busy state; reject stale detail, result and save callbacks after an intent or authorization-context change."
+  ],
+  "sourceSha256": {
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue": "037590118aafed8ab6fd98cd9791414c197f87efa977634fff543fbf6b79182b",
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts": "4b5e2228f305cc59d89f88dd5f2a97ba390c159c7f4c795811e43c238e7bf9d1"
+  },
+  "tests": {
+    "command": "npm run test:unit -- packages/export-ui/src/pages/export/testData.test.ts --reporter=default --reporter=json --outputFile=../docs/acceptance/authorization-six-items-20261110/independent-view-component-tests.json",
+    "exitCode": 0,
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "pending": 0,
+    "startTime": 1794318252291
+  },
+  "typecheck": {
+    "command": "npm run type-check",
+    "exitCode": 0
+  },
+  "artifactSha256": {
+    "independent-view-component-tests.log": "bce616013f6ea720f01389997a8842b02fb850c2960b17d922cd650e64649c25",
+    "independent-view-component-tests.json": "dfd60163b986306a79254eec840b9bdbbd309237e09b44125dc06151caf1a783",
+    "independent-view-typecheck.log": "9ea758371e34b325d7b827ca19e882dc6f68c20fa697f5ea8ef1e2a4c33d7304"
+  },
+  "environment": {
+    "node": "v22.19.0",
+    "npm": "10.9.3"
+  },
+  "boundaries": [
+    "Component tests use page control events and API mocks; no real browser, HTTP, DB, account, source or permission operation was performed.",
+    "A successful independent read is tested after result-query 403 and while result GET remains in flight; ordinary detail-read 403 retains its existing global routing behavior.",
+    "In-memory drafts are discarded on identity/scope/authorization-context changes; the existing pending-command storage protocol is unchanged.",
+    "This incremental report does not replace or add together the earlier 163-test report."
+  ]
+}

@@ -1,0 +1,24 @@
+$kind: http-example
+id: 2fce0877-0bce-508a-97b2-71a1d6e0b6b6
+request:
+  url: "{{baseUrl}}/platform/users"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userId": 42,
+        "displayName": "演示账号",
+        "status": "ACTIVE"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

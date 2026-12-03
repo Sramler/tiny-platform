@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: tiny-platform}
+  template:
+    metadata:
+      labels: {app: tiny-platform, access: mysql}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: tiny-platform-app:__VERSION__
+          imagePullPolicy: Never
+          command: ['sh', '-ec']
+          args:
+            - 'DB_PASSWORD=$(cat /run/db/app-password); export DB_PASSWORD; exec java -XX:MaxRAMPercentage=65 -jar /app/app.jar'
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          env:
+            - {name: SPRING_PROFILES_ACTIVE, value: 'prod,all-in-one'}
+            - {name: SERVER_PORT, value: '9443'}
+            # Native parser is required by prod; no proxy is trusted in direct TLS mode.
+            - {name: SERVER_REQUEST_HEADER_FORWARDED_STRATEGY, value: web-server}
+            - {name: SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES, value: '(?!)'}
+            - {name: SERVER_TOMCAT_REMOTEIP_TRUSTED_PROXIES, value: '(?!)'}
+            - {name: SERVER_SSL_CERTIFICATE, value: /run/tls/tls.crt}
+            - {name: SERVER_SSL_CERTIFICATE_PRIVATE_KEY, value: /run/tls/tls.key}
+            - {name: SPRING_DATASOURCE_URL, value: 'jdbc:mysql://mysql:3306/tiny_platform?sslMode=DISABLED&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai'}
+            - {name: SPRING_DATASOURCE_USERNAME, value: tiny}
+            - {name: AUTHENTICATION_JWT_PUBLIC_KEY_PATH, value: /run/keys/public.pem}
+            - {name: AUTHENTICATION_JWT_PRIVATE_KEY_PATH, value: /run/keys/private.pem}
+            - {name: LOGGING_FILE_PATH, value: /var/log/tiny-platform}
+            - {name: TINY_SESSION_STORE_TYPE, value: jdbc}
+            - {name: SERVER_TOMCAT_THREADS_MAX, value: '40'}
+            - {name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE, value: '10'}
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {cpu: '2', memory: 2Gi}
+          startupProbe:
+            exec:
+              command: ['bash', '-ec', 'exec 3<>/dev/tcp/127.0.0.1/9443']
+            periodSeconds: 5
+            failureThreshold: 120
+          readinessProbe:
+            exec:
+              command: ['bash', '-ec', 'exec 3<>/dev/tcp/127.0.0.1/9443']
+            periodSeconds: 10
+          volumeMounts:
+            - {name: app-tmp, mountPath: /tmp}
+            - {name: app-logs, mountPath: /var/log/tiny-platform}
+            - {name: keys, mountPath: /run/keys, readOnly: true}
+            - {name: tls, mountPath: /run/tls, readOnly: true}
+            - {name: db, mountPath: /run/db, readOnly: true}
+          ports:
+            - {name: https, containerPort: 9443}
+      volumes:
+        - name: db
+          secret:
+            secretName: mysql-auth
+            defaultMode: 0440
+            items:
+              - {key: app-password, path: app-password}
+        - {name: app-tmp, emptyDir: {}}
+        - {name: app-logs, emptyDir: {}}
+        - name: keys
+          secret: {secretName: tiny-platform-keys, defaultMode: 0440}
+        - name: tls
+          secret: {secretName: tiny-platform-tls, defaultMode: 0440}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  selector: {app: tiny-platform}
+  ports:
+    - {name: https, port: 443, targetPort: https}

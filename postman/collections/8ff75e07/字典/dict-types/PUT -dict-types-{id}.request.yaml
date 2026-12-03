@@ -1,0 +1,43 @@
+$kind: http-request
+id: bbff387e-37f0-5b3c-b7d6-744451d3fe85
+name: PUT /dict/types/{id}
+description: |-
+  使用具备相应权限的租户会话和同一会话的 CSRF 请求头。
+
+  路径 id 取要修改的资源 ID。dictCode、dictName、enabled 和 sortOrder 必填。dictCode 最长 64 字符，由大写字母、数字及下划线组成，首字符不能为数字。dictName 最长 128 字符。enabled 为布尔值，sortOrder 为 0–9999 的整数。description 可选，最长 255 字符。categoryId 可选，取实际分类的正整数 ID。 成功返回 204，无响应体。
+
+  示例仅使用虚构值。调用前替换为实际且有权操作的记录。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/DictController.java:79`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/dict/types/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+body:
+  type: json
+  content: |-
+    {
+      "dictCode": "{{dictCode}}",
+      "dictName": "{{dictName}}",
+      "description": "{{description}}",
+      "categoryId": 0,
+      "enabled": false,
+      "sortOrder": 0
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('字典操作成功且无响应体', () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/PUT -dict-types-{id}.resources/examples
+order: 9000

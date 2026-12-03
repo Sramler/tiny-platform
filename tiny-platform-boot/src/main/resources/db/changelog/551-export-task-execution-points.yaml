@@ -1,0 +1,53 @@
+databaseChangeLog:
+  - changeSet:
+      id: 551-export-task-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE menu_api_dependency d
+              JOIN menu m ON m.id=d.menu_id AND m.enabled AND m.path='/export/task'
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled AND a.method='GET'
+                AND a.tenant_id <=> m.tenant_id AND BINARY a.resource_level=BINARY m.resource_level
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method AND BINARY b.route_template=BINARY a.uri AND BINARY b.scope=BINARY m.resource_level
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE m.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND ((m.resource_level='PLATFORM' AND a.uri='/platform/export/tasks' AND e.execution_point='platform.export.task.list')
+                  OR (m.resource_level='TENANT' AND a.uri='/sys/export/tasks' AND e.execution_point='tenant.export.task.list'));
+
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled AND u.page_path='/export/task'
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled AND a.method='GET'
+                AND a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method AND BINARY b.route_template=BINARY REPLACE(a.uri,'{taskId}','{task}')
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND ((u.action_key='export-task-view' AND BINARY b.scope=BINARY u.resource_level
+                  AND ((u.resource_level='PLATFORM' AND a.uri='/platform/export/tasks/{taskId}' AND e.execution_point='platform.export.task.read')
+                    OR (u.resource_level='TENANT' AND a.uri='/sys/export/tasks/{taskId}' AND e.execution_point='tenant.export.task.read')))
+                  OR (u.action_key='export-task-download' AND a.uri='/export/task/{taskId}/download'
+                    AND b.scope='PLATFORM_OR_TENANT' AND e.execution_point IN ('export.native.platform.download','export.native.tenant.download')));
+
+              UPDATE menu m SET m.dependency_revision=m.dependency_revision+1,m.updated_at=NOW()
+              WHERE m.enabled AND m.path='/export/task' AND EXISTS (
+                SELECT 1 FROM menu_api_dependency d WHERE d.menu_id=m.id
+                  AND d.execution_point IN ('platform.export.task.list','tenant.export.task.list'));
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.page_path='/export/task' AND u.action_key IN ('export-task-view','export-task-download')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point IN ('platform.export.task.read','tenant.export.task.read','export.native.platform.download','export.native.tenant.download'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='EXPORT_TASK_EXECUTION_POINTS_551',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM menu m JOIN menu_api_dependency d ON d.menu_id=m.id
+                WHERE m.enabled AND m.path='/export/task' AND BINARY m.resource_level=BINARY v.scope_type AND m.tenant_id <=> v.tenant_id
+                  AND d.execution_point IN ('platform.export.task.list','tenant.export.task.list'));

@@ -1,0 +1,174 @@
+{
+  "rpcs": [
+    {
+      "methodPath": "tiny.demo.Job/Execute",
+      "requestId": "466edb42-0a9c-5a92-b5bb-d90eb8629e3a",
+      "source": "examples/scheduling-handler/src/main/resources/scheduling-demo/job.proto",
+      "sourceDigest": "e2d123998264b41ad4537de81bb678f3a427099b394756e7c96fd60aa1f3bb4b",
+      "input": "google.protobuf.StringValue",
+      "output": "google.protobuf.StringValue",
+      "status": "optional-demo",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/GenerateAndBind",
+      "requestId": "1e0e4ff2-8587-51b7-b3ab-9beb8a39ec38",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "GenerateAndBindRequest",
+      "output": "DocumentNumberResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/RegisterManualAndBind",
+      "requestId": "b340ed29-0f8a-552a-9ec7-9d194ca850b6",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "RegisterManualAndBindRequest",
+      "output": "DocumentNumberResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/Reserve",
+      "requestId": "9afbf580-dc02-5791-ba2c-093f82965437",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "ReserveRequest",
+      "output": "DocumentNumberResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/Bind",
+      "requestId": "bb8e432f-f1bb-5683-bb15-9f1e1709c586",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "BindRequest",
+      "output": "DocumentNumberResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/Release",
+      "requestId": "b03fdfee-b8a5-522b-bc43-4a71699199ea",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "ReleaseRequest",
+      "output": "google.protobuf.Empty",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/VoidNumber",
+      "requestId": "da3ff1a4-7547-50bb-a0c8-4b16352e103a",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "VoidNumberRequest",
+      "output": "google.protobuf.Empty",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/Replace",
+      "requestId": "d1c4a710-eec2-58ea-946c-ff14256ec870",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "ReplaceRequest",
+      "output": "DocumentNumberResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/RegisterExternalNumber",
+      "requestId": "9a9d1649-c03e-5d5b-a8b9-5d011f476aaa",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "RegisterExternalNumberRequest",
+      "output": "ExternalNumberResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/LinkBusinessNumber",
+      "requestId": "f1d79c03-0c6e-53f5-b9b9-c69162b7d0ea",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "LinkBusinessNumberRequest",
+      "output": "BusinessNumberRelationResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/ListExternalNumbers",
+      "requestId": "6487a2c6-4320-51d9-b647-5fc9256428a4",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "AggregateReferenceRequest",
+      "output": "ExternalNumberListResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/ListBusinessRelations",
+      "requestId": "ab3f3e62-aaad-531c-ad2b-5ae476af7043",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "AggregateReferenceRequest",
+      "output": "BusinessNumberRelationListResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/PostRegulatoryNumber",
+      "requestId": "06d225de-3ee8-5780-82eb-786175a5925e",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "PostRegulatoryNumberRequest",
+      "output": "RegulatoryLedgerEntryResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/RequestRegulatoryAction",
+      "requestId": "9503264e-9855-57ba-af46-9dca3db7438f",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "RequestRegulatoryActionRequest",
+      "output": "RegulatoryGovernanceResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/ApproveRegulatoryAction",
+      "requestId": "5b76ca18-c60f-50aa-b2c2-e02fb5d734d3",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "ApproveRegulatoryActionRequest",
+      "output": "RegulatoryGovernanceResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/RejectRegulatoryAction",
+      "requestId": "47100a3b-894a-5def-a513-df75a678723a",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "RejectRegulatoryActionRequest",
+      "output": "RegulatoryGovernanceResponse",
+      "status": "conditional-service",
+      "successExample": true
+    },
+    {
+      "methodPath": "tiny.numbering.v1.NumberingService/ListRegulatoryEntries",
+      "requestId": "0bb6ad08-c206-565b-a566-afa25b7425e3",
+      "source": "tiny-numbering/tiny-numbering-grpc-contract/src/main/proto/tiny/numbering/v1/numbering.proto",
+      "sourceDigest": "630ee1ba64e12671795d0f41d756f793b5fc1e870ebe29fb1213f2a9b51b2249",
+      "input": "ListRegulatoryEntriesRequest",
+      "output": "RegulatoryLedgerEntryListResponse",
+      "status": "conditional-service",
+      "successExample": true
+    }
+  ]
+}

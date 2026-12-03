@@ -1,0 +1,34 @@
+$kind: http-example
+id: 5606b1cb-4fd1-5657-a0ed-f1415e88a914
+request:
+  url: "{{baseUrl}}/sys/export/tasks/:taskId"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: taskId
+      value: 00000000-0000-4000-8000-000000000047
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "00000000-0000-4000-8000-000000000047",
+        "taskId": "00000000-0000-4000-8000-000000000047",
+        "recordedRequester": "demo-user",
+        "status": "PENDING",
+        "progress": 0,
+        "totalRows": "0",
+        "processedRows": "0",
+        "sheetCount": 1,
+        "createdAt": "2026-12-02T13:00:00",
+        "updatedAt": "2026-12-02T13:00:00",
+        "tenantId": "3"
+      }
+order: 1000

@@ -1,0 +1,12 @@
+runtime	logging_config	round	flow	concurrency	successful_checks	failed_checks	requests	iterations	req_per_sec	http_p50_ms	http_p95_ms
+original_dev_IDEA	old	a	/csrf	4	32	0	32	32	1.973	1571.777	3965.903
+original_dev_IDEA	old	b	/csrf	4	32	0	32	32	1.69	2286.665	2991.521
+updated_dev_file	new	a	/csrf	4	32	0	32	32	900.065	3.435	5.967
+updated_dev_file	new	b	/csrf	4	32	0	32	32	1170.446	3.01	3.837
+controlled_current_build_file	before	a	/csrf	4	32	0	32	32	414.406	8.741	12.705
+controlled_current_build_file	before	b	/csrf	4	32	0	32	32	410.262	9.62	10.398
+controlled_current_build_file	before	c	/csrf	4	32	0	32	32	435.096	8.686	10.631
+controlled_current_build_file	after	a	/csrf	4	32	0	32	32	517.23	6.668	11.01
+controlled_current_build_file	after	b	/csrf	4	32	0	32	32	582.485	4.963	8.223
+controlled_current_build_file	after	c	/csrf	4	32	0	32	32	684.229	5.313	6.311
+updated_dev_file	new	a	guest_identity_401_then_csrf_200	4	64	0	64	32	1032.658	2.17	18.715

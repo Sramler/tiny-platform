@@ -1,0 +1,51 @@
+$kind: http-request
+id: 99c1e80a-e938-5ef8-81c6-ca34b1b2936f
+name: GET /process/deployments
+description: |2-
+   查询部署列表（分页 + 按租户过滤）
+
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `name`（String · 可选）。
+
+  查询参数 `source`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  调用契约：Query name、source 可省略，page 从 0 开始，size 默认 20。使用当前租户作用域，响应 content[].id 用于部署操作。
+
+  使用同源会话。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:65`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/deployments?page=0&size=20"
+method: GET
+queryParams:
+  - key: name
+    value: "{{name}}"
+    disabled: true
+    description: String · 可选
+  - key: source
+    value: "{{source}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -process-deployments.resources/examples
+order: 1000

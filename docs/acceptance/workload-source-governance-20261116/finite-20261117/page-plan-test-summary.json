@@ -1,0 +1,85 @@
+{
+  "buildSuccess": true,
+  "classes": 19,
+  "tests": 90,
+  "failures": 0,
+  "errors": 0,
+  "results": [
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.pbac.RoleApprovalDeadlineTest",
+      "tests": 4
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeDemoUsageHttpAuthorizationTest",
+      "tests": 9
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationPublicationFieldTest",
+      "tests": 11
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoCommandJsonTest",
+      "tests": 1
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoSourceRejectionTest",
+      "tests": 2
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoMissingRowTest",
+      "tests": 1
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoDelegatedDeadlineTest",
+      "tests": 3
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoPageLockTest",
+      "tests": 3
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageAuthorityVerificationTest",
+      "tests": 2
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoPreparedExpiryTest",
+      "tests": 3
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageFieldProjectionTest",
+      "tests": 4
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoTechnicalBoundaryTest",
+      "tests": 4
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultStoreTest",
+      "tests": 6
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest",
+      "tests": 9
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoPrepareEnvelopeContractTest",
+      "tests": 4
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest",
+      "tests": 9
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.web.NativeDemoSourceControllerContractTest",
+      "tests": 1
+    },
+    {
+      "class": "com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest",
+      "tests": 6
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoEntryDispatchTest",
+      "tests": 8
+    }
+  ]
+}

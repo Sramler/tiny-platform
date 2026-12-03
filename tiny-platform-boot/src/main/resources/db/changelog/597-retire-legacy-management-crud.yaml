@@ -1,0 +1,66 @@
+databaseChangeLog:
+  - changeSet:
+      id: 597-retire-legacy-management-crud
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - sql:
+            sql: |
+              -- The normalized menu requirements already enforce access:role:list.
+              UPDATE menu m LEFT JOIN permission old ON old.id=m.required_permission_id
+              SET m.permission=NULL,m.required_permission_id=NULL
+              WHERE m.path='/system/role' AND BINARY m.permission=BINARY 'system:role:list'
+                AND (m.required_permission_id IS NULL OR
+                     (old.enabled=FALSE AND old.permission_code='system:role:list'))
+                AND EXISTS (
+                    SELECT 1 FROM menu_permission_requirement r JOIN permission q ON q.id=r.permission_id
+                    WHERE r.menu_id=m.id AND r.tenant_id <=> m.tenant_id AND r.negated=FALSE
+                      AND q.normalized_tenant_id=COALESCE(m.tenant_id,0)
+                      AND q.enabled=TRUE AND q.permission_code='access:role:list'
+                )
+                AND EXISTS (
+                    SELECT 1 FROM pbac_policy_head h JOIN pbac_policy_release s ON s.epoch=h.epoch
+                    WHERE h.id=1 AND LOCATE('system:role:list',s.document)=0
+                      AND LOCATE('requiredPermissionId',s.document)=0
+                );
+
+              -- This endpoint uses the Session control protocol, not a user edit action.
+              UPDATE api_endpoint e
+              SET e.permission=NULL
+              WHERE e.name='current-user-active-scope-post' AND e.method='POST'
+                AND e.uri='/sys/users/current/active-scope' AND BINARY e.permission=BINARY 'system:user:edit'
+                AND e.required_permission_id IS NULL
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id)
+                AND NOT EXISTS (SELECT 1 FROM menu_api_dependency d WHERE d.api_endpoint_id=e.id)
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.api_endpoint_id=e.id)
+                AND NOT EXISTS (
+                    SELECT 1 FROM api_resource_binding b
+                    WHERE b.http_method=e.method AND REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=e.uri_shape
+                );
+
+              DELETE p FROM permission p
+              WHERE p.enabled=FALSE AND p.permission_code IN (
+                  'system:menu:list','system:menu:create','system:menu:edit','system:menu:delete','system:menu:batch-delete',
+                  'system:role:list','system:role:create','system:role:edit','system:role:delete','system:role:batch-delete',
+                  'system:user:create','system:user:edit','system:user:delete','system:user:batch-delete','platform:user:edit'
+              )
+                AND NOT EXISTS (SELECT 1 FROM role_permission r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM standalone_role_action s WHERE s.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM menu m WHERE m.required_permission_id=p.id OR BINARY m.permission=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM ui_action a WHERE a.required_permission_id=p.id OR BINARY a.permission=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.required_permission_id=p.id OR BINARY e.permission=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM menu_permission_requirement r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM ui_action_permission_requirement r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM menu_api_dependency d WHERE BINARY d.business_action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE BINARY d.business_action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM operation_definition o WHERE BINARY o.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM account_baseline_rule b WHERE BINARY b.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM operation_verification_policy v WHERE BINARY v.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM pbac_workload_source_grant w WHERE BINARY w.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM pbac_source_authorization a WHERE BINARY a.action=BINARY p.permission_code)
+                AND EXISTS (
+                    SELECT 1 FROM pbac_policy_head h JOIN pbac_policy_release s ON s.epoch=h.epoch
+                    WHERE h.id=1 AND LOCATE(p.permission_code,s.document)=0
+                );

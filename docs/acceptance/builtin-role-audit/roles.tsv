@@ -1,0 +1,27 @@
+role_id	scope	tenant_id	code	name	description	permission_count	matched_sources	unmatched_sources	navigation_count	assignment_count	approval_mode
+5	TENANT	1	ROLE_SYSTEM_ADMIN	管理员	拥有较高权限的角色，可管理用户、角色、菜单等核心模块。可为租户或组织设置。	42	42	0	15	0	NONE
+6	TENANT	1	ROLE_TENANT_USER	租户管理员  	各租户独立管理员，管理自己租户的用户与资源  	0	0	0	4	0	NONE
+16	TENANT	1	ROLE_OPERATOR	运营人员  	负责日常业务操作、审批流程等，权限较小。  	0	0	0	4	0	NONE
+17	TENANT	1	ROLE_USER_MANAGER	用户管理员  	管理用户账号、角色授权等，但无系统配置权限。  	0	0	0	4	0	NONE
+18	TENANT	1	ROLE_VIEWER	只读用户     	只能查看数据，不能修改；适合审计、观测等。  	0	0	0	4	0	NONE
+19	TENANT	1	ROLE_GUEST	访客  	新注册用户默认角色，可访问部分公共资源。  	0	0	0	4	0	NONE
+21	TENANT	1	ROLE_TENANT_ADMIN	租户管理员	租户管理员，负责本租户内用户、角色、组织、资源与业务配置管理	156	156	0	46	2	NONE
+23	TENANT	1	ROLE_DEVELOPER	开发者    	开发/调试/工具访问角色	0	0	0	4	0	NONE
+25	TENANT	1	ROLE_USER	普通用户	普通用户角色，拥有基本权限	0	0	0	4	2	NONE
+683	TENANT	3	ROLE_TENANT_ADMIN	租户管理员 (tenant-3)	租户管理员，负责本租户内用户、角色、组织、资源与业务配置管理	82	82	0	6	2	NONE
+1040	PLATFORM		ROLE_SUPER_ADMIN	超级管理员 · ROLE_SUPER_ADMIN	拥有系统全部权限，一般仅平台方拥有。不可删除、可隐藏菜单。  	190	182	8	78	4	ONE_STEP
+1050	PLATFORM		ROLE_PLATFORM_ADMIN	平台管理员	平台控制面管理员，负责租户治理、平台模板治理、平台模块治理与平台级配置维护	176	168	8	47	5	ONE_STEP
+1378	PLATFORM		ROLE_PLATFORM_AUDITOR	平台审计员	平台级只读审计角色，负责认证、授权、安全与治理审计查看，不承担写入治理职责	0	0	0	4	0	NONE
+1382	TENANT	3	ROLE_VIEWER	只读用户      (tenant-3)	只能查看数据，不能修改；适合审计、观测等。  	0	0	0	4	0	NONE
+1383	TENANT	3	ROLE_DEVELOPER	开发者     (tenant-3)	开发/调试/工具访问角色	0	0	0	4	0	NONE
+1384	TENANT	3	ROLE_USER	普通用户 (tenant-3)	普通用户角色，拥有基本权限	0	0	0	4	0	NONE
+1385	TENANT	3	ROLE_USER_MANAGER	用户管理员   (tenant-3)	管理用户账号、角色授权等，但无系统配置权限。  	0	0	0	4	0	NONE
+1386	TENANT	3	ROLE_GUEST	访客   (tenant-3)	新注册用户默认角色，可访问部分公共资源。  	0	0	0	4	0	NONE
+1387	TENANT	3	ROLE_OPERATOR	运营人员   (tenant-3)	负责日常业务操作、审批流程等，权限较小。  	0	0	0	4	0	NONE
+1396	PLATFORM		ROLE_TENANT_ADMIN	租户管理员 · ROLE_TENANT_ADMIN	租户管理员，负责本租户内用户、角色、组织、资源与业务配置管理	117	117	0	23	0	NONE
+1397	TENANT	7	ROLE_TENANT_ADMIN	租户管理员 (bench-1m2)	租户管理员，负责本租户内用户、角色、组织、资源与业务配置管理	41	0	41	4	0	NONE
+2018	PLATFORM		ROLE_PLATFORM_PRODUCT	平台产品负责人	负责平台租户生命周期、模板与连接器的产品侧审核	4	0	4	4	0	NONE
+2019	PLATFORM		ROLE_PLATFORM_OPS	平台运营负责人	负责平台开通、变更、发布与运行结果复核	1	0	1	4	0	NONE
+2020	PLATFORM		ROLE_PLATFORM_SECURITY	平台安全负责人	负责权限、角色、凭据与高风险变更安全审核	3	0	3	4	0	NONE
+4089	PLATFORM		SELF_ACCOUNT_1481_BASELINE	账号1481本人自服务基线	仅本人资料、密码状态读取及账号TOTP管理；账号及平台资格有效时生效	6	6	0	4	1	NONE
+4091	PLATFORM		ROLE_PLATFORM_GOVERNANCE_REVIEWER	平台治理审批员	独立审核平台角色授权；实际审批范围由显式授权来源与当前PBAC策略限定，要求本人近期TOTP，不得自批或审批本人受益申请。	12	12	0	6	1	ONE_STEP

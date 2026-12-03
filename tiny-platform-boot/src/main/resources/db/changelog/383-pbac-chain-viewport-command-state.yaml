@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 383-pbac-chain-viewport-command-state
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE scheduling_chain_viewport_command (
+                owner_key BIGINT NOT NULL, actor_id BIGINT NOT NULL,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                request_digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                chain_id BIGINT NOT NULL, version_id BIGINT NOT NULL,
+                before_id BIGINT NULL, before_viewport JSON NULL, before_revision BIGINT NULL,
+                after_id BIGINT NULL, after_viewport JSON NULL, result_revision BIGINT NULL,
+                version_revision BIGINT NULL, policy_epoch BIGINT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                PRIMARY KEY(owner_key,actor_id,command_id),
+                CONSTRAINT ck_chain_viewport_command_owner CHECK(owner_key>=0 AND actor_id>0)
+              );

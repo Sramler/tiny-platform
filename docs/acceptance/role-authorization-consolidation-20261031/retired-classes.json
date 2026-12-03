@@ -1,0 +1,13 @@
+{
+  "removed": [
+    "NavigationGrantAuthenticationCondition.java",
+    "UserRolePbacConfiguration.java",
+    "PlatformRoleApprovalPbacConfiguration.java",
+    "GrantConditionPbacConfiguration.java",
+    "WorkflowAccessOperationsConfiguration.java",
+    "RoleMemberPbacConfiguration.java",
+    "RoleReadPbacConfiguration.java"
+  ],
+  "remainingClassCount": 22,
+  "approvalManualDirectoryCount": 0
+}

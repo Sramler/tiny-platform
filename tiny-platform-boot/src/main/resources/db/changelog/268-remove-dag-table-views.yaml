@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 268-remove-dag-table-views
+      author: codex
+      comment: Remove legacy table-name compatibility; chain tables are the only storage entry points.
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              DROP VIEW IF EXISTS scheduling_dag, scheduling_dag_version, scheduling_dag_task, scheduling_dag_edge, scheduling_dag_run;

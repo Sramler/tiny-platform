@@ -1,0 +1,11 @@
+{
+  "ApiResourceDeclarations.java": "233072762b38a43ae405832e9d768621b50b9d47c03fd87df4cb898b765bed8e",
+  "CarrierConflictExceptionHandler.java": "1cba276145c9ef674643f196f4804cebc0f9636db1eb304178ee840b7ea0b4eb",
+  "CoreApiResourceDeclarations.java": "3106bd850034b1e08be81d22be66a8c909ee5863a489d24244a28b68492062fd",
+  "HttpResourceAttributes.java": "b81510ead7bf2320c2f00c477c361542b0a733d785221cf6dee0bd7a36917df2",
+  "PbacAuthorizationExceptionHandler.java": "9c85a76305db6c32d1ebdbf4bb0d1e4aa2aa2440541ec83b0382844a4c792c90",
+  "PbacHttpBindingCatalog.java": "422d66ce0874583f77e22617990bfda84602d44a63293591b1024399abd3e1b6",
+  "PolicyPublicationExceptionHandler.java": "e0f31978fc2bfdbf7eac8f078aa605ac7183c423a2a5db5e1182630d8d652007",
+  "RequestCredentialAuthorizationManager.java": "92bc01f531ac692856f7336e40eb2f0e5e7214d570d85c383a31730a6c6caf1f",
+  "ScopeAdmissionAuthorizationManager.java": "ca61510e7cc8ecc28b8aeed54f76bdbb4d6d17a49dd9f67aedca9ae3ae264624"
+}

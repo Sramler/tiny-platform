@@ -1,0 +1,38 @@
+{
+  "edges": 863,
+  "owners": 441,
+  "classificationStatus": {
+    "CONFIRMED": 859,
+    "OBSOLETE_HTTP_DEPENDENCY": 4
+  },
+  "purpose": {
+    "REFRESH": 100,
+    "EXECUTE": 470,
+    "AUXILIARY_READ": 174,
+    "REFERENCE_QUERY": 71,
+    "VALIDATION": 44,
+    "LEGACY": 4
+  },
+  "authorizationRelation": {
+    "INDEPENDENT_ACTION": 295,
+    "CURRENT_ACTION": 568
+  },
+  "managedOptional": 2,
+  "declarations": {
+    "scripts/platform/resource-api-dependencies-support.json": 16,
+    "scripts/platform/resource-api-dependencies-core.json": 135,
+    "scripts/platform/resource-api-dependencies-modules.json": 25,
+    "tiny-platform-boot/src/main/resources/db/changelog/499-tenant-membership-presentation.yaml": 35,
+    "scripts/platform/resource-api-dependencies-presentation.json": 643,
+    "tiny-platform-boot/src/main/resources/db/changelog/502-existing-optional-gesture-dependencies.yaml": 1,
+    "tiny-platform-boot/src/main/resources/db/changelog/503-tenant-detail-gestures.yaml": 2,
+    "tiny-platform-boot/src/main/resources/db/changelog/504-tenant-execution-control-gestures.yaml": 6
+  },
+  "scopeCounts": {
+    "PLATFORM": 361,
+    "TENANT": 502
+  },
+  "currentWithNonMandatoryAction": 0,
+  "staticEvidenceOnly": true,
+  "liveMutationPerformed": false
+}

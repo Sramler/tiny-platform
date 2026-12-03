@@ -1,0 +1,42 @@
+$kind: http-request
+id: b1c0dbcf-99d9-50c0-bc04-7d9614a7f07e
+name: GET /sys/numbering/numbers/sequence-states
+description: |-
+  GET /sys/numbering/numbers/sequence-states
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `ruleCode`（String · 可选）。
+
+  查询参数 `limit`（int · 可选，默认 50）。
+
+  查询参数 `afterId`（long · 可选，默认 0）。
+
+  此请求模板未配置请求体。
+
+  ruleCode 可省略。limit 取 1–200，默认 50。afterId 默认为 0，下一页使用上一页最后一条记录的 ID。 使用具备相应编号读取权限的会话。保存的示例展示成功且没有匹配记录的情况。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingOperationController.java:41`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/numbers/sequence-states?limit=50&afterId=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    disabled: true
+    description: String · 可选
+  - key: limit
+    value: "50"
+    description: int · 可选，默认 50
+  - key: afterId
+    value: "0"
+    description: long · 可选，默认 0
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号查询返回 JSON 数组', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-numbers-sequence-states.resources/examples
+order: 4000

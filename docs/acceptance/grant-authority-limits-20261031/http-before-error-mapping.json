@@ -1,0 +1,366 @@
+{
+  "before": {
+    "status": 200,
+    "body": {
+      "roleId": "1040",
+      "permissionId": "21722",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}}]}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-row"
+    }
+  },
+  "rejected": {
+    "status": 500,
+    "body": {
+      "detail": "Only independent grant authority can configure ceilings",
+      "instance": "/sys/roles/1040/permission-grants/21722",
+      "status": 500,
+      "title": "服务器内部错误",
+      "code": 50001,
+      "path": "/sys/roles/1040/permission-grants/21722",
+      "traceId": "78e0e9d40a22757be8d2a36ef57b8c22",
+      "requestId": "617f8f0cf69840d5a46726d9c22d3067"
+    }
+  },
+  "after": {
+    "status": 200,
+    "body": {
+      "roleId": "1040",
+      "permissionId": "21722",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}}]}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-row"
+    }
+  },
+  "govBefore": {
+    "status": 200,
+    "body": {
+      "roleId": "1040",
+      "permissionId": "21340",
+      "revision": "1",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"constant\",\"value\":true}]}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "delegatedWorkflowFamily",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "currentConditionSha256",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedConditionSha256",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedUnrestricted",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "roleId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "grantLimitsDocument": "{\"mode\":\"UNRESTRICTED\",\"limits\":[]}",
+      "resourceType": "permission-grant-condition"
+    }
+  },
+  "govAfter": {
+    "status": 200,
+    "body": {
+      "roleId": "1040",
+      "permissionId": "21340",
+      "revision": "1",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"constant\",\"value\":true}]}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "delegatedWorkflowFamily",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "currentConditionSha256",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedConditionSha256",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedUnrestricted",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "roleId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "grantLimitsDocument": "{\"mode\":\"UNRESTRICTED\",\"limits\":[]}",
+      "resourceType": "permission-grant-condition"
+    }
+  },
+  "unchanged": true
+}

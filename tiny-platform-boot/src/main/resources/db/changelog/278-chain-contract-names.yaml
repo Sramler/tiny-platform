@@ -1,0 +1,472 @@
+databaseChangeLog:
+  - changeSet:
+      id: 278-chain-remove-generated
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_chain_version
+            columnName: active_dag_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version DROP INDEX uk_scheduling_dag_version_active_dag, DROP COLUMN active_dag_id;
+  - changeSet:
+      id: 278-chain-scheduling_chain_edge-dag_version_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_chain_edge
+            columnName: dag_version_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_edge RENAME COLUMN dag_version_id TO chain_version_id;
+  - changeSet:
+      id: 278-chain-scheduling_chain_node-dag_version_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_chain_node
+            columnName: dag_version_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_node RENAME COLUMN dag_version_id TO chain_version_id;
+  - changeSet:
+      id: 278-chain-scheduling_chain_run-dag_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_chain_run
+            columnName: dag_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME COLUMN dag_id TO chain_id;
+  - changeSet:
+      id: 278-chain-scheduling_chain_run-dag_version_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_chain_run
+            columnName: dag_version_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME COLUMN dag_version_id TO chain_version_id;
+  - changeSet:
+      id: 278-chain-scheduling_chain_version-dag_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_chain_version
+            columnName: dag_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version RENAME COLUMN dag_id TO chain_id;
+  - changeSet:
+      id: 278-chain-scheduling_chain_viewport-dag_version_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_chain_viewport
+            columnName: dag_version_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_viewport RENAME COLUMN dag_version_id TO chain_version_id;
+  - changeSet:
+      id: 278-chain-scheduling_task_history-dag_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_task_history
+            columnName: dag_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_history RENAME COLUMN dag_id TO chain_id;
+  - changeSet:
+      id: 278-chain-scheduling_task_history-dag_run_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_task_history
+            columnName: dag_run_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_history RENAME COLUMN dag_run_id TO chain_run_id;
+  - changeSet:
+      id: 278-chain-instance-check-drop
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: '1'
+            sql: SELECT COUNT(*) FROM information_schema.CHECK_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() AND CONSTRAINT_NAME='ck_instance_node_kind' AND CHECK_CLAUSE LIKE '%dag_run_id%'
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_instance DROP CHECK ck_instance_node_kind;
+  - changeSet:
+      id: 278-chain-scheduling_task_instance-dag_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_task_instance
+            columnName: dag_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_instance RENAME COLUMN dag_id TO chain_id;
+  - changeSet:
+      id: 278-chain-scheduling_task_instance-dag_run_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_task_instance
+            columnName: dag_run_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_instance RENAME COLUMN dag_run_id TO chain_run_id;
+  - changeSet:
+      id: 278-chain-scheduling_task_instance-dag_version_id
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: scheduling_task_instance
+            columnName: dag_version_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_instance RENAME COLUMN dag_version_id TO chain_version_id;
+  - changeSet:
+      id: 278-chain-restore-generated
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: scheduling_chain_version
+                columnName: active_chain_id
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version ADD COLUMN active_chain_id BIGINT GENERATED ALWAYS AS (CASE WHEN status = 'ACTIVE' THEN chain_id ELSE NULL END) STORED, ADD UNIQUE INDEX uk_scheduling_chain_version_active_chain (active_chain_id);
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_created_at
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain
+            indexName: idx_scheduling_dag_created_at
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain RENAME INDEX idx_scheduling_dag_created_at TO idx_scheduling_chain_created_at;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_enabled
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain
+            indexName: idx_scheduling_dag_enabled
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain RENAME INDEX idx_scheduling_dag_enabled TO idx_scheduling_chain_enabled;
+  - changeSet:
+      id: 278-chain-uk_scheduling_dag_runtime_code
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain
+            indexName: uk_scheduling_dag_runtime_code
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain RENAME INDEX uk_scheduling_dag_runtime_code TO uk_scheduling_chain_runtime_code;
+  - changeSet:
+      id: 278-chain-uk_scheduling_dag_tenant_code
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain
+            indexName: uk_scheduling_dag_tenant_code
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain RENAME INDEX uk_scheduling_dag_tenant_code TO uk_scheduling_chain_tenant_code;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_edge_from
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_edge
+            indexName: idx_scheduling_dag_edge_from
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_edge RENAME INDEX idx_scheduling_dag_edge_from TO idx_scheduling_chain_edge_from;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_edge_tenant_version_from_to
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_edge
+            indexName: idx_scheduling_dag_edge_tenant_version_from_to
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_edge RENAME INDEX idx_scheduling_dag_edge_tenant_version_from_to TO idx_scheduling_chain_edge_tenant_version_from_to;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_edge_to
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_edge
+            indexName: idx_scheduling_dag_edge_to
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_edge RENAME INDEX idx_scheduling_dag_edge_to TO idx_scheduling_chain_edge_to;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_edge_version
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_edge
+            indexName: idx_scheduling_dag_edge_version
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_edge RENAME INDEX idx_scheduling_dag_edge_version TO idx_scheduling_chain_edge_version;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_edge_version_from_to
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_edge
+            indexName: idx_scheduling_dag_edge_version_from_to
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_edge RENAME INDEX idx_scheduling_dag_edge_version_from_to TO idx_scheduling_chain_edge_version_from_to;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_task_dag_version
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_node
+            indexName: idx_scheduling_dag_task_dag_version
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_node RENAME INDEX idx_scheduling_dag_task_dag_version TO idx_scheduling_chain_task_chain_version;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_task_task
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_node
+            indexName: idx_scheduling_dag_task_task
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_node RENAME INDEX idx_scheduling_dag_task_task TO idx_scheduling_chain_task_task;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_task_tenant_version_node
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_node
+            indexName: idx_scheduling_dag_task_tenant_version_node
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_node RENAME INDEX idx_scheduling_dag_task_tenant_version_node TO idx_scheduling_chain_task_tenant_version_node;
+  - changeSet:
+      id: 278-chain-uk_scheduling_dag_task_version_node
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_node
+            indexName: uk_scheduling_dag_task_version_node
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_node RENAME INDEX uk_scheduling_dag_task_version_node TO uk_scheduling_chain_task_version_node;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_run_created_at
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_run
+            indexName: idx_scheduling_dag_run_created_at
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME INDEX idx_scheduling_dag_run_created_at TO idx_scheduling_chain_run_created_at;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_run_dag
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_run
+            indexName: idx_scheduling_dag_run_dag
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME INDEX idx_scheduling_dag_run_dag TO idx_scheduling_chain_run_chain;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_run_dag_status
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_run
+            indexName: idx_scheduling_dag_run_dag_status
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME INDEX idx_scheduling_dag_run_dag_status TO idx_scheduling_chain_run_chain_status;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_run_status
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_run
+            indexName: idx_scheduling_dag_run_status
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME INDEX idx_scheduling_dag_run_status TO idx_scheduling_chain_run_status;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_run_tenant_dag_status_created
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_run
+            indexName: idx_scheduling_dag_run_tenant_dag_status_created
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME INDEX idx_scheduling_dag_run_tenant_dag_status_created TO idx_scheduling_chain_run_tenant_chain_status_created;
+  - changeSet:
+      id: 278-chain-uk_scheduling_dag_run_run_no
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_run
+            indexName: uk_scheduling_dag_run_run_no
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_run RENAME INDEX uk_scheduling_dag_run_run_no TO uk_scheduling_chain_run_run_no;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_version_dag
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_version
+            indexName: idx_scheduling_dag_version_dag
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version RENAME INDEX idx_scheduling_dag_version_dag TO idx_scheduling_chain_version_chain;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_version_dag_status
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_version
+            indexName: idx_scheduling_dag_version_dag_status
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version RENAME INDEX idx_scheduling_dag_version_dag_status TO idx_scheduling_chain_version_chain_status;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_version_status
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_version
+            indexName: idx_scheduling_dag_version_status
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version RENAME INDEX idx_scheduling_dag_version_status TO idx_scheduling_chain_version_status;
+  - changeSet:
+      id: 278-chain-idx_scheduling_dag_version_tenant_dag
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_version
+            indexName: idx_scheduling_dag_version_tenant_dag
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version RENAME INDEX idx_scheduling_dag_version_tenant_dag TO idx_scheduling_chain_version_tenant_chain;
+  - changeSet:
+      id: 278-chain-uk_scheduling_dag_version_dag_version
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_chain_version
+            indexName: uk_scheduling_dag_version_dag_version
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_chain_version RENAME INDEX uk_scheduling_dag_version_dag_version TO uk_scheduling_chain_version_chain_version;
+  - changeSet:
+      id: 278-chain-idx_scheduling_task_history_dagrun
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_task_history
+            indexName: idx_scheduling_task_history_dagrun
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_history RENAME INDEX idx_scheduling_task_history_dagrun TO idx_scheduling_task_history_chainrun;
+  - changeSet:
+      id: 278-chain-idx_scheduling_task_history_tenant_dagrun_created
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_task_history
+            indexName: idx_scheduling_task_history_tenant_dagrun_created
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_history RENAME INDEX idx_scheduling_task_history_tenant_dagrun_created TO idx_scheduling_task_history_tenant_chainrun_created;
+  - changeSet:
+      id: 278-chain-idx_scheduling_task_instance_dag_run
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - indexExists:
+            tableName: scheduling_task_instance
+            indexName: idx_scheduling_task_instance_dag_run
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_instance RENAME INDEX idx_scheduling_task_instance_dag_run TO idx_scheduling_task_instance_chain_run;
+  - changeSet:
+      id: 278-chain-instance-check-restore
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: '0'
+            sql: SELECT COUNT(*) FROM information_schema.CHECK_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() AND CONSTRAINT_NAME='ck_instance_node_kind'
+      changes:
+        - sql:
+            sql: ALTER TABLE scheduling_task_instance ADD CONSTRAINT ck_instance_node_kind CHECK ((node_type='TASK' AND task_id IS NOT NULL) OR (node_type IN ('SUBCHAIN','GATEWAY','JOIN') AND task_id IS NULL AND chain_run_id IS NOT NULL));
+  - changeSet:
+      id: 278-chain-api-template
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              UPDATE api_endpoint SET uri=REPLACE(REPLACE(REPLACE(uri,'{dagId}','{chainId}'),'{dagRunId}','{chainRunId}'),'{dagVersionId}','{chainVersionId}') WHERE uri LIKE '/scheduling/chain%';
+              UPDATE api_endpoint SET enabled=FALSE WHERE uri='/scheduling/dag' OR uri LIKE '/scheduling/dag/%';

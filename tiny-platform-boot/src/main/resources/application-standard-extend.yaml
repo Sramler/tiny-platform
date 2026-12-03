@@ -1,0 +1,17 @@
+# 标准版扩展：共用业务库、JDBC Session 与密钥；不启用 clone-paused。
+server:
+  shutdown: graceful
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  # 迁移必须先以独立受控流程完成，不让每个应用副本自动执行 DDL。
+  liquibase:
+    enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

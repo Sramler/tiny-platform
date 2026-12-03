@@ -1,0 +1,25 @@
+$kind: http-request
+id: 6874e07f-04ba-5c37-bc27-21944b883edb
+name: GET /demo/export-usage/generate/{jobId}
+description: |-
+  使用有权限的同源会话。路径 jobId 必填，填写生成提交返回的 generation.jobId，格式为小写 UUID。无查询参数。
+
+  无请求体。成功返回 200。status 可为 PENDING、RUNNING、PUBLISHED、FAILED、EXPIRED；expectedRows 与 stagedRows 分别是预计和已暂存行数。authorityUntil 为授权截止时间。dispatchState 和 cleanupState 描述分发与清理阶段，相关修订号以字符串返回。retryEligible 为 true 时可尝试重试。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:63`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/generate/:jobId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: jobId
+    value: "{{demoGenerationJobId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('生成任务响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.jobId).to.eql(pm.variables.replaceIn('{{demoGenerationJobId}}')); pm.expect(body.revision).to.be.a('string'); pm.expect(body.retryEligible).to.be.a('boolean'); });
+    language: text/javascript
+examples: ./.resources/GET -demo-export-usage-generate-{jobId}.resources/examples
+order: 5000

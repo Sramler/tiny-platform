@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 491-platform-numbering-version-selection
+      author: tiny-platform
+      dbms: mysql
+      comment: Record the current rule's version selection for version-targeted platform commands.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM api_endpoint WHERE resource_level='PLATFORM' AND tenant_id IS NULL AND enabled=TRUE
+                AND method='GET' AND uri='/sys/numbering/rules/{ruleCode}/versions'
+        - sqlCheck:
+            expectedResult: "5"
+            sql: |
+              SELECT COUNT(DISTINCT action_key) FROM ui_action WHERE resource_level='PLATFORM' AND tenant_id IS NULL
+                AND enabled=TRUE AND page_path='/system/numbering'
+                AND action_key IN ('numbering-rule-retire','numbering-rule-delete','numbering-rule-publish','numbering-rule-preview','numbering-rule-update')
+      changes:
+        - sql:
+            sql: |
+              CREATE TEMPORARY TABLE numbering_version_inputs_491 (owner_id BIGINT PRIMARY KEY, api_id BIGINT NOT NULL);
+              INSERT INTO numbering_version_inputs_491(owner_id,api_id)
+              SELECT u.id,a.id FROM ui_action u JOIN api_endpoint a ON a.resource_level=u.resource_level AND a.tenant_id IS NULL
+                AND a.enabled=TRUE AND a.method='GET' AND a.uri='/sys/numbering/rules/{ruleCode}/versions'
+              WHERE u.resource_level='PLATFORM' AND u.tenant_id IS NULL AND u.enabled=TRUE AND u.page_path='/system/numbering'
+                AND u.action_key IN ('numbering-rule-retire','numbering-rule-delete','numbering-rule-publish','numbering-rule-preview','numbering-rule-update')
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id) SELECT owner_id,api_id FROM numbering_version_inputs_491;
+              UPDATE ui_action u JOIN numbering_version_inputs_491 n ON n.owner_id=u.id SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW();
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='NUMBERING_VERSION_SELECTION_491',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND EXISTS(SELECT 1 FROM numbering_version_inputs_491);
+              DROP TEMPORARY TABLE numbering_version_inputs_491;

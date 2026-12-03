@@ -1,0 +1,21 @@
+{
+  "unchanged": true,
+  "tables": {
+    "role_permission": {
+      "count": 930,
+      "sha256": "d2e54ae7113046ef8a67d386f488b2dcad32bc6cf18184a2e6e6255438dd066f"
+    },
+    "role_assignment": {
+      "count": 43,
+      "sha256": "9e47638da83bbb9dd5480ac9a29898f46de479c9646c4b3f2465ade044eda234"
+    },
+    "role_navigation_grant": {
+      "count": 385,
+      "sha256": "7a7e84ec92dd62f563c2c2fb55fe30bcd490ec29218e8cba186ec95710bad833"
+    },
+    "pbac_grant_condition": {
+      "count": 930,
+      "sha256": "09cc00b1c2b3f174f84363e44d2aecc03cfba6b26132e947c1937aa84dbacd81"
+    }
+  }
+}

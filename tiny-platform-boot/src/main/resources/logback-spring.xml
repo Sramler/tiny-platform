@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- JVM 属性和环境变量可覆盖 Spring 中的应用名与日志目录。 -->
+    <springProperty scope="context" name="LOG_PATH_SPRING" source="logging.file.path" defaultValue="logs"/>
+    <property name="LOG_PATH" value="${LOG_PATH:-${LOG_PATH_SPRING:-logs}}"/>
+    <springProperty scope="context" name="APP_NAME_SPRING" source="spring.application.name" defaultValue="tiny-platform"/>
+    <property name="APP_NAME" value="${APP_NAME:-${APP_NAME_SPRING:-tiny-platform}}"/>
+
+    <springProperty scope="context" name="ASYNC_QUEUE_SIZE" source="tiny.logging.async.queue-size" defaultValue="512"/>
+    <springProperty scope="context" name="ASYNC_DISCARD_THRESHOLD" source="tiny.logging.async.discard-threshold" defaultValue="0"/>
+
+    <springProfile name="prod">
+        <include resource="logback-structured-appenders.xml"/>
+    </springProfile>
+
+    <springProfile name="!prod">
+        <!-- ==================== 全量日志文件 ==================== -->
+        <!-- 所有级别的日志统一输出 -->
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>${LOG_PATH}/${APP_NAME}.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_PATH}/${APP_NAME}.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+                <maxHistory>30</maxHistory>
+                <maxFileSize>200MB</maxFileSize>
+                <totalSizeCap>10GB</totalSizeCap>
+            </rollingPolicy>
+            <encoder>
+                <!-- 业务日志文件：logger 不截断，便于精确检索 -->
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger traceId=%X{traceId} spanId=%X{spanId} correlationId=%X{correlationId} requestId=%X{requestId} activeTenantId=%X{activeTenantId} userId=%X{userId} ip=%X{clientIp} - %msg%n</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+
+        <!-- ==================== 错误日志单独输出 ==================== -->
+        <!-- 企业级规范：ERROR/WARN 级别日志单独文件，便于快速定位问题 -->
+        <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>${LOG_PATH}/${APP_NAME}-error.log</file>
+            <!-- 只记录 ERROR 和 WARN 级别 -->
+            <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+                <level>WARN</level>
+            </filter>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_PATH}/${APP_NAME}-error.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+                <maxHistory>90</maxHistory>
+                <maxFileSize>200MB</maxFileSize>
+                <totalSizeCap>20GB</totalSizeCap>
+            </rollingPolicy>
+            <encoder>
+                <!-- 错误日志文件：同样使用完整 logger 名称 -->
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger traceId=%X{traceId} spanId=%X{spanId} correlationId=%X{correlationId} requestId=%X{requestId} activeTenantId=%X{activeTenantId} userId=%X{userId} ip=%X{clientIp} - %msg%n%ex</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+
+        <!-- ==================== 审计日志单独输出 ==================== -->
+        <!-- 企业级规范：安全审计日志单独存储，满足合规要求 -->
+        <appender name="AUDIT_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>${LOG_PATH}/${APP_NAME}-audit.log</file>
+            <!-- 只记录审计相关的 logger -->
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_PATH}/${APP_NAME}-audit.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+                <maxHistory>365</maxHistory>
+                <maxFileSize>200MB</maxFileSize>
+                <totalSizeCap>50GB</totalSizeCap>
+            </rollingPolicy>
+            <encoder>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} traceId=%X{traceId} spanId=%X{spanId} correlationId=%X{correlationId} requestId=%X{requestId} activeTenantId=%X{activeTenantId} userId=%X{userId} ip=%X{clientIp} - %msg%n</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+    </springProfile>
+
+    <!-- 日志级别由 application.yaml 管理。dev 使用同步文件和带调用位置的控制台。 -->
+    <springProfile name="dev &amp; !prod">
+        <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{50}.%M:%L traceId=%X{traceId} spanId=%X{spanId} correlationId=%X{correlationId} requestId=%X{requestId} activeTenantId=%X{activeTenantId} userId=%X{userId} ip=%X{clientIp} - %msg%n</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+        <root>
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="FILE"/>
+            <appender-ref ref="ERROR_FILE"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="!prod &amp; !dev">
+        <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{50} traceId=%X{traceId} spanId=%X{spanId} correlationId=%X{correlationId} requestId=%X{requestId} activeTenantId=%X{activeTenantId} userId=%X{userId} ip=%X{clientIp} - %msg%n</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+    </springProfile>
+
+    <!-- prod 优先，默认环境沿用同一异步配置。日志格式不请求调用位置。 -->
+    <springProfile name="prod | !dev">
+        <appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
+            <!-- 默认不按队列水位丢弃低级别日志，队列满时对调用线程施加背压。 -->
+            <discardingThreshold>${ASYNC_DISCARD_THRESHOLD}</discardingThreshold>
+            <queueSize>${ASYNC_QUEUE_SIZE}</queueSize>
+            <includeCallerData>false</includeCallerData>
+            <appender-ref ref="FILE"/>
+        </appender>
+        <appender name="ASYNC_ERROR_FILE" class="ch.qos.logback.classic.AsyncAppender">
+            <discardingThreshold>0</discardingThreshold>
+            <queueSize>256</queueSize>
+            <includeCallerData>false</includeCallerData>
+            <appender-ref ref="ERROR_FILE"/>
+        </appender>
+        <root>
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="ASYNC_FILE"/>
+            <appender-ref ref="ASYNC_ERROR_FILE"/>
+        </root>
+    </springProfile>
+
+    <!-- 审计同步独立落盘，并输出到当前 profile 的控制台。 -->
+    <logger name="com.tiny.platform.core.oauth.service.impl.AuthenticationAuditServiceImpl" additivity="false">
+        <appender-ref ref="AUDIT_FILE"/>
+        <appender-ref ref="STDOUT"/>
+    </logger>
+
+</configuration>

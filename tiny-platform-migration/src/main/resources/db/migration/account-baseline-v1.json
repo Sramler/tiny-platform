@@ -1,0 +1,141 @@
+[ {
+  "scopeType" : "PLATFORM",
+  "rules" : [ {
+    "action" : "platform:self:avatar:delete",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}}]}",
+    "resourceType" : "scoped-user-avatar",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:avatar:write",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}}]}",
+    "resourceType" : "scoped-user-avatar",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:credential:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:profile:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:profile:update",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:totp:activate",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:totp:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:totp:revoke",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "platform:self:totp:setup",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "platform:user:avatar:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}}]}",
+    "resourceType" : "scoped-user-avatar",
+    "revision" : 1
+  } ],
+  "revision" : 1,
+  "family" : "SELF_SERVICE"
+}, {
+  "scopeType" : "PLATFORM",
+  "rules" : [ {
+    "action" : "navigation:menu:read",
+    "conditionDocument" : "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"enabled\"},\"expected\":{\"kind\":\"flag\",\"value\":true}}",
+    "resourceType" : "menu-navigation",
+    "revision" : 1
+  }, {
+    "action" : "navigation:ui-action:read",
+    "conditionDocument" : "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"enabled\"},\"expected\":{\"kind\":\"flag\",\"value\":true}}",
+    "resourceType" : "ui-action-navigation",
+    "revision" : 1
+  } ],
+  "revision" : 1,
+  "family" : "NAVIGATION"
+}, {
+  "scopeType" : "TENANT",
+  "rules" : [ {
+    "action" : "system:self:avatar:delete",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}}]}",
+    "resourceType" : "scoped-user-avatar",
+    "revision" : 1
+  }, {
+    "action" : "system:self:avatar:write",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}}]}",
+    "resourceType" : "scoped-user-avatar",
+    "revision" : 1
+  }, {
+    "action" : "system:self:credential:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "system:self:profile:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "system:self:profile:update",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "system:self:totp:activate",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "system:self:totp:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "system:self:totp:revoke",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "system:self:totp:setup",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"credentialRealm\"},\"expected\":{\"kind\":\"text\",\"value\":\"GLOBAL\"}}]}",
+    "resourceType" : "native-identity",
+    "revision" : 1
+  }, {
+    "action" : "system:user:avatar:read",
+    "conditionDocument" : "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"userId\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"TENANT\"}}]}",
+    "resourceType" : "scoped-user-avatar",
+    "revision" : 1
+  } ],
+  "revision" : 1,
+  "family" : "SELF_SERVICE"
+}, {
+  "scopeType" : "TENANT",
+  "rules" : [ {
+    "action" : "navigation:menu:read",
+    "conditionDocument" : "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"enabled\"},\"expected\":{\"kind\":\"flag\",\"value\":true}}",
+    "resourceType" : "menu-navigation",
+    "revision" : 1
+  }, {
+    "action" : "navigation:ui-action:read",
+    "conditionDocument" : "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"enabled\"},\"expected\":{\"kind\":\"flag\",\"value\":true}}",
+    "resourceType" : "ui-action-navigation",
+    "revision" : 1
+  } ],
+  "revision" : 1,
+  "family" : "NAVIGATION"
+} ]

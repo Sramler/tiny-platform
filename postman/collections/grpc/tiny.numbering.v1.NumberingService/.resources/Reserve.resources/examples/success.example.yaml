@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "a4f9b2bf-53a5-5aad-a739-57d6d292d4cf",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"ruleCode\": \"invoice\",\n  \"requestId\": \"demo-reserve-42\",\n  \"businessType\": \"invoice\",\n  \"variables\": {},\n  \"expiresAt\": \"2030-01-01T00:00:00Z\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "81474aad-b73f-59dc-92fe-892c2ef2280d",
+        "type": "incoming",
+        "content": "{\n  \"value\": \"INV-202612-00042\",\n  \"sequence\": \"42\",\n  \"periodKey\": \"202612\",\n  \"partitionKey\": \"\",\n  \"ruleVersion\": 1,\n  \"allocationId\": \"42\"\n}"
+      }
+    ]
+  }
+}

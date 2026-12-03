@@ -1,0 +1,36 @@
+$kind: http-request
+id: 20353753-dd74-5e83-9197-c17cf8a2b1f8
+name: POST /sys/users/current/avatar
+description: |-
+  发送同源会话 Cookie及该会话的 CSRF 请求头。
+
+  无路径或查询参数。使用 multipart/form-data，把下述字段和一个 file 文件放入表单。文件必须非空且不超过 1 MiB，支持 PNG、JPEG、GIF 或 WebP（须匹配实际格式及服务端解码能力）。提交时使用预检的同一图片。 commandId 和 previewId 取对应预检响应并原样提交。成功响应的 present 表示现在是否有头像，revision 是更新后的头像修订号。 将预检返回的两个值填入本地 avatarCommandId 和 avatarPreviewId，再发送。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeAvatarController.java:23`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/current/avatar"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: commandId
+      value: "{{avatarCommandId}}"
+    - type: text
+      key: previewId
+      value: "{{avatarPreviewId}}"
+    - type: file
+      key: file
+      src: []
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('头像操作返回预期结果', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.present).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/POST -sys-users-current-avatar.resources/examples
+order: 6000

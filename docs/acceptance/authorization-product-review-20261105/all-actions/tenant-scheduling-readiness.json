@@ -1,0 +1,77 @@
+{
+  "actor": {
+    "id": "1",
+    "scope": "TENANT"
+  },
+  "reads": [
+    {
+      "path": "/sys/scheduling/executors",
+      "status": 200,
+      "body": []
+    },
+    {
+      "path": "/sys/scheduling/chains?page=0&size=1",
+      "status": 200,
+      "body": {
+        "content": [
+          {
+            "id": "80",
+            "revision": "0",
+            "recordTenantId": "1",
+            "code": "pause-resume-pipeline-1773146354175-mywtjg",
+            "name": "E2E \u8282\u70b9\u6682\u505c\u6062\u590d\u6d41\u6c34\u7ebf pause-resume-pipeline-1773146354175-mywtjg",
+            "createdBy": "e2e_admin",
+            "executionStrategy": "NEW",
+            "misfireStrategy": "DO_NOTHING",
+            "failureScheduleStrategy": "CONTINUE",
+            "parameterStrategy": "MERGE",
+            "batchDateOffset": 0,
+            "createdAt": "2026-03-10T20:39:14",
+            "updatedAt": "2026-03-10T20:39:14",
+            "currentVersionId": "80",
+            "currentVersionNo": 1,
+            "publicationStatus": "PUBLISHED",
+            "enabled": true
+          }
+        ],
+        "totalElements": "80",
+        "number": 0,
+        "size": 1
+      }
+    },
+    {
+      "path": "/sys/scheduling/tasks?page=0&size=1",
+      "status": 200,
+      "body": {
+        "content": [
+          {
+            "id": "234",
+            "revision": "0",
+            "recordTenantId": "1",
+            "typeId": "109",
+            "code": "e2e-pause-finalize-1773146354219-7mg3ql",
+            "name": "E2E-\u6062\u590d\u540e\u6536\u5c3e",
+            "executor": "delayTaskExecutor",
+            "createdBy": "e2e_admin",
+            "concurrencyPolicy": "SEQUENTIAL",
+            "blockStrategy": "WAIT",
+            "routeStrategy": "FIRST",
+            "scheduleType": "CRON",
+            "scheduleConfig": "",
+            "scheduleTimezone": "Asia/Shanghai",
+            "misfireStrategy": "DO_NOTHING",
+            "timeoutSec": 60,
+            "maxRetry": 0,
+            "createdAt": "2026-03-10T20:39:14",
+            "updatedAt": "2026-09-14T08:13:13",
+            "enabled": true,
+            "autoScheduleEnabled": false
+          }
+        ],
+        "totalElements": "234",
+        "number": 0,
+        "size": 1
+      }
+    }
+  ]
+}

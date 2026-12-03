@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "migration": {
+    "id": "476-unified-resource-identifiers",
+    "executedAt": "2026-10-25 14:09:35",
+    "checksum": "9:920175f90de2fd81a5044876158108fe",
+    "runtime": "Existing IDEA dev DEBUG, PID84405, port9000, tiny_web"
+  },
+  "resourceCount": 2134,
+  "renamed": {
+    "menu": 21,
+    "ui_action": 15,
+    "api_endpoint": 141
+  },
+  "actionKeysChanged": 0,
+  "invalidCurrentNamesOrActionKeys": 0,
+  "namespaceCollisions": 0,
+  "policyEpoch": 13,
+  "proposalCount": 4,
+  "permissionsAndRelationsUnchanged": true,
+  "accountsUnchanged": true,
+  "onlineProtectedSnapshotUnchanged": true,
+  "tests": {
+    "backend": 9,
+    "frontend": 54,
+    "generator": 63,
+    "typescript": "passed",
+    "rules": "passed",
+    "transactionRollback": "passed",
+    "apiClosure": {
+      "mapped": 530,
+      "unmapped": 0,
+      "errors": 0
+    }
+  },
+  "uiAcceptance": [
+    "four resource tabs loaded",
+    "canonical platform-identity-password-reset button and unchanged GET/POST dependency readback",
+    "identity-global-read API readonly detail with original execution point and permission",
+    "menu platform-users, platform-policy-proposals, idempotent-ops and original routes",
+    "idempotent-ops navigation and real metrics read succeeded"
+  ],
+  "limitations": [
+    "No business write or account modification performed. Resource write validation covered by targeted DTO/form tests; existing account has no create/edit display entry and no grant was added.",
+    "Tenant-only identity-tenant-user-create is excluded in current PLATFORM list, as expected; complete carrier inventory checked directly."
+  ],
+  "screenshots": [
+    "buttons-final.png",
+    "button-api-association.png",
+    "api-detail.png",
+    "menu-identifiers.png",
+    "navigation-idempotent.png"
+  ]
+}

@@ -1,0 +1,23 @@
+$kind: http-example
+id: dcca49a1-a125-5920-97d6-f8762a7ba4f8
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/batch/remove"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_membership_revision"
+      }
+order: 2000

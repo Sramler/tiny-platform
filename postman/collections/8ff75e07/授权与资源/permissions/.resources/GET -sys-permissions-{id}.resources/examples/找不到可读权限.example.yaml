@@ -1,0 +1,18 @@
+$kind: http-example
+id: 06d5cc40-3e15-5a94-9c00-32be4994f94f
+request:
+  url: "{{baseUrl}}/sys/permissions/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "19"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 2000

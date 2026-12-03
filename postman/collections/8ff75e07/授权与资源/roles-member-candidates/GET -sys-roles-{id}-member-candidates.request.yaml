@@ -1,0 +1,44 @@
+$kind: http-request
+id: b7ad07f3-00e6-57c9-9add-8ec9b7e469f9
+name: GET /sys/roles/{id}/member-candidates
+description: |-
+  GET /sys/roles/{id}/member-candidates
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `username`（String · 可选）。
+
+  查询参数 `limit`（int · 可选，默认 100）。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为角色 ID。Query username 可选，前端发送 limit=100。使用候选的 userId 添加成员。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleMemberController.java:21`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id/member-candidates?limit=100"
+method: GET
+queryParams:
+  - key: username
+    value: "{{username}}"
+    disabled: true
+    description: String · 可选
+  - key: limit
+    value: "100"
+    description: int · 可选，默认 100
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-{id}-member-candidates.resources/examples
+order: 1000

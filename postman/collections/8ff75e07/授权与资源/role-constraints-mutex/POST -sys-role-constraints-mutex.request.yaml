@@ -1,0 +1,47 @@
+$kind: http-request
+id: 500dfaa3-2015-5da1-bf98-b3501a0745a5
+name: POST /sys/role-constraints/mutex
+description: |-
+  POST /sys/role-constraints/mutex
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `roleIdA`：`Long`，校验声明 `[{"name": "NotNull", "args": {}}, {"name": "Min", "args": {"value": 1}}]`
+  - `roleIdB`：`Long`，校验声明 `[{"name": "NotNull", "args": {}}, {"name": "Min", "args": {"value": 1}}]`
+
+  前端调用契约：使用当前租户活动作用域，会话确定租户。Body 必填字段：roleIdA、roleIdB。角色 ID 取选项或现有规则。 列表中的 leftRoleId 和 rightRoleId 在提交时分别对应 roleIdA 和 roleIdB。 使用同源 Session、CSRF 和前端的 X-Idempotency-Key。相同提交重试沿用同一幂等键。
+
+  示例标识为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleConstraintRuleController.java:63`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/role-constraints/mutex"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: X-Idempotency-Key
+    value: "{{roleConstraintCommandKey}}"
+    description: 为一次独立提交填写幂等键，重试时复用
+body:
+  type: json
+  content: |-
+    {
+      "roleIdA": 7,
+      "roleIdB": 8
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色规则或选项响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/POST -sys-role-constraints-mutex.resources/examples
+order: 3000

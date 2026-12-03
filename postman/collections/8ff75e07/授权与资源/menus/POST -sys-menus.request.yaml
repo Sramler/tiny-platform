@@ -1,0 +1,56 @@
+$kind: http-request
+id: 985f432b-c167-5d57-b7ac-965ed1a66a72
+name: POST /sys/menus
+description: |-
+  POST /sys/menus
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `definition`：`Definition`
+
+  前端调用契约：Body 只传 definition。name 是菜单编码，title 是标题，url 为站内路径且不含查询或片段。type 为 0（目录）或 1（页面），sort 为 0–9999，parentId 取父菜单 ID 或 null。showIcon、hidden、keepAlive、enabled 必须是布尔值。TAB 仅用于有父页面的页面。引用其他内容页时，contentSource 传 PAGE，contentPageId 取目标页面 ID，component 和 redirect 留空。权限要求通过独立接口保存。 响应 id 用于回读。 使用当前会话及其 CSRF。
+
+  示例数据为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:62`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "definition": {
+        "name": "{{menuName}}",
+        "title": "{{menuTitle}}",
+        "url": "{{menuUrl}}",
+        "icon": "",
+        "showIcon": false,
+        "sort": 10,
+        "component": "",
+        "redirect": "",
+        "hidden": false,
+        "keepAlive": false,
+        "type": 0,
+        "parentId": null,
+        "enabled": true,
+        "presentation": "PAGE"
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("菜单响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/POST -sys-menus.resources/examples
+order: 2000

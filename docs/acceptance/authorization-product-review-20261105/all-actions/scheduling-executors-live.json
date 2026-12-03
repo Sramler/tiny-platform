@@ -1,0 +1,68 @@
+{
+  "status": 200,
+  "executors": [
+    {
+      "mode": "BEAN",
+      "queryable": true,
+      "id": "bean:demoBeanAsync",
+      "resultMode": "CALLBACK",
+      "cancellable": true
+    },
+    {
+      "mode": "BEAN",
+      "queryable": true,
+      "id": "bean:demoBeanSync",
+      "resultMode": "SYNC",
+      "cancellable": true
+    },
+    {
+      "mode": "GRPC",
+      "queryable": true,
+      "id": "grpc:demoGrpcAsync",
+      "resultMode": "CALLBACK",
+      "cancellable": true
+    },
+    {
+      "mode": "GRPC",
+      "queryable": true,
+      "id": "grpc:demoGrpcSync",
+      "resultMode": "SYNC",
+      "cancellable": true
+    },
+    {
+      "mode": "HTTP",
+      "queryable": true,
+      "id": "http:demoHttpAsync",
+      "resultMode": "CALLBACK",
+      "cancellable": true
+    },
+    {
+      "mode": "HTTP",
+      "queryable": true,
+      "id": "http:demoHttpSync",
+      "resultMode": "SYNC",
+      "cancellable": true
+    },
+    {
+      "mode": "SHELL",
+      "queryable": true,
+      "id": "shell:demoShellAsync",
+      "resultMode": "CALLBACK",
+      "cancellable": true
+    },
+    {
+      "mode": "SHELL",
+      "queryable": true,
+      "id": "shell:demoShellSync",
+      "resultMode": "SYNC",
+      "cancellable": true
+    },
+    {
+      "mode": "SHELL",
+      "queryable": false,
+      "id": "shell:localSshVerification",
+      "resultMode": "SYNC",
+      "cancellable": false
+    }
+  ]
+}

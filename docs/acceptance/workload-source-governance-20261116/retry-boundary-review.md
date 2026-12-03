@@ -1,0 +1,15 @@
+# 原生成任务手动恢复边界
+
+本入口新增的是独立恢复动作，不由generate权限自动授予。525只登记配置/载体及不可变回执，不授予任何角色或服务来源。
+
+POST `/demo/export-usage/generate/{jobId}/retry` 接收commandId、expectedGenerationRevision、expectedDispatchRevision；不接受新的期限、来源、委托、输入或物理租约。最终执行点分别为`demo.generation.retry.platform`和`demo.generation.retry.tenant`。
+
+当前请求独立retry来源围栏与原任务delegate的CLAIM重验处于同一事务；必须是原本人、原作用域、原凭据与原用户/工作负载来源，旧来源撤销后重授不能代替原证明。仅PENDING、dispatch BLOCKED、未领取（owner为空、epoch0）、原任务和委托仍有效可恢复。独立retry最终PEP使用当前锁定对象事实，统一资源安全配置Gate仍执行。
+
+CAS绑定业务修订号、诊断修订号、原委托、输入摘要和未领取状态。仅将诊断改为READY，增加诊断修订号并清理原因/下次时间；不改变业务修订、状态、期限、行范围、来源或委托。命令回执同事务插入且不可变；重复command返回409并回滚，不能用旧命令清理新的BLOCKED。实际领取时Worker再次完整鉴权。
+
+不支持RUNNING、FAILED、EXPIRED任务的业务恢复；这类任务按现有独立technical权限执行失败/过期及私有暂存清理，不能借retry重置租约。前端按现有展示投影与服务端retryEligible展示，用户手动点击；验证后仍手动提交，不自动重放。
+
+定向测试：NativeDemoGenerationRetryBoundaryTest、NativeDemoGenerationRetryTransactionTest、NativeDemoGenerationRetryControllerTest。实际新增恢复权限未授予，正向恢复验收不能用代码与单测替代。最终构建及真实启动由根worker统一记录。
+
+测试证据边界：mock JdbcTemplate的CAS/Conflict测试只证明谓词、异常传播及不写回执。另补真实DataSourceTransactionManager/JdbcTemplate配mock JDBC Connection测试，检查CAS后回执唯一键失败触发connection.rollback而非commit；它仍不是实库并发回滚或HTTP正向恢复验收。

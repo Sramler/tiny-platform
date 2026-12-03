@@ -1,0 +1,74 @@
+{
+  "interaction": "direct",
+  "path": "/system/audit/authorization",
+  "message": null,
+  "source": null,
+  "reason": null,
+  "title": [
+    "授权审计",
+    "授权审计",
+    "授权审计日志"
+  ],
+  "events": [
+    {
+      "path": "/system/audit/authorization",
+      "status": 200
+    },
+    {
+      "path": "/sys/users/current",
+      "status": 200
+    },
+    {
+      "path": "/self/security/status",
+      "status": 200
+    },
+    {
+      "path": "/sys/menus/tree",
+      "status": 304
+    },
+    {
+      "path": "/sys/users/current",
+      "status": 200
+    },
+    {
+      "path": "/sys/navigation/ui-actions",
+      "status": 200
+    },
+    {
+      "path": "/platform/audit/authorization/summary",
+      "status": 200
+    },
+    {
+      "path": "/sys/users/current/avatar",
+      "status": 204
+    },
+    {
+      "path": "/platform/audit/authorization",
+      "status": 200
+    }
+  ],
+  "errors": [
+    {
+      "path": "/sys/menus/tree",
+      "failure": "net::ERR_ABORTED"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "搜 索",
+    "重 置",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

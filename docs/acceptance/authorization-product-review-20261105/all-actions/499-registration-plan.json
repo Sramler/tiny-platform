@@ -1,0 +1,277 @@
+[
+  {
+    "tenant": 1,
+    "pageId": 8,
+    "pagePath": "/system/user",
+    "actionKey": "memberships",
+    "name": "explicit-user-memberships",
+    "permissionId": 20994,
+    "action": "identity:membership:list",
+    "apiIds": [
+      21405
+    ],
+    "existing": true
+  },
+  {
+    "tenant": 1,
+    "pageId": 8,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-suspend",
+    "name": "tenant-membership-suspend",
+    "permissionId": 20973,
+    "action": "identity:membership:suspend",
+    "apiIds": [
+      21384,
+      21412
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 1,
+    "pageId": 8,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-resume",
+    "name": "tenant-membership-resume",
+    "permissionId": 20980,
+    "action": "identity:membership:resume",
+    "apiIds": [
+      21391,
+      21419
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 1,
+    "pageId": 8,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-remove",
+    "name": "tenant-membership-remove",
+    "permissionId": 20987,
+    "action": "identity:membership:remove",
+    "apiIds": [
+      21398,
+      21426
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 3,
+    "pageId": 4538,
+    "pagePath": "/system/user",
+    "actionKey": "memberships",
+    "name": "tenant-membership-list",
+    "permissionId": 20995,
+    "action": "identity:membership:list",
+    "apiIds": [
+      21406
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 3,
+    "pageId": 4538,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-suspend",
+    "name": "tenant-membership-suspend",
+    "permissionId": 20974,
+    "action": "identity:membership:suspend",
+    "apiIds": [
+      21385,
+      21413
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 3,
+    "pageId": 4538,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-resume",
+    "name": "tenant-membership-resume",
+    "permissionId": 20981,
+    "action": "identity:membership:resume",
+    "apiIds": [
+      21392,
+      21420
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 3,
+    "pageId": 4538,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-remove",
+    "name": "tenant-membership-remove",
+    "permissionId": 20988,
+    "action": "identity:membership:remove",
+    "apiIds": [
+      21399,
+      21427
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 5,
+    "pageId": 4539,
+    "pagePath": "/system/user",
+    "actionKey": "memberships",
+    "name": "tenant-membership-list",
+    "permissionId": 20996,
+    "action": "identity:membership:list",
+    "apiIds": [
+      21407
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 5,
+    "pageId": 4539,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-suspend",
+    "name": "tenant-membership-suspend",
+    "permissionId": 20975,
+    "action": "identity:membership:suspend",
+    "apiIds": [
+      21386,
+      21414
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 5,
+    "pageId": 4539,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-resume",
+    "name": "tenant-membership-resume",
+    "permissionId": 20982,
+    "action": "identity:membership:resume",
+    "apiIds": [
+      21393,
+      21421
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 5,
+    "pageId": 4539,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-remove",
+    "name": "tenant-membership-remove",
+    "permissionId": 20989,
+    "action": "identity:membership:remove",
+    "apiIds": [
+      21400,
+      21428
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 6,
+    "pageId": 4540,
+    "pagePath": "/system/user",
+    "actionKey": "memberships",
+    "name": "tenant-membership-list",
+    "permissionId": 20997,
+    "action": "identity:membership:list",
+    "apiIds": [
+      21408
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 6,
+    "pageId": 4540,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-suspend",
+    "name": "tenant-membership-suspend",
+    "permissionId": 20976,
+    "action": "identity:membership:suspend",
+    "apiIds": [
+      21387,
+      21415
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 6,
+    "pageId": 4540,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-resume",
+    "name": "tenant-membership-resume",
+    "permissionId": 20983,
+    "action": "identity:membership:resume",
+    "apiIds": [
+      21394,
+      21422
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 6,
+    "pageId": 4540,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-remove",
+    "name": "tenant-membership-remove",
+    "permissionId": 20990,
+    "action": "identity:membership:remove",
+    "apiIds": [
+      21401,
+      21429
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 7,
+    "pageId": 4541,
+    "pagePath": "/system/user",
+    "actionKey": "memberships",
+    "name": "tenant-membership-list",
+    "permissionId": 20998,
+    "action": "identity:membership:list",
+    "apiIds": [
+      21409
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 7,
+    "pageId": 4541,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-suspend",
+    "name": "tenant-membership-suspend",
+    "permissionId": 20977,
+    "action": "identity:membership:suspend",
+    "apiIds": [
+      21388,
+      21416
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 7,
+    "pageId": 4541,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-resume",
+    "name": "tenant-membership-resume",
+    "permissionId": 20984,
+    "action": "identity:membership:resume",
+    "apiIds": [
+      21395,
+      21423
+    ],
+    "existing": false
+  },
+  {
+    "tenant": 7,
+    "pageId": 4541,
+    "pagePath": "/system/user",
+    "actionKey": "tenant-membership-remove",
+    "name": "tenant-membership-remove",
+    "permissionId": 20991,
+    "action": "identity:membership:remove",
+    "apiIds": [
+      21402,
+      21430
+    ],
+    "existing": false
+  }
+]

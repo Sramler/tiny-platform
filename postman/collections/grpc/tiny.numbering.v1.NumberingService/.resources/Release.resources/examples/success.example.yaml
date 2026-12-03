@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "b216efe0-ea63-5119-88fb-3101d1b74754",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"allocationId\": \"42\",\n  \"reason\": \"演示释放预留\",\n  \"requestId\": \"demo-release-42\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "2d9c0ffd-2b86-5cad-ae67-ff40fa48f3eb",
+        "type": "incoming",
+        "content": "{}"
+      }
+    ]
+  }
+}

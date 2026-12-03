@@ -1,0 +1,88 @@
+databaseChangeLog:
+  - changeSet:
+      id: 532-platform-governance-requester-definition
+      author: tiny-platform
+      dbms: mysql
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM role WHERE code='ROLE_PLATFORM_ROLE_REQUESTER';
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE platform_builtin_identity_definition (
+                purpose_key VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                role_code VARCHAR(100) NOT NULL,
+                default_username VARCHAR(100) NOT NULL,
+                display_name VARCHAR(64) NOT NULL,
+                enabled BOOLEAN NOT NULL DEFAULT TRUE,
+                revision BIGINT NOT NULL DEFAULT 1,
+                CHECK (revision > 0)
+              ) ENGINE=InnoDB;
+              INSERT INTO platform_builtin_identity_definition
+                (purpose_key,role_code,default_username,display_name)
+              VALUES ('platform-role-requester','ROLE_PLATFORM_ROLE_REQUESTER','platform_role_requester','平台角色授权申请人');
+              INSERT INTO role(name,code,description,enabled,builtin,tenant_id,role_level,risk_level,approval_mode,created_at,updated_at)
+              VALUES ('平台角色授权申请人','ROLE_PLATFORM_ROLE_REQUESTER','在显式授权范围内提出平台角色授予或撤销申请',
+                TRUE,TRUE,NULL,'PLATFORM','HIGH','ONE_STEP',NOW(),NOW());
+        - sql:
+            sql: |
+              CREATE TABLE platform_builtin_identity_receipt (
+                purpose_key VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                command_id CHAR(36) NOT NULL UNIQUE,
+                provision_command_id CHAR(36) NOT NULL UNIQUE,
+                subject_id BIGINT NOT NULL UNIQUE,
+                username VARCHAR(100) NOT NULL,
+                user_code VARCHAR(100) NOT NULL,
+                role_id BIGINT NOT NULL,
+                definition_revision BIGINT NOT NULL,
+                operator_identity VARCHAR(255) NOT NULL,
+                ticket VARCHAR(200) NOT NULL,
+                plan_sha256 CHAR(64) NOT NULL,
+                runtime_sha256 CHAR(64) NOT NULL,
+                server_uuid CHAR(36) NOT NULL,
+                created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+              ) ENGINE=InnoDB;
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER platform_builtin_identity_receipt_no_update BEFORE UPDATE ON platform_builtin_identity_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable builtin identity initialization receipt';
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER platform_builtin_identity_receipt_no_delete BEFORE DELETE ON platform_builtin_identity_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Builtin identity initialization cannot reopen';
+  - changeSet:
+      id: 532-platform-governance-requester-guard
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER user_builtin_explicit_receipt_guard BEFORE UPDATE ON `user` FOR EACH ROW
+              BEGIN
+                IF OLD.builtin=TRUE AND (NEW.builtin<>TRUE OR NEW.id<>OLD.id OR NOT (BINARY OLD.username <=> BINARY NEW.username) OR NOT (BINARY OLD.user_code <=> BINARY NEW.user_code)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Builtin user identity cannot be renamed or unmarked';
+                END IF;
+                IF OLD.builtin=FALSE AND NEW.builtin<>FALSE AND (NEW.builtin<>TRUE OR NEW.id<>OLD.id
+                    OR NOT (BINARY OLD.username <=> BINARY NEW.username)
+                    OR NOT (BINARY OLD.user_code <=> BINARY NEW.user_code)
+                    OR NOT (
+                      EXISTS(SELECT 1 FROM pbac_initial_role_transition WHERE subject_id=OLD.id)
+                      OR EXISTS(SELECT 1 FROM platform_builtin_identity_receipt r
+                        WHERE r.subject_id=OLD.id AND BINARY r.username=BINARY NEW.username AND BINARY r.user_code=BINARY NEW.user_code)
+                    )) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Builtin user requires explicit initialization receipt';
+                END IF;
+              END;
+  - changeSet:
+      id: 532-platform-governance-requester-retire-old-guard
+      author: tiny-platform
+      dbms: mysql
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND TRIGGER_NAME='user_builtin_explicit_receipt_guard';
+      changes:
+        - sql:
+            sql: DROP TRIGGER user_builtin_update_guard;

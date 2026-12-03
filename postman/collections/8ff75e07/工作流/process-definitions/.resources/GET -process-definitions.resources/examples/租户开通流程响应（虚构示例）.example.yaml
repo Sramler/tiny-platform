@@ -1,0 +1,47 @@
+$kind: http-example
+id: 7cadbb6f-1343-55db-9a72-9b3c43fb6846
+request:
+  url: "{{baseUrl}}/process/definitions?processKey=platform_tenant_onboarding&page=0&size=100"
+  method: GET
+  queryParams:
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String · 可选
+    - key: processKey
+      value: platform_tenant_onboarding
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "100"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "platform_tenant_onboarding:1:example",
+            "key": "platform_tenant_onboarding",
+            "name": "租户开通",
+            "version": 1,
+            "deploymentId": "example-deployment",
+            "recordTenantId": null,
+            "created": "",
+            "suspended": false,
+            "allowedActions": []
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 100
+      }
+order: 1000

@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "sourceAction": "system:role:create",
+      "targetActions": [
+        "access:role:create"
+      ],
+      "evidence": "RoleController POST /sys/roles; former RoleManagementAccessGuard.canCreate; 319-pbac-role-definitions.yaml and implementation evidence batch 60. Action correspondence only; policy/data/source equivalence remains mandatory."
+    },
+    {
+      "sourceAction": "system:role:edit",
+      "targetActions": [
+        "access:role:update"
+      ],
+      "evidence": "RoleController PUT /sys/roles/{id}; former RoleManagementAccessGuard.canUpdate; batch 60 requires locked before/proposed facts and immutable code. No permission or user assignment is included."
+    },
+    {
+      "sourceAction": "system:role:delete",
+      "targetActions": [
+        "access:role:delete"
+      ],
+      "evidence": "RoleController DELETE /sys/roles/{id}; former canDelete accepted this exact action; batch 60 rejects referenced roles and creates no cascade authority."
+    },
+    {
+      "sourceAction": "system:role:batch-delete",
+      "targetActions": [
+        "access:role:delete"
+      ],
+      "evidence": "Former canDelete OR-set accepted this exact action for individual DELETE /sys/roles/{id}; role UI batches individual deletes. New per-object PEP remains mandatory; not a wildcard or new bulk capability."
+    },
+    {
+      "sourceAction": "platform:role:approval:submit",
+      "targetActions": [
+        "platform:role:approval:submit"
+      ],
+      "evidence": "Exact existing platform approval action retained in PlatformRoleApprovalMetadata; implementation evidence batches 6-11 and 71 cover final PEP and HTTP wiring. Preserve original scope and source. Submit/precheck, list/detail and per-object constraints still require semantic/data-condition conversion; this rule is not an authorization grant or equivalence proof."
+    },
+    {
+      "sourceAction": "platform:role:approval:list",
+      "targetActions": [
+        "platform:role:approval:list"
+      ],
+      "evidence": "Exact existing platform approval action retained in PlatformRoleApprovalMetadata; implementation evidence batches 6-11 and 71 cover final PEP and HTTP wiring. Preserve original scope and source. Submit/precheck, list/detail and per-object constraints still require semantic/data-condition conversion; this rule is not an authorization grant or equivalence proof."
+    },
+    {
+      "sourceAction": "platform:role:approval:approve",
+      "targetActions": [
+        "platform:role:approval:approve"
+      ],
+      "evidence": "Exact existing platform approval action retained in PlatformRoleApprovalMetadata; implementation evidence batches 6-11 and 71 cover final PEP and HTTP wiring. Preserve original scope and source. Submit/precheck, list/detail and per-object constraints still require semantic/data-condition conversion; this rule is not an authorization grant or equivalence proof."
+    },
+    {
+      "sourceAction": "platform:role:approval:reject",
+      "targetActions": [
+        "platform:role:approval:reject"
+      ],
+      "evidence": "Exact existing platform approval action retained in PlatformRoleApprovalMetadata; implementation evidence batches 6-11 and 71 cover final PEP and HTTP wiring. Preserve original scope and source. Submit/precheck, list/detail and per-object constraints still require semantic/data-condition conversion; this rule is not an authorization grant or equivalence proof."
+    },
+    {
+      "sourceAction": "platform:role:approval:cancel",
+      "targetActions": [
+        "platform:role:approval:cancel"
+      ],
+      "evidence": "Exact existing platform approval action retained in PlatformRoleApprovalMetadata; implementation evidence batches 6-11 and 71 cover final PEP and HTTP wiring. Preserve original scope and source. Submit/precheck, list/detail and per-object constraints still require semantic/data-condition conversion; this rule is not an authorization grant or equivalence proof."
+    },
+    {
+      "sourceAction": "system:role:constraint:violation:view",
+      "targetActions": [
+        "access:role-constraint:violations:read"
+      ],
+      "evidence": "RoleManagementAccessGuard.VIOLATION_VIEW previously required this exact action on GET /sys/role-constraints/violations and GET /platform/role-constraints/violations. Batch 75 replaces both with one exact-owner-scope query action. Preserve source scope and original data restrictions; do not infer constraint-management, export or cross-tenant governance authority."
+    },
+    {
+      "sourceAction": "system:role:constraint:view",
+      "targetActions": [
+        "access:role-constraint:read"
+      ],
+      "evidence": "The retired canViewRoleConstraints guard required this exact action for the four rule families in both exact owner scopes. Batch 78 replaces eight GET routes with SQL policy filtering over kind and correlated role fields. Preserve original source and scope; this action correspondence grants no mutation, violation, export or cross-tenant access and is not a semantic equivalence proof."
+    },
+    {
+      "sourceAction": "system:role:constraint:edit",
+      "targetActions": [
+        "access:role-constraint:update"
+      ],
+      "evidence": "Retired RoleManagementAccessGuard.CONSTRAINT_MANAGE was the exact old action for all 16 platform/tenant rule POST/DELETE routes. Batch 80 adds current-owner final PBAC with before/proposed facts and mandatory mutation audit. This correspondence does not grant rule reads, role catalog access or cross-owner writes; unsupported ORG/DEPT cardinality scenarios require separate semantic/source conversion and remain blocked."
+    },
+    {
+      "sourceAction": "platform:user:list",
+      "targetActions": [
+        "platform:user:read",
+        "platform:user:roles:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b PlatformUserManagementAccessGuard and PlatformUserManagementController: READ_AUTHORITIES and canRead guarded list, detail and assigned-role GETs. Batches 51 and 53-55 replace these entries with independent final PEPs. Exact action correspondence only; preserve PLATFORM source/scope, lifecycle restrictions, approval requirements and per-role grant/revoke limits. No tenant authority, new identity creation or automatic permission grant; semantic/source/data-condition gates remain mandatory."
+    },
+    {
+      "sourceAction": "platform:user:view",
+      "targetActions": [
+        "platform:user:read",
+        "platform:user:roles:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b PlatformUserManagementAccessGuard and PlatformUserManagementController: READ_AUTHORITIES and canRead guarded list, detail and assigned-role GETs. Batches 51 and 53-55 replace these entries with independent final PEPs. Exact action correspondence only; preserve PLATFORM source/scope, lifecycle restrictions, approval requirements and per-role grant/revoke limits. No tenant authority, new identity creation or automatic permission grant; semantic/source/data-condition gates remain mandatory."
+    },
+    {
+      "sourceAction": "platform:user:create",
+      "targetActions": [
+        "platform:user:profile:create"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b PlatformUserManagementAccessGuard and PlatformUserManagementController: CREATE_AUTHORITIES and canCreate guarded POST /platform/users, creating a profile for an existing identity. Batches 51 and 53-55 replace these entries with independent final PEPs. Exact action correspondence only; preserve PLATFORM source/scope, lifecycle restrictions, approval requirements and per-role grant/revoke limits. No tenant authority, new identity creation or automatic permission grant; semantic/source/data-condition gates remain mandatory."
+    },
+    {
+      "sourceAction": "platform:user:edit",
+      "targetActions": [
+        "platform:user:profile:status",
+        "platform:user:roles:change",
+        "platform:role:catalog:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b PlatformUserManagementAccessGuard and PlatformUserManagementController: UPDATE_AUTHORITIES and canUpdate guarded status PATCH and roles PUT; canReadRoleCatalog delegated to canUpdate. Batches 51 and 53-55 replace these entries with independent final PEPs. Exact action correspondence only; preserve PLATFORM source/scope, lifecycle restrictions, approval requirements and per-role grant/revoke limits. No tenant authority, new identity creation or automatic permission grant; semantic/source/data-condition gates remain mandatory."
+    },
+    {
+      "sourceAction": "platform:user:disable",
+      "targetActions": [
+        "platform:user:profile:status",
+        "platform:user:roles:change",
+        "platform:role:catalog:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b PlatformUserManagementAccessGuard and PlatformUserManagementController: UPDATE_AUTHORITIES was an OR-set, so this code guarded status PATCH, roles PUT and platform role lookup. Batches 51 and 53-55 replace these entries with independent final PEPs. Exact action correspondence only; preserve PLATFORM source/scope, lifecycle restrictions, approval requirements and per-role grant/revoke limits. No tenant authority, new identity creation or automatic permission grant; semantic/source/data-condition gates remain mandatory."
+    },
+    {
+      "sourceAction": "numbering:number:read",
+      "targetActions": [
+        "numbering:allocation:list",
+        "numbering:allocation:history:read",
+        "numbering:allocation:export",
+        "numbering:sequence:read"
+      ],
+      "evidence": "Immutable carriers 228,233,283 bind the four GET routes to this exact legacy code; final routes and independent export are evidenced by batch 107 and migration 353. No allocation writes are included. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:flow:read",
+      "targetActions": [
+        "numbering:flow:external:list",
+        "numbering:flow:relation:list"
+      ],
+      "evidence": "Immutable migration 241 binds both business-reference GET routes to flow:read; migration 358 and batch 110 split the two final queries. Opaque references confer no authority over referenced entities. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:flow:write",
+      "targetActions": [
+        "numbering:flow:external:register",
+        "numbering:flow:relation:link"
+      ],
+      "evidence": "Immutable migration 241 binds the two POST routes to flow:write; migration 358 and batch 110 split register/link with stable actor, full receipt and atomic outbox. No implied allocation or referenced-entity mutation. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:governance:read",
+      "targetActions": [
+        "numbering:governance:quota:read",
+        "numbering:governance:template:diff"
+      ],
+      "evidence": "Immutable migration 238 and the retired NumberingGovernanceController exact annotations protect quota/template-diff GETs. Migration 360 and batch 111 split those queries. No derivation authority. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:governance:derive",
+      "targetActions": [
+        "numbering:governance:template:derive"
+      ],
+      "evidence": "Immutable migration 238 and the retired derive-missing POST annotation use governance:derive. Migration 360 and batch 111 require explicit stable template/version selection and whole-batch final facts. Legacy same-code template provenance is NOT inferred; unresolved provenance remains blocked. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:regulatory:post",
+      "targetActions": [
+        "numbering:regulatory:post"
+      ],
+      "evidence": "Immutable migration 244 binds the corresponding posting/action POST to this exact code; migration 356 and batch 109 retain it with stable four-eyes identity, immutable receipts and final atomic transaction. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:regulatory:request",
+      "targetActions": [
+        "numbering:regulatory:request"
+      ],
+      "evidence": "Immutable migration 244 binds the corresponding posting/action POST to this exact code; migration 356 and batch 109 retain it with stable four-eyes identity, immutable receipts and final atomic transaction. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:regulatory:read",
+      "targetActions": [
+        "numbering:regulatory:list"
+      ],
+      "evidence": "Immutable migration 244 binds GET /sys/numbering/regulatory/entries to regulatory:read; migration 356 and batch 109 provide the final policy-filtered query. No mutation or approval authority. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:regulatory:approve",
+      "targetActions": [
+        "numbering:regulatory:approve",
+        "numbering:regulatory:reject"
+      ],
+      "evidence": "Immutable migration 244 explicitly uses regulatory:approve on both /actions/{id}/approve and /reject. Migration 356 and batch 109 split these actions; stable four-eyes separation still mandatory. No requests or posting authority. Exact action correspondence only: preserve original scope, source, validity and data conditions. Platform-owned historical edges do not become tenant grants; scope feasibility remains a separate blocking gate."
+    },
+    {
+      "sourceAction": "numbering:rule:read",
+      "targetActions": [
+        "numbering:rule:read",
+        "numbering:rule:audit:read"
+      ],
+      "evidence": "Exact historical numbering rule action retained by NumberingRuleMetadata and immutable migration 341; lifecycle carriers 230, scheduled publication 231, structured rule carriers and audit 235. Implementation evidence batch 96 provides final PEP. 235 explicitly bound GET /sys/numbering/rules/audit to numbering:rule:read; preserve its read capability as the finite independent audit action. Preserve original scope, conditions, source validity and stable publication actor; action correspondence is not equivalence or a grant."
+    },
+    {
+      "sourceAction": "numbering:rule:create",
+      "targetActions": [
+        "numbering:rule:create"
+      ],
+      "evidence": "Exact historical numbering rule action retained by NumberingRuleMetadata and immutable migration 341; lifecycle carriers 230, scheduled publication 231, structured rule carriers and audit 235. Implementation evidence batch 96 provides final PEP. Only this exact action is retained; no other lifecycle capability is inferred. Preserve original scope, conditions, source validity and stable publication actor; action correspondence is not equivalence or a grant."
+    },
+    {
+      "sourceAction": "numbering:rule:update",
+      "targetActions": [
+        "numbering:rule:update"
+      ],
+      "evidence": "Exact historical numbering rule action retained by NumberingRuleMetadata and immutable migration 341; lifecycle carriers 230, scheduled publication 231, structured rule carriers and audit 235. Implementation evidence batch 96 provides final PEP. Only this exact action is retained; no other lifecycle capability is inferred. Preserve original scope, conditions, source validity and stable publication actor; action correspondence is not equivalence or a grant."
+    },
+    {
+      "sourceAction": "numbering:rule:preview",
+      "targetActions": [
+        "numbering:rule:preview"
+      ],
+      "evidence": "Exact historical numbering rule action retained by NumberingRuleMetadata and immutable migration 341; lifecycle carriers 230, scheduled publication 231, structured rule carriers and audit 235. Implementation evidence batch 96 provides final PEP. Only this exact action is retained; no other lifecycle capability is inferred. Preserve original scope, conditions, source validity and stable publication actor; action correspondence is not equivalence or a grant."
+    },
+    {
+      "sourceAction": "numbering:rule:publish",
+      "targetActions": [
+        "numbering:rule:publish"
+      ],
+      "evidence": "Exact historical numbering rule action retained by NumberingRuleMetadata and immutable migration 341; lifecycle carriers 230, scheduled publication 231, structured rule carriers and audit 235. Implementation evidence batch 96 provides final PEP. Only this exact action is retained; no other lifecycle capability is inferred. Preserve original scope, conditions, source validity and stable publication actor; action correspondence is not equivalence or a grant."
+    },
+    {
+      "sourceAction": "numbering:rule:delete",
+      "targetActions": [
+        "numbering:rule:delete"
+      ],
+      "evidence": "Exact historical numbering rule action retained by NumberingRuleMetadata and immutable migration 341; lifecycle carriers 230, scheduled publication 231, structured rule carriers and audit 235. Implementation evidence batch 96 provides final PEP. Only this exact action is retained; no other lifecycle capability is inferred. Preserve original scope, conditions, source validity and stable publication actor; action correspondence is not equivalence or a grant."
+    },
+    {
+      "sourceAction": "numbering:rule:retire",
+      "targetActions": [
+        "numbering:rule:retire"
+      ],
+      "evidence": "Exact historical numbering rule action retained by NumberingRuleMetadata and immutable migration 341; lifecycle carriers 230, scheduled publication 231, structured rule carriers and audit 235. Implementation evidence batch 96 provides final PEP. Only this exact action is retained; no other lifecycle capability is inferred. Preserve original scope, conditions, source validity and stable publication actor; action correspondence is not equivalence or a grant."
+    },
+    {
+      "sourceAction": "system:tenant:freeze",
+      "targetActions": [
+        "platform:tenant:freeze"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b TenantManagementAccessGuard FREEZE_AUTHORITIES and TenantController exact lifecycle route; implementation batch 105 replaces the same command with TenantLifecycleMetadata and locked before/proposed facts. Preserve PLATFORM source and scope; recent MFA, lifecycle transition, reference checks and semantic/data/source equivalence remain mandatory. No profile mutation, directory read, other lifecycle command or cross-scope authority is included. Action correspondence only; no grant or cutover proof."
+    },
+    {
+      "sourceAction": "system:tenant:unfreeze",
+      "targetActions": [
+        "platform:tenant:unfreeze"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b TenantManagementAccessGuard UNFREEZE_AUTHORITIES and TenantController exact lifecycle route; implementation batch 105 replaces the same command with TenantLifecycleMetadata and locked before/proposed facts. Preserve PLATFORM source and scope; recent MFA, lifecycle transition, reference checks and semantic/data/source equivalence remain mandatory. No profile mutation, directory read, other lifecycle command or cross-scope authority is included. Action correspondence only; no grant or cutover proof."
+    },
+    {
+      "sourceAction": "system:tenant:decommission",
+      "targetActions": [
+        "platform:tenant:decommission"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b TenantManagementAccessGuard DECOMMISSION_AUTHORITIES and TenantController exact lifecycle route; implementation batch 105 replaces the same command with TenantLifecycleMetadata and locked before/proposed facts. Preserve PLATFORM source and scope; recent MFA, lifecycle transition, reference checks and semantic/data/source equivalence remain mandatory. No profile mutation, directory read, other lifecycle command or cross-scope authority is included. Action correspondence only; no grant or cutover proof."
+    },
+    {
+      "sourceAction": "system:tenant:delete",
+      "targetActions": [
+        "platform:tenant:delete"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b TenantManagementAccessGuard DELETE_AUTHORITIES and TenantController exact lifecycle route; implementation batch 105 replaces the same command with TenantLifecycleMetadata and locked before/proposed facts. Preserve PLATFORM source and scope; recent MFA, lifecycle transition, reference checks and semantic/data/source equivalence remain mandatory. No profile mutation, directory read, other lifecycle command or cross-scope authority is included. Action correspondence only; no grant or cutover proof."
+    },
+    {
+      "sourceAction": "system:role:list",
+      "targetActions": [
+        "access:role:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b RoleManagementAccessGuard.READ_AUTHORITIES guarded RoleController GET /sys/roles, /{id} and /all; RoleReadMetadata maps list/detail/options with current SQL object filtering. Preserve source owner scope and validity. Does not imply member/permission bindings, constraint catalogs, mutation or platform cross-tenant governance. Action correspondence only; data/source/equivalence gates remain mandatory."
+    },
+    {
+      "sourceAction": "scheduling:audit:view",
+      "sourceScope": "TENANT",
+      "targetActions": [
+        "scheduling:audit:list",
+        "scheduling:audit:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b SchedulingAccessGuard.canViewAudit and SchedulingService.listAudits returned metadata and detail within exact native tenant ownership (tenantPredicate, including platform NULL). SchedulingAuditMetadata and migrations 368/369 split list/detail in the same owner scope. Preserve every source, validity and data condition; no scheduling wildcard expansion, cross-tenant inspection or grant is inferred. Action correspondence only, not equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "scheduling:audit:view",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:scheduling:audit:list",
+        "platform:scheduling:audit:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b SchedulingAccessGuard.canViewAudit and SchedulingService.listAudits returned metadata and detail within exact native tenant ownership (tenantPredicate, including platform NULL). SchedulingAuditMetadata and migrations 368/369 split list/detail in the same owner scope. Preserve every source, validity and data condition; no scheduling wildcard expansion, cross-tenant inspection or grant is inferred. Action correspondence only, not equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:auth:view",
+      "sourceScope": "TENANT",
+      "targetActions": [
+        "audit:authorization:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthorizationAuditAccessGuard and AuthorizationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthorizationAuditReadMetadata and migration 324 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:auth:view",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:audit:authorization:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthorizationAuditAccessGuard and AuthorizationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthorizationAuditReadMetadata and migration 324 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:auth:export",
+      "sourceScope": "TENANT",
+      "targetActions": [
+        "audit:authorization:export"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthorizationAuditAccessGuard and AuthorizationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthorizationAuditReadMetadata and migration 324 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:auth:export",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:audit:authorization:export"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthorizationAuditAccessGuard and AuthorizationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthorizationAuditReadMetadata and migration 324 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:authentication:view",
+      "sourceScope": "TENANT",
+      "targetActions": [
+        "audit:authentication:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthenticationAuditAccessGuard and AuthenticationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthenticationAuditReadMetadata and migration 325 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:authentication:view",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:audit:authentication:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthenticationAuditAccessGuard and AuthenticationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthenticationAuditReadMetadata and migration 325 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:authentication:export",
+      "sourceScope": "TENANT",
+      "targetActions": [
+        "audit:authentication:export"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthenticationAuditAccessGuard and AuthenticationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthenticationAuditReadMetadata and migration 325 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:audit:authentication:export",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:audit:authentication:export"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. AuthenticationAuditAccessGuard and AuthenticationAuditController independently gate view and export; resolveTenantId confines tenant actors and platform target governance has explicit lifecycle/reason checks. AuthenticationAuditReadMetadata and migration 325 bind the corresponding current query/export operation. Read never implies export or purge; platform governance retains target checks. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:menu:list",
+      "targetActions": [
+        "access:menu:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. MenuManagementAccessGuard.READ_AUTHORITIES separately gates list/tree-all/parent/check-name/check-url. DELETE_AUTHORITIES explicitly accepts both delete and batch-delete for single and batch deletion. MenuMetadata and migration 342 register the same carrier operations. No navigation, requirement mutation, creation or edit is inferred. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:menu:delete",
+      "targetActions": [
+        "access:menu:delete"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. MenuManagementAccessGuard.READ_AUTHORITIES separately gates list/tree-all/parent/check-name/check-url. DELETE_AUTHORITIES explicitly accepts both delete and batch-delete for single and batch deletion. MenuMetadata and migration 342 register the same carrier operations. No navigation, requirement mutation, creation or edit is inferred. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "system:menu:batch-delete",
+      "targetActions": [
+        "access:menu:delete"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. MenuManagementAccessGuard.READ_AUTHORITIES separately gates list/tree-all/parent/check-name/check-url. DELETE_AUTHORITIES explicitly accepts both delete and batch-delete for single and batch deletion. MenuMetadata and migration 342 register the same carrier operations. No navigation, requirement mutation, creation or edit is inferred. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "idempotent:ops:view",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:idempotent:metrics:read",
+        "platform:idempotent:rule:read",
+        "platform:idempotent:rule:create",
+        "platform:idempotent:rule:update",
+        "platform:idempotent:rule:delete",
+        "platform:idempotent:rule:status",
+        "platform:idempotent:record:read",
+        "platform:idempotent:record:retry",
+        "platform:idempotent:blacklist:read",
+        "platform:idempotent:blacklist:create",
+        "platform:idempotent:blacklist:delete"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. IdempotentMetricsAccessGuard explicitly requires PLATFORM. Class-level guards on IdempotentMetricsController and IdempotentConsoleController cover metrics, rule CRUD/enable/disable, record read/retry and blacklist CRUD. IdempotentMetricsMetadata and IdempotentConsoleMetadata with migrations 332/334 replace these exact functions; this reviewed finite list never expands to future operations, and does not confer tenant credentials or caller-supplied key ownership. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "dict:platform:manage",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:dict:type:read",
+        "platform:dict:type:create",
+        "platform:dict:type:update",
+        "platform:dict:type:delete",
+        "platform:dict:item:read",
+        "platform:dict:item:create",
+        "platform:dict:item:update",
+        "platform:dict:item:delete",
+        "platform:dict:override:summary",
+        "platform:dict:override:read"
+      ],
+      "evidence": "Historical HEAD b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b. DictPlatformAccessGuard explicitly requires PLATFORM; PlatformDictController applies it to type/item CRUD including batch deletion, lookup/map/label reads, and override summary/details. PlatformDictionaryMetadata and migration 336 replace these operations. No tenant overlay writes or future dictionary actions are inferred; builtin protection and governed tenant target checks remain mandatory. Preserve owner scope, source validity, object restrictions and field/data predicates; action correspondence only, not an applied grant, semantic equivalence or cutover proof."
+    },
+    {
+      "sourceAction": "scheduling:cluster:view",
+      "sourceScope": "PLATFORM",
+      "targetActions": [
+        "platform:scheduling:cluster:read"
+      ],
+      "evidence": "Historical SchedulingAccessGuard and GET /scheduling/quartz/cluster-status exposed the infrastructure snapshot only in PLATFORM scope. The new final platform query and 371 carrier migration retain that platform selection. Do not map TENANT-owned permissions, old wildcards, configuration or task execution; tenant coarse infrastructure access is retired. Explicit action correspondence only; source/data equivalence and cutover gates remain mandatory."
+    }
+  ]
+}

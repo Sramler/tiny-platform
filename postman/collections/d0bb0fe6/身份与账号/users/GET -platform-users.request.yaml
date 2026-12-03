@@ -1,0 +1,48 @@
+$kind: http-request
+id: 01463ed6-d234-5f14-908c-bcbd23e66faa
+name: GET /platform/users
+description: |-
+  GET /platform/users
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `keyword`（String · 可选）。
+
+  查询参数 `enabled`（Boolean · 可选）。
+
+  查询参数 `status`（String · 可选）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query：page 为从 0 开始的页码，size 默认 10。前端将 current 减一后传 page。keyword、enabled（布尔值）、status（ACTIVE、DISABLED 或 REMOVED）可省略。响应 content 的 userId 用于详情和角色请求，revision 用于批量移除。
+
+  使用获准的平台活动作用域。写请求需要同一会话的 CSRF。示例中的账号、角色及修订号为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java:37`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/users?page=0&size=10"
+method: GET
+queryParams:
+  - key: keyword
+    value: "{{keyword}}"
+    disabled: true
+    description: String · 可选
+  - key: enabled
+    value: "{{enabled}}"
+    disabled: true
+    description: Boolean · 可选
+  - key: status
+    value: "{{status}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+  - key: size
+    value: "10"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("平台用户响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); pm.expect(body.totalElements).to.match(/^\d+$/); });
+    language: text/javascript
+examples: ./.resources/GET -platform-users.resources/examples
+order: 1000

@@ -1,0 +1,17 @@
+{
+  "tests": 55,
+  "typecheck": "passed",
+  "build": "passed",
+  "actual_ui": [
+    "OFF自动读取后完整展示状态、两种方式和空有效期",
+    "开关ON/OFF不折叠且保持PASSWORD90输入",
+    "右上角关闭取消与确认离开保护草稿",
+    "重开自动比较revision4，OFF草稿PASSWORD90仍在且禁止保存至明确确认",
+    "测试草稿已恢复空值并关闭",
+    "只读详情无底部关闭按钮"
+  ],
+  "configuration_puts": 0,
+  "database_unchanged": true,
+  "release_epoch": 13,
+  "limits": "本轮不重复真实密码挑战或配置写入；验证后手动提交和禁止重放由Editor与Host回归测试覆盖。关闭配置保存仍按既有后端协议清空methods/age，页面已明确说明。"
+}

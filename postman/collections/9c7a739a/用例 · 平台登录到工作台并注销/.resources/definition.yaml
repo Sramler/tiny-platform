@@ -1,0 +1,4 @@
+$kind: collection
+id: 3f0149ae-5875-5d24-931b-5986a03989fd
+description: 使用 tiny-platform dev 在 Collection Runner 中运行此文件夹。使用已有的本地账号凭据，只登录一次。整轮共享同一个 Cookie jar，验证账号、作用域、MFA 状态和菜单树。登录及注销前自动获取 CSRF，注销后身份接口应返回 401。
+order: 5000

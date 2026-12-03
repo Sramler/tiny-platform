@@ -1,0 +1,80 @@
+$kind: http-request
+id: b6d6789c-950c-5101-baac-abe6609c3988
+name: GET /platform/audit/authorization/export
+description: |-
+  使用与接口匹配的平台活动作用域和获授权的同源会话。
+
+  下载匹配记录的 UTF-8 CSV 附件。带上本次导出的实际理由 reason 和工单 ticketId，服务端会审计并执行导出权限和限额检查。响应不是 JSON。 支持按时间范围和业务字段过滤。startTime、endTime 使用 ISO 本地日期时间。 可按操作人、目标用户、事件、结果、资源权限、决策原因和载体条件过滤。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthorizationAuditQueryController.java:46`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/audit/authorization/export"
+method: GET
+headers:
+  Accept: text/csv
+queryParams:
+  - key: tenantId
+    value: "{{tenantId}}"
+    disabled: true
+    description: Long
+  - key: eventType
+    value: "{{eventType}}"
+    disabled: true
+    description: String
+  - key: actorUserId
+    value: "{{actorUserId}}"
+    disabled: true
+    description: Long
+  - key: targetUserId
+    value: "{{targetUserId}}"
+    disabled: true
+    description: Long
+  - key: result
+    value: "{{result}}"
+    disabled: true
+    description: String
+  - key: resourcePermission
+    value: "{{resourcePermission}}"
+    disabled: true
+    description: String
+  - key: detailReason
+    value: "{{detailReason}}"
+    disabled: true
+    description: String
+  - key: carrierType
+    value: "{{carrierType}}"
+    disabled: true
+    description: String
+  - key: requirementGroup
+    value: "{{requirementGroup}}"
+    disabled: true
+    description: Integer
+  - key: decision
+    value: "{{decision}}"
+    disabled: true
+    description: String
+  - key: startTime
+    value: "{{startTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: endTime
+    value: "{{endTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: reason
+    value: "{{reason}}"
+    disabled: true
+    description: String · 可选
+  - key: ticketId
+    value: "{{ticketId}}"
+    disabled: true
+    description: String · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回审计 CSV 附件', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'); pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'); });
+    language: text/javascript
+examples: ./.resources/GET -platform-audit-authorization-export.resources/examples
+order: 4000

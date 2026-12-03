@@ -1,0 +1,8 @@
+{
+  "tiny-platform-migration/src/main/java/com/tiny/platform/migration/LegacyTotpVerificationMigration.java": "4ad30e0560bb6b823d79fae60f8c0bb65c4eb0c787a1f2042dd61a325308b08c",
+  "tiny-platform-migration/src/main/resources/com/tiny/platform/migration/482-legacy-totp-review.json": "80cddc0eba30439d94efc5df5c3ad6e9d8bacee12af92315cbe0cb72ffb145cd",
+  "tiny-platform-boot/src/main/resources/db/changelog/482-legacy-totp-resource-security.yaml": "6995528a6b84668a64ffc820b1808256d785afa7ac2f0e43bce841d780e55f0b",
+  "tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml": "45212c0b5a7f1192b63ac2db635901ac4b24a5bdb3e5748d341d8c6cbf6b8636",
+  "tiny-platform-migration/target/classes/com/tiny/platform/migration/LegacyTotpVerificationMigration.class": "2c143ab9d829f69435694d4f3eac968dfeed3ec1237bbe607bafe2cd6efc3175",
+  "tiny-platform-boot/target/classes/db/changelog/482-legacy-totp-resource-security.yaml": "6995528a6b84668a64ffc820b1808256d785afa7ac2f0e43bce841d780e55f0b"
+}

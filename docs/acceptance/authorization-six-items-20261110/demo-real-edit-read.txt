@@ -1,0 +1,12 @@
+### Result
+{"status":200,"id":"11","revision":"1","productCode":"RV20261031DEMOAUTH","productName":"E2E_SIX_ITEMS_20261110_1954","definitionKeys":["amount","billable","currency","planTier","productCode","productName","status","unit","unitPrice","usageDate","usageQty"],"nullFields":[],"fieldAccess":{"readable":["planTier","billable","attachmentInfo","startDate","startTime","priority","apiKey","description","taxRate","currency","amount","minValue","maxValue","usageQty","unit","categoryPath","searchKeyword","selectedFeatures","departmentId","productName","tags","paymentMethod","unitPrice","themeColor","discountPercentage","customerName","notes","metadata","status","endDate","endTime","usageDate","usageTime","productCode","region","qualityScore"],"writable":["planTier","billable","attachmentInfo","startDate","startTime","priority","apiKey","description","taxRate","currency","amount","minValue","maxValue","usageQty","unit","categoryPath","searchKeyword","selectedFeatures","departmentId","productName","tags","paymentMethod","unitPrice","themeColor","discountPercentage","customerName","notes","metadata","status","endDate","endTime","usageDate","usageTime","productCode","region","qualityScore"]}}
+### Ran Playwright code
+```js
+await (async page => {const response=page.waitForResponse(r=>r.request().method()==="GET"&&new URL(r.url()).pathname==="/demo/export-usage/11/edit");await page.getByRole("button",{name:"edit 编辑",exact:true}).click();const r=await response;const b=await r.json();return {status:r.status(),id:b.id,revision:b.revision,productCode:b.definition?.productCode,productName:b.definition?.productName,description:b.definition?.description,definitionKeys:Object.keys(b.definition??{}),nullFields:Object.entries(b.definition??{}).filter(([k,v])=>v===null).map(([k])=>k),fieldAccess:b.fieldAccess};})(page);
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-52-17-045Z.log#L841-L843

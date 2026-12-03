@@ -1,0 +1,115 @@
+{
+  "readOnly": true,
+  "actor": "1481",
+  "action": "platform:identity:update",
+  "activePolicyEpoch": 17,
+  "sources": [
+    {
+      "sourceId": "52094",
+      "roleId": "1040",
+      "action": "platform:identity:update",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "SUBJECT",
+              "name": "id"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "1481"
+            }
+          },
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "scopeType"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "PLATFORM"
+            }
+          },
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "ownedBySubject"
+            },
+            "expected": {
+              "kind": "flag",
+              "value": false
+            }
+          },
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "targetBuiltin"
+            },
+            "expected": {
+              "kind": "flag",
+              "value": false
+            }
+          }
+        ]
+      },
+      "authorization": {
+        "id": "grant:3ac3de84-7ddd-3204-a648-f4031960d7b3",
+        "scope": {
+          "kind": "PLATFORM",
+          "id": "platform"
+        },
+        "action": "platform:identity:update",
+        "resourceType": "native-identity",
+        "allowPolicies": [
+          {
+            "id": "account-administration-1481-platform-identity-update",
+            "scope": {
+              "kind": "PLATFORM",
+              "id": "platform"
+            },
+            "action": "platform:identity:update",
+            "resourceType": "native-identity",
+            "effect": "ALLOW",
+            "condition": {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "equal",
+                  "attribute": {
+                    "namespace": "SUBJECT",
+                    "name": "id"
+                  },
+                  "expected": {
+                    "kind": "text",
+                    "value": "1481"
+                  }
+                },
+                {
+                  "kind": "equal",
+                  "attribute": {
+                    "namespace": "RESOURCE",
+                    "name": "scopeType"
+                  },
+                  "expected": {
+                    "kind": "text",
+                    "value": "PLATFORM"
+                  }
+                }
+              ]
+            },
+            "obligations": []
+          }
+        ]
+      },
+      "epoch": "15",
+      "provenanceKind": "GRANT_COMMAND",
+      "provenanceId": "3ac3de84-7ddd-3204-a648-f4031960d7b3"
+    }
+  ],
+  "policies": []
+}

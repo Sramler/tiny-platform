@@ -1,0 +1,7 @@
+# Broad JSON "name" field diagnostic only; this is not a RESOURCE.name attribute count. The recursive semantic check in policy-reference-check.json is authoritative.
+resource_name_conditions
+359
+epoch	name_facts
+13	1
+
+

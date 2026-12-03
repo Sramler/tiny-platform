@@ -1,0 +1,27 @@
+$kind: http-example
+id: cce39800-d048-5162-8019-a5cb05b26787
+request:
+  url: "{{baseUrl}}/dict/overlays"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "baselineItemId": 70,
+        "label": "租户自定义标签"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "id": 71
+      }
+order: 1000

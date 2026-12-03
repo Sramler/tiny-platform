@@ -1,0 +1,73 @@
+$kind: http-example
+id: 7a59f19d-d5f2-50e1-b070-0687fc7e8411
+request:
+  url: "{{baseUrl}}/sys/ui-actions?limit=50&offset=0&paged=false"
+  method: GET
+  queryParams:
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String
+    - key: enabled
+      value: "{{enabled}}"
+      disabled: true
+      description: Boolean
+    - key: limit
+      value: "50"
+      description: Integer
+    - key: offset
+      value: "0"
+      description: Integer
+    - key: parentMenuId
+      value: "{{parentMenuId}}"
+      disabled: true
+      description: Long
+    - key: keyword
+      value: "{{keyword}}"
+      disabled: true
+      description: String
+    - key: method
+      value: "{{method}}"
+      disabled: true
+      description: String
+    - key: referenceSourceId
+      value: "{{referenceSourceId}}"
+      disabled: true
+      description: Long
+    - key: referenceTargetId
+      value: "{{referenceTargetId}}"
+      disabled: true
+      description: Long
+    - key: paged
+      value: "false"
+      description: boolean · 可选，默认 false
+    - key: identifier
+      value: "{{identifier}}"
+      disabled: true
+      description: String · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "name": "example_button",
+          "title": "演示按钮",
+          "actionKey": "example_read",
+          "pagePath": "/system/user",
+          "presentationKind": "UI_ACTION",
+          "parentMenuId": "30",
+          "parentUiActionId": null,
+          "sort": 10,
+          "enabled": true,
+          "id": "31",
+          "tenantId": "3",
+          "kind": "UI_ACTION"
+        }
+      ]
+order: 2000

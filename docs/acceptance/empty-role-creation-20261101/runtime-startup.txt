@@ -1,0 +1,4 @@
+2026-11-01 11:16:51.259 [main] INFO  com.tiny.platform.boot.TinyPlatformBootApplication traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Starting TinyPlatformBootApplication using Java 21.0.5 with PID 95594 (/Users/bliu/code/tiny-platform/tiny-platform-boot/target/classes started by bliu in /Users/bliu/code/tiny-platform)
+2026-11-01 11:16:51.278 [main] INFO  com.tiny.platform.boot.TinyPlatformBootApplication traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - The following 1 profile is active: "dev"
+2026-11-01 11:17:06.551 [main] INFO  liquibase.ui traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Database is up to date, no changesets to execute
+2026-11-01 11:17:28.295 [main] INFO  com.tiny.platform.boot.TinyPlatformBootApplication traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Started TinyPlatformBootApplication in 46.364 seconds (process running for 53.644)

@@ -1,0 +1,70 @@
+databaseChangeLog:
+  - changeSet:
+      id: 218-extend-numbering-rule-version-policies
+      author: codex
+      comment: 为已执行 217 的宿主库增加结构化编号规则策略字段
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - dbms:
+            type: mysql
+        - tableExists:
+            tableName: document_number_rule_version
+        - not:
+            columnExists:
+              tableName: document_number_rule_version
+              columnName: encoding_mode
+      changes:
+        - addColumn:
+            tableName: document_number_rule_version
+            columns:
+              - column:
+                  name: encoding_mode
+                  type: VARCHAR(24)
+                  defaultValue: AUTO
+                  constraints:
+                    nullable: false
+              - column:
+                  name: duplicate_policy
+                  type: VARCHAR(32)
+                  defaultValue: REJECT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: gap_policy
+                  type: VARCHAR(32)
+                  defaultValue: ALLOW_WITH_AUDIT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: synchronization_policy
+                  type: VARCHAR(32)
+                  defaultValue: SNAPSHOT_ON_GENERATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: identifier_flag
+                  type: TINYINT(1)
+                  defaultValueNumeric: 1
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 218-create-numbering-rule-element
+      author: codex
+      comment: 持久化编号规则版本的有序元素源定义
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - dbms:
+            type: mysql
+        - not:
+            tableExists:
+              tableName: document_number_rule_element
+      changes:
+        - sqlFile:
+            dbms: mysql
+            path: db/tiny-numbering-structured-rule-002.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: false

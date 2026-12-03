@@ -1,0 +1,48 @@
+$kind: http-request
+id: 746c5a19-029b-53cb-b054-3c9535e067cd
+name: PUT /sys/tenants/{id}
+description: |-
+  PUT /sys/tenants/{id}
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  前端调用契约：Path id 取平台租户列表中选中记录的 id。Body 只传 expectedRevision 和 changes。expectedRevision 取同一租户编辑响应的 profileRevision 字符串。changes 仅携带已修改的资料字段，例如 name、联系人、套餐或配额。生命周期状态使用独立操作。
+
+  使用获准的同源会话。提交需要同一会话的 CSRF。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantProfileController.java:17`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+body:
+  type: json
+  content: |-
+    {
+      "expectedRevision": "{{tenantProfileRevision}}",
+      "changes": {
+        "name": "演示租户（更新）"
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("租户目录响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-tenants-{id}.resources/examples
+order: 5000

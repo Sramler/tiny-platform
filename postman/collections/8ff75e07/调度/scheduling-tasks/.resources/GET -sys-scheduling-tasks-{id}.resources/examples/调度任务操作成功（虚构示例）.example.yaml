@@ -1,0 +1,48 @@
+$kind: http-example
+id: 46ab395d-231a-5238-88da-056c37f4b6f3
+request:
+  url: "{{baseUrl}}/sys/scheduling/tasks/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "86"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "record": {
+          "code": "example_task",
+          "name": "演示任务",
+          "executor": "example-executor",
+          "owner": null,
+          "timeoutSec": 60,
+          "maxRetry": 0,
+          "blockStrategy": "WAIT",
+          "routeStrategy": "FIRST",
+          "enabled": true,
+          "scheduleType": "NONE",
+          "autoScheduleEnabled": false,
+          "scheduleConfig": "",
+          "scheduleTimezone": "UTC",
+          "misfireStrategy": "DO_NOTHING",
+          "executionAuthorityUntil": null,
+          "id": "86",
+          "revision": "4",
+          "recordTenantId": "3",
+          "typeId": null,
+          "createdBy": "42",
+          "concurrencyPolicy": "SINGLETON"
+        },
+        "description": null,
+        "params": "{}",
+        "paramSchema": null,
+        "retryPolicy": null
+      }
+order: 1000

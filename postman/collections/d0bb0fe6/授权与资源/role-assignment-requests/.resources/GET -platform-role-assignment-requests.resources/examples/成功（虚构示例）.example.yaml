@@ -1,0 +1,54 @@
+$kind: http-example
+id: 8ae3a2ca-d137-5e33-816f-bc2e2728f74c
+request:
+  url: "{{baseUrl}}/platform/role-assignment-requests?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: targetUserId
+      value: "{{targetUserId}}"
+      disabled: true
+      description: Long · 可选
+    - key: status
+      value: "{{status}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+    - key: size
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "51",
+            "targetUserId": "42",
+            "targetUsername": "example-user",
+            "targetDisplayName": "演示账号",
+            "roleId": "7",
+            "roleCode": "example-role",
+            "roleName": "演示角色",
+            "actionType": "GRANT",
+            "status": "PENDING",
+            "requestedBy": "43",
+            "requestedAt": "2026-12-02T11:00:00",
+            "requestedEndTime": null,
+            "reason": "演示授权申请",
+            "allowedActions": [
+              "cancel"
+            ]
+          }
+        ],
+        "totalElements": "1",
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 20
+      }
+order: 1000

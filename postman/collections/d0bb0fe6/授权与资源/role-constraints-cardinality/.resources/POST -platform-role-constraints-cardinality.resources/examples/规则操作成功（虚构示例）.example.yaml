@@ -1,0 +1,28 @@
+$kind: http-example
+id: e507224d-64e0-58d3-a1c4-e71e91b5e25b
+request:
+  url: "{{baseUrl}}/platform/role-constraints/cardinality"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Idempotency-Key
+      value: "{{roleConstraintCommandKey}}"
+      description: 为一次独立提交填写幂等键，重试时复用
+  body:
+    type: json
+    content: |-
+      {
+        "roleId": 7,
+        "scopeType": "PLATFORM",
+        "maxAssignments": 5
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

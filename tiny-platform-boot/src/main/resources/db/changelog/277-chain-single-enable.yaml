@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 277-chain-single-enable
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              UPDATE scheduling_chain SET enabled = FALSE
+              WHERE cron_enabled = FALSE
+                AND (NULLIF(TRIM(cron_expression), '') IS NOT NULL OR fixed_rate_seconds > 0);
+        - dropColumn:
+            tableName: scheduling_chain
+            columnName: cron_enabled

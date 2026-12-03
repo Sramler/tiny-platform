@@ -1,0 +1,27 @@
+$kind: http-request
+id: d0e72896-993b-53c7-bd28-d403f10d01d5
+name: GET /dict/types/{dictTypeId}/overlay-candidates
+description: |-
+  使用当前租户作用域下有权读取该资源的同源会话。
+
+  dictTypeId 取可用字典类型 ID，返回当前租户可覆盖的字典项。
+
+  示例编码及 ID 均为虚构，调用时替换为当前作用域内的实际值。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/DictController.java:215`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/dict/types/:dictTypeId/overlay-candidates"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: dictTypeId
+    value: "{{dictTypeId}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('字典读取返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -dict-types-{dictTypeId}-overlay-candidates.resources/examples
+order: 6000

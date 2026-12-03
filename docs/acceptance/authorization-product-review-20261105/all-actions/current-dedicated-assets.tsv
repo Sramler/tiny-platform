@@ -1,0 +1,76 @@
+capture	tiny_web	2026-11-05 17:31:44
+test_subject	3297	RV20261031GRANT	0	0	2026-10-31 12:14:28.577942
+test_subject	3298	TEST_EDIT_FUNCTION_NOV	0	0	2026-11-03 12:24:11.461343
+test_subject	3299	TEST_RESOURCE_LIFECYCLE_NOV	0	0	2026-11-03 17:06:59.012135
+test_subject	3300	integration-field-3c9ab3af18	0	0	2026-11-05 08:27:48.356401
+chain	1	1	demo_dag	示例DAG计划	1	0	NULL
+chain	2	1	export_pipeline	数据导出流水线	1	0	NULL
+chain	3	1	report_pipeline	报表计算流水线	1	0	NULL
+chain	4	1	health_check	健康检查	1	0	NULL
+chain	5	1	sales-report-pipeline-1773059280997-i1cy8z	E2E 销售报表流水线 sales-report-pipeline-1773059280997-i1cy8z	1	0	NULL
+chain	6	1	sales-report-pipeline-1773059378370-hg477d	E2E 销售报表流水线 sales-report-pipeline-1773059378370-hg477d	1	0	NULL
+chain	7	1	sales-report-pipeline-1773059494640-5bndba	E2E 销售报表流水线 sales-report-pipeline-1773059494640-5bndba	1	0	NULL
+chain	8	1	sales-report-pipeline-1773059577826-bthfnh	E2E 销售报表流水线 sales-report-pipeline-1773059577826-bthfnh	1	0	NULL
+chain	9	1	sales-report-pipeline-1773059665555-f6zrig	E2E 销售报表流水线 sales-report-pipeline-1773059665555-f6zrig	1	0	NULL
+chain	10	1	sales-report-pipeline-1773059845950-ze4e5l	E2E 销售报表流水线 sales-report-pipeline-1773059845950-ze4e5l	1	0	NULL
+chain	11	1	sales-report-pipeline-1773059897378-r23k0y	E2E 销售报表流水线 sales-report-pipeline-1773059897378-r23k0y	1	0	NULL
+chain	12	1	sales-report-pipeline-1773059961791-25ojn5	E2E 销售报表流水线 sales-report-pipeline-1773059961791-25ojn5	1	0	NULL
+chain	13	1	sales-report-pipeline-1773060021928-s4l29v	E2E 销售报表流水线 sales-report-pipeline-1773060021928-s4l29v	1	0	NULL
+chain	14	1	serial-sales-pipeline-1773060035074-eml2ml	E2E 串行流水线 serial-sales-pipeline-1773060035074-eml2ml	1	0	NULL
+chain	15	1	sales-report-pipeline-1773060108647-l5ac43	E2E 销售报表流水线 sales-report-pipeline-1773060108647-l5ac43	1	0	NULL
+chain	16	1	sales-report-pipeline-1773060436954-18nkdr	E2E 销售报表流水线 sales-report-pipeline-1773060436954-18nkdr	1	0	NULL
+chain	17	1	sales-report-pipeline-1773060604850-mofsim	E2E 销售报表流水线 sales-report-pipeline-1773060604850-mofsim	1	0	NULL
+chain	18	1	sales-report-pipeline-1773065458157-x2ah4s	E2E 销售报表流水线 sales-report-pipeline-1773065458157-x2ah4s	1	0	NULL
+chain	19	1	serial-sales-pipeline-1773065476077-62ou7p	E2E 串行流水线 serial-sales-pipeline-1773065476077-62ou7p	1	0	NULL
+chain	20	1	retryable-failure-pipeline-1773066726779-s7qzue	E2E 可恢复失败流水线 retryable-failure-pipeline-1773066726779-s7qzue	1	0	NULL
+chain	21	1	cancellable-pipeline-1773066897260-8l4n6b	E2E 可取消流水线 cancellable-pipeline-1773066897260-8l4n6b	1	0	NULL
+chain	22	1	sales-report-pipeline-1773067048542-i8zxcy	E2E 销售报表流水线 sales-report-pipeline-1773067048542-i8zxcy	1	0	NULL
+chain	23	1	serial-sales-pipeline-1773067067811-f84cd8	E2E 串行流水线 serial-sales-pipeline-1773067067811-f84cd8	1	0	NULL
+chain	24	1	retryable-failure-pipeline-1773067096497-dyryst	E2E 可恢复失败流水线 retryable-failure-pipeline-1773067096497-dyryst	1	0	NULL
+chain	25	1	cancellable-pipeline-1773067137870-nq3kcd	E2E 可取消流水线 cancellable-pipeline-1773067137870-nq3kcd	1	0	NULL
+chain	26	1	retryable-failure-pipeline-1773067749180-nfk0s3	E2E 可恢复失败流水线 retryable-failure-pipeline-1773067749180-nfk0s3	1	0	NULL
+chain	27	1	retryable-failure-pipeline-1773067996485-pjt6cq	E2E 可恢复失败流水线 retryable-failure-pipeline-1773067996485-pjt6cq	1	0	NULL
+chain	28	1	sales-report-pipeline-1773068137389-y2o7le	E2E 销售报表流水线 sales-report-pipeline-1773068137389-y2o7le	1	0	NULL
+chain	29	1	serial-sales-pipeline-1773068157888-7b9c17	E2E 串行流水线 serial-sales-pipeline-1773068157888-7b9c17	1	0	NULL
+chain	30	1	retryable-failure-pipeline-1773068187696-1renl1	E2E 可恢复失败流水线 retryable-failure-pipeline-1773068187696-1renl1	1	0	NULL
+task	1	1	demo_task_a	示例任务A-准备	1	0	0	NULL
+task	2	1	demo_task_b	示例任务B-执行	1	0	0	NULL
+task	3	1	export_prepare	导出-准备	1	0	0	NULL
+task	4	1	export_validate	导出-校验	1	0	0	NULL
+task	5	1	export_execute	导出-执行	1	0	0	NULL
+task	6	1	report_user	报表-用户统计	1	0	0	NULL
+task	7	1	report_order	报表-订单统计	1	0	0	NULL
+task	8	1	report_summary	报表-汇总	1	0	0	NULL
+task	9	1	health_ping	健康检查-检测	1	0	0	NULL
+task	10	1	health_log	健康检查-记录	1	0	0	NULL
+task	11	1	e2e-report-user-1773059281064-trh8ir	E2E-用户统计	1	0	0	NULL
+task	12	1	e2e-report-order-1773059281097-z7ypkz	E2E-订单统计	1	0	0	NULL
+task	13	1	e2e-report-summary-task-1773059281117-1l1fsx	E2E-汇总输出	1	0	0	NULL
+task	14	1	e2e-report-user-1773059378496-edsmso	E2E-用户统计	1	0	0	NULL
+task	15	1	e2e-report-order-1773059378532-6eyiia	E2E-订单统计	1	0	0	NULL
+task	16	1	e2e-report-summary-task-1773059378560-irqvip	E2E-汇总输出	1	0	0	NULL
+task	17	1	e2e-report-user-1773059494742-kk6aqv	E2E-用户统计	1	0	0	NULL
+task	18	1	e2e-report-order-1773059494765-wedr4f	E2E-订单统计	1	0	0	NULL
+task	19	1	e2e-report-summary-task-1773059494785-bvpdm3	E2E-汇总输出	1	0	0	NULL
+task	20	1	e2e-report-user-1773059577883-euc0kc	E2E-用户统计	1	0	0	NULL
+task	21	1	e2e-report-order-1773059577908-2e5rlu	E2E-订单统计	1	0	0	NULL
+task	22	1	e2e-report-summary-task-1773059577930-166m5d	E2E-汇总输出	1	0	0	NULL
+task	23	1	e2e-report-user-1773059665609-14mm4s	E2E-用户统计	1	0	0	NULL
+task	24	1	e2e-report-order-1773059665632-zv6ejv	E2E-订单统计	1	0	0	NULL
+task	25	1	e2e-report-summary-task-1773059665654-84f8ek	E2E-汇总输出	1	0	0	NULL
+task	26	1	e2e-report-user-1773059846008-uczy6h	E2E-用户统计	1	0	0	NULL
+task	27	1	e2e-report-order-1773059846031-3ksy37	E2E-订单统计	1	0	0	NULL
+task	28	1	e2e-report-summary-task-1773059846053-9r1j8k	E2E-汇总输出	1	0	0	NULL
+task	29	1	e2e-report-user-1773059897469-fs92i5	E2E-用户统计	1	0	0	NULL
+task	30	1	e2e-report-order-1773059897503-54l5r0	E2E-订单统计	1	0	0	NULL
+worker	worker-b2743eec	worker-b2743eec	2026-11-05 17:31:42.739578	1
+worker	worker-b73ebf2d	worker-b73ebf2d	2026-09-21 10:04:12.784008	3914851
+menu	295	platform-users
+menu	296	platform-token-debug
+menu	298	process
+ui	330	dict-type-create
+ui	332	dict-type-delete
+ui	334	dict-item-create
+api	11	permission-management-list-get
+api	13	permission-management-detail-get
+api	20	tenant-permission-summary-get

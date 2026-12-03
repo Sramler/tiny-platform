@@ -1,0 +1,26 @@
+$kind: http-example
+id: fe9af1da-a50d-5f13-9762-0ebf0fbd0690
+request:
+  url: "{{baseUrl}}/self/security/sessions/:sessionId"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: sessionId
+      value: demo-current-session
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "error": "当前会话请使用正常退出登录流程",
+        "activeScopeType": "PLATFORM"
+      }
+order: 2000

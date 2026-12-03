@@ -1,0 +1,23 @@
+{
+  "tests": 59,
+  "testStatus": "passed",
+  "existingIdeaDebugRestart": "passed",
+  "database": "tiny_web",
+  "policyVersion": 13,
+  "proposalCount": 4,
+  "protectedBaselineUnchanged": true,
+  "actualAcceptance": [
+    "password-login",
+    "resource-tree",
+    "api-list",
+    "operation-verification-config-read"
+  ],
+  "notClaimed": [
+    "real-refresh",
+    "real-scope-switch",
+    "database-concurrency"
+  ],
+  "businessWrites": false,
+  "authorizationChanged": false,
+  "accountChanged": false
+}

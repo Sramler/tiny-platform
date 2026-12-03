@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 287-pbac-policy-publication-request
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_policy_publication_request (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                proposer_id BIGINT NOT NULL,
+                base_epoch BIGINT NOT NULL,
+                document LONGBLOB NOT NULL,
+                digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                status VARCHAR(16) NOT NULL,
+                created_at TIMESTAMP(6) NOT NULL,
+                expires_at TIMESTAMP(6) NOT NULL,
+                approver_id BIGINT NULL,
+                published_epoch BIGINT NULL,
+                CONSTRAINT ck_pbac_publication_status CHECK (status IN ('PROPOSED','PUBLISHED')),
+                CONSTRAINT ck_pbac_publication_distinct CHECK (approver_id IS NULL OR approver_id <> proposer_id),
+                CONSTRAINT ck_pbac_publication_state CHECK (
+                  (status='PROPOSED' AND approver_id IS NULL AND published_epoch IS NULL) OR
+                  (status='PUBLISHED' AND approver_id IS NOT NULL AND published_epoch=base_epoch+1)),
+                CONSTRAINT ck_pbac_publication_expiry CHECK (expires_at > created_at),
+                INDEX idx_pbac_publication_proposer (proposer_id, created_at)
+              )
+      rollback:
+        - sql:
+            sql: "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Publication approval history requires explicit recovery; automatic rollback prohibited'"

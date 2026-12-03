@@ -1,0 +1,42 @@
+$kind: http-example
+id: 69bee98f-2ebc-56a2-9704-bf86b83a6c3f
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id/operation-verification"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "action": "example:item:update",
+        "revision": "4",
+        "required": true,
+        "methods": [
+          "TOTP"
+        ],
+        "maxAgeSeconds": 120
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "action": "example:item:update",
+        "revision": "5",
+        "required": true,
+        "methods": [
+          "TOTP"
+        ],
+        "maxAgeSeconds": 120
+      }
+order: 1000

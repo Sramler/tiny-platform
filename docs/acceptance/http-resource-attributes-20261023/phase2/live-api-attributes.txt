@@ -1,0 +1,29 @@
+The following is a diff from the previous accessibility tree for Window: "Tiny app" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~													191 按钮 关闭行
++											553 row
++												554 单元格 0-7
++													555 container 接口资源属性
++														556 文本 代码声明的接口约束（只读），不代表当前用户已有业务权限。访问要求通过独立配置维护。
++														557 定义列表
++															558 container 登记状态
++																559 文本 登记状态
++															560 文本 已登记
++															561 container 声明标识
++																562 文本 声明标识
++															563 文本 PermissionRead
++															564 container 作用域
++																565 文本 作用域
++															566 文本 PLATFORM_OR_TENANT
++															567 container 租户执行检查点
++																568 文本 租户执行检查点
++															569 文本 permission.detail
++															570 container 平台执行检查点
++																571 文本 平台执行检查点
++															572 文本 permission.detail
++															573 container 目标资源表达式
++																574 文本 目标资源表达式
++															575 文本 {id1}
++															576 container 凭据检查位置
++																577 文本 凭据检查位置
++															578 文本 HTTP 作用域准入
+The focused UI element is 191 按钮 关闭行

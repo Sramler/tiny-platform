@@ -1,0 +1,62 @@
+{
+  "buildSuccess": true,
+  "totalTests": 29,
+  "classes": [
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.identityaccess.application.dto.role.GrantConditionCommandTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.NativeGrantConditionsTest"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.GrantConditionContainmentTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.GrantConditionNumericContainmentTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionSourceActivationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.NavigationGrantAuthenticationConditionTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionVerificationBindingTest"
+    }
+  ]
+}

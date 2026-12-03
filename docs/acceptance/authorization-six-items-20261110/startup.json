@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-11-10T18:47:39.850071+08:00",
+  "profile": "dev",
+  "lifecycleOwner": "root explicit command-line dev startup",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "classpathSha256": "6cfa5ed59060fac99e09c530b1529993ec8f5006befdaac2ada8ecc676630d4e",
+  "migrationSourceTargetMatch": {
+    "tiny-platform-boot/src/main/resources/db/changelog/515-platform-role-assignment-exact-revocation.yaml": "cf49a8fda14af44a783f81716bd362a9777eb44be2a85d5b00416193d9a168b7",
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/resources/db/changelog/516-scheduling-dispatch-diagnostics.yaml": "bdf67c8a68b553e83d490065e1002d7420b3df3405e17271d7c52e837a159fb3"
+  },
+  "pid": 14538
+}

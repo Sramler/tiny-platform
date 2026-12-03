@@ -1,0 +1,85 @@
+[
+  {
+    "path": "/platform/dict/types?page=0&size=5",
+    "status": 200,
+    "body": {
+      "content": [
+        {
+          "builtinLocked": true,
+          "createdAt": "2025-12-28T18:00:40",
+          "description": "通用启用/禁用状态",
+          "dictCode": "ENABLE_STATUS",
+          "dictName": "启用状态",
+          "enabled": true,
+          "id": "1",
+          "isBuiltin": true,
+          "sortOrder": 1,
+          "updatedAt": "2026-04-01T09:31:11"
+        },
+        {
+          "builtinLocked": true,
+          "createdAt": "2025-12-28T18:00:41",
+          "description": "通用是/否（Y/N）",
+          "dictCode": "YES_NO",
+          "dictName": "是否",
+          "enabled": true,
+          "id": "2",
+          "isBuiltin": true,
+          "sortOrder": 2,
+          "updatedAt": "2026-04-01T09:31:12"
+        },
+        {
+          "builtinLocked": true,
+          "createdAt": "2025-12-28T18:00:41",
+          "description": "通用布尔（1/0）",
+          "dictCode": "BOOLEAN_FLAG",
+          "dictName": "布尔标识",
+          "enabled": true,
+          "id": "3",
+          "isBuiltin": true,
+          "sortOrder": 3,
+          "updatedAt": "2026-04-01T09:31:12"
+        },
+        {
+          "builtinLocked": true,
+          "createdAt": "2025-12-28T18:00:41",
+          "description": "通用逻辑删除语义",
+          "dictCode": "DELETE_FLAG",
+          "dictName": "逻辑删除标识",
+          "enabled": true,
+          "id": "4",
+          "isBuiltin": true,
+          "sortOrder": 4,
+          "updatedAt": "2026-04-01T09:31:12"
+        },
+        {
+          "builtinLocked": true,
+          "createdAt": "2025-12-28T18:00:41",
+          "description": "通用数据生命周期状态",
+          "dictCode": "DATA_STATUS",
+          "dictName": "数据状态",
+          "enabled": true,
+          "id": "5",
+          "isBuiltin": true,
+          "sortOrder": 5,
+          "updatedAt": "2026-04-01T09:31:12"
+        }
+      ],
+      "pageNumber": 0,
+      "pageSize": 5,
+      "totalElements": "25",
+      "totalPages": 5
+    }
+  },
+  {
+    "path": "/platform/dict/types?dictCode=integration-no-such-dictionary-20261105&page=0&size=5",
+    "status": 200,
+    "body": {
+      "content": [],
+      "pageNumber": 0,
+      "pageSize": 5,
+      "totalElements": "0",
+      "totalPages": 0
+    }
+  }
+]

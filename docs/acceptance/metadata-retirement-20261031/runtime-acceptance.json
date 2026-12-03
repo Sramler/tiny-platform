@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-31",
+  "environment": "original IDEA dev DEBUG + npm dev 5173 + actual tiny_web",
+  "debugPid": 27014,
+  "subject": "1481",
+  "tabs": [
+    {
+      "name": "资源层级",
+      "path": "/system/resource/tree"
+    },
+    {
+      "name": "目录与页面",
+      "path": "/system/resource/menus"
+    },
+    {
+      "name": "页签与按钮",
+      "path": "/system/resource/ui-actions"
+    },
+    {
+      "name": "后端 API 接口",
+      "path": "/system/resource/api-endpoints",
+      "loadedRowsIncludingHeader": 21
+    }
+  ],
+  "reads": [
+    {
+      "path": "/sys/users/current",
+      "status": 200
+    },
+    {
+      "path": "/sys/users/current/avatar",
+      "status": 204
+    },
+    {
+      "path": "/sys/ui-actions?page=0&size=10",
+      "status": 200
+    },
+    {
+      "path": "/sys/api-endpoints?page=0&size=10",
+      "status": 200
+    },
+    {
+      "path": "/sys/api-endpoints/11",
+      "status": 200
+    },
+    {
+      "path": "/sys/ui-actions/330",
+      "status": 200
+    },
+    {
+      "path": "/platform/policies/proposals?page=0&size=20",
+      "status": 200,
+      "epoch": "17",
+      "pending": 0
+    }
+  ],
+  "baselineFingerprintsEqual": true,
+  "accountOrAuthorizationWrites": false,
+  "screenshot": "resource-management-final.png"
+}

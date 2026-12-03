@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 518-scheduling-control-cleanup-diagnostics
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE scheduling_chain_run
+                ADD COLUMN control_state_revision BIGINT NOT NULL DEFAULT 0,
+                ADD CONSTRAINT ck_scheduling_control_state_revision CHECK (control_state_revision >= 0);
+              CREATE TABLE scheduling_control_cleanup_diagnostic (
+                instance_id BIGINT NOT NULL,
+                parent_state_revision BIGINT NOT NULL,
+                parent_run_id BIGINT NOT NULL,
+                tenant_id BIGINT NULL,
+                parent_status VARCHAR(32) NOT NULL,
+                child_run_id BIGINT NOT NULL,
+                state VARCHAR(16) NOT NULL DEFAULT 'READY',
+                reason VARCHAR(64) NULL,
+                revision BIGINT NOT NULL DEFAULT 0,
+                attempts INT NOT NULL DEFAULT 0,
+                next_at DATETIME(6) NULL,
+                first_failure_at DATETIME(6) NULL,
+                last_failure_at DATETIME(6) NULL,
+                PRIMARY KEY(instance_id,parent_state_revision),
+                KEY idx_control_cleanup_run(parent_run_id,parent_state_revision,state,next_at),
+                CONSTRAINT ck_control_cleanup_state CHECK (state IN ('READY','RETRY','BLOCKED','DONE')),
+                CONSTRAINT ck_control_cleanup_revision CHECK (parent_state_revision >= 0 AND revision >= 0 AND attempts >= 0),
+                CONSTRAINT ck_control_cleanup_parent_status CHECK (parent_status IN ('CANCELLED','FAILED','PARTIAL_FAILED','SUCCESS'))
+              );
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER scheduling_run_control_state_revision_bu
+              BEFORE UPDATE ON scheduling_chain_run
+              FOR EACH ROW
+              SET NEW.control_state_revision = CASE
+                WHEN NOT (OLD.status <=> NEW.status) THEN OLD.control_state_revision + 1
+                ELSE OLD.control_state_revision
+              END;

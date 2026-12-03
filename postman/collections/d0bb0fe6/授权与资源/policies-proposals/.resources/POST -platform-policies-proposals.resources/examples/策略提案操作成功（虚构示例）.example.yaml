@@ -1,0 +1,39 @@
+$kind: http-example
+id: 04e5eebc-d033-54bb-baed-378f347037c5
+request:
+  url: "{{baseUrl}}/platform/policies/proposals"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "expectedEpoch": "4",
+        "document": "{{reviewedPolicyDocument}}"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "00000000-0000-4000-8000-000000000123",
+        "baseEpoch": "4",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "proposedBy": "42",
+        "status": "PENDING",
+        "createdAt": "2026-12-02T12:00:00Z",
+        "expiresAt": "2026-12-02T13:00:00Z",
+        "document": "{{reviewedPolicyDocument}}",
+        "approvedEpoch": null,
+        "allowedActions": [
+          "view"
+        ],
+        "policyEpoch": "4"
+      }
+order: 1000

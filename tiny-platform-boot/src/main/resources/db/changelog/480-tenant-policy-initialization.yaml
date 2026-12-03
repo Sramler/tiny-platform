@@ -1,0 +1,62 @@
+databaseChangeLog:
+  - changeSet:
+      id: 480-tenant-policy-initialization-schema
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_tenant_policy_initialization (
+                tenant_id BIGINT NOT NULL PRIMARY KEY,
+                epoch BIGINT NOT NULL,
+                digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                actor_id VARCHAR(64) NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                CHECK(tenant_id > 0 AND epoch > 0)
+              );
+  - changeSet:
+      id: 480-reviewed-existing-tenant-initialization
+      author: tiny-platform
+      preConditions:
+        - onFail: MARK_RAN
+        - tableExists:
+            tableName: pbac_tenant_baseline
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE PROCEDURE backfill_reviewed_tenant_initialization_480()
+              BEGIN
+                IF EXISTS (SELECT 1 FROM pbac_tenant_baseline) THEN
+                  IF NOT EXISTS (
+                    SELECT 1 FROM pbac_policy_release
+                    WHERE epoch=13
+                      AND BINARY digest=BINARY '1a9c16d836f1fffe36438e732621e63454900307365a9e4689b9ca83942a894e'
+                      AND BINARY SHA2(document,256)=BINARY digest
+                  ) THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Existing tenant baseline requires reviewed epoch 13 evidence';
+                  END IF;
+                  INSERT INTO pbac_tenant_policy_initialization(tenant_id,epoch,digest,actor_id,created_at)
+                    SELECT b.tenant_id,r.epoch,r.digest,CAST(b.issuer_id AS CHAR),b.created_at
+                    FROM pbac_tenant_baseline b JOIN pbac_policy_release r ON r.epoch=13;
+                END IF;
+              END
+        - sql:
+            sql: CALL backfill_reviewed_tenant_initialization_480();
+        - sql:
+            sql: DROP PROCEDURE backfill_reviewed_tenant_initialization_480;
+  - changeSet:
+      id: 480-tenant-policy-initialization-immutable
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_tenant_policy_initialization_no_update
+              BEFORE UPDATE ON pbac_tenant_policy_initialization FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Tenant policy initialization receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_tenant_policy_initialization_no_delete
+              BEFORE DELETE ON pbac_tenant_policy_initialization FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Tenant policy initialization receipt is immutable'

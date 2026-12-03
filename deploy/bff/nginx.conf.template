@@ -1,0 +1,103 @@
+# Render with render-nginx.mjs. Single public gateway, multiple application nodes.
+# Run nginx with -p <runtime-directory>/ -c <absolute-rendered-config>.
+worker_processes 2;
+pid nginx.pid;
+error_log error.log warn;
+events { worker_connections 1024; }
+http {
+    types { text/html html; text/css css; application/javascript js mjs;
+            application/json json; image/svg+xml svg; image/png png;
+            image/jpeg jpg jpeg; image/x-icon ico; font/woff2 woff2; }
+    default_type application/octet-stream;
+    server_tokens off;
+    # Do not log query strings, cookies or Authorization headers.
+    log_format safe '$remote_addr $request_method $uri $status $request_time';
+    access_log access.log safe;
+    client_body_temp_path client_body;
+    proxy_temp_path proxy_temp;
+
+    map "$request_method:$uri" $auth_limit_key {
+        default "";
+        ~^POST:/(auth/login|self/security/totp/(check|check-form|bind|bind-form|unbind))$ $binary_remote_addr;
+    }
+    # Shared between workers on THIS gateway, not between independent gateways.
+    limit_req_zone $auth_limit_key zone=auth_per_ip:10m rate=10r/m;
+
+    map "$request_method:$http_sec_fetch_dest:$http_sec_fetch_mode:$http_accept" $html_navigation {
+        default 0;
+        ~*^(GET|HEAD):(document|iframe): 1;
+        ~*^(GET|HEAD)::(navigate)?:.*(text/html|application/xhtml\+xml) 1;
+    }
+    map $uri $known_spa_collision {
+        default 0;
+        ~^/self/security/totp-(bind|verify)/?$ 1;
+        "~^/platform(?:/(?:audit(?:/(?:authentication|authorization))?|token-debug|tenants(?:/[^/]+)?|permissions|(?:template-)?roles|users(?:/(?:governance|tenant-stewardship))?|role-assignment-requests|role-constraints(?:/(?:hierarchy|mutex|prerequisite|cardinality|violations))?|dicts(?:/(?:type|item|overrides))?|scheduling(?:/(?:dag(?:/(?:detail|history))?|task|task-type|history|audit))?|process(?:/(?:modeling|deployment|definition|instance|task))?))?$" 1;
+        "~^/scheduling(?:/(?:dag(?:/(?:detail|history))?|task|task-type|history|audit))?$" 1;
+        "~^/process(?:/(?:modeling|deployment|definition|instance|task))?$" 1;
+        "~^/export(?:/(?:task|testData|examples?))?$" 1;
+    }
+    map "$html_navigation:$known_spa_collision" $serve_spa {
+        default 0;
+        "1:1" 1;
+    }
+    upstream bff_nodes {
+        server __NODE_A__ max_fails=1 fail_timeout=5s;
+        server __NODE_B__ max_fails=1 fail_timeout=5s;
+        keepalive 32;
+    }
+    server {
+        listen __HTTP_PORT__;
+        server_name __SERVER_NAME__;
+        return 308 https://__SERVER_NAME__:__HTTPS_PORT__$request_uri;
+    }
+    server {
+        listen __HTTPS_PORT__ ssl;
+        server_name __SERVER_NAME__;
+        ssl_certificate "__TLS_CERT__";
+        ssl_certificate_key "__TLS_KEY__";
+        ssl_protocols TLSv1.2 TLSv1.3;
+        root "__WEB_ROOT__";
+        index index.html;
+        # A fixed authority avoids reflecting an attacker-controlled Host.
+        if ($host != __SERVER_NAME__) { return 421; }
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options DENY always;
+        add_header Referrer-Policy same-origin always;
+        add_header Cache-Control "no-store" always;
+        limit_req zone=auth_per_ip burst=5 nodelay;
+        limit_req_status 429;
+        proxy_cache off;
+        proxy_hide_header Cache-Control;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header Content-Security-Policy;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host "__SERVER_NAME__:__HTTPS_PORT__";
+        # This template terminates TLS at the public edge: replace, never append untrusted headers.
+        proxy_set_header Forwarded "";
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host __SERVER_NAME__;
+        proxy_set_header X-Forwarded-Port __HTTPS_PORT__;
+        proxy_next_upstream error timeout;
+        # Never retry non-idempotent requests that were already sent to a node.
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 60s;
+        location ~ ^/(sys|self|platform|dict|demo|metrics|scheduling|workflow|process|export|idempotent|auth|csrf|oauth2|connect|\.well-known)(/|$) {
+            if ($serve_spa) { rewrite ^ /index.html last; }
+            proxy_pass http://bff_nodes;
+        }
+        location ~ ^/(actuator|api)(/|$) { return 404; }
+        location / {
+            limit_except GET HEAD { deny all; }
+            try_files $uri /index.html;
+        }
+        location = /index.html { try_files /index.html =404; }
+        location /assets/ { try_files $uri =404; }
+    }
+}

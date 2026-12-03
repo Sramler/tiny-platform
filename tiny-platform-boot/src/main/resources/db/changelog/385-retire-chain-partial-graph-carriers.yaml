@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 385-retire-chain-partial-graph-carriers
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              -- The matching controller and public service entries are removed; never translate old composite role grants.
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/scheduling/chain/{chainId}/version' OR e.uri LIKE '/scheduling/chain/{chainId}/version/%';
+              DELETE FROM api_endpoint WHERE uri='/scheduling/chain/{chainId}/version' OR uri LIKE '/scheduling/chain/{chainId}/version/%';

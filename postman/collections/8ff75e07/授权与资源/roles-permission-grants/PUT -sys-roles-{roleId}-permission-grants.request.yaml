@@ -1,0 +1,53 @@
+$kind: http-request
+id: 1f291cbb-c87e-5442-8efe-a0e8b5637eca
+name: PUT /sys/roles/{roleId}/permission-grants
+description: |-
+  PUT /sys/roles/{roleId}/permission-grants
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  路径参数
+  - `roleId`（必填 · Java 类型 long）
+
+  前端调用契约：Path roleId 为角色 ID。单条路径的 permissionId 取权限目录。读取响应 revision 用于下一次提交，ABSENT 表示尚无授权记录。attributes 和读写字段信息用于构建编辑器。 Body 只传 commandId、additions、removePermissionIds。添加和移除 ID 必须为十进制字符串，增删合计 1–100 项，互斥且不得重复。每条添加包含 permissionId、expectedRevision、conditionDocument。 conditionDocument 是 JSON 文档字符串。需要配置授予上限或字段规则时，分别传 grantLimitsDocument、fieldRulesDocument，均为 JSON 文档字符串。 使用本次编辑的 UUID 作为 commandId，同一意图重试时复用，重新编辑时换新。提交需要当前会话的 CSRF。
+
+  示例值为虚构数据，实际请求使用同一角色的最新读取结果。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/GrantConditionController.java:22`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:roleId/permission-grants"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: roleId
+    value: "{{roleId}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{roleGrantCommandId}}",
+      "additions": [
+        {
+          "permissionId": "{{permissionId}}",
+          "expectedRevision": "{{permissionGrantRevision}}",
+          "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+        }
+      ],
+      "removePermissionIds": []
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色授权响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.grants).to.be.an("array"); pm.expect(body.removedPermissionIds).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-roles-{roleId}-permission-grants.resources/examples
+order: 1000

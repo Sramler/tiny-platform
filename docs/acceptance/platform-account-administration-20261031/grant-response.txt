@@ -1,0 +1,246 @@
+### Result
+{
+  "status": 200,
+  "traceId": "378ebcd6045769493e389164724ec7c4",
+  "body": {
+    "grants": [
+      {
+        "roleId": "1040",
+        "permissionId": "21512",
+        "revision": "1",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":false}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"targetBuiltin\"},\"expected\":{\"kind\":\"flag\",\"value\":false}}]}",
+        "attributes": [
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "totpRecency",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedAuthenticationState",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedCredentialRealm",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedOriginalVerificationEpochSecond",
+            "type": "INTEGER"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedTotpRecency",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "credentialGeneration",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "credentialRealm",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "credentialState",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "definitionSha256",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "membershipStatus",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "ownedBySubject",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedCredentialGeneration",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedDefinitionSha256",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedRevision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "revision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "scopeType",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "targetBuiltin",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "targetEnabled",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "tenantId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "userId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "SUBJECT",
+            "name": "id",
+            "type": "TEXT"
+          }
+        ]
+      },
+      {
+        "roleId": "1040",
+        "permissionId": "21942",
+        "revision": "0",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":false}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"targetBuiltin\"},\"expected\":{\"kind\":\"flag\",\"value\":false}}]}",
+        "attributes": [
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "totpRecency",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedAuthenticationState",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedCredentialRealm",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedOriginalVerificationEpochSecond",
+            "type": "INTEGER"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedTotpRecency",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "credentialGeneration",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "credentialRealm",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "credentialState",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "definitionSha256",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "membershipStatus",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "ownedBySubject",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedCredentialGeneration",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedDefinitionSha256",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedRevision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "revision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "scopeType",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "targetBuiltin",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "targetEnabled",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "tenantId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "userId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "SUBJECT",
+            "name": "id",
+            "type": "TEXT"
+          }
+        ]
+      }
+    ],
+    "removedPermissionIds": []
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const csrfResponse=await fetch("/csrf",{credentials:"same-origin"}); if(!csrfResponse.ok) return {csrfStatus:csrfResponse.status}; const csrf=await csrfResponse.json(); const response=await fetch("/sys/roles/1040/permission-grants",{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json",[csrf.headerName]:csrf.token},body:JSON.stringify({"commandId":"8cda336f-a481-4afe-908e-b4500639c461","additions":[{"permissionId":"21512","expectedRevision":"0","conditionDocument":"{\\"kind\\":\\"all\\",\\"conditions\\":[{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"SUBJECT\\",\\"name\\":\\"id\\"},\\"expected\\":{\\"kind\\":\\"text\\",\\"value\\":\\"1481\\"}},{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"RESOURCE\\",\\"name\\":\\"scopeType\\"},\\"expected\\":{\\"kind\\":\\"text\\",\\"value\\":\\"PLATFORM\\"}},{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"RESOURCE\\",\\"name\\":\\"ownedBySubject\\"},\\"expected\\":{\\"kind\\":\\"flag\\",\\"value\\":false}},{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"RESOURCE\\",\\"name\\":\\"targetBuiltin\\"},\\"expected\\":{\\"kind\\":\\"flag\\",\\"value\\":false}}]}"},{"permissionId":"21942","expectedRevision":"ABSENT","conditionDocument":"{\\"kind\\":\\"all\\",\\"conditions\\":[{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"SUBJECT\\",\\"name\\":\\"id\\"},\\"expected\\":{\\"kind\\":\\"text\\",\\"value\\":\\"1481\\"}},{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"RESOURCE\\",\\"name\\":\\"scopeType\\"},\\"expected\\":{\\"kind\\":\\"text\\",\\"value\\":\\"PLATFORM\\"}},{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"RESOURCE\\",\\"name\\":\\"ownedBySubject\\"},\\"expected\\":{\\"kind\\":\\"flag\\",\\"value\\":false}},{\\"kind\\":\\"equal\\",\\"attribute\\":{\\"namespace\\":\\"RESOURCE\\",\\"name\\":\\"targetBuiltin\\"},\\"expected\\":{\\"kind\\":\\"flag\\",\\"value\\":false}}]}"}],"removePermissionIds":[]})}); return {status:response.status,traceId:response.headers.get("X-Trace-Id"),body:await response.json()}; }');
+```
+### Page
+- Page URL: http://localhost:5173/system/resource/ui-actions
+- Page Title: Tiny app
+- Console: 0 errors, 4 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T16-34-12-375Z.log#L1100-L1363

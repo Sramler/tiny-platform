@@ -1,0 +1,23 @@
+$kind: http-request
+id: 2dde62bb-f6cd-5251-84de-446f549e8134
+name: GET /sys/org/tree
+description: |-
+  GET /sys/org/tree
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：无查询参数，返回可见组织树，children 为下级组织。 使用当前获准的租户会话。示例数据为虚构。
+
+  实现来源：`tiny-workforce/tiny-workforce-web/src/main/java/com/tiny/platform/application/controller/org/OrganizationQueryController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/org/tree"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("组织响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-org-tree.resources/examples
+order: 1000

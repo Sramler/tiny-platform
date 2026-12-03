@@ -1,0 +1,25 @@
+$kind: http-request
+id: 72270876-1ab2-5399-84e0-61c40783ecd8
+name: GET /sys/menus/tree/all
+description: |-
+  GET /sys/menus/tree/all
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：管理页读取完整可见树，无查询参数。children 包含下级菜单，id 用于详情与编辑。
+
+  使用当前同源会话，示例标识为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:50`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/tree/all"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("导航响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus-tree-all.resources/examples
+order: 2000

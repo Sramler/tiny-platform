@@ -1,0 +1,31 @@
+### Result
+{
+  "observedAt": "2026-10-31T02:37:57.426Z",
+  "expiredRead": 428,
+  "rejection": {
+    "message": "Operation verification required; retain the draft and confirm submission after verification",
+    "action": "platform:user:avatar:read",
+    "code": "OPERATION_VERIFICATION_REQUIRED",
+    "revision": "3"
+  },
+  "restoredStatus": 200,
+  "readback": {
+    "action": "platform:user:avatar:read",
+    "revision": "4",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": []
+  },
+  "afterRestoreRead": 204
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const action="platform:user:avatar:read",url="/sys/api-endpoints/21918/operation-verification";const expired=await fetch("/sys/users/current/avatar");const rejection=expired.status===428?await expired.json():null;const current=await (await fetch(url+"?action="+encodeURIComponent(action))).json();if(current.revision!=="3"||!current.required||current.maxAgeSeconds!==30)throw Error("Configuration drift");const csrf=await (await fetch("/csrf")).json();const restored=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json",[csrf.headerName]:csrf.token},body:JSON.stringify({action,revision:"3",required:false,methods:[],maxAgeSeconds:0})});const readback=await (await fetch(url+"?action="+encodeURIComponent(action))).json();const after=await fetch("/sys/users/current/avatar");return {observedAt:new Date().toISOString(),expiredRead:expired.status,rejection,restoredStatus:restored.status,readback,afterRestoreRead:after.status};}');
+```
+### Page
+- Page URL: http://localhost:5173/exception/503
+- Page Title: Tiny app
+- Console: 8 errors, 2 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-34-22-357Z.log#L62-L66

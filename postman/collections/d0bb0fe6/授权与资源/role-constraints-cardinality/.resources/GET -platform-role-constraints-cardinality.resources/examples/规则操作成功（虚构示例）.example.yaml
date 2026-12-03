@@ -1,0 +1,22 @@
+$kind: http-example
+id: 3ee758cf-b750-53ba-9a86-9309296b8932
+request:
+  url: "{{baseUrl}}/platform/role-constraints/cardinality"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "roleId": "7",
+          "scopeType": "PLATFORM",
+          "maxAssignments": 5
+        }
+      ]
+order: 1000

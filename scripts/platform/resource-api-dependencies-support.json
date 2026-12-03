@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "owners": [
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/"
+      },
+      "evidence": [
+        "tiny-platform-ui/src/views/Dashboard.vue"
+      ],
+      "apis": [],
+      "noApiReason": "静态工作台占位内容，无直接HTTP调用"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/profile/center"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取本人头像"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/status",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/profile/setting"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile",
+          "purpose": "读取本人资料"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential",
+          "purpose": "读取凭据状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp",
+          "purpose": "读取TOTP状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取头像"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "DELETE",
+          "uri": "/self/security/sessions/{sessionId}",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "POST",
+          "uri": "/self/security/sessions/revoke-others",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/audit/authentication"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthenticationAudit.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authentication",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authentication/summary",
+          "purpose": "读取统计摘要"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/audit/authorization"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization/summary",
+          "purpose": "读取统计摘要"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/export/task"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/export/tasks",
+          "purpose": "读取任务列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/export/testData"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage",
+          "purpose": "读取示例业务列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/"
+      },
+      "evidence": [
+        "tiny-platform-ui/src/views/Dashboard.vue"
+      ],
+      "apis": [],
+      "noApiReason": "静态工作台占位内容，无直接HTTP调用"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/profile/center"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取本人头像"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/status",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/profile/setting"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile",
+          "purpose": "读取本人资料"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential",
+          "purpose": "读取凭据状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp",
+          "purpose": "读取TOTP状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取头像"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "DELETE",
+          "uri": "/self/security/sessions/{sessionId}",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "POST",
+          "uri": "/self/security/sessions/revoke-others",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/system/audit/authentication"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthenticationAudit.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authentication",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authentication/summary",
+          "purpose": "读取统计摘要"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/system/audit/authorization"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization/summary",
+          "purpose": "读取统计摘要"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/export/task"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/export/tasks",
+          "purpose": "读取任务列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/export/testData"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage",
+          "purpose": "读取示例业务列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/ops/idempotent"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/metrics/idempotent",
+          "purpose": "读取指标"
+        },
+        {
+          "method": "GET",
+          "uri": "/metrics/idempotent/top-keys",
+          "purpose": "读取热点范围"
+        },
+        {
+          "method": "GET",
+          "uri": "/metrics/idempotent/mq",
+          "purpose": "读取MQ指标"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants",
+          "purpose": "按权限加载租户筛选"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/dicts"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types",
+          "purpose": "类型页签直接读取"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/items",
+          "purpose": "项页签直接读取"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/dicts",
+        "actionKey": "dict-type-create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictType.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/dict/types",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/dicts",
+        "actionKey": "dict-type-delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictType.vue"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/dict/types/{id}",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/dicts",
+        "actionKey": "dict-item-create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/dict/items",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/items",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/dicts",
+        "actionKey": "dict-item-delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/dict/items/{id}",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/items",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/system/dict"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/index.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/dict/types",
+          "purpose": "类型页签直接读取"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/items",
+          "purpose": "项页签直接读取"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/types/current",
+          "purpose": "项页签的类型选项"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": "*",
+        "kind": "UI_ACTION",
+        "pagePath": "/system/dict",
+        "actionKey": "dict-type-create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictType.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/dict/types",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/types",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": "*",
+        "kind": "UI_ACTION",
+        "pagePath": "/system/dict",
+        "actionKey": "dict-type-delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictType.vue"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/dict/types/{id}",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/types",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": "*",
+        "kind": "UI_ACTION",
+        "pagePath": "/system/dict",
+        "actionKey": "dict-item-create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/dict/items",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/items",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": "*",
+        "kind": "UI_ACTION",
+        "pagePath": "/system/dict",
+        "actionKey": "dict-item-delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/dict/items/{id}",
+          "purpose": "对应处理器"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/items",
+          "purpose": "成功后刷新列表"
+        }
+      ]
+    }
+  ]
+}

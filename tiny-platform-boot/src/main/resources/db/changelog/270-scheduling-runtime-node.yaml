@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 270-scheduling-runtime-node
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE scheduling_runtime_node (
+                application_id VARCHAR(64) NOT NULL PRIMARY KEY,
+                worker_id VARCHAR(128) NULL,
+                snapshot JSON NOT NULL,
+                heartbeat_at DATETIME(6) NOT NULL,
+                INDEX idx_runtime_heartbeat(heartbeat_at)
+              );
+      rollback:
+        - dropTable:
+            tableName: scheduling_runtime_node

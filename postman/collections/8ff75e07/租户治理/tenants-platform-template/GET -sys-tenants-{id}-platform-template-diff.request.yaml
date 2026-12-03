@@ -1,0 +1,32 @@
+$kind: http-request
+id: e79a5715-c052-5afa-a036-a837c5e89d4e
+name: GET /sys/tenants/{id}/platform-template/diff
+description: |-
+  GET /sys/tenants/{id}/platform-template/diff
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取平台租户列表中选中记录的 id。无查询参数或请求体。summary 汇总差异，diffs 列出 MISSING_IN_TENANT、EXTRA_IN_TENANT 或 CHANGED。fieldDiffs 以字段名为键，记录平台值和租户值。该结果用于治理对照。
+
+  使用获准的同源会话。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantController.java:33`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants/:id/platform-template/diff"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户目录响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.tenantId).to.be.a("string"); pm.expect(body.summary.changed).to.be.a("number"); pm.expect(body.diffs).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-tenants-{id}-platform-template-diff.resources/examples
+order: 1000

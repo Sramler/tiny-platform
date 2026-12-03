@@ -1,0 +1,62 @@
+本轮自动化最终结果摘录；仅摘录命令、统计和构建结果，不包含业务请求或凭据。
+中间失败见 execution-events.txt；最终回归不能抹去失败过程，也不代替真实页面/HTTP验收。
+
+后端最终定向回归
+原始日志：/private/tmp/resource-action-relations-backend-delivery-final.log
+日志 SHA-256：d85f2bfb629eabab5085c0e259d1169120ad83f7e21554584e13449402c7b736
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.tiny.platform.accesscontrol.domain.navigation.ApiDependencyRulesTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.tiny.platform.accesscontrol.domain.navigation.RoleNavigationCatalogTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.JdbcNavigationBusinessRequirementsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyValidationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.715 s -- in com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyReferenceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.733 s -- in com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.NavigationBusinessRequirementsTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.506 s -- in com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationGrantsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.108 s -- in com.tiny.platform.infrastructure.auth.role.pbac.SharedFunctionScopeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.421 s -- in com.tiny.platform.accesscontrol.adapter.web.pbac.MenuCommandsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.355 s -- in com.tiny.platform.accesscontrol.adapter.web.pbac.ApiDependenciesTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierCommandsTest
+[INFO] BUILD SUCCESS
+[INFO] Total time:  31.227 s
+[INFO] Finished at: 2026-11-06T02:23:13+08:00
+按测试类去重求和：72 项；不重复累加各模块汇总行。
+
+资源前端完整组
+原始日志：/private/tmp/resource-business-final-tests.log
+日志 SHA-256：306f56a0f9b1e57cf7cd708c05d40f2b5a1077431638610f82221c8a05fc5172
+> @tiny-platform/platform-ui@0.0.0 test:unit
+> vitest run --maxWorkers=2 packages/access-control-ui/src/api/apiDependencies.test.ts packages/access-control-ui/src/pages/resource/ResourceBusinessPermissions.test.ts packages/access-control-ui/src/pages/resource/ApiDependencyEditor.test.ts packages/access-control-ui/src/pages/resource/ResourceForm.test.ts packages/access-control-ui/src/pages/menu/MenuForm.test.ts packages/access-control-ui/src/pages/resource/PageRelations.test.ts packages/access-control-ui/src/pages/resource/UiActionRelations.test.ts packages/access-control-ui/src/pages/resource/ApiDependents.test.ts packages/access-control-ui/src/pages/resource/CarrierManagement.test.ts packages/access-control-ui/src/pages/menu/Menu.test.ts packages/access-control-ui/src/pages/resource/HttpResourceAttributesPanel.test.ts packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.test.ts packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.test.ts packages/access-control-ui/src/pages/resource/resourceWriteError.test.ts
+ Test Files  14 passed (14)
+      Tests  176 passed (176)
+   Start at  01:56:37
+   Duration  29.76s (import 46%, tests 23%, environment 17%, transform 13%)
+
+资源前端新增边界复跑
+原始日志：/private/tmp/resource-business-final-lifecycle-tests.log
+日志 SHA-256：4619458b4b3c2b3eb46511fbf80cf905b1a5033dd2e375d18be38ac6054ce25c
+> @tiny-platform/platform-ui@0.0.0 test:unit
+> vitest run --maxWorkers=2 packages/access-control-ui/src/pages/resource/ApiDependencyEditor.test.ts packages/access-control-ui/src/pages/resource/ResourceBusinessPermissions.test.ts
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  01:59:45
+   Duration  27.49s (transform 69%, import 17%, tests 11%, environment 3%)
+
+角色前端最终回归
+原始日志：/private/tmp/role-relations-tests.log
+日志 SHA-256：5030f35fe31fce2e275abac8c84941386d5c9e8444f30ced7854af075c8dafc4
+> @tiny-platform/platform-ui@0.0.0 test:unit
+> vitest run packages/access-control-ui/src/pages/role/NavigationGrantEditor.test.ts packages/access-control-ui/src/pages/role/NavigationBusinessLinks.test.ts packages/access-control-ui/src/pages/role/RoleAuthorizationInteraction.test.ts packages/access-control-ui/src/api/role-navigation.test.ts
+ Test Files  4 passed (4)
+      Tests  41 passed (41)
+   Start at  01:57:54
+   Duration  62.11s (transform 55%, tests 20%, import 15%, environment 11%)
+
+前端类型检查
+原始日志：/private/tmp/resource-business-final-typecheck.log
+日志 SHA-256：9ea758371e34b325d7b827ca19e882dc6f68c20fa697f5ea8ef1e2a4c33d7304
+> @tiny-platform/platform-ui@0.0.0 type-check
+> vue-tsc --build
+退出码 0：主执行者确认；日志无类型错误诊断。
+
+资源前端去重：176 + 36 - 34 = 178 个不同测试。
+角色前端最终41项；中间1失败/40通过的记录不得算作最终成功。
+提交基线 sb4 / b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b；不代表已包含本轮未提交改动。

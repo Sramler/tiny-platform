@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 234-numbering-runtime-duplicate-policy
+      author: codex
+      changes:
+        - addColumn:
+            tableName: document_number_allocation
+            columns:
+              - column:
+                  name: duplicate_policy
+                  type: VARCHAR(32)
+                  defaultValue: REJECT
+                  constraints: { nullable: false }
+        - dropUniqueConstraint:
+            tableName: document_number_allocation
+            constraintName: uk_document_number_allocation_number
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              ALTER TABLE document_number_allocation
+                ADD COLUMN unique_document_number VARCHAR(128)
+                  GENERATED ALWAYS AS (
+                    CASE WHEN duplicate_policy = 'ALLOW_WITHIN_SCOPE'
+                         THEN NULL ELSE document_number END
+                  ) STORED,
+                ADD UNIQUE KEY uk_document_number_allocation_policy_number
+                  (tenant_id, unique_document_number);

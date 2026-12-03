@@ -1,0 +1,100 @@
+[
+  {
+    "name": "com.tiny.platform.application.controller.menu.runtime.MenuRuntimeTreeServiceTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.core.oauth.config.AuthenticationFreshnessPolicyTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.core.oauth.security.PolicyPublicationRecentTotpTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.NavigationCompositionReceiptTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.core.oauth.security.AuthenticationResponseContextTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationGrantsTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationCompositionTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantErrorsTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationRecentTotpHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationUseCaseHttpTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyApprovalAuthorizationOrderTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.pbac.CurrentResourceActorTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyRecoveryPublicationFenceTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

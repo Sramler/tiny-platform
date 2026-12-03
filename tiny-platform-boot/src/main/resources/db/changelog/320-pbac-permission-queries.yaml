@@ -1,0 +1,122 @@
+databaseChangeLog:
+  - changeSet:
+      id: 320-pbac-permission-queries
+      author: codex
+      comment: Independent permission definitions and reverse bindings; no grants copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'access:permission:read','权限目录查询','access','read','BUTTON',
+                'PBAC independent permission definition and role binding queries',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id
+                AND p.permission_code='access:permission:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),
+                'permission-list','权限目录查询','/sys/permissions','GET',
+                p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='access:permission:read'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND e.uri='/sys/permissions' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri='/sys/permissions' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/sys/permissions' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:read'
+              WHERE e.uri='/sys/permissions' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'access:permission:read','权限候选查询','access','read','BUTTON',
+                'PBAC independent permission definition and role binding queries',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id
+                AND p.permission_code='access:permission:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),
+                'permission-options','权限候选查询','/sys/permissions/options','GET',
+                p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='access:permission:read'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND e.uri='/sys/permissions/options' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri='/sys/permissions/options' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/sys/permissions/options' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:read'
+              WHERE e.uri='/sys/permissions/options' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'access:permission:read','权限详情查询','access','read','BUTTON',
+                'PBAC independent permission definition and role binding queries',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id
+                AND p.permission_code='access:permission:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),
+                'permission-detail','权限详情查询','/sys/permissions/{id}','GET',
+                p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='access:permission:read'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND e.uri='/sys/permissions/{id}' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri='/sys/permissions/{id}' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/sys/permissions/{id}' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:read'
+              WHERE e.uri='/sys/permissions/{id}' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'access:permission:roles:read','可见绑定角色查询','access','read','BUTTON',
+                'PBAC independent permission definition and role binding queries',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id
+                AND p.permission_code='access:permission:roles:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),
+                'permission-role-read','可见绑定角色查询','/sys/permissions/{id}/roles','GET',
+                p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='access:permission:roles:read'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND e.uri='/sys/permissions/{id}/roles' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:roles:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri='/sys/permissions/{id}/roles' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/sys/permissions/{id}/roles' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:permission:roles:read'
+              WHERE e.uri='/sys/permissions/{id}/roles' AND e.method='GET';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='PBAC cutover rollback requires the matching backup and application artifact; legacy authorization must not be restored implicitly'

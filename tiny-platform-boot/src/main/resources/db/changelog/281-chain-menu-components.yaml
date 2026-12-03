@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 281-chain-menu-components
+      author: codex
+      comment: Align persisted scheduling menu components with canonical Chain UI pages; invalidate verified menu caches
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              UPDATE `menu`
+              SET `component` = CASE `component`
+                WHEN '/views/scheduling/Dag.vue' THEN '/views/scheduling/Chain.vue'
+                WHEN '/views/scheduling/DagHistory.vue' THEN '/views/scheduling/ChainHistory.vue'
+                WHEN '/views/scheduling/DagDetail.vue' THEN '/views/scheduling/ChainDetail.vue'
+                END, `updated_at` = NOW()
+              WHERE `component` IN ('/views/scheduling/Dag.vue', '/views/scheduling/DagHistory.vue', '/views/scheduling/DagDetail.vue');
+              INSERT INTO `runtime_version_signal`
+                (`version_domain`,`tenant_id`,`scope_type`,`scope_id`,`version_value`,`version_seq`,`reason`,`created_at`,`updated_at`)
+              SELECT DISTINCT 'MENU_CONFIG',`tenant_id`,CASE WHEN `tenant_id` IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                `tenant_id`,UUID(),1,'chain-menu-components',NOW(),NOW()
+              FROM `menu` WHERE `component` IN ('/views/scheduling/Chain.vue','/views/scheduling/ChainHistory.vue','/views/scheduling/ChainDetail.vue')
+              ON DUPLICATE KEY UPDATE `version_value`=UUID(),`version_seq`=`version_seq`+1,
+                `reason`='chain-menu-components',`updated_at`=NOW();

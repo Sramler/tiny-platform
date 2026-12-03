@@ -29,3 +29,7 @@ runs:
       run: |
         set -euo pipefail
         echo "CAMUNDA_GITHUB_PACKAGES_ENABLED=true" >> "$GITHUB_ENV"
+
+    - name: Prepare disposable Boot JWT key pair
+      shell: bash
+      run: bash scripts/platform/bootstrap/prepare-local-jwt-keys.sh

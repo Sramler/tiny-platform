@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 430-pbac-platform-administrator-approval-baseline
+      author: codex
+      comment: Administrator role assignment requires independent approval; existing assignments and grants are preserved.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE role SET approval_mode='ONE_STEP',updated_at=CURRENT_TIMESTAMP
+              WHERE tenant_id IS NULL AND role_level='PLATFORM'
+                AND code IN ('ROLE_SUPER_ADMIN','ROLE_PLATFORM_ADMIN')
+                AND approval_mode='NONE';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Administrator approval must not be automatically weakened'

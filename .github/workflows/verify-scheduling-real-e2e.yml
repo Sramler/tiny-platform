@@ -33,7 +33,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: tiny-oauth-server/src/main/webapp
+        working-directory: tiny-platform-ui
 
     env:
       E2E_FRONTEND_PORT: 5173
@@ -97,7 +97,7 @@ jobs:
             echo "### Covered real-link specs"
             echo "- \`e2e/real/platform-vue-login.spec.ts\`"
             echo "- \`e2e/real/active-scope-session.spec.ts\`"
-            echo "- \`e2e/real/scheduling-dag-orchestration.spec.ts\`"
+            echo "- \`e2e/real/scheduling-chain-orchestration.spec.ts\`"
             echo "- \`e2e/real/scheduling-rbac-readonly.spec.ts\`"
             echo "- \`e2e/real/tenant-lifecycle-freeze.spec.ts\`"
             echo
@@ -106,7 +106,7 @@ jobs:
             echo "- **Effective primary tenant code**: \`deriveTenantCodeForTenantScope(E2E_TENANT_CODE, E2E_PLATFORM_TENANT_CODE)\` — when primary equals platform tenant code, appends \`-t\` (e.g. \`default\`→\`default-t\`, \`bench-1m\`→\`bench-1m-t\`) so the Session enters tenant scope; otherwise uses \`E2E_TENANT_CODE\` as-is."
             echo "- **CI secrets**: If \`E2E_PLATFORM_TENANT_CODE\` is unset, workflow sets it to \`E2E_TENANT_CODE\` (primary and platform align → derived \`*-t\` login). If it differs from \`E2E_TENANT_CODE\`, primary login uses raw \`E2E_TENANT_CODE\`; \`generate-auth-state.mjs\` verifies \`/sys/users/current\` is tenant scoped before saving Session-only storageState."
             echo "- **Tenant-scoped file**: \`scheduling-tenant-user.json\` is a copy of the primary scheduling storageState (same tenant login)."
-            echo "- **Seed/auth bootstrap**: \`scripts/e2e/ensure-scheduling-e2e-auth.sh\` runs during globalSetup to ensure deterministic identities/permissions."
+            echo "- **Seed/auth bootstrap**: \`scripts/platform/e2e/ensure-scheduling-e2e-auth.sh\` runs during globalSetup to ensure deterministic identities/permissions."
             echo
             echo "### Failure triage (first look)"
             echo "- **secrets**: missing secret set => preflight fails fast."
@@ -181,14 +181,14 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          mvn -pl tiny-oauth-server -DskipTests test-compile
+          mvn -pl tiny-platform-boot -am -DskipTests install
 
       - name: Migrate CI DB to RBAC3 baseline (Liquibase)
         shell: bash
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          mvn -pl tiny-oauth-server \
+          mvn -pl tiny-platform-boot \
             -DskipTests \
             liquibase:update
 
@@ -198,8 +198,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/tiny-platform-scheduling-real-e2e
-          chmod +x tiny-oauth-server/scripts/verify-rbac3-schema-health.sh
-          tiny-oauth-server/scripts/verify-rbac3-schema-health.sh | tee /tmp/tiny-platform-scheduling-real-e2e/rbac3-schema-health.log
+          chmod +x scripts/platform/verify-rbac3-schema-health.sh
+          scripts/platform/verify-rbac3-schema-health.sh | tee /tmp/tiny-platform-scheduling-real-e2e/rbac3-schema-health.log
           role_state="$(mysql -h "${E2E_DB_HOST}" -P "${E2E_DB_PORT}" -u "${E2E_DB_USER}" -p"${E2E_DB_PASSWORD}" -N -s -e \
             "SELECT IF(COUNT(*)>0,'present','missing') FROM information_schema.tables WHERE table_schema='${E2E_DB_NAME}' AND table_name='role';")"
           permission_state="$(mysql -h "${E2E_DB_HOST}" -P "${E2E_DB_PORT}" -u "${E2E_DB_USER}" -p"${E2E_DB_PASSWORD}" -N -s -e \
@@ -231,10 +231,13 @@ jobs:
       - name: Verify Controller and api_endpoint closure
         shell: bash
         working-directory: ${{ github.workspace }}
-        run: bash tiny-oauth-server/scripts/verify-api-endpoint-controller-drift.sh
+        run: bash scripts/platform/verify-api-endpoint-controller-drift.sh
 
       - name: Start backend
         env:
+          TINY_EXPORT_NATIVE_STAGING_DIRECTORY: ${{ runner.temp }}/tiny-export/staging
+          TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY: ${{ runner.temp }}/tiny-export/scratch
+          TINY_SCHEDULING_WORKLOAD_PRINCIPAL: scheduling-worker
           SPRING_PROFILES_ACTIVE: ${{ env.E2E_BACKEND_PROFILE }}
           SPRING_LIQUIBASE_ENABLED: "false"
           E2E_DB_HOST: ${{ env.E2E_DB_HOST }}
@@ -248,7 +251,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/tiny-platform-scheduling-real-e2e
-          mvn -pl tiny-oauth-server spring-boot:run \
+          install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
+          java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar \
             > /tmp/tiny-platform-scheduling-real-e2e/backend.log 2>&1 &
           echo $! > /tmp/tiny-platform-scheduling-real-e2e/backend.pid
 
@@ -378,7 +382,7 @@ jobs:
           npm run test:e2e:real -- \
             e2e/real/platform-vue-login.spec.ts \
             e2e/real/active-scope-session.spec.ts \
-            e2e/real/scheduling-dag-orchestration.spec.ts \
+            e2e/real/scheduling-chain-orchestration.spec.ts \
             e2e/real/scheduling-rbac-readonly.spec.ts \
             e2e/real/tenant-lifecycle-freeze.spec.ts \
             --reporter=line,html
@@ -392,7 +396,7 @@ jobs:
             echo
             echo "## Seed & identity signals"
             echo
-            echo "- **Expected tenant-scoped auth state**: \`tiny-oauth-server/src/main/webapp/e2e/.auth/scheduling-tenant-user.json\`"
+            echo "- **Expected tenant-scoped auth state**: \`tiny-platform-ui/e2e/.auth/scheduling-tenant-user.json\`"
             if [ -f "e2e/.auth/scheduling-tenant-user.json" ]; then
               echo "- **scheduling-tenant-user.json**: present ✅"
             else
@@ -460,8 +464,8 @@ jobs:
               screenshots="$(find test-results -name '*.png' 2>/dev/null | sort | head -n 20 || true)"
               error_contexts="$(find test-results -name error-context.md 2>/dev/null | sort | head -n 20 || true)"
 
-              echo "- **Report**: \`tiny-oauth-server/src/main/webapp/playwright-report/\`"
-              echo "- **Results**: \`tiny-oauth-server/src/main/webapp/test-results/\`"
+              echo "- **Report**: \`tiny-platform-ui/playwright-report/\`"
+              echo "- **Results**: \`tiny-platform-ui/test-results/\`"
               echo
               if [ -n "${error_contexts}" ]; then
                 echo "### Error context (top)"
@@ -529,9 +533,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
           path: |
-            tiny-oauth-server/src/main/webapp/playwright-report
-            tiny-oauth-server/src/main/webapp/test-results
-            tiny-oauth-server/src/main/webapp/e2e-artifacts
+            tiny-platform-ui/playwright-report
+            tiny-platform-ui/test-results
+            tiny-platform-ui/e2e-artifacts
 
       - name: Stop started servers
         if: always()

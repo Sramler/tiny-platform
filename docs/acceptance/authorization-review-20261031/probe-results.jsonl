@@ -1,0 +1,4 @@
+{"probe":"nested-provider","globalGateRejects":true,"nestedDefaultProviderExecutesCallback":true,"callbackCount":1,"globalGateCalls":2}
+{"probe":"carrier-query","rows":0,"returnedWithoutProof":false,"gateCalls":1}
+{"probe":"carrier-query","rows":1,"returnedWithoutProof":false,"gateCalls":1}
+{"probe":"unrestricted-classification","reportedUnrestricted":false,"matchesEveryKnownSubject":true,"passesRestrictedOnlyFlag":true,"liveAuthorizationWriteTested":false}

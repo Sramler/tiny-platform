@@ -1,0 +1,38 @@
+{
+  "apply_in_transaction": [
+    [
+      "MENU",
+      "12",
+      "12"
+    ],
+    [
+      "UI_ACTION",
+      "34",
+      "34"
+    ],
+    [
+      "API_ENDPOINT",
+      "1061",
+      "1061"
+    ]
+  ],
+  "reverse_in_same_transaction": [
+    [
+      "MENU",
+      "12",
+      "12"
+    ],
+    [
+      "UI_ACTION",
+      "34",
+      "34"
+    ],
+    [
+      "API_ENDPOINT",
+      "1061",
+      "1061"
+    ]
+  ],
+  "final_action": "ROLLBACK",
+  "status": "passed"
+}

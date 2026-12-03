@@ -1,0 +1,39 @@
+### Result
+{
+  "actor": {
+    "status": 200,
+    "id": "1481",
+    "username": "platform_admin",
+    "activeScopeType": "PLATFORM",
+    "permissionsVersion": "ea6d923ce76e9074e0d7d96c467c1d70429135e93e3c62bbf991083fd4f87c06"
+  },
+  "reads": [
+    {
+      "path": "/platform/role-assignment-requests?page=0&size=1",
+      "status": 200,
+      "total": "34",
+      "rows": 1
+    },
+    {
+      "path": "/demo/export-usage?page=0&size=1&purpose=view",
+      "status": 200,
+      "total": "0",
+      "rows": 0
+    },
+    {
+      "path": "/demo/export-usage?page=0&size=1&purpose=edit",
+      "status": 200,
+      "total": "0",
+      "rows": 0
+    }
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {\nconst current=await fetch(\'/sys/users/current\'); const u=await current.json();\nconst result={actor:{status:current.status,id:u.id,username:u.username,activeScopeType:u.activeScopeType,activeScopeId:u.activeScopeId,permissionsVersion:u.permissionsVersion},reads:[]};\nfor(const path of [\'/platform/role-assignment-requests?page=0&size=1\',\'/demo/export-usage?page=0&size=1&purpose=view\',\'/demo/export-usage?page=0&size=1&purpose=edit\']){\nconst r=await fetch(path);const b=await r.json();result.reads.push({path,status:r.status,total:b.totalElements??b.total,rows:(b.content??b.rows??[]).length,code:b.code,detail:b.detail});\n}\nreturn result;\n}');
+```
+### Page
+- Page URL: http://localhost:5173/
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-48-35-902Z.log#L8-L9

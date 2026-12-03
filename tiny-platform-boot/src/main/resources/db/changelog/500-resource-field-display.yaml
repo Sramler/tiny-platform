@@ -1,0 +1,952 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "500-resource-field-display",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "resource_field_display",
+              "remarks": "Business field presentation only; does not grant field access",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "type": "varchar(100)",
+                    "constraints": {
+                      "nullable": false,
+                      "primaryKey": true,
+                      "primaryKeyName": "pk_resource_field_display"
+                    }
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "type": "varchar(100)",
+                    "constraints": {
+                      "nullable": false,
+                      "primaryKey": true,
+                      "primaryKeyName": "pk_resource_field_display"
+                    }
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "type": "varchar(200)",
+                    "constraints": {
+                      "nullable": false
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "amount"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "金额"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "apiKey"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "API密钥"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "attachmentInfo"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "附件"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "billable"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "是否计费"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "categoryPath"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "分类路径"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "currency"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "币种"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "customerName"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "客户名称"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "departmentId"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "部门"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "description"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "描述信息"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "discountPercentage"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "折扣百分比"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "endDate"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "结束日期"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "endTime"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "结束时间"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "maxValue"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "最大值"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "metadata"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "扩展信息"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "minValue"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "最小值"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "notes"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "备注"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "paymentMethod"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "支付方式"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "planTier"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "套餐档位"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "priority"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "优先级"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "productCode"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "产品编码"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "productName"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "产品名称"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "qualityScore"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "质量评分"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "region"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "区域"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "searchKeyword"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "搜索关键词"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "selectedFeatures"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "选中功能"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "startDate"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "开始日期"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "startTime"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "开始时间"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "status"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "状态"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "tags"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "标签"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "taxRate"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "税率"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "themeColor"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "主题颜色"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "unit"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "单位"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "unitPrice"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "单价"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "usageDate"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "用量日期"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "usageQty"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "用量数量"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "resource_field_display",
+              "columns": [
+                {
+                  "column": {
+                    "name": "resource_type",
+                    "value": "native-demo-usage-row"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "field_key",
+                    "value": "usageTime"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "display_name",
+                    "value": "使用时间"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

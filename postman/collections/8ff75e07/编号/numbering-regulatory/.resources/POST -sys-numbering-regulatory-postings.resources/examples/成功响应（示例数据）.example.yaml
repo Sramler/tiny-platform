@@ -1,0 +1,43 @@
+$kind: http-example
+id: ce00d8c1-33f4-50a2-9e34-702ede158962
+request:
+  url: "{{baseUrl}}/sys/numbering/regulatory/postings"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ruleCode": "invoice",
+        "requestId": "demo-post-42",
+        "ledgerBook": "demo-book",
+        "fiscalPeriod": "2026",
+        "businessType": "invoice",
+        "businessId": "invoice-42",
+        "variables": {}
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": 7,
+        "allocationId": 42,
+        "number": "INV-202612-00042",
+        "ruleCode": "invoice",
+        "ledgerBook": "demo-book",
+        "fiscalPeriod": "2026",
+        "businessType": "invoice",
+        "businessId": "invoice-42",
+        "status": "POSTED",
+        "postedBy": "requester-demo",
+        "postedAt": "2026-12-02T05:00:00Z"
+      }
+order: 1000

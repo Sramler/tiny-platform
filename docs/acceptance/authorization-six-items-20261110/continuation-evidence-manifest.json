@@ -1,0 +1,298 @@
+{
+  "capturedAt": "2026-11-10T13:48:23.865452+00:00",
+  "earlierManifest": "final-evidence-manifest.json",
+  "earlierManifestSha256": "b585d5711e2c2c65b639465cf680889a112bdadf3f8352198c362b5b8c4418e9",
+  "workingTree": "Existing dirty working tree preserved; no clean HEAD or all-repository test claim",
+  "sources": [
+    {
+      "path": "docs/acceptance/configured-action-authorization-20261109/test-execution-bindings.tsv",
+      "sha256": "d2f475d81926889fdaf39e7b67e6b849a097ece0a1f51983b4b0490dff8792e8",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "docs/acceptance/configured-action-authorization-20261109/test-http-bindings.tsv",
+      "sha256": "0e1076af771dd4eec000a96dc5a7f155e8cc4374c024db3c67f4a70809fd790a",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/NativeDemoUsageHttpAuthorizationTest.java",
+      "sha256": "988903b8dda5a55e87a69dfdf28d6e9c335f2257545e4faf8bf9233edf5308c2",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java",
+      "sha256": "2403a8342d8edb8ee5c767563d6eb45e147ebaa557912b32100cdab02652c076",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/infrastructure/export/core/NativeDemoUsageConfirmation.java",
+      "sha256": "22ab435e14708ba7fa7fa36b79a12f614bb1059ff89999299db9bacea1f9fd5e",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoConfirmation.java",
+      "sha256": "cb8ff24d76fe4c9bbea7f73610e9845c729a8fde067648f957edad73c3c71366",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoPreparedCommands.java",
+      "sha256": "d8104788fa82b1c827440afce3472713e134d6eeffc39070889da1e0f2054e51",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoUsageRows.java",
+      "sha256": "1691149d63d7e994138a7ca05bc8de0fc6a08e291946269925aa62060b88460b",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthority.java",
+      "sha256": "918f354f85f1112181493b98f725fdcd3669adc118a06321e607d28b33b34216",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoCommandResultStoreTest.java",
+      "sha256": "9b86a73cd036495561763854b3fe87e178159da2e765ed4ae59459d28efb0f61",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoCommandResultTest.java",
+      "sha256": "f7e2da5f8c32db9d10ef19c6e205321de27a346d9479095099d640d111ec9c0e",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoPreparedExpiryTest.java",
+      "sha256": "de55030c6130e6ef008bb9db7bf7f33be6c76d051d4827b273878a667bc46be8",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthorityVerificationTest.java",
+      "sha256": "c8bc500ad20d025d4e45495e166b61f69441873416d85ed239804795984b9423",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java",
+      "sha256": "a6b713b41a9111c5712c0591f3fe5ab06033ac4c303d65cbe5524263516f0295",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-export/tiny-export-web/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageControllerTest.java",
+      "sha256": "b9f8176bba17363dfb87715c53b64f8f52159f51011aa8b311cc13c2dd8df197",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-numbering/tiny-numbering-server/src/main/resources/db/changelog/db.changelog-master.yaml",
+      "sha256": "96bdedc53d11ff6df585efd1937e77bd79f3b47c0f90df8da2f217ca263c548a",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-boot/src/main/resources/db/changelog/513-scheduling-result-discard-configuration.yaml",
+      "sha256": "52ee9c121e63e9d24628d18a4c8f93f38e963abdb21797fbd2e8a0e88ad2de26",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-boot/src/main/resources/db/changelog/517-native-demo-command-result-configuration.yaml",
+      "sha256": "f6fc0cccb2076839ef95fbe55a0749be52d73a41e173332f7bfc21de30d1666b",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml",
+      "sha256": "587b3e555257cf537004d49372735ba1d015a0bfa97d26c5ec1ff103a2a87ee9",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingDispatchRecoveryControllerTest.java",
+      "sha256": "c0a67bfc7016376b288b2465798c88fd3ca637c849f2e6c4cd70e2cb3cac5e3d",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-migration/src/main/java/com/tiny/platform/migration/NativeDemoCommandResultConfigurationMigration.java",
+      "sha256": "28d1244f9a43b62b68dfe9550281beb9d4f89f6a45c93159b6658c3a10479d9b",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-migration/src/main/java/com/tiny/platform/migration/SchedulingResultDiscardConfigurationMigration.java",
+      "sha256": "7fa7b40b087e4e548d6474c2d5ae10b4f26ab5bcd96ff596fb25319f4299787a",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/NativeDemoCommandResultConfigurationMigrationTest.java",
+      "sha256": "7424d6d7df057b4f5d02aa48c96a19548e9d37c2e9c7bb21a55cae3b5de87c04",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/SchedulingResultDiscardConfigurationMigrationTest.java",
+      "sha256": "41f04f2fcc2d68819c20966003df7298a6eeeb50c40821b8c06a848c5bdacd1f",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts",
+      "sha256": "1200f1ed9aa941b644788dda9c3517dba38da881a964ecd66fd3d8aa51380283",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.ts",
+      "sha256": "933759254d5c7fda3d9cf248d476a15b657c1e69b14dc1f38edbd60b56a54739",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts",
+      "sha256": "4b5e2228f305cc59d89f88dd5f2a97ba390c159c7f4c795811e43c238e7bf9d1",
+      "matchesEarlierEvidence": false,
+      "currentEvidence": "independent-view-evidence.json"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue",
+      "sha256": "037590118aafed8ab6fd98cd9791414c197f87efa977634fff543fbf6b79182b",
+      "matchesEarlierEvidence": false,
+      "currentEvidence": "independent-view-evidence.json"
+    },
+    {
+      "path": "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts",
+      "sha256": "c478a4088dad542bc7651d5b29ac6afb5a427e9509759a0c04ab4c64277bfea9",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.ts",
+      "sha256": "50be40ad0ed04444178c349e91520306c4e141e2cdb16a4c2630178d7e957602",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-platform-ui/src/__tests__/module-pages/ExecutionLog.test.ts",
+      "sha256": "5a43ba280c8776dd8fb3ca26d206f4a593a8e9c1d5b543677a32ec5dab97ae4a",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/delegation/SchedulingAuthorizationFailure.java",
+      "sha256": "2c98743d7ae33945886b3d61a023d693bd4c698e3c5a7575c62359ca107b993c",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/pbac/JdbcSchedulingRuntimeQueries.java",
+      "sha256": "c2beac00865bbe6c0a4dc29ec9d053b964626514d5d91d149e1b33d54d517cee",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/ChainControlRuntime.java",
+      "sha256": "e9f023136acfd9a5265ae3a2440ea97b8857ef5f8b00442ad21a4b967391d151",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingDispatchDiagnostics.java",
+      "sha256": "7ddf85843e9013ab902acc0d7ff11a3a53e2af9b255104f835f7deb930d7aee4",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingService.java",
+      "sha256": "c870b273af76ed984e3864a189d4b2fab196431a3a83f4df908d104071538fd5",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/TaskWorkerService.java",
+      "sha256": "ee866886d03b58502bdeea76087e03876c52a70ef2ac74114862ca84f1e35a15",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/resources/db/changelog/518-scheduling-control-cleanup-diagnostics.yaml",
+      "sha256": "079c70a30c2c9c2cf66b2259b611eb9f9d82c9f149ec03a629b12b26760b1ad4",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/pbac/SchedulingRuntimeDetailCurrentReadTest.java",
+      "sha256": "a854dc7b78f14604c9c6222b6c0fb65904db8d049e1f713131935a4a0044fdbe",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/ChainControlRuntimeTransactionTest.java",
+      "sha256": "32cc1f3741fb69d77af0feeafa35f056105c206225d6ae9529ede76a5fb2a53e",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/ControlNodeDiagnosticsTest.java",
+      "sha256": "0e142939022d5c8f5a50aeac1687cc66c8a4321fd6bb25fc96b39fb720396ac3",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingControlCleanupMigrationTest.java",
+      "sha256": "f0e1243adfa3b223b0824ae035703f0bec6847641ecf6c1b12b99b7cecb82c13",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingDispatchDiagnosticsTest.java",
+      "sha256": "15d97143a36ddb5bea94e2cd124960e9552a2ebdf626b176643595db24261a3a",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingDispatchTransactionLifecycleTest.java",
+      "sha256": "00c447cf0d4df8c8edb664cb8d464b2e0e2bc7ede7361214433aa7a52f5193a3",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts",
+      "sha256": "cda299efb94baeb1a3d29ccbcac82afb9f69863f797228cb8c4f9dda76fe9d09",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-ui/src/pages/ExecutionLog.vue",
+      "sha256": "fd80d6d16de8af55be227703aba54119bd1ffd66f5d80ffd28833540fe56d52e",
+      "matchesEarlierEvidence": true,
+      "currentEvidence": "final-evidence-manifest.json"
+    }
+  ],
+  "changedFiles": [
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts",
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+  ],
+  "artifacts": {
+    "independent-view-evidence.json": "b4f99e5398c30d7a0485527b9a7c505652e92a4fcf2ece05b6ffc44ebce5f315",
+    "independent-view-live-smoke.json": "1a19abb1edd8207f573b9d7d777cda6d96777ff0d6349f65978f0f80cb2de696",
+    "result-mysql-readonly-lock-final.json": "9865e918db63a9bf662018fefb45b218d2341160b838a3fd76de37482eaa23e9",
+    "remaining-boundaries.md": "4cf47583cd0db4d21813bce969c07002aa0d96ea97c5b2ba7fa7cf0facb940e1",
+    "restricted-acceptance.md": "d7895a15000dedad60b32cc23378dc4df1fa8bbf9ce1f2e44d6ac750469799cd",
+    "result-evidence.md": "b76f1e33095e98808333757e9e564dc937ba0cdc333cfa8156522412973c096e",
+    "README.md": "0112fd4692dc1934b98679c15100dde6931eae4726735ca4335d5eafccf2b44d"
+  },
+  "acceptanceBoundary": "26 component cases/typecheck and ordinary live open/cancel smoke; six actual SQL row-lock exclusions. No new auth window, accounts or business records. Pending live browser and legitimate background run remain unverified."
+}

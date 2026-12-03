@@ -1,0 +1,32 @@
+$kind: http-request
+id: 3bb9743e-46f9-56a1-98ab-75b5b0f16b37
+name: GET /sys/tenants/{id}/edit
+description: |-
+  GET /sys/tenants/{id}/edit
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取平台租户列表中选中记录的 id。读取编辑表单，保存时使用 profileRevision。
+
+  使用获准的同源会话。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantProfileController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants/:id/edit"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户目录响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-tenants-{id}-edit.resources/examples
+order: 1000

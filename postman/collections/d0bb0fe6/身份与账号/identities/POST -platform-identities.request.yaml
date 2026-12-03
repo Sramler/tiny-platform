@@ -1,0 +1,47 @@
+$kind: http-request
+id: e86f32c0-e290-50fa-a0e5-79ff70d15128
+name: POST /platform/identities
+description: |-
+  使用有操作权限的平台会话 Cookie。无查询参数。
+
+  Body 必填。commandId 为本次提交的小写 UUID，重试同一提交时沿用原 UUID。definition 为完整对象，username 和 userCode 分别为 1–50 和 1–64 字符的字符串。两者可用字母、数字、点、下划线和横线，username 还允许 @。enabled、accountNonExpired、accountNonLocked、credentialsNonExpired 均为必填布尔值。
+
+  启用 allowWrites 后，前置脚本将取得当前会话的 CSRF。按服务端要求完成必要的二次验证。
+
+  为待创建的测试账号填写未占用的 username 和 userCode。此请求创建共享身份定义。
+
+  成功返回 201，包含 userId、revision、definition、builtin、deleted、editPresentation 和会话上下文字段。userId 与 revision 均为字符串。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java:80`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/identities"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{$guid}}",
+      "definition": {
+        "username": "postman.demo",
+        "userCode": "postman-demo",
+        "enabled": true,
+        "accountNonExpired": true,
+        "accountNonLocked": true,
+        "credentialsNonExpired": true
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('共享身份响应符合预期', () => { pm.response.to.have.status(201); const body = pm.response.json(); pm.expect(body.scopeType).to.eql('PLATFORM'); pm.expect(body.userId).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/POST -platform-identities.resources/examples
+order: 1000

@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": 1,
+  "owners": [
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/process"
+      },
+      "retainApis": [],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/process/definitions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-definition"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/history/instances",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/instances",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/models/groups",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-drafts"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/tasks",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-task",
+            "process-instance-tasks"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267",
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformProcessModule.vue:67",
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformProcessModule.vue:17"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/scheduling"
+      },
+      "retainApis": [],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/audits",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-audit"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-chain"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/cluster",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-cluster"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/tasks",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task",
+            "scheduling-chain-editor"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/runs",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-history"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-logs"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63",
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:23"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/numbering"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/audit",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-detail-audit"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-detail-definition",
+            "numbering-rule-versions"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-rule-copy"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289",
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:524",
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:579",
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:601"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/modeling"
+      },
+      "retainApis": [],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "DELETE",
+          "uri": "/process/models/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-delete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/models",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-drafts"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/models/groups",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-drafts"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/models/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-design"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/deploy",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-design-deploy"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-create"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/deploy",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-deploy"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/validate",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-validate"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "PUT",
+          "uri": "/process/models/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-model-save"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Modeling.vue:14",
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDesigner.vue:450"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/deployment"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/process/deployments",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "DELETE",
+          "uri": "/process/deployment/{deploymentId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-deployment-delete",
+            "process-deployment-batch-delete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/definition/{processDefinitionId}/xml",
+          "classification": "incorrectly-attributed",
+          "childActionKeys": [],
+          "reason": "No call exists in Deployment.vue; prior discovery mistakenly attributed Definition.vue preview drawer to deployment page."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/deploy",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-deployment-create"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Deployment.vue:360",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Deployment.vue:504",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Deployment.vue:547"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/definition"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/process/definitions",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "DELETE",
+          "uri": "/process/definition/{processDefinitionId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-definition-delete",
+            "process-definition-batch-delete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/definition/{processDefinitionId}/xml",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-definition-preview"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/start",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-definition-start"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue:615",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue:738"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/instance"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/process/history/instances",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/process/instances",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "DELETE",
+          "uri": "/process/instance/{instanceId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance-delete",
+            "process-instance-batch-delete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/instance/{instanceId}/cancellation-preview",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance-delete",
+            "process-instance-batch-delete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/process/tasks",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance-tasks"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/activate",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance-activate",
+            "process-instance-batch-activate"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/suspend",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance-suspend",
+            "process-instance-batch-suspend"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance-claim"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-instance-complete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue:685",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue:694"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/task"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/process/tasks",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-task-claim",
+            "process-task-batch-claim"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "process-task-complete",
+            "process-task-batch-complete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue:465",
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue:509"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/chain"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/scheduling/chains/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-chain-delete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-chain-update",
+            "scheduling-chain-execute",
+            "scheduling-chain-editor"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{chainId}/versions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-chain-execute",
+            "scheduling-chain-editor"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/trigger",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-chain-execute"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/scheduling/chains",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-chain-create"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/scheduling/chains/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-chain-update"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/Chain.vue:349"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/task"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/tasks",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/scheduling/tasks/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-delete"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/task-instance/{instanceId}/log",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-run-log"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/task/{id}/runs",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-runs"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/executors",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-create",
+            "scheduling-task-update"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/tasks/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-update",
+            "scheduling-task-execute",
+            "scheduling-task-read"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/task/{id}/trigger",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-execute"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/scheduling/tasks",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-create"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/scheduling/tasks/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-task-update"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/Task.vue:730"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/chain/history"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-read",
+            "scheduling-run-stop",
+            "scheduling-run-retry",
+            "scheduling-node-trigger",
+            "scheduling-node-retry",
+            "scheduling-node-pause",
+            "scheduling-node-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-detail"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-nodes",
+            "scheduling-node-trigger",
+            "scheduling-node-retry",
+            "scheduling-node-pause",
+            "scheduling-node-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-nodes"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/pause",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-pause"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/resume",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/retry",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-retry"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/trigger",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-trigger"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/retry",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-retry"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/stop",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-stop"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-control-read"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control/pause",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-control-pause"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control/resume",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-control-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:452",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:668",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:825"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/audit"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/audits",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/audits/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-audit-detail"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/Audit.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/numbering"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/governance/quota",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/governance/template-diff",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-detail-released",
+            "numbering-detail-log"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers/export",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-released-export",
+            "numbering-log-export"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers/sequence-states",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-detail-sequence"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/audit",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-detail-audit"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-detail-definition",
+            "numbering-rule-versions"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "numbering-rule-copy"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289",
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:524",
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:579",
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:601"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 3,
+        "path": "/scheduling/chain/history"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-read",
+            "scheduling-run-stop",
+            "scheduling-run-retry",
+            "scheduling-node-trigger",
+            "scheduling-node-retry",
+            "scheduling-node-pause",
+            "scheduling-node-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-detail"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-nodes",
+            "scheduling-node-trigger",
+            "scheduling-node-retry",
+            "scheduling-node-pause",
+            "scheduling-node-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-nodes"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/pause",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-pause"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/resume",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/retry",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-retry"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/trigger",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-node-trigger"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/retry",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-retry"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/stop",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-stop"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-control-read"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control/pause",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-control-pause"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control/resume",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "scheduling-run-control-resume"
+          ],
+          "reason": "API belongs to registered child tab or business button handler; parent component only hosts content or shared list."
+        }
+      ],
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:452",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:668",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:825"
+      ]
+    }
+  ],
+  "guard": "Never remove pre-463 baseline dependency edges. Resolve exact same-scope endpoint natural key and verify active child API link before removing child-owned parent edge; incorrectly-attributed edge requires source proof and no baseline reference.",
+  "notes": [
+    "Parent read APIs used by initialization, filters or post-command refresh remain even when a child also references them.",
+    "All parent scopes retained exactly; TENANT wildcard only on proposed child definitions, never a cross-scope match.",
+    "Platform runtime wrappers have no HTTP request of their own; selected child tab owns its page content APIs.",
+    "Numbering quota/template-diff cards are page-owned content, not tabs, so retain them on MENU.",
+    "Tenant instance active/history mode is a page filter, so both list APIs remain MENU-owned; platform equivalent belongs instance TAB.",
+    "Chain history chainList is direct filter-options loading and both run list routes are direct page queries, so retain all three."
+  ]
+}

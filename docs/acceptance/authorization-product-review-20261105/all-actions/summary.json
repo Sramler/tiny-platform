@@ -1,0 +1,20 @@
+{
+  "capture": [
+    {
+      "type": "capture",
+      "database": "tiny_web",
+      "capturedAt": "2026-11-05 15:51:14.000000",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+    }
+  ],
+  "actions": 411,
+  "points": 520,
+  "classifications": {
+    "UI_LINKED": 264,
+    "NO_PUBLIC_HTTP_REQUIRES_INTERNAL_REVIEW": 87,
+    "HTTP_WITHOUT_LINKED_ENTRY": 60
+  },
+  "fieldConfiguredActions": 4,
+  "relationIssues": [],
+  "missingExecutionActions": []
+}

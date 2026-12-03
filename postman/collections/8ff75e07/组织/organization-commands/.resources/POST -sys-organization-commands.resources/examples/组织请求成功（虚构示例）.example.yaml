@@ -1,0 +1,45 @@
+$kind: http-example
+id: e4397121-7cea-57be-8bf0-4350008dd0d1
+request:
+  url: "{{baseUrl}}/sys/organization-commands"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000119",
+        "expectedRevision": "ABSENT",
+        "definition": {
+          "unitType": "DEPT",
+          "code": "EXAMPLE",
+          "name": "演示部门",
+          "parentId": "30",
+          "sortOrder": 10,
+          "status": "ACTIVE"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "31",
+        "tenantId": "3",
+        "revision": "1",
+        "definition": {
+          "unitType": "DEPT",
+          "code": "EXAMPLE",
+          "name": "演示部门",
+          "parentId": "30",
+          "sortOrder": 10,
+          "status": "ACTIVE"
+        }
+      }
+order: 1000

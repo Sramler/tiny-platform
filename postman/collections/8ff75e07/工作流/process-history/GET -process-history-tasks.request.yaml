@@ -1,0 +1,49 @@
+$kind: http-request
+id: 56e5f5b9-ca76-54d1-b468-54dab05af291
+name: GET /process/history/tasks
+description: |-
+  GET /process/history/tasks
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `processInstanceId`（String · 必填）。
+
+  查询参数 `ended`（Boolean · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query processInstanceId 必填，取实例或历史实例列表的 id。ended 可选，page 从 0 开始，size 默认 20。
+
+  使用同源会话。示例使用虚构数据。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:302`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/history/tasks?processInstanceId={{processInstanceId}}&page=0&size=20"
+method: GET
+queryParams:
+  - key: processInstanceId
+    value: "{{processInstanceId}}"
+    description: String · 必填
+  - key: ended
+    value: "{{ended}}"
+    disabled: true
+    description: Boolean · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流操作响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -process-history-tasks.resources/examples
+order: 2000

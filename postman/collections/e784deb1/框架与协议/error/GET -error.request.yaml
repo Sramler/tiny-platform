@@ -1,0 +1,17 @@
+$kind: http-request
+id: 7f172298-2a4f-5535-ba02-16cf494b8b8f
+name: GET /error
+description: |-
+  框架错误分派入口。无业务路径参数、查询参数或请求体。应用内部错误分派时，HTTP 状态及响应字段取决于原始错误。
+
+  本地 dev 匿名直接访问时，GET 实测返回 500。该示例用于识别直接访问行为。POST、PUT、PATCH 和 DELETE 的集合请求仍受发送保护。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/error"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+examples: ./.resources/GET -error.resources/examples
+order: 2000

@@ -1,0 +1,11 @@
+{
+  "rows": 965,
+  "classified": 961,
+  "archived": 4,
+  "manifestSha256": "7baccbf7880ab126250a420feecf0f2fe0b2863a01a4c2fb075032b55c87946e",
+  "sourceEvidenceValidatedBy": "scripts/platform/build-api-dependency-classification-506.py",
+  "databaseMigrationExecuted": false,
+  "liveExplain": "migration-select-explain.txt",
+  "testScope": "Mock JDBC failure propagation; physical rollback not claimed",
+  "generatorTests": "2 passed"
+}

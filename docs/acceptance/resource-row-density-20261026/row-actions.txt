@@ -1,0 +1,7 @@
+21:            <a-button v-if="kind === 'API_ENDPOINT' && authorization.allows(kind, 'list')" type="link" size="small" @click="details(record)">资源详情</a-button>
+22:            <a-button v-if="canConfigureVerification" type="link" size="small" @click="configureVerification(record)">二次验证配置</a-button>
+23:            <a-button v-if="kind === 'API_ENDPOINT' && presentation.visible('api-endpoint-dependents') && authorization.allows(kind, 'list')" type="link" size="small" @click="dependents(record)">关联资源</a-button>
+24:            <a-button v-if="kind === 'UI_ACTION' && presentation.visible('ui-action-api-dependencies-read') && authorization.allows(kind, 'list')" type="link" size="small" @click="dependencyTarget = Number(record.id)">调用接口</a-button>
+25:            <a-button v-if="authorization.allows(kind, 'edit') && authorization.allows(kind, 'view')" type="link" size="small" @click="edit(record)">编辑属性</a-button>
+26:            <a-button v-if="authorization.allows(kind, 'requirements:view')" type="link" size="small" @click="requirements(record)">访问要求</a-button>
+27:            <a-button v-if="authorization.allows(kind, 'delete')" type="link" size="small" danger @click="remove([record.id])">删除</a-button>

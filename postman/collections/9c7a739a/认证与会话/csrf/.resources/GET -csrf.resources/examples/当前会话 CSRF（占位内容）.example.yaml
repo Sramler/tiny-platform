@@ -1,0 +1,20 @@
+$kind: http-example
+id: 35c9c626-253b-5512-83b4-a00bc42c816d
+request:
+  url: "{{baseUrl}}/csrf"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "token": "example-token-not-for-execution",
+        "parameterName": "_csrf",
+        "headerName": "X-XSRF-TOKEN"
+      }
+order: 1000

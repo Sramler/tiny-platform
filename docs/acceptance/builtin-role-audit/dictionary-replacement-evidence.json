@@ -1,0 +1,477 @@
+{
+  "role": 21,
+  "pairs": [
+    {
+      "old": {
+        "id": 64,
+        "key": "retired-dict-type-create",
+        "kind": "UI_ACTION",
+        "name": "retired-dict-type-create",
+        "page": 2,
+        "path": "/system",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典类型新增",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 0,
+        "declared": 0,
+        "revision": 0
+      },
+      "replacement": {
+        "id": 5820,
+        "key": "dict-type-create",
+        "kind": "UI_ACTION",
+        "name": "dict-type-create",
+        "page": 43,
+        "path": "/system/dict",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典类型新增",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1
+      },
+      "sameRequirements": true,
+      "requirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 64,
+          "negated": 0,
+          "permission": 47,
+          "permissionDefinition": {
+            "id": 47,
+            "type": "permission",
+            "action": "dict:type:create",
+            "enabled": 1
+          }
+        }
+      ],
+      "newApiEdges": [
+        {
+          "api": 997,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5820,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 997,
+            "name": "controller-closure-dict-type-create",
+            "path": "/dict/types",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "创建字典类型",
+            "method": "POST",
+            "tenant": 1,
+            "enabled": 1
+          }
+        },
+        {
+          "api": 1000,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5820,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 1000,
+            "name": "controller-closure-dict-type-list",
+            "path": "/dict/types",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "查询字典类型",
+            "method": "GET",
+            "tenant": 1,
+            "enabled": 1
+          }
+        }
+      ],
+      "newParent": {
+        "id": 43,
+        "kind": 1,
+        "name": "dict",
+        "path": "/system/dict",
+        "type": "menu",
+        "scope": "TENANT",
+        "title": "字典管理",
+        "parent": 2,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1,
+        "presentation": "PAGE"
+      },
+      "newParentSelected": true,
+      "oldSelected": true,
+      "newSelected": false
+    },
+    {
+      "old": {
+        "id": 66,
+        "key": "retired-dict-type-delete",
+        "kind": "UI_ACTION",
+        "name": "retired-dict-type-delete",
+        "page": 2,
+        "path": "/system",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典类型删除",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 0,
+        "declared": 0,
+        "revision": 0
+      },
+      "replacement": {
+        "id": 5821,
+        "key": "dict-type-delete",
+        "kind": "UI_ACTION",
+        "name": "dict-type-delete",
+        "page": 43,
+        "path": "/system/dict",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典类型删除",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1
+      },
+      "sameRequirements": true,
+      "requirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 66,
+          "negated": 0,
+          "permission": 49,
+          "permissionDefinition": {
+            "id": 49,
+            "type": "permission",
+            "action": "dict:type:delete",
+            "enabled": 1
+          }
+        }
+      ],
+      "newApiEdges": [
+        {
+          "api": 998,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5821,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 998,
+            "name": "controller-closure-dict-type-delete",
+            "path": "/dict/types/{id}",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "删除字典类型",
+            "method": "DELETE",
+            "tenant": 1,
+            "enabled": 1
+          }
+        },
+        {
+          "api": 1000,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5821,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 1000,
+            "name": "controller-closure-dict-type-list",
+            "path": "/dict/types",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "查询字典类型",
+            "method": "GET",
+            "tenant": 1,
+            "enabled": 1
+          }
+        }
+      ],
+      "newParent": {
+        "id": 43,
+        "kind": 1,
+        "name": "dict",
+        "path": "/system/dict",
+        "type": "menu",
+        "scope": "TENANT",
+        "title": "字典管理",
+        "parent": 2,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1,
+        "presentation": "PAGE"
+      },
+      "newParentSelected": true,
+      "oldSelected": true,
+      "newSelected": false
+    },
+    {
+      "old": {
+        "id": 68,
+        "key": "retired-dict-item-create",
+        "kind": "UI_ACTION",
+        "name": "retired-dict-item-create",
+        "page": 2,
+        "path": "/system",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典项新增",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 0,
+        "declared": 0,
+        "revision": 0
+      },
+      "replacement": {
+        "id": 5818,
+        "key": "dict-item-create",
+        "kind": "UI_ACTION",
+        "name": "dict-item-create",
+        "page": 43,
+        "path": "/system/dict",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典项新增",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1
+      },
+      "sameRequirements": true,
+      "requirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 68,
+          "negated": 0,
+          "permission": 51,
+          "permissionDefinition": {
+            "id": 51,
+            "type": "permission",
+            "action": "dict:item:create",
+            "enabled": 1
+          }
+        }
+      ],
+      "newApiEdges": [
+        {
+          "api": 990,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5818,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 990,
+            "name": "controller-closure-dict-item-create",
+            "path": "/dict/items",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "创建字典项",
+            "method": "POST",
+            "tenant": 1,
+            "enabled": 1
+          }
+        },
+        {
+          "api": 993,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5818,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 993,
+            "name": "controller-closure-dict-item-list",
+            "path": "/dict/items",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "查询字典项",
+            "method": "GET",
+            "tenant": 1,
+            "enabled": 1
+          }
+        }
+      ],
+      "newParent": {
+        "id": 43,
+        "kind": 1,
+        "name": "dict",
+        "path": "/system/dict",
+        "type": "menu",
+        "scope": "TENANT",
+        "title": "字典管理",
+        "parent": 2,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1,
+        "presentation": "PAGE"
+      },
+      "newParentSelected": true,
+      "oldSelected": true,
+      "newSelected": false
+    },
+    {
+      "old": {
+        "id": 70,
+        "key": "retired-dict-item-delete",
+        "kind": "UI_ACTION",
+        "name": "retired-dict-item-delete",
+        "page": 2,
+        "path": "/system",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典项删除",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 0,
+        "declared": 0,
+        "revision": 0
+      },
+      "replacement": {
+        "id": 5819,
+        "key": "dict-item-delete",
+        "kind": "UI_ACTION",
+        "name": "dict-item-delete",
+        "page": 43,
+        "path": "/system/dict",
+        "type": "ui",
+        "scope": "TENANT",
+        "title": "字典项删除",
+        "parent": null,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1
+      },
+      "sameRequirements": true,
+      "requirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 70,
+          "negated": 0,
+          "permission": 53,
+          "permissionDefinition": {
+            "id": 53,
+            "type": "permission",
+            "action": "dict:item:delete",
+            "enabled": 1
+          }
+        }
+      ],
+      "newApiEdges": [
+        {
+          "api": 991,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5819,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 991,
+            "name": "controller-closure-dict-item-delete",
+            "path": "/dict/items/{id}",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "删除字典项",
+            "method": "DELETE",
+            "tenant": 1,
+            "enabled": 1
+          }
+        },
+        {
+          "api": 993,
+          "kind": "UI_ACTION",
+          "type": "edge",
+          "owner": 5819,
+          "usage": "REQUIRED",
+          "apiDefinition": {
+            "id": 993,
+            "name": "controller-closure-dict-item-list",
+            "path": "/dict/items",
+            "type": "api",
+            "scope": "TENANT",
+            "title": "查询字典项",
+            "method": "GET",
+            "tenant": 1,
+            "enabled": 1
+          }
+        }
+      ],
+      "newParent": {
+        "id": 43,
+        "kind": 1,
+        "name": "dict",
+        "path": "/system/dict",
+        "type": "menu",
+        "scope": "TENANT",
+        "title": "字典管理",
+        "parent": 2,
+        "tenant": 1,
+        "enabled": 1,
+        "declared": 1,
+        "revision": 1,
+        "presentation": "PAGE"
+      },
+      "newParentSelected": true,
+      "oldSelected": true,
+      "newSelected": false
+    }
+  ],
+  "tabContainers": [
+    {
+      "id": 9438,
+      "key": "type",
+      "kind": "TAB",
+      "name": "presentation-catalogue-24b79f2b52ff5d2cb1fb233f",
+      "page": 43,
+      "path": "/system/dict",
+      "type": "ui",
+      "scope": "TENANT",
+      "title": "字典类型",
+      "parent": null,
+      "tenant": 1,
+      "enabled": 1,
+      "declared": 1,
+      "revision": 1,
+      "selected": false
+    },
+    {
+      "id": 9439,
+      "key": "item",
+      "kind": "TAB",
+      "name": "presentation-catalogue-9cea3ebd89cd37b459246d23",
+      "page": 43,
+      "path": "/system/dict",
+      "type": "ui",
+      "scope": "TENANT",
+      "title": "字典项",
+      "parent": null,
+      "tenant": 1,
+      "enabled": 1,
+      "declared": 1,
+      "revision": 1,
+      "selected": false
+    }
+  ]
+}

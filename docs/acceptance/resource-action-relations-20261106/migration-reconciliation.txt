@@ -1,0 +1,15 @@
+DATABASE()	@@server_uuid
+tiny_web	dc67ad14-9914-11f0-8286-9863279b9310
+id	exectype
+505-api-dependency-semantics-schema	EXECUTED
+TABLE_NAME	COLUMN_NAME	COLLATION_NAME
+api_endpoint	resource_level	utf8mb4_0900_ai_ci
+api_resource_binding	scope	utf8mb4_bin
+menu	resource_level	utf8mb4_general_ci
+ui_action	resource_level	utf8mb4_0900_ai_ci
+COUNT(*)
+0
+COUNT(*)	SUM(business_action IS NOT NULL)
+102	0
+COUNT(*)	SUM(business_action IS NOT NULL)
+863	0

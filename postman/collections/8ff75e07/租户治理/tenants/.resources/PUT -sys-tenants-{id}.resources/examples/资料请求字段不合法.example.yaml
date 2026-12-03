@@ -1,0 +1,32 @@
+$kind: http-example
+id: ebd22de6-8c2c-5aec-96f9-3e5aa2e2c14f
+request:
+  url: "{{baseUrl}}/sys/tenants/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "3"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "changes": {
+          "name": "演示租户（更新）"
+        }
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_tenant_profile"
+      }
+order: 2000

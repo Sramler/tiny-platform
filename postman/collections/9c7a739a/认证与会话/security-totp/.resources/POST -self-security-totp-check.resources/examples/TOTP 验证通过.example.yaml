@@ -1,0 +1,30 @@
+$kind: http-example
+id: 6d75375d-77e5-5fc0-bc67-f6602975f62d
+request:
+  url: "{{baseUrl}}/self/security/totp/check"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "totpCode": "012345"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "activeTenantId": 3,
+        "activeScopeType": "TENANT",
+        "activeScopeId": 3
+      }
+order: 1000

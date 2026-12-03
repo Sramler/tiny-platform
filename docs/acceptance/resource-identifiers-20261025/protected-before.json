@@ -1,0 +1,71 @@
+{
+  "database": "tiny_web\tdc67ad14-9914-11f0-8286-9863279b9310\tdongkangdeMacBook-Pro.local\t3306",
+  "tables": {
+    "menu": {
+      "count": 84,
+      "sha256": "5aab8fc75c2f196fee7edeac70210369d81968208170fe5c48e050157498b468"
+    },
+    "ui_action": {
+      "count": 470,
+      "sha256": "84381c5b5aebf86cb91bacbb0bd9ce02356c58ab281740b5c34629faf4afa415"
+    },
+    "api_endpoint": {
+      "count": 1580,
+      "sha256": "f99a4c53e97ae9c6d6c30833935828ead6078285c9a4bed93e14763641280886"
+    },
+    "permission": {
+      "count": 1597,
+      "sha256": "f28a9352fcd01bee23c25cd05738cf6d604629beec4f77bfb44768cc2077976b"
+    },
+    "role_permission": {
+      "count": 930,
+      "sha256": "dfdf38c4a7ae05980e714fc24ef20a380a5ae5957c621adb8aa292bfa8fdf7a1"
+    },
+    "role_assignment": {
+      "count": 43,
+      "sha256": "3b880d9b3c511aa896812da31f0d9c433af989c3fe3dcb66d9fbb97f1932ecac"
+    },
+    "role_navigation_grant": {
+      "count": 394,
+      "sha256": "d5b7f16621490d3de89d15d0f1a3c369cb617e1cbe0cfabf1d6c9d78a5b2d49a"
+    },
+    "pbac_grant_condition": {
+      "count": 930,
+      "sha256": "99b9d432d34760464bc428cf61618ec3d5b2d2863bdd2af434892b5b80af3949"
+    },
+    "menu_permission_requirement": {
+      "count": 86,
+      "sha256": "19ba2cd6e8424fa090f0768b0df5671fa93ab7b13afd5ca2086db2374bf0cf21"
+    },
+    "ui_action_permission_requirement": {
+      "count": 533,
+      "sha256": "90ca002478de1e945e2dfcd72cd74a411b2a4c1bee17181e47a6620e424fa7ef"
+    },
+    "api_endpoint_permission_requirement": {
+      "count": 1637,
+      "sha256": "8f895bcaf9dee93add0bebe8c4dd4fffe0579cf91ef3a1912f090e3233acf439"
+    },
+    "menu_api_dependency": {
+      "count": 87,
+      "sha256": "9d0230f418a499affb620ca9fd352bbd52a600c33a80c6ee337a770c10701fbe"
+    },
+    "ui_action_api_dependency": {
+      "count": 821,
+      "sha256": "cc14c469ed14bf022fb959e41b947ab6d1b016af98795556c300d68eba3cf8a7"
+    },
+    "api_resource_binding": {
+      "count": 408,
+      "sha256": "6469ed5e05322db864c2043665c0f71b352ac258e606b3c0d1e7fd9c1936b359"
+    },
+    "pbac_policy_release": {
+      "count": 13,
+      "sha256": "ddd55337de34482302a077cd500de441c1f21165a34f6d33f7450eb1dc940b33"
+    },
+    "pbac_policy_proposal": {
+      "count": 4,
+      "sha256": "41325055b5ec34435e14d18edfa121ce65c44d80b98c623a64c864f3ef5b7b43"
+    }
+  },
+  "accounts": "16\t19\t1",
+  "non_menu_versions": "AUTHORIZATION\tNULL\tPLATFORM\tNULL\tf840f225b6cfebeb09b09a44b720f779802e2e15faef0b51c56dbb3cf2512ae5\t47\nAUTHORIZATION\t1\tTENANT\t1\tbb46521b3792ae978051f0700806815b732bae1031f344c756271ea8ee1d73e8\t6\n"
+}

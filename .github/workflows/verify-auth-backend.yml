@@ -82,15 +82,22 @@ jobs:
           fork-path: camunda-bpm-platform-fork
           maven-repo-local: ${{ env.MAVEN_REPO_LOCAL }}
 
-      - name: Run authorization verification matrix tests
+      - name: Prepare disposable Boot JWT key pair on the fallback path
+        if: env.CAMUNDA_FORK_LOCAL_INSTALL_ENABLED == 'true'
+        run: bash scripts/platform/bootstrap/prepare-local-jwt-keys.sh
+
+      - name: Verify platform module boundaries
+        run: bash scripts/verify-ddd-module-boundaries.sh
+
+      - name: Run authorization matrix and install reactor artifacts
         run: |
-          mvn -q -pl tiny-oauth-server test -Dtest=PartialMfaFormLoginIntegrationTest#formLoginWithMfaDisabled_sessionHasFullAuthAndActiveTenant,AuthenticationFlowE2ERegressionTest,UserControllerRbacIntegrationTest,JwtTokenCustomizerTest,EffectiveRoleResolutionServiceTest,UserDetailsServiceImplTest,AuthUserResolutionServiceTest,DefaultSecurityConfigUserEndpointIntegrationTest
+          mvn -q -pl tiny-platform-boot -am install -Dsurefire.failIfNoSpecifiedTests=false -Dtest=PartialMfaFormLoginIntegrationTest#formLoginWithMfaDisabled_sessionHasFullAuthAndActiveTenant,AuthenticationFlowE2ERegressionTest,UserControllerRbacIntegrationTest,JwtTokenCustomizerTest,EffectiveRoleResolutionServiceTest,UserDetailsServiceImplTest,AuthUserResolutionServiceTest,DefaultSecurityConfigUserEndpointIntegrationTest
 
       - name: Verify independent OAuth2/Bearer client boundary
-        run: bash tiny-oauth-server/scripts/verify-oauth2-bearer-client-boundary.sh
+        run: bash scripts/platform/verify-oauth2-bearer-client-boundary.sh
 
       - name: Verify default Camunda Engine Only runtime boundary
-        run: bash tiny-oauth-server/scripts/verify-camunda-runtime-boundary.sh default
+        run: bash scripts/platform/verify-camunda-runtime-boundary.sh default
 
       - name: Run role_resource legacy removal proof pack
-        run: bash tiny-oauth-server/scripts/verify-role-resource-legacy-removal-proof-pack.sh
+        run: bash scripts/platform/verify-role-resource-legacy-removal-proof-pack.sh

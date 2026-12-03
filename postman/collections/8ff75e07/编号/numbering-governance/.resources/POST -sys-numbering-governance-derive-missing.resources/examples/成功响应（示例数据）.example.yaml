@@ -1,0 +1,36 @@
+$kind: http-example
+id: d9dd6460-c1be-5b3f-ab12-7e0115e00929
+request:
+  url: "{{baseUrl}}/sys/numbering/governance/derive-missing"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "templates": [
+          {
+            "templateRuleId": "21",
+            "templateVersionId": "34"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "tenantId": "42",
+        "derivedRules": 1,
+        "ruleCodes": [
+          "invoice"
+        ]
+      }
+order: 1000

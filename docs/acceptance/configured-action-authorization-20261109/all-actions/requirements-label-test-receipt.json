@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-11-09T19:17:16.241463+08:00",
+  "targetedTests": 33,
+  "testFiles": 4,
+  "failures": 0,
+  "errors": 0,
+  "typeCheckExitCode": 0,
+  "deduplication": "33 overlaps the earlier 134 frontend tests; do not add these totals. Three new actual Select tests cover MENU, UI_ACTION and API_ENDPOINT.",
+  "intermediateFailures": "First assertion observed the third label while Select was actively searching; second fixture tried to assign readonly UIEvent.which. Final real Select search/clear/Escape/manual-save tests pass with all draft assertions preserved.",
+  "evidence": [
+    {
+      "path": "/private/tmp/tiny-requirements-label-confirmed-tests.log",
+      "sha256": "604d7a811a7717cde986c258fad42b9de7a9eb56b777b70a43407920adbcfa2c",
+      "modifiedAt": "2026-11-09T19:15:44.316655+08:00"
+    },
+    {
+      "path": "/private/tmp/tiny-requirements-label-final-types.log",
+      "sha256": "849f148c301defb30adb7cfd48b0c0fc9dccadb26d80dc1b316ae07fb9977540",
+      "modifiedAt": "2026-11-09T19:12:11.186465+08:00"
+    },
+    {
+      "path": "/private/tmp/tiny-requirements-label-isolated-tests.log",
+      "sha256": "e94c5d4fbfda47a89d30283fb5c3bba064221cbf5387934ba467d0e2f4e434d3",
+      "modifiedAt": "2026-11-09T19:11:16.217716+08:00"
+    },
+    {
+      "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue",
+      "sha256": "e2eb871afd7bb67bb2aaf0137b497b633db6cae8d9ac748a27d790d5463b78ab",
+      "modifiedAt": "2026-11-09T19:03:28.972839+08:00"
+    },
+    {
+      "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue",
+      "sha256": "b4c7c09dc98b8ceaed994ee5fecb2bcf715b4528671a7064bfeef96816918176",
+      "modifiedAt": "2026-11-09T19:03:29.010447+08:00"
+    },
+    {
+      "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/access-control-ui/src/pages/resource/RequirementsSelectedLabels.test.ts",
+      "sha256": "354fcd450ebb9ae1c08ba963e6e41f9032b96ec5baf311e7ccda6a40e7a6a386",
+      "modifiedAt": "2026-11-09T19:10:53.743504+08:00"
+    }
+  ]
+}

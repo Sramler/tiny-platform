@@ -1,0 +1,26 @@
+$kind: http-example
+id: 0fa3f7ab-f1e6-5b21-aabc-7ab32c84ad6a
+request:
+  url: "{{baseUrl}}/:issuerKey/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256"
+  method: GET
+  queryParams:
+    response_type: code
+    client_id: "{{clientId}}"
+    redirect_uri: "{{redirectUri}}"
+    scope: openid
+    state: "{{oauthState}}"
+    code_challenge: "{{oauthCodeChallenge}}"
+    code_challenge_method: S256
+  pathVariables:
+    - key: issuerKey
+      value: "{{issuerKey}}"
+      description: 必填
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/callback?code=example-code&state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

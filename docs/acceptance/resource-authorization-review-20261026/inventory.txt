@@ -1,0 +1,17 @@
+total	directories	pages
+27	5	22
+presentation_kind	total	declared
+TAB	34	34
+UI_ACTION	170	170
+total	enabled
+300	300
+page_api_links
+26
+action_api_links
+371
+carrier	requirements
+MENU	40
+UI_ACTION	242
+API	324
+
+

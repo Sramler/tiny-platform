@@ -1,0 +1,3 @@
+current_role_history_bindings
+0
+

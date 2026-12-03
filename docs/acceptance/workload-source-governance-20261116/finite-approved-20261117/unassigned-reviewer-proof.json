@@ -1,0 +1,10 @@
+{
+  "origin": "READ_ONLY_DATABASE",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "roleId": "4257",
+  "targetUserId": "3289",
+  "assignmentRows": 0,
+  "pendingOrAppliedRequests": 0,
+  "capturedAt": "2026-11-16T19:34:54.983029+00:00"
+}

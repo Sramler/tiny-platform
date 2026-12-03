@@ -1,0 +1,5 @@
+id	event_type	actor_user_id	scope_type	scope_id	resource_permission	result	result_reason	event_detail	created_at
+1687363	PBAC_SOURCE_PRECONDITION	1481	PLATFORM	NULL	access:ui-action:requirements:view	NOT_APPLICABLE	SOURCE_PRECONDITION_REJECTED	{"actor": "1481", "scope": {"id": "platform", "kind": "PLATFORM"}, "action": "access:ui-action:requirements:view", "occurredAt": "2026-11-05T10:19:33.703356Z", "policyEpoch": "17"}	2026-11-05 18:19:34
+1687287	PBAC_SOURCE_PRECONDITION	1481	PLATFORM	NULL	access:ui-action:requirements:view	NOT_APPLICABLE	SOURCE_PRECONDITION_REJECTED	{"actor": "1481", "scope": {"id": "platform", "kind": "PLATFORM"}, "action": "access:ui-action:requirements:view", "occurredAt": "2026-11-05T10:19:18.910545Z", "policyEpoch": "17"}	2026-11-05 18:19:19
+instance_id	attempt_no	authorization_lease	phase	consumed	local_exited	execution_epoch	reconcile_state	reconcile_reason	reconcile_attempts	reconcile_revision
+871	1	NULL	UNKNOWN	0	1	1	BLOCKED	MISSING_ORIGINAL_EXECUTION_CAPABILITY	1	1

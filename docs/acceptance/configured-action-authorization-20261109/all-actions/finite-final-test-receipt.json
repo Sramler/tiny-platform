@@ -1,0 +1,97 @@
+{
+  "log": "/private/tmp/tiny-finite-disposition-accepted-gate.log",
+  "logSha256": "258a007b745a230de2b9c67820c5553a5781a6ea1e8f1fb3e904809f122f3336",
+  "buildSuccess": true,
+  "totalTests": 114,
+  "classes": [
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.service.RoleAssignmentSyncServiceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.service.PlatformRoleAssignmentRequestServiceImplTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcRoleAssignmentEffectsTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.pbac.PlatformRoleAssignmentEffectsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.HandlerResultDispositionTest",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationBoundaryTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingEntryContractTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.boot.pbac.ApiExecutionContractReadOnlyMySqlIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestApiEndpointGuardRealControllerIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.controller.HandlerControlControllerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "additionalRollbackTest": {
+    "log": "/private/tmp/tiny-result-discard-migration-rollback.log",
+    "tests": 1,
+    "readbackTables": 23
+  },
+  "frontend": {
+    "approvalPageTests": 29,
+    "approvalApiTests": 6,
+    "schedulingTests": 48,
+    "typeCheck": "passed"
+  },
+  "scope": "Targeted final code regression; read-only real database contract scan; no claim of all product behaviors"
+}

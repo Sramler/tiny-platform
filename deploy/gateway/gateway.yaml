@@ -1,0 +1,154 @@
+# 入口与应用分离；不使用 kubectl port-forward 承载发布验证。
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  telemetry:
+    accessLog:
+      disable: true
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyDeployment:
+        replicas: 1
+        container:
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: '1', memory: 512Mi}
+      envoyService:
+        name: tiny-platform-gateway
+        type: NodePort
+        externalTrafficPolicy: Local
+        patch:
+          type: StrategicMerge
+          value:
+            spec:
+              ports:
+                - port: 443
+                  nodePort: 30443
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: tiny-envoy
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  gatewayClassName: tiny-envoy
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: tiny-platform
+  listeners:
+    - name: https
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tiny-gateway-tls
+      allowedRoutes:
+        namespaces: {from: Same}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  parentRefs:
+    - name: tiny-platform
+  rules:
+    - matches:
+        - path: {type: PathPrefix, value: /}
+      backendRefs:
+        - name: tiny-platform
+          port: 443
+      timeouts:
+        request: 60s
+        backendRequest: 60s
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            set:
+              - {name: X-Forwarded-Proto, value: https}
+              - {name: X-Forwarded-Port, value: '30443'}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  targetRefs:
+    - group: ''
+      kind: Service
+      name: tiny-platform
+  validation:
+    hostname: localhost
+    caCertificateRefs:
+      - group: ''
+        kind: ConfigMap
+        name: tiny-backend-ca
+---
+# 清除客户端伪造的代理头；Envoy 根据真实连接重新生成 XFF/proto。
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: tiny-platform
+  headers:
+    earlyRequestHeaders:
+      remove: [Forwarded, X-Forwarded-For, X-Forwarded-Proto, X-Forwarded-Host, X-Forwarded-Port, X-Real-IP]
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: tiny-local-only
+  namespace: tiny-platform
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: tiny-platform
+  authorization:
+    defaultAction: Deny
+    rules:
+      - name: mac-host
+        action: Allow
+        principal:
+          clientCIDRs: [192.168.64.1/32]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gateway-app-ingress
+  namespace: tiny-platform
+spec:
+  podSelector:
+    matchLabels: {app: tiny-platform}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: envoy-gateway-system}
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: tiny-platform
+              gateway.envoyproxy.io/owning-gateway-namespace: tiny-platform
+      ports:
+        - {protocol: TCP, port: 9443}

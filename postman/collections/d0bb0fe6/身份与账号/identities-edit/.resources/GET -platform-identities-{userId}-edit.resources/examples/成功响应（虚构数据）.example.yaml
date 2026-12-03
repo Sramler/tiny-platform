@@ -1,0 +1,49 @@
+$kind: http-example
+id: 3fca7254-586a-5325-8e0e-02ed6ce823e4
+request:
+  url: "{{baseUrl}}/platform/identities/:userId/edit"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "11",
+        "scopeType": "PLATFORM",
+        "tenantId": null,
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "revision": "3",
+        "definition": {
+          "username": "postman.demo",
+          "userCode": "postman-demo",
+          "enabled": true,
+          "accountNonExpired": true,
+          "accountNonLocked": true,
+          "credentialsNonExpired": true
+        },
+        "builtin": false,
+        "deleted": false,
+        "editPresentation": {
+          "state": "AVAILABLE",
+          "editableFields": [
+            "username",
+            "enabled",
+            "accountNonExpired",
+            "accountNonLocked",
+            "credentialsNonExpired"
+          ]
+        }
+      }
+order: 1000

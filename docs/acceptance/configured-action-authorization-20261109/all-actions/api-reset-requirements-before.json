@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-11-09T18:19:23.862152+08:00",
+  "endpoint": [
+    {
+      "id": 22004,
+      "uri": "/platform/identities/{userId}/password-reset",
+      "name": "platform-identity-password-reset",
+      "method": "POST",
+      "enabled": 1,
+      "requiredPermissionId": 21928,
+      "requirementsRevision": 0
+    }
+  ],
+  "requirements": [
+    {
+      "id": 35002,
+      "group": 0,
+      "negated": 0,
+      "endpointId": 22004,
+      "permission": "platform:identity:password:reset",
+      "permissionId": 21928
+    }
+  ],
+  "head": [
+    {
+      "policyEpoch": 17,
+      "configurationDigest": "81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886",
+      "configurationRevision": 5
+    }
+  ]
+}

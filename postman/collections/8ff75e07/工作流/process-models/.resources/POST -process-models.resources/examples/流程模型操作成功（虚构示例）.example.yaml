@@ -1,0 +1,42 @@
+$kind: http-example
+id: c6e26281-8496-5684-b52b-216ea6ef7036
+request:
+  url: "{{baseUrl}}/process/models"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "modelKey": "example_process",
+        "name": "演示流程模型",
+        "description": "演示",
+        "version": 1,
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:example\">\n  <process id=\"example_process\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><endEvent id=\"end\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n  </process>\n</definitions>"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "51",
+        "modelKey": "example_process",
+        "name": "演示流程模型",
+        "description": "演示",
+        "scopeType": "TENANT",
+        "recordTenantId": "3",
+        "status": "DRAFT",
+        "runtimeState": "NOT_DEPLOYED",
+        "version": 1,
+        "validationStatus": "NOT_VALIDATED",
+        "lockVersion": "0",
+        "allowedActions": [],
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:example\">\n  <process id=\"example_process\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><endEvent id=\"end\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n  </process>\n</definitions>"
+      }
+order: 1000

@@ -1,0 +1,41 @@
+$kind: http-request
+id: a6f9f6f1-37d7-5172-8bd4-d7f7b3e2433d
+name: POST /platform/policies/proposals
+description: |-
+  POST /platform/policies/proposals
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `expectedEpoch`：`long`
+  - `document`：`String`
+
+  前端调用契约：Body expectedEpoch 取当前列表 policyEpoch，按前端保留为字符串。document 是完整策略发布 JSON 的字符串，由治理表单生成。返回提案 ID 和摘要。 使用获准的平台会话。提交需同一会话的 CSRF。示例标识与摘要为虚构值，document 占位符须用经审阅的文档替换。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/PolicyPublicationController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/policies/proposals"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "expectedEpoch": "{{policyEpoch}}",
+      "document": "{{reviewedPolicyDocument}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("策略提案响应符合契约", () => { pm.response.to.have.status(201); const body = pm.response.json(); pm.expect(body.id).to.be.a("string"); pm.expect(body.digest).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/POST -platform-policies-proposals.resources/examples
+order: 2000

@@ -1,0 +1,99 @@
+databaseChangeLog:
+  - changeSet:
+      id: 483-local-resource-lock-indexes
+      author: tiny-platform
+      comment: Local subject, uniqueness and topology lock ranges; no grants or account changes.
+      changes:
+        - createIndex:
+            tableName: role_assignment
+            indexName: idx_role_assignment_scope_subject
+            columns:
+              - column: {name: tenant_id}
+              - column: {name: principal_type}
+              - column: {name: principal_id}
+              - column: {name: scope_type}
+              - column: {name: scope_id}
+              - column: {name: role_id}
+        - createIndex:
+            tableName: ui_action
+            indexName: idx_ui_action_owner_name
+            columns:
+              - column: {name: tenant_id}
+              - column: {name: name}
+        - createIndex:
+            tableName: ui_action
+            indexName: idx_ui_action_owner_page_action
+            columns:
+              - column: {name: tenant_id}
+              - column: {name: page_path}
+              - column: {name: action_key}
+        - createIndex:
+            tableName: api_endpoint
+            indexName: idx_api_endpoint_owner_name
+            columns:
+              - column: {name: tenant_id}
+              - column: {name: name}
+        - addColumn:
+            tableName: api_endpoint
+            columns:
+              - column:
+                  name: uri_shape
+                  type: varchar(200)
+                  defaultValue: ''
+                  constraints: {nullable: false}
+        - sql:
+            sql: "UPDATE api_endpoint SET uri_shape=REGEXP_REPLACE(uri,'[{][^}]+[}]','{}')"
+        - sql:
+            splitStatements: false
+            sql: "CREATE TRIGGER trg_api_endpoint_shape_insert BEFORE INSERT ON api_endpoint FOR EACH ROW SET NEW.uri_shape=REGEXP_REPLACE(NEW.uri,'[{][^}]+[}]','{}')"
+        - sql:
+            splitStatements: false
+            sql: "CREATE TRIGGER trg_api_endpoint_shape_update BEFORE UPDATE ON api_endpoint FOR EACH ROW SET NEW.uri_shape=REGEXP_REPLACE(NEW.uri,'[{][^}]+[}]','{}')"
+        - createIndex:
+            tableName: api_endpoint
+            indexName: idx_api_endpoint_owner_method_shape
+            columns:
+              - column: {name: tenant_id}
+              - column: {name: method}
+              - column: {name: uri_shape}
+        - createIndex:
+            tableName: menu
+            indexName: idx_menu_owner_name
+            columns:
+              - column: {name: tenant_id}
+              - column: {name: name}
+        - createIndex:
+            tableName: menu
+            indexName: idx_menu_owner_path
+            columns:
+              - column: {name: tenant_id}
+              - column: {name: path}
+        - createIndex:
+            tableName: menu
+            indexName: idx_menu_parent_id
+            columns:
+              - column: {name: parent_id}
+              - column: {name: id}
+        - createIndex:
+            tableName: api_resource_binding
+            indexName: idx_api_binding_platform_point
+            columns:
+              - column: {name: platform_execution_point}
+              - column: {name: id}
+        - createIndex:
+            tableName: api_resource_binding
+            indexName: idx_api_binding_tenant_point
+            columns:
+              - column: {name: tenant_execution_point}
+              - column: {name: id}
+        - createTable:
+            tableName: resource_operation_lock
+            columns:
+              - column:
+                  name: scope_owner_id
+                  type: bigint
+                  constraints: {nullable: false, primaryKey: true, primaryKeyName: pk_resource_operation_lock}
+              - column:
+                  name: action
+                  type: varchar(160)
+                  constraints: {nullable: false, primaryKey: true, primaryKeyName: pk_resource_operation_lock}

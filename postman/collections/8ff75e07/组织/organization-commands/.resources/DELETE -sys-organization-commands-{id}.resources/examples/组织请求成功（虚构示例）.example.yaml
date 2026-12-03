@@ -1,0 +1,27 @@
+$kind: http-example
+id: d1624c64-bdd9-501e-8970-dd374a440cbb
+request:
+  url: "{{baseUrl}}/sys/organization-commands/:id"
+  method: DELETE
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000119",
+        "expectedRevision": "4"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

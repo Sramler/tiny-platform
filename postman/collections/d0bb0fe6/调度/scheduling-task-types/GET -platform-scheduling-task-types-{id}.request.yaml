@@ -1,0 +1,30 @@
+$kind: http-request
+id: 3e10535b-b6c4-5d9c-9b66-c07caccc981a
+name: GET /platform/scheduling/task-types/{id}
+description: |-
+  GET /platform/scheduling/task-types/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取任务类型目录中的 ID。无 Query 或 Body。record.revision 用于后续写入，description 与 paramSchema 在外层返回。 使用获准的平台活动作用域。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingTaskTypeController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/task-types/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("任务类型响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); const record = body.record || body; pm.expect(record.id).to.be.a("string"); pm.expect(record.revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-task-types-{id}.resources/examples
+order: 4000

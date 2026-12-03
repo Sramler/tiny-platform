@@ -1,0 +1,18 @@
+$kind: http-example
+id: cb9b77a3-b873-5157-8e99-0ce78dd4eba4
+request:
+  url: "{{baseUrl}}/actuator/health/:remainingPath"
+  method: GET
+  pathVariables:
+    - key: remainingPath
+      value: liveness
+      description: 必填
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    WWW-Authenticate: Bearer resource_metadata="http://localhost:9000/.well-known/oauth-protected-resource"
+  body:
+    type: text
+    content: ""
+order: 1000

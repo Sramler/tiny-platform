@@ -1,0 +1,24 @@
+$kind: http-example
+id: de314bd2-209d-581f-8a85-c4a77b86e362
+request:
+  url: "{{baseUrl}}/sys/numbering/business-flow/:aggregateType/:aggregateId/external-numbers"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: aggregateType
+      value: invoice
+      description: 必填 · Java 类型 String
+    - key: aggregateId
+      value: invoice-42
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: "[]"
+order: 1000

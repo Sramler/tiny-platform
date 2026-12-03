@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/sys/users/current",
+    "status": 200,
+    "keys": [
+      "credentialsNonExpired",
+      "roleCodes",
+      "userCode",
+      "authorities",
+      "enabled",
+      "permissionsVersion",
+      "lastLoginIp",
+      "hasAvatar",
+      "lastLoginAt",
+      "permissions",
+      "accountNonExpired",
+      "lastLoginDevice"
+    ],
+    "subject": "1481",
+    "scope": "PLATFORM"
+  },
+  {
+    "path": "/sys/roles/1040/navigation-grants",
+    "status": 200,
+    "keys": [
+      "revision",
+      "catalogRevision",
+      "nodes",
+      "selectedKeys",
+      "businessPermissionIds",
+      "businessRevision"
+    ],
+    "selectedCount": 78,
+    "businessRevisionPresent": true
+  },
+  {
+    "path": "/demo/export-usage?page=0&size=10&productCode=RV20261031DEMOAUTH",
+    "status": 200,
+    "keys": [
+      "total",
+      "rows"
+    ]
+  },
+  {
+    "path": "/sys/api-endpoints?page=0&size=10",
+    "status": 200,
+    "keys": [
+      "list"
+    ]
+  }
+]

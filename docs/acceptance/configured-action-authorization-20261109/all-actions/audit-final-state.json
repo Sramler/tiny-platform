@@ -1,0 +1,13 @@
+{
+  "models": 9,
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "deployments": 10,
+  "policyEpoch": 17,
+  "operationDigest": "81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886",
+  "operationRevision": 5,
+  "capturedAt": "2026-11-09T16:45:28.791507+08:00",
+  "readOnly": true,
+  "backendPid": 49641,
+  "configurationUnchanged": true
+}

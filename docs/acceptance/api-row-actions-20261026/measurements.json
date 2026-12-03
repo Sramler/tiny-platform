@@ -1,0 +1,16 @@
+{
+  "actionHeader": [
+    {
+      "width": 184
+    }
+  ],
+  "firstRow": [
+    {
+      "buttons": [
+        "查看",
+        "更多操作"
+      ],
+      "height": 57
+    }
+  ]
+}

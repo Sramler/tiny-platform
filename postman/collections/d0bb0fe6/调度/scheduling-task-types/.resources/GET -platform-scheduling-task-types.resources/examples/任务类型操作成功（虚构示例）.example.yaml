@@ -1,0 +1,51 @@
+$kind: http-example
+id: 68238457-1f33-5607-85d0-b00f946c195f
+request:
+  url: "{{baseUrl}}/platform/scheduling/task-types?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: code
+      value: "{{code}}"
+      disabled: true
+      description: String · 可选
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "10"
+      description: int · 可选，默认 10
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "code": "example_type",
+            "name": "演示任务类型",
+            "executor": "example-executor",
+            "enabled": true,
+            "defaultTimeoutSec": 60,
+            "defaultMaxRetry": 0,
+            "id": "87",
+            "revision": "4",
+            "recordTenantId": null,
+            "createdBy": "42",
+            "createdAt": "2026-12-02T12:00:00",
+            "updatedAt": "2026-12-02T12:00:00"
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 10
+      }
+order: 1000

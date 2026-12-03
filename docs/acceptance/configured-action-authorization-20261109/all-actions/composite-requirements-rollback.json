@@ -1,0 +1,450 @@
+{
+  "capturedAt" : "2026-11-09T15:16:27.962964Z",
+  "mode" : "offline DML transaction; mandatory rollback; fresh-connection readback",
+  "database" : "tiny_web",
+  "serverUuid" : "dc67ad14-9914-11f0-8286-9863279b9310",
+  "reviewedEndpointCount" : 72,
+  "reviewedAddedRequirementCount" : 120,
+  "scopeVersionsBefore" : {
+    "PLATFORM:null" : {
+      "version_seq" : 462,
+      "version_value" : "0c01b2b4285968c321007c8cebc42e47d8113b83c1f99e7f975a7eb3584411bf",
+      "reason" : "ROLE_NAVIGATION_GRANTS_CHANGED"
+    },
+    "TENANT:1" : {
+      "version_seq" : 719,
+      "version_value" : "eeb1059a-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:3" : {
+      "version_seq" : 213,
+      "version_value" : "eeb1115c-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:5" : {
+      "version_seq" : 45,
+      "version_value" : "eeb11c74-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:6" : {
+      "version_seq" : 45,
+      "version_value" : "eeb12642-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:7" : {
+      "version_seq" : 45,
+      "version_value" : "eeb12fca-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    }
+  },
+  "transactionReceiptSha256" : "37423a825c5083692573f286562dd9218014cec5dc97fe64554f69fb9870370b",
+  "scopeVersionsInTransaction" : {
+    "PLATFORM:null" : {
+      "version_seq" : 463,
+      "version_value" : "89ca79d0-dc50-11f1-a7cb-82347cd1a4c3",
+      "reason" : "512-api-composite-execution-requirements"
+    },
+    "TENANT:1" : {
+      "version_seq" : 720,
+      "version_value" : "89ca9ea6-dc50-11f1-a7cb-82347cd1a4c3",
+      "reason" : "512-api-composite-execution-requirements"
+    },
+    "TENANT:3" : {
+      "version_seq" : 214,
+      "version_value" : "89cabfda-dc50-11f1-a7cb-82347cd1a4c3",
+      "reason" : "512-api-composite-execution-requirements"
+    },
+    "TENANT:5" : {
+      "version_seq" : 46,
+      "version_value" : "89cad772-dc50-11f1-a7cb-82347cd1a4c3",
+      "reason" : "512-api-composite-execution-requirements"
+    },
+    "TENANT:6" : {
+      "version_seq" : 46,
+      "version_value" : "89caef28-dc50-11f1-a7cb-82347cd1a4c3",
+      "reason" : "512-api-composite-execution-requirements"
+    },
+    "TENANT:7" : {
+      "version_seq" : 46,
+      "version_value" : "89cb0a76-dc50-11f1-a7cb-82347cd1a4c3",
+      "reason" : "512-api-composite-execution-requirements"
+    }
+  },
+  "baselineFingerprints" : {
+    "account_baseline_head" : {
+      "rowCount" : 4,
+      "sha256" : "d2fdaa81a8adc53466d0a8babc870c68bad906de43a7dea803dc07534a9ce4cf"
+    },
+    "account_baseline_rule" : {
+      "rowCount" : 26,
+      "sha256" : "08ed38791853e5074d3d752909cff14cd1b66b04f8a97981ae5e57ea279326d3"
+    },
+    "api_endpoint" : {
+      "rowCount" : 1607,
+      "sha256" : "d6a1e135a3bdcdc9348937e5476e1b97dc1dc35565f2a6bb544871bb2acf0fe0"
+    },
+    "api_endpoint_permission_requirement" : {
+      "rowCount" : 1664,
+      "sha256" : "babc5befd987d37f74fa3a09a2df06a3cc5d33990bb303c4a7f83c5a8ddb8ac4"
+    },
+    "api_resource_binding" : {
+      "rowCount" : 417,
+      "sha256" : "6e01ae1a59a3c3af82fa5537d4b659bf6d7af49a612d272e3afaffa5d0c30dd3"
+    },
+    "api_resource_execution" : {
+      "rowCount" : 3,
+      "sha256" : "8a28d5b116c49a500f0faf7056762546c279f94c65703d36bd5ea0dc04808f13"
+    },
+    "menu" : {
+      "rowCount" : 94,
+      "sha256" : "a358ac8aa9b22fff052374307d463bf29a7a7c1a4e8aae768eac7fe68aba71c8"
+    },
+    "menu_api_dependency" : {
+      "rowCount" : 102,
+      "sha256" : "8528b7a5f6b2bac75688ed8c554ea75bb3b97c5b9741c391d16da219656b0a5b"
+    },
+    "menu_permission_requirement" : {
+      "rowCount" : 97,
+      "sha256" : "819c0907d2f34cacadd6a17adecbe3e73911f2b3d3d649ddf7edcae65689c0a1"
+    },
+    "operation_configuration_head" : {
+      "rowCount" : 1,
+      "sha256" : "f5983953f26ad285812b074cb6a41b54ee7ac5afce6a2ead625334c85d4c98ed"
+    },
+    "operation_configuration_migration_receipt" : {
+      "rowCount" : 7,
+      "sha256" : "5667afb86bb7f1ef3a251d1f98c6bf6a880942241f9f47feff744d6984321ce9"
+    },
+    "operation_definition" : {
+      "rowCount" : 409,
+      "sha256" : "8ec571b63cde0a9f50425913f289f9b31cda3cc8ce86f1963b90396fd24c18e9"
+    },
+    "operation_execution_binding" : {
+      "rowCount" : 523,
+      "sha256" : "e7da7d2dbc0a504f09b7f80599841c20fe9ba1e91938c123cae5fe751240e92c"
+    },
+    "pbac_grant_condition" : {
+      "rowCount" : 941,
+      "sha256" : "3c71c28e1a09c9c6646c169116575c0400dc74b0992aebe2dc6e84332c12ec72"
+    },
+    "pbac_policy_head" : {
+      "rowCount" : 1,
+      "sha256" : "28015e3a33a92d040b816cafcfe0d250c63ccef0715808d29109162e9df54eb4"
+    },
+    "pbac_policy_release" : {
+      "rowCount" : 17,
+      "sha256" : "7f4fc1fd173f164cb42845cf2f7a4d310b05432b165ec8252f269ab74643551a"
+    },
+    "pbac_source_authorization" : {
+      "rowCount" : 876,
+      "sha256" : "66cb22c0c014455ff268f6478ec4b6caae9f6e6cecb9b6debf2ea4a1fa6e13db"
+    },
+    "pbac_source_authorization_receipt" : {
+      "rowCount" : 950,
+      "sha256" : "246591fb7216631e5db2222c3994ed4c0cd70af17947a3b66b112539eb3c5dca"
+    },
+    "permission" : {
+      "rowCount" : 1597,
+      "sha256" : "9f5794962cb9d7a1d28bf5424ab3a50134a77a08659f67da3b10c0ea55cf5311"
+    },
+    "role" : {
+      "rowCount" : 70,
+      "sha256" : "528381fccfe0a58f31240c1dc3155276fea5f6d628a99f811db52da5aa18cfd2"
+    },
+    "role_assignment" : {
+      "rowCount" : 43,
+      "sha256" : "2b35d2a682545e1f00042635eedd3e9e42f3d44bc8b06a1dd1cd2f082c57f789"
+    },
+    "role_navigation_grant" : {
+      "rowCount" : 421,
+      "sha256" : "038a8c5c2833f49f07df813395ea2254150c26bba6bc9f219e8382617def6406"
+    },
+    "role_permission" : {
+      "rowCount" : 941,
+      "sha256" : "947b4e7d8604687297e3819f9a07150259e5f24d949c23b08333c3930b0d1a00"
+    },
+    "runtime_version_signal" : {
+      "rowCount" : 9,
+      "sha256" : "3b65badaae00d1f9fb296e41a9883b094167165ac4d4922325e821c8789c775e"
+    },
+    "ui_action" : {
+      "rowCount" : 485,
+      "sha256" : "778a0184c11323a28e2adfcc67d6124e54f71a728cebd5f4a0761da79cb3e1ea"
+    },
+    "ui_action_api_dependency" : {
+      "rowCount" : 861,
+      "sha256" : "6d0f787ebfd3c237fe3a6c978c449803413fa4edcfec87b7fda2576234403851"
+    },
+    "ui_action_permission_requirement" : {
+      "rowCount" : 541,
+      "sha256" : "1b2b59ccf5c0f01f7feac066cacf768f25fd0652733d9695e23affb035f3fe6f"
+    },
+    "user" : {
+      "rowCount" : 27,
+      "sha256" : "4afb34433071005926365a170f5e97fcbc01f4e367629450d6db335dea51a2c2"
+    }
+  },
+  "transactionFingerprints" : {
+    "account_baseline_head" : {
+      "rowCount" : 4,
+      "sha256" : "d2fdaa81a8adc53466d0a8babc870c68bad906de43a7dea803dc07534a9ce4cf"
+    },
+    "account_baseline_rule" : {
+      "rowCount" : 26,
+      "sha256" : "08ed38791853e5074d3d752909cff14cd1b66b04f8a97981ae5e57ea279326d3"
+    },
+    "api_endpoint" : {
+      "rowCount" : 1607,
+      "sha256" : "2a72025c3ead02419026da315b75504c78f1bbd7cd5a83df4fed276687608377"
+    },
+    "api_endpoint_permission_requirement" : {
+      "rowCount" : 1784,
+      "sha256" : "12babf1f8c258ac9642b5cccc68dbcae5a2bcbd02bf86b664664a15f8614dd6b"
+    },
+    "api_resource_binding" : {
+      "rowCount" : 417,
+      "sha256" : "6e01ae1a59a3c3af82fa5537d4b659bf6d7af49a612d272e3afaffa5d0c30dd3"
+    },
+    "api_resource_execution" : {
+      "rowCount" : 3,
+      "sha256" : "8a28d5b116c49a500f0faf7056762546c279f94c65703d36bd5ea0dc04808f13"
+    },
+    "menu" : {
+      "rowCount" : 94,
+      "sha256" : "a358ac8aa9b22fff052374307d463bf29a7a7c1a4e8aae768eac7fe68aba71c8"
+    },
+    "menu_api_dependency" : {
+      "rowCount" : 102,
+      "sha256" : "8528b7a5f6b2bac75688ed8c554ea75bb3b97c5b9741c391d16da219656b0a5b"
+    },
+    "menu_permission_requirement" : {
+      "rowCount" : 97,
+      "sha256" : "819c0907d2f34cacadd6a17adecbe3e73911f2b3d3d649ddf7edcae65689c0a1"
+    },
+    "operation_configuration_head" : {
+      "rowCount" : 1,
+      "sha256" : "f5983953f26ad285812b074cb6a41b54ee7ac5afce6a2ead625334c85d4c98ed"
+    },
+    "operation_configuration_migration_receipt" : {
+      "rowCount" : 8,
+      "sha256" : "7f13a009820b1dcc5324958afc279fccc990fdc40fb5902e0f22273d0b64a43d"
+    },
+    "operation_definition" : {
+      "rowCount" : 409,
+      "sha256" : "8ec571b63cde0a9f50425913f289f9b31cda3cc8ce86f1963b90396fd24c18e9"
+    },
+    "operation_execution_binding" : {
+      "rowCount" : 523,
+      "sha256" : "e7da7d2dbc0a504f09b7f80599841c20fe9ba1e91938c123cae5fe751240e92c"
+    },
+    "pbac_grant_condition" : {
+      "rowCount" : 941,
+      "sha256" : "3c71c28e1a09c9c6646c169116575c0400dc74b0992aebe2dc6e84332c12ec72"
+    },
+    "pbac_policy_head" : {
+      "rowCount" : 1,
+      "sha256" : "28015e3a33a92d040b816cafcfe0d250c63ccef0715808d29109162e9df54eb4"
+    },
+    "pbac_policy_release" : {
+      "rowCount" : 17,
+      "sha256" : "7f4fc1fd173f164cb42845cf2f7a4d310b05432b165ec8252f269ab74643551a"
+    },
+    "pbac_source_authorization" : {
+      "rowCount" : 876,
+      "sha256" : "66cb22c0c014455ff268f6478ec4b6caae9f6e6cecb9b6debf2ea4a1fa6e13db"
+    },
+    "pbac_source_authorization_receipt" : {
+      "rowCount" : 950,
+      "sha256" : "246591fb7216631e5db2222c3994ed4c0cd70af17947a3b66b112539eb3c5dca"
+    },
+    "permission" : {
+      "rowCount" : 1597,
+      "sha256" : "9f5794962cb9d7a1d28bf5424ab3a50134a77a08659f67da3b10c0ea55cf5311"
+    },
+    "role" : {
+      "rowCount" : 70,
+      "sha256" : "528381fccfe0a58f31240c1dc3155276fea5f6d628a99f811db52da5aa18cfd2"
+    },
+    "role_assignment" : {
+      "rowCount" : 43,
+      "sha256" : "2b35d2a682545e1f00042635eedd3e9e42f3d44bc8b06a1dd1cd2f082c57f789"
+    },
+    "role_navigation_grant" : {
+      "rowCount" : 421,
+      "sha256" : "038a8c5c2833f49f07df813395ea2254150c26bba6bc9f219e8382617def6406"
+    },
+    "role_permission" : {
+      "rowCount" : 941,
+      "sha256" : "947b4e7d8604687297e3819f9a07150259e5f24d949c23b08333c3930b0d1a00"
+    },
+    "runtime_version_signal" : {
+      "rowCount" : 9,
+      "sha256" : "539c13072477f5e40c190313a5a9f3ed88b80287c50066546f417160c690c388"
+    },
+    "ui_action" : {
+      "rowCount" : 485,
+      "sha256" : "778a0184c11323a28e2adfcc67d6124e54f71a728cebd5f4a0761da79cb3e1ea"
+    },
+    "ui_action_api_dependency" : {
+      "rowCount" : 861,
+      "sha256" : "6d0f787ebfd3c237fe3a6c978c449803413fa4edcfec87b7fda2576234403851"
+    },
+    "ui_action_permission_requirement" : {
+      "rowCount" : 541,
+      "sha256" : "1b2b59ccf5c0f01f7feac066cacf768f25fd0652733d9695e23affb035f3fe6f"
+    },
+    "user" : {
+      "rowCount" : 27,
+      "sha256" : "4afb34433071005926365a170f5e97fcbc01f4e367629450d6db335dea51a2c2"
+    }
+  },
+  "persistedFingerprintsAfterRollback" : {
+    "account_baseline_head" : {
+      "rowCount" : 4,
+      "sha256" : "d2fdaa81a8adc53466d0a8babc870c68bad906de43a7dea803dc07534a9ce4cf"
+    },
+    "account_baseline_rule" : {
+      "rowCount" : 26,
+      "sha256" : "08ed38791853e5074d3d752909cff14cd1b66b04f8a97981ae5e57ea279326d3"
+    },
+    "api_endpoint" : {
+      "rowCount" : 1607,
+      "sha256" : "d6a1e135a3bdcdc9348937e5476e1b97dc1dc35565f2a6bb544871bb2acf0fe0"
+    },
+    "api_endpoint_permission_requirement" : {
+      "rowCount" : 1664,
+      "sha256" : "babc5befd987d37f74fa3a09a2df06a3cc5d33990bb303c4a7f83c5a8ddb8ac4"
+    },
+    "api_resource_binding" : {
+      "rowCount" : 417,
+      "sha256" : "6e01ae1a59a3c3af82fa5537d4b659bf6d7af49a612d272e3afaffa5d0c30dd3"
+    },
+    "api_resource_execution" : {
+      "rowCount" : 3,
+      "sha256" : "8a28d5b116c49a500f0faf7056762546c279f94c65703d36bd5ea0dc04808f13"
+    },
+    "menu" : {
+      "rowCount" : 94,
+      "sha256" : "a358ac8aa9b22fff052374307d463bf29a7a7c1a4e8aae768eac7fe68aba71c8"
+    },
+    "menu_api_dependency" : {
+      "rowCount" : 102,
+      "sha256" : "8528b7a5f6b2bac75688ed8c554ea75bb3b97c5b9741c391d16da219656b0a5b"
+    },
+    "menu_permission_requirement" : {
+      "rowCount" : 97,
+      "sha256" : "819c0907d2f34cacadd6a17adecbe3e73911f2b3d3d649ddf7edcae65689c0a1"
+    },
+    "operation_configuration_head" : {
+      "rowCount" : 1,
+      "sha256" : "f5983953f26ad285812b074cb6a41b54ee7ac5afce6a2ead625334c85d4c98ed"
+    },
+    "operation_configuration_migration_receipt" : {
+      "rowCount" : 7,
+      "sha256" : "5667afb86bb7f1ef3a251d1f98c6bf6a880942241f9f47feff744d6984321ce9"
+    },
+    "operation_definition" : {
+      "rowCount" : 409,
+      "sha256" : "8ec571b63cde0a9f50425913f289f9b31cda3cc8ce86f1963b90396fd24c18e9"
+    },
+    "operation_execution_binding" : {
+      "rowCount" : 523,
+      "sha256" : "e7da7d2dbc0a504f09b7f80599841c20fe9ba1e91938c123cae5fe751240e92c"
+    },
+    "pbac_grant_condition" : {
+      "rowCount" : 941,
+      "sha256" : "3c71c28e1a09c9c6646c169116575c0400dc74b0992aebe2dc6e84332c12ec72"
+    },
+    "pbac_policy_head" : {
+      "rowCount" : 1,
+      "sha256" : "28015e3a33a92d040b816cafcfe0d250c63ccef0715808d29109162e9df54eb4"
+    },
+    "pbac_policy_release" : {
+      "rowCount" : 17,
+      "sha256" : "7f4fc1fd173f164cb42845cf2f7a4d310b05432b165ec8252f269ab74643551a"
+    },
+    "pbac_source_authorization" : {
+      "rowCount" : 876,
+      "sha256" : "66cb22c0c014455ff268f6478ec4b6caae9f6e6cecb9b6debf2ea4a1fa6e13db"
+    },
+    "pbac_source_authorization_receipt" : {
+      "rowCount" : 950,
+      "sha256" : "246591fb7216631e5db2222c3994ed4c0cd70af17947a3b66b112539eb3c5dca"
+    },
+    "permission" : {
+      "rowCount" : 1597,
+      "sha256" : "9f5794962cb9d7a1d28bf5424ab3a50134a77a08659f67da3b10c0ea55cf5311"
+    },
+    "role" : {
+      "rowCount" : 70,
+      "sha256" : "528381fccfe0a58f31240c1dc3155276fea5f6d628a99f811db52da5aa18cfd2"
+    },
+    "role_assignment" : {
+      "rowCount" : 43,
+      "sha256" : "2b35d2a682545e1f00042635eedd3e9e42f3d44bc8b06a1dd1cd2f082c57f789"
+    },
+    "role_navigation_grant" : {
+      "rowCount" : 421,
+      "sha256" : "038a8c5c2833f49f07df813395ea2254150c26bba6bc9f219e8382617def6406"
+    },
+    "role_permission" : {
+      "rowCount" : 941,
+      "sha256" : "947b4e7d8604687297e3819f9a07150259e5f24d949c23b08333c3930b0d1a00"
+    },
+    "runtime_version_signal" : {
+      "rowCount" : 9,
+      "sha256" : "3b65badaae00d1f9fb296e41a9883b094167165ac4d4922325e821c8789c775e"
+    },
+    "ui_action" : {
+      "rowCount" : 485,
+      "sha256" : "778a0184c11323a28e2adfcc67d6124e54f71a728cebd5f4a0761da79cb3e1ea"
+    },
+    "ui_action_api_dependency" : {
+      "rowCount" : 861,
+      "sha256" : "6d0f787ebfd3c237fe3a6c978c449803413fa4edcfec87b7fda2576234403851"
+    },
+    "ui_action_permission_requirement" : {
+      "rowCount" : 541,
+      "sha256" : "1b2b59ccf5c0f01f7feac066cacf768f25fd0652733d9695e23affb035f3fe6f"
+    },
+    "user" : {
+      "rowCount" : 27,
+      "sha256" : "4afb34433071005926365a170f5e97fcbc01f4e367629450d6db335dea51a2c2"
+    }
+  },
+  "rollbackVerified" : true,
+  "transactionVerified" : true,
+  "scopeVersionsAfterRollback" : {
+    "PLATFORM:null" : {
+      "version_seq" : 462,
+      "version_value" : "0c01b2b4285968c321007c8cebc42e47d8113b83c1f99e7f975a7eb3584411bf",
+      "reason" : "ROLE_NAVIGATION_GRANTS_CHANGED"
+    },
+    "TENANT:1" : {
+      "version_seq" : 719,
+      "version_value" : "eeb1059a-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:3" : {
+      "version_seq" : 213,
+      "version_value" : "eeb1115c-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:5" : {
+      "version_seq" : 45,
+      "version_value" : "eeb11c74-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:6" : {
+      "version_seq" : 45,
+      "version_value" : "eeb12642-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    },
+    "TENANT:7" : {
+      "version_seq" : 45,
+      "version_value" : "eeb12fca-dbf5-11f1-a7cb-82347cd1a4c3",
+      "reason" : "508-configured-action-authorization"
+    }
+  },
+  "scope" : "Persisted rows only; InnoDB auto-increment reservations may leave harmless gaps and are never reset"
+}

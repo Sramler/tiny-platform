@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: 409-pbac-native-tenant-submission-and-baseline-diff
+      author: tiny-platform
+      comment: Retire implicit template initialization and bind native onboarding submission plus independent explicit-provenance diff; no role grants.
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:tenant:baseline-diff','读取租户原生基线差异','platform','baseline-diff','API','PBAC explicit native baseline provenance comparison',1,0,NULL,NOW(),NOW()
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND BINARY p.permission_code=BINARY 'platform:tenant:baseline-diff');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'workflow:platform:tenant-onboarding:start','提交租户开通审批','workflow','start','API','PBAC immutable onboarding submission',1,0,NULL,NOW(),NOW()
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND BINARY p.permission_code=BINARY 'workflow:platform:tenant-onboarding:start');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/sys/tenants/platform-template/initialize' AND e.method='POST';
+              DELETE FROM api_endpoint WHERE uri='/sys/tenants/platform-template/initialize' AND method='POST';
+              DELETE r FROM ui_action_permission_requirement r JOIN ui_action a ON a.id=r.ui_action_id
+              WHERE a.action_key='template-initialize' AND a.page_path IN('/system/tenant','/platform/tenants');
+              DELETE FROM ui_action WHERE action_key='template-initialize' AND page_path IN('/system/tenant','/platform/tenants');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM',x.name,x.title,x.uri,x.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p JOIN (
+                SELECT 'workflow:platform:tenant-onboarding:start' code,'tenant-onboarding-commit' name,'提交已准备租户开通审批' title,'/sys/tenants' uri,'POST' method
+                UNION ALL SELECT 'workflow:platform:tenant-onboarding:start','tenant-onboarding-prepare','保存租户开通受控预览','/sys/tenants/precheck','POST'
+                UNION ALL SELECT 'platform:tenant:baseline-diff','tenant-native-baseline-diff','读取租户原生基线差异','/sys/tenants/{id}/platform-template/diff','GET'
+              ) x ON BINARY p.permission_code=BINARY x.code WHERE p.tenant_id IS NULL
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL AND BINARY e.uri=BINARY x.uri AND e.method=x.method);
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND BINARY p.permission_code=BINARY
+                CASE WHEN e.method='POST' THEN 'workflow:platform:tenant-onboarding:start' ELSE 'platform:tenant:baseline-diff' END
+              SET e.resource_level='PLATFORM',e.permission=p.permission_code,e.required_permission_id=p.id,e.enabled=1
+              WHERE e.tenant_id IS NULL AND ((e.method='POST' AND e.uri IN('/sys/tenants','/sys/tenants/precheck')) OR (e.method='GET' AND e.uri='/sys/tenants/{id}/platform-template/diff'));
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.tenant_id IS NULL AND ((e.method='POST' AND e.uri IN('/sys/tenants','/sys/tenants/precheck')) OR (e.method='GET' AND e.uri='/sys/tenants/{id}/platform-template/diff'));
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.tenant_id IS NULL AND ((e.method='POST' AND e.uri IN('/sys/tenants','/sys/tenants/precheck')) OR (e.method='GET' AND e.uri='/sys/tenants/{id}/platform-template/diff'));
+              DELETE r FROM ui_action_permission_requirement r JOIN ui_action a ON a.id=r.ui_action_id
+              WHERE a.tenant_id IS NULL AND a.action_key='create' AND a.page_path IN('/system/tenant','/platform/tenants');
+              UPDATE ui_action a JOIN permission p ON p.tenant_id IS NULL AND BINARY p.permission_code=BINARY 'workflow:platform:tenant-onboarding:start'
+              SET a.resource_level='PLATFORM',a.permission=p.permission_code,a.required_permission_id=p.id
+              WHERE a.tenant_id IS NULL AND a.action_key='create' AND a.page_path IN('/system/tenant','/platform/tenants');
+              INSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,a.id,0,1,a.required_permission_id,0,NOW(),NOW() FROM ui_action a
+              WHERE a.tenant_id IS NULL AND a.action_key='create' AND a.page_path IN('/system/tenant','/platform/tenants');
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',t.id,IF(t.id IS NULL,'PLATFORM','TENANT'),t.id,UUID(),1,'pbac-native-tenant-submission',NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='pbac-native-tenant-submission',updated_at=NOW();

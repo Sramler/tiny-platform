@@ -1,0 +1,72 @@
+{
+  "capturedAt": "2026-11-09T18:02:41.923937+08:00",
+  "mode": "read-only",
+  "rows": [
+    {
+      "at": "2026-11-09 18:02:41.914053",
+      "kind": "capture",
+      "database": "tiny_web",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+    },
+    {
+      "kind": "candidateCounts",
+      "taskEnabled": 1,
+      "unconsumedLocalExited": 3,
+      "matchingOriginalDelegation": 2,
+      "originalFixedDeadlineExpired": 2
+    },
+    {
+      "id": 916,
+      "kind": "originalInstance",
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 860,
+      "attempt": 1,
+      "handler": "grpc:demoGrpcAsync",
+      "purpose": "INTERACTIVE",
+      "consumed": 0,
+      "tenantId": null,
+      "expiresAt": "2026-11-05 22:20:59.531622",
+      "localExited": 1,
+      "taskEnabled": 0,
+      "consentUntil": null,
+      "executionEpoch": 1,
+      "reconcileState": "RETRY",
+      "executionActive": 1,
+      "reconcileReason": "RECONCILIATION_RETRY_REQUIRED",
+      "reconcileAttempts": 678,
+      "reconcileRevision": 682,
+      "authenticatedUntil": "2026-11-06 05:50:59.407151",
+      "autoScheduleEnabled": 0,
+      "hasOriginalDelegation": true,
+      "sameOriginalDelegation": true
+    },
+    {
+      "id": 920,
+      "kind": "originalInstance",
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 864,
+      "attempt": 1,
+      "handler": "shell:demoShellAsync",
+      "purpose": "INTERACTIVE",
+      "consumed": 0,
+      "tenantId": null,
+      "expiresAt": "2026-11-05 22:20:59.531622",
+      "localExited": 1,
+      "taskEnabled": 0,
+      "consentUntil": null,
+      "executionEpoch": 1,
+      "reconcileState": "RETRY",
+      "executionActive": 1,
+      "reconcileReason": "RECONCILIATION_RETRY_REQUIRED",
+      "reconcileAttempts": 678,
+      "reconcileRevision": 682,
+      "authenticatedUntil": "2026-11-06 05:50:59.407151",
+      "autoScheduleEnabled": 0,
+      "hasOriginalDelegation": true,
+      "sameOriginalDelegation": true
+    }
+  ],
+  "boundary": "No grants, task state, original delegation, result or consumed/active flags changed. Disabled task object checks precede original-delegation expiry; these rows cannot establish live expiry-branch behavior. No other task is assumed disposable."
+}

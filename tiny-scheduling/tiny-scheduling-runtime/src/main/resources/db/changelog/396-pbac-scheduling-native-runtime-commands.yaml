@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 396-pbac-scheduling-native-runtime-commands
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE scheduling_task_instance ADD COLUMN command_revision BIGINT NOT NULL DEFAULT 0;
+              CREATE TABLE scheduling_runtime_command (
+                scope_type VARCHAR(16) NOT NULL,
+                scope_id BIGINT NOT NULL,
+                subject_id BIGINT NOT NULL,
+                command_id CHAR(36) NOT NULL,
+                operation VARCHAR(32) NOT NULL,
+                resource_id BIGINT NOT NULL,
+                input_hash CHAR(64) NOT NULL,
+                delegation_id CHAR(36) NOT NULL,
+                claims_document JSON NOT NULL,
+                result_document JSON NOT NULL,
+                committed_at DATETIME(6) NOT NULL,
+                PRIMARY KEY(scope_type,scope_id,subject_id,command_id),
+                CHECK ((scope_type='PLATFORM' AND scope_id=0) OR (scope_type='TENANT' AND scope_id>0))
+              );
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER scheduling_instance_command_revision_bu BEFORE UPDATE ON scheduling_task_instance
+              FOR EACH ROW SET NEW.command_revision=OLD.command_revision+1;

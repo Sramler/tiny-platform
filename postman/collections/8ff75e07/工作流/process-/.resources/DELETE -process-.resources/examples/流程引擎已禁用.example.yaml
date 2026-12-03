@@ -1,0 +1,27 @@
+$kind: http-example
+id: b440fdf7-d419-540e-a320-ad522ac7ef00
+request:
+  url: "{{baseUrl}}/process/:remainingPath"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: remainingPath
+      value: health
+      description: 必填
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "error": "workflow_engine_disabled",
+        "message": "当前运行环境未启用流程引擎，流程管理接口不可用",
+        "path": "/process/health"
+      }
+order: 1000

@@ -1,0 +1,29 @@
+$kind: http-example
+id: 5839641c-566c-5b9f-ab44-e4f0cc2c962f
+request:
+  url: "{{baseUrl}}/platform/users/:id/roles"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "addRoleIds": [
+          7
+        ],
+        "removeRoleIds": []
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

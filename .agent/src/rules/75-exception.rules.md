@@ -7,7 +7,7 @@
 
 ## 总体策略
 
-1. **统一异常处理**：Controller 不捕获业务异常，由 `GlobalExceptionHandler` 统一处理。
+1. **统一异常处理**：Controller 不捕获业务异常，由对应的项目异常处理器映射。
 2. **异常分类**：区分业务异常、系统异常、参数校验异常。
 3. **异常信息脱敏**：不暴露内部堆栈和敏感信息。
 
@@ -17,7 +17,7 @@
 
 ### 1) 异常处理方式
 
-- ❌ Controller 层捕获业务异常并手动返回错误响应（应抛出异常，由 GlobalExceptionHandler 统一处理）。
+- ❌ Controller 层捕获业务异常并手动返回错误响应（业务异常由对应的项目异常处理器映射）。
 - ❌ Service 层返回 `Map.of("success", false, "error", "...")`（应抛出异常）。
 - ❌ 吞掉异常不记录日志（必须记录异常日志）。
 
@@ -38,12 +38,12 @@
 ### 1) 异常分类
 
 - ✅ 异常分类：`BusinessException`（业务异常）、`ValidationException`（参数校验异常）、`SystemException`（系统异常）。
-- ✅ 异常码规范：使用 `ResponseCode` 枚举，不硬编码错误码。
+- ✅ 异常码规范：复用对应模块的现有语义错误码，例如公共 MVC 处理器使用的 `ErrorCode`。
 
 ### 2) 异常处理层次
 
-- ✅ 统一异常响应：使用 `ErrorResponse` 格式（code, message, detail, status, path, timestamp）。
-- ✅ 异常处理层次：Controller 不捕获业务异常，Service 抛出异常，`GlobalExceptionHandler` 统一处理。
+- ✅ 通用 MVC 异常复用 `BaseExceptionHandler` 的 `ProblemDetail` 契约。授权拒绝由现有 PBAC 专用处理器映射为 HTTP 403，保留稳定的 `reason`。保留 OAuth2 等协议及现有兼容接口的错误契约。
+- ✅ 异常处理层次：Service 抛出业务异常，由对应的项目异常处理器在 Web 边界映射。
 - ✅ 异常信息脱敏：日志和响应中不包含敏感数据（密码、密钥、完整 SQL）。
 
 ### 3) 异常链
@@ -83,7 +83,7 @@
 
 ### OAuth2 异常
 
-- OAuth2 异常：由 `OAuth2ExceptionHandler` 处理，遵循 OAuth2 规范。
+- OAuth2 标准端点沿用 Spring Security 的协议错误处理与响应契约。
 
 ### 框架异常
 
@@ -96,180 +96,8 @@
 
 ---
 
-## 示例
+## 已有实现
 
-### ✅ 正例：Service 层抛出异常
-
-```java
-@Service
-public class UserService {
-    public UserDTO getById(Long id) {
-        User user = userRepository.findById(id)
-            .orElseThrow(() -> new BusinessException(
-                ResponseCode.USER_NOT_FOUND, 
-                "用户不存在: " + id
-            ));
-        return convertToDTO(user);
-    }
-}
-```
-
-### ✅ 正例：GlobalExceptionHandler 统一处理
-
-```java
-@RestControllerAdvice
-public class GlobalExceptionHandler extends BaseExceptionHandler {
-    
-    @ExceptionHandler(BusinessException.class)
-    public ResponseEntity<ErrorResponse> handleBusinessException(
-            BusinessException e, HttpServletRequest request) {
-        log.warn("Business exception: code={}, message={}, path={}", 
-            e.getCode(), e.getMessage(), request.getRequestURI(), e);
-        
-        ErrorResponse response = ErrorResponse.builder()
-            .code(e.getCode())
-            .message(e.getMessage())
-            .detail(e.getDetail())
-            .status(e.getStatus().value())
-            .path(request.getRequestURI())
-            .timestamp(Instant.now())
-            .build();
-        return ResponseEntity.status(e.getStatus()).body(response);
-    }
-    
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidationException(
-            MethodArgumentNotValidException e, HttpServletRequest request) {
-        List<String> errors = e.getBindingResult()
-            .getFieldErrors()
-            .stream()
-            .map(error -> error.getField() + ": " + error.getDefaultMessage())
-            .collect(Collectors.toList());
-        
-        ErrorResponse response = ErrorResponse.builder()
-            .code(ResponseCode.VALIDATION_ERROR.getCode())
-            .message("参数校验失败")
-            .detail(String.join(", ", errors))
-            .status(HttpStatus.BAD_REQUEST.value())
-            .path(request.getRequestURI())
-            .timestamp(Instant.now())
-            .build();
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
-    }
-    
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleSystemException(
-            Exception e, HttpServletRequest request) {
-        log.error("System exception: path={}", request.getRequestURI(), e);
-        
-        ErrorResponse response = ErrorResponse.builder()
-            .code(ResponseCode.INTERNAL_ERROR.getCode())
-            .message("系统内部错误，请联系管理员")
-            .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
-            .path(request.getRequestURI())
-            .timestamp(Instant.now())
-            .build();
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
-    }
-}
-```
-
-### ❌ 反例：Controller 手动返回错误、Service 返回 Map
-
-```java
-// 错误：Controller 手动返回错误、Service 返回 Map
-@RestController
-public class UserController {
-    @GetMapping("/{id}")
-    public Map<String, Object> getUser(@PathVariable Long id) {
-        Map<String, Object> result = userService.getUser(id);
-        if (!(Boolean) result.get("success")) {
-            return Map.of("success", false, "error", result.get("error"));
-        }
-        return result;
-    }
-}
-
-@Service
-public class UserService {
-    public Map<String, Object> getUser(Long id) {
-        try {
-            User user = userRepository.findById(id).orElse(null);
-            if (user == null) {
-                return Map.of("success", false, "error", "用户不存在");
-            }
-            return Map.of("success", true, "data", user);
-        } catch (Exception e) {
-            return Map.of("success", false, "error", e.getMessage());
-        }
-    }
-}
-```
-
-### ✅ 正例：异常信息脱敏
-
-```java
-@ExceptionHandler(Exception.class)
-public ResponseEntity<ErrorResponse> handleException(
-        Exception e, HttpServletRequest request) {
-    // ✅ 不暴露内部堆栈
-    log.error("Exception occurred: path={}, error={}", 
-        request.getRequestURI(), e.getMessage(), e);
-    
-    ErrorResponse response = ErrorResponse.builder()
-        .code("INTERNAL_ERROR")
-        .message("系统内部错误，请联系管理员")
-        // ❌ 不包含 stackTrace、内部路径等敏感信息
-        .build();
-    return ResponseEntity.status(500).body(response);
-}
-```
-
-### ❌ 反例：暴露内部信息
-
-```java
-@ExceptionHandler(Exception.class)
-public ResponseEntity<Map<String, Object>> handleException(Exception e) {
-    Map<String, Object> response = new HashMap<>();
-    response.put("error", e.getMessage());
-    response.put("stackTrace", Arrays.toString(e.getStackTrace())); // ❌ 暴露堆栈
-    response.put("path", e.getClass().getName()); // ❌ 暴露内部路径
-    return ResponseEntity.status(500).body(response);
-}
-```
-
-### ✅ 正例：异常链保留
-
-```java
-try {
-    processPayment(order);
-} catch (PaymentException e) {
-    log.error("Payment failed: orderId={}", order.getId(), e);
-    throw new BusinessException(
-        ResponseCode.PAYMENT_FAILED, 
-        "支付失败: " + e.getMessage(),
-        e // ✅ 保留原始异常
-    );
-}
-```
-
-### ✅ 正例：参数校验
-
-```java
-@PostMapping("/users")
-public ResponseEntity<GlobalResponse<UserDTO>> createUser(
-        @Valid @RequestBody CreateUserRequest request) {
-    // @Valid 自动校验，失败时抛出 MethodArgumentNotValidException
-    UserDTO user = userService.createUser(request);
-    return ResponseUtil.ok(user);
-}
-
-public class CreateUserRequest {
-    @NotBlank(message = "用户名不能为空")
-    @Size(min = 3, max = 20, message = "用户名长度 3-20 字符")
-    private String username;
-    
-    @Email(message = "邮箱格式不正确")
-    private String email;
-}
-```
+- 通用 MVC 业务错误和参数校验可参考 `BaseExceptionHandler`。公共问题详情沿用处理器生成的 HTTP 状态、提示和扩展字段。
+- PBAC 拒绝可参考 `PbacAuthorizationExceptionHandler`。保留后端裁决原因和前端依赖的错误字段。
+- 异常转换保留原始原因，使用安全的对外提示。内部堆栈、凭据和完整 SQL 不进入响应。

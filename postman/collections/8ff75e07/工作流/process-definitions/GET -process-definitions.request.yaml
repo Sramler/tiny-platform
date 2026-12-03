@@ -1,0 +1,51 @@
+$kind: http-request
+id: 537aa2bc-236a-5daf-ac54-039a0c1e1e20
+name: GET /process/definitions
+description: |2-
+   获取流程定义列表
+
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `name`（String · 可选）。
+
+  查询参数 `processKey`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query：name 和 processKey 可选，page 从 0 开始，size 默认 20。租户向导使用 processKey=platform_tenant_onboarding、page=0、size=100，取该 key 的定义 ID。
+
+  在获准的会话中调用。租户向导使用平台活动作用域。保存示例使用虚构数据。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:332`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/definitions?page=0&size=20"
+method: GET
+queryParams:
+  - key: name
+    value: "{{name}}"
+    disabled: true
+    description: String · 可选
+  - key: processKey
+    value: "{{processKey}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("开通流程响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -process-definitions.resources/examples
+order: 1000

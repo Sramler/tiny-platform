@@ -1,0 +1,30 @@
+$kind: http-request
+id: d6aa7036-0d2e-539b-a485-13b9954a55f0
+name: GET /platform/scheduling/audits/{id}
+description: |-
+  GET /platform/scheduling/audits/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取审计列表中的记录 ID。无 Query 或 Body。响应 record 为原记录摘要，detail 为字符串或 null。 使用获准的平台会话。平台记录的 recordTenantId 为 null。示例使用虚构数据。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingAuditController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/audits/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度审计响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.detail === null || typeof body.detail === "string").to.eql(true); const records = [body.record]; for (const row of records) { pm.expect(row.id).to.match(/^[1-9][0-9]*$/); pm.expect(row.objectType).to.be.a("string"); pm.expect(row.recordTenantId, "recordTenantId").to.eql(null); } });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-audits-{id}.resources/examples
+order: 2000

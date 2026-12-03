@@ -1,0 +1,23 @@
+$kind: http-request
+id: 14e7db11-35bb-5dab-bbe0-6b822ab668b1
+name: PATCH /error
+description: |-
+  框架错误分派入口。无业务路径参数、查询参数或请求体。应用内部错误分派时，HTTP 状态及响应字段取决于原始错误。
+
+  本地 dev 匿名直接访问时，PATCH 实测返回 403。该示例用于识别直接访问行为。POST、PUT、PATCH 和 DELETE 的集合请求仍受发送保护。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/error"
+method: PATCH
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+examples: ./.resources/PATCH -error.resources/examples
+order: 5000

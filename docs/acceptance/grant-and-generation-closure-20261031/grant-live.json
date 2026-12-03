@@ -1,0 +1,562 @@
+{
+  "subject": {
+    "id": "3297",
+    "permissions": [
+      "access:grant-condition:read",
+      "access:grant-condition:write",
+      "access:permission:grant",
+      "access:permission:revoke",
+      "access:role:permissions:change",
+      "platform:demo:usage:create",
+      "platform:demo:usage:delete",
+      "platform:demo:usage:generate",
+      "platform:demo:usage:read"
+    ]
+  },
+  "before": {
+    "status": 200,
+    "body": {
+      "roleId": "4187",
+      "permissionId": "21722",
+      "revision": "ABSENT",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-row"
+    }
+  },
+  "validSubset": {
+    "status": 200,
+    "body": {
+      "roleId": "4187",
+      "permissionId": "21722",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031GRANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"999999999\"}}]}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-row"
+    }
+  },
+  "afterValid": {
+    "status": 200,
+    "body": {
+      "roleId": "4187",
+      "permissionId": "21722",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031GRANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"999999999\"}}]}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-row"
+    }
+  },
+  "widened": {
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: GRANT_RANGE_EXCEEDED: proposed range exceeds current independent grant authority",
+      "instance": "/sys/roles/4187/permission-grants/21722",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/sys/roles/4187/permission-grants/21722",
+      "traceId": "7184f50ccffd5dc232afcefd07ae3ee8",
+      "requestId": "7647c572d2e14cfabf120c487a4626a2"
+    }
+  },
+  "mixed": {
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: GRANT_RANGE_EXCEEDED: proposed range exceeds current independent grant authority",
+      "instance": "/sys/roles/4187/permission-grants",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/sys/roles/4187/permission-grants",
+      "traceId": "dd1401e8aab8f4fbd7afc500bd4832f0",
+      "requestId": "ebab22500b5f4be2b9899e59ac614237"
+    }
+  },
+  "afterMixed": {
+    "21722": {
+      "status": 200,
+      "body": {
+        "roleId": "4187",
+        "permissionId": "21722",
+        "revision": "0",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031GRANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"999999999\"}}]}",
+        "attributes": [
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "recentTotp",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedAuthenticationState",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedCredentialRealm",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedOriginalVerificationEpochSecond",
+            "type": "INTEGER"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedTotpRecency",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "afterHash",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "beforeHash",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "billable",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "departmentId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "id",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "productCode",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedRevision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "revision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "selectedCount",
+            "type": "INTEGER"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "status",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "tenantId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "SUBJECT",
+            "name": "id",
+            "type": "TEXT"
+          }
+        ],
+        "resourceType": "native-demo-usage-row"
+      }
+    },
+    "22025": {
+      "status": 200,
+      "body": {
+        "roleId": "4187",
+        "permissionId": "22025",
+        "revision": "ABSENT",
+        "attributes": [
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "recentTotp",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedAuthenticationState",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedCredentialRealm",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedOriginalVerificationEpochSecond",
+            "type": "INTEGER"
+          },
+          {
+            "namespace": "ENVIRONMENT",
+            "name": "trustedTotpRecency",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "afterHash",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "beforeHash",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "billable",
+            "type": "FLAG"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "departmentId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "id",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "productCode",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "proposedRevision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "revision",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "selectedCount",
+            "type": "INTEGER"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "status",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "RESOURCE",
+            "name": "tenantId",
+            "type": "TEXT"
+          },
+          {
+            "namespace": "SUBJECT",
+            "name": "id",
+            "type": "TEXT"
+          }
+        ],
+        "resourceType": "native-demo-usage-row"
+      }
+    }
+  },
+  "afterCeilingChanged": {
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: GRANT_RANGE_EXCEEDED: proposed range exceeds current independent grant authority",
+      "instance": "/sys/roles/4187/permission-grants/21722",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/sys/roles/4187/permission-grants/21722",
+      "traceId": "33ac57c3322a901e86becad9a999db2b",
+      "requestId": "b06d49c2a7f34ce682a255d910a14e54"
+    }
+  },
+  "pureRevoke": {
+    "status": 200,
+    "body": {
+      "grants": [],
+      "removedPermissionIds": [
+        "21722"
+      ]
+    }
+  },
+  "afterSourceRevoked": {
+    "status": 500,
+    "body": {
+      "detail": "No current platform authority source",
+      "instance": "/sys/roles/4187/permission-grants/21722",
+      "status": 500,
+      "title": "服务器内部错误",
+      "code": 50001,
+      "path": "/sys/roles/4187/permission-grants/21722",
+      "traceId": "503170bb8e1b1b985c98c882345084b2",
+      "requestId": "e5e1b3be66a34897b89128a6efeaddd8"
+    }
+  }
+}

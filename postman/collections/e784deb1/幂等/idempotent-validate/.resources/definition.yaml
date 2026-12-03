@@ -1,0 +1,4 @@
+$kind: collection
+id: 4d3a84ce-4ab2-5946-a03b-e1b526b482d6
+name: idempotent/validate
+order: 7000

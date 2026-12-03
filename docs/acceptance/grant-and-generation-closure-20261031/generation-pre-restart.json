@@ -1,0 +1,47 @@
+{
+  "subject": {
+    "id": "3297",
+    "factors": [
+      "FACTOR_PASSWORD"
+    ]
+  },
+  "off": {
+    "commandId": "5e77bddd-b697-42ee-95d5-ae323ecf44c1",
+    "prepare": {
+      "status": 200,
+      "body": {
+        "previewId": "391f6a02-056b-4d11-8ad0-8ceba265d516",
+        "commandId": "5e77bddd-b697-42ee-95d5-ae323ecf44c1",
+        "verb": "generate",
+        "inputHash": "e37cd3ddfc0739c17e870b350735e9c04fa40f08af486fc562b128adfaf033b8",
+        "sourceHash": "15a4ac0751dbe4cd2cd5090a0fe7e0993501ec24e68d8cab4f257e41bbeacc0d",
+        "releaseEpoch": "15",
+        "expiresAt": "2026-10-31T11:57:07.168146Z"
+      }
+    },
+    "commit": {
+      "status": 202,
+      "body": {
+        "generation": {
+          "jobId": "5b4ea0be-3be3-4a5f-b57f-c03de3447072",
+          "revision": "2",
+          "status": "PENDING",
+          "expectedRows": "1",
+          "stagedRows": "0",
+          "authorityUntil": "2026-10-31T12:21:05.094989Z"
+        }
+      }
+    },
+    "final": {
+      "status": 200,
+      "body": {
+        "jobId": "5b4ea0be-3be3-4a5f-b57f-c03de3447072",
+        "revision": "2",
+        "status": "PENDING",
+        "expectedRows": "1",
+        "stagedRows": "0",
+        "authorityUntil": "2026-10-31T12:21:05.094989Z"
+      }
+    }
+  }
+}

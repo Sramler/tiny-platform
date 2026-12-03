@@ -1,0 +1,209 @@
+databaseChangeLog:
+  - changeSet:
+      id: 414-native-demo-control-state
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE demo_export_usage ADD COLUMN pbac_revision BIGINT NOT NULL DEFAULT 1;
+              CREATE TABLE native_demo_usage_id_sequence (
+                singleton TINYINT NOT NULL PRIMARY KEY,
+                next_id BIGINT NOT NULL,
+                CONSTRAINT ck_native_demo_sequence CHECK(singleton=1 AND next_id>0)
+              ) ENGINE=InnoDB;
+              INSERT INTO native_demo_usage_id_sequence(singleton,next_id) SELECT 1,COALESCE(MAX(id),0)+1 FROM demo_export_usage;
+              CREATE TABLE native_demo_usage_command_receipt (
+                scope_key VARCHAR(64) NOT NULL,
+                actor_id BIGINT NOT NULL,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                verb VARCHAR(24) NOT NULL,
+                input_hash CHAR(64) NOT NULL,
+                source_hash CHAR(64) NOT NULL,
+                result_revision VARCHAR(24) NOT NULL,
+                affected_ids JSON NOT NULL,
+                result_document JSON NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                PRIMARY KEY(scope_key,actor_id,command_id),
+                CONSTRAINT ck_native_demo_receipt_actor CHECK(actor_id>0)
+              ) ENGINE=InnoDB;
+              CREATE TABLE native_demo_usage_generation (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) NOT NULL,
+                scope_id BIGINT NULL,
+                scope_key VARCHAR(64) NOT NULL,
+                input_document JSON NOT NULL,
+                input_hash CHAR(64) NOT NULL,
+                definition_hash CHAR(64) NOT NULL,
+                expected_rows BIGINT NOT NULL,
+                first_row_id BIGINT NOT NULL,
+                last_row_id BIGINT NOT NULL,
+                staged_rows BIGINT NOT NULL DEFAULT 0,
+                status VARCHAR(16) NOT NULL,
+                revision BIGINT NOT NULL DEFAULT 1,
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                authority_until DATETIME(6) NULL,
+                lease_owner CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                lease_token BIGINT NOT NULL DEFAULT 0,
+                lease_until DATETIME(6) NULL,
+                created_at DATETIME(6) NOT NULL,
+                INDEX idx_native_demo_generation_dispatch(status,authority_until,id),
+                INDEX idx_native_demo_generation_scope(scope_type,scope_id,subject_id,status,id),
+                CONSTRAINT fk_native_demo_generation_delegation FOREIGN KEY(delegation_id) REFERENCES pbac_delegation(id),
+                CONSTRAINT ck_native_demo_generation_scope CHECK((scope_type='PLATFORM' AND scope_id IS NULL AND scope_key='PLATFORM') OR (scope_type='TENANT' AND scope_id>0 AND scope_key=CONCAT('TENANT:',scope_id))),
+                CONSTRAINT ck_native_demo_generation_progress CHECK(subject_id>0 AND expected_rows BETWEEN 1 AND 10000 AND staged_rows BETWEEN 0 AND expected_rows AND first_row_id>0 AND last_row_id>=first_row_id AND last_row_id-first_row_id+1=expected_rows AND revision>0 AND lease_token>=0),
+                CONSTRAINT ck_native_demo_generation_state CHECK(status IN('PREPARING','PENDING','RUNNING','PUBLISHED','FAILED','EXPIRED'))
+              ) ENGINE=InnoDB;
+              ALTER TABLE demo_export_usage ADD COLUMN generation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL, ADD COLUMN generation_lease_token BIGINT NULL,
+                ADD COLUMN pbac_generation_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                ADD INDEX idx_demo_usage_generation(generation_id,generation_lease_token,id),
+                ADD CONSTRAINT fk_demo_usage_generation FOREIGN KEY(generation_id) REFERENCES native_demo_usage_generation(id),
+                ADD CONSTRAINT ck_demo_usage_generation_binding CHECK((generation_id IS NULL AND generation_lease_token IS NULL AND pbac_generation_hash IS NULL) OR (generation_id IS NOT NULL AND generation_lease_token>0 AND pbac_generation_hash IS NOT NULL AND pbac_generation_hash REGEXP '^[a-f0-9]{64}$'));
+  - changeSet:
+      id: 414-native-demo-generation-visibility-fence
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_native_demo_generation_visibility AFTER UPDATE ON native_demo_usage_generation FOR EACH ROW
+              BEGIN
+                IF NEW.status='PUBLISHED' AND OLD.status<>'PUBLISHED' THEN
+                  INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) VALUES('demo_export_usage',NEW.scope_key,1)
+                    ON DUPLICATE KEY UPDATE revision=revision+1;
+                  IF NEW.scope_key<>'PLATFORM' THEN
+                    INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) VALUES('demo_export_usage','PLATFORM',1)
+                      ON DUPLICATE KEY UPDATE revision=revision+1;
+                  END IF;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_native_demo_generation_guard BEFORE UPDATE ON native_demo_usage_generation FOR EACH ROW
+              BEGIN
+                IF NOT (OLD.id<=>NEW.id) OR NOT (OLD.command_id<=>NEW.command_id) OR NOT (OLD.subject_id<=>NEW.subject_id)
+                  OR NOT (OLD.scope_type<=>NEW.scope_type) OR NOT (OLD.scope_id<=>NEW.scope_id) OR NOT (OLD.scope_key<=>NEW.scope_key)
+                  OR NOT (OLD.input_hash<=>NEW.input_hash) OR NOT (OLD.input_document<=>NEW.input_document) OR NOT (OLD.definition_hash<=>NEW.definition_hash)
+                  OR NOT (OLD.expected_rows<=>NEW.expected_rows) OR NOT (OLD.first_row_id<=>NEW.first_row_id) OR NOT (OLD.last_row_id<=>NEW.last_row_id)
+                  OR (OLD.delegation_id IS NOT NULL AND NOT(OLD.delegation_id<=>NEW.delegation_id))
+                  OR (OLD.authority_until IS NOT NULL AND NOT(OLD.authority_until<=>NEW.authority_until)) THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native generation original plan and proof are immutable';
+                END IF;
+                IF OLD.status IN('PUBLISHED','FAILED','EXPIRED') AND OLD.status<>NEW.status THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Terminal generation cannot revive';
+                END IF;
+                IF NEW.status='PUBLISHED' AND (OLD.status<>'RUNNING' OR NEW.staged_rows<>NEW.expected_rows OR OLD.lease_token<=0 OR OLD.lease_token<>NEW.lease_token) THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Complete same-lease generation required for publication';
+                END IF;
+              END
+  - changeSet:
+      id: 414-native-demo-private-generation-rows
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_native_demo_stage_insert BEFORE INSERT ON demo_export_usage FOR EACH ROW
+              BEGIN
+                DECLARE own_scope BIGINT;
+                DECLARE first_id BIGINT;
+                DECLARE last_id BIGINT;
+                DECLARE own_epoch BIGINT;
+                DECLARE own_state VARCHAR(16);
+                IF NEW.generation_id IS NOT NULL THEN
+                  SELECT scope_id,first_row_id,last_row_id,lease_token,status INTO own_scope,first_id,last_id,own_epoch,own_state
+                    FROM native_demo_usage_generation WHERE id=NEW.generation_id FOR SHARE;
+                  IF own_state IS NULL OR own_state<>'RUNNING' OR own_epoch<=0 OR NEW.generation_lease_token<>own_epoch
+                    OR NOT (NEW.tenant_id<=>own_scope) OR NEW.id<first_id OR NEW.id>last_id OR NEW.pbac_revision<>1 THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Exact private generation plan and current physical epoch required';
+                  END IF;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_native_demo_stage_update BEFORE UPDATE ON demo_export_usage FOR EACH ROW
+              BEGIN
+                DECLARE own_state VARCHAR(16);
+                IF NOT (NEW.id<=>OLD.id) OR NOT (NEW.tenant_id<=>OLD.tenant_id)
+                  OR NOT(NEW.pbac_generation_hash<=>OLD.pbac_generation_hash) OR NOT (NEW.generation_id<=>OLD.generation_id) OR NOT (NEW.generation_lease_token<=>OLD.generation_lease_token)
+                  OR NEW.pbac_revision<>OLD.pbac_revision+1 THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native demo identity scope and physical epoch are immutable; revision CAS required';
+                END IF;
+                IF OLD.generation_id IS NOT NULL THEN
+                  SELECT status INTO own_state FROM native_demo_usage_generation WHERE id=OLD.generation_id FOR SHARE;
+                  IF own_state IS NULL OR own_state<>'PUBLISHED' THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Unpublished generated definitions cannot mutate';
+                  END IF;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_native_demo_stage_delete BEFORE DELETE ON demo_export_usage FOR EACH ROW
+              BEGIN
+                DECLARE own_state VARCHAR(16);
+                DECLARE own_epoch BIGINT;
+                IF OLD.generation_id IS NOT NULL THEN
+                  SELECT status,lease_token INTO own_state,own_epoch FROM native_demo_usage_generation WHERE id=OLD.generation_id FOR SHARE;
+                  IF own_state IS NULL OR NOT (own_state IN('PUBLISHED','FAILED','EXPIRED') OR (own_state='RUNNING' AND own_epoch>OLD.generation_lease_token)) THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Independent terminal cleanup or obsolete physical epoch required';
+                  END IF;
+                END IF;
+              END
+  - changeSet:
+      id: 414-native-demo-prepared-intent
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE native_demo_usage_prepared_command (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) NOT NULL,
+                scope_id BIGINT NULL,
+                scope_key VARCHAR(64) NOT NULL,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                verb VARCHAR(16) NOT NULL,
+                input_document JSON NOT NULL,
+                input_hash CHAR(64) NOT NULL,
+                source_hash CHAR(64) NOT NULL,
+                release_epoch BIGINT NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                retain_until DATETIME(6) NOT NULL,
+                status VARCHAR(16) NOT NULL DEFAULT 'READY',
+                result_document JSON NULL,
+                revision BIGINT NOT NULL DEFAULT 1,
+                created_at DATETIME(6) NOT NULL,
+                UNIQUE KEY uk_native_demo_prepared_command(scope_key,subject_id,command_id),
+                INDEX idx_native_demo_prepared_expiry(status,expires_at,id),
+                CONSTRAINT ck_native_demo_prepared_scope CHECK(subject_id>0 AND ((scope_type='PLATFORM' AND scope_id IS NULL AND scope_key='PLATFORM') OR (scope_type='TENANT' AND scope_id>0 AND scope_key=CONCAT('TENANT:',scope_id)))),
+                CONSTRAINT ck_native_demo_prepared_state CHECK(status IN('READY','CONSUMED') AND verb IN('create','update','delete','clear','generate') AND release_epoch>0 AND revision>0 AND expires_at>created_at AND retain_until>=expires_at)
+              ) ENGINE=InnoDB;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_native_demo_prepared_immutable BEFORE UPDATE ON native_demo_usage_prepared_command FOR EACH ROW
+              BEGIN
+                IF NOT(OLD.id<=>NEW.id) OR NOT(OLD.subject_id<=>NEW.subject_id) OR NOT(OLD.scope_type<=>NEW.scope_type)
+                  OR NOT(OLD.scope_id<=>NEW.scope_id) OR NOT(OLD.scope_key<=>NEW.scope_key) OR NOT(OLD.command_id<=>NEW.command_id)
+                  OR NOT(OLD.verb<=>NEW.verb) OR NOT(OLD.input_document<=>NEW.input_document) OR NOT(OLD.input_hash<=>NEW.input_hash)
+                  OR NOT(OLD.source_hash<=>NEW.source_hash) OR NOT(OLD.release_epoch<=>NEW.release_epoch)
+                  OR NOT(OLD.retain_until<=>NEW.retain_until) OR NOT(OLD.expires_at<=>NEW.expires_at) OR NOT(OLD.created_at<=>NEW.created_at)
+                  OR NEW.revision<>OLD.revision+1 OR OLD.status='CONSUMED'
+                  OR NEW.status<>'CONSUMED' OR NEW.result_document IS NULL THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Prepared native demo intent cannot drift or revive';
+                END IF;
+              END
+
+  - changeSet:
+      id: 414-native-demo-preview-budget
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE native_demo_usage_prepared_budget(id TINYINT PRIMARY KEY,CONSTRAINT ck_native_demo_preview_budget CHECK(id=1)) ENGINE=InnoDB;
+              INSERT INTO native_demo_usage_prepared_budget(id) VALUES(1);

@@ -1,0 +1,70 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "485-operation-configuration-structure",
+        "author": "tiny-platform",
+        "comment": "Versioned data-owned operations and account baselines; no authorization grants.",
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": true,
+              "sql": "CREATE TABLE operation_configuration_head (\n id BIGINT NOT NULL PRIMARY KEY,\n revision BIGINT NOT NULL,\n digest CHAR(64) NOT NULL,\n enabled BOOLEAN NOT NULL,\n CHECK (id=1), CHECK (revision>0)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nCREATE TABLE operation_definition (\n action VARCHAR(128) NOT NULL PRIMARY KEY,\n resource_type VARCHAR(128) NOT NULL,\n attribute_document JSON NOT NULL,\n tenant_template_allowed BOOLEAN NOT NULL,\n revision BIGINT NOT NULL,\n CHECK (revision>0)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nCREATE TABLE operation_execution_binding (\n execution_point VARCHAR(150) NOT NULL PRIMARY KEY,\n action VARCHAR(128) NOT NULL,\n revision BIGINT NOT NULL,\n KEY ix_operation_execution_binding_action(action),\n CONSTRAINT fk_operation_binding_definition FOREIGN KEY(action) REFERENCES operation_definition(action) ON DELETE RESTRICT,\n CHECK (revision>0)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nCREATE TABLE account_baseline_head (\n family VARCHAR(32) NOT NULL,\n scope_type VARCHAR(16) NOT NULL,\n revision BIGINT NOT NULL,\n digest CHAR(64) NOT NULL,\n enabled BOOLEAN NOT NULL,\n PRIMARY KEY(family,scope_type),\n CHECK (scope_type IN ('PLATFORM','TENANT')), CHECK (revision>0)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nCREATE TABLE account_baseline_rule (\n family VARCHAR(32) NOT NULL,\n scope_type VARCHAR(16) NOT NULL,\n action VARCHAR(128) NOT NULL,\n resource_type VARCHAR(128) NOT NULL,\n condition_document LONGTEXT NOT NULL,\n revision BIGINT NOT NULL,\n PRIMARY KEY(family,scope_type,action),\n CONSTRAINT fk_account_baseline_action FOREIGN KEY(action) REFERENCES operation_definition(action) ON DELETE RESTRICT,\n CHECK (scope_type IN ('PLATFORM','TENANT')), CHECK (revision>0)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nCREATE TABLE operation_configuration_migration_receipt (\n migration_id VARCHAR(100) NOT NULL PRIMARY KEY,\n document LONGTEXT NOT NULL,\n document_sha256 CHAR(64) NOT NULL,\n created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;"
+            }
+          },
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": true,
+              "sql": "CREATE TABLE operation_configuration_publication_receipt (\n epoch BIGINT NOT NULL PRIMARY KEY,\n document LONGTEXT NOT NULL,\n document_sha256 CHAR(64) NOT NULL,\n proposer_id VARCHAR(128) NOT NULL,\n approver_id VARCHAR(128) NOT NULL,\n created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n CONSTRAINT fk_operation_configuration_publication FOREIGN KEY(epoch) REFERENCES pbac_policy_release(epoch) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;"
+            }
+          },
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": false,
+              "sql": "CREATE TRIGGER trg_operation_configuration_receipt_no_update BEFORE UPDATE ON operation_configuration_migration_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Operation configuration migration receipts are immutable'"
+            }
+          },
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": false,
+              "sql": "CREATE TRIGGER trg_operation_configuration_receipt_no_delete BEFORE DELETE ON operation_configuration_migration_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Operation configuration migration receipts are immutable'"
+            }
+          },
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": false,
+              "sql": "CREATE TRIGGER trg_operation_config_publication_no_update BEFORE UPDATE ON operation_configuration_publication_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Operation configuration publication receipts are immutable'"
+            }
+          },
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": false,
+              "sql": "CREATE TRIGGER trg_operation_config_publication_no_delete BEFORE DELETE ON operation_configuration_publication_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Operation configuration publication receipts are immutable'"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "485-operation-configuration-equivalent-conversion",
+        "author": "tiny-platform",
+        "runInTransaction": true,
+        "comment": "Freeze current execution contracts and account baselines without altering effective grants or policy epoch.",
+        "changes": [
+          {
+            "customChange": {
+              "class": "com.tiny.platform.migration.OperationConfigurationMigration"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

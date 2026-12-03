@@ -1,0 +1,23 @@
+$kind: http-request
+id: 6787032f-1534-503d-8485-dccedab31e42
+name: GET /sys/org/list
+description: |-
+  GET /sys/org/list
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：无查询参数，返回可见组织的平面数组。 使用当前获准的租户会话。示例数据为虚构。
+
+  实现来源：`tiny-workforce/tiny-workforce-web/src/main/java/com/tiny/platform/application/controller/org/OrganizationQueryController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/org/list"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("组织响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-org-list.resources/examples
+order: 1000

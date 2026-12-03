@@ -1,0 +1,26 @@
+$kind: http-example
+id: aef4a832-40a8-5132-b60c-204823ec3c7b
+request:
+  url: "{{baseUrl}}/platform/policies/proposals/:id/approve"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 00000000-0000-4000-8000-000000000123
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "reviewedDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

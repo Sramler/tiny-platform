@@ -1,0 +1,28 @@
+### Result
+{
+  "subject": "platform_admin",
+  "results": [
+    {
+      "path": "/sys/api-endpoints/11",
+      "status": 200,
+      "id": "11",
+      "name": "permission-management-list-get"
+    },
+    {
+      "path": "/sys/api-endpoints/11/requirements",
+      "status": 200,
+      "revision": "0",
+      "requirementCount": 1
+    }
+  ],
+  "detailVisible": true
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const results=[]; for(const path of ["/sys/api-endpoints/11","/sys/api-endpoints/11/requirements"]){ const r=await fetch(path,{credentials:"same-origin"}); const b=await r.json(); results.push({path,status:r.status,id:b.id,name:b.name,revision:b.revision,requirementCount:b.values?.length}); } return {subject:"platform_admin",results,detailVisible:document.body.innerText.includes("查看资源")}; }');
+```
+### Page
+- Page URL: http://localhost:5173/system/resource/api-endpoints
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T16-34-12-375Z.log#L175-L302

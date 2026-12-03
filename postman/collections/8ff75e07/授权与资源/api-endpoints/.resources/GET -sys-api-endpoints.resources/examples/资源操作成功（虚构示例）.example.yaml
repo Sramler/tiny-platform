@@ -1,0 +1,68 @@
+$kind: http-example
+id: b7bf09bd-6e2c-5cf1-8286-6700651393a7
+request:
+  url: "{{baseUrl}}/sys/api-endpoints?limit=50&offset=0&paged=true"
+  method: GET
+  queryParams:
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String
+    - key: enabled
+      value: "{{enabled}}"
+      disabled: true
+      description: Boolean
+    - key: limit
+      value: "50"
+      description: Integer
+    - key: offset
+      value: "0"
+      description: Integer
+    - key: parentMenuId
+      value: "{{parentMenuId}}"
+      disabled: true
+      description: Long
+    - key: keyword
+      value: "{{keyword}}"
+      disabled: true
+      description: String
+    - key: method
+      value: "{{method}}"
+      disabled: true
+      description: String
+    - key: referenceSourceId
+      value: "{{referenceSourceId}}"
+      disabled: true
+      description: Long
+    - key: referenceTargetId
+      value: "{{referenceTargetId}}"
+      disabled: true
+      description: Long
+    - key: paged
+      value: "true"
+      description: boolean · 可选，默认 false
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "name": "example_read",
+            "title": "演示读取",
+            "uri": "/example/items/{id}",
+            "method": "GET",
+            "enabled": true,
+            "id": "71",
+            "tenantId": "3",
+            "kind": "API_ENDPOINT"
+          }
+        ],
+        "totalElements": "1"
+      }
+order: 1000

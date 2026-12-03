@@ -1,0 +1,16 @@
+### Result
+{
+  "url": "http://localhost:5173/platform/users/governance",
+  "deleteButtons": 8,
+  "viewReady": true,
+  "testAccountVisible": false
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => ({url:location.href,deleteButtons:[...document.querySelectorAll("button")].filter(b=>b.textContent?.trim()==="删除统一账号").length,viewReady:document.body.innerText.includes("平台用户"),testAccountVisible:document.body.innerText.includes("rbac3_dryrun_user_rv")})');
+```
+### Page
+- Page URL: http://localhost:5173/platform/users/governance
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T17-41-56-791Z.log#L25-L34

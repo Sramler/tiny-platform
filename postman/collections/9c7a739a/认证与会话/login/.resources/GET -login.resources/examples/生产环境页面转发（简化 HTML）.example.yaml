@@ -1,0 +1,25 @@
+$kind: http-example
+id: a8640101-90aa-5583-9295-f1c9df1a0576
+request:
+  url: "{{baseUrl}}/login?redirect=%2F"
+  method: GET
+  headers:
+    Accept: text/html
+  queryParams:
+    - key: redirect
+      value: "%2F"
+    - key: error
+      value: "true"
+      disabled: true
+    - key: message
+      value: "{{loginPageMessage}}"
+      disabled: true
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/html
+  body:
+    type: text
+    content: <!doctype html><html><body><div id="app"></div></body></html>
+order: 2000

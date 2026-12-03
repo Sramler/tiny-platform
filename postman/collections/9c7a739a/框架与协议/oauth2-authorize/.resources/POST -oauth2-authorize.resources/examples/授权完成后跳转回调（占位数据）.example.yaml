@@ -1,0 +1,20 @@
+$kind: http-example
+id: cc19285b-e209-5f67-a281-23eea1f2524b
+request:
+  url: "{{baseUrl}}/oauth2/authorize"
+  method: POST
+  body:
+    type: urlencoded
+    content:
+      client_id: "{{clientId}}"
+      state: "{{oauthConsentState}}"
+      scope: openid
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/callback?code=example-code&state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

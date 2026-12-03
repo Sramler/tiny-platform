@@ -1,0 +1,23 @@
+$kind: http-example
+id: a8b44646-ea0b-5609-8385-7801ffedd69c
+request:
+  url: "{{baseUrl}}/self/security/sessions/revoke-others"
+  method: POST
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "当前没有其他活跃会话",
+        "revokedCount": 0,
+        "activeScopeType": "PLATFORM"
+      }
+order: 1000

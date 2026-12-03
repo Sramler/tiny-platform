@@ -1,0 +1,52 @@
+$kind: http-request
+id: 0f2525e3-f743-530d-82e0-b2c157cc3780
+name: GET /platform/audit/authentication/summary
+description: |-
+  使用与接口匹配的平台活动作用域和获授权的同源会话。
+
+  提交可选过滤条件，返回匹配记录的总数、各结果类别计数及按 eventType 汇总的列表。 支持按时间范围和业务字段过滤。startTime、endTime 使用 ISO 本地日期时间。 可按用户 ID、用户名、事件类型和成功状态过滤。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthenticationAuditQueryController.java:36`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/audit/authentication/summary"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: tenantId
+    value: "{{tenantId}}"
+    disabled: true
+    description: Long
+  - key: userId
+    value: "{{userId}}"
+    disabled: true
+    description: Long
+  - key: username
+    value: "{{username}}"
+    disabled: true
+    description: String
+  - key: eventType
+    value: "{{eventType}}"
+    disabled: true
+    description: String
+  - key: success
+    value: "{{success}}"
+    disabled: true
+    description: Boolean
+  - key: startTime
+    value: "{{startTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: endTime
+    value: "{{endTime}}"
+    disabled: true
+    description: LocalDateTime
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('审计接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.totalCount).to.be.a('number').and.at.least(0); pm.expect(body.eventTypeCounts).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -platform-audit-authentication-summary.resources/examples
+order: 3000

@@ -1,0 +1,23 @@
+$kind: http-request
+id: 9d5cd028-c178-5f90-9060-89e1d6be8290
+name: GET /self/identity/totp
+description: |-
+  使用本人同源会话 Cookie。
+
+  响应中的 subjectId、scopeType、tenantId（租户会话）与 permissionsVersion 用于核对当前授权上下文。
+
+  无输入参数。credential 表示当前账号的全局 TOTP 凭据；generation 是字符串世代号，ABSENT 时为 "0" 且无 credentialId。enrollment 给出登记状态、ID、revision 和过期时间。响应不含绑定 URI 或密钥。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeTotpController.java:17`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/identity/totp"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('本人 TOTP 接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.subjectId).to.be.a('string'); pm.expect(body.credential.realmKey).to.eql('GLOBAL'); pm.expect(body.enrollment).to.be.an('object'); pm.expect(body).not.to.have.property('otpauthUri'); });
+    language: text/javascript
+examples: ./.resources/GET -self-identity-totp.resources/examples
+order: 1000

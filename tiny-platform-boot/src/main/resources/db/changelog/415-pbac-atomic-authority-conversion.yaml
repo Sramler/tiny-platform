@@ -1,0 +1,91 @@
+databaseChangeLog:
+  - changeSet:
+      id: 415-pbac-atomic-authority-conversion-receipts
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_conversion_lock (
+                id BIGINT NOT NULL PRIMARY KEY,
+                CHECK(id=1)
+              );
+              INSERT INTO pbac_conversion_lock(id) VALUES(1);
+              CREATE TABLE pbac_conversion_batch_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                operator_subject_id BIGINT NULL,
+                operator_identity VARCHAR(128) NULL,
+                environment_name VARCHAR(80) NOT NULL,
+                database_name VARCHAR(64) NOT NULL,
+                source_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                pre_fence_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                catalog_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                plan_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                runtime_validation_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                write_freeze_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                post_source_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                post_fence_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                post_navigation_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                audit_document JSON NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                CHECK((operator_subject_id IS NOT NULL AND operator_subject_id>0 AND operator_identity IS NULL) OR (operator_subject_id IS NULL AND operator_identity IS NOT NULL AND CHAR_LENGTH(operator_identity)>0))
+              );
+              -- Immutable audit identifiers deliberately do not FK to mutable grants:
+              -- later legitimate grant revocation must not be blocked by an audit receipt.
+              CREATE TABLE pbac_conversion_grant_lineage (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_relation_id BIGINT NOT NULL,
+                source_permission_id BIGINT NOT NULL,
+                source_role_id BIGINT NOT NULL,
+                scope_owner_id BIGINT NOT NULL,
+                source_generation BIGINT NOT NULL,
+                target_role_permission_id BIGINT NOT NULL,
+                target_permission_id BIGINT NOT NULL,
+                target_action VARCHAR(160) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                target_generation BIGINT NOT NULL,
+                condition_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                original_source_document JSON NOT NULL,
+                PRIMARY KEY(command_id,source_relation_id,target_action),
+                FOREIGN KEY(command_id) REFERENCES pbac_conversion_batch_receipt(command_id),
+                CHECK(source_relation_id>0 AND source_permission_id>0 AND source_role_id>0),
+                CHECK(scope_owner_id>=0 AND source_generation>0),
+                CHECK(target_role_permission_id>0 AND target_permission_id>0 AND target_generation>0)
+              );
+              CREATE TABLE pbac_conversion_retirement_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_permission_id BIGINT NOT NULL,
+                source_relation_id BIGINT NOT NULL,
+                scope_owner_id BIGINT NOT NULL,
+                original_source_document JSON NOT NULL,
+                disposition_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                PRIMARY KEY(command_id,source_permission_id,source_relation_id),
+                FOREIGN KEY(command_id) REFERENCES pbac_conversion_batch_receipt(command_id),
+                CHECK(source_permission_id>0 AND source_relation_id>0 AND scope_owner_id>=0)
+              );
+              CREATE TABLE pbac_conversion_navigation_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                requirement_id BIGINT NOT NULL,
+                menu_id BIGINT NOT NULL,
+                scope_owner_id BIGINT NOT NULL,
+                source_permission_id BIGINT NOT NULL,
+                target_permission_id BIGINT NOT NULL,
+                original_group INT NOT NULL,
+                original_negated BOOLEAN NOT NULL,
+                original_source_document JSON NOT NULL,
+                PRIMARY KEY(command_id,requirement_id),
+                FOREIGN KEY(command_id) REFERENCES pbac_conversion_batch_receipt(command_id),
+                CHECK(requirement_id>0 AND menu_id>0 AND scope_owner_id>=0),
+                CHECK(source_permission_id>0 AND target_permission_id>0 AND original_group>=0)
+              );
+              CREATE TABLE pbac_conversion_carrier_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                carrier_namespace VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                carrier_id BIGINT NOT NULL,
+                scope_owner_id BIGINT NOT NULL,
+                disposition VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                original_source_document JSON NOT NULL,
+                PRIMARY KEY(command_id,carrier_namespace,carrier_id),
+                FOREIGN KEY(command_id) REFERENCES pbac_conversion_batch_receipt(command_id),
+                CHECK(carrier_namespace IN ('menu','ui_action','api_endpoint')),
+                CHECK(disposition IN ('CONDITIONAL','RETIRE_NO_ALLOW')),
+                CHECK(carrier_id>0 AND scope_owner_id>=0)
+              );

@@ -1,0 +1,44 @@
+{
+  "backendBuildSuccess": true,
+  "backendTestCount": 26,
+  "backend": [
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeGlobalIdentityFactsTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityEditPresentationTest"
+    },
+    {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.application.controller.user.NativeIdentityControllerTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityPasswordResetBoundaryTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityDeletionBoundaryTest"
+    }
+  ],
+  "frontendTestCount": 58,
+  "frontendFiles": 3,
+  "frontendPassed": true
+}

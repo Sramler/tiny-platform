@@ -1,0 +1,2485 @@
+{
+  "migration": "512-api-composite-execution-requirements",
+  "deployment": {
+    "database": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "configuration": {
+    "digest": "81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886",
+    "revision": 5
+  },
+  "entries": [
+    {
+      "id": 74,
+      "uri": "/sys/tenants/precheck",
+      "name": "tenant-precheck-post",
+      "scope": "PLATFORM",
+      "shape": "/sys/tenants/precheck",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 1920,
+      "point": "workflow-business.platform_tenant_onboarding.start",
+      "before": {
+        "id": 34613,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:platform:tenant-onboarding:start",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 74,
+        "permissionId": 1920
+      },
+      "additions": [
+        {
+          "point": "workflow-definition.start",
+          "action": "workflow:instance:start",
+          "permissionId": 20193
+        }
+      ]
+    },
+    {
+      "id": 565,
+      "uri": "/sys/tenants",
+      "name": "tenant-control-post-sys-tenants",
+      "scope": "PLATFORM",
+      "shape": "/sys/tenants",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 1920,
+      "point": "workflow-business.platform_tenant_onboarding.start",
+      "before": {
+        "id": 34611,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:platform:tenant-onboarding:start",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 565,
+        "permissionId": 1920
+      },
+      "additions": [
+        {
+          "point": "workflow-definition.start",
+          "action": "workflow:instance:start",
+          "permissionId": 20193
+        }
+      ]
+    },
+    {
+      "id": 20180,
+      "uri": "/process/models/{id}/deploy",
+      "name": "process-model-deploy",
+      "scope": "TENANT",
+      "shape": "/process/models/{}/deploy",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "workflow-model.deploy",
+      "before": {
+        "id": 32929,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:model:deploy",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 20180,
+        "permissionId": 20282
+      },
+      "additions": [
+        {
+          "point": "workflow-deployment.create",
+          "action": "workflow:deployment:create",
+          "permissionId": 20233
+        }
+      ]
+    },
+    {
+      "id": 20181,
+      "uri": "/process/models/{id}/deploy",
+      "name": "process-model-deploy",
+      "scope": "PLATFORM",
+      "shape": "/process/models/{}/deploy",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 20287,
+      "point": "workflow-model.deploy",
+      "before": {
+        "id": 32934,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:model:deploy",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 20181,
+        "permissionId": 20287
+      },
+      "additions": [
+        {
+          "point": "workflow-deployment.create",
+          "action": "workflow:deployment:create",
+          "permissionId": 20238
+        }
+      ]
+    },
+    {
+      "id": 20708,
+      "uri": "/platform/policies/proposals/{id}/approve",
+      "name": "platform-policy-approve",
+      "scope": "PLATFORM",
+      "shape": "/platform/policies/proposals/{}/approve",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 20217,
+      "point": "policy-release.approve",
+      "before": {
+        "id": 32848,
+        "sort": 1,
+        "group": 0,
+        "action": "platform:policy:approve",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 20708,
+        "permissionId": 20217
+      },
+      "additions": [
+        {
+          "point": "policy-release.read",
+          "action": "platform:policy:read",
+          "permissionId": 20218
+        }
+      ]
+    },
+    {
+      "id": 20733,
+      "uri": "/process/models/{id}/deploy",
+      "name": "process-model-deploy",
+      "scope": "TENANT",
+      "shape": "/process/models/{}/deploy",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "workflow-model.deploy",
+      "before": {
+        "id": 32930,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:model:deploy",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 20733,
+        "permissionId": 20283
+      },
+      "additions": [
+        {
+          "point": "workflow-deployment.create",
+          "action": "workflow:deployment:create",
+          "permissionId": 20234
+        }
+      ]
+    },
+    {
+      "id": 20734,
+      "uri": "/process/models/{id}/deploy",
+      "name": "process-model-deploy",
+      "scope": "TENANT",
+      "shape": "/process/models/{}/deploy",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "workflow-model.deploy",
+      "before": {
+        "id": 32931,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:model:deploy",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 20734,
+        "permissionId": 20284
+      },
+      "additions": [
+        {
+          "point": "workflow-deployment.create",
+          "action": "workflow:deployment:create",
+          "permissionId": 20235
+        }
+      ]
+    },
+    {
+      "id": 20735,
+      "uri": "/process/models/{id}/deploy",
+      "name": "process-model-deploy",
+      "scope": "TENANT",
+      "shape": "/process/models/{}/deploy",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "workflow-model.deploy",
+      "before": {
+        "id": 32932,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:model:deploy",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 20735,
+        "permissionId": 20285
+      },
+      "additions": [
+        {
+          "point": "workflow-deployment.create",
+          "action": "workflow:deployment:create",
+          "permissionId": 20236
+        }
+      ]
+    },
+    {
+      "id": 20736,
+      "uri": "/process/models/{id}/deploy",
+      "name": "process-model-deploy",
+      "scope": "TENANT",
+      "shape": "/process/models/{}/deploy",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "workflow-model.deploy",
+      "before": {
+        "id": 32933,
+        "sort": 1,
+        "group": 0,
+        "action": "workflow:model:deploy",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 20736,
+        "permissionId": 20286
+      },
+      "additions": [
+        {
+          "point": "workflow-deployment.create",
+          "action": "workflow:deployment:create",
+          "permissionId": 20237
+        }
+      ]
+    },
+    {
+      "id": 21872,
+      "uri": "/export/prepare/sync",
+      "name": "native-export-platform-post-export-prepare-sync",
+      "scope": "PLATFORM",
+      "shape": "/export/prepare/sync",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.platform.submit.prepare",
+      "before": {
+        "id": 34810,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:export:submit",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21872,
+        "permissionId": 21585
+      },
+      "additions": [
+        {
+          "point": "export.native.platform.execute",
+          "action": "platform:export:execute",
+          "permissionId": 21586
+        },
+        {
+          "point": "export.native.platform.publish",
+          "action": "platform:export:publish",
+          "permissionId": 21587
+        },
+        {
+          "point": "export.native.platform.field",
+          "action": "platform:export:field",
+          "permissionId": 21589
+        }
+      ]
+    },
+    {
+      "id": 21873,
+      "uri": "/export/prepare/async",
+      "name": "native-export-platform-post-export-prepare-async",
+      "scope": "PLATFORM",
+      "shape": "/export/prepare/async",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.platform.submit.prepare",
+      "before": {
+        "id": 34811,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:export:submit",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21873,
+        "permissionId": 21585
+      },
+      "additions": [
+        {
+          "point": "export.native.platform.execute",
+          "action": "platform:export:execute",
+          "permissionId": 21586
+        },
+        {
+          "point": "export.native.platform.publish",
+          "action": "platform:export:publish",
+          "permissionId": 21587
+        },
+        {
+          "point": "export.native.platform.field",
+          "action": "platform:export:field",
+          "permissionId": 21589
+        }
+      ]
+    },
+    {
+      "id": 21874,
+      "uri": "/export/sync",
+      "name": "native-export-platform-post-export-sync",
+      "scope": "PLATFORM",
+      "shape": "/export/sync",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.platform.submit.commit",
+      "before": {
+        "id": 34812,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:export:submit",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21874,
+        "permissionId": 21585
+      },
+      "additions": [
+        {
+          "point": "export.native.platform.execute",
+          "action": "platform:export:execute",
+          "permissionId": 21586
+        },
+        {
+          "point": "export.native.platform.publish",
+          "action": "platform:export:publish",
+          "permissionId": 21587
+        },
+        {
+          "point": "export.native.platform.field",
+          "action": "platform:export:field",
+          "permissionId": 21589
+        }
+      ]
+    },
+    {
+      "id": 21875,
+      "uri": "/export/async",
+      "name": "native-export-platform-post-export-async",
+      "scope": "PLATFORM",
+      "shape": "/export/async",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.platform.submit.commit",
+      "before": {
+        "id": 34813,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:export:submit",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21875,
+        "permissionId": 21585
+      },
+      "additions": [
+        {
+          "point": "export.native.platform.execute",
+          "action": "platform:export:execute",
+          "permissionId": 21586
+        },
+        {
+          "point": "export.native.platform.publish",
+          "action": "platform:export:publish",
+          "permissionId": 21587
+        },
+        {
+          "point": "export.native.platform.field",
+          "action": "platform:export:field",
+          "permissionId": 21589
+        }
+      ]
+    },
+    {
+      "id": 21876,
+      "uri": "/export/task/{taskId}/download",
+      "name": "native-export-platform-get-export-task-task-id-download",
+      "scope": "PLATFORM",
+      "shape": "/export/task/{}/download",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.platform.download",
+      "before": {
+        "id": 34814,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:export:download",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21876,
+        "permissionId": 21588
+      },
+      "additions": [
+        {
+          "point": "export.native.platform.field",
+          "action": "platform:export:field",
+          "permissionId": 21589
+        }
+      ]
+    },
+    {
+      "id": 21887,
+      "uri": "/export/task/{taskId}/download",
+      "name": "native-export-tenant-get-export-task-task-id-download",
+      "scope": "TENANT",
+      "shape": "/export/task/{}/download",
+      "method": "GET",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.download",
+      "before": {
+        "id": 34820,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:download",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21887,
+        "permissionId": 21603
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21602
+        }
+      ]
+    },
+    {
+      "id": 21888,
+      "uri": "/export/async",
+      "name": "native-export-tenant-post-export-async",
+      "scope": "TENANT",
+      "shape": "/export/async",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34821,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21888,
+        "permissionId": 21606
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21605
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21604
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21602
+        }
+      ]
+    },
+    {
+      "id": 21889,
+      "uri": "/export/sync",
+      "name": "native-export-tenant-post-export-sync",
+      "scope": "TENANT",
+      "shape": "/export/sync",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34822,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21889,
+        "permissionId": 21606
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21605
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21604
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21602
+        }
+      ]
+    },
+    {
+      "id": 21890,
+      "uri": "/export/prepare/async",
+      "name": "native-export-tenant-post-export-prepare-async",
+      "scope": "TENANT",
+      "shape": "/export/prepare/async",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34823,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21890,
+        "permissionId": 21606
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21605
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21604
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21602
+        }
+      ]
+    },
+    {
+      "id": 21891,
+      "uri": "/export/prepare/sync",
+      "name": "native-export-tenant-post-export-prepare-sync",
+      "scope": "TENANT",
+      "shape": "/export/prepare/sync",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34824,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21891,
+        "permissionId": 21606
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21605
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21604
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21602
+        }
+      ]
+    },
+    {
+      "id": 21892,
+      "uri": "/export/task/{taskId}/download",
+      "name": "native-export-tenant-get-export-task-task-id-download",
+      "scope": "TENANT",
+      "shape": "/export/task/{}/download",
+      "method": "GET",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.download",
+      "before": {
+        "id": 34825,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:download",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21892,
+        "permissionId": 21610
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21609
+        }
+      ]
+    },
+    {
+      "id": 21893,
+      "uri": "/export/async",
+      "name": "native-export-tenant-post-export-async",
+      "scope": "TENANT",
+      "shape": "/export/async",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34826,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21893,
+        "permissionId": 21613
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21612
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21611
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21609
+        }
+      ]
+    },
+    {
+      "id": 21894,
+      "uri": "/export/sync",
+      "name": "native-export-tenant-post-export-sync",
+      "scope": "TENANT",
+      "shape": "/export/sync",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34827,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21894,
+        "permissionId": 21613
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21612
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21611
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21609
+        }
+      ]
+    },
+    {
+      "id": 21895,
+      "uri": "/export/prepare/async",
+      "name": "native-export-tenant-post-export-prepare-async",
+      "scope": "TENANT",
+      "shape": "/export/prepare/async",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34828,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21895,
+        "permissionId": 21613
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21612
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21611
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21609
+        }
+      ]
+    },
+    {
+      "id": 21896,
+      "uri": "/export/prepare/sync",
+      "name": "native-export-tenant-post-export-prepare-sync",
+      "scope": "TENANT",
+      "shape": "/export/prepare/sync",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34829,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21896,
+        "permissionId": 21613
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21612
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21611
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21609
+        }
+      ]
+    },
+    {
+      "id": 21897,
+      "uri": "/export/task/{taskId}/download",
+      "name": "native-export-tenant-get-export-task-task-id-download",
+      "scope": "TENANT",
+      "shape": "/export/task/{}/download",
+      "method": "GET",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.download",
+      "before": {
+        "id": 34830,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:download",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21897,
+        "permissionId": 21617
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21616
+        }
+      ]
+    },
+    {
+      "id": 21898,
+      "uri": "/export/async",
+      "name": "native-export-tenant-post-export-async",
+      "scope": "TENANT",
+      "shape": "/export/async",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34831,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21898,
+        "permissionId": 21620
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21619
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21618
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21616
+        }
+      ]
+    },
+    {
+      "id": 21899,
+      "uri": "/export/sync",
+      "name": "native-export-tenant-post-export-sync",
+      "scope": "TENANT",
+      "shape": "/export/sync",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34832,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21899,
+        "permissionId": 21620
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21619
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21618
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21616
+        }
+      ]
+    },
+    {
+      "id": 21900,
+      "uri": "/export/prepare/async",
+      "name": "native-export-tenant-post-export-prepare-async",
+      "scope": "TENANT",
+      "shape": "/export/prepare/async",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34833,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21900,
+        "permissionId": 21620
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21619
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21618
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21616
+        }
+      ]
+    },
+    {
+      "id": 21901,
+      "uri": "/export/prepare/sync",
+      "name": "native-export-tenant-post-export-prepare-sync",
+      "scope": "TENANT",
+      "shape": "/export/prepare/sync",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34834,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21901,
+        "permissionId": 21620
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21619
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21618
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21616
+        }
+      ]
+    },
+    {
+      "id": 21902,
+      "uri": "/export/task/{taskId}/download",
+      "name": "native-export-tenant-get-export-task-task-id-download",
+      "scope": "TENANT",
+      "shape": "/export/task/{}/download",
+      "method": "GET",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.download",
+      "before": {
+        "id": 34835,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:download",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21902,
+        "permissionId": 21624
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21623
+        }
+      ]
+    },
+    {
+      "id": 21903,
+      "uri": "/export/async",
+      "name": "native-export-tenant-post-export-async",
+      "scope": "TENANT",
+      "shape": "/export/async",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34836,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21903,
+        "permissionId": 21627
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21626
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21625
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21623
+        }
+      ]
+    },
+    {
+      "id": 21904,
+      "uri": "/export/sync",
+      "name": "native-export-tenant-post-export-sync",
+      "scope": "TENANT",
+      "shape": "/export/sync",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34837,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21904,
+        "permissionId": 21627
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21626
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21625
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21623
+        }
+      ]
+    },
+    {
+      "id": 21905,
+      "uri": "/export/prepare/async",
+      "name": "native-export-tenant-post-export-prepare-async",
+      "scope": "TENANT",
+      "shape": "/export/prepare/async",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34838,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21905,
+        "permissionId": 21627
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21626
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21625
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21623
+        }
+      ]
+    },
+    {
+      "id": 21906,
+      "uri": "/export/prepare/sync",
+      "name": "native-export-tenant-post-export-prepare-sync",
+      "scope": "TENANT",
+      "shape": "/export/prepare/sync",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34839,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21906,
+        "permissionId": 21627
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21626
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21625
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21623
+        }
+      ]
+    },
+    {
+      "id": 21907,
+      "uri": "/export/task/{taskId}/download",
+      "name": "native-export-tenant-get-export-task-task-id-download",
+      "scope": "TENANT",
+      "shape": "/export/task/{}/download",
+      "method": "GET",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.download",
+      "before": {
+        "id": 34840,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:download",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21907,
+        "permissionId": 21631
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21630
+        }
+      ]
+    },
+    {
+      "id": 21908,
+      "uri": "/export/async",
+      "name": "native-export-tenant-post-export-async",
+      "scope": "TENANT",
+      "shape": "/export/async",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34841,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21908,
+        "permissionId": 21634
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21633
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21632
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21630
+        }
+      ]
+    },
+    {
+      "id": 21909,
+      "uri": "/export/sync",
+      "name": "native-export-tenant-post-export-sync",
+      "scope": "TENANT",
+      "shape": "/export/sync",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.commit",
+      "before": {
+        "id": 34842,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21909,
+        "permissionId": 21634
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21633
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21632
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21630
+        }
+      ]
+    },
+    {
+      "id": 21910,
+      "uri": "/export/prepare/async",
+      "name": "native-export-tenant-post-export-prepare-async",
+      "scope": "TENANT",
+      "shape": "/export/prepare/async",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34843,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21910,
+        "permissionId": 21634
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21633
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21632
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21630
+        }
+      ]
+    },
+    {
+      "id": 21911,
+      "uri": "/export/prepare/sync",
+      "name": "native-export-tenant-post-export-prepare-sync",
+      "scope": "TENANT",
+      "shape": "/export/prepare/sync",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "export.native.tenant.submit.prepare",
+      "before": {
+        "id": 34844,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:export:submit",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21911,
+        "permissionId": 21634
+      },
+      "additions": [
+        {
+          "point": "export.native.tenant.execute",
+          "action": "tenant:export:execute",
+          "permissionId": 21633
+        },
+        {
+          "point": "export.native.tenant.publish",
+          "action": "tenant:export:publish",
+          "permissionId": 21632
+        },
+        {
+          "point": "export.native.tenant.field",
+          "action": "tenant:export:field",
+          "permissionId": 21630
+        }
+      ]
+    },
+    {
+      "id": 21930,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-write",
+      "scope": "PLATFORM",
+      "shape": "/sys/users/current/avatar",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 21679,
+      "point": "platform-avatar.write",
+      "before": {
+        "id": 34885,
+        "sort": 1,
+        "group": 0,
+        "action": "platform:self:avatar:write",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21930,
+        "permissionId": 21679
+      },
+      "additions": [
+        {
+          "point": "platform-avatar.read",
+          "action": "platform:user:avatar:read",
+          "permissionId": 21680
+        }
+      ]
+    },
+    {
+      "id": 21931,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-write",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34886,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21931,
+        "permissionId": 21676
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21677
+        }
+      ]
+    },
+    {
+      "id": 21932,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-write",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34887,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21932,
+        "permissionId": 21673
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21674
+        }
+      ]
+    },
+    {
+      "id": 21933,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-write",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34888,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21933,
+        "permissionId": 21670
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21671
+        }
+      ]
+    },
+    {
+      "id": 21934,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-write",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34889,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21934,
+        "permissionId": 21667
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21668
+        }
+      ]
+    },
+    {
+      "id": 21935,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-write",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34890,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21935,
+        "permissionId": 21664
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21665
+        }
+      ]
+    },
+    {
+      "id": 21936,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-delete",
+      "scope": "PLATFORM",
+      "shape": "/sys/users/current/avatar",
+      "method": "DELETE",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 21678,
+      "point": "platform-avatar.delete",
+      "before": {
+        "id": 34891,
+        "sort": 1,
+        "group": 0,
+        "action": "platform:self:avatar:delete",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21936,
+        "permissionId": 21678
+      },
+      "additions": [
+        {
+          "point": "platform-avatar.read",
+          "action": "platform:user:avatar:read",
+          "permissionId": 21680
+        }
+      ]
+    },
+    {
+      "id": 21937,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-delete",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "DELETE",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34892,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21937,
+        "permissionId": 21675
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21677
+        }
+      ]
+    },
+    {
+      "id": 21938,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-delete",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "DELETE",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34893,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21938,
+        "permissionId": 21672
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21674
+        }
+      ]
+    },
+    {
+      "id": 21939,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-delete",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "DELETE",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34894,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21939,
+        "permissionId": 21669
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21671
+        }
+      ]
+    },
+    {
+      "id": 21940,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-delete",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "DELETE",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34895,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21940,
+        "permissionId": 21666
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21668
+        }
+      ]
+    },
+    {
+      "id": 21941,
+      "uri": "/sys/users/current/avatar",
+      "name": "current-avatar-delete",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar",
+      "method": "DELETE",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34896,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21941,
+        "permissionId": 21663
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21665
+        }
+      ]
+    },
+    {
+      "id": 21942,
+      "uri": "/sys/users/current/avatar/prepare",
+      "name": "current-avatar-write-prepare",
+      "scope": "PLATFORM",
+      "shape": "/sys/users/current/avatar/prepare",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 21679,
+      "point": "platform-avatar.write",
+      "before": {
+        "id": 34897,
+        "sort": 1,
+        "group": 0,
+        "action": "platform:self:avatar:write",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21942,
+        "permissionId": 21679
+      },
+      "additions": [
+        {
+          "point": "platform-avatar.read",
+          "action": "platform:user:avatar:read",
+          "permissionId": 21680
+        }
+      ]
+    },
+    {
+      "id": 21943,
+      "uri": "/sys/users/current/avatar/prepare",
+      "name": "current-avatar-write-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/prepare",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34898,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21943,
+        "permissionId": 21676
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21677
+        }
+      ]
+    },
+    {
+      "id": 21944,
+      "uri": "/sys/users/current/avatar/prepare",
+      "name": "current-avatar-write-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/prepare",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34899,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21944,
+        "permissionId": 21673
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21674
+        }
+      ]
+    },
+    {
+      "id": 21945,
+      "uri": "/sys/users/current/avatar/prepare",
+      "name": "current-avatar-write-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/prepare",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34900,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21945,
+        "permissionId": 21670
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21671
+        }
+      ]
+    },
+    {
+      "id": 21946,
+      "uri": "/sys/users/current/avatar/prepare",
+      "name": "current-avatar-write-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/prepare",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34901,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21946,
+        "permissionId": 21667
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21668
+        }
+      ]
+    },
+    {
+      "id": 21947,
+      "uri": "/sys/users/current/avatar/prepare",
+      "name": "current-avatar-write-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/prepare",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.write",
+      "before": {
+        "id": 34902,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:write",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21947,
+        "permissionId": 21664
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21665
+        }
+      ]
+    },
+    {
+      "id": 21948,
+      "uri": "/sys/users/current/avatar/delete-prepare",
+      "name": "current-avatar-delete-prepare",
+      "scope": "PLATFORM",
+      "shape": "/sys/users/current/avatar/delete-prepare",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 21678,
+      "point": "platform-avatar.delete",
+      "before": {
+        "id": 34903,
+        "sort": 1,
+        "group": 0,
+        "action": "platform:self:avatar:delete",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21948,
+        "permissionId": 21678
+      },
+      "additions": [
+        {
+          "point": "platform-avatar.read",
+          "action": "platform:user:avatar:read",
+          "permissionId": 21680
+        }
+      ]
+    },
+    {
+      "id": 21949,
+      "uri": "/sys/users/current/avatar/delete-prepare",
+      "name": "current-avatar-delete-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/delete-prepare",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34904,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 7,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21949,
+        "permissionId": 21675
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21677
+        }
+      ]
+    },
+    {
+      "id": 21950,
+      "uri": "/sys/users/current/avatar/delete-prepare",
+      "name": "current-avatar-delete-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/delete-prepare",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34905,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 6,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21950,
+        "permissionId": 21672
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21674
+        }
+      ]
+    },
+    {
+      "id": 21951,
+      "uri": "/sys/users/current/avatar/delete-prepare",
+      "name": "current-avatar-delete-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/delete-prepare",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34906,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 5,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21951,
+        "permissionId": 21669
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21671
+        }
+      ]
+    },
+    {
+      "id": 21952,
+      "uri": "/sys/users/current/avatar/delete-prepare",
+      "name": "current-avatar-delete-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/delete-prepare",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34907,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 3,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21952,
+        "permissionId": 21666
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21668
+        }
+      ]
+    },
+    {
+      "id": 21953,
+      "uri": "/sys/users/current/avatar/delete-prepare",
+      "name": "current-avatar-delete-prepare",
+      "scope": "TENANT",
+      "shape": "/sys/users/current/avatar/delete-prepare",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": null,
+      "point": "avatar.delete",
+      "before": {
+        "id": 34908,
+        "sort": 1,
+        "group": 0,
+        "action": "system:self:avatar:delete",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 21953,
+        "permissionId": 21663
+      },
+      "additions": [
+        {
+          "point": "avatar.read",
+          "action": "system:user:avatar:read",
+          "permissionId": 21665
+        }
+      ]
+    },
+    {
+      "id": 22005,
+      "uri": "/platform/identities/{userId}/deletion",
+      "name": "platform-identity-delete",
+      "scope": "PLATFORM",
+      "shape": "/platform/identities/{}/deletion",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 21942,
+      "point": "identity.global.delete",
+      "before": {
+        "id": 35003,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:identity:delete",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22005,
+        "permissionId": 21942
+      },
+      "additions": [
+        {
+          "point": "identity.global.read",
+          "action": "platform:identity:read",
+          "permissionId": 21511
+        }
+      ]
+    },
+    {
+      "id": 22173,
+      "uri": "/demo/export-usage/prepare/clear",
+      "name": "native-demo-clear-prepare",
+      "scope": "PLATFORM",
+      "shape": "/demo/export-usage/prepare/clear",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22031,
+      "point": "demo.usage.native.platform.clear.prepare",
+      "before": {
+        "id": 35171,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:demo:usage:clear",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22173,
+        "permissionId": 22031
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.platform.delete",
+          "action": "platform:demo:usage:delete",
+          "permissionId": 22029
+        }
+      ]
+    },
+    {
+      "id": 22174,
+      "uri": "/demo/export-usage/prepare/clear",
+      "name": "native-demo-clear-prepare",
+      "scope": "TENANT",
+      "shape": "/demo/export-usage/prepare/clear",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22032,
+      "point": "demo.usage.native.tenant.clear.prepare",
+      "before": {
+        "id": 35172,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:demo:usage:clear",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22174,
+        "permissionId": 22032
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.tenant.delete",
+          "action": "tenant:demo:usage:delete",
+          "permissionId": 22030
+        }
+      ]
+    },
+    {
+      "id": 22175,
+      "uri": "/demo/export-usage/commit/clear",
+      "name": "native-demo-clear-commit",
+      "scope": "PLATFORM",
+      "shape": "/demo/export-usage/commit/clear",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22031,
+      "point": "demo.usage.native.platform.clear.commit",
+      "before": {
+        "id": 35173,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:demo:usage:clear",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22175,
+        "permissionId": 22031
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.platform.delete",
+          "action": "platform:demo:usage:delete",
+          "permissionId": 22029
+        }
+      ]
+    },
+    {
+      "id": 22176,
+      "uri": "/demo/export-usage/commit/clear",
+      "name": "native-demo-clear-commit",
+      "scope": "TENANT",
+      "shape": "/demo/export-usage/commit/clear",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22032,
+      "point": "demo.usage.native.tenant.clear.commit",
+      "before": {
+        "id": 35174,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:demo:usage:clear",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22176,
+        "permissionId": 22032
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.tenant.delete",
+          "action": "tenant:demo:usage:delete",
+          "permissionId": 22030
+        }
+      ]
+    },
+    {
+      "id": 22177,
+      "uri": "/demo/export-usage/prepare/generate",
+      "name": "native-demo-generate-prepare",
+      "scope": "PLATFORM",
+      "shape": "/demo/export-usage/prepare/generate",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22033,
+      "point": "demo.usage.native.platform.generate.prepare",
+      "before": {
+        "id": 35175,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:demo:usage:generate",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22177,
+        "permissionId": 22033
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.platform.create",
+          "action": "platform:demo:usage:create",
+          "permissionId": 22025
+        }
+      ]
+    },
+    {
+      "id": 22178,
+      "uri": "/demo/export-usage/prepare/generate",
+      "name": "native-demo-generate-prepare",
+      "scope": "TENANT",
+      "shape": "/demo/export-usage/prepare/generate",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22034,
+      "point": "demo.usage.native.tenant.generate.prepare",
+      "before": {
+        "id": 35176,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:demo:usage:generate",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22178,
+        "permissionId": 22034
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.tenant.create",
+          "action": "tenant:demo:usage:create",
+          "permissionId": 22026
+        }
+      ]
+    },
+    {
+      "id": 22179,
+      "uri": "/demo/export-usage/commit/generate",
+      "name": "native-demo-generate-commit",
+      "scope": "PLATFORM",
+      "shape": "/demo/export-usage/commit/generate",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22033,
+      "point": "demo.usage.native.platform.generate.commit",
+      "before": {
+        "id": 35177,
+        "sort": 0,
+        "group": 0,
+        "action": "platform:demo:usage:generate",
+        "tenant": null,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22179,
+        "permissionId": 22033
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.platform.create",
+          "action": "platform:demo:usage:create",
+          "permissionId": 22025
+        }
+      ]
+    },
+    {
+      "id": 22180,
+      "uri": "/demo/export-usage/commit/generate",
+      "name": "native-demo-generate-commit",
+      "scope": "TENANT",
+      "shape": "/demo/export-usage/commit/generate",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "revision": 0,
+      "primaryPermissionId": 22034,
+      "point": "demo.usage.native.tenant.generate.commit",
+      "before": {
+        "id": 35178,
+        "sort": 0,
+        "group": 0,
+        "action": "tenant:demo:usage:generate",
+        "tenant": 1,
+        "enabled": 1,
+        "negated": 0,
+        "endpoint": 22180,
+        "permissionId": 22034
+      },
+      "additions": [
+        {
+          "point": "demo.usage.native.tenant.create",
+          "action": "tenant:demo:usage:create",
+          "permissionId": 22026
+        }
+      ]
+    }
+  ]
+}

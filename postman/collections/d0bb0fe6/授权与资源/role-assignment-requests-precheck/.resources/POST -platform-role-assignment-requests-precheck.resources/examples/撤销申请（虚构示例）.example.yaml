@@ -1,0 +1,34 @@
+$kind: http-example
+id: 5ca132db-b748-5c8e-bd06-95424daa1306
+request:
+  url: "{{baseUrl}}/platform/role-assignment-requests/precheck"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "targetUserId": 42,
+        "roleIds": [
+          7
+        ],
+        "actionType": "REVOKE",
+        "reason": "演示撤销申请",
+        "assignmentTargets": [
+          {
+            "roleId": 7,
+            "assignmentId": "81",
+            "expectedRevision": "4"
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 2000

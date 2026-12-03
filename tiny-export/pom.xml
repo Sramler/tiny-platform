@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-export</artifactId><packaging>pom</packaging><name>Tiny Export</name>
+  <modules>
+    <module>tiny-export-api</module>
+    <module>tiny-export-jpa</module>
+    <module>tiny-export-spring</module>
+    <module>tiny-export-web</module>
+    <module>tiny-export-writer-support</module>
+    <module>tiny-export-writer-poi</module>
+    <module>tiny-export-writer-fesod</module>
+    <module>tiny-export-spring-boot-starter</module>
+  </modules>
+</project>

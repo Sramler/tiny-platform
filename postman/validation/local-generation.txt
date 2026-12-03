@@ -1,0 +1,35 @@
+Parsed 1358 Java sources; 2304 named types.
+83 controllers; 465 route variants; 465 method/path pairs
+HTTP inventory: 520 requests, including 463 live MVC method/path pairs.
+Generated 5 portable collections; 520 HTTP requests.
+Collection migrated to: /var/folders/y_/g1xl45ms3xs2r0jr54b8sp500000gn/T/tiny-postman-pkochb_7/8ff75e07
+Collection migrated to: /var/folders/y_/g1xl45ms3xs2r0jr54b8sp500000gn/T/tiny-postman-pkochb_7/9c7a739a
+Collection migrated to: /var/folders/y_/g1xl45ms3xs2r0jr54b8sp500000gn/T/tiny-postman-pkochb_7/a7d06503
+Collection migrated to: /var/folders/y_/g1xl45ms3xs2r0jr54b8sp500000gn/T/tiny-postman-pkochb_7/d0bb0fe6
+Collection migrated to: /var/folders/y_/g1xl45ms3xs2r0jr54b8sp500000gn/T/tiny-postman-pkochb_7/e784deb1
+Generated 17 native gRPC requests.
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.084s
+
+OK
+{
+  "sourceDigest": "8c77f0673983d2ee407a2c2ec6b17cfca8ed9a55f527b2ea992fce3360a67cd4",
+  "sourceHttpRoutes": 465,
+  "httpRequests": 520,
+  "grpcRequests": 17,
+  "totalRequests": 537,
+  "guardedHttpRequests": 271,
+  "collections": {
+    "tiny-platform · 租户及业务控制面": 294,
+    "tiny-platform · 认证与本人会话": 51,
+    "tiny-platform · 独立应用": 14,
+    "tiny-platform · 平台控制面": 114,
+    "tiny-platform · 运维与条件接口": 47
+  },
+  "runtimeMvcMethodPaths": 463,
+  "runtimeSnapshot": "2026-12-02T03:35:08.875209Z",
+  "result": "pass"
+}
+No issues found.
+Scanned: 539 | Errors: 0 | Warnings: 0 | 2231ms

@@ -1,0 +1,20 @@
+$kind: http-example
+id: f6ae21bd-8696-525e-9fa9-5fbd5d7f11e4
+request:
+  url: "{{baseUrl}}/console/rules/:id"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,15 @@
+$kind: http-example
+id: 5e35e049-28c8-5963-927a-98bc541c51aa
+request:
+  url: "{{baseUrl}}/sys/scheduling/executors"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: "[]"
+order: 1000

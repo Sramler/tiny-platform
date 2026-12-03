@@ -1,0 +1,29 @@
+$kind: http-example
+id: 2b0923cf-09fa-548e-8afd-1b26ede4db6c
+request:
+  url: "{{baseUrl}}/sys/roles/:id/members"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "assignmentId": "81",
+          "userId": "42",
+          "username": "example-user",
+          "status": "ACTIVE",
+          "startsAt": null,
+          "endsAt": null
+        }
+      ]
+order: 1000

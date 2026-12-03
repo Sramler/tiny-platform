@@ -1,0 +1,36 @@
+$kind: http-request
+id: 342c7efb-7176-5875-8517-66c3f0e10fc9
+name: POST /authentication/login
+description: |-
+  独立 tiny-web 的 JSON 登录控制器。设置 tinyWebBaseUrl，并按应用安全链准备当前会话与 CSRF 后发送。无路径或查询参数。启用 allowWrites 后可发送。
+
+  JSON 传入非空字符串 userName 和 password，注意 userName 的大小写。凭据使用本地私有变量。若变量含 JSON 特殊字符，发送前确保正确转义。
+
+  控制器认证成功时返回 200。data.sessionId 是敏感的会话标识，示例使用占位值。当前实现的 data.accessToken 和 data.refreshToken 均为空字符串。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/sys/controller/AuthenticationController.java:31`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/authentication/login"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "userName": "{{tinyWebUsername}}",
+      "password": "{{tinyWebPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('独立应用登录返回控制器响应', () => { pm.response.to.have.status(200); const {code,data} = pm.response.json(); pm.expect(code).to.eql(200); pm.expect(data.sessionId).to.be.a('string'); pm.expect(data.accessToken).to.eql(''); pm.expect(data.refreshToken).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/POST -authentication-login.resources/examples
+order: 1000

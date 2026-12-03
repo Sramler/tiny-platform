@@ -1,0 +1,35 @@
+$kind: http-request
+id: 0e7633ed-bc9a-555c-a33c-db595692bba2
+name: GET /process/definition/{processDefinitionId}/xml
+description: |2-
+   获取流程定义的 BPMN XML
+
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  路径参数
+  - `processDefinitionId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  调用契约：Path processDefinitionId 取流程定义列表 content[].id。响应 bpmnXml 是 XML 字符串，用于查看定义。
+
+  使用同源会话。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:343`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/definition/:processDefinitionId/xml"
+method: GET
+pathVariables:
+  - key: processDefinitionId
+    value: "{{processDefinitionId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/GET -process-definition-{processDefinitionId}-xml.resources/examples
+order: 2000

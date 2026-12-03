@@ -1,0 +1,136 @@
+{
+  "run": "20261110130107_eb92",
+  "phase": "final-assignment-revoked-before-delete",
+  "capturedAt": "2026-11-10T13:21:13.328822+00:00",
+  "mode": "READ_ONLY",
+  "rows": [
+    {
+      "at": "2026-11-10 13:21:13.304579",
+      "kind": "target",
+      "uuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+      "database": "tiny_web"
+    },
+    {
+      "id": "3307",
+      "kind": "user",
+      "builtin": 0,
+      "deleted": false,
+      "enabled": 1,
+      "revision": "1"
+    },
+    {
+      "id": "4203",
+      "code": "ROLE_SIX_20261110130107_EB92",
+      "kind": "role",
+      "builtin": 0,
+      "enabled": 1
+    },
+    {
+      "id": "4204",
+      "code": "ROLE_SIX_AUX_20261110130107_EB92",
+      "kind": "role",
+      "builtin": 0,
+      "enabled": 1
+    },
+    {
+      "id": "52216",
+      "kind": "binding",
+      "roleId": "4203",
+      "permissionId": "21721"
+    },
+    {
+      "id": "52217",
+      "kind": "binding",
+      "roleId": "4203",
+      "permissionId": "21722"
+    },
+    {
+      "kind": "navigation",
+      "count": 3
+    },
+    {
+      "id": "35",
+      "end": "2026-11-10 21:11:07.000000",
+      "kind": "request",
+      "action": "GRANT",
+      "roleId": "4203",
+      "status": "APPLIED",
+      "reviewedBy": "3289",
+      "requestedBy": "1481",
+      "targetAssignmentId": null,
+      "targetAssignmentRevision": null
+    },
+    {
+      "id": "36",
+      "end": "2026-11-10 21:11:07.000000",
+      "kind": "request",
+      "action": "GRANT",
+      "roleId": "4204",
+      "status": "APPLIED",
+      "reviewedBy": "3289",
+      "requestedBy": "1481",
+      "targetAssignmentId": null,
+      "targetAssignmentRevision": null
+    },
+    {
+      "id": "37",
+      "end": null,
+      "kind": "request",
+      "action": "REVOKE",
+      "roleId": "4203",
+      "status": "APPLIED",
+      "reviewedBy": "3289",
+      "requestedBy": "1481",
+      "targetAssignmentId": "4264",
+      "targetAssignmentRevision": "1"
+    },
+    {
+      "id": "38",
+      "end": null,
+      "kind": "request",
+      "action": "REVOKE",
+      "roleId": "4204",
+      "status": "APPLIED",
+      "reviewedBy": "3289",
+      "requestedBy": "1481",
+      "targetAssignmentId": "4265",
+      "targetAssignmentRevision": "1"
+    },
+    {
+      "id": "39",
+      "end": "2026-11-10 21:26:07.000000",
+      "kind": "request",
+      "action": "GRANT",
+      "roleId": "4203",
+      "status": "APPLIED",
+      "reviewedBy": "3289",
+      "requestedBy": "1481",
+      "targetAssignmentId": null,
+      "targetAssignmentRevision": null
+    },
+    {
+      "id": "40",
+      "end": null,
+      "kind": "request",
+      "action": "REVOKE",
+      "roleId": "4203",
+      "status": "APPLIED",
+      "reviewedBy": "3289",
+      "requestedBy": "1481",
+      "targetAssignmentId": "4266",
+      "targetAssignmentRevision": "1"
+    },
+    {
+      "kind": "codeRows",
+      "count": 1
+    },
+    {
+      "kind": "conditions",
+      "count": 2
+    },
+    {
+      "kind": "activeSources",
+      "count": 2
+    }
+  ]
+}

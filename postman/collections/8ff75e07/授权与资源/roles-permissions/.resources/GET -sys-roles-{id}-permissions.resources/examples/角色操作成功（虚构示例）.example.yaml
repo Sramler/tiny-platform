@@ -1,0 +1,22 @@
+$kind: http-example
+id: 71a0465a-af06-5e23-85d8-5e9d8e9b368f
+request:
+  url: "{{baseUrl}}/sys/roles/:id/permissions"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        "19"
+      ]
+order: 1000

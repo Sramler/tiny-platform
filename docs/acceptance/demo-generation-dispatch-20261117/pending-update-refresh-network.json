@@ -1,0 +1,58 @@
+{
+  "commandId": "3694d8bc-aeca-49fc-96d4-82dfc836ebaf",
+  "truncated": false,
+  "resultObserved": true,
+  "listObserved": true,
+  "events": [
+    {
+      "sequence": 1352,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage/prepare/update",
+      "httpMethod": "POST",
+      "postData": "{\"commandId\":\"3694d8bc-aeca-49fc-96d4-82dfc836ebaf\",\"input\":{\"definition\":{\"description\":\"RV20261117 pending update refresh\"},\"expectedRevision\":\"1\",\"id\":\"18\"},\"expectedActorId\":\"1481\",\"expectedScopeType\":\"PLATFORM\",\"expectedScopeId\":null}"
+    },
+    {
+      "sequence": 1355,
+      "method": "Network.responseReceived",
+      "url": "http://localhost:5173/demo/export-usage/prepare/update",
+      "status": 200
+    },
+    {
+      "sequence": 1369,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage/commit/update",
+      "httpMethod": "POST",
+      "postData": "{\"commandId\":\"3694d8bc-aeca-49fc-96d4-82dfc836ebaf\",\"previewId\":\"27611f85-4a7e-4a7e-851d-692d41d8e8eb\"}"
+    },
+    {
+      "sequence": 2327,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage/commands/update/3694d8bc-aeca-49fc-96d4-82dfc836ebaf/result",
+      "httpMethod": "GET"
+    },
+    {
+      "sequence": 2524,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10",
+      "httpMethod": "GET"
+    },
+    {
+      "sequence": 2529,
+      "method": "Network.responseReceived",
+      "url": "http://localhost:5173/demo/export-usage/commands/update/3694d8bc-aeca-49fc-96d4-82dfc836ebaf/result",
+      "status": 200
+    },
+    {
+      "sequence": 2534,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10",
+      "httpMethod": "GET"
+    },
+    {
+      "sequence": 2544,
+      "method": "Network.responseReceived",
+      "url": "http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10",
+      "status": 200
+    }
+  ]
+}

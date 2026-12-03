@@ -1,0 +1,39 @@
+{
+  "capturedAt": "2026-11-16T17:20:42.662750+00:00",
+  "identity": {
+    "code": 0,
+    "stdout": "tiny_web\tdc67ad14-9914-11f0-8286-9863279b9310",
+    "stderr": ""
+  },
+  "noDataWrites": true,
+  "explain": {
+    "code": 0,
+    "stdout": "-> Zero rows (no matching row in const table)  (cost=0..0 rows=0)",
+    "stderr": ""
+  },
+  "before": {
+    "code": 0,
+    "stdout": "6b5c4039-97aa-4dc0-a859-6d7f9323c1c0\tPREPARING\t1\t0\tNULL",
+    "stderr": ""
+  },
+  "held": [
+    "PREPARING",
+    "LOCK_HELD"
+  ],
+  "conflict": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "ERROR 3572 (HY000) at line 1: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set."
+  },
+  "afterRollback": {
+    "code": 0,
+    "stdout": "6b5c4039-97aa-4dc0-a859-6d7f9323c1c0",
+    "stderr": ""
+  },
+  "after": {
+    "code": 0,
+    "stdout": "6b5c4039-97aa-4dc0-a859-6d7f9323c1c0\tPREPARING\t1\t0\tNULL",
+    "stderr": ""
+  },
+  "limits": "No demo rows exist; validates SQL and generation lock only. B BEGIN executes SELECT only because READ ONLY forbids FOR UPDATE (1792)."
+}

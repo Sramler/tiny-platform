@@ -1,0 +1,3 @@
+target={database_name=tiny_web, server_uuid=dc67ad14-9914-11f0-8286-9863279b9310}
+stale=409; unchanged-content version advanced twice; rollback requested
+PASS exact menu and requirements baseline restored; no accounts or grants touched

@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 382-pbac-chain-version-command-state
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE scheduling_chain_version_command (
+                owner_key BIGINT NOT NULL, actor_id BIGINT NOT NULL,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                request_digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                action_code VARCHAR(128) NOT NULL, chain_id BIGINT NOT NULL, target_id BIGINT NULL,
+                result_id BIGINT NULL, result_revision BIGINT NULL, result_chain_revision BIGINT NULL,
+                proof_document JSON NULL, policy_epoch BIGINT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                PRIMARY KEY(owner_key,actor_id,command_id),
+                INDEX ix_chain_version_command_target(chain_id,target_id),
+                CONSTRAINT ck_chain_version_command_owner CHECK(owner_key>=0 AND actor_id>0)
+              );
+              ALTER TABLE scheduling_chain_viewport ADD COLUMN revision BIGINT NOT NULL DEFAULT 0;

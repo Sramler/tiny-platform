@@ -1,0 +1,62 @@
+{
+  "truncated": true,
+  "commandId": "5e4bdfed-ad89-4bf2-be0c-c20bf71fd3a1",
+  "events": [
+    {
+      "sequence": 98,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage/prepare/create",
+      "httpMethod": "POST",
+      "postData": "{\"commandId\":\"5e4bdfed-ad89-4bf2-be0c-c20bf71fd3a1\",\"input\":{\"definition\":{\"amount\":1,\"billable\":true,\"currency\":\"CNY\",\"planTier\":\"standard\",\"productCode\":\"RV20261031DEMOAUTH\",\"productName\":\"RV20261117PendingRefresh\",\"status\":\"UNBILLED\",\"unit\":\"次\",\"unitPrice\":1,\"usageDate\":\"2026-11-17\",\"usageQty\":1}},\"expectedActorId\":\"1481\",\"expectedScopeType\":\"PLATFORM\",\"expectedScopeId\":null}"
+    },
+    {
+      "sequence": 101,
+      "method": "Network.responseReceived",
+      "url": "http://localhost:5173/demo/export-usage/prepare/create",
+      "status": 200
+    },
+    {
+      "sequence": 113,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage/commit/create",
+      "httpMethod": "POST",
+      "postData": "{\"commandId\":\"5e4bdfed-ad89-4bf2-be0c-c20bf71fd3a1\",\"previewId\":\"edf57956-71fd-4a93-88f0-659cfebab88c\"}"
+    },
+    {
+      "sequence": 1071,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage/commands/create/5e4bdfed-ad89-4bf2-be0c-c20bf71fd3a1/result",
+      "httpMethod": "GET"
+    },
+    {
+      "sequence": 1261,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10",
+      "httpMethod": "GET"
+    },
+    {
+      "sequence": 1268,
+      "method": "Network.responseReceived",
+      "url": "http://localhost:5173/demo/export-usage/commands/create/5e4bdfed-ad89-4bf2-be0c-c20bf71fd3a1/result",
+      "status": 200
+    },
+    {
+      "sequence": 1273,
+      "method": "Network.requestWillBeSent",
+      "url": "http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10",
+      "httpMethod": "GET"
+    },
+    {
+      "sequence": 1282,
+      "method": "Network.responseReceived",
+      "url": "http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10",
+      "status": 200
+    },
+    {
+      "sequence": 1290,
+      "method": "Network.responseReceived",
+      "url": "http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10",
+      "status": 200
+    }
+  ]
+}

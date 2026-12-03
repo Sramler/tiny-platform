@@ -1,0 +1,45 @@
+$kind: http-example
+id: 33abbbf8-b38e-546b-a7aa-e2ae1169de53
+request:
+  url: "{{baseUrl}}/process/deployments?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String · 可选
+    - key: source
+      value: "{{source}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "example-deployment",
+            "name": "演示流程",
+            "source": "MANUAL_UPLOAD",
+            "recordTenantId": "3",
+            "deploymentTime": "2026-12-02T12:00:00",
+            "allowedActions": []
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 20
+      }
+order: 1000

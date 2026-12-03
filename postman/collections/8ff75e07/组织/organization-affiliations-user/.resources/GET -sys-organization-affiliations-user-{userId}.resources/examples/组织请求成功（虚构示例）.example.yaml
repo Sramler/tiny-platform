@@ -1,0 +1,31 @@
+$kind: http-example
+id: d215b31c-46d1-5242-806e-f321c630cf94
+request:
+  url: "{{baseUrl}}/sys/organization-affiliations/user/:userId"
+  method: GET
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "tenantId": "3",
+          "userId": "42",
+          "unitId": "31",
+          "revision": "2",
+          "administrativePrimary": false,
+          "status": "ACTIVE",
+          "joinedAt": "2026-12-02T12:00:00",
+          "leftAt": null
+        }
+      ]
+order: 1000

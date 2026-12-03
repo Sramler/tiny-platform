@@ -1,0 +1,1359 @@
+{
+  "selectedCount": 95,
+  "excludedCount": 48,
+  "tests": [
+    {
+      "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/GrantAuthorityLimitsCodecTest.java",
+      "class": "GrantAuthorityLimitsCodecTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "c496026574c4ae9d648b79b843eb1b2f24535ff7397c1ab773fcdccf110aff8b",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/GrantAuthorityLimitsGuardTest.java",
+      "class": "GrantAuthorityLimitsGuardTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "620139bd80aa29971dbcedca25a41f626c1a2dbf720f3b182ecbe2444e935a52",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/JdbcSourceAuthorizationStoreTest.java",
+      "class": "JdbcSourceAuthorizationStoreTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "b26443b72b41cf002f21df034d0a820f826d63e1d4332b24316ea3a14099e308",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/PbacClusterProbe.java",
+      "class": "PbacClusterProbe",
+      "allowed": false,
+      "exclusionEvidence": [
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "d7743039c815263a6f9b357ab015c887a683af6f282f0500f3b91730e360196e"
+    },
+    {
+      "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/PolicyReleaseCodecTest.java",
+      "class": "PolicyReleaseCodecTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "0b55d61c9a6dec4351dbcfb324097ea564201b870554c5c5c4694f289e32d5da",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/SourceAuthorizationCodecTest.java",
+      "class": "SourceAuthorizationCodecTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "deabc90f046afc81d1c5dff1583c8a3af1a473a07cb49f1a5eb96a7668720024",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/SourceAuthorizationSqlMySqlIT.java",
+      "class": "SourceAuthorizationSqlMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "f17ac5643c1e0df9456474a3bfe48a68544ad3d461e06e074e6cad2fcab4c0b2"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/JdbcOperationVerificationStoreTest.java",
+      "class": "JdbcOperationVerificationStoreTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "f9e90d9a64ff5dba633720ccab21dd1f082150fb188fe0aab7edbb3193255d29",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/accesscontrol/spring/pbac/NativeOperationVerificationTest.java",
+      "class": "NativeOperationVerificationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "9861f505aa9207e5a90eff3ed6875be02bb0185b0ff0d3e2d8aec4a1577f6552",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/accesscontrol/spring/publication/PolicyApprovalAuthorizationOrderTest.java",
+      "class": "PolicyApprovalAuthorizationOrderTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6ca08386ce25f15096bc77bbae81e3fd482848ade29bf8a66e145763ed41661a",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/core/oauth/security/pbac/DelegationOperationReceiptTest.java",
+      "class": "DelegationOperationReceiptTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "82e67f6e7e49d5aadd29f3334db2d85ec6a2aaa659ec287deb297ebfbeb6b342",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierTransactionFreshnessTest.java",
+      "class": "CarrierTransactionFreshnessTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "fdba6ec951dfcb159bcbe13f83ecc5d90801fc8323a67367d06ad171ac2fded4",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/OperationVerificationAliasAuthorizationTest.java",
+      "class": "OperationVerificationAliasAuthorizationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "e7dad9917fef828e5547f345366719bfbe54f07e77706bcb17d6ac84abf36c65",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/ParentMenuExplicitDenyTest.java",
+      "class": "ParentMenuExplicitDenyTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "1778d6aa8be81ccb5a390a085c7aac3fd11d8c1db95ad58484af5477c14a25b0",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/ResourceTransactionPolicyDeadlineTest.java",
+      "class": "ResourceTransactionPolicyDeadlineTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "1f3564d849dc6c33492fa04e63f6081c0bc0b677957e4e33a52d30129820964c",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/UiActionDependencyStepUpTest.java",
+      "class": "UiActionDependencyStepUpTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "0ef56bd64e452620dc9ea71f6ac6543a269fa5bfacf009763baf0209d745e26c",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/role/service/PlatformRoleAssignmentRequestServiceImplTest.java",
+      "class": "PlatformRoleAssignmentRequestServiceImplTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6e08429a3c7f10e25219479812986521ee558040535d66d4501148b146632ebd",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/menu/pbac/MenuTransactionFreshnessTest.java",
+      "class": "MenuTransactionFreshnessTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "c32865dbc3cbd6564611fd1416d498bfce1e2a319ef45d2822c8e6a6fb6fb5ee",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ApiDependenciesTest.java",
+      "class": "ApiDependenciesTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "f5a629c75522e4283b45312b3863cfd5e58a21e0cee25a90fd981f787f373e42",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/AuthenticationAuditReadHttpBindingTest.java",
+      "class": "AuthenticationAuditReadHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "e847cbf7381d11ef68aa6448bf1668041780abeb1c0b4efcec6100f15913f015",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/AuthorizationAuditRetentionHttpBindingTest.java",
+      "class": "AuthorizationAuditRetentionHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "93fd90f5526fc6944d14c1ab69b4195191c781394098d57e78910f369c54eedf",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/HttpAuthorizationTest.java",
+      "class": "HttpAuthorizationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "5641a5c9866bdd2e7676142b7f68cebb92eec925c30d2b7d7a43f294d4362fbc",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/MenuHttpBindingTest.java",
+      "class": "MenuHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "8616ce8cacefa59baf0d2c8c9fecbe83891ff0f9009ffe1f07efd9c25653f03a",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/NativeHttpPathContractTest.java",
+      "class": "NativeHttpPathContractTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "137f90cf5ccca9a1a17bda84511268a83cb82ff2a0bfacfd22984048380eb6ed",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/NativeIdentityDeletionHttpTest.java",
+      "class": "NativeIdentityDeletionHttpTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "babd753c30782cfd0398589c7b8a2310edc97eb7ba52e07c29981d7a1fed3b91",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/NativeIdentityPasswordResetHttpTest.java",
+      "class": "NativeIdentityPasswordResetHttpTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "1115d3c25de693ed55fe25a9022e613879129a3011a940c6178c6d9937ef764c",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/PlatformGovernanceBindingContractTest.java",
+      "class": "PlatformGovernanceBindingContractTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "968782611320b7b007b3a8b49cd03a9a651c349ab98ee4e8d872a201cc7309a4",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/PolicyPublicationHttpBindingTest.java",
+      "class": "PolicyPublicationHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "7a7a7dfd9e8b99008bceeb4e5545e07dce92e9ef618e65a0e545a85e1cd45e7a",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ResourceAttributeBoundaryRegressionTest.java",
+      "class": "ResourceAttributeBoundaryRegressionTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "c2c279c8a7b776194f505cc9faeabcddd2bbacfc07c218adf661f3b83b718905",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ResourceIdentifierTest.java",
+      "class": "ResourceIdentifierTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "e574fe060bf5d7c7906da650dd6408e151ddee4197d9412e27a354e3d0100935",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/RoleAssignmentEffectsExceptionHandlerTest.java",
+      "class": "RoleAssignmentEffectsExceptionHandlerTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "067ac3e8c4c9e49754fad6d413a84bec80c42d538f7d091fdd91354193501396",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/RoleMemberHttpBindingTest.java",
+      "class": "RoleMemberHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "e935a9064de03689370f2ef4c9cc24d98d2cfe63797f196085d129015fe42ed7",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/RoleNavigationGrantHttpBindingTest.java",
+      "class": "RoleNavigationGrantHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "1867f1891d67cca8f4ab8c3c5f66db66ae79dcf56d1e68779a51eb154a4e46a7",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/RoleReadHttpBindingTest.java",
+      "class": "RoleReadHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "37a65aa11e3b23be16e4e41dfb4cec254986c8133b84db8d41625605e8eee5ef",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/UserRoleHttpBindingTest.java",
+      "class": "UserRoleHttpBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "ba9824a07dd05b726f4b5af5e773f314e3e7be10dc008bdf9fe6f71624fdb9e2",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/WorkflowAndTenantUserBindingContractTest.java",
+      "class": "WorkflowAndTenantUserBindingContractTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "c6839d1b2dac528803ac9729aab88ea17d1137321aa1ecb934542da184bf0f39",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/GrantAdministrationPolicyTest.java",
+      "class": "GrantAdministrationPolicyTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "450b412b23a54c312bb186ca7398dd91a37bedfb194fc388c7fdaf6c536c1353",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/OperationVerificationExecutionTest.java",
+      "class": "OperationVerificationExecutionTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6cfac6f92c4e75042b7c164bbed41b00287eaf3c56bd47e56f5dbaad132bee1b",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/OperationVerificationProtocolTest.java",
+      "class": "OperationVerificationProtocolTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "9028ea08f5553f96dc167186969e80986558add128bf979f09adc75ec08f13f1",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/PolicyFactDependenciesTest.java",
+      "class": "PolicyFactDependenciesTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "0cc464b5d885b591c9058dcba86fb277e274de0d3099bd389ef18daa01ac4f70",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/PolicyPublicationTest.java",
+      "class": "PolicyPublicationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "a2ad52db19bcab40623dc3e357f8269b78400b2b4512e9732000de06fd73b1c1",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/ResourceAttributeExecutionBoundaryTest.java",
+      "class": "ResourceAttributeExecutionBoundaryTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "ce98becf1ce511214b9034b5ec74ddc1e8b1d06fd1678d75899f8e5261174395",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN",
+      "reviewNote": "Re-reviewed updated facts/schema assertions; remains pure in-memory, no DB/network/process access."
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/InstalledExecutionContractLookupTest.java",
+      "class": "InstalledExecutionContractLookupTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "16a38a5b26b641f55a5f7dadaf36f9f00dea16e2bd240e91b39830e0de122bf3",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/SourceAuthorizationMigrationEquivalenceTest.java",
+      "class": "SourceAuthorizationMigrationEquivalenceTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "cbf9e937e210e50f4fe5e0461d5e8464be6e0c904a718e9fffa1de190eabde8d",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/SourceAuthorizationTest.java",
+      "class": "SourceAuthorizationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "e9e5a2d421d80f9defc35fbcbabe84edf2fae7b0da96f9f7ba64283bef63496e",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-dict/tiny-dict-spring/src/test/java/com/tiny/platform/core/dict/pbac/PlatformDictionaryOverrideReadAuthorizationTest.java",
+      "class": "PlatformDictionaryOverrideReadAuthorizationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "cd475f648d50b76af983674725954ed3927df3d940051cc55d7f434c2969080c",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-dict/tiny-dict-spring/src/test/java/com/tiny/platform/core/dict/pbac/PlatformDictionaryReadAuthorizationTest.java",
+      "class": "PlatformDictionaryReadAuthorizationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "394c3134fc0712dd1d890301316ed0a9fa264271e7943b3d07d8056c008bb4f5",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-dict/tiny-dict-spring/src/test/java/com/tiny/platform/core/dict/pbac/TenantDictionaryReadAuthorizationTest.java",
+      "class": "TenantDictionaryReadAuthorizationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "780ff8712bea616341104140fd0fcff3e18b6425913fc029a8831cf265b5a4c9",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoSourceRejectionTest.java",
+      "class": "NativeDemoSourceRejectionTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "d3581b406cf105e7c7fe03d42a3e69c395a5a96b7a8fc39e335fd16a14121bf5",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthorityVerificationTest.java",
+      "class": "NativeDemoUsageAuthorityVerificationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "c8bc500ad20d025d4e45495e166b61f69441873416d85ed239804795984b9423",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-jpa/src/test/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcAuthorizationSourceProofReaderMySqlIT.java",
+      "class": "JdbcAuthorizationSourceProofReaderMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "a0b439493d13f01afe70b6896043a8bad29c621677527aaf0abbd9b6d8ae69cd"
+    },
+    {
+      "file": "tiny-identity-access-jpa/src/test/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcDelegationAuthorityMySqlIT.java",
+      "class": "JdbcDelegationAuthorityMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "aeb0c3fe22fa88dcab88f405845b1d4af941c2caef08e378e2c2fae9d18ef762"
+    },
+    {
+      "file": "tiny-identity-access-jpa/src/test/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcPlatformRoleGrantReaderMySqlIT.java",
+      "class": "JdbcPlatformRoleGrantReaderMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "db7dfb1e1ebfc53fc07ddc5ed604c881ef7f570a8b1cf4074aa97c6f92198c76"
+    },
+    {
+      "file": "tiny-identity-access-jpa/src/test/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcTenantRoleGrantReaderMySqlIT.java",
+      "class": "JdbcTenantRoleGrantReaderMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "586da832b796f3574bb688ed20d66f1836597f8a64bb2f951239905a37acd1a3"
+    },
+    {
+      "file": "tiny-identity-access-jpa/src/test/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/LockedRoleGrantLifetimeTest.java",
+      "class": "LockedRoleGrantLifetimeTest",
+      "allowed": false,
+      "exclusionEvidence": [
+        "DriverManager"
+      ],
+      "sha256": "82e497462597e0be35060e840f900fd0fd118270cd2db903d3358eb969caa5c8"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/core/oauth/security/NativeUserDetailsMySqlIT.java",
+      "class": "NativeUserDetailsMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "0e3227bad2895d7c2ab501e26e3569ffe6bb7272ddd5e867e8cb1610e787a148"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/audit/pbac/SelfLoginHistoryBaselineTest.java",
+      "class": "SelfLoginHistoryBaselineTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "dc3ff2c3a6de520af8d135a93ec8ee3176aff8f6cd3f5a7a42db405ab51d9d3d",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/EmptyRoleCreationTest.java",
+      "class": "EmptyRoleCreationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "76bfed1bd597518b2153660baa2c2a8fc7c67497e77443e705f63c340baaa3df",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/GrantConditionRangeEnforcementTest.java",
+      "class": "GrantConditionRangeEnforcementTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6e154483347b3fc6ffa8b90badd9e6cfdc26d8cbba470f112e73d8744efe9599",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/GrantConditionSourceActivationTest.java",
+      "class": "GrantConditionSourceActivationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6b1462dde386586c7d95432d76e225bd38d569f8d1e9101584fedc037f7cfa21",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcPlatformRoleCatalogExecutorTest.java",
+      "class": "JdbcPlatformRoleCatalogExecutorTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "5dd8552ccbf466cd105371f13415edc9ebfd4e9ed27e3a2b593dd84b62f9c6aa",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/NavigationAuthenticationPolicyTest.java",
+      "class": "NavigationAuthenticationPolicyTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "5ecd885405024192131a27ed2eaa632396e883a6d69c1638e03cca09cffbd227",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/PlatformRoleAssignmentEffectsTest.java",
+      "class": "PlatformRoleAssignmentEffectsTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "858b844c36bf2a9240c8684c9c0fb178abde03b66a65f7a407a03284fa40a166",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/RoleApprovalRegistryTest.java",
+      "class": "RoleApprovalRegistryTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6e6ee64538e115b514e24e200ccf55462745c495f11edb23986f8fdfa2d5311b",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/RolePermissionInventoryLockReadOnlyMySqlIT.java",
+      "class": "RolePermissionInventoryLockReadOnlyMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "7f71743f45196748d6669215ccc91fd46431520eb7637dbcd7cc9414f7792910"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/SourceAuthorizationWritesTest.java",
+      "class": "SourceAuthorizationWritesTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "b34bc43ebeda888f40171ec7db64aae36eeefe477804554592075d0e4dad7d2d",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/TenantRoleAssignmentEffectsTest.java",
+      "class": "TenantRoleAssignmentEffectsTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "a1faddee09ef70eefbcf015229786c07a3485f568b2e5900526e20b1d32e1636",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/TenantRoleAssignmentQueryTest.java",
+      "class": "TenantRoleAssignmentQueryTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "88237732b94940d6b3f4f78376d4da79d7cc1c73db126065f40247ba86f7a3c8",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/TenantRoleRevocationApprovalTest.java",
+      "class": "TenantRoleRevocationApprovalTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "a56394b1fae09568acc86c649b2c39a43770bf12f99e14417b77a39c8b8ec028",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeAvatarPreviewEvidenceTest.java",
+      "class": "NativeAvatarPreviewEvidenceTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "8e6722ab963a585d800fd281358e397b7b9d925692d0f5c359b9de6314ad3ca1",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeGlobalIdentityFactsTest.java",
+      "class": "NativeGlobalIdentityFactsTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "837a3a8bf67cac8cca5c726b527f0b5682e5098eaf65e9d0fd82f14d8ad67a14",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeIdentityEditPresentationTest.java",
+      "class": "NativeIdentityEditPresentationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "fe1be121d006db38fb71e7108c154a23b093426609672d82d8eb7a48900a9209",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeIdentityVerificationBindingTest.java",
+      "class": "NativeIdentityVerificationBindingTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "d55accfa531fda26e8b45d7145d7dff63a80a576405077fcb60306eb0fdac7e0",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeTotpConfiguredVerificationTest.java",
+      "class": "NativeTotpConfiguredVerificationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "7ac2f2ddee04d98599994910733d8779b8e8455048d4f83cba3ee6e210164d8f",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/user/pbac/PlatformUserBatchDeleteExecutionTest.java",
+      "class": "PlatformUserBatchDeleteExecutionTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "ee4e42eff518a28f2b558c50ea6f2221a3095067b937b194e4276d83f742cebd",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-oauth-server/src/test/java/com/tiny/platform/core/oauth/config/JwtTokenCustomizerTest.java",
+      "class": "JwtTokenCustomizerTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "3cc3c8d561bf1799ded5b4841ccb69ba55bb52334edf48078347fd5627cbefb8",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-identity-access-web/src/test/java/com/tiny/platform/application/controller/user/UserControllerTest.java",
+      "class": "UserControllerTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "bf96db8ce487ea92e3b70d72056a7621ec2dce061f4f94d6d91ecc785f5614aa",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-numbering/tiny-numbering-server/src/test/java/com/tiny/platform/numbering/server/StandaloneNumberingApplicationMySqlIT.java",
+      "class": "StandaloneNumberingApplicationMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "SpringApplication",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "15c734430ce9ff1aabd4565ab34585f7981e6abe46e8933931673af8d30d1cfa"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ResourceOperationLinkageTest.java",
+      "class": "ResourceOperationLinkageTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "662c6653106ee796e3eae61873715e087feecaed449c16966a52515d7cab01ac",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/dict/DictControllerApiEndpointGuardRealControllerIntegrationTest.java",
+      "class": "DictControllerApiEndpointGuardRealControllerIntegrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "0c8594c8d36131bb89c8540b14be62edec45eed04cebec2f523a3cf18379db29",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/dict/PlatformDictControllerApiEndpointGuardRealControllerIntegrationTest.java",
+      "class": "PlatformDictControllerApiEndpointGuardRealControllerIntegrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "e3657156a26bb70495618e395484e47ce65a899e7b4d1a80e6764c6d0cf88463",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/menu/MenuControllerTest.java",
+      "class": "MenuControllerTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "836d7ac111cdf3b287a3ac5279a4989067c93e44b52bff9e9d2d6308e9a9f1f7",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/role/PlatformRoleAssignmentRequestApiEndpointGuardRealControllerIntegrationTest.java",
+      "class": "PlatformRoleAssignmentRequestApiEndpointGuardRealControllerIntegrationTest",
+      "allowed": false,
+      "exclusionEvidence": [
+        "@SpringBootTest"
+      ],
+      "sha256": "fd2b39cc4957a14e27b1574704419849f5a998cf715069d786a4eca428ce2790"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/role/PlatformRoleConstraintRuleControllerRbacIntegrationTest.java",
+      "class": "PlatformRoleConstraintRuleControllerRbacIntegrationTest",
+      "allowed": false,
+      "exclusionEvidence": [
+        "@SpringBootTest"
+      ],
+      "sha256": "c5e690dbf61e737f92f39aea3cec79f745d5e2a3aebf77ac2cc95bacc266b17a"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/role/RoleConstraintRuleControllerRbacIntegrationTest.java",
+      "class": "RoleConstraintRuleControllerRbacIntegrationTest",
+      "allowed": false,
+      "exclusionEvidence": [
+        "@SpringBootTest"
+      ],
+      "sha256": "f58cee534f2cb4285768c83b8ced490a3743886e58540ef331528da18d407c2c"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/application/controller/user/NativeIdentityControllerTest.java",
+      "class": "NativeIdentityControllerTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "933a611c5f5b807a45ebc9e691ccf8bbb196874050e3ed7631184b9dc19a74d4",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/CodeOwnedCarrierHttpBindingOwnershipTest.java",
+      "class": "CodeOwnedCarrierHttpBindingOwnershipTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "f173ace203bc56d4b8c62f2cf5ac814099bd43b7718a15254fc1a35428cf97de",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/OperationContractOwnershipTest.java",
+      "class": "OperationContractOwnershipTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "386f8ca3c218821dd0cb6ac9223352faa3df7cfee660337e4d1a31998186613a",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN",
+      "reviewNote": "2026-11-05: fixture corrected for explicit 497 retirement, retained field capabilities, and nonempty current numbering registry. All effective contract/deadline assertions retained; targeted reactor passed."
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeAvatarActualAuditMySqlIT.java",
+      "class": "NativeAvatarActualAuditMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends NativeAvatarCommandsMySql"
+      ],
+      "sha256": "caf00f2773e760e0d6cde586888d2ee188bc2286f5793ea48a8308fbdf79cdc4"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeAvatarCommandsMySqlIT.java",
+      "class": "NativeAvatarCommandsMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends NativeIdentityCommandsMySql"
+      ],
+      "sha256": "773d91eb92524243b43837f3eb218a672ca9058bcd3db1102d4b68fac657db0e"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeDemoUsageRowsMySqlIT.java",
+      "class": "NativeDemoUsageRowsMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends NativeIdentityCommandsMySql"
+      ],
+      "sha256": "74be89ceef26fc396dab0851784bc6cc2e83d2d0718418791dfdfda48360424b"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeIdentityCommandsMySqlIT.java",
+      "class": "NativeIdentityCommandsMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "1206acb01cea87e624ed2948ab5fec62305f635d62dde4c842f5903c9661ab55"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeRiskStepUpGovernedMySqlIT.java",
+      "class": "NativeRiskStepUpGovernedMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [],
+      "sha256": "209085dbe5ad55be47ee0b318dcdaacca6ed1d7562e45df743a259d2a43930e6"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeStructuralNavigationMySqlIT.java",
+      "class": "NativeStructuralNavigationMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends PlatformApprovalPbacExecutionMySql"
+      ],
+      "sha256": "85da7b431ec5aff747bd79771eebd31891b4070d892ea7aeeed638a10f97a140"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeTotpCommandsMySqlIT.java",
+      "class": "NativeTotpCommandsMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [],
+      "sha256": "f25e0355ceab976ab46239a6c309b3fbd2c8999cce1af709e9acb4fc86f6e55b"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeWorkflowCancellationMySqlIT.java",
+      "class": "NativeWorkflowCancellationMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends NativeWorkflowPlatformAdmissionMySql"
+      ],
+      "sha256": "aab5c0332767a13034d455f667eb4acaa277a023cd3fa0edccd72cb70d18b0b8"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeWorkflowPlatformAdmissionMySqlIT.java",
+      "class": "NativeWorkflowPlatformAdmissionMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "c49239711eab25740b991903c2aac447249d48db16f10d424475aa2d46cef7f9"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PbacOwnedPerformanceMySqlIT.java",
+      "class": "PbacOwnedPerformanceMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "Files.write",
+        "System.getenv",
+        "extends NativeWorkflowPlatformAdmissionMySql"
+      ],
+      "sha256": "f13179c097b3ced811f46cfff4aaba5254f739527eca92a8f0cb5a5708c389ec"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PbacReadinessMySqlIT.java",
+      "class": "PbacReadinessMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "DriverManager"
+      ],
+      "sha256": "f87bca75ef539816bdbe27ad4416320b0d1486883564d9ec4f3cc0fb07885396"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+      "class": "PlatformApprovalPbacExecutionMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "7447be5f51fd4e51828a952a92db4fda902091d1f936281d0663434caf02820b"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformRoleApprovalPolicyTest.java",
+      "class": "PlatformRoleApprovalPolicyTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "692ce73e798b4472eb0d796b660327af16e6cfb8c2d16114ff9c17d85326ceaa",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PolicyPublicationPbacMySqlIT.java",
+      "class": "PolicyPublicationPbacMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "DROP DATABASE",
+        "System.getenv"
+      ],
+      "sha256": "4e90d4613a1ad60dc42f90fee06e752844e58e819a5345bfd3e33a56b5e4f573"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/ReadOnlyBindingContractInitializationTest.java",
+      "class": "ReadOnlyBindingContractInitializationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "fbf41e7d9d53c7a8b72d99ebb30bdb8c3bd50981f40424314550e1cbce2583d1",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/SchedulingCoverNativeMySqlIT.java",
+      "class": "SchedulingCoverNativeMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends SchedulingDelegatedGraphMySql"
+      ],
+      "sha256": "5390d25d32e87076d79ea80ec1128c4d5847a8698f28c0f0e6486b7e3ef7a476"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/SchedulingDelegatedGraphMySqlIT.java",
+      "class": "SchedulingDelegatedGraphMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "d019337215b74ac5f830b4626d36d924ae9099586128329e26d74c329daa0543"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/TenantBaselineSelectionMySqlIT.java",
+      "class": "TenantBaselineSelectionMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends WorkflowNativeDomainEngineEndMySql"
+      ],
+      "sha256": "83fc217594e6489f05d5410ef6867b6c21ad9087c49dcbf2d1adec3d94836b7f"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/TenantNativeBaselineDiffMySqlIT.java",
+      "class": "TenantNativeBaselineDiffMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends WorkflowTenantOnboardingEngineEndMySql"
+      ],
+      "sha256": "5cb10c4d87a422fc17a9e3674d84109ac766e57a2895d48914cc10bcc3c2eb8a"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/TenantUserDetailPbacMySqlIT.java",
+      "class": "TenantUserDetailPbacMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "0addf8d38bb9d576476eab4f87436438a5580c86ceab8d48853e1a9bed408353"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowDomainCommandIdentityMySqlIT.java",
+      "class": "WorkflowDomainCommandIdentityMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends WorkflowNativeDomainEngineEndMySql"
+      ],
+      "sha256": "2e0adee72302edc82bb2f6000e402628004789ad6825c4a7cc24c3a1074618b0"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowNativeAccessMySqlIT.java",
+      "class": "WorkflowNativeAccessMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends WorkflowAccessDefinitionRevisionMySql"
+      ],
+      "sha256": "e73d95bdbe8bb4ed578707de674cc60d2b7d71712191f1b3ebb4a05a2ffd7c6e"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowNativeDomainEngineEndMySqlIT.java",
+      "class": "WorkflowNativeDomainEngineEndMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends NativeWorkflowPlatformAdmissionMySql"
+      ],
+      "sha256": "7ccea96b63c3e89b5bd4e97023ebf3f73b9475946bc755a76e81c7a3fb612774"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowSixFamilyEngineEndMySqlIT.java",
+      "class": "WorkflowSixFamilyEngineEndMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [],
+      "sha256": "cec4aa0cada1d5afc039ad9bfd2a92961dfe075e97eb2ed29fa1b28b36a7eb15"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTaskClaimPbacMySqlIT.java",
+      "class": "WorkflowTaskClaimPbacMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "CREATE DATABASE",
+        "DROP DATABASE",
+        "DriverManager",
+        "System.getenv",
+        "jdbc:mysql"
+      ],
+      "sha256": "18e2b7c7da5790900ddb776272f731e8318881f402407f1fb8c25e5c62077a2c"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTenantOnboardingActualAuditMySqlIT.java",
+      "class": "WorkflowTenantOnboardingActualAuditMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends WorkflowTenantOnboardingEngineEndMySql"
+      ],
+      "sha256": "710cd802bc6869295ba9bc7a02aded02d7d9745401177be38569858937fcb4ef"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTenantOnboardingEngineEndMySqlIT.java",
+      "class": "WorkflowTenantOnboardingEngineEndMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends WorkflowPreparedStartMySql"
+      ],
+      "sha256": "9777f4452e5a66430c5c7ee929609e5e843505a1606db54ff0ddd33f2f2443d0"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/core/oauth/security/ApiEndpointControllerMappingDriftIT.java",
+      "class": "ApiEndpointControllerMappingDriftIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        ".env.",
+        "@SpringBootTest",
+        "Files.write"
+      ],
+      "sha256": "4f498370a79c00d7b9438d721debd993ba5e34364b049c9ba0b26118fc538a9b"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/core/oauth/tenant/TenantContextFilterTest.java",
+      "class": "TenantContextFilterTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "b2bf5abc65271727af329d9bac79f8ea053889f46814889e9c027e6ee306bf3f",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoGenerationMySqlIT.java",
+      "class": "NativeDemoGenerationMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [],
+      "sha256": "afd932b4d76c963600b8265f69a39ebcbb323749950d3d2adbddd06defab8e96"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/NativeExport407MySqlRehearsalIT.java",
+      "class": "NativeExport407MySqlRehearsalIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "Files.delete"
+      ],
+      "sha256": "ae8974e1b5fbd7bc348fdd2b7a4e6f9de20471bb2b5bc55a4249649a5656245c"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/NativeExportActualAuditMySqlIT.java",
+      "class": "NativeExportActualAuditMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "Files.delete",
+        "extends NativeExport407MySql"
+      ],
+      "sha256": "d90ad78d2fa84ff74db1ac0ee9d770c461d793a5288c564f034fd1b5c6c084de"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/NativeExportPlatformOwnerSqlMySqlIT.java",
+      "class": "NativeExportPlatformOwnerSqlMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "extends NativeExport407MySql"
+      ],
+      "sha256": "74e789cc4e9d881d7ecf83b92a549287d0a6ccfbdcb34940152fe65da4cc7ba5"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/NativeExportTenantMemberBoundaryMySqlIT.java",
+      "class": "NativeExportTenantMemberBoundaryMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [],
+      "sha256": "b75efc0dee5d8bc11e3eb5335155805ca4b5f05a2f64eaafb4d50c6b8c1231eb"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/scheduling/pbac/SchedulingChainGraphStoreMySqlIT.java",
+      "class": "SchedulingChainGraphStoreMySqlIT",
+      "allowed": false,
+      "exclusionEvidence": [
+        "@EnabledIfEnvironmentVariable",
+        "jdbc:mysql"
+      ],
+      "sha256": "408a4de05b7934c5b2fb078525eed94f011ec01a713bf19cfc120f4a80809174"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/workflow/service/ProcessModelTemplateRuntimeIntegrationTest.java",
+      "class": "ProcessModelTemplateRuntimeIntegrationTest",
+      "allowed": false,
+      "exclusionEvidence": [
+        "Embedded workflow engine/database lifecycle excluded conservatively"
+      ],
+      "sha256": "44cf901463ac1076c5618a049dc61b2bf8a7ad90ce8bcbfb61479f217328eb41"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/workflow/service/WorkflowBusinessRequestServiceTest.java",
+      "class": "WorkflowBusinessRequestServiceTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "64a0497e6c60ccd8347091e0757972f1e24f1b31c742ec1d2c70761605d7f58b",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-boot/src/test/java/com/tiny/platform/numbering/pbac/NumberingRulePolicyDeadlineTest.java",
+      "class": "NumberingRulePolicyDeadlineTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "8fedbfd7028435870923028377bba022f76b5b314d35718842b1a1c13cdf0813",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN",
+      "reviewNote": "2026-11-05: fixture corrected for explicit 497 retirement, retained field capabilities, and nonempty current numbering registry. All effective contract/deadline assertions retained; targeted reactor passed."
+    },
+    {
+      "file": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/FieldAuthorizationMigrationTest.java",
+      "class": "FieldAuthorizationMigrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "b5293c93e78e39b3f099136161376dc67a6f1d8de333778d95d383a6f8bc35b1",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/FrozenOperationConfigurationTest.java",
+      "class": "FrozenOperationConfigurationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6505e1449113a351ed82fba1e1af1b95a6d2b39c30266a06f942604b364447cb",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/LegacyTotpVerificationMigrationTest.java",
+      "class": "LegacyTotpVerificationMigrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "27f9e805db56bacc21076bdd1df7e91fd0ef2e9063a9652fb0fb6db591f638ec",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/PlatformGovernanceReviewerMigrationTest.java",
+      "class": "PlatformGovernanceReviewerMigrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "fe2b99311a99547279fc986aca2444d7822e1c6fa393116a039a97fa36bc4edb",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/RetireTenantCredentialOperationsMigrationTest.java",
+      "class": "RetireTenantCredentialOperationsMigrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "0da0dc225b44d6ccd358792b7c34d7ea67f9ba7b4a4122853c35e89fea6b227f",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/RoleBasedPresentationPolicyMigrationTest.java",
+      "class": "RoleBasedPresentationPolicyMigrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "b1f4d5294f27f2439dc37972030734590402fbf3224e04a50ebf283975ed6ed1",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/SourceAuthorizationMigrationTest.java",
+      "class": "SourceAuthorizationMigrationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "64fc5999b4e9aaefb4fb20e4c6b7d75486569ac26733f5edefb9db6644067990",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/delegation/SchedulingDelegatedExecutionTest.java",
+      "class": "SchedulingDelegatedExecutionTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "88d343aea2bc9b1a7622b3ee67964600cef4b511f46169895f43c7b136be7bf0",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/pbac/SchedulingChainGraphAuthorizationTest.java",
+      "class": "SchedulingChainGraphAuthorizationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "91e299a0f93a8a4547ea690182b55e4bfcc515e658900bfee7e012f7d6a79e5c",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/pbac/SchedulingChainGraphChangesTest.java",
+      "class": "SchedulingChainGraphChangesTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "907ce490913062113f1562de1aaaf6552db1e4ba06e00130f53b63dccd8aa3b5",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/pbac/SchedulingChainVersionTransitionTest.java",
+      "class": "SchedulingChainVersionTransitionTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "870fea70bf861ef68c0d5fc1724023f060c0257e16863ac9fb42fa9b359c8dc8",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/pbac/SchedulingQueryPolicyDeadlineTest.java",
+      "class": "SchedulingQueryPolicyDeadlineTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "cce4be1fa91f56e9ffe56db1ccf9dcb19751ceb0cf79adfce5fe6a70ba8a81f3",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-tenant-management-spring/src/test/java/com/tiny/platform/tenantmanagement/infrastructure/spring/pbac/TenantBaselineTemplateValidatorTest.java",
+      "class": "TenantBaselineTemplateValidatorTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "bcd954baaf675822615f19b5cadbd859641611a32fc4f289a3ba061927771e55",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-tenant-management-web/src/test/java/com/tiny/platform/tenantmanagement/adapter/web/TenantControllerApiEndpointGuardRealControllerIntegrationTest.java",
+      "class": "TenantControllerApiEndpointGuardRealControllerIntegrationTest",
+      "allowed": false,
+      "exclusionEvidence": [
+        "@SpringBootTest"
+      ],
+      "sha256": "1d32fe13768b24621d17c85954ef1512cc5bc92d06ec35865e56eaf20c787672"
+    },
+    {
+      "file": "tiny-tenant-management-web/src/test/java/com/tiny/platform/tenantmanagement/adapter/web/TenantControllerRbacIntegrationTest.java",
+      "class": "TenantControllerRbacIntegrationTest",
+      "allowed": false,
+      "exclusionEvidence": [
+        "@SpringBootTest"
+      ],
+      "sha256": "8418db50113148a46170e748171168126a07b69e686bfc12d6cb1fe8166f2c3f"
+    },
+    {
+      "file": "tiny-workflow/tiny-workflow-spring-boot-starter/src/test/java/com/tiny/platform/workflow/starter/WorkflowAutoConfigurationTest.java",
+      "class": "WorkflowAutoConfigurationTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "6b239741681ab6d2d59818fd64e533b844d35aa4bb4d7e8cf5613e394434f626",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    },
+    {
+      "file": "tiny-workflow/tiny-workflow-web/src/test/java/com/tiny/platform/application/oauth/workflow/ProcessControllerTest.java",
+      "class": "ProcessControllerTest",
+      "allowed": true,
+      "exclusionEvidence": [],
+      "sha256": "731d3bc27b7a4f4d694f23de822da200ffb39364fabe624daa28c5e001a1bec2",
+      "sourceBasis": "Pure model/codec assertions, Mockito dependencies or standalone MockMvc; no DB/container/network/process lifecycle found in reviewed source",
+      "verificationLevel": "SOURCE_REVIEW_ONLY_NOT_RUN"
+    }
+  ],
+  "command": [
+    "mvn",
+    "-o",
+    "-pl",
+    "tiny-platform-boot",
+    "-am",
+    "-Dtest=ApiDependenciesTest,AuthenticationAuditReadHttpBindingTest,AuthorizationAuditRetentionHttpBindingTest,CarrierTransactionFreshnessTest,CodeOwnedCarrierHttpBindingOwnershipTest,DelegationOperationReceiptTest,DictControllerApiEndpointGuardRealControllerIntegrationTest,EmptyRoleCreationTest,FieldAuthorizationMigrationTest,FrozenOperationConfigurationTest,GrantAdministrationPolicyTest,GrantAuthorityLimitsCodecTest,GrantAuthorityLimitsGuardTest,GrantConditionRangeEnforcementTest,GrantConditionSourceActivationTest,HttpAuthorizationTest,InstalledExecutionContractLookupTest,JdbcOperationVerificationStoreTest,JdbcPlatformRoleCatalogExecutorTest,JdbcSourceAuthorizationStoreTest,JwtTokenCustomizerTest,LegacyTotpVerificationMigrationTest,MenuControllerTest,MenuHttpBindingTest,MenuTransactionFreshnessTest,NativeAvatarPreviewEvidenceTest,NativeDemoSourceRejectionTest,NativeDemoUsageAuthorityVerificationTest,NativeGlobalIdentityFactsTest,NativeHttpPathContractTest,NativeIdentityControllerTest,NativeIdentityDeletionHttpTest,NativeIdentityEditPresentationTest,NativeIdentityPasswordResetHttpTest,NativeIdentityVerificationBindingTest,NativeOperationVerificationTest,NativeTotpConfiguredVerificationTest,NavigationAuthenticationPolicyTest,NumberingRulePolicyDeadlineTest,OperationContractOwnershipTest,OperationVerificationAliasAuthorizationTest,OperationVerificationExecutionTest,OperationVerificationProtocolTest,ParentMenuExplicitDenyTest,PlatformDictControllerApiEndpointGuardRealControllerIntegrationTest,PlatformDictionaryOverrideReadAuthorizationTest,PlatformDictionaryReadAuthorizationTest,PlatformGovernanceBindingContractTest,PlatformGovernanceReviewerMigrationTest,PlatformRoleApprovalPolicyTest,PlatformRoleAssignmentEffectsTest,PlatformRoleAssignmentRequestServiceImplTest,PlatformUserBatchDeleteExecutionTest,PolicyApprovalAuthorizationOrderTest,PolicyFactDependenciesTest,PolicyPublicationHttpBindingTest,PolicyPublicationTest,PolicyReleaseCodecTest,ProcessControllerTest,ReadOnlyBindingContractInitializationTest,ResourceAttributeBoundaryRegressionTest,ResourceAttributeExecutionBoundaryTest,ResourceIdentifierTest,ResourceOperationLinkageTest,ResourceTransactionPolicyDeadlineTest,RetireTenantCredentialOperationsMigrationTest,RoleApprovalRegistryTest,RoleAssignmentEffectsExceptionHandlerTest,RoleBasedPresentationPolicyMigrationTest,RoleMemberHttpBindingTest,RoleNavigationGrantHttpBindingTest,RoleReadHttpBindingTest,SchedulingChainGraphAuthorizationTest,SchedulingChainGraphChangesTest,SchedulingChainVersionTransitionTest,SchedulingDelegatedExecutionTest,SchedulingQueryPolicyDeadlineTest,SelfLoginHistoryBaselineTest,SourceAuthorizationCodecTest,SourceAuthorizationMigrationEquivalenceTest,SourceAuthorizationMigrationTest,SourceAuthorizationTest,SourceAuthorizationWritesTest,TenantBaselineTemplateValidatorTest,TenantContextFilterTest,TenantDictionaryReadAuthorizationTest,TenantRoleAssignmentEffectsTest,TenantRoleAssignmentQueryTest,TenantRoleRevocationApprovalTest,UiActionDependencyStepUpTest,UserControllerTest,UserRoleHttpBindingTest,WorkflowAndTenantUserBindingContractTest,WorkflowAutoConfigurationTest,WorkflowBusinessRequestServiceTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-DforkCount=1",
+    "test"
+  ]
+}

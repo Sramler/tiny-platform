@@ -1,0 +1,30 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "489-fixed-navigation-prerequisites",
+        "author": "tiny-platform",
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": true,
+              "sql": "ALTER TABLE menu_permission_requirement ADD COLUMN fixed_grant_condition MEDIUMTEXT NULL;\nUPDATE menu_permission_requirement r JOIN menu m ON m.id=r.menu_id AND m.tenant_id <=> r.tenant_id\nJOIN permission p ON p.id=r.permission_id AND p.tenant_id <=> r.tenant_id\nSET r.fixed_grant_condition='{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"dataset\"}}',r.updated_at=NOW()\nWHERE m.path='/export/testData' AND r.negated=FALSE\nAND p.permission_code IN('platform:demo:usage:list','tenant:demo:usage:list');\nUPDATE menu m SET requirements_revision=requirements_revision+1,updated_at=NOW()\nWHERE m.path='/export/testData' AND EXISTS(SELECT 1 FROM menu_permission_requirement r WHERE r.menu_id=m.id AND r.fixed_grant_condition IS NOT NULL);\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='FIXED_NAVIGATION_PREREQUISITES_489',updated_at=NOW()\nWHERE version_domain='MENU_CONFIG';\n"
+            }
+          }
+        ],
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM menu m WHERE m.path='/export/testData' AND EXISTS(SELECT 1 FROM menu_permission_requirement r JOIN permission p ON p.id=r.permission_id WHERE r.menu_id=m.id AND p.permission_code IN('platform:demo:usage:list','tenant:demo:usage:list')) AND (SELECT COUNT(DISTINCT r.requirement_group) FROM menu_permission_requirement r WHERE r.menu_id=m.id)<>1"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

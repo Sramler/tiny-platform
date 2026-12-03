@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 322-pbac-authorization-audit-retention
+      author: codex
+      comment: Scope-isolated authorization audit retention boundary; no grants copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'audit:authorization:purge','授权审计清理','audit','purge','BUTTON',
+                'PBAC current scope audit retention',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id
+                AND p.permission_code='audit:authorization:purge');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),
+                'authorization-audit-purge','授权审计清理','/sys/audit/authorization/purge','DELETE',
+                p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='audit:authorization:purge'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND e.uri='/sys/audit/authorization/purge' AND e.method='DELETE');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='audit:authorization:purge'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri='/sys/audit/authorization/purge' AND e.method='DELETE';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/sys/audit/authorization/purge' AND e.method='DELETE';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='audit:authorization:purge'
+              WHERE e.uri='/sys/audit/authorization/purge' AND e.method='DELETE';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='PBAC cutover rollback requires the matching backup and application artifact; legacy authorization must not be restored implicitly'

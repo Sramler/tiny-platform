@@ -1,0 +1,32 @@
+{
+  "formalGrantVerified": true,
+  "actor": "1481",
+  "testCode": "RV20261031DEMOAUTH",
+  "testObjectId": "2",
+  "createPrepareAndCommit": [
+    200,
+    200
+  ],
+  "updatePrepareAndCommit": [
+    200,
+    200
+  ],
+  "savedRevision": "2",
+  "deletePrepareAndCommit": [
+    200,
+    200
+  ],
+  "deleteResultRevision": "3",
+  "finalListCount": 0,
+  "outsideCodeAndUnassignedOperationsDenied": true,
+  "replayDidNotIncrementRevision": true,
+  "postDeleteDetailRefusalFinalCodeVerified": true,
+  "finalObservedAt": "2026-10-31T08:03:33.799Z",
+  "finalDeletedDetailStatus": 403,
+  "finalDeletedDetailCode": 40301,
+  "finalPolicyEpoch": "15",
+  "finalNavigationRevision": "25",
+  "finalTraceId": "c674ff835223bbddb798fb1183cc9516",
+  "finalRequestId": "6bad2b72ef634bb7afed163d8e97e8e9",
+  "acceptanceComplete": true
+}

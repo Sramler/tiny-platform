@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 255-merge-scheduling-task-execution-definition
+      author: codex
+      comment: Task owns executor and parameter schema; retain type_id only for legacy clients and history
+      changes:
+        - addColumn:
+            tableName: scheduling_task
+            columns:
+              - column:
+                  name: executor
+                  type: varchar(255)
+              - column:
+                  name: param_schema
+                  type: json
+        - dropNotNullConstraint:
+            tableName: scheduling_task
+            columnName: type_id
+            columnDataType: bigint
+        - sql:
+            dbms: mysql
+            sql: |
+              UPDATE scheduling_task t
+              JOIN scheduling_task_type tt ON tt.id = t.type_id AND tt.tenant_id <=> t.tenant_id
+              SET t.executor = tt.executor,
+                  t.param_schema = tt.param_schema,
+                  t.timeout_sec = COALESCE(t.timeout_sec, tt.default_timeout_sec),
+                  t.max_retry = COALESCE(t.max_retry, tt.default_max_retry, 0),
+                  t.enabled = t.enabled AND tt.enabled;
+  - changeSet:
+      id: 255-retire-task-type-menu-and-invalidate-runtime
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE menu SET enabled = 0, updated_at = NOW()
+              WHERE path IN ('/scheduling/task-type', '/platform/scheduling/task-type')
+                 OR component IN ('/views/scheduling/TaskType.vue', 'scheduling/TaskType.vue');
+
+              INSERT INTO runtime_version_signal
+                (version_domain, tenant_id, scope_type, scope_id, version_value, version_seq,
+                 reason, created_at, created_by, updated_at, updated_by)
+              SELECT DISTINCT 'MENU_CONFIG', tenant_id,
+                     CASE WHEN tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     tenant_id, UUID(), 1, 'merge-scheduling-task-management', NOW(), NULL, NOW(), NULL
+              FROM menu
+              WHERE path IN ('/scheduling/task-type', '/platform/scheduling/task-type')
+                 OR component IN ('/views/scheduling/TaskType.vue', 'scheduling/TaskType.vue')
+              ON DUPLICATE KEY UPDATE version_value = UUID(), version_seq = version_seq + 1,
+                 reason = 'merge-scheduling-task-management', updated_at = NOW();

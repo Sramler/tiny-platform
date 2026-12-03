@@ -1,0 +1,188 @@
+[
+  {
+    "label": "create-directory",
+    "method": "POST",
+    "path": "/sys/menus",
+    "status": 200
+  },
+  {
+    "label": "edit-directory",
+    "method": "PUT",
+    "path": "/sys/menus/4544",
+    "status": 403
+  },
+  {
+    "label": "readback-directory",
+    "method": "GET",
+    "path": "/sys/menus/tree/all",
+    "status": 200
+  },
+  {
+    "label": "duplicate-directory",
+    "method": "POST",
+    "path": "/sys/menus",
+    "status": 409
+  },
+  {
+    "label": "create-page",
+    "method": "POST",
+    "path": "/sys/menus",
+    "status": 200
+  },
+  {
+    "label": "create-tab",
+    "method": "POST",
+    "path": "/sys/ui-actions",
+    "status": 200
+  },
+  {
+    "label": "create-ui_action",
+    "method": "POST",
+    "path": "/sys/ui-actions",
+    "status": 200
+  },
+  {
+    "label": "edit-menu",
+    "method": "PUT",
+    "path": "/sys/menus/4545",
+    "status": 403
+  },
+  {
+    "label": "readback-menu",
+    "method": "GET",
+    "path": "/sys/menus/tree/all",
+    "status": 200
+  },
+  {
+    "label": "duplicate-menu",
+    "method": "POST",
+    "path": "/sys/menus",
+    "status": 409
+  },
+  {
+    "label": "edit-tab",
+    "method": "PUT",
+    "path": "/sys/ui-actions/9860",
+    "status": 204
+  },
+  {
+    "label": "readback-tab",
+    "method": "GET",
+    "path": "/sys/ui-actions/9860",
+    "status": 403
+  },
+  {
+    "label": "duplicate-tab",
+    "method": "POST",
+    "path": "/sys/ui-actions",
+    "status": 409
+  },
+  {
+    "label": "edit-ui_action",
+    "method": "PUT",
+    "path": "/sys/ui-actions/9861",
+    "status": 204
+  },
+  {
+    "label": "readback-ui_action",
+    "method": "GET",
+    "path": "/sys/ui-actions/9861",
+    "status": 403
+  },
+  {
+    "label": "duplicate-ui_action",
+    "method": "POST",
+    "path": "/sys/ui-actions",
+    "status": 409
+  },
+  {
+    "label": "duplicate-api-template",
+    "method": "POST",
+    "path": "/sys/api-endpoints",
+    "status": 409
+  },
+  {
+    "label": "unregistered-api-rejected",
+    "method": "POST",
+    "path": "/sys/api-endpoints",
+    "status": 403
+  },
+  {
+    "label": "list-readback-tab",
+    "method": "GET",
+    "path": "/sys/ui-actions?name=verify-resource-20261025-1455-tab",
+    "status": 200
+  },
+  {
+    "label": "edit-conflict-tab",
+    "method": "PUT",
+    "path": "/sys/ui-actions/9860",
+    "status": 204
+  },
+  {
+    "label": "post-conflict-readback-tab",
+    "method": "GET",
+    "path": "/sys/ui-actions?name=verify-resource-20261025-1455-tab",
+    "status": 200
+  },
+  {
+    "label": "restore-test-tab-name",
+    "method": "PUT",
+    "path": "/sys/ui-actions/9860",
+    "status": 204
+  },
+  {
+    "label": "list-readback-tab",
+    "method": "GET",
+    "path": "/sys/ui-actions?name=verify-resource-20261025-1455-tab",
+    "status": 500
+  },
+  {
+    "label": "cleanup-ui_action",
+    "method": "DELETE",
+    "path": "/sys/ui-actions/9861",
+    "status": 401
+  },
+  {
+    "label": "cleanup-tab",
+    "method": "DELETE",
+    "path": "/sys/ui-actions/9860",
+    "status": 401
+  },
+  {
+    "label": "cleanup-menu",
+    "method": "DELETE",
+    "path": "/sys/menus/4545",
+    "status": 401
+  },
+  {
+    "label": "cleanup-menu",
+    "method": "DELETE",
+    "path": "/sys/menus/4544",
+    "status": 401
+  },
+  {
+    "label": "cleanup-ui_action",
+    "method": "DELETE",
+    "path": "/sys/ui-actions/9861",
+    "status": 204
+  },
+  {
+    "label": "cleanup-tab",
+    "method": "DELETE",
+    "path": "/sys/ui-actions/9860",
+    "status": 204
+  },
+  {
+    "label": "cleanup-menu",
+    "method": "DELETE",
+    "path": "/sys/menus/4545",
+    "status": 204
+  },
+  {
+    "label": "cleanup-menu",
+    "method": "DELETE",
+    "path": "/sys/menus/4544",
+    "status": 204
+  }
+]

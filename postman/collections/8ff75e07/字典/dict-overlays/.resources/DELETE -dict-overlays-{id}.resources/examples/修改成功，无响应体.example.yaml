@@ -1,0 +1,16 @@
+$kind: http-example
+id: 1520f4ef-8fc7-5a07-8fb8-38cd7d2929aa
+request:
+  url: "{{baseUrl}}/dict/overlays/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 317-pbac-role-permission-delta
+      author: codex
+      comment: Explicit permission deltas and independent delegation actions; no grants copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.method='POST' AND e.uri='/sys/roles/{id}/permissions';
+              DELETE FROM api_endpoint WHERE method='POST' AND uri='/sys/roles/{id}/permissions';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT x.code,x.name,'access',x.action,'BUTTON','PBAC explicit permission delegation',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t CROSS JOIN (
+                SELECT 'access:role:permissions:change' code,'变更角色权限' name,'change' action
+                UNION ALL SELECT 'access:permission:grant','授予权限','grant'
+                UNION ALL SELECT 'access:permission:revoke','回收权限','revoke') x
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code=x.code);
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'managed-role-permission-delta','变更角色权限','/sys/roles/{id}/permissions','PATCH',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='access:role:permissions:change'
+              AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/roles/{id}/permissions' AND e.method='PATCH');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='access:role:permissions:change'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri='/sys/roles/{id}/permissions' AND e.method='PATCH';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/sys/roles/{id}/permissions' AND e.method='PATCH';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.uri='/sys/roles/{id}/permissions' AND e.method='PATCH';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching backup and PBAC artifact; no implicit legacy authority restoration'

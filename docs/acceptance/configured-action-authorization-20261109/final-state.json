@@ -1,0 +1,10 @@
+{
+  "policyEpoch": 17,
+  "operationConfigurationRevision": 5,
+  "allNineProtectedGroupsUnchanged": true,
+  "api11DefinitionRestored": true,
+  "ui9752AssociationContentUnchanged": true,
+  "ui9752DependencyRevision": "5",
+  "unsubmittedDraftDiscarded": true,
+  "noTestAccountOrRoleCreated": true
+}

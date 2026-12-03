@@ -1,0 +1,8 @@
+[   72652ms] [LOG] 发送请求: /dict/types get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[   73059ms] [LOG] 收到响应: /dict/types 200 {requestId: cfda98d0f566464b8f9a8b299bc974cc, traceId: 8e970b9cb45ca1eb71b9ccea73e3a197} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  169398ms] [LOG] 发送请求: /dict/types/current get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  169399ms] [LOG] 发送请求: /dict/items get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  169624ms] [LOG] 收到响应: /dict/types/current 200 {requestId: 96e684cefe5e417785376ffaa63d7e61, traceId: 0d7d947e2fb2afaf7032004b58a94e84} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  169635ms] [LOG] 收到响应: /dict/items 200 {requestId: dc7e6a937efa45eebaa7389357ccbe46, traceId: 59ba161af4b3c43168f8677cee7d64cd} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  226030ms] [LOG] 发送请求: /dict/types get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  226354ms] [LOG] 收到响应: /dict/types 200 {requestId: b2c0c980662440b59287e7d13d4de54d, traceId: 6095d8aa4927546c44e92594cbd466cf} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174

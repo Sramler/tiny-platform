@@ -1,0 +1,87 @@
+{
+  "receipts": [
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "2",
+      "scope_owner_id": "1",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 2, \"path\": \"/system\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": 1, \"resource_level\": \"TENANT\", \"required_permission_id\": 2}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 2}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 2, \"menu_id\": 2, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 2, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "3",
+      "scope_owner_id": "1",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 3, \"path\": \"/profile\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": 1, \"resource_level\": \"TENANT\", \"required_permission_id\": 3}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 3}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 3, \"menu_id\": 3, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 3, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "4",
+      "scope_owner_id": "1",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 4, \"path\": \"/exception\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": 1, \"resource_level\": \"TENANT\", \"required_permission_id\": 4}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 4}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 4, \"menu_id\": 4, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 4, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "17",
+      "scope_owner_id": "1",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 17, \"path\": \"/monitor\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": 1, \"resource_level\": \"TENANT\", \"required_permission_id\": 14}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 14}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 14, \"menu_id\": 17, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 14, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "20",
+      "scope_owner_id": "1",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 20, \"path\": \"/process\", \"type\": 0, \"enabled\": 1, \"parent_id\": 17, \"tenant_id\": 1, \"resource_level\": \"TENANT\", \"required_permission_id\": 375}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 375}], [{\"negated\": false, \"permissionId\": 376}], [{\"negated\": false, \"permissionId\": 377}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 219, \"menu_id\": 20, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 377, \"requirement_group\": 2}, {\"id\": 220, \"menu_id\": 20, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 376, \"requirement_group\": 1}, {\"id\": 221, \"menu_id\": 20, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 375, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "25",
+      "scope_owner_id": "1",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 25, \"path\": \"/scheduling\", \"type\": 0, \"enabled\": 1, \"parent_id\": 17, \"tenant_id\": 1, \"resource_level\": \"TENANT\", \"required_permission_id\": 1856}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 1856}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 4979, \"menu_id\": 25, \"negated\": 0, \"tenant_id\": 1, \"sort_order\": 1, \"permission_id\": 1856, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "312",
+      "scope_owner_id": "0",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 312, \"path\": \"/system\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": null, \"resource_level\": \"PLATFORM\", \"required_permission_id\": 191}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 191}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 1449, \"menu_id\": 312, \"negated\": 0, \"tenant_id\": null, \"sort_order\": 1, \"permission_id\": 191, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "317",
+      "scope_owner_id": "0",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 317, \"path\": \"/profile\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": null, \"resource_level\": \"PLATFORM\", \"required_permission_id\": 79}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 79}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 57, \"menu_id\": 317, \"negated\": 0, \"tenant_id\": null, \"sort_order\": 1, \"permission_id\": 79, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "321",
+      "scope_owner_id": "0",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 321, \"path\": \"/exception\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": null, \"resource_level\": \"PLATFORM\", \"required_permission_id\": 83}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 83}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 61, \"menu_id\": 321, \"negated\": 0, \"tenant_id\": null, \"sort_order\": 1, \"permission_id\": 83, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "322",
+      "scope_owner_id": "0",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 322, \"path\": \"/monitor\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": null, \"resource_level\": \"PLATFORM\", \"required_permission_id\": 84}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 84}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 62, \"menu_id\": 322, \"negated\": 0, \"tenant_id\": null, \"sort_order\": 1, \"permission_id\": 84, \"requirement_group\": 0}]}"
+    },
+    {
+      "command_id": "a133fd2b-9874-440b-b5a4-b30bde92b959",
+      "carrier_id": "970",
+      "scope_owner_id": "3",
+      "disposition": "STRUCTURAL_DIRECTORY",
+      "original_source_document": "{\"before\": {\"id\": 970, \"path\": \"/scheduling\", \"type\": 0, \"enabled\": 1, \"parent_id\": null, \"tenant_id\": 3, \"resource_level\": \"TENANT\", \"required_permission_id\": 2575}, \"namespace\": \"menu\", \"afterGroups\": [[{\"negated\": false, \"permissionId\": 2575}]], \"disposition\": \"STRUCTURAL_DIRECTORY\", \"afterEnabled\": true, \"originalRequirements\": [{\"id\": 4977, \"menu_id\": 970, \"negated\": 0, \"tenant_id\": 3, \"sort_order\": 1, \"permission_id\": 2575, \"requirement_group\": 0}]}"
+    }
+  ],
+  "identity": [
+    {
+      "db": "tiny_web",
+      "server_uuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+    }
+  ]
+}

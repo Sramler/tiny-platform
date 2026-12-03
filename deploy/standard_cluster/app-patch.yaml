@@ -1,0 +1,36 @@
+# strategic merge patch：仅改变部署模式与调度，不覆盖网关、数据库或 Secret。
+metadata:
+  labels:
+    tiny-platform.io/deployment-mode: standard-cluster
+spec:
+  replicas: 2
+  minReadySeconds: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        tiny-platform.io/deployment-mode: standard-cluster
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values: [tiny-aio, tiny-worker-01]
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          nodeAffinityPolicy: Honor
+          nodeTaintsPolicy: Honor
+          # 按发布版本独立计数，避免旧副本都在 A 时，新版本两个副本都落到 B。
+          matchLabelKeys: [pod-template-hash]
+          labelSelector:
+            matchLabels:
+              app: tiny-platform

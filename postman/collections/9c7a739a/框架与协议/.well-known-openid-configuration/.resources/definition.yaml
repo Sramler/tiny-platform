@@ -1,0 +1,4 @@
+$kind: collection
+id: cb30b5f6-599b-5e13-a218-ad7e5dc80391
+name: .well-known/openid-configuration
+order: 3000

@@ -1,0 +1,21 @@
+package com.tiny.platform.infrastructure.scheduling.controller;
+import com.tiny.platform.infrastructure.scheduling.pbac.*;
+import tools.jackson.databind.JsonNode;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+@RestController
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(prefix="tiny.scheduling",name="enabled",havingValue="true",matchIfMissing=true)
+public final class SchedulingChainVersionCommandController {
+    private final SchedulingChainVersionCommands commands;
+    public SchedulingChainVersionCommandController(SchedulingChainVersionCommands commands){this.commands=commands;}
+    @PostMapping("/sys/scheduling/chains/{chainId}/versions") public ResponseEntity<SchedulingChainVersionCommands.Result> sysCreate(@PathVariable String chainId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(false,"create",chainId,null,command));}
+    @PutMapping("/sys/scheduling/chains/{chainId}/versions/{versionId}") public ResponseEntity<SchedulingChainVersionCommands.Result> sysUpdate(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(false,"update",chainId,versionId,command));}
+    @DeleteMapping("/sys/scheduling/chains/{chainId}/versions/{versionId}") public ResponseEntity<SchedulingChainVersionCommands.Result> sysDelete(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(false,"delete",chainId,versionId,command));}
+    @PostMapping("/sys/scheduling/chains/{chainId}/versions/{versionId}/publish") public ResponseEntity<SchedulingChainVersionCommands.Result> sysPublish(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(false,"publish",chainId,versionId,command));}
+    @PostMapping("/sys/scheduling/chains/{chainId}/versions/{versionId}/archive") public ResponseEntity<SchedulingChainVersionCommands.Result> sysArchive(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(false,"archive",chainId,versionId,command));}
+    @PostMapping("/platform/scheduling/chains/{chainId}/versions") public ResponseEntity<SchedulingChainVersionCommands.Result> platformCreate(@PathVariable String chainId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(true,"create",chainId,null,command));}
+    @PutMapping("/platform/scheduling/chains/{chainId}/versions/{versionId}") public ResponseEntity<SchedulingChainVersionCommands.Result> platformUpdate(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(true,"update",chainId,versionId,command));}
+    @DeleteMapping("/platform/scheduling/chains/{chainId}/versions/{versionId}") public ResponseEntity<SchedulingChainVersionCommands.Result> platformDelete(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(true,"delete",chainId,versionId,command));}
+    @PostMapping("/platform/scheduling/chains/{chainId}/versions/{versionId}/publish") public ResponseEntity<SchedulingChainVersionCommands.Result> platformPublish(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(true,"publish",chainId,versionId,command));}
+    @PostMapping("/platform/scheduling/chains/{chainId}/versions/{versionId}/archive") public ResponseEntity<SchedulingChainVersionCommands.Result> platformArchive(@PathVariable String chainId,@PathVariable String versionId,@RequestBody JsonNode command){return ResponseEntity.ok().header("Cache-Control","no-store").body(commands.execute(true,"archive",chainId,versionId,command));}
+}

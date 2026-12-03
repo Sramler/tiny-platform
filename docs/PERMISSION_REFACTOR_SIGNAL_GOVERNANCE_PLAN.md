@@ -1,5 +1,9 @@
 # Permission Refactor Signal Governance Plan
 
+> 文档治理状态：历史 / 阶段记录（就地归档）；适用分支：`sb4`；校准日期：2026-09-20。
+> 正文中的“当前”“最终”“已完成”“下一步”仅属于原记录窗口，不是最新运行态或新增设计依据；旧操作命令执行前必须重新核验当前版本前置条件。保留原路径供历史引用。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 ## Scope and Baseline
 
 - Goal: close fallback/unknown/disabled signals via data governance only.
@@ -66,12 +70,12 @@ Notes:
 
 ## Executed Data Governance Actions
 
-1. `tiny-oauth-server/scripts/fix-resource-permission-legacy.sql`
+1. `scripts/platform/fix-resource-permission-legacy.sql`
    - trim legacy `resource.permission`
    - convert empty-after-trim to `NULL`
-2. `tiny-oauth-server/scripts/fix-permission-main-data.sql`
+2. `scripts/platform/fix-permission-main-data.sql`
    - backfill missing `permission` master rows from non-empty legacy permissions
-3. `tiny-oauth-server/scripts/fix-role-permission-mapping.sql`（已从仓库删除/DEPRECATED 归档）
+3. `scripts/platform/fix-role-permission-mapping.sql`（已从仓库删除/DEPRECATED 归档）
    - backfill missing `role_permission` mappings from legacy `role_resource`
 4. Detail analysis snapshots
    - before: `test-results/permission-signal-governance-before.txt`
@@ -79,8 +83,8 @@ Notes:
 
 ## Post-governance Verification
 
-- E2E rerun: `tiny-oauth-server/scripts/e2e/run-permission-refactor-e2e.sh` => PASS
-- Dev smoke rerun: `tiny-oauth-server/scripts/run-permission-dev-smoke-10m.sh` => PASS
+- E2E rerun: `scripts/platform/e2e/run-permission-refactor-e2e.sh` => PASS
+- Dev smoke rerun: `scripts/platform/run-permission-dev-smoke-10m.sh` => PASS
 - Signal snapshots:
   - before: `test-results/permission-signal-governance-before.json`
   - after: `test-results/permission-signal-governance-after.json`

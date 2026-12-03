@@ -1,0 +1,25 @@
+$kind: http-request
+id: 6167529a-ff45-5e34-9e95-8911997e762d
+name: GET /sys/numbering/governance/template-diff
+description: |-
+  GET /sys/numbering/governance/template-diff
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  比较当前租户的编号规则与模板。示例展示一条规则一致、无差异的情况。 需要有相关权限的租户会话。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingGovernanceController.java:30`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/governance/template-diff"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.entries).to.be.an('array'); pm.expect(body.conflicts).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-governance-template-diff.resources/examples
+order: 3000

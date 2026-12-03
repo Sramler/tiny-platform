@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 355-numbering-regulatory-authority
+      author: tiny-platform
+      comment: Stable requester and decision identities; historical labels are never inferred as IDs.
+      changes:
+        - addColumn:
+            tableName: numbering_regulatory_ledger
+            columns:
+              - column: {name: posted_by_user_id, type: BIGINT}
+              - column: {name: request_fingerprint, type: CHAR(64)}
+        - addColumn:
+            tableName: numbering_regulatory_governance
+            columns:
+              - column: {name: requested_by_user_id, type: BIGINT}
+              - column: {name: approved_by_user_id, type: BIGINT}
+              - column: {name: request_fingerprint, type: CHAR(64)}
+              - column: {name: decision_fingerprint, type: CHAR(64)}
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching authorized snapshot and PBAC artifact'

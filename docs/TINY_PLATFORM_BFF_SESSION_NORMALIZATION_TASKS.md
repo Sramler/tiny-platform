@@ -141,7 +141,7 @@ Web 浏览器统一采用同源 HttpOnly Session，不直接持有或发送 acce
 
 范围：
 
-- 生产采用 Spring Session Redis/JDBC，或在部署设计中明确单实例限制。
+- 生产采用 Spring Session Redis/JDBC；memory 仅用于 dev/test 单实例，prod 启动禁止。
 - 验证 Session fixation 防护、超时、全局退出和强制失效。
 - 网关配置 HTTPS、HSTS、CSP、`X-Forwarded-*`、登录/MFA 限流与认证响应禁缓存。
 
@@ -163,6 +163,19 @@ tiny:
 - `redis`：Spring Session Data Redis，namespace 默认 `tiny-platform:session`。
 - `prod` 默认 `jdbc`；若显式选择 `memory`，启动策略直接失败。
 - JDBC/Redis 继续使用 `JSESSIONID`，保持 HttpOnly、path、Secure 与 SameSite 契约一致。
+- `TINY_SESSION_TIMEOUT`（默认 `30m`）统一配置容器和 JDBC/Redis repository；共享存储通过 framework customizer 显式应用，不依赖相同默认值碰巧一致。
+
+### BFF-09～BFF-13：后续收口任务编号
+
+以下为唯一编号，修正旧进度区重复占用 BFF-07/08 的情况；原始 BFF-01～08 不改含义。
+
+| 编号 | 范围及验收 |
+| --- | --- |
+| BFF-09 | 测试 Session 语义：扁平 principal、无伪 JWT，active-scope 用例名称一致 |
+| BFF-10 | 后端客户端物理分轨：无 vue-client/浏览器 callback，独立 PKCE 和 client_credentials 门禁 |
+| BFF-11 | confidential client secret：无默认明文、缺失不注册、统一哈希及历史行迁移 |
+| BFF-12 | real-link 身份与环境：readonly 不得跳过、删除旧 Web 模式开关 |
+| BFF-13 | 首屏诊断：CSRF、菜单、安全状态逐端点等待和报错 |
 
 ## 4. 验证矩阵
 
@@ -194,7 +207,7 @@ Vue /login
 
 - [x] Web 默认 Session-only，请求不发送 Bearer。
 - [x] unsafe method 使用 CSRF。
-- [x] `/sys/users/current` 返回 authorities / permissions / roleCodes。
+- [x] `/sys/users/current` 返回 `authorities`（业务权限）、`authenticationMethods`（本次登录使用的认证方式）和 `roles`（角色码）。
 - [x] `/sys/users/current` 作为认证基础设施端点精确绕过普通业务 API 载体过滤。
 - [x] 真实 MySQL 浏览器链路已验证登录、TOTP、Session、current-user 和菜单树。
 - [x] BFF-01 登录/退出端点规范化。
@@ -203,13 +216,44 @@ Vue /login
 - [x] BFF-04 real-link Session 化；global setup 使用 HttpOnly `JSESSIONID` + CSRF 完成派生租户初始化，storageState 不再依赖 OIDC token。
 - [x] BFF-05 去伪 JWT；Session 身份直接使用 `/sys/users/current` 内存快照，不再构造或解析浏览器 token。
 - [x] BFF-06 Web/Bearer 物理分轨；Vue Web 固定为 HttpOnly Session + CSRF，无模式开关、OIDC browser SDK、callback、silent renew 或 Authorization 注入；CLI/移动端/第三方/服务间 Bearer 仅由后端 `/oauth2/**` 支持。
-- [x] BFF-07 测试语义收口；组件单测与 Mock E2E 使用扁平 Session principal，不再通过测试适配器解析伪 JWT；real-link active-scope 文件按 Session 语义命名。
-- [x] BFF-08 后端客户端物理分轨；删除 `vue-client`、Vue callback/silent-renew 动态注册与数据库残留，公共 PKCE 客户端和服务间 client_credentials 客户端由独立门禁验证。
-- [x] BFF-10 服务间 confidential client 不再内置默认明文 secret；无注入时不注册，注入后统一哈希，并迁移清除历史默认客户端行。
-- [x] BFF-11 全量 real-link 禁止静默跳过 readonly RBAC；workflow/环境示例不得再注入已删除的 Vue Session/OIDC 开关。
-- [x] BFF-09 首屏诊断收口；real-link 逐端点验证 CSRF、菜单树和安全状态，避免聚合等待把启动竞态退化为无定位信息的 `Failed to fetch`。
 - [x] BFF-07 API 载体与首页治理（全仓 Controller 映射漂移门禁及 202–214 载体迁移已落地；本地 full-chain、一次性 fresh DB、existing MySQL SpringLiquibase 与真实浏览器回归均全绿；代码提交 `af9c340` 为 12/12，最终交付 HEAD `ee95964` 为 11/11）。
-- [ ] BFF-08 集群和生产安全（memory/jdbc/redis 参数化、prod memory 禁用、JDBC/Redis 单节点真实链路已完成；多节点切换及强制失效联动待验证）。
+- [ ] BFF-08 集群和生产安全：实现与本地验收进展见 §5.1，生产部署验收未完成，不用代码绿灯替代。
+- [x] BFF-09 测试语义收口；组件单测与 Mock E2E 使用扁平 Session principal，不再通过测试适配器解析伪 JWT；real-link active-scope 文件按 Session 语义命名。
+- [x] BFF-10 后端客户端物理分轨；删除 `vue-client`、Vue callback/silent-renew 动态注册与数据库残留，公共 PKCE 客户端和服务间 client_credentials 客户端由独立门禁验证。
+- [x] BFF-11 服务间 confidential client 不再内置默认明文 secret；无注入时不注册，注入后统一哈希，并迁移清除历史默认客户端行。
+- [x] BFF-12 全量 real-link 禁止静默跳过 readonly RBAC；workflow/环境示例不得再注入已删除的 Vue Session/OIDC 开关。
+- [x] BFF-13 首屏诊断收口；real-link 逐端点验证 CSRF、菜单树和安全状态，避免聚合等待把启动竞态退化为无定位信息的 `Failed to fetch`。
+
+### 5.1 BFF-08 分层验收（2026-08-26）
+
+交付入口：[生产网关与验收说明](../deploy/bff/README.md)。本节为当前态，§6 的单节点记录是历史证据。
+
+| 子项 | 实现/本地验证 | 生产验收 |
+| --- | --- | --- |
+| 共享存储与统一非默认 timeout | JDBC/Redis 双节点通过；真实 45 秒 TTL | 待部署配置核对 |
+| 跨节点退出、撤销其他会话、禁用、密码重置、TOTP 变更、MFA fixation | 两种存储真实应用通过，均包含变更前 Cookie 跨节点重放 | 待授权演练窗口 |
+| A 节点停止后原会话在 B 可用 | JDBC/Redis 通过；不等于滚动升级兼容 | 待故障/升级演练 |
+| HTTPS、HSTS/CSP、no-store、真实路径分流、认证 429 | 真实 Nginx/TLS + stub upstream 契约及 CSP 入口测试 3/3；非应用 E2E | 待真实域名/证书及 HTTPS 浏览器联调 |
+| 可信代理/IP、生产 Cookie 防护 | native + 精确代理范围；业务审计不读原始转发头；启动守卫 | 待后端端口网络隔离、来源 IP 与 Secure Cookie 实测 |
+| 自动执行/证据 | 本地自有库、namespace 清理；新增 Nightly/dispatch 门禁 | 新工作区变更尚无交付 SHA 的 CI 结果 |
+
+本轮修复原因：显式 Spring Session repository 的默认 TTL 可能掩盖容器参数未透传；直接解析 X-Forwarded-For 可接受伪造来源；缺少可执行网关契约和双节点演练时，单节点登录绿灯不能证明生产安全。
+
+本地证据（当前未提交工作区，不等同 GitHub/生产）：
+
+- Redis：`target/bff-cluster-redis-fa3d96f3f2/result.json`，真实用例 1/1（54.0s）；覆盖全部安全步骤、45s TTL、节点停止，namespace 清理后复查为空、自有数据库删除成功。
+- JDBC：`target/bff-cluster-jdbc-3c5df9938c/result.json`，最终同口径用例 1/1（53.7s）；自有数据库删除成功。以上 target 路径均相对 `tiny-oauth-server/`。
+- 后端：Session/安全状态/认证及授权审计 IP 定向 Maven 29/29，0 skipped（含最后补充的审计错误日志 Session id 脱敏）。
+- 前端：request Vitest 14/14；type-check、Session-only boundary、build-only 通过。
+- 新增 cluster config/spec 不属于原应用 tsconfig，已额外执行独立 TypeScript 检查并接入新 CI job。
+- 网关：Node 契约测试 3/3，0 skipped；构建后的 HTML 无内联脚本，`preboot.js` 同源提供，未放宽 CSP。
+- 规则：`.agent/build/build.sh --target cursor` + `validate.sh --target cursor --cursor-format mdc` 通过。
+- 初次 Redis 因本机 6379 未启动未进入认证断言；后改用仅回环监听的自有临时 Redis。随后发现空 `REDISCLI_AUTH` 导致清理 SCAN 失败，已移除空认证参数并从头完整重跑，未将清理失败的运行计为全绿。
+- 新增 `.github/workflows/verify-bff-production-baseline.yml`：PR 网关轻量门禁、Nightly/dispatch JDBC/Redis 矩阵。YAML 解析通过；本轮尚未提交或远程触发，不能称 CI 已验收。
+
+生产探针 `deploy/bff/verify-production.mjs` 只读验证 TLS/安全头/路由和真实登录态的 current-user/security/menu。缺登录态 exit 2；不得禁用证书校验。生产域名、证书、网络规则及发布演练权限尚未提供，本清单保留未勾选。
+
+历史基线 `b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b` 的 10 条 CI 全绿不能用作本轮未提交修改的 CI 证据。
 
 ## 6. 2026-07-16 实际验证记录
 

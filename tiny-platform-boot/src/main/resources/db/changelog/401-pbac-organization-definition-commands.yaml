@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 401-pbac-organization-definition-commands
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE organization_unit ADD COLUMN revision BIGINT NOT NULL DEFAULT 1, ADD CONSTRAINT chk_organization_definition_revision CHECK(revision>0);
+              CREATE TABLE organization_definition_receipt (
+                tenant_id BIGINT NOT NULL,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                actor_id BIGINT NOT NULL,
+                action_code VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                target_id VARCHAR(80) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                payload_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                result_id VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                result_revision VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                PRIMARY KEY(tenant_id,command_id),
+                CONSTRAINT fk_organization_definition_receipt_tenant FOREIGN KEY(tenant_id) REFERENCES tenant(id),
+                CONSTRAINT chk_organization_definition_receipt_action CHECK(action_code IN ('create','update','delete'))
+              );
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'workforce:organization-definition:read','workforce:organization-definition:read','workforce','organization-definition:read','BUTTON','PBAC native complete organization definition',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='workforce:organization-definition:read');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-organization-definition-read','workforce:organization-definition:read','/sys/organization-commands/{id}','GET',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='workforce:organization-definition:read' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id=p.tenant_id AND e.uri='/sys/organization-commands/{id}' AND e.method='GET');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'workforce:organization:create','workforce:organization:create','workforce','organization:create','BUTTON','PBAC native complete organization definition',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='workforce:organization:create');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-organization-definition-create','workforce:organization:create','/sys/organization-commands','POST',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='workforce:organization:create' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id=p.tenant_id AND e.uri='/sys/organization-commands' AND e.method='POST');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'workforce:organization:update','workforce:organization:update','workforce','organization:update','BUTTON','PBAC native complete organization definition',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='workforce:organization:update');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-organization-definition-update','workforce:organization:update','/sys/organization-commands/{id}','PUT',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='workforce:organization:update' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id=p.tenant_id AND e.uri='/sys/organization-commands/{id}' AND e.method='PUT');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'workforce:organization:delete','workforce:organization:delete','workforce','organization:delete','BUTTON','PBAC native complete organization definition',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='workforce:organization:delete');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-organization-definition-delete','workforce:organization:delete','/sys/organization-commands/{id}','DELETE',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='workforce:organization:delete' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id=p.tenant_id AND e.uri='/sys/organization-commands/{id}' AND e.method='DELETE');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri IN('/sys/organization-commands','/sys/organization-commands/{id}') AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);
+              UPDATE api_endpoint SET enabled=0,updated_at=NOW() WHERE (uri='/sys/org' AND method='POST') OR (uri='/sys/org/{id}' AND method IN('PUT','DELETE'));

@@ -1,0 +1,30 @@
+request_at	method	path_template	query_string	status	user_id	request_id
+2026-10-25 13:04:40	GET	/sys/menus/tree	NULL	304	platform_admin	f52d0edf0e144c8984757ad62cb8052a
+2026-10-25 13:03:37	GET	/sys/menus/tree	NULL	304	platform_admin	1a4e465104eb41059e66b151ee7507a8
+2026-10-25 13:02:51	GET	/sys/menus	name=&title=	200	platform_admin	324768becc0a446790c78d75cfe470f8
+2026-10-25 13:02:34	GET	/sys/menus/tree	NULL	304	platform_admin	c87f4281ef8941989ad0049e54d303bd
+2026-10-25 13:02:11	GET	/sys/api-endpoints	name=pbac-platform-scheduling-chain-list&limit=20&offset=0	200	platform_admin	d8f59a2e9057401e938682e527fa7dd2
+2026-10-25 13:02:07	GET	/sys/api-endpoints	name=scheduling-controller-dag-list&limit=20&offset=0	200	platform_admin	50b4ff5be852403684a4cf1f47ad7473
+2026-10-25 13:02:03	GET	/sys/api-endpoints	limit=20&offset=0	200	platform_admin	4aaf054e4a214df6af8d7c06e4743e42
+2026-10-25 13:01:31	GET	/sys/menus/tree	NULL	304	platform_admin	d8b1b84f69064c4caa605ac02bcd648d
+2026-10-25 13:01:12	GET	/sys/ui-actions	parentMenuId=323&limit=100&offset=0	200	platform_admin	a8937e7975ce419b94aa538d57449df3
+2026-10-25 13:01:12	GET	/sys/menus/tree/all	NULL	200	platform_admin	4ffcaca547224007b5e701a481d98f86
+2026-10-25 13:01:12	GET	/sys/ui-actions	name=presentation-catalogue-e17eb7b8a8d844f0f2c723f6&limit=20&offset=0	200	platform_admin	f98957a2d2dd45a8b1f2376c295affd7
+2026-10-25 13:00:28	GET	/sys/menus/tree	NULL	304	platform_admin	02e1f620fc3a4102b950d3a88282dd7b
+2026-10-25 13:00:06	GET	/sys/ui-actions/{id}/api-dependencies	NULL	200	platform_admin	8d72d1ec8adb401d85a353ff21317d54
+2026-10-25 12:59:57	GET	/sys/menus/tree/all	NULL	200	platform_admin	98901c5f325842e7a1c74430a31245b3
+2026-10-25 12:59:56	GET	/sys/ui-actions	name=dict-item-create-authority&limit=20&offset=0	200	platform_admin	c6cbfaba03254d02b8b6df8b6dcf67f1
+2026-10-25 12:59:51	GET	/sys/menus/tree/all	NULL	200	platform_admin	a65f7cc6e8d94e6fac54255939d071a2
+2026-10-25 12:59:50	GET	/sys/ui-actions	name=scheduling-authority-read&limit=20&offset=0	200	platform_admin	86c93aca9c2e4632844f93b0a83e0c86
+2026-10-25 12:59:43	GET	/sys/menus/tree/all	NULL	200	platform_admin	e82fa0bd4ede4aeaab05682b59e6c235
+2026-10-25 12:59:43	GET	/sys/ui-actions	name=dict-item-list-authority&limit=20&offset=0	200	platform_admin	d75d8eddff924fca89d2ea6b767840ae
+2026-10-25 12:59:25	GET	/sys/menus/tree	NULL	304	platform_admin	99281a9de6214148b3d7e9ee771fe092
+2026-10-25 12:59:17	GET	/sys/menus/tree/all	NULL	200	platform_admin	795527c9f87e4ec9856403faa44d682c
+2026-10-25 12:59:16	GET	/sys/ui-actions	limit=20&offset=0	200	platform_admin	29dedd2ea5bd427696a8ca531b414e34
+2026-10-25 12:58:33	GET	/sys/ui-actions	limit=100&offset=200	200	platform_admin	7e2253372ca94c3494a968083c61fd0e
+2026-10-25 12:58:33	GET	/sys/ui-actions	limit=100&offset=100	200	platform_admin	72c6d3dc1c594ab588a5778691f9e61a
+2026-10-25 12:58:33	GET	/sys/ui-actions	limit=100&offset=0	200	platform_admin	c4699ba997dd440c80ed03b1979aae16
+2026-10-25 12:58:32	GET	/sys/menus/tree/all	NULL	200	platform_admin	30c46614aac144dfa8c5cd7f89bcc06a
+2026-10-25 12:58:31	GET	/sys/menus/tree	NULL	200	platform_admin	3648457b5f7148ec88e44c2d0646e34e
+
+

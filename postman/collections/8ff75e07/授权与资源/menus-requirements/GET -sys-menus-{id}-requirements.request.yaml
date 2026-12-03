@@ -1,0 +1,32 @@
+$kind: http-request
+id: 62f9b1d0-4218-519e-9cef-79b29180926c
+name: GET /sys/menus/{id}/requirements
+description: |-
+  GET /sys/menus/{id}/requirements
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取菜单列表或创建响应。无请求体。响应 revision 用于下次写入。values 包含权限 ID、分组、否定标记及可用的权限说明。
+
+  示例数据为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:72`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/:id/requirements"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("菜单响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); pm.expect(body.values).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus-{id}-requirements.resources/examples
+order: 1000

@@ -1,0 +1,41 @@
+$kind: http-example
+id: d833b392-ac58-5466-a4d8-ce7afbc577ae
+request:
+  url: "{{baseUrl}}/sys/numbering/business-flow/relations"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "relationType": "PUSH",
+        "sourceType": "invoice",
+        "sourceId": "invoice-42",
+        "targetType": "order",
+        "targetId": "order-42",
+        "requestId": "demo-link-42",
+        "metadata": {}
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "relationType": "PUSH",
+        "sourceType": "invoice",
+        "sourceId": "invoice-42",
+        "targetType": "order",
+        "targetId": "order-42",
+        "requestId": "demo-link-42",
+        "id": "relation-42",
+        "metadataJson": "{}",
+        "createdAt": "2026-12-02T05:00:00Z"
+      }
+order: 1000

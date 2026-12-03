@@ -1,0 +1,183 @@
+{
+  "code": "RV20261105CHAIN4cb0cc0522fc",
+  "events": [
+    {
+      "method": "GET",
+      "path": "/sys/scheduling/chains?code=RV20261105CHAIN4cb0cc0522fc&page=0&size=10",
+      "status": 200,
+      "body": {
+        "content": [],
+        "totalElements": "0",
+        "number": 0,
+        "size": 10
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/sys/scheduling/chains",
+      "status": 200,
+      "body": {
+        "id": "562",
+        "revision": "0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/sys/scheduling/chains/562",
+      "status": 200,
+      "body": {
+        "record": {
+          "id": "562",
+          "revision": "0",
+          "recordTenantId": "1",
+          "code": "RV20261105CHAIN4cb0cc0522fc",
+          "name": "Dedicated chain 4cb0cc0522fc",
+          "createdBy": "1",
+          "cronTimezone": "UTC",
+          "executionStrategy": "NEW",
+          "misfireStrategy": "DO_NOTHING",
+          "failureScheduleStrategy": "CONTINUE",
+          "parameterStrategy": "MERGE",
+          "batchDateOffset": 0,
+          "createdAt": "2026-11-05T18:25:23",
+          "updatedAt": "2026-11-05T18:25:23",
+          "publicationStatus": "UNPUBLISHED",
+          "enabled": false
+        },
+        "chainParams": "{}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/sys/scheduling/chains/562",
+      "status": 200,
+      "body": {
+        "id": "562",
+        "revision": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/sys/scheduling/chains/562",
+      "status": 200,
+      "body": {
+        "record": {
+          "id": "562",
+          "revision": "1",
+          "recordTenantId": "1",
+          "code": "RV20261105CHAIN4cb0cc0522fc",
+          "name": "Dedicated chain 4cb0cc0522fc updated",
+          "createdBy": "1",
+          "cronTimezone": "UTC",
+          "executionStrategy": "NEW",
+          "misfireStrategy": "DO_NOTHING",
+          "failureScheduleStrategy": "CONTINUE",
+          "parameterStrategy": "MERGE",
+          "batchDateOffset": 0,
+          "createdAt": "2026-11-05T18:25:23",
+          "updatedAt": "2026-11-05T18:25:23",
+          "publicationStatus": "UNPUBLISHED",
+          "enabled": false
+        },
+        "chainParams": "{}"
+      }
+    },
+    {
+      "assertion": "create/detail/update/readback passed"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/scheduling/chains?code=RV20261105CHAIN4cb0cc0522fc&page=0&size=10",
+      "status": 200,
+      "body": {
+        "content": [
+          {
+            "id": "562",
+            "revision": "1",
+            "recordTenantId": "1",
+            "code": "RV20261105CHAIN4cb0cc0522fc",
+            "name": "Dedicated chain 4cb0cc0522fc updated",
+            "createdBy": "1",
+            "cronTimezone": "UTC",
+            "executionStrategy": "NEW",
+            "misfireStrategy": "DO_NOTHING",
+            "failureScheduleStrategy": "CONTINUE",
+            "parameterStrategy": "MERGE",
+            "batchDateOffset": 0,
+            "createdAt": "2026-11-05T18:25:23",
+            "updatedAt": "2026-11-05T18:25:23",
+            "publicationStatus": "UNPUBLISHED",
+            "enabled": false
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 10
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/sys/scheduling/chains/562",
+      "status": 200,
+      "body": {
+        "record": {
+          "id": "562",
+          "revision": "1",
+          "recordTenantId": "1",
+          "code": "RV20261105CHAIN4cb0cc0522fc",
+          "name": "Dedicated chain 4cb0cc0522fc updated",
+          "createdBy": "1",
+          "cronTimezone": "UTC",
+          "executionStrategy": "NEW",
+          "misfireStrategy": "DO_NOTHING",
+          "failureScheduleStrategy": "CONTINUE",
+          "parameterStrategy": "MERGE",
+          "batchDateOffset": 0,
+          "createdAt": "2026-11-05T18:25:23",
+          "updatedAt": "2026-11-05T18:25:23",
+          "publicationStatus": "UNPUBLISHED",
+          "enabled": false
+        },
+        "chainParams": "{}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/scheduling/chains/562",
+      "status": 200,
+      "body": {
+        "id": "562",
+        "revision": "2"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/sys/scheduling/chains/562",
+      "status": 403,
+      "body": {
+        "detail": "拒绝访问: Chain record unavailable in current scope",
+        "instance": "/sys/scheduling/chains/562",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/sys/scheduling/chains/562",
+        "traceId": "0143f2e80671681b8bd8a0bf81b30ff9",
+        "requestId": "4015f7e305404b1a86d05fbeddbc2753"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/sys/scheduling/chains?code=RV20261105CHAIN4cb0cc0522fc&page=0&size=10",
+      "status": 200,
+      "body": {
+        "content": [],
+        "totalElements": "0",
+        "number": 0,
+        "size": 10
+      }
+    },
+    {
+      "cleanup": "dedicated code count zero"
+    }
+  ]
+}

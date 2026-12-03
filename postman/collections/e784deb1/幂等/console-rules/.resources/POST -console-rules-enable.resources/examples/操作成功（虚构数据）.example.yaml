@@ -1,0 +1,25 @@
+$kind: http-example
+id: 33adda3f-be85-55e0-b430-8cf28adfd083
+request:
+  url: "{{baseUrl}}/console/rules/enable"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ids": [
+          42
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

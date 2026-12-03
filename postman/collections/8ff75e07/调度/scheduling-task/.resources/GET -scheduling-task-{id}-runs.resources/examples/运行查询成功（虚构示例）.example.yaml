@@ -1,0 +1,48 @@
+$kind: http-example
+id: c60961f6-3e76-5b8f-83db-ee9dd101f59c
+request:
+  url: "{{baseUrl}}/scheduling/task/:id/runs?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "10"
+      description: int · 可选，默认 10
+  pathVariables:
+    - key: id
+      value: "86"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "83",
+            "taskId": "86",
+            "chainId": "81",
+            "runId": "82",
+            "chainRunId": "82",
+            "recordTenantId": "3",
+            "status": "RUNNING",
+            "dispatchStatus": "RUNNING",
+            "source": "CHAIN",
+            "attemptNo": 1,
+            "attempt": 1,
+            "revision": "2",
+            "commandRevision": "2"
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 10
+      }
+order: 1000

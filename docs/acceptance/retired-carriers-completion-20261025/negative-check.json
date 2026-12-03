@@ -1,0 +1,10 @@
+{
+  "baseline": 1,
+  "enabledSource": 0,
+  "changedRequirement": 0,
+  "newChild": 0,
+  "missingReplacement": 0,
+  "newApiDependency": 0,
+  "lastAction": "ROLLBACK",
+  "status": "passed"
+}

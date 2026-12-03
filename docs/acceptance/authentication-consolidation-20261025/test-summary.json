@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "tests": 59,
+  "suites": [
+    {
+      "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcVerifiedCredentialFenceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.application.pbac.OperationVerificationExecutionTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.core.oauth.config.AuthenticationFreshnessPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.core.oauth.security.RecentAuthenticationFactsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyProposalOperationVerificationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOriginalAuthenticationRiskFreshnessTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerificationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeTotpLabelTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeAvatarPreviewEvidenceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityVerificationBindingTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManagerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpAuthorizationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.tiny.platform.core.oauth.config.DefaultSecurityConfigUserEndpointIntegrationTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0
+    }
+  ]
+}

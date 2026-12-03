@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-11-09T18:03:20.142880+08:00",
+  "mode": "read-only",
+  "rows": [
+    {
+      "id": 871,
+      "phase": "UNKNOWN",
+      "status": "FAILED",
+      "taskId": 807,
+      "hasLease": false,
+      "tenantId": null,
+      "taskEnabled": 1,
+      "reconcileState": "BLOCKED",
+      "reconcileReason": "MISSING_ORIGINAL_EXECUTION_CAPABILITY",
+      "hasOriginalDelegation": false,
+      "sameOriginalDelegation": null
+    }
+  ],
+  "boundary": "Inventory only; no candidate adopted or altered for testing."
+}

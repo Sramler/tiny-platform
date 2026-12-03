@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-11-17T03:17:23.533240+00:00",
+  "stage": "after_empty_roles_and_initial_generate_grant",
+  "identity": [
+    [
+      "tiny_web",
+      "dc67ad14-9914-11f0-8286-9863279b9310"
+    ]
+  ],
+  "businessRows": [],
+  "assignments": [
+    [
+      "4317",
+      "4258",
+      "1481",
+      "1"
+    ]
+  ]
+}

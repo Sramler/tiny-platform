@@ -1,0 +1,59 @@
+{
+  "readResults": [
+    {
+      "id": "1481",
+      "status": 200,
+      "revision": "1",
+      "builtin": true,
+      "deleted": false,
+      "editPresentation": {
+        "state": "UNAVAILABLE",
+        "editableFields": []
+      }
+    },
+    {
+      "id": "3289",
+      "status": 200,
+      "revision": "1",
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "accountNonLocked",
+          "accountNonExpired",
+          "enabled",
+          "credentialsNonExpired",
+          "username"
+        ]
+      }
+    },
+    {
+      "id": "3287",
+      "status": 200,
+      "revision": "1",
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "accountNonLocked",
+          "accountNonExpired",
+          "enabled",
+          "credentialsNonExpired",
+          "username"
+        ]
+      }
+    }
+  ],
+  "selfUi": {
+    "fieldCount": 6,
+    "allReadonly": true,
+    "saveButtonCount": 0
+  },
+  "ordinaryUi": {
+    "fieldCount": 6,
+    "editableCount": 5,
+    "saveButtonCount": 1
+  }
+}

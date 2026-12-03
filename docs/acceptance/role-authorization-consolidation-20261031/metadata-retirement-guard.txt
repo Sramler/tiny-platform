@@ -1,0 +1,2 @@
+PASS: 81 reviewed Metadata types and references retired; 10 direct providers contain no permission/default ALLOW configuration
+Scope: source/compiled retirement guard; governed publication, object PEP and real HTTP/UI still require dedicated tests

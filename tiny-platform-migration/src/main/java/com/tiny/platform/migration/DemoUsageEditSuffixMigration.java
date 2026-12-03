@@ -1,0 +1,29 @@
+package com.tiny.platform.migration;
+
+import java.util.Map;
+import liquibase.change.custom.CustomTaskChange;
+import liquibase.database.Database;
+import liquibase.exception.CustomChangeException;
+import liquibase.exception.ValidationErrors;
+import liquibase.resource.ResourceAccessor;
+
+/** Renames verified one-to-one CRUD actions without changing execution points or grant scope. */
+public final class DemoUsageEditSuffixMigration implements CustomTaskChange {
+    private static final Map<String, String> ACTIONS = Map.of(
+        "platform:demo:usage:update", "platform:demo:usage:edit",
+        "tenant:demo:usage:update", "tenant:demo:usage:edit");
+
+    @Override public void execute(Database database) throws CustomChangeException {
+        CrudEditActionMigration.executeRename(database, "606-demo-usage-edit-suffixes", "crud-606", ACTIONS, jdbc -> {
+            ACTIONS.forEach((oldCode, newCode) -> {
+                jdbc.update("UPDATE menu SET permission=? WHERE BINARY permission=BINARY ?", newCode, oldCode);
+                jdbc.update("UPDATE ui_action SET permission=? WHERE BINARY permission=BINARY ?", newCode, oldCode);
+            });
+        });
+    }
+
+    @Override public String getConfirmationMessage() { return "CRUD subresource action identities migrated"; }
+    @Override public void setUp() {}
+    @Override public void setFileOpener(ResourceAccessor accessor) {}
+    @Override public ValidationErrors validate(Database database) { return new ValidationErrors(); }
+}

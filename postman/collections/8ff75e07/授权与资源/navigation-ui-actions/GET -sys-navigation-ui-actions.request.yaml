@@ -1,0 +1,31 @@
+$kind: http-request
+id: 1605e288-5b37-545c-a72d-8c40760c2994
+name: GET /sys/navigation/ui-actions
+description: |-
+  GET /sys/navigation/ui-actions
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `pagePath`（String · 必填）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query：pagePath 必填，传当前页面路由路径，例如 /system/user。以 / 开头，最多 200 字符，不含查询串、片段或百分号。响应 items 是当前会话的按钮展示投影，执行接口时仍由后端授权。
+
+  使用当前同源会话，示例标识为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionNavigationController.java:10`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/navigation/ui-actions?pagePath=/system/user"
+method: GET
+queryParams:
+  - key: pagePath
+    value: /system/user
+    description: String · 必填
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("导航响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-navigation-ui-actions.resources/examples
+order: 1000

@@ -1,0 +1,37 @@
+### Result
+{
+  "identity": {
+    "status": 200,
+    "body": {
+      "subjectId": "1481",
+      "scopeType": "PLATFORM",
+      "permissionsVersion": "f7b9df416506e21b137770eddb8ed0dfb4ed99062d0aa1e808d7046713797444",
+      "userId": "3296",
+      "revision": "2",
+      "definition": {
+        "username": "rbac3_dryrun_user_rv",
+        "userCode": "RV20261030ABCFED",
+        "enabled": false,
+        "accountNonExpired": true,
+        "accountNonLocked": true,
+        "credentialsNonExpired": true
+      },
+      "builtin": false,
+      "deleted": false
+    }
+  },
+  "navigation": {
+    "status": 200,
+    "identityEdit": true,
+    "identityDelete": false
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r=await fetch("/platform/identities/3296",{credentials:"same-origin"}); const b=await r.json(); const nav=await fetch("/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fusers%2Fgovernance",{credentials:"same-origin"}); const n=await nav.json(); return {identity:{status:r.status,body:b},navigation:{status:nav.status,identityEdit:JSON.stringify(n).includes("identity-edit"),identityDelete:JSON.stringify(n).includes("identity-delete")}}; }');
+```
+### Page
+- Page URL: http://localhost:5173/platform/users/governance
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T17-29-43-167Z.log#L149-L217

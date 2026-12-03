@@ -1,0 +1,48 @@
+$kind: http-request
+id: 69f9e1a0-84a6-5b16-9f49-68466a8ef6a0
+name: POST /platform/workload-sources/proposals/{id}/approve
+description: |-
+  POST /platform/workload-sources/proposals/{id}/approve
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `definitionSha256`：`String`
+  - `expectedHeadRevision`：`long`
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  前端调用契约：Path id 取已审阅提案的 proposalId。Body 只传审阅过的 definitionSha256 和 expectedHeadRevision。由获准审批人在其会话中提交。 使用获准的平台会话。提交需同一会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/WorkloadSourceController.java:23`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/workload-sources/proposals/:id/approve"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "definitionSha256": "{{workloadDefinitionSha256}}",
+      "expectedHeadRevision": "{{workloadExpectedHeadRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作负载来源响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.receiptId).to.be.a("string"); pm.expect(body.definitionSha256).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/POST -platform-workload-sources-proposals-{id}-approve.resources/examples
+order: 3000

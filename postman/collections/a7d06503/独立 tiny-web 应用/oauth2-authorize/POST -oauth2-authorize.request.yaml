@@ -1,0 +1,33 @@
+$kind: http-request
+id: cf9f91b7-c2f7-568a-9514-f4d6a786bf23
+name: POST /oauth2/authorize
+description: |-
+  浏览器授权端点，使用同一发行者的会话。带 issuerKey 的路径须填写发现文档对应的发行者。
+
+  客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。
+
+  无查询参数。仅在发行者返回同意页时提交，按实际表单发送 client_id、同意页生成的 state 和获准的 scope 表单值。使用同一浏览器会话。
+
+  授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/oauth2/authorize"
+method: POST
+body:
+  type: urlencoded
+  content:
+    client_id: "{{clientId}}"
+    state: "{{oauthConsentState}}"
+    scope: openid
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/POST -oauth2-authorize.resources/examples
+order: 2000

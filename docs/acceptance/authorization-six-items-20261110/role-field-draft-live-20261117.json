@@ -1,0 +1,24 @@
+{
+  "page": "/system/role",
+  "actor": "platform_admin",
+  "scope": "PLATFORM",
+  "targetRole": "1040",
+  "function": "编辑示例数据",
+  "operationKey": "demo-usage-update",
+  "observations": [
+    "功能权限/数据权限/后台能力三入口正常读取",
+    "既有数据范围显示PLATFORM及RV20261031DEMOAUTH",
+    "备注读取和修改初始均选中",
+    "仅取消备注修改草稿，切换后台能力再返回仍未选中",
+    "点击关闭显示放弃尚未保存的授权变更确认",
+    "继续编辑后草稿仍在",
+    "再次关闭并放弃更改，授权弹窗关闭"
+  ],
+  "saveClicked": false,
+  "authorizationChanged": false,
+  "accountChanged": false,
+  "limits": [
+    "未证明真实保存及revision冲突",
+    "未证明命令pending刷新或403保留"
+  ]
+}

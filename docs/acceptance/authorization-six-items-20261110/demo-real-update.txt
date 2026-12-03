@@ -1,0 +1,12 @@
+### Result
+{"at":"2026-11-10T11:56:50.250Z","responses":[{"path":"/demo/export-usage/prepare/update","status":200,"commandId":"41d695f4-170d-4cd3-ab9e-25275ae1ca93","input":{"definition":{"description":"E2E_SIX_ITEMS_20261110_1954_after"},"expectedRevision":"1","id":"11"},"body":{"commandId":"41d695f4-170d-4cd3-ab9e-25275ae1ca93"}},{"path":"/demo/export-usage/commit/update","status":200,"commandId":"41d695f4-170d-4cd3-ab9e-25275ae1ca93","body":{"mutation":{"commandId":"41d695f4-170d-4cd3-ab9e-25275ae1ca93","resultRevision":"2","affectedIds":["11"]}}}],"url":"http://localhost:5173/export/testData"}
+### Ran Playwright code
+```js
+await (async page => {await page.getByRole("textbox",{name:"请输入描述信息",exact:true}).fill("E2E_SIX_ITEMS_20261110_1954_after");const responses=[];const pending=[];const onResponse=r=>{if(r.request().method()==="POST"&&r.url().includes("/demo/export-usage/")){pending.push((async()=>{const request=r.request().postDataJSON();responses.push({path:new URL(r.url()).pathname,status:r.status(),commandId:request.commandId,input:request.input,body:await r.json()});})());}};page.on("response",onResponse);const commit=page.waitForResponse(r=>r.request().method()==="POST"&&r.url().includes("/demo/export-usage/commit/update"),{timeout:10000});await page.getByRole("button",{name:"保 存",exact:true}).click();await commit;await Promise.all(pending);page.off("response",onResponse);return {at:new Date().toISOString(),responses:responses.map(r=>({...r,body:r.path.includes("/commit/")?r.body:{commandId:r.body.commandId}})),url:page.url()};})(page);
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-52-17-045Z.log#L844-L849

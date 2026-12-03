@@ -1,0 +1,20 @@
+{
+  "oldPid": 61546,
+  "pid": 72092,
+  "profile": "dev",
+  "classpathHash": "f778cd637ea27b0bfab26f67f0d2d7c33c8d0680a939c34f316da89b655934c9",
+  "log": "/private/tmp/tiny-authorization-next-dev.log",
+  "startedBy": "same verified original CLI dev command",
+  "startedAt": "2026-11-09T20:37:13.077222+08:00",
+  "readyAt": "2026-11-09T20:37:47.197+08:00",
+  "readinessEvidence": [
+    "20:37:28.247 [main] INFO  liquibase.ui.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Database is up to date, no changesets to execute",
+    "20:37:28.418 [main] INFO  liquibase.util.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Previously run:             591",
+    "20:37:28.418 [main] INFO  liquibase.util.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Total change sets:          591",
+    "20:37:47.197 [main] INFO  c.tiny.platform.boot.TinyPlatformBootApplication.logStarted:60 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Started TinyPlatformBootApplication in 33.596 seconds (process running for 34.104)"
+  ],
+  "liquibasePreviouslyRun": 591,
+  "liquibaseChangesExecutedThisStart": 0,
+  "listenerCheck": "COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\njava    72092 bliu  271u  IPv6 0x46dbb6e89daa24fc      0t0  TCP *:9000 (LISTEN)\n",
+  "ready": true
+}

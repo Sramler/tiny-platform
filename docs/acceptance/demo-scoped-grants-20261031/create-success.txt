@@ -1,0 +1,95 @@
+### Result
+{
+  "status": 200,
+  "body": {
+    "total": "0",
+    "rows": []
+  },
+  "create": [
+    {
+      "url": "http://localhost:5173/demo/export-usage/prepare/create",
+      "status": 200,
+      "body": {
+        "previewId": "f08d2f16-ae19-4ec7-a41f-be7d0740541c",
+        "commandId": "4464f2a1-6f71-452b-8bf1-16e11f0a64b2",
+        "verb": "create",
+        "inputHash": "b25e9a164fc296a651b70dab91c18692c5f3373752bef5470ef73ab08780412d",
+        "sourceHash": "d5de14fbe37fcc8b47cc09ba52a8c66e0f7cdecbc550d80c1992ae1d16986c68",
+        "releaseEpoch": "15",
+        "expiresAt": "2026-10-31T03:08:17.134569Z"
+      },
+      "request": {
+        "commandId": "4464f2a1-6f71-452b-8bf1-16e11f0a64b2",
+        "input": {
+          "definition": {
+            "metadata": null,
+            "usageDate": "2026-10-31",
+            "productCode": "RV20261031DEMOAUTH",
+            "productName": "RV 专用授权验收",
+            "planTier": "standard",
+            "region": "",
+            "usageQty": 1,
+            "unit": "次",
+            "unitPrice": 1,
+            "amount": 1,
+            "currency": "CNY",
+            "taxRate": null,
+            "billable": true,
+            "status": "UNBILLED",
+            "description": "",
+            "priority": "MEDIUM",
+            "tags": [],
+            "usageTime": null,
+            "qualityScore": 0,
+            "discountPercentage": 0,
+            "categoryPath": "[]",
+            "departmentId": null,
+            "customerName": "",
+            "themeColor": "#1890ff",
+            "apiKey": "",
+            "searchKeyword": "",
+            "startDate": null,
+            "endDate": null,
+            "selectedFeatures": [],
+            "minValue": null,
+            "maxValue": null,
+            "startTime": null,
+            "endTime": null,
+            "paymentMethod": "ALIPAY",
+            "notes": "",
+            "attachmentInfo": []
+          }
+        },
+        "expectedActorId": "1481",
+        "expectedScopeType": "PLATFORM",
+        "expectedScopeId": null
+      }
+    },
+    {
+      "url": "http://localhost:5173/demo/export-usage/commit/create",
+      "status": 200,
+      "body": {
+        "mutation": {
+          "commandId": "4464f2a1-6f71-452b-8bf1-16e11f0a64b2",
+          "resultRevision": "1",
+          "affectedIds": [
+            "2"
+          ]
+        }
+      },
+      "request": {
+        "commandId": "4464f2a1-6f71-452b-8bf1-16e11f0a64b2",
+        "previewId": "f08d2f16-ae19-4ec7-a41f-be7d0740541c"
+      }
+    }
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const r=await fetch("/demo/export-usage?page=0&size=10");return {status:r.status,body:await r.json(),create:window.__demoAcceptanceCreate??null};}');
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-53-40-168Z.log#L300-L313

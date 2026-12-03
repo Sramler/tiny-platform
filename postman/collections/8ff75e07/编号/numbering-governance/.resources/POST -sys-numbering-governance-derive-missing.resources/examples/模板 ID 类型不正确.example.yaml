@@ -1,0 +1,32 @@
+$kind: http-example
+id: 44ff9a9d-f8f7-57ec-bdb9-f161b1b94d78
+request:
+  url: "{{baseUrl}}/sys/numbering/governance/derive-missing"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "templates": [
+          {
+            "templateRuleId": 21,
+            "templateVersionId": "34"
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_template_selection"
+      }
+order: 2000

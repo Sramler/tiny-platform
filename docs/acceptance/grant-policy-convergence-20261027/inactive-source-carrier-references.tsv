@@ -1,0 +1,66 @@
+carrier_type	permission_id	action	requirement_id	carrier_id	carrier_name	route_or_uri	method	tenant_id	requirement_group	sort_order	negated
+api_endpoint	1920	workflow:platform:tenant-onboarding:start	34611	565	tenant-control-post-sys-tenants	/sys/tenants	POST	0	0	1	0
+api_endpoint	1920	workflow:platform:tenant-onboarding:start	34613	74	tenant-precheck-post	/sys/tenants/precheck	POST	0	0	1	0
+ui_action	1920	workflow:platform:tenant-onboarding:start	11551	9468	presentation-catalogue-a478b9d7257b4c88367efd4f	/system/tenant		0	0	0	0
+ui_action	1920	workflow:platform:tenant-onboarding:start	11846	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	1	1	0
+ui_action	1923	workflow:platform:tenant-plan-change:start	11847	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	2	2	0
+ui_action	1926	workflow:platform:tenant-suspend-restore:start	11848	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	3	3	0
+ui_action	1929	workflow:platform:permission-publish:start	11849	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	4	4	0
+ui_action	1932	workflow:platform:role-baseline-change:start	11850	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	5	5	0
+ui_action	1935	workflow:platform:connector-publish:start	11851	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	6	6	0
+ui_action	1938	workflow:platform:template-publish:start	11852	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	7	7	0
+ui_action	1941	workflow:platform:config-change:start	11853	9757	presentation-catalogue-b4c3d6710c585c6c9056dd0b	/platform/process		0	8	8	0
+api_endpoint	18760	numbering:rule:publish	33595	19700	numbering-rule-version-publish	/sys/numbering/rules/{ruleCode}/versions/{version}/publish	POST	7	0	1	0
+api_endpoint	18760	numbering:rule:publish	33657	19827	numbering-rule-schedule-publication	/sys/numbering/rules/{ruleCode}/versions/{version}/schedule-publication	POST	7	0	1	0
+api_endpoint	18761	numbering:rule:preview	33596	19701	numbering-rule-version-preview	/sys/numbering/rules/{ruleCode}/versions/{version}/preview	POST	7	0	1	0
+api_endpoint	18761	numbering:rule:preview	33639	19752	numbering-rule-detailed-preview	/sys/numbering/rules/{ruleCode}/versions/{version}/detailed-preview	POST	7	0	1	0
+api_endpoint	18762	numbering:rule:create	33597	19702	numbering-rule-draft-create	/sys/numbering/rules/drafts	POST	7	0	1	0
+api_endpoint	18762	numbering:rule:create	33603	19708	numbering-rule-structured-draft-create	/sys/numbering/rules/structured-drafts	POST	7	0	1	0
+api_endpoint	18762	numbering:rule:create	33621	19730	numbering-rule-copy-version-to-draft	/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft	POST	7	0	1	0
+api_endpoint	18771	numbering:rule:read	33609	19716	numbering-rule-structured-version-read	/sys/numbering/rules/{ruleCode}/versions/{version}/structured	GET	7	0	1	0
+api_endpoint	18771	numbering:rule:read	33627	19737	numbering-rule-list	/sys/numbering/rules	GET	7	0	1	0
+api_endpoint	18771	numbering:rule:read	33633	19743	numbering-version-list	/sys/numbering/rules/{ruleCode}/versions	GET	7	0	1	0
+api_endpoint	18780	numbering:rule:update	33615	19723	numbering-rule-structured-version-update	/sys/numbering/rules/{ruleCode}/versions/{version}/structured	PUT	7	0	1	0
+api_endpoint	18819	numbering:rule:retire	33651	19818	numbering-rule-retire	/sys/numbering/rules/{ruleCode}/versions/{version}/retire	POST	7	0	1	0
+api_endpoint	18820	numbering:rule:delete	33645	19812	numbering-rule-draft-delete	/sys/numbering/rules/{ruleCode}/versions/{version}	DELETE	7	0	1	0
+api_endpoint	18971	numbering:regulatory:request	34062	19993	numbering-regulatory-request	/sys/numbering/regulatory/actions	POST	7	0	1	0
+api_endpoint	18972	numbering:regulatory:post	34055	19987	numbering-regulatory-post	/sys/numbering/regulatory/postings	POST	7	0	1	0
+api_endpoint	20597	numbering:rule:audit:read	33663	19850	numbering-rule-audit-list	/sys/numbering/rules/audit	GET	7	0	1	0
+api_endpoint	20830	numbering:allocation:list	33999	19761	numbering-number-list	/sys/numbering/numbers	GET	7	0	1	0
+api_endpoint	20837	numbering:allocation:history:read	34006	19767	numbering-number-history	/sys/numbering/numbers/{allocationId}/history	GET	7	0	1	0
+api_endpoint	20844	numbering:allocation:export	34013	19843	numbering-log-export	/sys/numbering/numbers/export	GET	7	0	1	0
+api_endpoint	20851	numbering:sequence:read	34020	20611	numbering-sequence-state	/sys/numbering/numbers/sequence-states	GET	7	0	1	0
+api_endpoint	20914	numbering:regulatory:list	34083	20011	numbering-regulatory-list	/sys/numbering/regulatory/entries	GET	7	0	1	0
+api_endpoint	20921	numbering:flow:external:register	34090	19956	numbering-flow-external-create	/sys/numbering/business-flow/external-numbers	POST	7	0	1	0
+api_endpoint	20928	numbering:flow:relation:link	34097	19962	numbering-flow-relation-create	/sys/numbering/business-flow/relations	POST	7	0	1	0
+api_endpoint	20935	numbering:flow:external:list	34104	19968	numbering-flow-external-list	/sys/numbering/business-flow/{aggregateType}/{aggregateId}/external-numbers	GET	7	0	1	0
+api_endpoint	20942	numbering:flow:relation:list	34111	19974	numbering-flow-relation-list	/sys/numbering/business-flow/{aggregateType}/{aggregateId}/relations	GET	7	0	1	0
+api_endpoint	20949	numbering:governance:quota:read	34118	19925	numbering-governance-quota	/sys/numbering/governance/quota	GET	7	0	1	0
+api_endpoint	20956	numbering:governance:template:diff	34125	19931	numbering-governance-template-diff	/sys/numbering/governance/template-diff	GET	7	0	1	0
+api_endpoint	20963	numbering:governance:template:derive	34132	19937	numbering-governance-derive	/sys/numbering/governance/derive-missing	POST	7	0	1	0
+api_endpoint	21005	scheduling:run-control:read	34195	20545	scheduling-run-control-read	/scheduling/chain/{chainId}/run/{runId}/control	GET	7	0	1	0
+api_endpoint	21026	workforce:organization:list	34216	1040	controller-closure-org-tree	/sys/org/tree	GET	7	0	1	0
+api_endpoint	21026	workforce:organization:list	34223	1037	controller-closure-org-list	/sys/org/list	GET	7	0	1	0
+api_endpoint	21033	workforce:organization:read	34230	1034	controller-closure-org-detail	/sys/org/{id}	GET	7	0	1	0
+api_endpoint	21073	scheduling:executor:list	34270	21493	pbac-sys-scheduling-executor-list	/sys/scheduling/executors	GET	7	0	1	0
+api_endpoint	21081	scheduling:task-type:list	34278	21501	pbac-sys-scheduling-task-type-list	/sys/scheduling/task-types	GET	7	0	1	0
+api_endpoint	21088	scheduling:task-type:read	34285	21508	pbac-sys-scheduling-task-type-read	/sys/scheduling/task-types/{id}	GET	7	0	1	0
+api_endpoint	21121	scheduling:task:list	34318	21541	pbac-sys-scheduling-task-list	/sys/scheduling/tasks	GET	7	0	1	0
+api_endpoint	21128	scheduling:task:read	34325	21548	pbac-sys-scheduling-task-read	/sys/scheduling/tasks/{id}	GET	7	0	1	0
+api_endpoint	21169	scheduling:chain:list	34358	21581	pbac-sys-scheduling-chain-list	/sys/scheduling/chains	GET	7	0	1	0
+api_endpoint	21176	scheduling:chain:read	34365	21588	pbac-sys-scheduling-chain-read	/sys/scheduling/chains/{id}	GET	7	0	1	0
+api_endpoint	21217	scheduling:chain-version:list	34398	21621	pbac-tenant-chain-version-list	/sys/scheduling/chains/{chainId}/versions	GET	7	0	1	0
+api_endpoint	21224	scheduling:chain-version:read	34405	21628	pbac-tenant-chain-version-read	/sys/scheduling/chains/{chainId}/versions/{versionId}	GET	7	0	1	0
+api_endpoint	21352	workforce:affiliation:read	34486	21712	pbac-affiliation-unit	/sys/organization-affiliations/unit/{unitId}	GET	7	0	1	0
+api_endpoint	21352	workforce:affiliation:read	34491	21719	pbac-affiliation-user	/sys/organization-affiliations/user/{userId}	GET	7	0	1	0
+api_endpoint	21369	scheduling:run:list	34504	20252	chain-alias-649	/scheduling/chain/{chainId}/runs	GET	7	0	1	0
+api_endpoint	21369	scheduling:run:list	34511	20509	scheduling-chain-runs	/scheduling/chain/runs	GET	7	0	1	0
+api_endpoint	21377	scheduling:run:read	34520	20342	chain-alias-810	/scheduling/chain/{chainId}/run/{runId}	GET	7	0	1	0
+api_endpoint	21385	scheduling:instance:list	34528	20227	scheduling-task-runs	/scheduling/task/{id}/runs	GET	7	0	1	0
+api_endpoint	21385	scheduling:instance:list	34535	20249	chain-alias-646	/scheduling/chain/{chainId}/run/{runId}/nodes	GET	7	0	1	0
+api_endpoint	21385	scheduling:instance:list	34542	20494	scheduling-execution-log-list	/scheduling/execution-log	GET	7	0	1	0
+api_endpoint	21393	scheduling:instance:read	34552	20348	chain-alias-816	/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}	GET	7	0	1	0
+api_endpoint	21401	scheduling:log:read	34560	20500	scheduling-execution-log-detail	/scheduling/execution-log/{instanceId}	GET	7	0	1	0
+api_endpoint	21401	scheduling:log:read	34567	891	scheduling-controller-task-instance-log	/scheduling/task-instance/{instanceId}/log	GET	7	0	1	0
+api_endpoint	21401	scheduling:log:read	34618	20596	scheduling-execution-control-read	/scheduling/execution-log/{instanceId}/control	GET	7	0	1	0
+api_endpoint	21409	scheduling:stats:read	34576	20255	chain-alias-652	/scheduling/chain/{chainId}/stats	GET	7	0	1	0

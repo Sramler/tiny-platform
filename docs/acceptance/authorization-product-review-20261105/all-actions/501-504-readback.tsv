@@ -1,0 +1,28 @@
+roles	COUNT(*)
+roles	64
+users	21
+role_permission	940
+role_navigation_grant	418
+id	exectype	dateexecuted
+501-handler-reconciliation-state	EXECUTED	2026-11-05 18:18:09
+502-existing-optional-gesture-dependencies	EXECUTED	2026-11-05 18:18:09
+503-tenant-detail-gestures	EXECUTED	2026-11-05 18:18:09
+504-tenant-execution-control-gestures	EXECUTED	2026-11-05 18:18:09
+instance_id	attempt_no	authorization_lease	phase	consumed	local_exited	execution_epoch	reconcile_state	reconcile_reason	reconcile_attempts	reconcile_revision
+871	1	NULL	UNKNOWN	0	1	1	READY	NULL	0	0
+id	action_key	tenant_id	api_endpoint_id	dependency_usage
+9751	scheduling-execution-pause	NULL	20592	REQUIRED
+9751	scheduling-execution-pause	NULL	20598	REQUIRED
+9752	scheduling-execution-resume	NULL	20592	REQUIRED
+9752	scheduling-execution-resume	NULL	20598	REQUIRED
+9753	scheduling-execution-terminate	NULL	20592	REQUIRED
+9753	scheduling-execution-terminate	NULL	20598	REQUIRED
+9885	tenant-permission-summary	NULL	20	REQUIRED
+9886	tenant-template-diff	NULL	24	REQUIRED
+9887	scheduling-execution-pause	1	20591	REQUIRED
+9887	scheduling-execution-pause	1	20597	REQUIRED
+9888	scheduling-execution-resume	1	20591	REQUIRED
+9888	scheduling-execution-resume	1	20597	REQUIRED
+9889	scheduling-execution-terminate	1	20591	REQUIRED
+9889	scheduling-execution-terminate	1	20597	REQUIRED
+9504	scheduling-chain-editor	1	21666	OPTIONAL_GESTURE

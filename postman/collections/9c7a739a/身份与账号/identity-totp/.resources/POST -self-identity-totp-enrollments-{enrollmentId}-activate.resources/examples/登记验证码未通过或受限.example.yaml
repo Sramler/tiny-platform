@@ -1,0 +1,35 @@
+$kind: http-example
+id: 3e9caa3d-72f8-5475-bb04-55ca8a9a199e
+request:
+  url: "{{baseUrl}}/self/identity/totp/enrollments/:enrollmentId/activate"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enrollmentId
+      value: 00000000-0000-4000-8000-000000000043
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000042",
+        "expectedEnrollmentRevision": "1",
+        "expectedCredentialGeneration": "0",
+        "totpCode": "{{totpCode}}"
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Content
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "TOTP_ENROLLMENT_CODE_REJECTED",
+        "message": "验证码未通过或尝试次数受限，请核对当前绑定二维码对应的验证码后重试"
+      }
+order: 2000

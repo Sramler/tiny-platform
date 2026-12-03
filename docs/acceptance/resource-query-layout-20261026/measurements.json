@@ -1,0 +1,40 @@
+{
+  "api": {
+    "align": [
+      {
+        "class": "ant-pagination-item ant-pagination-item-1 ant-pagination-item-active",
+        "height": 32,
+        "y": 788
+      },
+      {
+        "class": "ant-pagination-item-ellipsis",
+        "height": 32,
+        "y": 788
+      }
+    ],
+    "fields": [
+      "资源标识",
+      "资源状态"
+    ],
+    "total": "共 280 条"
+  },
+  "uiActions": {
+    "align": [
+      {
+        "class": "ant-pagination-item ant-pagination-item-1 ant-pagination-item-active",
+        "height": 32,
+        "y": 788
+      },
+      {
+        "class": "ant-pagination-item-ellipsis",
+        "height": 32,
+        "y": 788
+      }
+    ],
+    "fields": [
+      "资源标识",
+      "资源状态"
+    ],
+    "total": "共 202 条"
+  }
+}

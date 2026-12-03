@@ -1,0 +1,20 @@
+{
+  "sourceDigest": "047e34372ba52260e5265a80a0e236593e8eaf478e6cf20b94ae8fe908f35857",
+  "sourceHttpRoutes": 465,
+  "httpRequests": 529,
+  "scenarioRequests": 9,
+  "grpcRequests": 17,
+  "totalRequests": 546,
+  "guardedHttpRequests": 272,
+  "checkedHttpScripts": 779,
+  "collections": {
+    "tiny-platform · 租户及业务控制面": 294,
+    "tiny-platform · 认证与本人会话": 60,
+    "tiny-platform · 独立应用": 14,
+    "tiny-platform · 平台控制面": 114,
+    "tiny-platform · 运维与条件接口": 47
+  },
+  "runtimeMvcMethodPaths": 463,
+  "runtimeSnapshot": "2026-12-02T03:35:08.875209Z",
+  "result": "pass"
+}

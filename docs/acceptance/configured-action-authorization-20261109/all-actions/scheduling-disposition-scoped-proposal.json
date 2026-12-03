@@ -1,0 +1,132 @@
+{
+  "state": "COMPLETED_AND_REVOKED_WITHIN_ORIGINAL_WINDOW",
+  "preparedAt": "2026-11-10T00:04:17.958410+08:00",
+  "reason": "Existing three formal TERMINATE sources require a known nonzero chainId; both standalone requests were denied403. Original task revision drift prevents a full-binding original-expiry diagnosis.",
+  "subject": "1481",
+  "independentReviewer": "3289",
+  "scope": "PLATFORM",
+  "action": "platform:scheduling:result:discard",
+  "executionPoint": "platform.scheduling.execution.discard-result",
+  "condition": {
+    "kind": "all",
+    "conditions": [
+      {
+        "kind": "equal",
+        "attribute": {
+          "namespace": "SUBJECT",
+          "name": "id"
+        },
+        "expected": {
+          "kind": "text",
+          "value": "1481"
+        }
+      },
+      {
+        "kind": "any",
+        "conditions": [
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "instanceId"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "916"
+            }
+          },
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "instanceId"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "920"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "equal",
+        "attribute": {
+          "namespace": "RESOURCE",
+          "name": "attemptNo"
+        },
+        "expected": {
+          "kind": "text",
+          "value": "1"
+        }
+      },
+      {
+        "kind": "equal",
+        "attribute": {
+          "namespace": "RESOURCE",
+          "name": "executionEpoch"
+        },
+        "expected": {
+          "kind": "text",
+          "value": "1"
+        }
+      },
+      {
+        "kind": "equal",
+        "attribute": {
+          "namespace": "RESOURCE",
+          "name": "proposedState"
+        },
+        "expected": {
+          "kind": "text",
+          "value": "RESULT_DISCARDED_ISOLATED"
+        }
+      }
+    ]
+  },
+  "maximumDurationMinutes": 30,
+  "clockStartsOnlyAfterPreparationAndFormalSave": true,
+  "entrySelection": "No navigation or duplicate reading grant is added. Use existing authenticated read access and formally approved administrative API; actual scheduling button reachability remains under existing presentation restrictions.",
+  "newDedicatedSource": true,
+  "revivePriorSource": false,
+  "cleanup": "Revoke new assignment and source after two dispositions; retain mandatory audit/approval/immutable receipts. Do not modify existing grants or account information.",
+  "effectsAllowed": [
+    "Stop accepting/retrying the two fixed results",
+    "Set reconciliation BLOCKED with original snapshots and immutable disposition receipt"
+  ],
+  "effectsExcluded": [
+    "Physical termination",
+    "Occupancy release",
+    "Mark instance SUCCESS/CANCELLED",
+    "Accept old result",
+    "Enable task or automatic scheduling",
+    "Modify administrator or reviewer account information"
+  ],
+  "instances": [
+    {
+      "id": 916,
+      "taskId": 860,
+      "attempt": 1,
+      "epoch": 1,
+      "resultDigest": "de48dda6da82287eef686f19e0cf56c7a20b9a90e9527adb2f4f99b6652ed434",
+      "expectedState": "RUNNING"
+    },
+    {
+      "id": 920,
+      "taskId": 864,
+      "attempt": 1,
+      "epoch": 1,
+      "resultDigest": "2b5c08207b857a9db4d63d56293f726123b9713f0bac628102eecf251fbd1da6",
+      "expectedState": "RUNNING"
+    }
+  ],
+  "authorization": "允许仅这两个实例的有限处置，完成后撤销",
+  "preparedAction": "platform:scheduling:execution:terminate",
+  "preparedExecutionPoint": "platform.scheduling.execution.terminate",
+  "separationReason": "Administrative result disposition is independent of physical TERMINATE; old unknown chain scope remains denied.",
+  "completionEvidence": "finite-disposition-final-evidence.json",
+  "originalAbsoluteDeadline": "2026-11-09T17:19:39Z",
+  "cleanupCompletedAt": "2026-11-09T17:05:08.401905+00:00",
+  "executedAction": "platform:scheduling:result:discard",
+  "executedProtocolCommand": "DISCARD_RESULT",
+  "historicalFields": "action/executionPoint retain the initial refused physical-control proposal; actual completed administrative action is recorded separately and in the immutable execution journals."
+}

@@ -1,0 +1,45 @@
+$kind: http-request
+id: 48f8e9af-059a-5de6-b722-bd666c9f4f44
+name: POST /sys/organization-commands
+description: |-
+  POST /sys/organization-commands
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  前端调用契约：Body commandId 为 UUID，创建时 expectedRevision 为 ABSENT。definition 传 unitType、code、name、parentId、sortOrder、status。parentId 为选中的父组织字符串 ID 或 null。 使用当前获准的租户会话。提交需要会话 CSRF，重试同一意图复用命令 UUID。示例数据为虚构。
+
+  实现来源：`tiny-workforce/tiny-workforce-web/src/main/java/com/tiny/platform/application/controller/org/OrganizationController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/organization-commands"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{organizationCommandId}}",
+      "expectedRevision": "ABSENT",
+      "definition": {
+        "unitType": "DEPT",
+        "code": "EXAMPLE",
+        "name": "演示部门",
+        "parentId": "30",
+        "sortOrder": 10,
+        "status": "ACTIVE"
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("组织响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/POST -sys-organization-commands.resources/examples
+order: 1000

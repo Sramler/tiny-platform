@@ -1,0 +1,45 @@
+$kind: http-example
+id: 9d30424e-3893-5055-84a3-a6683afe6fc7
+request:
+  url: "{{baseUrl}}/platform/scheduling/chains/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "81"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "record": {
+          "code": "example_chain",
+          "name": "演示调度链",
+          "enabled": true,
+          "cronExpression": null,
+          "cronTimezone": "UTC",
+          "fixedRateSeconds": null,
+          "executionStrategy": "NEW",
+          "misfireStrategy": "DO_NOTHING",
+          "failureScheduleStrategy": "STOP",
+          "parameterStrategy": "MERGE",
+          "batchDateOffset": 0,
+          "executionAuthorityUntil": null,
+          "id": "81",
+          "revision": "4",
+          "recordTenantId": null,
+          "createdBy": "42",
+          "currentVersionId": null,
+          "currentVersionNo": null,
+          "draftVersionNo": null,
+          "publicationStatus": "UNPUBLISHED"
+        },
+        "description": null,
+        "chainParams": "{}"
+      }
+order: 1000

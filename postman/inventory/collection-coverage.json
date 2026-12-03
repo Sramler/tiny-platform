@@ -1,0 +1,3136 @@
+{
+  "sourceDigest": "047e34372ba52260e5265a80a0e236593e8eaf478e6cf20b94ae8fe908f35857",
+  "requests": [
+    {
+      "routeId": "0f93a260dca61695",
+      "requestId": "c2608ed7-a16c-5337-8530-a0a899058bee",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/.well-known/oauth-authorization-server"
+    },
+    {
+      "routeId": "862fc6336e0d9013",
+      "requestId": "7fc50335-b13e-5e49-8172-22b9bd92b393",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/.well-known/oauth-authorization-server"
+    },
+    {
+      "routeId": "f4c33bfeefbc8bbf",
+      "requestId": "564f1c9a-3513-5f8d-bcb8-5aeea4af3cb8",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/.well-known/oauth-protected-resource"
+    },
+    {
+      "routeId": "caa0c255c6406dc4",
+      "requestId": "ccdb7dba-50ff-5ad9-ab0e-c538fa9c7369",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/.well-known/oauth-protected-resource"
+    },
+    {
+      "routeId": "2b9604909194527a",
+      "requestId": "453f3bc4-4868-5e1c-acb9-96c081628320",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/.well-known/openid-configuration"
+    },
+    {
+      "routeId": "1e52fa2bb9d65201",
+      "requestId": "60a0020a-579d-5e27-8647-e626e54cf38e",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/actuator"
+    },
+    {
+      "routeId": "4583ebaf4382d686",
+      "requestId": "d6cf1a08-c630-5dc8-834a-ec13794f2147",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/actuator/health"
+    },
+    {
+      "routeId": "9825eb67fc542964",
+      "requestId": "29cc27cc-d3b7-5507-adb4-830688201f23",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/actuator/health"
+    },
+    {
+      "routeId": "48f43d66f03921bc",
+      "requestId": "4cff13f0-5d10-5541-877d-ecef7ca1e6b4",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/actuator/info"
+    },
+    {
+      "routeId": "b6108b5f31dec6a7",
+      "requestId": "a0c9446e-9360-5049-b65b-f0df7c990440",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/actuator/metrics"
+    },
+    {
+      "routeId": "afe100575b1eafe6",
+      "requestId": "7e628be7-8f12-52d8-a533-dd026896f7e2",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/actuator/metrics"
+    },
+    {
+      "routeId": "70f4109291e3e848",
+      "requestId": "50112094-4a70-5094-8325-4e537a48f8e8",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/actuator/threaddump"
+    },
+    {
+      "routeId": "38958174d16be31f",
+      "requestId": "741d0ba5-4c7e-5443-9233-5fafc2ae2bf2",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/auth/login"
+    },
+    {
+      "routeId": "e47c2f685373afd7",
+      "requestId": "9d31de7e-41de-5c11-8c91-6a250237d49c",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/auth/logout"
+    },
+    {
+      "routeId": "e88230235de8943d",
+      "requestId": "01bb775a-f802-5f13-b03c-723ed30eda0b",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/connect/logout"
+    },
+    {
+      "routeId": "08d3280ff7f1c25f",
+      "requestId": "71d2f9cc-59ef-561a-a53f-2c72a406979d",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/connect/logout"
+    },
+    {
+      "routeId": "f9e7775c940a795f",
+      "requestId": "71b46c46-0786-5033-b65e-54efcffdd01b",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "dc85cbe8e2c1b6f5",
+      "requestId": "7f172298-2a4f-5535-ba02-16cf494b8b8f",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "8fc5982fc2bb9cdf",
+      "requestId": "b7a12de6-d187-53a1-bd79-5aa353d44955",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "77d7d1d3a0da2387",
+      "requestId": "fa1e5b10-ac71-5c7c-b215-f9a74a4295d4",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "2163f82162079f3e",
+      "requestId": "14e7db11-35bb-5dab-bbe0-6b822ab668b1",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "6b673e0eebe0ba89",
+      "requestId": "7f121773-af02-5894-9063-5bc239a455b9",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "b651ce65c1b607ef",
+      "requestId": "756d69bf-3e31-5748-a895-24afbbedfa55",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "b3ccf6c0534799a8",
+      "requestId": "f61e6767-372f-5def-96f2-5a5f07ea9f96",
+      "collection": "运维与条件接口",
+      "folder": "框架与协议/error"
+    },
+    {
+      "routeId": "36a8d1448eec9f94",
+      "requestId": "89bfe024-5f82-5a58-b6d9-3b91e9a28f43",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/authorize"
+    },
+    {
+      "routeId": "493da37d556bf94c",
+      "requestId": "75446abd-d504-57ec-95e6-4716b872bf3d",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/authorize"
+    },
+    {
+      "routeId": "7fd1146ef2b4f9ea",
+      "requestId": "2049809a-3d6a-5a6f-8bb3-d73132ba31a5",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/introspect"
+    },
+    {
+      "routeId": "aad529a95ca91f10",
+      "requestId": "ed59652f-bc01-587b-bddb-e52f89ff3bf5",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/jwks"
+    },
+    {
+      "routeId": "2db5476add9bf8fe",
+      "requestId": "a479a2d2-31c1-58ab-b26e-3e4485684ffd",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/revoke"
+    },
+    {
+      "routeId": "edb293eb21d2c8e6",
+      "requestId": "2137795d-7296-5591-ac07-6873c701898f",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/token"
+    },
+    {
+      "routeId": "43a284e48a231e01",
+      "requestId": "bf1ea5c5-1295-5b99-882d-ca92311a5fc7",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/userinfo"
+    },
+    {
+      "routeId": "c9f2a82f70ca356e",
+      "requestId": "2cdd8d1c-59a9-56d3-89d5-544b4d52c227",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/userinfo"
+    },
+    {
+      "routeId": "5bc7d07117ea0f65",
+      "requestId": "50420437-6183-52df-a94d-328237064682",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/.well-known/openid-configuration"
+    },
+    {
+      "routeId": "ff2e312663673b25",
+      "requestId": "ef6eefa2-f31a-5410-8638-140760139d56",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/connect/logout"
+    },
+    {
+      "routeId": "d1e3b9267ba4ef06",
+      "requestId": "4f9231c6-d30c-59be-bba2-2b0fb0245b4c",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/connect/logout"
+    },
+    {
+      "routeId": "b3dce7f6c6289935",
+      "requestId": "6f1d5327-187d-5b55-8e43-5156cef2800e",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/authorize"
+    },
+    {
+      "routeId": "265239d517decad9",
+      "requestId": "885d59c5-5119-55d8-a19e-80bf65035292",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/authorize"
+    },
+    {
+      "routeId": "b5c0cb317010e3af",
+      "requestId": "344a9248-21be-5251-8909-46456f507f35",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/introspect"
+    },
+    {
+      "routeId": "806a4ff5702e3b02",
+      "requestId": "7355825c-c574-5934-bcd2-4e4ddd689ed2",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/jwks"
+    },
+    {
+      "routeId": "6a88ad271495c300",
+      "requestId": "794dd450-2cc7-5a6b-9abf-46e0f57b4f01",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/revoke"
+    },
+    {
+      "routeId": "9866121a47b8f3f9",
+      "requestId": "e44f1b3b-7d20-52b0-b6f9-c0d781cdd6a6",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/oauth2/token"
+    },
+    {
+      "routeId": "3ce5b6b1bf023ba2",
+      "requestId": "fe51c8a3-f4c8-54a0-aa8d-e1aacda07eab",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/userinfo"
+    },
+    {
+      "routeId": "79536ab46074ea95",
+      "requestId": "ba925232-b1ad-5ddc-aa63-7e638f79ba5b",
+      "collection": "认证与本人会话",
+      "folder": "框架与协议/userinfo"
+    },
+    {
+      "routeId": "d1d70b221a091217",
+      "requestId": "a343aa79-15ea-56e2-b50d-4a68c82e0bae",
+      "collection": "平台控制面",
+      "folder": "授权与资源/policies/proposals"
+    },
+    {
+      "routeId": "2fc1e39cbdc5f876",
+      "requestId": "a6f9f6f1-37d7-5172-8bd4-d7f7b3e2433d",
+      "collection": "平台控制面",
+      "folder": "授权与资源/policies/proposals"
+    },
+    {
+      "routeId": "66ca30748646631b",
+      "requestId": "27f40176-fc16-507e-af67-f0755a877591",
+      "collection": "平台控制面",
+      "folder": "授权与资源/policies/proposals"
+    },
+    {
+      "routeId": "7c8d80abcb8ec3cb",
+      "requestId": "d32ca94c-d731-544b-8bc3-84158f355f17",
+      "collection": "平台控制面",
+      "folder": "授权与资源/policies/proposals"
+    },
+    {
+      "routeId": "825dcda3bfa4f6f2",
+      "requestId": "404f7a47-cac0-5e8f-82f6-a2a949296e8e",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-assignment-requests"
+    },
+    {
+      "routeId": "1e7eb2dba34061b8",
+      "requestId": "35de6313-7bd2-575e-b920-ab695924cffe",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-assignment-requests"
+    },
+    {
+      "routeId": "704d45ce1d49f6bd",
+      "requestId": "dbb43bd2-8516-5b70-bb67-b42a7461a84c",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-assignment-requests/precheck"
+    },
+    {
+      "routeId": "1266ecf5acff911c",
+      "requestId": "113f70ed-d485-5332-b03d-fefb8bf54e1c",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-assignment-requests"
+    },
+    {
+      "routeId": "857ca07a715ca8d6",
+      "requestId": "c5626de5-0084-5689-8dda-3f340a11ee63",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-assignment-requests/approve"
+    },
+    {
+      "routeId": "f536f07a8e140906",
+      "requestId": "7678a2d9-74c6-55f6-aab2-452c5a272b4c",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-assignment-requests/cancel"
+    },
+    {
+      "routeId": "a239bca3ae43c27a",
+      "requestId": "e651b075-bff0-53d2-8063-659e32768032",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-assignment-requests/reject"
+    },
+    {
+      "routeId": "012e5fa80654c23a",
+      "requestId": "aa7cb72a-4c41-5f7e-b3a2-a58ad50ec1fd",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/cardinality"
+    },
+    {
+      "routeId": "d37cc30428bf4a95",
+      "requestId": "09149984-042d-54ab-96d0-7ca41a6481dd",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/cardinality"
+    },
+    {
+      "routeId": "de2727e0b702c3e6",
+      "requestId": "017b95fc-b37c-5e02-9437-80ab959440e4",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/cardinality"
+    },
+    {
+      "routeId": "25ee843be2d5137c",
+      "requestId": "c0a948a4-4437-597f-9a50-34418c118ca4",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/hierarchy"
+    },
+    {
+      "routeId": "799d973d749be666",
+      "requestId": "8a9aa2e8-2670-5275-b696-8eca1beb6def",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/hierarchy"
+    },
+    {
+      "routeId": "5dec13d8e33d7fc7",
+      "requestId": "65f2132d-ffa6-5f97-96f6-a3144ec631b4",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/hierarchy"
+    },
+    {
+      "routeId": "3cd848962e9870d4",
+      "requestId": "b47f1063-6447-571d-a68c-279a9591707b",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/mutex"
+    },
+    {
+      "routeId": "1c2f1e0af43cb8c5",
+      "requestId": "a1bbc50c-13b9-5f22-b448-b3363f93f3d1",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/mutex"
+    },
+    {
+      "routeId": "a437c0ae86994d48",
+      "requestId": "57160b4c-3e07-559b-bdd9-b4bf49b20da8",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/mutex"
+    },
+    {
+      "routeId": "9626d69688619506",
+      "requestId": "3d1df59b-d0c9-5e4a-a780-3eb16de12c79",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/prerequisite"
+    },
+    {
+      "routeId": "37b03fb579134232",
+      "requestId": "34f25528-6ce1-583a-9d72-e35456d607cf",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/prerequisite"
+    },
+    {
+      "routeId": "a01d92dbccef8806",
+      "requestId": "5568cdbf-8a8f-5d06-97f9-2a16b74315b2",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/prerequisite"
+    },
+    {
+      "routeId": "11fec9ff8722b88b",
+      "requestId": "48df0654-adcf-5de8-9ce0-eff6eaf63396",
+      "collection": "平台控制面",
+      "folder": "授权与资源/role-constraints/violations"
+    },
+    {
+      "routeId": "11bc15d633885af5",
+      "requestId": "63744221-08df-576c-929d-13bc4f7516ea",
+      "collection": "平台控制面",
+      "folder": "授权与资源/workload-sources"
+    },
+    {
+      "routeId": "59cad6d2bd6f999a",
+      "requestId": "67240762-a83c-5856-a9c7-99bd6b9686cc",
+      "collection": "平台控制面",
+      "folder": "授权与资源/workload-sources/proposals"
+    },
+    {
+      "routeId": "231f653bfa8b17e5",
+      "requestId": "beefa06a-9349-5902-ad77-2cf9530efd2d",
+      "collection": "平台控制面",
+      "folder": "授权与资源/workload-sources/proposals"
+    },
+    {
+      "routeId": "777d6e75ef2a5fd5",
+      "requestId": "69f9e1a0-84a6-5b16-9f49-68466a8ef6a0",
+      "collection": "平台控制面",
+      "folder": "授权与资源/workload-sources/proposals"
+    },
+    {
+      "routeId": "eb7fb806a01f5313",
+      "requestId": "407b140e-9bd1-5c3c-9777-592429f8c491",
+      "collection": "平台控制面",
+      "folder": "授权与资源/workload-sources/revoke"
+    },
+    {
+      "routeId": "55c04fa9f4881251",
+      "requestId": "f85d5e69-9d1b-508d-88fa-4e052ba108f5",
+      "collection": "平台控制面",
+      "folder": "授权与资源/workload-sources/workloads"
+    },
+    {
+      "routeId": "a89a57be1a4c632c",
+      "requestId": "57603d32-8c31-58dc-ac82-0bbd32b3f5de",
+      "collection": "认证与本人会话",
+      "folder": "授权与资源/security/operation-verification"
+    },
+    {
+      "routeId": "7a32a5abd48905b7",
+      "requestId": "5630dab2-8a59-5511-888b-dbee0bfde546",
+      "collection": "认证与本人会话",
+      "folder": "授权与资源/security/operation-verification"
+    },
+    {
+      "routeId": "7db730a29dc7400a",
+      "requestId": "7b524873-d20a-51b9-9ca7-99eddf2a3f93",
+      "collection": "认证与本人会话",
+      "folder": "授权与资源/security/operation-verification"
+    },
+    {
+      "routeId": "e8c7983910519d67",
+      "requestId": "d54c9e67-3997-5967-a0bb-e31ee6b156dc",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints"
+    },
+    {
+      "routeId": "cfc30b233d6255e5",
+      "requestId": "3099e1d0-7d21-5854-91de-d8786128b917",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints"
+    },
+    {
+      "routeId": "274d59757fa6e049",
+      "requestId": "f6890e9f-7854-593f-b15e-f099ae2fbbc3",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints/batch"
+    },
+    {
+      "routeId": "ad45e7f2abf59c54",
+      "requestId": "0c0b9e51-703f-584e-84ad-9974dde3b4b4",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints"
+    },
+    {
+      "routeId": "efda109da1841173",
+      "requestId": "48880581-0b90-5a54-8973-45440444220a",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints"
+    },
+    {
+      "routeId": "5aba2c3cab4816e6",
+      "requestId": "e328e519-edd9-5b71-ae22-9e27b4633613",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints"
+    },
+    {
+      "routeId": "5cf8bd57dd4c72e0",
+      "requestId": "7f6b63d7-0542-5186-a789-6eb320ba3636",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints/dependents"
+    },
+    {
+      "routeId": "3a661fdeb1d3510c",
+      "requestId": "8018662e-de4b-5eb7-8e9c-8ce63a40304e",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints/edit"
+    },
+    {
+      "routeId": "550c333713e8db0c",
+      "requestId": "4946803e-9c87-544f-ac8f-7902d1ff56c3",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints/operation-verification"
+    },
+    {
+      "routeId": "7bc6235d901b0da3",
+      "requestId": "7cdfae5b-0bce-575f-a1d4-2e10a2da1559",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints/operation-verification"
+    },
+    {
+      "routeId": "6cf748135869d6df",
+      "requestId": "20f87433-29f8-5d2b-9ac2-6c7f43860bef",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints/requirements"
+    },
+    {
+      "routeId": "57dd934c78d36c44",
+      "requestId": "b5ade9e0-d7fc-5dd3-9143-285b5a426496",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/api-endpoints/requirements"
+    },
+    {
+      "routeId": "8f176bec17edc52c",
+      "requestId": "423e4872-ac4d-5ae5-9187-6587b0b64bf1",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus"
+    },
+    {
+      "routeId": "0462eb98e797111b",
+      "requestId": "985f432b-c167-5d57-b7ac-965ed1a66a72",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus"
+    },
+    {
+      "routeId": "0c65ea2bc5cac971",
+      "requestId": "8fe75c3b-0b5f-53a1-b5c8-a9b60336f2be",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/batch"
+    },
+    {
+      "routeId": "1a2cc67d41a678a5",
+      "requestId": "6bc02f49-44da-519d-ada7-9f4c8b1a7f3f",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/check-name"
+    },
+    {
+      "routeId": "d61bd233d0cf63a4",
+      "requestId": "0d87d89a-c5a2-5914-8c41-3f2dbf0f2863",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/check-url"
+    },
+    {
+      "routeId": "557232b9940825e1",
+      "requestId": "5602d3d0-7887-5f51-b26a-6fc0c4f178bc",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/parent"
+    },
+    {
+      "routeId": "54465da7740e4331",
+      "requestId": "402b76ff-fb77-51cc-bdfd-60a06257dc7d",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/tree"
+    },
+    {
+      "routeId": "e9b91ecd814d3ff8",
+      "requestId": "72270876-1ab2-5399-84e0-61c40783ecd8",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/tree"
+    },
+    {
+      "routeId": "d19537d9e2e5f7d1",
+      "requestId": "8d4fcb46-0160-58af-b166-a532c43b265a",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus"
+    },
+    {
+      "routeId": "04ddebb4362c4618",
+      "requestId": "0388cc2e-19e8-5608-9e13-3828e8a1a3ca",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus"
+    },
+    {
+      "routeId": "106d05fe975dbd62",
+      "requestId": "8ee74a86-3a18-55c6-abb2-cb77707b5a78",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus"
+    },
+    {
+      "routeId": "4f96000d3b21a02b",
+      "requestId": "6780f17a-7ff1-5f6a-83a2-f3630f9f8640",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/api-dependencies"
+    },
+    {
+      "routeId": "1b68a2cb85f1a4b3",
+      "requestId": "13ad6e53-268c-5bb4-a7c3-2c9975dba05d",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/api-dependencies"
+    },
+    {
+      "routeId": "4ba0f606e8e13328",
+      "requestId": "74bd3bbc-c87e-5797-b84e-298b7174041e",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/edit"
+    },
+    {
+      "routeId": "34ecba717589baed",
+      "requestId": "62f9b1d0-4218-519e-9cef-79b29180926c",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/requirements"
+    },
+    {
+      "routeId": "f7e570d941ba16f0",
+      "requestId": "bd810072-d9c2-5834-befa-15330be32f00",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/requirements"
+    },
+    {
+      "routeId": "0615aadcfd3d49e7",
+      "requestId": "52f75df6-6c80-57c7-b954-984b180e02ae",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/sort"
+    },
+    {
+      "routeId": "b26869c5afbeb600",
+      "requestId": "a51b2b68-b8c0-5b7c-9f01-b77b3fec197d",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/usage-references"
+    },
+    {
+      "routeId": "f6a4fd31b28336e3",
+      "requestId": "42037a7c-dd34-5345-b28b-03f8bd3a963d",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/menus/usage-references"
+    },
+    {
+      "routeId": "be59ca8fb68d9d69",
+      "requestId": "1605e288-5b37-545c-a72d-8c40760c2994",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/navigation/ui-actions"
+    },
+    {
+      "routeId": "c50845c4f7b8d120",
+      "requestId": "57740328-97b3-5872-be47-df3ddf6e49c6",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/permissions"
+    },
+    {
+      "routeId": "6cfafdcb2ed78598",
+      "requestId": "4b093803-5755-5de5-9e43-5ebfce99d284",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/permissions/options"
+    },
+    {
+      "routeId": "be7b9a05e9366a92",
+      "requestId": "61dc6168-f5d4-5aeb-8d80-fb16ebc58c9d",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/permissions"
+    },
+    {
+      "routeId": "3a068eb196e1502b",
+      "requestId": "67d22db3-4a39-5031-942e-87e3a90c3772",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/permissions/enabled"
+    },
+    {
+      "routeId": "730b5dda9241c214",
+      "requestId": "b58ee714-db65-5482-9cc1-ac0664d7a356",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/permissions/roles"
+    },
+    {
+      "routeId": "301a9e79e774d677",
+      "requestId": "19633fae-0980-5480-8512-c76f77ab32ef",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/permissions/workflow-snapshot"
+    },
+    {
+      "routeId": "e3ac80e53ee4b81d",
+      "requestId": "f3adf208-371c-5f30-9885-37254a9b3023",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/cardinality"
+    },
+    {
+      "routeId": "f699ec179de95c95",
+      "requestId": "41c60a19-a3c7-53d0-8dcc-7f9db8d1ccc8",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/cardinality"
+    },
+    {
+      "routeId": "67279978793b73ba",
+      "requestId": "ebd13574-857b-563d-9d86-7bb06e7f6e95",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/cardinality"
+    },
+    {
+      "routeId": "b5fd1169e1f6fcb2",
+      "requestId": "d34c762f-ee31-5e12-a91d-f41ca2731037",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/hierarchy"
+    },
+    {
+      "routeId": "214bf3a13998e952",
+      "requestId": "1dfeb0d5-84d5-5fd0-863b-b5d56980b99c",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/hierarchy"
+    },
+    {
+      "routeId": "a7296919143692f9",
+      "requestId": "3d567140-4ae2-5e41-9212-689e110654a7",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/hierarchy"
+    },
+    {
+      "routeId": "eb9b51389508bf06",
+      "requestId": "f9e798cc-f2ae-5035-bd50-932a6efe0956",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/mutex"
+    },
+    {
+      "routeId": "60bf1d93158f1cea",
+      "requestId": "a0152357-418d-5653-8ff4-315a965c01d9",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/mutex"
+    },
+    {
+      "routeId": "40481a684db31791",
+      "requestId": "500dfaa3-2015-5da1-bf98-b3501a0745a5",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/mutex"
+    },
+    {
+      "routeId": "24cee8b238344f1e",
+      "requestId": "aad18781-b999-5506-9259-117fa693cb7b",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/prerequisite"
+    },
+    {
+      "routeId": "d5e04d9619ed7a5d",
+      "requestId": "2b463902-9667-5bc1-b112-095f64c5ba65",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/prerequisite"
+    },
+    {
+      "routeId": "a7a1beec85e3b97d",
+      "requestId": "13423c77-0bbb-5234-bc0c-b69155cf1f74",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/prerequisite"
+    },
+    {
+      "routeId": "2f92587ee032b936",
+      "requestId": "f9569be8-023a-5b01-9c5b-70784b373539",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/role-constraints/violations"
+    },
+    {
+      "routeId": "10036279aed64d78",
+      "requestId": "dc28957d-7782-572b-871f-db035704c8ce",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles"
+    },
+    {
+      "routeId": "670dab3bfa111200",
+      "requestId": "eed930e8-5152-507c-96b6-8ffe871d579d",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles"
+    },
+    {
+      "routeId": "f617b13c6c31cd14",
+      "requestId": "ece02562-a313-5f9d-99b9-377ab7c02b89",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/all"
+    },
+    {
+      "routeId": "a5b1886e960f4720",
+      "requestId": "0c775091-315b-56a7-8fd8-6a86571ba66e",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles"
+    },
+    {
+      "routeId": "a1aadf0bcc702cc0",
+      "requestId": "71a78b17-309b-5d10-b170-a7147a561992",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles"
+    },
+    {
+      "routeId": "d693f8d1be5350a4",
+      "requestId": "f6f81667-c782-5a48-b865-e6e3222bb44e",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles"
+    },
+    {
+      "routeId": "4ac2c17218ec1a23",
+      "requestId": "da291471-2cc6-592c-ae2d-b856f5aee18e",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/edit"
+    },
+    {
+      "routeId": "5d08981456aa74bc",
+      "requestId": "b7ad07f3-00e6-57c9-9add-8ec9b7e469f9",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/member-candidates"
+    },
+    {
+      "routeId": "891c8fb049c76bf0",
+      "requestId": "ae3b7eb4-8a95-53c2-91c8-497dd42d2c92",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/members"
+    },
+    {
+      "routeId": "fa7d9b67dc1603a5",
+      "requestId": "4e6d573d-3852-575f-8e03-06f1db856397",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/members"
+    },
+    {
+      "routeId": "bf84dc7c5e832489",
+      "requestId": "a3f6f23a-c6c9-56c3-9d67-5eefd811af0b",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/navigation-grants"
+    },
+    {
+      "routeId": "bb575bdbcfdc2daf",
+      "requestId": "5a20cddc-8e56-5805-84e1-f0e275fcbc7c",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/navigation-grants"
+    },
+    {
+      "routeId": "2c1569344bf7e6f8",
+      "requestId": "314dab79-e917-5e6d-9b98-a0b40e33c85a",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/permissions"
+    },
+    {
+      "routeId": "8fae8b7fda021f32",
+      "requestId": "c7dbf588-58f8-5a10-95ef-997fb7ebe17d",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/permissions"
+    },
+    {
+      "routeId": "8d2b77520910fe80",
+      "requestId": "de18f27f-c794-5b33-b136-a2378ac3f8d6",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/workflow-snapshot"
+    },
+    {
+      "routeId": "842b6d69f9295041",
+      "requestId": "1f291cbb-c87e-5442-8efe-a0e8b5637eca",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/permission-grants"
+    },
+    {
+      "routeId": "716c9b6e6ae72915",
+      "requestId": "9bc2d571-0f5b-5131-8ac8-d79b58f4f52e",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/permission-grants"
+    },
+    {
+      "routeId": "07ac87724dad8617",
+      "requestId": "3df352e4-ed2d-520c-914b-61c3e8cf5d59",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/roles/permission-grants"
+    },
+    {
+      "routeId": "58182a12d35a9cb5",
+      "requestId": "32543a37-e100-5530-9563-d4c1c08b7c64",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions"
+    },
+    {
+      "routeId": "69b8ca3958f2e967",
+      "requestId": "9e727b58-97a4-56c9-8243-85277f0f6cbe",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions"
+    },
+    {
+      "routeId": "e24e730bf5366cd9",
+      "requestId": "1fdd1b7d-e8ba-5570-b7b3-11674e494b14",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions/batch"
+    },
+    {
+      "routeId": "ebea250ac3f0e3de",
+      "requestId": "41192864-e505-5966-b849-095a1b7c995c",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions"
+    },
+    {
+      "routeId": "d87e8dd8e9067485",
+      "requestId": "63f3cd41-98e9-54ae-9a78-70c31dae3b87",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions"
+    },
+    {
+      "routeId": "e74d3466fc25b535",
+      "requestId": "db555db9-8977-5f9a-862d-0428181748f4",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions"
+    },
+    {
+      "routeId": "c256cef9c2608d9c",
+      "requestId": "7da14608-bba1-51c2-a684-85a059581a20",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions/api-dependencies"
+    },
+    {
+      "routeId": "e054575f52b10e18",
+      "requestId": "0248f7b2-1b01-5427-a75a-c11abb26d00b",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions/api-dependencies"
+    },
+    {
+      "routeId": "686c4a22a4b64472",
+      "requestId": "6af4081c-9e0a-582e-81e0-45b52f3f69f0",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions/edit"
+    },
+    {
+      "routeId": "a4fd7885e17c7b41",
+      "requestId": "ef6b8633-35d6-5cdb-935c-8016f7a4022e",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions/requirements"
+    },
+    {
+      "routeId": "e9b44f7ed90743c7",
+      "requestId": "cc7095cd-8ad6-594b-96db-5026866ca75c",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/ui-actions/requirements"
+    },
+    {
+      "routeId": "183b943d17a68ea7",
+      "requestId": "fee213f9-9fb2-514c-a81c-28890f1de3dd",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/users/role-assignments"
+    },
+    {
+      "routeId": "05c17d0d08a77bec",
+      "requestId": "2ebb2c48-c230-5c45-a39e-bb4ef90afea0",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/users/role-assignments"
+    },
+    {
+      "routeId": "d2768afbb9914eff",
+      "requestId": "dc5f02a9-22d7-5cc1-b7ac-46acdddd6f29",
+      "collection": "租户及业务控制面",
+      "folder": "授权与资源/users/role-candidates"
+    },
+    {
+      "routeId": "b75df031f949a4a9",
+      "requestId": "009fbd70-4816-5f9e-9691-77f93152ff4b",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authentication"
+    },
+    {
+      "routeId": "f894956421a6f525",
+      "requestId": "ba20112d-0622-53c0-9296-0790e0d680ea",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authentication"
+    },
+    {
+      "routeId": "704f3102e93d0c53",
+      "requestId": "0f2525e3-f743-530d-82e0-b2c157cc3780",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authentication"
+    },
+    {
+      "routeId": "1bda0b8def2f3fee",
+      "requestId": "79660e76-594a-505e-91e7-abdfacb6d987",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "033baf1e277f4966",
+      "requestId": "f98427df-9741-53a3-97a2-91ef5bf09071",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "fe0ab2cc45ed941f",
+      "requestId": "7202da8d-afcd-54d0-96cf-7f69483fe124",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "0b32075c7e7cacd4",
+      "requestId": "b6d6789c-950c-5101-baac-abe6609c3988",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "ea98fa21d763d43d",
+      "requestId": "fc0502fa-d20c-5040-82a7-cd04c62647c7",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "e5eaaaac46d0f6f7",
+      "requestId": "bf0f4bf0-a07c-5911-a96f-adca288c7ff9",
+      "collection": "平台控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "03368ee39d51e650",
+      "requestId": "78a3bfef-f3fc-5ed9-b524-9de5acafd2c9",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authentication"
+    },
+    {
+      "routeId": "f7f54aaa06df8f3f",
+      "requestId": "1d34f2f2-3be4-59d6-bda9-05444f114cb3",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authentication"
+    },
+    {
+      "routeId": "13b4df60dfaae4ac",
+      "requestId": "b2823e6a-b8b6-5780-bd1a-138d49d5db14",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authentication"
+    },
+    {
+      "routeId": "b8659cb856bcbd43",
+      "requestId": "d2c5726f-40cc-58e6-82f4-b9fec2303ceb",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "7a7b9ba58dac7da2",
+      "requestId": "0d250768-16d9-5487-bf51-7a6ee1f9bff6",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "78fa0e14d114af7b",
+      "requestId": "79fc1476-1a29-53a6-a2b8-768134fe7049",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "6de15f521ce004e4",
+      "requestId": "3abc928c-dbf9-5ac6-859a-6f13c68b46d1",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "be865d9677058f61",
+      "requestId": "3a5dfcb9-f904-5263-a40c-be073f9c7f5a",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "f0a08f3ab9b2723a",
+      "requestId": "38d4927b-5ebd-5a5c-8eb6-39db224c228e",
+      "collection": "租户及业务控制面",
+      "folder": "审计/audit/authorization"
+    },
+    {
+      "routeId": "c76b8f7ca6fae7c1",
+      "requestId": "7f14c823-4f3d-5952-97a0-5e71e64c5d52",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "b4912ede21b78b4a",
+      "requestId": "aca4ccb4-20f3-51f8-b938-d1523cf98ec0",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "9bb5925bc15bada9",
+      "requestId": "ee08f83f-7080-5a45-82b4-995a63318ee3",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "dee90707a585a789",
+      "requestId": "417b8d6e-4147-5426-bf94-33970adfa822",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "1493b79ec5b6ced7",
+      "requestId": "424e3fbe-2b26-54fb-ae00-a6fc2f3d1583",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "4ae1f901ebc3265c",
+      "requestId": "f755e193-03f9-5150-96c1-27ff179da522",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "34591cdc7b664156",
+      "requestId": "56c30df2-baf0-51cf-b523-bbff924fc133",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "5946b7a52d3eed99",
+      "requestId": "3b24d490-2388-5112-b87a-1bee1f9c9092",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "323b5c7027d1792e",
+      "requestId": "e3df27df-00c0-5612-876c-943956ffeb2b",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "0ef24a71d2d1a189",
+      "requestId": "1025fcea-6c84-5a0e-8446-625b7d62510b",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "72be9b241c415aeb",
+      "requestId": "ed16dc7f-1625-595d-b689-5f9105155f02",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/overlays"
+    },
+    {
+      "routeId": "e6bffa0e6cb54a2a",
+      "requestId": "295810b4-173f-5bbb-9e24-dc0ffd630b8e",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/overlays"
+    },
+    {
+      "routeId": "66b1b023f4b5cb07",
+      "requestId": "fb665bac-8570-5eaa-ba61-a06313e95c54",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/overlays"
+    },
+    {
+      "routeId": "68f24cc57ea32e05",
+      "requestId": "71cc9f70-10bc-589a-8dbd-7be7c505001f",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/overlays"
+    },
+    {
+      "routeId": "8b63cff7dfdbade9",
+      "requestId": "b86cccff-3096-54d9-8a41-580fecfca13b",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "8ba9891a96427a40",
+      "requestId": "0cb26365-d58b-570a-893b-ac7fd23c7109",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "fb483b671c21ab3e",
+      "requestId": "6ae60f7e-8f5d-5b3c-b770-bd4b8a32748e",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "42ae4e9ee4957827",
+      "requestId": "68a99562-69e4-549c-a29a-1f3c5ad1961a",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "affec4af18a6f4f2",
+      "requestId": "46e60d8b-cd1e-51ad-97f9-ffc56ce262cf",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "29a97f81f0717ef0",
+      "requestId": "d0e72896-993b-53c7-bd28-d403f10d01d5",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "9a4e6f74e434f9a5",
+      "requestId": "7fcf8cf3-1728-54ef-88dd-dec717600485",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "c6eff768c110df2e",
+      "requestId": "6e5e6a6a-21ee-5655-a45f-942dc5739426",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "3c96c539d214ae3c",
+      "requestId": "bbff387e-37f0-5b3c-b7d6-744451d3fe85",
+      "collection": "租户及业务控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "099ef692cd0e27f8",
+      "requestId": "97d85df2-67b4-553d-9a95-446b5ee9a14b",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "6ec298c2380d12a5",
+      "requestId": "671018d1-aa5b-52a7-861f-dc95e317158e",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "bdcf99f2b577b5dd",
+      "requestId": "cba9f02e-2db8-5a60-9690-fe2c1e1e5cde",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "9db8f76773c95bd2",
+      "requestId": "24ba5314-68cc-50ce-9c6c-f148aed03a15",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "ac72bdeccd98bdb1",
+      "requestId": "de99894b-10b1-5f68-944c-568d937bfcd0",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "23b2e3b420e05eee",
+      "requestId": "cdbc34a1-d1ad-5d56-a99f-99eb539c3861",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "8ce78c520bd9c9c6",
+      "requestId": "d7e5fcb7-4c2c-5163-a168-6c11a1b2b5f1",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "574e7d4901e4c0df",
+      "requestId": "f8c09aac-32d6-5943-bd0b-c93b74ebdcc2",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "7d18fb4f09afe515",
+      "requestId": "a74188a8-0f71-59d6-898a-bcd903723229",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "8b5a52d2743e6c2f",
+      "requestId": "5cc42b4e-796f-566f-a6b1-49fae779c5ff",
+      "collection": "平台控制面",
+      "folder": "字典/dict/items"
+    },
+    {
+      "routeId": "a0cf3fd9ab0735ea",
+      "requestId": "ccd904d8-b8b4-5c7b-b30d-e66cae1b903a",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "7e8f10b973c5c132",
+      "requestId": "e5587135-68a2-5f72-acdd-05f92f9176dc",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "a1241a4a157dac9e",
+      "requestId": "e1add6dd-2a03-5137-a7ff-78e6f9fabb29",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "cb637e98d36a1cd4",
+      "requestId": "90626ec9-7a4a-5a26-960c-a79dbffd3741",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "3f3ea67140382d79",
+      "requestId": "98b7ae1c-aeb5-5293-bac2-2058cf97dadd",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "da8fd417f6511710",
+      "requestId": "bf6feaf4-d884-5f84-b40a-6e6d3b562974",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "cbf0e22eb17d779a",
+      "requestId": "04733ff8-30c4-5ee5-b01a-6999cd5f7316",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "4cd385eeb5c200e5",
+      "requestId": "0e7415b8-ee78-540d-8871-2daa7c7ce66e",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "b057f3f612e697bb",
+      "requestId": "ae087be2-b09b-5560-b9a9-e47b3d93e731",
+      "collection": "平台控制面",
+      "folder": "字典/dict/types"
+    },
+    {
+      "routeId": "c7caff231a724f03",
+      "requestId": "05e3cb30-aca4-5dab-8e9b-f84f8e8a56d1",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "46d374a78dd011e4",
+      "requestId": "1ed40614-e6a1-5019-9916-91b3469656ca",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "42fd56e68b241478",
+      "requestId": "4b97aee2-b027-5473-9033-6cdb880d0ee4",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "e36347ef0063af99",
+      "requestId": "e06dea41-d435-5b13-8e6d-dc9701a44e98",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "61e51a7a3eefb80e",
+      "requestId": "6874e07f-04ba-5c37-bc27-21944b883edb",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "e33181b4604977b7",
+      "requestId": "cac9c83e-f590-540e-ada5-fa9e13e6c4d0",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "b07ac879ef89de2d",
+      "requestId": "fd447eca-a333-5017-822a-55eb768a763e",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "b2750807665e5155",
+      "requestId": "36750128-a9de-5d31-b17f-41af084b5982",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "16abaa1331d7536b",
+      "requestId": "c3f4385f-d0d8-5ed7-849d-9e9a9f7e0d07",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "bb9311cce6727a0a",
+      "requestId": "b7a0a195-a42e-5ec3-8edc-1b5d844935e0",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "c06ef0a442bcbf0f",
+      "requestId": "bdea2e94-b951-5526-9dd5-f265086559b8",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "26ebaf806dfd7d5d",
+      "requestId": "49f070ca-1e4e-5f4d-b16b-c2e376268d26",
+      "collection": "运维与条件接口",
+      "folder": "导出/demo/export-usage"
+    },
+    {
+      "routeId": "e8a74dea7e841c84",
+      "requestId": "94598075-ba84-5a64-8dce-7b578cfba683",
+      "collection": "租户及业务控制面",
+      "folder": "导出/export/async"
+    },
+    {
+      "routeId": "75ff9782310a2a0d",
+      "requestId": "41d79e18-da6b-56eb-89d1-3b6e96bac0da",
+      "collection": "租户及业务控制面",
+      "folder": "导出/export/prepare"
+    },
+    {
+      "routeId": "dfc6bf52dcaa69b6",
+      "requestId": "b4664ec8-ae39-5b23-b1a6-3e1430d3ff93",
+      "collection": "租户及业务控制面",
+      "folder": "导出/export/prepare"
+    },
+    {
+      "routeId": "28731f443b8db920",
+      "requestId": "c3a905e5-4b8f-5a2f-8bb1-7bf477b98d79",
+      "collection": "租户及业务控制面",
+      "folder": "导出/export/sync"
+    },
+    {
+      "routeId": "78e70a222fed2dc4",
+      "requestId": "12ce2a6f-95ba-5c0d-b7dc-1ae485f8ad43",
+      "collection": "租户及业务控制面",
+      "folder": "导出/export/task"
+    },
+    {
+      "routeId": "2512ebe5518c3bbc",
+      "requestId": "7e29f5f9-49cc-55f6-a5eb-753fc5db33d0",
+      "collection": "平台控制面",
+      "folder": "导出/export/tasks"
+    },
+    {
+      "routeId": "66c18db169199179",
+      "requestId": "e569029e-735a-5c1d-a6f8-910a13a25ed1",
+      "collection": "平台控制面",
+      "folder": "导出/export/tasks"
+    },
+    {
+      "routeId": "76c932a2267d4431",
+      "requestId": "4f437869-9bc8-50dd-b252-bfc011a9b6ea",
+      "collection": "租户及业务控制面",
+      "folder": "导出/export/tasks"
+    },
+    {
+      "routeId": "06641409026306a6",
+      "requestId": "0fce5f57-517c-509c-8ab7-e02d1b4dd511",
+      "collection": "租户及业务控制面",
+      "folder": "导出/export/tasks"
+    },
+    {
+      "routeId": "9f841c70eeb5e7c8",
+      "requestId": "a42e78b7-e649-52b9-afd8-ac2e93943815",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/blacklist"
+    },
+    {
+      "routeId": "b75b68f6e7e89112",
+      "requestId": "4cfffc9d-de10-58e2-99d5-e13dc7ffdb2a",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/blacklist"
+    },
+    {
+      "routeId": "fbd1903cad50f0c6",
+      "requestId": "b3289fe3-3e57-560c-a7af-42e36fc296ca",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/blacklist"
+    },
+    {
+      "routeId": "a574f6caa4efba89",
+      "requestId": "d3e67296-7621-5475-9258-6ccc1669ae33",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/records"
+    },
+    {
+      "routeId": "fde5ca35a83a917c",
+      "requestId": "25d5eb6a-a3ad-543f-a74b-9673a00268de",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/records"
+    },
+    {
+      "routeId": "b28cf13eb145e18f",
+      "requestId": "b3a687f4-bd47-5f98-bbeb-5163906ff403",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/rules"
+    },
+    {
+      "routeId": "a33f043843661f3f",
+      "requestId": "8ba5daa1-21ac-541c-ab68-120efa6826cf",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/rules"
+    },
+    {
+      "routeId": "d2fa918c293f21b5",
+      "requestId": "6d9e58d3-2b2e-5ead-bd10-9e69697bf740",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/rules"
+    },
+    {
+      "routeId": "d452b5bfebfac181",
+      "requestId": "4b9e2aef-d6de-5520-ada2-62635b94fb78",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/rules"
+    },
+    {
+      "routeId": "fdbb9312e901190f",
+      "requestId": "754343e7-013d-532c-b4a2-a51fecf2aa2e",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/rules"
+    },
+    {
+      "routeId": "7aa51d166adda8ac",
+      "requestId": "775732f7-c393-5f5a-8dee-6326dfcae551",
+      "collection": "运维与条件接口",
+      "folder": "幂等/console/rules"
+    },
+    {
+      "routeId": "9278d25a928b1227",
+      "requestId": "3d67ba61-b902-5588-9a51-06dbcb4e71d9",
+      "collection": "运维与条件接口",
+      "folder": "幂等/idempotent/execute"
+    },
+    {
+      "routeId": "e997356940f68060",
+      "requestId": "461f66d9-5658-5550-93cf-8728153e28b1",
+      "collection": "运维与条件接口",
+      "folder": "幂等/idempotent/release"
+    },
+    {
+      "routeId": "8e9fe2834548032a",
+      "requestId": "0400bc01-d0a9-5e4c-9ece-b6f80a206191",
+      "collection": "运维与条件接口",
+      "folder": "幂等/idempotent/token"
+    },
+    {
+      "routeId": "e300da98ce763013",
+      "requestId": "1704dc5f-ef69-5495-9db6-18ef15401c15",
+      "collection": "运维与条件接口",
+      "folder": "幂等/idempotent/token"
+    },
+    {
+      "routeId": "f569217730ea41bf",
+      "requestId": "56312463-1df7-587b-b4d8-ab1c841376da",
+      "collection": "运维与条件接口",
+      "folder": "幂等/idempotent/validate"
+    },
+    {
+      "routeId": "feccdc0cbc313758",
+      "requestId": "fc2637e5-de41-55e9-b185-1ebeece5f449",
+      "collection": "运维与条件接口",
+      "folder": "幂等/metrics/idempotent"
+    },
+    {
+      "routeId": "95e0e90c4512e3be",
+      "requestId": "cea3f540-6bcf-5375-ad4e-4d8402886577",
+      "collection": "运维与条件接口",
+      "folder": "幂等/metrics/idempotent"
+    },
+    {
+      "routeId": "cf1168fbef28d8d9",
+      "requestId": "5a01d65b-37b1-5e3a-94b3-eef54f182c56",
+      "collection": "运维与条件接口",
+      "folder": "幂等/metrics/idempotent"
+    },
+    {
+      "routeId": "d1570768662b1933",
+      "requestId": "aaf0655d-ae52-59e4-b63c-8738f61138cb",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/csrf"
+    },
+    {
+      "routeId": "49c5c025c374d7c9",
+      "requestId": "d316db4b-9fd5-57eb-9626-d08953a873c2",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/login"
+    },
+    {
+      "routeId": "85151d5c7c4239a1",
+      "requestId": "d3fd9311-646d-5665-9402-03bdde674165",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/sessions"
+    },
+    {
+      "routeId": "749813efabfdcd1f",
+      "requestId": "560ea3c4-d887-57de-8db5-294f34120dbd",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/sessions"
+    },
+    {
+      "routeId": "d25d19dafb7840bb",
+      "requestId": "4af58bc0-1d3f-5f7c-a2c7-1aade84dad6a",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/sessions"
+    },
+    {
+      "routeId": "00ddfc268ac0bef3",
+      "requestId": "ac9f63bf-348c-5dfa-a916-da5ef43fb730",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/status"
+    },
+    {
+      "routeId": "32d39876b76d2028",
+      "requestId": "d67d0885-9600-5762-85d8-f5854cf2ce50",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/totp-bind"
+    },
+    {
+      "routeId": "30a7bd3aa302e07b",
+      "requestId": "89a6dc8b-9853-53d5-a208-b6e4f566df65",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/totp-verify"
+    },
+    {
+      "routeId": "d21d931ff24051f7",
+      "requestId": "df43e1b1-578c-5c1f-9b54-568d7025dd24",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/totp"
+    },
+    {
+      "routeId": "1c8302aa0ea9c9d8",
+      "requestId": "97fd1455-dd1d-55b9-850b-8b259b3b337f",
+      "collection": "认证与本人会话",
+      "folder": "认证与会话/security/totp"
+    },
+    {
+      "routeId": "84ffb0019fff369f",
+      "requestId": "ddb5e316-68ba-5a79-9f54-fa1d34961a0a",
+      "collection": "运维与条件接口",
+      "folder": "认证与会话/platform/token-debug"
+    },
+    {
+      "routeId": "a9d60e783138336c",
+      "requestId": "1426ee5d-f647-5d01-a411-272bffc0dda4",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/root"
+    },
+    {
+      "routeId": "f731df785ec1bc6e",
+      "requestId": "e86f32c0-e290-50fa-a0e5-79ff70d15128",
+      "collection": "平台控制面",
+      "folder": "身份与账号/identities"
+    },
+    {
+      "routeId": "4b1451495f026fcc",
+      "requestId": "ca4febb2-177e-5548-b100-e3fdd1712d31",
+      "collection": "平台控制面",
+      "folder": "身份与账号/identities"
+    },
+    {
+      "routeId": "e07988a487bb1e68",
+      "requestId": "b7246140-37cb-5b11-a98a-b34e9e1519fe",
+      "collection": "平台控制面",
+      "folder": "身份与账号/identities"
+    },
+    {
+      "routeId": "edfdff0c66986b49",
+      "requestId": "54913233-a386-5410-a1db-b98b5ac7ba35",
+      "collection": "平台控制面",
+      "folder": "身份与账号/identities/deletion"
+    },
+    {
+      "routeId": "9e9f0889f0a1d5c6",
+      "requestId": "ce219d53-0d6f-5974-8900-b3e98046a69d",
+      "collection": "平台控制面",
+      "folder": "身份与账号/identities/edit"
+    },
+    {
+      "routeId": "6feb94d60826188a",
+      "requestId": "920c147b-ed91-5caf-881b-31c86e3a15de",
+      "collection": "平台控制面",
+      "folder": "身份与账号/identities/password-reset"
+    },
+    {
+      "routeId": "a9de1ed5b8f682d9",
+      "requestId": "83ce4cf4-1dcc-598a-a1d5-cf63233fd05e",
+      "collection": "平台控制面",
+      "folder": "身份与账号/identities/password-reset"
+    },
+    {
+      "routeId": "4a240292ba6ca038",
+      "requestId": "1051617e-9c2d-5a9e-8e49-bf21ade674dc",
+      "collection": "平台控制面",
+      "folder": "身份与账号/roles/options"
+    },
+    {
+      "routeId": "06235364aff07032",
+      "requestId": "eeee959d-181f-5fae-958a-5ab18bc4f769",
+      "collection": "平台控制面",
+      "folder": "身份与账号/tenants/memberships"
+    },
+    {
+      "routeId": "e62a0f52902f5d18",
+      "requestId": "c04e8447-53ff-5e8c-8678-98cec6344907",
+      "collection": "平台控制面",
+      "folder": "身份与账号/tenants/memberships"
+    },
+    {
+      "routeId": "1c535158a827a480",
+      "requestId": "1bf2ed5f-0624-588d-8dcd-240f70c15b8b",
+      "collection": "平台控制面",
+      "folder": "身份与账号/tenants/users"
+    },
+    {
+      "routeId": "038e55b844f3e245",
+      "requestId": "c1fe844e-b112-5606-9232-9bef98cbf88d",
+      "collection": "平台控制面",
+      "folder": "身份与账号/tenants/users"
+    },
+    {
+      "routeId": "6d3afb3e19990d61",
+      "requestId": "2e26da7b-454e-54a8-b8b3-4fb73e7cce7c",
+      "collection": "平台控制面",
+      "folder": "身份与账号/user-provisions"
+    },
+    {
+      "routeId": "0cf8cf700d74355c",
+      "requestId": "01463ed6-d234-5f14-908c-bcbd23e66faa",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users"
+    },
+    {
+      "routeId": "141b63a5c46440c9",
+      "requestId": "74e76a76-a96a-5762-b85f-66e81e7b33c2",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users"
+    },
+    {
+      "routeId": "4ddf5d85365e7b7a",
+      "requestId": "f37126d9-850b-5091-bb5b-2b68b65fbf2f",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users/batch-delete"
+    },
+    {
+      "routeId": "5161df79437c5b85",
+      "requestId": "12cc58e4-ab36-544c-8b31-d42c09910ecb",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users/reference-options"
+    },
+    {
+      "routeId": "2dacfe629e6604de",
+      "requestId": "ad58fee3-e045-508c-951e-09aeb31e4eed",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users"
+    },
+    {
+      "routeId": "ad6bf57196c5e75d",
+      "requestId": "68528ede-4725-5f8e-8630-8dfb3a2d21be",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users/roles"
+    },
+    {
+      "routeId": "69b562c6f2fa53fe",
+      "requestId": "f16c8e9e-d349-56bf-a143-5a12b67b8eae",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users/roles"
+    },
+    {
+      "routeId": "6be6f4a0b344b0f7",
+      "requestId": "0e73440c-3bb6-57c1-9fc4-1035aec340da",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users/roles"
+    },
+    {
+      "routeId": "a01515efeb4a1bc1",
+      "requestId": "bc87c208-e416-5034-b782-fe8d8da55f9a",
+      "collection": "平台控制面",
+      "folder": "身份与账号/users/status"
+    },
+    {
+      "routeId": "ba3aaa551c700758",
+      "requestId": "8a0011b9-77ff-5f89-b079-2cfd91e46ec1",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/authorization/events"
+    },
+    {
+      "routeId": "09967bf8a95d64a1",
+      "requestId": "15c8642c-a85b-5033-817d-57f04c0f7921",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/credential"
+    },
+    {
+      "routeId": "4e44d55a90ded430",
+      "requestId": "c510c412-700f-5113-94d8-d49767a02443",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/password"
+    },
+    {
+      "routeId": "d4535547e2df1b65",
+      "requestId": "e0e2c941-8cb9-5f6b-ab4e-d73da87e9523",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/profile"
+    },
+    {
+      "routeId": "474642ac42a23e36",
+      "requestId": "a114b1c0-5d1d-5571-bc72-e017c752c374",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/profile"
+    },
+    {
+      "routeId": "cb23148e648d28db",
+      "requestId": "9d5cd028-c178-5f90-9060-89e1d6be8290",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/totp"
+    },
+    {
+      "routeId": "158fd5b5daf63530",
+      "requestId": "ed3d7b2e-42c4-537c-b55a-b0f0955d1d20",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/totp"
+    },
+    {
+      "routeId": "fe5caffc55fb3001",
+      "requestId": "e4c70ff7-8f52-570d-8e1e-b3b588ceb31e",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/totp"
+    },
+    {
+      "routeId": "1dd58aacfba8204c",
+      "requestId": "336fc3fa-6cee-5eaf-876b-fabc13fbf916",
+      "collection": "认证与本人会话",
+      "folder": "身份与账号/identity/totp"
+    },
+    {
+      "routeId": "5077ad299a7b77d5",
+      "requestId": "c9e8576d-6c91-54b5-a17e-51a47bd546fc",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships"
+    },
+    {
+      "routeId": "e787225f05cb9046",
+      "requestId": "01281fb5-50fc-5dad-8525-b4a464222767",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/batch"
+    },
+    {
+      "routeId": "11354f501babd8aa",
+      "requestId": "b35d5f9b-3bb7-5a89-b03d-484f1d885493",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/batch"
+    },
+    {
+      "routeId": "ccec414830cfa2f7",
+      "requestId": "ddf04100-777e-5552-a4a0-6b5919f34914",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/batch"
+    },
+    {
+      "routeId": "7d9de3d682e558f4",
+      "requestId": "06441b01-a2f7-54f2-829b-80c16aef48e4",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/invitations"
+    },
+    {
+      "routeId": "c30b0a2a0c0a83b8",
+      "requestId": "ad5e362d-f088-541c-a3c2-3646b5ad2190",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/invitations"
+    },
+    {
+      "routeId": "169a2ba840e1b580",
+      "requestId": "ea764638-3c78-5304-9ff9-f909c2efd7ce",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/join"
+    },
+    {
+      "routeId": "d42fec4cb0a9a8a4",
+      "requestId": "0493e627-56dc-5767-89a7-479097253b09",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships"
+    },
+    {
+      "routeId": "688b20e0531ac571",
+      "requestId": "1b80458e-fc56-5d08-9c37-29fedbbd509c",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/remove"
+    },
+    {
+      "routeId": "625e9bd5545a8283",
+      "requestId": "0b6d4801-fc63-52bd-af4b-98c898c67bf1",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/resume"
+    },
+    {
+      "routeId": "ba5d26b9b45dea5f",
+      "requestId": "7462b9f7-f573-5fee-9c9b-542a660512fe",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/tenant-memberships/suspend"
+    },
+    {
+      "routeId": "196020e9320b2cb4",
+      "requestId": "18040e6c-19c3-5ccf-900a-86b38eda7eb3",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/user-provisions"
+    },
+    {
+      "routeId": "672fc0db1489832b",
+      "requestId": "937eb552-4ae8-5148-897b-101662596847",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users"
+    },
+    {
+      "routeId": "372a61c7c0d0d67e",
+      "requestId": "4e44170d-9654-501a-8935-d66e5548521f",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "c9c1360de074d892",
+      "requestId": "62cefd42-f615-5b36-af0f-b794d94034a6",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "674da80d086f29f3",
+      "requestId": "c7e1dd25-2891-5d7f-a729-0cce26e1897a",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "d7c24c07626f3bcf",
+      "requestId": "38ed566a-4832-5bbe-a74c-86c1a5193f51",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "13fcf41cf589b503",
+      "requestId": "50e0fd4f-68bd-5d3d-acae-ce03b5f851e4",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "3c3e13759b6d3512",
+      "requestId": "20353753-dd74-5e83-9197-c17cf8a2b1f8",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "87ce0c17be340294",
+      "requestId": "8f59e459-1e2f-54e6-982c-8a5566b01bdf",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "13c63b8f021a605d",
+      "requestId": "0b309d8f-de3f-5212-8e9f-6a1c659ef1f2",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "e9e803b546bc8d4e",
+      "requestId": "a1ddc427-8d3f-5bd1-b1b5-7183cdb05795",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/current"
+    },
+    {
+      "routeId": "ba44b98047bb9005",
+      "requestId": "899de92a-4937-58ad-a880-371549b365d1",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users"
+    },
+    {
+      "routeId": "de0878419bda6723",
+      "requestId": "6d72009c-7b33-514d-b05e-82184403734d",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/avatar"
+    },
+    {
+      "routeId": "983ffec2fb55bc04",
+      "requestId": "e05f3098-2f85-581c-97c5-22b67f483451",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/profile"
+    },
+    {
+      "routeId": "8f2c4cd42ff04b96",
+      "requestId": "21a0df61-38be-50ce-aee7-4bbfd00a0a07",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/profile"
+    },
+    {
+      "routeId": "f92eb0893a7e0f0c",
+      "requestId": "25c645e0-6676-512d-8060-4ade8eff7e2f",
+      "collection": "租户及业务控制面",
+      "folder": "身份与账号/users/profile"
+    },
+    {
+      "routeId": "647ee07060aac60e",
+      "requestId": "46759ea7-d0a2-575b-9b5d-beb80b13e52d",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/business-flow"
+    },
+    {
+      "routeId": "8dfb4ea6d5ba92a8",
+      "requestId": "bd0f1560-10bc-5d5a-a308-85d1576b8a96",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/business-flow"
+    },
+    {
+      "routeId": "b938eab0166d0cc6",
+      "requestId": "20ed68cb-519f-5a4d-b4a1-0ab33a9180f8",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/business-flow"
+    },
+    {
+      "routeId": "2e7cb26420e8b571",
+      "requestId": "49d64b74-2505-52a3-b807-0ca7f1a16bb3",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/business-flow"
+    },
+    {
+      "routeId": "bef0547f9563267f",
+      "requestId": "13a136c3-df35-5125-b876-26910c989abd",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/governance"
+    },
+    {
+      "routeId": "8687acd65536958a",
+      "requestId": "b0d098ab-7678-5b88-956a-35ed21384213",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/governance"
+    },
+    {
+      "routeId": "a0339a098a3f6545",
+      "requestId": "6167529a-ff45-5e34-9e95-8911997e762d",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/governance"
+    },
+    {
+      "routeId": "bb2fdc802f3c087d",
+      "requestId": "5a35bc7d-e530-5556-92e2-a1f41a8b4427",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "e26280ac27281f8c",
+      "requestId": "5cce7862-fa52-57ac-83b8-73eb86dc8cb5",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "e39b07493f318d77",
+      "requestId": "394a7bce-5e71-5243-b13a-ff7bed647e6a",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "a76186b7bd4a28a7",
+      "requestId": "b1c0dbcf-99d9-50c0-bc04-7d9614a7f07e",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "04cc1ee72b484d8b",
+      "requestId": "f95681d9-7506-5c0b-9153-1de7615e6de3",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "c127d6f5f8165fdf",
+      "requestId": "3ef5b2ae-a885-5790-84ad-611db29e01fe",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "0c6dadabc62e6c46",
+      "requestId": "061cd9c6-56e1-561a-b03f-f1830579ffed",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "450a861e0f6c54c3",
+      "requestId": "d9e8e260-ffbd-5b0b-8ad4-83616d45db74",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/numbers"
+    },
+    {
+      "routeId": "1ee0e97cf6f09a41",
+      "requestId": "019f3027-742f-5849-b639-ac796995659d",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/regulatory"
+    },
+    {
+      "routeId": "230728f3e56965d6",
+      "requestId": "e6e58b38-b7d2-5dae-b142-2b742097a0d7",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/regulatory"
+    },
+    {
+      "routeId": "1f1761ac2d591b8b",
+      "requestId": "86e0e567-a6ff-50c8-95c9-3f4c11d59387",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/regulatory"
+    },
+    {
+      "routeId": "3d5b052ab5d1e057",
+      "requestId": "4a4105ba-4b2c-5aac-b216-621754555326",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/regulatory"
+    },
+    {
+      "routeId": "780036382f7613a3",
+      "requestId": "ec097d4e-6542-535c-bfb1-7033422eac4e",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/regulatory"
+    },
+    {
+      "routeId": "52c5c3d0a5737b94",
+      "requestId": "18b4aaef-b185-5bd9-b7ae-c7ac24770260",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "b038393d827c639f",
+      "requestId": "291171e4-bb69-5ba2-b1f5-7a812e32c069",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "8c05366fb79549c6",
+      "requestId": "17951684-d78e-544b-93d7-5af533eefeed",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "00bf5d9eb9eb2c31",
+      "requestId": "a41bf7f1-9f5e-5fb4-adb9-d43432733ffb",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "535062442f6f8c1b",
+      "requestId": "4226ae78-c602-5b9e-9d40-e25e55e78aa7",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "cbe4ba36be4efd78",
+      "requestId": "f8622f77-2185-52f3-bde1-667dfb269043",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "39758f60f724864d",
+      "requestId": "6905d221-c508-5051-98d9-024af1492e39",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "2e191a35e956fd9b",
+      "requestId": "54c974ce-db4c-5d01-ab8f-8f005702d538",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "67e19e2a65d15fde",
+      "requestId": "85858981-749d-5092-9872-9330e2cb2bc7",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "9229b38f5c1e9589",
+      "requestId": "7176c402-4845-58eb-877a-01a66bc1d81a",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "adeeeff1ec2c5ea4",
+      "requestId": "4cf34fea-9e4a-56ed-8d94-cdba17769490",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "59853c4871b9f87f",
+      "requestId": "3201663e-9559-5748-acd0-a34b06053707",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "c42fa26878f4ff88",
+      "requestId": "3b2cfbb5-173c-56e3-bc3a-699f7f607d23",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "81000829962400de",
+      "requestId": "c386f1d9-fffe-50cf-beee-d6596b963c1e",
+      "collection": "租户及业务控制面",
+      "folder": "编号/numbering/rules"
+    },
+    {
+      "routeId": "ec168301258fe2ac",
+      "requestId": "ab7be70c-b208-5ead-bd2a-eb1a6c56c0d6",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/audits"
+    },
+    {
+      "routeId": "7d6785477fcf20d1",
+      "requestId": "d6aa7036-0d2e-539b-a485-13b9954a55f0",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/audits"
+    },
+    {
+      "routeId": "e4736f45303b8a9e",
+      "requestId": "55f06081-974e-5849-97e9-e32a3245c83d",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "1bff36f0e7253c0c",
+      "requestId": "fd60e3b7-c349-5037-b542-a0cc9f86eed3",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "b62627464d086730",
+      "requestId": "33fc590d-7d9d-5130-ab92-8612cda5b1a6",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "0dc61a3adf4bc70f",
+      "requestId": "62dc0a8a-1a79-5385-8893-87ab77e2fc95",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "d37c01cd929fcffd",
+      "requestId": "a8deb43e-e871-5dfe-8e13-8bbd9afafb17",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "0f76dbcc1186c183",
+      "requestId": "89557d6f-4444-5109-8774-ab028c921c38",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "51b0af4d4a25450e",
+      "requestId": "36146900-74ea-5d60-bc62-0c51a45cead5",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "f888d89e1aca0f12",
+      "requestId": "4aa3e4a4-10db-59e9-8972-797e54766b86",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "39ab4f3791255948",
+      "requestId": "a3a44f2c-d1ad-54ee-85ac-27ae145c2357",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "a1e060788c9d92d2",
+      "requestId": "2f790d18-fb30-5115-b287-a816630fb93a",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "264e7c922f8314af",
+      "requestId": "4fba3a59-4a24-5797-bb14-4b87f58185aa",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "50c29097153871db",
+      "requestId": "5cc26239-8a67-5c66-ac96-3e636fbecbaf",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "101f488aa416cdad",
+      "requestId": "0dc211f9-d442-5695-b98a-26045736c6bd",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "80d68ff6c8855e88",
+      "requestId": "b248dc31-be6d-53ff-a9ab-ee68772ea9ef",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "e31f7c9621121f90",
+      "requestId": "f835a274-8406-5944-9081-f804928ded72",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "b22bfe00ece78baa",
+      "requestId": "f503a6a8-5424-52a2-89d5-624d6b035538",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "1a7a33e86d7b21e0",
+      "requestId": "bb0f1e39-ac3e-5292-8f3d-53f281542abf",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/cluster"
+    },
+    {
+      "routeId": "d22adb6f90744fd2",
+      "requestId": "0e6cc4b0-afb4-5593-b713-062fbab6a0ca",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/executors"
+    },
+    {
+      "routeId": "087a975de06a8853",
+      "requestId": "78361024-123e-5a36-aa7c-7003108768ab",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "2b5f307cfeca5227",
+      "requestId": "cf0d4e31-08d0-5469-8084-152df33b1056",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "5fa588063d50092d",
+      "requestId": "bf892cbb-b6cf-54dc-8304-578e8b9527e7",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "187c658a269bdb74",
+      "requestId": "3e10535b-b6c4-5d9c-9b66-c07caccc981a",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "8268c455a7c1a49a",
+      "requestId": "0041a3a0-4fd7-526e-a6f6-f5d5add6656b",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "e82afc61289fc9af",
+      "requestId": "ebbf2a47-601e-5908-8c50-cc81c36c3521",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "e5e0cbb549fd9d28",
+      "requestId": "b52fa03b-2f9c-5fdf-878f-46de0e1c6dd3",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "330b3ad6b8eee028",
+      "requestId": "9d440e84-e676-5f46-bb8f-6e9ab73f89d3",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "3447c2904b614402",
+      "requestId": "3304db22-63f4-5de7-b587-28258f3a5d9e",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "9e0f9152f000e97e",
+      "requestId": "b312f73e-cd5c-530c-b789-8cf65cea9c21",
+      "collection": "平台控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "663e057b382eca74",
+      "requestId": "1981702e-089e-5d6b-beb5-65e1287a2ed8",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "657a59193d85ac04",
+      "requestId": "813ad6dd-d8cc-55ee-9abb-d1ba60b8853f",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "abb36bc016000402",
+      "requestId": "845ebed0-2d99-54a2-bce4-1fff4a494d6c",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "d4e737b396b60f3f",
+      "requestId": "7fcaf80d-f357-5644-950c-227afd621666",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "3a272d938da27d72",
+      "requestId": "aedcb9b8-2c2d-5842-8d5d-a1efa5beff49",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "6b7c435a5b7c8fa8",
+      "requestId": "b180c1d7-82c6-57b5-9482-b8603c89d37a",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "084e36fff38e431d",
+      "requestId": "49a737de-47da-5b0a-b3b5-30ff57b5ed67",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "3808876f53799fc3",
+      "requestId": "aea88f82-834f-513a-b7e0-92c2cd3a459d",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "8f30356dac06b010",
+      "requestId": "2e984919-4ffc-5351-976f-834578f29030",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "a467c4a92c9fdacb",
+      "requestId": "56c42b4a-2f40-5bdf-8d85-580be1c08f68",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "a262b3977059fb69",
+      "requestId": "d3a89615-f60f-5f44-b7dc-679a3c7d18bd",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "3ef1d158b5686a63",
+      "requestId": "91309a30-2f80-58e6-ab0a-e061cc958203",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "3601c0ca622ea5f5",
+      "requestId": "85ac43ce-f218-5731-a987-a0755f3e0e62",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "4b378e07b785630b",
+      "requestId": "00c23bef-148b-59c8-b0d1-c071f134b2eb",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "bc3eac2c6b670133",
+      "requestId": "1bdc8959-17a4-5de0-b6dc-287a3094cd65",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "5acd9b72f362453f",
+      "requestId": "f441d7a2-b4e5-5708-b8bc-09505e7fdddb",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chain"
+    },
+    {
+      "routeId": "050a1a98456f3cbd",
+      "requestId": "0d9af9b8-5c95-5546-adb3-90bf5b1800d9",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/execution-log"
+    },
+    {
+      "routeId": "d7f9b05532971418",
+      "requestId": "e90ddb5d-d875-5dc0-9e2f-3525fd1c93d2",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/execution-log"
+    },
+    {
+      "routeId": "27cd453fdcc2bf6f",
+      "requestId": "9f8b43af-14dd-5931-a326-0879fccaee4b",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/execution-log"
+    },
+    {
+      "routeId": "67b174c0533effe2",
+      "requestId": "4d59a2cc-bb1b-5138-bd0b-d66a044377b6",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/execution-log"
+    },
+    {
+      "routeId": "62e2fdd1bd6b5f35",
+      "requestId": "cca5a1b9-4162-5173-8fbc-2832615c1398",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task-instance"
+    },
+    {
+      "routeId": "5442c33937c04c17",
+      "requestId": "0572975e-8a8c-5bfc-ab3d-18da7299021d",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task"
+    },
+    {
+      "routeId": "5c422a4fdb8416db",
+      "requestId": "f7c0612f-f7fb-555d-af22-d612fadcd18b",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task"
+    },
+    {
+      "routeId": "8969c93ffad76378",
+      "requestId": "e2327d3a-d6a5-50bf-8e42-c958ad6147b8",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/audits"
+    },
+    {
+      "routeId": "e200fa1d28a25c19",
+      "requestId": "b0826b42-2482-5483-8483-ac3e736de4c5",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/audits"
+    },
+    {
+      "routeId": "a74ce820977caedc",
+      "requestId": "10b906db-5df9-51a8-860b-f1e250d67735",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "1a519e8b95ceb938",
+      "requestId": "ac49cda9-0441-5360-b2a4-9bf695f08126",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "d2974b3d0c06085e",
+      "requestId": "06bf0f06-32e1-53d2-b377-8b207ae58dcc",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "79768200d81eb950",
+      "requestId": "1c9d21e8-75ed-54e8-9611-20be089c0e29",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "8afd38095c0bcdc9",
+      "requestId": "d5b38988-10b7-5f01-8488-3c9ede8f8f54",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "112938ffb43cd365",
+      "requestId": "afe7a349-25df-54da-b6b4-e196b1090c30",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "48161fd897d422a5",
+      "requestId": "459f23b4-f39f-5c1f-afad-ce971cda0c14",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "960810aa2a09b311",
+      "requestId": "215e3fdc-ef0c-5981-b7a7-943c6e02058c",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "a23b4369d5e87992",
+      "requestId": "16bb8394-415a-5afd-9094-9c516ec61afd",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "10d87152b5c2a276",
+      "requestId": "0da9967b-526a-5330-92a4-2bb1ef4a4942",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "1c89fd80cc0a397c",
+      "requestId": "8b7e5e68-3a5e-5273-9909-a681c6ec6a11",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "cb96c6d7f34518fc",
+      "requestId": "c660cdea-ca68-5bb4-ab09-14fb1daf2831",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "3a2b37c7a637c20e",
+      "requestId": "652e6b52-388d-588d-9631-78b358b23042",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/chains"
+    },
+    {
+      "routeId": "c025c741cc2e162f",
+      "requestId": "acdb4111-89c1-5d26-b40e-4ee3142e819f",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/executors"
+    },
+    {
+      "routeId": "39ff7306f810a84e",
+      "requestId": "5cc51054-3ade-5d17-a6d9-0e5b85f9c459",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "ad9db64548fb8833",
+      "requestId": "d91d742b-e919-5f0f-864f-95f791a370d4",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "413133a540a8dc29",
+      "requestId": "8028e9fd-ae2a-5bd7-a01c-87e51c773f1a",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "c6dcf3d3deb04688",
+      "requestId": "a8ff70e5-09ca-5977-86aa-4fd9c1b184c5",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "f93968fcb4dae222",
+      "requestId": "1a76f00f-7e4a-580b-a320-6e45948af31d",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/task-types"
+    },
+    {
+      "routeId": "7657429d6884d22e",
+      "requestId": "949be823-1ae6-5930-83fa-d8370b2cb65d",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "8d5f059823e6078e",
+      "requestId": "b0fe960f-a61f-53d8-8c50-73912af5481c",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "33db24e28132ef30",
+      "requestId": "374e3b01-d4fb-56f0-9bee-ebcc8a830c9d",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "92fa0cd3033ea1f7",
+      "requestId": "363e9706-1476-55bf-8b67-88a648bfc89e",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "f484be083eb410eb",
+      "requestId": "1aadfee1-49ce-5f59-a1bb-258d1e529475",
+      "collection": "租户及业务控制面",
+      "folder": "调度/scheduling/tasks"
+    },
+    {
+      "routeId": "aa49e0d2462a65b6",
+      "requestId": "b8d4d973-be55-51e9-9a77-3c63e5073ae5",
+      "collection": "平台控制面",
+      "folder": "租户治理/tenant-baselines"
+    },
+    {
+      "routeId": "db8ffea836a09133",
+      "requestId": "c8af7cf9-ac80-5361-962f-e92eda21a9b8",
+      "collection": "平台控制面",
+      "folder": "租户治理/tenant-baselines"
+    },
+    {
+      "routeId": "47ce43299fe0e2fa",
+      "requestId": "83ea9a5c-ad7a-5ee4-80a0-e3e9417b35b7",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants"
+    },
+    {
+      "routeId": "2d3537bb350e0da2",
+      "requestId": "eca8d16e-017d-5e05-95b4-96d6265c0e65",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants"
+    },
+    {
+      "routeId": "8022ff897816d8ea",
+      "requestId": "0f8ca115-58d2-58cd-8bb4-ca8946071e7e",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/batch-delete"
+    },
+    {
+      "routeId": "7ba66e86f360c746",
+      "requestId": "5bbdddd9-0c20-5e65-91dd-9afb97eeca77",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/precheck"
+    },
+    {
+      "routeId": "94b47c67fecaf140",
+      "requestId": "ac7dbcd2-252e-54d5-b3a1-c553614e718f",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants"
+    },
+    {
+      "routeId": "59bc3317fa1393a3",
+      "requestId": "c77b62bc-f25d-566b-99cb-01b1ef3967ec",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants"
+    },
+    {
+      "routeId": "eb6e4a8e963353c0",
+      "requestId": "746c5a19-029b-53cb-b054-3c9535e067cd",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants"
+    },
+    {
+      "routeId": "8a2f8b51a9ac03fc",
+      "requestId": "b34400b7-e9e5-5807-a705-5eb5df9fc1e0",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/decommission"
+    },
+    {
+      "routeId": "80d861873939071d",
+      "requestId": "3bb9743e-46f9-56a1-98ab-75b5b0f16b37",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/edit"
+    },
+    {
+      "routeId": "7c4a5ef4f1434b85",
+      "requestId": "fea482df-074f-5598-b0b2-e4ce3a5d418e",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/freeze"
+    },
+    {
+      "routeId": "60c2d9e72d80db9b",
+      "requestId": "8fe88fac-0be5-53de-abac-f7e3fe09e18b",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/permission-summary"
+    },
+    {
+      "routeId": "8b7e89c60b0dfdd0",
+      "requestId": "e79a5715-c052-5afa-a036-a837c5e89d4e",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/platform-template"
+    },
+    {
+      "routeId": "2f91400932765f64",
+      "requestId": "0b530550-2941-5304-afab-b6d7b514c58d",
+      "collection": "租户及业务控制面",
+      "folder": "租户治理/tenants/unfreeze"
+    },
+    {
+      "routeId": "29d42e5f12fab7dc",
+      "requestId": "729d46ae-cc66-5d53-a006-ae5a15e6076d",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/.well-known/oauth-authorization-server"
+    },
+    {
+      "routeId": "77fde5b7735e66e3",
+      "requestId": "e693b2db-ddaf-5e11-8656-19688f109d9e",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/.well-known/oauth-protected-resource"
+    },
+    {
+      "routeId": "7f7cf7c8d355cb39",
+      "requestId": "247fe8f4-5170-5ca7-9d6d-471dd7ab5714",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/asset-sync/usage-location"
+    },
+    {
+      "routeId": "84f26b45886a3d85",
+      "requestId": "342c7efb-7176-5875-8517-66c3f0e10fc9",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/authentication/login"
+    },
+    {
+      "routeId": "157784bdc253d24e",
+      "requestId": "df101e89-906e-5222-9ffa-66e523241be3",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/login"
+    },
+    {
+      "routeId": "3b07fb98463b5901",
+      "requestId": "13494cfc-0810-5329-87b7-142245e512f8",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/login"
+    },
+    {
+      "routeId": "a06577e051965676",
+      "requestId": "61c1174c-df48-54e4-aea8-53882c48ed74",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/logout"
+    },
+    {
+      "routeId": "fa2f97094617e484",
+      "requestId": "f6a43ac2-1b4b-504a-8bc2-18092708eda7",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/logout"
+    },
+    {
+      "routeId": "b1c40982ae146da6",
+      "requestId": "413bdb17-7974-598a-9cc6-cded03ac9b7c",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/oauth2/authorize"
+    },
+    {
+      "routeId": "4b4737deb3dcc542",
+      "requestId": "cf9f91b7-c2f7-568a-9514-f4d6a786bf23",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/oauth2/authorize"
+    },
+    {
+      "routeId": "fc19bc35e059b6b4",
+      "requestId": "f88a2079-434e-53ef-9c37-c32680a49a19",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/oauth2/introspect"
+    },
+    {
+      "routeId": "395c3db78f19215b",
+      "requestId": "1b11ba38-ddf8-59b1-8934-c89b4008e47e",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/oauth2/jwks"
+    },
+    {
+      "routeId": "c4d139933e1637d1",
+      "requestId": "7d037961-9803-538a-a016-4e5bb2656611",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/oauth2/revoke"
+    },
+    {
+      "routeId": "a0f37356494034ac",
+      "requestId": "3258a9fb-23b1-57a5-a621-71030fcea6d2",
+      "collection": "独立应用",
+      "folder": "独立 tiny-web 应用/oauth2/token"
+    },
+    {
+      "routeId": "4d8ca2430696e0b4",
+      "requestId": "daa16601-a0c7-596b-a683-6f3748a0dcfc",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process"
+    },
+    {
+      "routeId": "40db8b5b6d962a83",
+      "requestId": "9a3cfda4-152d-5cfd-badd-8a88a8e4898b",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process"
+    },
+    {
+      "routeId": "acc9157753495c7f",
+      "requestId": "766d25ee-c538-5793-8e23-0e98844f9feb",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process"
+    },
+    {
+      "routeId": "4c3d413df3dbba5d",
+      "requestId": "ef2c5647-f33a-5e16-b28e-65268b19b4a3",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process"
+    },
+    {
+      "routeId": "2933ba7727910c84",
+      "requestId": "7ddd8313-b331-5f11-bce9-7eb6968551c1",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process"
+    },
+    {
+      "routeId": "adaf56a4eb8c3d0a",
+      "requestId": "335df696-56b2-5163-943a-80d5cddfb186",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/**"
+    },
+    {
+      "routeId": "1fdae1d9e895e7af",
+      "requestId": "2ae09caf-1906-51a1-b21d-861ff1585a69",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/**"
+    },
+    {
+      "routeId": "9e7e9cbc377a3583",
+      "requestId": "d50eabdd-82c5-50de-9331-b4fe74c539d3",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/**"
+    },
+    {
+      "routeId": "f5abb333cbbdb8a9",
+      "requestId": "030ee843-5f1a-51d8-bb9c-c26c85f6b5ea",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/**"
+    },
+    {
+      "routeId": "cc241ff2138a0b4b",
+      "requestId": "4132cbbc-df42-5ecb-9f03-ca05ba8bdb4d",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/**"
+    },
+    {
+      "routeId": "7acd138082edd4fe",
+      "requestId": "a45b82ea-6951-548a-84f7-ef7f90549303",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/definition"
+    },
+    {
+      "routeId": "b8a8d76e97925a43",
+      "requestId": "0e7633ed-bc9a-555c-a33c-db595692bba2",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/definition"
+    },
+    {
+      "routeId": "6fa32e9a3725890b",
+      "requestId": "537aa2bc-236a-5daf-ac54-039a0c1e1e20",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/definitions"
+    },
+    {
+      "routeId": "8858ee74b484bed6",
+      "requestId": "2599ae35-e0be-5695-abc8-c59802fbcad7",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/deploy"
+    },
+    {
+      "routeId": "777db7d335919131",
+      "requestId": "40e8eca1-451b-5b18-97fc-6ddff8789e0b",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/deployment"
+    },
+    {
+      "routeId": "2d33c70d55990aac",
+      "requestId": "99c1e80a-e938-5ef8-81c6-ca34b1b2936f",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/deployments"
+    },
+    {
+      "routeId": "8a6e48bc189d94d8",
+      "requestId": "5fdb53c2-1629-5360-8a0c-5e12ffec43c6",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/engine"
+    },
+    {
+      "routeId": "b7fcde3b49187f92",
+      "requestId": "25d5dfd6-1955-5f52-97af-ad1f66defe08",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/fix-validation-errors"
+    },
+    {
+      "routeId": "c0d843288aa32886",
+      "requestId": "11963e49-a390-5a01-8417-fec0fbac75db",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/health"
+    },
+    {
+      "routeId": "2ac2f14755fded7e",
+      "requestId": "d7409a47-5004-580b-a920-c0fe4422a201",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/history"
+    },
+    {
+      "routeId": "2ab44301efc5e828",
+      "requestId": "56e5f5b9-ca76-54d1-b468-54dab05af291",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/history"
+    },
+    {
+      "routeId": "c7177ac2d7e3924c",
+      "requestId": "b4d7211c-5636-5000-bcea-7732c428feba",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/instance"
+    },
+    {
+      "routeId": "400c2f1ad3aa78f6",
+      "requestId": "6c0e8151-17a3-5cc5-8d59-ffe4fdbc7878",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/instance"
+    },
+    {
+      "routeId": "e68606cefe4643a9",
+      "requestId": "447840a0-2505-5148-a0a6-48350c5e5371",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/instance"
+    },
+    {
+      "routeId": "b8131feaf793f25b",
+      "requestId": "0d4e882f-1cb0-509f-979e-bd89bafb55e6",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/instance"
+    },
+    {
+      "routeId": "962058b36057324d",
+      "requestId": "4e7bbac4-fe39-54b7-aa26-d762a7597589",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/instances"
+    },
+    {
+      "routeId": "38e42d14a7ddffca",
+      "requestId": "182d283c-efea-5bdc-84e0-ac7110b2fd39",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "fdf10852fb7a0b1d",
+      "requestId": "fc203f7f-b2b3-5846-8d6b-20da902ae48d",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "6632a7ce91855a9b",
+      "requestId": "90ced87d-63e2-5d4e-91b5-917fe1ce942e",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "07e1b32e6bad886f",
+      "requestId": "f1a6a0ca-0686-5fba-93ed-667c23ada1b9",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "623897a2af6839dd",
+      "requestId": "7944a01c-5e15-5ce1-9c39-50a81f2e89e6",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "a0ec19065ed6c14f",
+      "requestId": "28f2d00e-fdb9-5982-acfe-3a2828a0a222",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "0af7fa6f48c25dbc",
+      "requestId": "bd97ef5c-bd1f-5958-b8d4-e89c047a7346",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "ee3d47b437b01b1f",
+      "requestId": "650134af-9e9f-53f7-a72e-fae2e77f0971",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/models"
+    },
+    {
+      "routeId": "ffc6968bf5b2797e",
+      "requestId": "2b802e43-78e1-56e1-884b-3699d7f1400d",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/start"
+    },
+    {
+      "routeId": "a79a804df7c478fb",
+      "requestId": "61eb8ed1-f1a1-5634-8a15-ee28cea7e694",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/task"
+    },
+    {
+      "routeId": "dfc877ab380d1f8b",
+      "requestId": "d480f427-6963-56a5-890f-7870ad60fabb",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/task"
+    },
+    {
+      "routeId": "cc12c7dfc6130736",
+      "requestId": "61675c98-6ca1-5f2e-9c68-0f4046f40d39",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/tasks"
+    },
+    {
+      "routeId": "5f585b20c3bec484",
+      "requestId": "bdd6d31c-8714-5947-897e-7ed467808ab9",
+      "collection": "租户及业务控制面",
+      "folder": "工作流/process/validate"
+    },
+    {
+      "routeId": "9fc73df22a2c4859",
+      "requestId": "6787032f-1534-503d-8485-dccedab31e42",
+      "collection": "租户及业务控制面",
+      "folder": "组织/org/list"
+    },
+    {
+      "routeId": "d909c594ca5991b9",
+      "requestId": "2dde62bb-f6cd-5251-84de-446f549e8134",
+      "collection": "租户及业务控制面",
+      "folder": "组织/org/tree"
+    },
+    {
+      "routeId": "7dbc64d4bcb2bfd9",
+      "requestId": "2b1332c7-eba8-5359-b7ac-47dc09c10067",
+      "collection": "租户及业务控制面",
+      "folder": "组织/org"
+    },
+    {
+      "routeId": "bcffd70ce2f57720",
+      "requestId": "6da2ae21-c186-51dd-a7df-7543bc81d517",
+      "collection": "租户及业务控制面",
+      "folder": "组织/organization-affiliations/unit"
+    },
+    {
+      "routeId": "fea3cd02b2569067",
+      "requestId": "12056b1c-e232-5b63-a091-607ec7c88c90",
+      "collection": "租户及业务控制面",
+      "folder": "组织/organization-affiliations/user"
+    },
+    {
+      "routeId": "5f22a849386db2fc",
+      "requestId": "897b21c6-08f1-5dfc-ad1b-f8f5fc9a1ba7",
+      "collection": "租户及业务控制面",
+      "folder": "组织/organization-affiliations/user"
+    },
+    {
+      "routeId": "eb8637add13098e5",
+      "requestId": "48f8e9af-059a-5de6-b722-bd666c9f4f44",
+      "collection": "租户及业务控制面",
+      "folder": "组织/organization-commands"
+    },
+    {
+      "routeId": "fd3c3764c556c80e",
+      "requestId": "81ac48dc-a55a-5849-ba9d-50dba8ad2749",
+      "collection": "租户及业务控制面",
+      "folder": "组织/organization-commands"
+    },
+    {
+      "routeId": "a88f95cc11368cc0",
+      "requestId": "ec629ee7-5a0a-5638-834e-e2f6db3a9ebc",
+      "collection": "租户及业务控制面",
+      "folder": "组织/organization-commands"
+    },
+    {
+      "routeId": "8cd3f2b4a53a1c37",
+      "requestId": "ddf4a57b-3bcf-59b8-9447-c1f9378459d1",
+      "collection": "租户及业务控制面",
+      "folder": "组织/organization-commands"
+    }
+  ],
+  "scenarioRequestIds": [
+    "db049a00-f4ef-5c1c-9fa8-c438a0b27db3",
+    "ab32c1c7-888c-5fc9-910a-0106657ee731",
+    "d755b9bc-fadd-505c-bd43-60e618888301",
+    "10bc8c44-cafa-572b-a638-ea69db64b043",
+    "d1f29a7a-604a-50af-93a2-507ae0217b85",
+    "233a0329-3cad-508e-9758-0dd6894bdbf8",
+    "db705d25-3d4a-50cd-9abe-8a6d1e9ca544",
+    "38f1168a-ef81-5efc-b14c-f96044fa40ae",
+    "0e3741b1-68ac-5cd8-8e73-3dce16d5346d"
+  ]
+}

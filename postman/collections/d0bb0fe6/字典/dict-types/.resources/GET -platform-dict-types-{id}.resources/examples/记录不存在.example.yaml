@@ -1,0 +1,18 @@
+$kind: http-example
+id: 67cab31c-ffcb-5f24-a561-d42d0ac2451b
+request:
+  url: "{{baseUrl}}/platform/dict/types/:id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "999999"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,10 @@
+id	exectype	dateexecuted
+484-grant-authority-limits	EXECUTED	2026-10-31 19:06:51
+ceilings	verified_hashes	preserved_unrestricted
+4	4	4
+missing_proofs
+0
+TRIGGER_NAME	EVENT_MANIPULATION
+trg_grant_limit_receipt_no_update	UPDATE
+trg_grant_limit_receipt_no_delete	DELETE
+

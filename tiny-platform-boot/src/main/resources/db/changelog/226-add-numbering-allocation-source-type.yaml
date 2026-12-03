@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 226-add-numbering-allocation-source-type
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            columnExists:
+              tableName: document_number_allocation
+              columnName: source_type
+      changes:
+        - addColumn:
+            tableName: document_number_allocation
+            columns:
+              - column:
+                  name: source_type
+                  type: VARCHAR(16)
+                  defaultValue: AUTO
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: document_number_allocation
+            indexName: idx_document_number_allocation_source
+            columns:
+              - column:
+                  name: tenant_id
+              - column:
+                  name: source_type
+              - column:
+                  name: created_at

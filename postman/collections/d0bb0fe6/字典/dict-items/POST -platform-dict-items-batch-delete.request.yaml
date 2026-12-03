@@ -1,0 +1,36 @@
+$kind: http-request
+id: cba9f02e-2db8-5a60-9690-fe2c1e1e5cde
+name: POST /platform/dict/items/batch/delete
+description: |-
+  使用具备相应权限的平台会话和同一会话的 CSRF 请求头。
+
+  ids 必填，是含 1–100 个互不重复的正整数 ID 的 JSON 数组。ID 来自对应资源列表。 成功返回 204，无响应体。
+
+  示例仅使用虚构值。调用前替换为实际且有权操作的记录。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/PlatformDictController.java:171`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/dict/items/batch/delete"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        "{{ids}}"
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('字典操作成功且无响应体', () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/POST -platform-dict-items-batch-delete.resources/examples
+order: 3000

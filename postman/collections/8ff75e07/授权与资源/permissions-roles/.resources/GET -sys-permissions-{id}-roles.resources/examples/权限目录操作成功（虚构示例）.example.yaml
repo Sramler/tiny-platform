@@ -1,0 +1,26 @@
+$kind: http-example
+id: 809e8222-89f5-5340-984f-783789cc6cc2
+request:
+  url: "{{baseUrl}}/sys/permissions/:id/roles"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "19"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "roleId": "7",
+          "roleCode": "example_role",
+          "roleName": "演示角色"
+        }
+      ]
+order: 1000

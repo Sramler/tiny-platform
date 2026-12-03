@@ -1,0 +1,47 @@
+$kind: http-example
+id: bbfca477-f701-5399-9d2b-1dbad481e64c
+request:
+  url: "{{baseUrl}}/sys/users/:userId/profile"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填。当前租户内目标用户的正整数十进制 ID，从用户列表取得。
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000044",
+        "expectedRevision": "3",
+        "profile": {
+          "displayName": "演示用户",
+          "email": "demo@example.invalid",
+          "phone": "5550100"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "11",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "revision": "4",
+        "profile": {
+          "displayName": "演示用户",
+          "email": "demo@example.invalid",
+          "phone": "5550100"
+        }
+      }
+order: 1000

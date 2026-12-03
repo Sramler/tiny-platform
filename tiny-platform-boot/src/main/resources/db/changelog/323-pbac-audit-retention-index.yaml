@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 323-pbac-audit-retention-index
+      author: codex
+      comment: Bound audit retention scans and locks by current scope and cutoff.
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                tableName: authorization_audit_log
+                indexName: idx_aal_scope_retention
+      changes:
+        - createIndex:
+            tableName: authorization_audit_log
+            indexName: idx_aal_scope_retention
+            columns:
+              - column:
+                  name: tenant_id
+              - column:
+                  name: created_at
+              - column:
+                  name: id
+      rollback:
+        - dropIndex:
+            tableName: authorization_audit_log
+            indexName: idx_aal_scope_retention

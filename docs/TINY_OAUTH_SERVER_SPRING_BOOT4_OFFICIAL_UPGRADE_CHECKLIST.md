@@ -1,6 +1,43 @@
 # Tiny OAuth Server Spring Boot 4 官方升级清单
 
-最后更新：2026-08-24
+最后更新：2026-11-22
+
+## 2026-11-22：当前模块化工程升级至 4.2.0
+
+本节适用于 `sb4` 当前工作区的 `tiny-platform-boot`、其 reactor 依赖及独立 `tiny-web` 模块。下文 `tiny-oauth-server` 和 2026-08-24 的记录是旧模块结构的历史证据，不能代替当前版本验收。
+
+- 父 POM 的 Boot BOM 与 Maven 插件统一升级为 `4.2.0`；Java release 保持 `21`。
+- Mockito 显式测试 agent 对齐 BOM 的 `5.24.0`，Liquibase Maven 插件对齐运行时的 `5.0.4`。
+- prod 与 standard / standard_extend 部署模板改用 `server.request.header.forwarded.strategy=web-server`。生产安全校验拒绝缺失、`framework`、`none` 和旧配置混用，继续要求可信代理、Secure / HttpOnly Cookie 及共享 Session 存储。外部部署若设置 `SERVER_FORWARD_HEADERS_STRATEGY`，须删除并改用 `SERVER_REQUEST_HEADER_FORWARDED_STRATEGY=web-server`，不能同时配置新旧键。
+- `tiny-web` 的 JSON 转换器与认证配置解析迁移到 Jackson 3，显式声明 `tools.jackson.core:jackson-databind`；移除没有活动代码引用的旧 `problem-spring-web-starter` 和 `spring-security-cas`（其 CAS client 传递引入 Jackson 2），异常处理仍由现有 `tiny-web-spring-boot-starter` 提供。
+- 源码检查未命中 AMQP starter 重命名、Janino 条件日志、旧 `EnvironmentPostProcessor`、Redis master/replica 数据库配置等迁移项。Tomcat 相对重定向默认变化和 Camunda fork 的运行兼容性须由运行验证覆盖，不能仅凭编译成功认定通过。
+- Spring Framework 7.1 的 SSE 输出在 `data:` 后添加空格，更新 `AuthorizationEventsControllerTest` 的逐字输出断言；空 JSON 提示、服务端解析作用域和跨租户不通知断言保持不变。
+
+验证状态：**部分验证，未闭环；按用户要求保留升级改动并停止后续构建测试**。基线 HEAD 为 `b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b`，工作区已有未提交的模块化改动；验证对象是执行时的工作区，不是干净 HEAD。使用 JDK 21.0.5、Maven 3.9.12；未创建或删除业务数据库。
+
+- 定向顺序门禁：主应用及其 79 个 reactor 模块编译通过；`SessionStorePolicyValidatorTest` 7、`TinyWebAutoConfigurationTest` 1、`TenantContextFilterTest` 65，共 73 个测试通过。
+- 全量测试首次在 `AuditEntryChecksTest` 的两条契约断言失败：检查点数量预期 16、实际 17，且 self-service 检查点已经登记。使用命令行 `-Dspring-boot.version=4.1.1` 重跑同一工作区，完全复现两条失败，属于既有基线问题，不修改授权契约来掩盖失败。后续全量收集使用 `-Dmaven.test.failure.ignore=true` 继续执行其他模块，退出成功不等于测试全绿。
+- 默认 `verify-camunda-runtime-boundary.sh default` 通过；独立 `tiny-web` runtime dependency tree 不含 Jackson 2 实现、旧异常 starter 或 CAS。Jackson annotations 的 `com.fasterxml.jackson.annotation` 命名空间保留。
+- `verify-camunda-runtime-boundary.sh rest` 未通过：当前模块化 POM 没有定义 `camunda-rest` profile，仅在测试作用域声明 REST starter。未为升级自动恢复可选运行入口，REST 运行路径未验收。
+- IDEA 控制接口异常，尚未完成 IDEA DEBUG dev 启动及真实 MySQL / SpringLiquibase / 浏览器验收。不得将以上单元测试和编译结果外推为这些运行路径通过。
+- Security Review 静态复查未发现本轮代理、Session、部署模板与 Jackson 迁移引入的可操作安全问题；复查不替代真实代理 / Cookie 验收。
+
+本轮停止时的证据与限制：
+
+- 全仓库 83 模块编译在当时工作区通过；全量测试收集 589 个测试类、3,043 个用例：14 failures、56 errors、21 skipped，**不是全绿**。`tiny-web` 新增 JSON 往返和认证配置解析共 4 个测试通过。
+- SSE 格式断言已修正，但修正后的定向回归尚未执行。
+- 旧版本对照已经复现 `AuditEntryChecksTest` 的 2 个失败和 `NativeGlobalIdentityFactsTest` 的 3 个失败。其余失败尚未全部完成旧版本对照，不得全部归类为既有问题或升级回归。
+- 23:30 菜单控制器及 `PbacMenuAdministration` 被并行任务修改，导致后续 4.1.1 对照编译读到不同步接口。用户确认另一个任务仍在运行，要求“暂时只保留升级改动”。此后不再构建或测试；前述编译结果不能覆盖这些后续改动。
+- POM 始终保留 `4.2.0`；4.1.1 对照仅通过 Maven 命令行覆盖版本。`target/` 中可能保留对照版本的编译产物，恢复验证时应先按顺序门禁重新编译 4.2.0，并重新导入 IDEA Maven 依赖后再 DEBUG 启动。
+- 本机证据目录：`/tmp/tiny-sb42-upgrade/`。`gate.log` 为 73 个定向测试；`full-results.log` / `full-summary.json` 为全量结果；`baseline-audit.log` / `baseline-failures.log` 为旧版本对照；`boundary-default.log` / `boundary-rest.log` 和 `tiny-web-runtime.txt` 为依赖边界检查。临时 `MVN` 包装器使现有顺序门禁分别覆盖 `-am` 主应用 reactor 或完整根 reactor；未并发执行编译与测试。
+
+官方依据：[4.2 发布说明](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes)、[4.2.0 发布公告](https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/)。
+
+回退须将本节涉及的 POM、Java、测试和部署配置作为一组恢复到本轮升级前版本，不能仅降低 Boot 版本后保留 4.2 转发头配置；保留工作区原有改动。
+
+---
+
+以下为 2026-08-24 历史升级记录。
 
 状态：Working Baseline
 
@@ -396,7 +433,7 @@
   - 未发现会阻塞 Spring Boot 4 运行的显性旧属性迁移项
   - 本卡为一次性核查项；除非相关配置发生变化，否则不需要重复扫描
 - 已细化可执行任务卡：
-  - `docs/TINY_OAUTH_SERVER_ITEM05_PROPERTIES_MIGRATOR_CURSOR_TASK_CARD.md`
+  - `docs/history/implementation/TINY_OAUTH_SERVER_ITEM05_PROPERTIES_MIGRATOR_TASK_CARD.md`
 - 已完成回归验证：
   - compile：`BUILD SUCCESS`
   - test：`Tests run: 1166, Failures: 0, Errors: 0, Skipped: 2`；`BUILD SUCCESS`

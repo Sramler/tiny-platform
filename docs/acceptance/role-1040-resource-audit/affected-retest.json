@@ -1,0 +1,196 @@
+[
+  {
+    "path": "/platform/process",
+    "landed": "/platform/process/definition",
+    "buttons": [],
+    "tabs": [],
+    "endText": [
+      "当前没有可用的流程页签。"
+    ],
+    "projection": [],
+    "projectionStatus": 200,
+    "events": [
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "path": "/system/audit/authorization",
+    "landed": "/exception/401",
+    "buttons": [
+      "复制",
+      "立即登录",
+      "返回首页"
+    ],
+    "tabs": [],
+    "endText": [],
+    "projection": [],
+    "projectionStatus": 200,
+    "events": [
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "path": "/system/resource/tree",
+    "landed": "/system/resource/tree",
+    "buttons": [
+      "全部收起",
+      "关闭行"
+    ],
+    "tabs": [
+      "资源层级",
+      "目录与页面",
+      "页签与按钮",
+      "后端 API 接口"
+    ],
+    "endText": [
+      "配置角色权限\t按钮\t/system/role\tpermissions\t启用"
+    ],
+    "projection": [],
+    "projectionStatus": 200,
+    "events": [
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree/all",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "path": "/sys/ui-actions",
+        "status": 200
+      },
+      {
+        "path": "/sys/ui-actions",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "path": "/platform/users/governance",
+    "landed": "/platform/users/governance",
+    "buttons": [
+      "查询",
+      "重 置",
+      "新增",
+      "详情",
+      "前往角色赋权审批",
+      "删除统一账号",
+      "账号信息",
+      "重置密码",
+      "禁用"
+    ],
+    "tabs": [
+      "平台用户",
+      "租户用户代管"
+    ],
+    "endText": [],
+    "projection": [
+      "list-query",
+      "view",
+      "create",
+      "edit",
+      "roles-view",
+      "submit",
+      "approval-list",
+      "identity-view",
+      "identity-edit",
+      "batch-delete",
+      "identity-password-reset",
+      "identity-delete"
+    ],
+    "projectionStatus": 200,
+    "events": [
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "path": "/platform/users",
+        "status": 200
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "id": 11,
+  "before": {
+    "name": "permission-management-list-get",
+    "title": "查询权限主数据列表",
+    "uri": "/sys/permissions",
+    "method": "GET",
+    "enabled": true
+  },
+  "plannedTitle": "查询权限主数据列表（验收）",
+  "restore": "PUT same five definition fields with original title"
+}

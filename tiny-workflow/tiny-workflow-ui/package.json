@@ -1,0 +1,55 @@
+{
+  "name": "@tiny-platform/workflow-ui",
+  "version": "1.0.0",
+  "description": "Vue 3 BPMN workflow UI for Tiny Platform",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+    "npm": ">=10"
+  },
+  "sideEffects": ["**/*.vue", "**/*.css"],
+  "exports": {
+    ".": { "types": "./src/index.ts", "import": "./src/index.ts" },
+    "./business-start-dialog": { "types": "./src/entries/business-start-dialog.ts", "import": "./src/entries/business-start-dialog.ts" },
+    "./host": { "types": "./src/host.ts", "import": "./src/host.ts" },
+    "./api": { "types": "./src/api/process.ts", "import": "./src/api/process.ts" },
+    "./module": { "types": "./src/module.ts", "import": "./src/module.ts" },
+    "./bpmn": { "types": "./src/bpmn/index.ts", "import": "./src/bpmn/index.ts" },
+    "./process-preview-html": { "types": "./src/utils/processPreviewHtml.ts", "import": "./src/utils/processPreviewHtml.ts" },
+    "./translate-utils": { "types": "./src/bpmn/utils/translateUtils.ts", "import": "./src/bpmn/utils/translateUtils.ts" },
+    "./modeler": { "types": "./src/bpmn/modeler/index.ts", "import": "./src/bpmn/modeler/index.ts" },
+    "./tenant-utils": { "types": "./src/utils/tenant.ts", "import": "./src/utils/tenant.ts" },
+    "./pages/definition": { "types": "./src/entries/definition.ts", "import": "./src/entries/definition.ts" },
+    "./pages/deployment": { "types": "./src/entries/deployment.ts", "import": "./src/entries/deployment.ts" },
+    "./pages/instance": { "types": "./src/entries/instance.ts", "import": "./src/entries/instance.ts" },
+    "./pages/modeling": { "types": "./src/entries/modeling.ts", "import": "./src/entries/modeling.ts" },
+    "./pages/task": { "types": "./src/entries/task.ts", "import": "./src/entries/task.ts" },
+    "./pages/process-designer": { "types": "./src/entries/process-designer.ts", "import": "./src/entries/process-designer.ts" },
+    "./pages/process-draft-list": { "types": "./src/entries/process-draft-list.ts", "import": "./src/entries/process-draft-list.ts" }
+  },
+  "files": ["src", "README.md"],
+  "scripts": {
+    "type-check": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@tiny-platform/ui-contracts": "^0.1.0",
+    "@ant-design/icons-vue": "^7.0.1",
+    "@bpmn-io/properties-panel": "*",
+    "ant-design-vue": "^4.2.6",
+    "bpmn-js": "^18.30.1",
+    "bpmn-js-i18n": "^2.4.0",
+    "bpmn-js-properties-panel": "*",
+    "camunda-bpmn-moddle": "^8.0.1",
+    "diagram-js-minimap": "^5.5.0",
+    "vue": "^3.5.43",
+    "vue-router": ">=4.0.0 <6.0.0",
+    "vuedraggable": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tiny-platform/ui-contracts": "file:../../tiny-ui-contracts",
+    "@types/node": "^26.6.3",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "~6.0.3",
+    "vue-tsc": "^3.3.11"
+  }
+}

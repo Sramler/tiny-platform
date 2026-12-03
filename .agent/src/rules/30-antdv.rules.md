@@ -39,7 +39,16 @@
 ### 1) 版本与样式
 
 - ✅ 版本：Ant Design Vue 4.x；样式使用 `ant-design-vue/dist/reset.css`。
-- ✅ 主题定制：使用 CSS 变量或 Less 变量，不直接覆盖组件样式。
+
+#### 系统外观与可读性
+
+- 当前产品在系统浅色、深色偏好下均使用浅色界面。应用入口和文档根节点统一声明 `color-scheme: light`，平台、租户和插件页面继承。业务页面不要通过 `prefers-color-scheme: dark` 单独反转文字或背景。以后启用整套深色主题时，同步更新根节点、Ant Design Vue 主题、原生控件及弹出层。
+- 自定义表面成对使用背景与前景，子元素可以继承。例如卡片使用 `background: var(--color-background)` 和 `color: var(--color-text)`，说明文字使用 `--color-text-secondary`。这些变量在文档根节点定义，挂到 `body` 的抽屉、弹窗和下拉菜单也能读取。[公共样式变量](../../../tiny-platform-ui/src/assets/theme.css)
+- 链接、危险操作、成功和警示状态使用对应语义色。Ant 组件通过根 `ConfigProvider` 的主题配置统一调整，覆盖实际使用的状态标签和预设颜色标签。禁用色留给真正不可操作的控件。“暂无数据”、可用筛选框的占位文字和只读详情仍须清晰可读。[Ant 组件主题](../../../tiny-platform-ui/src/config/theme.ts)
+- 以浏览器渲染后的前景和实际背景计算对比度，计入透明度。常规文字至少 4.5:1，大号文字至少 3:1；识别可用控件或其状态所必需的图标与相邻颜色至少 3:1。例如 16px 的审批标题按常规文字验收。[文字对比度](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [非文字对比度](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- 调整主题或共享组件配色时，在浏览器中分别模拟浅色和深色系统偏好，检查受影响的文字和操作。涉及浮层应打开后测量，涉及交互色应核对相应的默认、悬停和键盘焦点状态。
+
+公共主题的定向回归在 `tiny-platform-ui` 下运行 `npm run test:e2e -- e2e/theme-readability.spec.ts`。业务页额外覆盖颜色时，按同一标准复核所改位置。[浏览器回归用例](../../../tiny-platform-ui/e2e/theme-readability.spec.ts)
 
 ### 2) 表单规范
 

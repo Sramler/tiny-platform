@@ -1,0 +1,40 @@
+{
+  "saved": {
+    "status": 200,
+    "value": {
+      "id": "9863",
+      "kind": "UI_ACTION",
+      "name": "rv-ownership-20261104-button",
+      "title": "迁入验收专用按钮",
+      "actionKey": "rv-ownership-20261104-button",
+      "pagePath": "/rv/ownership-b",
+      "presentationKind": "UI_ACTION",
+      "parentMenuId": "9430",
+      "sort": 9999,
+      "enabled": true,
+      "createdBy": "1481"
+    }
+  },
+  "9429": {
+    "status": 200,
+    "value": []
+  },
+  "9430": {
+    "status": 200,
+    "value": [
+      {
+        "id": "9863",
+        "kind": "UI_ACTION",
+        "name": "rv-ownership-20261104-button",
+        "title": "迁入验收专用按钮",
+        "actionKey": "rv-ownership-20261104-button",
+        "pagePath": "/rv/ownership-b",
+        "presentationKind": "UI_ACTION",
+        "parentMenuId": "9430",
+        "sort": 9999,
+        "enabled": true,
+        "createdBy": "1481"
+      }
+    ]
+  }
+}

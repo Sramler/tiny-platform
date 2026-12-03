@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-identity-access-web</artifactId>
+  <name>tiny-identity-access-web</name>
+  <description>HTTP adapters for Identity and Access.</description>
+  <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-runtime-version</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-tenant-management</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-spring</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-management</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-tenant-management-spring</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-workforce-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-audit-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-spring</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-idempotent-core</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-web-api</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-web</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-idempotent-spring-boot-starter</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-liquibase</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-test</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc-test</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.camunda.bpm.springboot</groupId><artifactId>camunda-bpm-spring-boot-starter-rest</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins><plugin>
+    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId><version>3.2.0</version>
+    <executions><execution><id>remove-retired-totp-recency-classes</id><phase>generate-sources</phase><goals><goal>clean</goal></goals>
+      <configuration><excludeDefaultDirectories>true</excludeDefaultDirectories><filesets><fileset>
+        <directory>${project.build.testOutputDirectory}/com/tiny/platform/application/controller/user</directory><includes><include>NativeTotpRecentPasswordResponseTest*.class</include></includes>
+      </fileset></filesets></configuration>
+    </execution></executions>
+  </plugin></plugins></build>
+</project>

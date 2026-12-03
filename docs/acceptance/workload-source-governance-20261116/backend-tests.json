@@ -1,0 +1,112 @@
+{
+  "capturedAt": "2026-11-16T16:03:44.038181+00:00",
+  "type": "unit-component-tests-not-live-acceptance",
+  "total": 117,
+  "classes": [
+    {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.accesscontrol.application.pbac.WorkloadSourceGovernanceTest"
+    },
+    {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcDelegationAuthorityExpiryTest"
+    },
+    {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcWorkloadSourceStoreTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.GrantAuthorityLimitsGuardTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcSourceAuthorizationStoreTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.core.oauth.security.pbac.DelegationOperationReceiptTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.accesscontrol.spring.publication.WorkloadOriginalEvidenceTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.accesscontrol.spring.publication.WorkloadGovernanceBoundaryTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.infrastructure.auth.role.pbac.SharedFunctionScopeTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.core.oauth.security.pbac.WorkloadCredentialAuthenticatorTest"
+    },
+    {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.infrastructure.scheduling.service.SchedulingDispatchDiagnosticsTest"
+    },
+    {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.infrastructure.scheduling.service.HandlerAuthorizationReconciliationTest"
+    },
+    {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.infrastructure.workflow.pbac.WorkflowApprovalDelegationDispatchTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.migration.WorkloadGovernanceConfigurationMigrationTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testClass": "com.tiny.platform.migration.WorkloadIndependentSourceMigrationTest"
+    }
+  ]
+}

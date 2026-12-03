@@ -1,0 +1,80 @@
+databaseChangeLog:
+  - changeSet:
+      id: 520-workload-source-governance
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE pbac_workload_source_proposal (
+                proposal_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                principal_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                expected_head_revision BIGINT NOT NULL,
+                policy_epoch BIGINT NOT NULL,
+                proposer_id BIGINT NOT NULL,
+                definition_document JSON NOT NULL,
+                definition_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                original_evidence JSON NOT NULL,
+                evidence_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                proposed_at DATETIME(6) NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                CONSTRAINT fk_workload_proposal_principal FOREIGN KEY (principal_id) REFERENCES pbac_workload_principal(principal_id),
+                CONSTRAINT ck_workload_proposal_window CHECK (expected_head_revision >= 0 AND policy_epoch > 0 AND proposed_at < expires_at)
+              );
+              CREATE TABLE pbac_workload_source_approval_receipt (
+                receipt_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                proposal_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                source_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                proposer_id BIGINT NOT NULL,
+                approver_id BIGINT NOT NULL,
+                definition_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                policy_epoch BIGINT NOT NULL,
+                approval_evidence JSON NOT NULL,
+                evidence_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                approved_at DATETIME(6) NOT NULL,
+                CONSTRAINT fk_workload_receipt_proposal FOREIGN KEY (proposal_id) REFERENCES pbac_workload_source_proposal(proposal_id),
+                CONSTRAINT ck_workload_independent_approval CHECK (proposer_id <> approver_id AND policy_epoch > 0)
+              );
+              ALTER TABLE pbac_workload_source ADD CONSTRAINT fk_workload_source_approval FOREIGN KEY (approval_receipt_id) REFERENCES pbac_workload_source_approval_receipt(receipt_id);
+              CREATE TABLE pbac_workload_source_revocation_receipt (
+                receipt_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                source_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                principal_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                generation BIGINT NOT NULL,
+                expected_revision BIGINT NOT NULL,
+                actor_id BIGINT NOT NULL,
+                reason VARCHAR(500) NOT NULL,
+                original_evidence JSON NOT NULL,
+                evidence_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                revoked_at DATETIME(6) NOT NULL,
+                CONSTRAINT fk_workload_revocation_source FOREIGN KEY (source_id) REFERENCES pbac_workload_source(source_id),
+                CONSTRAINT ck_workload_revocation_revision CHECK (generation > 0 AND expected_revision = 1)
+              );
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workload_proposal_no_update BEFORE UPDATE ON pbac_workload_source_proposal FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload proposal is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workload_proposal_no_delete BEFORE DELETE ON pbac_workload_source_proposal FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload proposal is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workload_approval_no_update BEFORE UPDATE ON pbac_workload_source_approval_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload approval receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workload_approval_no_delete BEFORE DELETE ON pbac_workload_source_approval_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload approval receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workload_revocation_no_update BEFORE UPDATE ON pbac_workload_source_revocation_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload revocation receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workload_revocation_no_delete BEFORE DELETE ON pbac_workload_source_revocation_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload revocation receipt is immutable'
+      rollback:
+        - sql:
+            sql: "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Reviewed workload governance history requires explicit recovery'"

@@ -1,0 +1,8 @@
+2026-11-17 — code/read-only verification, no recovery database mutation.
+All scripts/platform/pbac/cleanup-recovery/*.java compiled with Java21 and original application classpath plus frozen maintenance helpers into /private/tmp/cleanup-recovery-cli-classes. No Maven invoked by worker.
+CleanupRecoveryBoundaryTest: 12 checks passed (typed command, credential protocol, realistic JDBC serverTimezone/characterEncoding URL, CR/LF rejection, trigger CALL/out-of-inventory rejection).
+CleanupRecoveryAuditWiringTest: passed real Spring transaction interceptor/MANDATORY proxy and exact datasource/manager identity; no DB connection opened. This is not a substitute for real JPA rollback verification.
+CleanupCredentialReadOnlyCheck: actual original command/dev profile/import chain/cwd/0600 configuration parsed successfully without outputting credential; altered configuration hash rejected.
+Actual-chain subprocess checks: 8 passed (SPRING_PROFILES_ACTIVE, SPRING_APPLICATION_JSON, canonical/uppercase credential environment aliases, JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, _JAVA_OPTIONS and duplicate original profile).
+Read-only tiny_web schema evidence: cleanup-recovery-schema-readonly.json. 14 existing tables confirmed InnoDB; 19 triggers write only pbac_export_dataset_watermark/pbac_export_row_revision, both included and no further triggers. New528 native_demo_cleanup_recovery_receipt intentionally pending real SpringLiquibase migration at capture time.
+VERIFY/APPLY were NOT executed. Real maintenance requires fresh reviewed plan, stopped writers, complete drain, current workload technical authorization, fixed freeze deadline and full transaction rollback evidence. No new grant or original delegation revival.

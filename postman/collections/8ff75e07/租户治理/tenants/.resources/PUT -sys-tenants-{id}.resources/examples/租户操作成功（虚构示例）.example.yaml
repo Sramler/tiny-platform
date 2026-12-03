@@ -1,0 +1,29 @@
+$kind: http-example
+id: 6e61e2fb-c2b6-567f-8f42-0b64d91ae110
+request:
+  url: "{{baseUrl}}/sys/tenants/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "3"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "expectedRevision": "4",
+        "changes": {
+          "name": "演示租户（更新）"
+        }
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,11 @@
+accounts	revisions	deleted_accounts
+16	19	1
+proposals
+4
+releases	epoch
+13	13
+scope_owner_id	action	revision	verification_required	accepted_methods	max_age_seconds	updated_by	updated_at
+0	access:api-endpoint:list	5	0		0	1481	2026-10-24 21:18:21.647660
+0	access:api-endpoint:requirements:change	2	0		0	1481	2026-10-24 13:47:21.525622
+
+

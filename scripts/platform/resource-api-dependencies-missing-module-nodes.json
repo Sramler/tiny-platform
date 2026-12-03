@@ -1,0 +1,3902 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/process",
+      "parentActionKey": null,
+      "actionKey": "process-modeling",
+      "title": "流程建模",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformProcessModule.vue:67"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": []
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/process",
+      "parentActionKey": null,
+      "actionKey": "process-definition",
+      "title": "流程定义",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformProcessModule.vue:67"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:definition:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/definitions"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/process",
+      "parentActionKey": null,
+      "actionKey": "process-instance",
+      "title": "流程实例",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformProcessModule.vue:67"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/instances"
+        },
+        {
+          "method": "GET",
+          "uri": "/process/history/instances",
+          "conditional": true,
+          "condition": "实例页切换历史模式"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/process",
+      "parentActionKey": null,
+      "actionKey": "process-task",
+      "title": "流程任务",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformProcessModule.vue:67"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/tasks"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-modeling",
+      "actionKey": "process-model-drafts",
+      "title": "流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/models/groups"
+        },
+        {
+          "method": "GET",
+          "uri": "/process/models"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-modeling",
+      "actionKey": "process-model-design",
+      "title": "流程设计",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:read-content",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/models/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-create",
+      "title": "新建流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-validate",
+      "title": "校验流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:validate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/validate"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-deploy",
+      "title": "部署流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:deploy",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/deploy"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-delete",
+      "title": "删除流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/process/models/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-design",
+      "actionKey": "process-model-save",
+      "title": "保存流程设计",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/process/models/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-definition",
+      "actionKey": "process-definition-preview",
+      "title": "预览流程定义",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:definition:read-xml",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/definition/{processDefinitionId}/xml"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-suspend",
+      "title": "挂起流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:suspend",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/suspend"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-activate",
+      "title": "激活流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:activate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/activate"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-delete",
+      "title": "取消流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/instance/{instanceId}/cancellation-preview"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/process/instance/{instanceId}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-tasks",
+      "title": "查看实例任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/tasks"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-claim",
+      "title": "领取实例任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:claim",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-complete",
+      "title": "完成实例任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:complete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-task",
+      "actionKey": "process-task-claim",
+      "title": "领取流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:claim",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-task",
+      "actionKey": "process-task-complete",
+      "title": "完成流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:complete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/process/modeling",
+      "parentActionKey": null,
+      "actionKey": "process-model-drafts",
+      "title": "流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/models/groups"
+        },
+        {
+          "method": "GET",
+          "uri": "/process/models"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/process/modeling",
+      "parentActionKey": null,
+      "actionKey": "process-model-design",
+      "title": "流程设计",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:read-content",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/models/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/modeling",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-create",
+      "title": "新建流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/modeling",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-validate",
+      "title": "校验流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:validate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/validate"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/modeling",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-deploy",
+      "title": "部署流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:deploy",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/deploy"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/modeling",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-delete",
+      "title": "删除流程草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/process/models/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/modeling",
+      "parentActionKey": "process-model-design",
+      "actionKey": "process-model-save",
+      "title": "保存流程设计",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/process/models/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/deployment",
+      "parentActionKey": null,
+      "actionKey": "process-deployment-create",
+      "title": "部署流程文件",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Deployment.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:deployment:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/deploy"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/deployment",
+      "parentActionKey": null,
+      "actionKey": "process-deployment-delete",
+      "title": "删除流程部署",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Deployment.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:deployment:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/process/deployment/{deploymentId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/definition",
+      "parentActionKey": null,
+      "actionKey": "process-definition-preview",
+      "title": "预览流程定义",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:definition:read-xml",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/definition/{processDefinitionId}/xml"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/definition",
+      "parentActionKey": null,
+      "actionKey": "process-definition-delete",
+      "title": "删除流程定义",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:definition:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/process/definition/{processDefinitionId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-suspend",
+      "title": "挂起流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:suspend",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/suspend"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-activate",
+      "title": "激活流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:activate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/activate"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-delete",
+      "title": "取消流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/instance/{instanceId}/cancellation-preview"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/process/instance/{instanceId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-tasks",
+      "title": "查看实例任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/tasks"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-claim",
+      "title": "领取实例任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:claim",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-complete",
+      "title": "完成实例任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:complete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/task",
+      "parentActionKey": null,
+      "actionKey": "process-task-claim",
+      "title": "领取流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:claim",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/task",
+      "parentActionKey": null,
+      "actionKey": "process-task-complete",
+      "title": "完成流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:complete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain",
+      "title": "任务链管理",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task",
+      "title": "任务管理",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:task:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/tasks"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": null,
+      "actionKey": "scheduling-logs",
+      "title": "任务日志",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:instance:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": null,
+      "actionKey": "scheduling-history",
+      "title": "任务链运行历史",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:run:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/runs"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": null,
+      "actionKey": "scheduling-audit",
+      "title": "调度审计",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:audit:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/audits"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": null,
+      "actionKey": "scheduling-cluster",
+      "title": "集群监控",
+      "evidence": [
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:cluster:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/cluster"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-create",
+      "title": "新建任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/scheduling/chains"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-update",
+      "title": "配置任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/platform/scheduling/chains/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-delete",
+      "title": "删除任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/scheduling/chains/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-execute",
+      "title": "执行任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain:execute",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains/{chainId}/versions"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/trigger"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-task",
+      "actionKey": "scheduling-task-create",
+      "title": "新建任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:task:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/scheduling/tasks"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/executors"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-task",
+      "actionKey": "scheduling-task-update",
+      "title": "配置任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:task:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/tasks/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/platform/scheduling/tasks/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/executors"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-task",
+      "actionKey": "scheduling-task-delete",
+      "title": "删除任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:task:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/scheduling/tasks/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-task",
+      "actionKey": "scheduling-task-execute",
+      "title": "执行任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:task:execute",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/tasks/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/task/{id}/trigger"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-task",
+      "actionKey": "scheduling-task-read",
+      "title": "查看任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:task:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/tasks/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-task",
+      "actionKey": "scheduling-task-runs",
+      "title": "查看任务执行记录",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:instance:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/task/{id}/runs"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-task",
+      "actionKey": "scheduling-task-run-log",
+      "title": "查看任务实例日志",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:log:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/task-instance/{instanceId}/log"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-editor",
+      "title": "节点编排",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts",
+        "tiny-scheduling/tiny-scheduling-ui/src/components/ChainEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain-version:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains/{chainId}/versions"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/tasks"
+        },
+        {
+          "method": "PUT",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}/viewport",
+          "usage": "OPTIONAL_GESTURE",
+          "purpose": "保存当前用户对所选版本的视口，仅在用户平移或缩放且具备独立写权时调用"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-version-create",
+      "title": "新建编排草稿",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain-version:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/scheduling/chains/{chainId}/versions"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-version-update",
+      "title": "保存编排草稿",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain-version:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-version-publish",
+      "title": "保存并发布编排",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain-version:publish",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}/publish"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-version-archive",
+      "title": "归档编排版本",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain-version:archive",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}/archive"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-chain",
+      "actionKey": "scheduling-chain-version-delete",
+      "title": "删除编排草稿",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain-version:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-run-read",
+      "title": "查看任务链运行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:run:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-run-nodes",
+      "title": "查看运行节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:547"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:instance:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log/{instanceId}",
+          "conditional": true,
+          "condition": "用户在运行图中选中节点后读取真实trace；日志失败仍允许查看节点状态"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-run-stop",
+      "title": "停止运行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain:stop",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/stop"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-run-retry",
+      "title": "重试运行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:chain:retry",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/retry"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-node-trigger",
+      "title": "触发节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:node:trigger",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/trigger"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-node-retry",
+      "title": "重试节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:node:retry",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/retry"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-node-pause",
+      "title": "暂停节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:node:pause",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/pause"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-node-resume",
+      "title": "恢复节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:node:resume",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/resume"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-logs",
+      "actionKey": "scheduling-execution-detail",
+      "title": "查看执行日志详情",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:log:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log/{instanceId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log/{instanceId}/control"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-logs",
+      "actionKey": "scheduling-execution-pause",
+      "title": "暂停执行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:execution:pause",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log/{instanceId}/control"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/execution-log/{instanceId}/control"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-logs",
+      "actionKey": "scheduling-execution-resume",
+      "title": "恢复执行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:execution:resume",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log/{instanceId}/control"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/execution-log/{instanceId}/control"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-logs",
+      "actionKey": "scheduling-execution-terminate",
+      "title": "终止执行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:execution:terminate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log/{instanceId}/control"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/execution-log/{instanceId}/control"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-audit",
+      "actionKey": "scheduling-audit-detail",
+      "title": "查看调度审计详情",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:audit:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/audits/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-create",
+      "title": "新建任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/scheduling/chains"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-update",
+      "title": "配置任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/scheduling/chains/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-delete",
+      "title": "删除任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/scheduling/chains/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-execute",
+      "title": "执行任务链",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain:execute",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{chainId}/versions"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/trigger"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/task",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task-create",
+      "title": "新建任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:task:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/scheduling/tasks"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/executors"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/task",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task-update",
+      "title": "配置任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:task:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/tasks/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/scheduling/tasks/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/executors"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/task",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task-delete",
+      "title": "删除任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:task:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/scheduling/tasks/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/task",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task-execute",
+      "title": "执行任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:task:execute",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/tasks/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/task/{id}/trigger"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/task",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task-read",
+      "title": "查看任务",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:task:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/tasks/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/task",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task-runs",
+      "title": "查看任务执行记录",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:instance:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/task/{id}/runs"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/task",
+      "parentActionKey": null,
+      "actionKey": "scheduling-task-run-log",
+      "title": "查看任务实例日志",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:log:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/task-instance/{instanceId}/log"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-editor",
+      "title": "节点编排",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain-version:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{chainId}/versions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/tasks"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-version-create",
+      "title": "新建编排草稿",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain-version:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/scheduling/chains/{chainId}/versions"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-version-update",
+      "title": "保存编排草稿",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain-version:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-version-publish",
+      "title": "保存并发布编排",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain-version:publish",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}/publish"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-version-archive",
+      "title": "归档编排版本",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain-version:archive",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}/archive"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain",
+      "parentActionKey": null,
+      "actionKey": "scheduling-chain-version-delete",
+      "title": "删除编排草稿",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain-version:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-run-read",
+      "title": "查看任务链运行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:run:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-run-nodes",
+      "title": "查看运行节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:547"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:instance:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains/{chainId}/versions/{versionId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/execution-log/{instanceId}",
+          "conditional": true,
+          "condition": "用户在运行图中选中节点后读取真实trace；日志失败仍允许查看节点状态"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-run-stop",
+      "title": "停止运行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain:stop",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/stop"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-run-retry",
+      "title": "重试运行",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:chain:retry",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/retry"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-node-trigger",
+      "title": "触发节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:node:trigger",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/trigger"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-node-retry",
+      "title": "重试节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:node:retry",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/retry"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-node-pause",
+      "title": "暂停节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:node:pause",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/pause"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-node-resume",
+      "title": "恢复节点",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:node:resume",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/nodes"
+        },
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/resume"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/audit",
+      "parentActionKey": null,
+      "actionKey": "scheduling-audit-detail",
+      "title": "查看调度审计详情",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:audit:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/audits/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-detail-definition",
+      "title": "规则定义",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:48"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-detail-audit",
+      "title": "规则变更日志",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:48"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:audit:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/audit"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-rule-copy",
+      "title": "复制编号规则草稿",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:694"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-rule-versions",
+      "title": "查看编号规则版本",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:39"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-detail-definition",
+      "title": "规则定义",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:48"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-detail-audit",
+      "title": "规则变更日志",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:48"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:audit:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/audit"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-detail-sequence",
+      "title": "流水状态",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:48"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:sequence:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers/sequence-states"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-detail-released",
+      "title": "退号记录",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:48"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:allocation:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-detail-log",
+      "title": "编码日志",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:48"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:allocation:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-rule-copy",
+      "title": "复制编号规则草稿",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:694"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/numbering",
+      "parentActionKey": null,
+      "actionKey": "numbering-rule-versions",
+      "title": "查看编号规则版本",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:39"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:rule:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/numbering",
+      "parentActionKey": "numbering-detail-released",
+      "actionKey": "numbering-released-export",
+      "title": "导出退号记录",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:641"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:allocation:export",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers/export"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/numbering",
+      "parentActionKey": "numbering-detail-log",
+      "actionKey": "numbering-log-export",
+      "title": "导出编码日志",
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:641"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "numbering:allocation:export",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/numbers/export"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-template-create",
+      "title": "从平台模板创建草稿",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue:612"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-template-validate",
+      "title": "校验平台流程模板",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue:612"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:create",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:model:validate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models"
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/validate"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-template-deploy",
+      "title": "创建并部署平台模板",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue:612"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:create",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:model:validate",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:model:deploy",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models"
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/validate"
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/deploy"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-drafts",
+      "actionKey": "process-model-template-batch-deploy",
+      "title": "批量部署平台模板",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDraftList.vue:612"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:model:create",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:model:validate",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:model:deploy",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/models"
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/validate"
+        },
+        {
+          "method": "POST",
+          "uri": "/process/models/{id}/deploy"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-definition",
+      "actionKey": "process-definition-start",
+      "title": "启动流程",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue:851"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:start",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:tenant-onboarding:start",
+          "group": 1,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:tenant-plan-change:start",
+          "group": 2,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:tenant-suspend-restore:start",
+          "group": 3,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:permission-publish:start",
+          "group": 4,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:role-baseline-change:start",
+          "group": 5,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:connector-publish:start",
+          "group": 6,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:template-publish:start",
+          "group": 7,
+          "negated": false
+        },
+        {
+          "permissionCode": "workflow:platform:config-change:start",
+          "group": 8,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/start"
+        }
+      ],
+      "condition": "各组为OR展示候选；实际定义的family决定执行action，仍需对象allowedActions和最终业务PEP。"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/definition",
+      "parentActionKey": null,
+      "actionKey": "process-definition-start",
+      "title": "启动流程",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue:851"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:start",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/start"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-run-control-read",
+      "title": "查看运行控制",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:452",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/ChainRunControlController.java"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:run-control:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-run-control-pause",
+      "title": "暂停任务链运行推进",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:452",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/ChainRunControlController.java"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:run-control:pause",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control/pause"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-run-control-resume",
+      "title": "恢复任务链运行推进",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:452",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/ChainRunControlController.java"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:run-control:resume",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/control/resume"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-run-control-read",
+      "title": "查看运行控制",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:444",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/PlatformChainRunControlController.java:13"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:run-control:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/scheduling/chain/{chainId}/run/{runId}/control"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-run-control-pause",
+      "title": "暂停任务链运行推进",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:444",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/PlatformChainRunControlController.java:13"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:run-control:pause",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/scheduling/chain/{chainId}/run/{runId}/control/pause"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-run-control-resume",
+      "title": "恢复任务链运行推进",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:444",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/PlatformChainRunControlController.java:13"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:run-control:resume",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/scheduling/chain/{chainId}/run/{runId}/control/resume"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-model-design",
+      "actionKey": "process-model-design-deploy",
+      "title": "部署流程设计",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDesigner.vue:37",
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDesigner.vue:450"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:deployment:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/deploy"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/modeling",
+      "parentActionKey": "process-model-design",
+      "actionKey": "process-model-design-deploy",
+      "title": "部署流程设计",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDesigner.vue:37",
+        "tiny-workflow/tiny-workflow-ui/src/pages/modeling/ProcessDesigner.vue:450"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:deployment:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/deploy"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-batch-suspend",
+      "title": "批量挂起流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:suspend",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/suspend"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-batch-activate",
+      "title": "批量激活流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:activate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/activate"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-instance",
+      "actionKey": "process-instance-batch-delete",
+      "title": "批量取消流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/instance/{instanceId}/cancellation-preview"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/process/instance/{instanceId}"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-task",
+      "actionKey": "process-task-batch-claim",
+      "title": "批量领取流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:claim",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/process",
+      "parentActionKey": "process-task",
+      "actionKey": "process-task-batch-complete",
+      "title": "批量完成流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:complete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/deployment",
+      "parentActionKey": null,
+      "actionKey": "process-deployment-batch-delete",
+      "title": "批量删除流程部署",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Deployment.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:deployment:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/process/deployment/{deploymentId}"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/definition",
+      "parentActionKey": null,
+      "actionKey": "process-definition-batch-delete",
+      "title": "批量删除流程定义",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Definition.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:definition:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/process/definition/{processDefinitionId}"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-batch-suspend",
+      "title": "批量挂起流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:suspend",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/suspend"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-batch-activate",
+      "title": "批量激活流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:activate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/instance/{instanceId}/activate"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/instance",
+      "parentActionKey": null,
+      "actionKey": "process-instance-batch-delete",
+      "title": "批量取消流程实例",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Instance.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:instance:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/instance/{instanceId}/cancellation-preview"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/process/instance/{instanceId}"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/task",
+      "parentActionKey": null,
+      "actionKey": "process-task-batch-claim",
+      "title": "批量领取流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:claim",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/claim"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/process/task",
+      "parentActionKey": null,
+      "actionKey": "process-task-batch-complete",
+      "title": "批量完成流程任务",
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/pages/Task.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:task:complete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/process/task/{taskId}/complete"
+        }
+      ],
+      "condition": "用户选择多对象后逐对象执行同一原生接口；仍逐对象校验allowedActions与最终PBAC"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/scheduling",
+      "parentActionKey": "scheduling-history",
+      "actionKey": "scheduling-node-detail",
+      "title": "查看运行节点详情",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:979",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingController.java:17"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:scheduling:instance:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/scheduling/chain/history",
+      "parentActionKey": null,
+      "actionKey": "scheduling-node-detail",
+      "title": "查看运行节点详情",
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:979",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingController.java:17"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "scheduling:instance:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Only API-backed business controls and real tabs; refresh/pagination/reset/local modeler controls excluded.",
+    "Existing numbering-rule-create/update/preview/publish/delete/retire retain existing identity and parent; no automatic role_navigation_grant copying.",
+    "Tenant wildcard applies only existing matching active MENU page owners; never creates a page or assigns a role.",
+    "Backend object allowedActions, exact resource state and final PBAC remain authoritative beyond display requirements.",
+    "Chain viewport auto-save is a gesture, not a button; remains editor API dependency PUT versions/{versionId}/viewport gated by chain-viewport:update.",
+    "Platform business-start requirements use OR across generic and eight registered family-specific start actions; final family-specific execution stays authoritative.",
+    "Workflow deployment list/delete and definition delete are explicitly TENANT-only in WorkflowHttpBindings. PLATFORM nodes are excluded and platform UI hides these controls; disabled platform carriers remain disabled."
+  ]
+}

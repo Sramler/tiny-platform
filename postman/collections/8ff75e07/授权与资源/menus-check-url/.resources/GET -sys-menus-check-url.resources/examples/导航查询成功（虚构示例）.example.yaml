@@ -1,0 +1,26 @@
+$kind: http-example
+id: 2c257576-f1fe-5104-9914-bf1da1c6d5b2
+request:
+  url: "{{baseUrl}}/sys/menus/check-url?url=/system/user"
+  method: GET
+  queryParams:
+    - key: url
+      value: /system/user
+      description: String · 必填
+    - key: excludeId
+      value: "{{excludeId}}"
+      disabled: true
+      description: Long · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "exists": false
+      }
+order: 1000

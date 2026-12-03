@@ -1,0 +1,35 @@
+request_at	method	path_template	status	user_id	request_id
+2026-10-25 14:37:20	GET	/sys/users/current	200	platform_admin	54a1dbdacdd147cc9ea154c0de984337
+2026-10-25 14:37:23	GET	/sys/users/current	200	platform_admin	8bf94f99106e46e08e789ff8a341d5bd
+2026-10-25 14:37:23	GET	/sys/users/current	200	platform_admin	9d9fac010ca549b8b5e0cbbcd7231151
+2026-10-25 14:37:29	GET	/sys/users/current	200	platform_admin	2be778d13c084be685ca80d6d0bf85cb
+2026-10-25 14:37:29	GET	/sys/menus/tree	304	platform_admin	1ac906d0f25f476e99dd9cded8228bb1
+2026-10-25 14:37:30	GET	/sys/users/current	200	platform_admin	68f89e326e8645518eee69056fb0b0c0
+2026-10-25 14:37:30	GET	/sys/navigation/ui-actions	200	platform_admin	a228e91e97444f9eadf3499dc8ed60ed
+2026-10-25 14:37:30	GET	/sys/users/current/avatar	204	platform_admin	fb68e106e6084e1c9ae20a9a114803ea
+2026-10-25 14:37:30	GET	/sys/menus/tree/all	200	platform_admin	247e5c7cbaf740fc9aeb2fa50d81b673
+2026-10-25 14:37:31	GET	/sys/ui-actions	200	platform_admin	41256f74022247f293659d917d5d679b
+2026-10-25 14:37:31	GET	/sys/ui-actions	200	platform_admin	138e60ce180045a399fd013f3f0a834b
+2026-10-25 14:37:31	GET	/sys/ui-actions	200	platform_admin	5ffc14f1a5ee4d3aa094937021dd7dff
+2026-10-25 14:37:33	GET	/sys/navigation/ui-actions	200	platform_admin	80795fc18a3e47c896e24cdc1dfa4932
+2026-10-25 14:37:35	GET	/sys/users/current	200	platform_admin	604bdbb7602540aab24e29166dc48fe8
+2026-10-25 14:37:35	GET	/sys/navigation/ui-actions	200	platform_admin	a6d9b054cc4643a3b96582b76e5106d7
+2026-10-25 14:37:38	GET	/sys/navigation/ui-actions	200	platform_admin	485eee488dd44711bf0777c7d8cab5dc
+2026-10-25 14:37:41	GET	/sys/navigation/ui-actions	200	platform_admin	164232fd9f324cc090e7c360c825e911
+2026-10-25 14:37:42	GET	/sys/ui-actions	200	platform_admin	4b41abe167c64ee48a83acc21dc8e062
+2026-10-25 14:37:42	GET	/sys/menus/tree/all	200	platform_admin	a03c0ae27499474a89f74ea14d05926d
+2026-10-25 14:37:43	GET	/sys/navigation/ui-actions	200	platform_admin	9202f4243bb3438da0e06282fbee9e0c
+2026-10-25 14:37:46	GET	/sys/navigation/ui-actions	200	platform_admin	27a0fe94f0a748e8a66112e7f1906f62
+2026-10-25 14:37:49	GET	/sys/navigation/ui-actions	200	platform_admin	ec6f20a3dddc41928bd5bd55af90dcaf
+2026-10-25 14:37:50	GET	/sys/users/current	200	platform_admin	e1ae52ca90fb4a0cbefb72e02e18c721
+2026-10-25 14:37:51	GET	/sys/navigation/ui-actions	200	platform_admin	a7b1e6819dc9458db70c7b7573bf0fdc
+2026-10-25 14:37:54	GET	/sys/navigation/ui-actions	200	platform_admin	b82b9507ed014cc297ada3023a977e4f
+2026-10-25 14:37:57	GET	/sys/navigation/ui-actions	200	platform_admin	e97292da55744adf8cad4b46d1b73d68
+2026-10-25 14:37:59	GET	/sys/navigation/ui-actions	200	platform_admin	155a292f71ce448db8be8c15a04e46bc
+2026-10-25 14:38:02	GET	/sys/navigation/ui-actions	200	platform_admin	2e0108b2d71641d09a1df5ba2805fff1
+published_epoch
+13
+proposal_count
+4
+
+

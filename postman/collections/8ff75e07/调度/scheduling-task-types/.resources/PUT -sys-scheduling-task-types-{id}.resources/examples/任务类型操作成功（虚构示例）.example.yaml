@@ -1,0 +1,40 @@
+$kind: http-example
+id: edcfc398-db37-51ff-8b71-d6035325e845
+request:
+  url: "{{baseUrl}}/sys/scheduling/task-types/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "87"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000117",
+        "expectedRevision": "4",
+        "code": "example_type",
+        "name": "演示任务类型",
+        "executor": "example-executor",
+        "enabled": true,
+        "defaultTimeoutSec": 60,
+        "defaultMaxRetry": 0,
+        "description": null,
+        "paramSchema": "{\"type\":\"object\"}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "87",
+        "revision": "5"
+      }
+order: 1000

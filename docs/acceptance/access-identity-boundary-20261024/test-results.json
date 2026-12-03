@@ -1,0 +1,128 @@
+[
+  {
+    "name": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest",
+    "tests": "15",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.core.oauth.config.AuthenticationFreshnessPolicyTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.PolicyPublicationRecentTotpTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PbacHttpBindingCatalogTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationRecentTotpHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceAdmissionTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationUseCaseHttpTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOriginalAuthenticationRiskFreshnessTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.pbac.CurrentResourceActorTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierTransactionFreshnessTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuScopeSelectionTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuTransactionFreshnessTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingChainVersionCommandTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingChainViewportCommandTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingChainVersionTransitionTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingChainGraphAuthorizationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingChainCommandTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingTaskCommandTest",
+    "tests": "9",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

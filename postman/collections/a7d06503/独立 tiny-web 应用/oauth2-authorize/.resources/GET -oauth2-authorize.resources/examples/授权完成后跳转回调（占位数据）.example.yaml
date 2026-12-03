@@ -1,0 +1,22 @@
+$kind: http-example
+id: 03c5d2be-1ca9-50cc-9b55-5818943468b5
+request:
+  url: "{{tinyWebBaseUrl}}/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256"
+  method: GET
+  queryParams:
+    response_type: code
+    client_id: "{{clientId}}"
+    redirect_uri: "{{redirectUri}}"
+    scope: openid
+    state: "{{oauthState}}"
+    code_challenge: "{{oauthCodeChallenge}}"
+    code_challenge_method: S256
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/callback?code=example-code&state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

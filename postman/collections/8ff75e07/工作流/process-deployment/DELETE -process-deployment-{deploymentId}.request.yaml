@@ -1,0 +1,39 @@
+$kind: http-request
+id: 40e8eca1-451b-5b18-97fc-6ddff8789e0b
+name: DELETE /process/deployment/{deploymentId}
+description: |-
+  Deletes only an independently authorized deployment without instances or business history. 
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  路径参数
+  - `deploymentId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  调用契约：Path deploymentId 取部署列表 content[].id。无请求体。仅删除获准且没有实例或业务历史的部署。
+
+  使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:74`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/deployment/:deploymentId"
+method: DELETE
+pathVariables:
+  - key: deploymentId
+    value: "{{deploymentId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作流响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/DELETE -process-deployment-{deploymentId}.resources/examples
+order: 1000

@@ -1,0 +1,27 @@
+{
+  "database": "tiny_web",
+  "when": "before migrations 488/489",
+  "sourceMigration": "478-route-page-tabs / 487-demo-edit-function",
+  "counts": {
+    "menu": 94,
+    "ui_action": 460,
+    "api_endpoint": 1582,
+    "dependency": 906
+  },
+  "before": {
+    "mapped": 462,
+    "unmapped": 68,
+    "errors": 68,
+    "invalid": 0,
+    "excluded": 20
+  },
+  "afterManifestReconciliation": {
+    "mapped": 530,
+    "unmapped": 0,
+    "errors": 0,
+    "invalid": 0,
+    "excluded": 20
+  },
+  "mappedWithDifferentApiEdges": 0,
+  "note": "Read-only projection audit; no role grants or business decisions verified by this artifact."
+}

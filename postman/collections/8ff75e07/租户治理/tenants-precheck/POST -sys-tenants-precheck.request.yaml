@@ -1,0 +1,58 @@
+$kind: http-request
+id: 5bbdddd9-0c20-5e65-91dd-9afb97eeca77
+name: POST /sys/tenants/precheck
+description: |-
+  POST /sys/tenants/precheck
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `expectedDefinitionId`：`String`
+  - `input`：`java.util.Map<String, Object>`
+
+  前端调用契约：Body 外层提交 expectedDefinitionId 和 input。定义 ID 取流程定义查询。input 包含 requestId（新申请 UUID）、requestTitle、requestReason、tenantCode、tenantName、planCode、maxUsers、maxStorageGb、initialAdminUsername、两次一致的初始密码，以及基线详情的 templateAssetId、templateVersion、templateSha256。密码使用本机私有变量。预检响应的 confirmationId 和 processDefinitionId 用于确认提交。
+
+  在获准的会话中调用。租户向导使用平台活动作用域。POST 需要同一会话的 CSRF。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantController.java:31`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants/precheck"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "expectedDefinitionId": "{{tenantProvisionDefinitionId}}",
+      "input": {
+        "requestId": "{{$guid}}",
+        "requestTitle": "演示租户开通",
+        "requestReason": "Postman 演示",
+        "tenantCode": "{{newTenantCode}}",
+        "tenantName": "{{newTenantName}}",
+        "planCode": "standard",
+        "maxUsers": 10,
+        "maxStorageGb": 1,
+        "initialAdminUsername": "example-admin",
+        "initialAdminPassword": "{{tenantInitialAdminPassword}}",
+        "initialAdminConfirmPassword": "{{tenantInitialAdminPassword}}",
+        "templateAssetId": "{{tenantBaselineId}}",
+        "templateVersion": "{{tenantBaselineVersion}}",
+        "templateSha256": "{{tenantBaselineSha256}}"
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("开通流程响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.scopeType).to.eql("PLATFORM"); pm.expect(body.confirmationId).to.be.a("string"); pm.variables.set("tenantProvisionConfirmationId",body.confirmationId); pm.variables.set("tenantProvisionDefinitionId",body.processDefinitionId); });
+    language: text/javascript
+examples: ./.resources/POST -sys-tenants-precheck.resources/examples
+order: 1000

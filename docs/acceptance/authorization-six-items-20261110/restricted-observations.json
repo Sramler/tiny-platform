@@ -1,0 +1,199 @@
+{
+  "run": "20261110130107_eb92",
+  "type": "Observed response and UI summary; not a packet capture",
+  "scope": {
+    "userId": "3307",
+    "roles": [
+      "4203",
+      "4204"
+    ],
+    "dataId": "12",
+    "productCode": "RV20261031DEMOAUTH"
+  },
+  "timesShanghai": {
+    "start": "2026-11-10 21:01:07",
+    "firstExpiry": "2026-11-10 21:11:07",
+    "replacementExpiry": "2026-11-10 21:26:07",
+    "cleanupDeadline": "2026-11-10 21:31:07",
+    "httpCleanup": "2026-11-10 21:21:31",
+    "dbReceipt": "2026-11-10 21:22:03"
+  },
+  "creation": {
+    "channel": "real browser form",
+    "requestNumber": 857,
+    "request": {
+      "commandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+      "input": {
+        "definition": {
+          "amount": 1,
+          "billable": true,
+          "currency": "CNY",
+          "planTier": "standard",
+          "productCode": "RV20261031DEMOAUTH",
+          "productName": "E2E_FIELD_20261110130107_eb92",
+          "status": "UNBILLED",
+          "unit": "COUNT",
+          "unitPrice": 1,
+          "usageDate": "2026-11-10",
+          "usageQty": 1
+        }
+      },
+      "expectedActorId": "3307",
+      "expectedScopeType": "PLATFORM",
+      "expectedScopeId": null
+    },
+    "prepareStatus": 200,
+    "commitStatus": 200,
+    "resultRevision": "1",
+    "optionalFieldsSent": [],
+    "unselectedOptionalDatabaseNulls": "not independently captured in this run; no such claim"
+  },
+  "update": {
+    "channel": "normal tester HTTP Session/CSRF",
+    "commandId": "e7ba866c-a212-4ac4-8def-21bc0a6f3110",
+    "definition": {
+      "description": "restricted description saved"
+    },
+    "expectedRevision": "2",
+    "commitStatus": 200,
+    "resultRevision": "3",
+    "resultQueryStatus": 200,
+    "resultOutcome": "APPLIED"
+  },
+  "applicableFields": [
+    {
+      "stage": "R2 condition billable=false; actual row billable=true",
+      "readStatus": 200,
+      "definitionKeys": [
+        "description",
+        "productCode",
+        "productName"
+      ],
+      "apiKeyPresent": false
+    },
+    {
+      "stage": "R2 condition billable=true",
+      "readStatus": 200,
+      "definitionKeys": [
+        "description",
+        "productCode",
+        "productName",
+        "apiKey"
+      ],
+      "apiKeyValue": "fixture-marker-not-a-credential"
+    },
+    {
+      "stage": "R2 source removed",
+      "readStatus": 200,
+      "definitionKeys": [
+        "description",
+        "productCode",
+        "productName"
+      ],
+      "apiKeyPresent": false
+    }
+  ],
+  "negativeField": {
+    "channel": "normal browser Session fetch, not form click",
+    "commandId": "a6eac420-3814-4e53-82ea-8113a6d87f12",
+    "definition": {
+      "apiKey": "forbidden-field-probe"
+    },
+    "status": 403,
+    "detail": "Field is not accessible: apiKey",
+    "commitSent": false,
+    "evidence": "restricted-field-denial.txt"
+  },
+  "editRevoked": {
+    "newPrepareCommandId": "09e96e1c-f2bc-4983-8cb7-61ec6d44f2aa",
+    "newPrepareStatus": 403,
+    "oldUpdateResultStatus": 403,
+    "independentReadStatus": 200,
+    "revision": "3"
+  },
+  "naturalExpiry": {
+    "readStatus": 403,
+    "assignmentsStillPhysicallyPresent": [
+      "4264",
+      "4265"
+    ],
+    "accountEnabled": true,
+    "rowPresent": true,
+    "evidence": "restricted-db-naturally-expired.json"
+  },
+  "exactRevocation": {
+    "requests": {
+      "37": {
+        "assignmentId": "4264",
+        "generation": "1"
+      },
+      "38": {
+        "assignmentId": "4265",
+        "generation": "1"
+      },
+      "40": {
+        "assignmentId": "4266",
+        "generation": "1"
+      }
+    },
+    "status": "APPLIED",
+    "applicant": "1481",
+    "reviewer": "3289",
+    "selfApprovalStatus": 403,
+    "oldAppliedRequestReplayStatus": 200,
+    "replacementUnchanged": true,
+    "staleSourcePrecheckStatus": 409
+  },
+  "results": {
+    "successfulCreate": {
+      "commandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+      "status": "APPLIED"
+    },
+    "successfulUpdate": {
+      "commandId": "e7ba866c-a212-4ac4-8def-21bc0a6f3110",
+      "status": "APPLIED"
+    },
+    "unsubmittedAdminUpdate": {
+      "commandId": "12272d84-b248-46f9-b9a3-d03df8d7cf5f",
+      "previewId": "553b2d46-70c0-4d93-86d9-54e7cf33cb71",
+      "expiry": "2026-11-10T13:16:14.176173Z",
+      "beforeExpiry": {
+        "http": 200,
+        "status": "UNKNOWN"
+      },
+      "afterExpiry": {
+        "http": 200,
+        "status": "NOT_APPLIED_FINAL"
+      },
+      "expiredCommitStatus": 403,
+      "recordRevisionUnchanged": "3"
+    },
+    "boundary": "No browser network-loss/fault injection; no claim of real refresh-after-UNKNOWN UI coverage"
+  },
+  "uiReadOnly": {
+    "screenshot": "../../../output/playwright/authorization-six-items-20261110/restricted-read-only-view.png",
+    "observed": "List has only view. Drawer contains productCode, productName, description, all disabled; no edit/save; apiKey absent.",
+    "snapshot": ".playwright-cli/page-2026-11-10T13-19-21-580Z.yml"
+  },
+  "beforeSoftDelete": {
+    "currentUserStatus": 200,
+    "roleCodes": [],
+    "dataReadStatus": 403,
+    "accountEnabled": true,
+    "dataRowCount": 1,
+    "evidence": "restricted-db-final-assignment-revoked-before-delete.json"
+  },
+  "cleanup": {
+    "deleteCommandId": "c408f95c-49ae-4461-b275-a3afeb9e38cd",
+    "resultRevision": "4",
+    "affectedIds": [
+      "12"
+    ],
+    "softDeleteCommandId": "960cd9fd-cbe8-4806-b95b-26bf77a7f342",
+    "oldSessionStatus": 401,
+    "oldSessionError": "token_revoked",
+    "dbClean": true,
+    "preexistingRowsChanged": 0,
+    "retained": "2 disabled roles, 1 soft-deleted test identity, approval history, 10 new immutable authorization receipts and command/audit records"
+  }
+}

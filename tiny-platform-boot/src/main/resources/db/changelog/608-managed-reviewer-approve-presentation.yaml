@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 608-managed-reviewer-approve-presentation
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      comment: Restore the approve control for the initialized platform reviewer with a current approved source. Preserve role permissions, conditions, policy, accounts and assignments.
+      changes:
+        - sqlFile:
+            path: sql/608-managed-reviewer-approve-presentation.sql
+            relativeToChangelogFile: true

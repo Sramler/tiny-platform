@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 508-configured-action-authorization
+      author: tiny-platform
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.ConfiguredActionAuthorizationMigration

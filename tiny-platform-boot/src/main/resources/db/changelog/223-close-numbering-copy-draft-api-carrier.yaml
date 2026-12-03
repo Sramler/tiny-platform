@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 223-close-numbering-copy-draft-api-carrier
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT p.tenant_id, CASE WHEN p.tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     'numbering-rule-copy-version-to-draft', '复制编号规则版本为草稿',
+                     '/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft', 'POST',
+                     'numbering:rule:create', p.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM permission p
+              WHERE p.permission_code = 'numbering:rule:create' AND p.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e
+                  WHERE e.tenant_id <=> p.tenant_id AND UPPER(TRIM(e.method)) = 'POST'
+                    AND TRIM(TRAILING '/' FROM e.uri) =
+                      '/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft');
+
+              INSERT INTO api_endpoint_permission_requirement (tenant_id, api_endpoint_id,
+                requirement_group, sort_order, permission_id, negated,
+                created_at, created_by, updated_at, updated_by)
+              SELECT e.tenant_id, e.id, 0, 1, p.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code = 'numbering:rule:create' AND p.enabled = 1
+              WHERE UPPER(TRIM(e.method)) = 'POST' AND TRIM(TRAILING '/' FROM e.uri) =
+                    '/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement req
+                  WHERE req.api_endpoint_id = e.id AND req.requirement_group = 0
+                    AND req.permission_id = p.id AND req.negated = 0);

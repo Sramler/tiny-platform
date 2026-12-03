@@ -1,0 +1,119 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  replicas: 2
+  minReadySeconds: 10
+  progressDeadlineSeconds: 600
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: tiny-platform}
+  template:
+    metadata:
+      labels: {app: tiny-platform, access: mysql}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 90
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: tiny-platform-app:__VERSION__
+          imagePullPolicy: Never
+          command: ['sh', '-ec']
+          args:
+            - 'DB_PASSWORD=$(cat /run/db/app-password); export DB_PASSWORD; exec java -XX:MaxRAMPercentage=65 -jar /app/app.jar'
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          env:
+            - {name: SPRING_PROFILES_ACTIVE, value: 'prod,all-in-one,standard-extend'}
+            - {name: SERVER_PORT, value: '9443'}
+            # Native parser is required by prod; no proxy is trusted in direct TLS mode.
+            - {name: SERVER_REQUEST_HEADER_FORWARDED_STRATEGY, value: web-server}
+            - {name: SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES, value: '(?!)'}
+            - {name: SERVER_TOMCAT_REMOTEIP_TRUSTED_PROXIES, value: '(?!)'}
+            - {name: SERVER_SSL_CERTIFICATE, value: /run/tls/tls.crt}
+            - {name: SERVER_SSL_CERTIFICATE_PRIVATE_KEY, value: /run/tls/tls.key}
+            - {name: SPRING_DATASOURCE_URL, value: 'jdbc:mysql://mysql:3306/tiny_web?sslMode=DISABLED&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai'}
+            - {name: SPRING_DATASOURCE_USERNAME, value: tiny_clone}
+            - {name: AUTHENTICATION_JWT_PUBLIC_KEY_PATH, value: /run/keys/public.pem}
+            - {name: AUTHENTICATION_JWT_PRIVATE_KEY_PATH, value: /run/keys/private.pem}
+            - {name: LOGGING_FILE_PATH, value: /var/log/tiny-platform}
+            - {name: TINY_SESSION_STORE_TYPE, value: jdbc}
+            - {name: SERVER_TOMCAT_THREADS_MAX, value: '40'}
+            - {name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE, value: '10'}
+          resources:
+            requests: {cpu: 500m, memory: 768Mi}
+            limits: {cpu: '2', memory: 1536Mi}
+          # 只查询业务 HTTPS 端口上的应用可用性，不把共享 MySQL 故障变成重启风暴。
+          startupProbe:
+            httpGet: {path: /readyz, port: https, scheme: HTTPS}
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 120
+          readinessProbe:
+            httpGet: {path: /readyz, port: https, scheme: HTTPS}
+            periodSeconds: 3
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /livez, port: https, scheme: HTTPS}
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          lifecycle:
+            # 给 EndpointSlice/路由传播留出时间；之后 SIGTERM 触发应用优雅退出。
+            preStop:
+              exec:
+                command: ['sh', '-c', 'sleep 10']
+          volumeMounts:
+            - {name: app-tmp, mountPath: /tmp}
+            - {name: app-logs, mountPath: /var/log/tiny-platform}
+            - {name: keys, mountPath: /run/keys, readOnly: true}
+            - {name: tls, mountPath: /run/tls, readOnly: true}
+            - {name: db, mountPath: /run/db, readOnly: true}
+          ports:
+            - {name: https, containerPort: 9443}
+      volumes:
+        - name: db
+          secret:
+            secretName: tiny-clone-auth
+            defaultMode: 0440
+            items:
+              - {key: app-password, path: app-password}
+        - {name: app-tmp, emptyDir: {}}
+        - {name: app-logs, emptyDir: {}}
+        - name: keys
+          secret: {secretName: tiny-platform-keys, defaultMode: 0440}
+        - name: tls
+          secret: {secretName: tiny-platform-tls, defaultMode: 0440}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  selector: {app: tiny-platform}
+  ports:
+    - {name: https, port: 443, targetPort: https}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: tiny-platform}

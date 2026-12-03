@@ -1,0 +1,843 @@
+Running your collection...
+postman
+
+tiny-platform write guard proof
+
+Root POST /dict/items
+
+
+Root POST /dict/items/batch/delete
+
+
+Root DELETE /dict/items/{id}
+
+
+Root PUT /dict/items/{id}
+
+
+Root POST /dict/overlays
+
+
+Root DELETE /dict/overlays/{id}
+
+
+Root PUT /dict/overlays/{id}
+
+
+Root POST /dict/types
+
+
+Root POST /dict/types/batch/delete
+
+
+Root DELETE /dict/types/{id}
+
+
+Root PUT /dict/types/{id}
+
+
+Root DELETE /sys/audit/authorization/purge
+
+
+Root POST /export/async
+
+
+Root POST /export/prepare/async
+
+
+Root POST /export/prepare/sync
+
+
+Root POST /export/sync
+
+
+Root DELETE /process
+
+
+Root PATCH /process
+
+
+Root POST /process
+
+
+Root PUT /process
+
+
+Root DELETE /process/**
+
+
+Root PATCH /process/**
+
+
+Root POST /process/**
+
+
+Root PUT /process/**
+
+
+Root DELETE /process/definition/{processDefinitionId}
+
+
+Root POST /process/deploy
+
+
+Root DELETE /process/deployment/{deploymentId}
+
+
+Root POST /process/fix-validation-errors
+
+
+Root DELETE /process/instance/{instanceId}
+
+
+Root POST /process/instance/{instanceId}/activate
+
+
+Root POST /process/instance/{instanceId}/suspend
+
+
+Root POST /process/models
+
+
+Root DELETE /process/models/{id}
+
+
+Root PUT /process/models/{id}
+
+
+Root POST /process/models/{id}/deploy
+
+
+Root POST /process/models/{id}/validate
+
+
+Root POST /process/start
+
+
+Root POST /process/task/{taskId}/claim
+
+
+Root POST /process/task/{taskId}/complete
+
+
+Root POST /process/validate
+
+
+Root POST /sys/api-endpoints
+
+
+Root DELETE /sys/api-endpoints/{id}
+
+
+Root PUT /sys/api-endpoints/{id}
+
+
+Root POST /sys/api-endpoints/batch/delete
+
+
+Root PUT /sys/api-endpoints/{id}/operation-verification
+
+
+Root PUT /sys/api-endpoints/{id}/requirements
+
+
+Root POST /sys/menus
+
+
+Root DELETE /sys/menus/{id}
+
+
+Root PUT /sys/menus/{id}
+
+
+Root PUT /sys/menus/{id}/api-dependencies
+
+
+Root POST /sys/menus/batch/delete
+
+
+Root PUT /sys/menus/{id}/requirements
+
+
+Root PUT /sys/menus/{id}/sort
+
+
+Root PUT /sys/menus/{id}/usage-references
+
+
+Root PATCH /sys/permissions/{id}/enabled
+
+
+Root DELETE /sys/role-constraints/cardinality
+
+
+Root POST /sys/role-constraints/cardinality
+
+
+Root DELETE /sys/role-constraints/hierarchy
+
+
+Root POST /sys/role-constraints/hierarchy
+
+
+Root DELETE /sys/role-constraints/mutex
+
+
+Root POST /sys/role-constraints/mutex
+
+
+Root DELETE /sys/role-constraints/prerequisite
+
+
+Root POST /sys/role-constraints/prerequisite
+
+
+Root POST /sys/roles
+
+
+Root DELETE /sys/roles/{id}
+
+
+Root PUT /sys/roles/{id}
+
+
+Root PATCH /sys/roles/{id}/members
+
+
+Root PUT /sys/roles/{id}/navigation-grants
+
+
+Root PUT /sys/roles/{roleId}/permission-grants
+
+
+Root PUT /sys/roles/{roleId}/permission-grants/{permissionId}
+
+
+Root PATCH /sys/roles/{id}/permissions
+
+
+Root POST /sys/ui-actions
+
+
+Root DELETE /sys/ui-actions/{id}
+
+
+Root PUT /sys/ui-actions/{id}
+
+
+Root PUT /sys/ui-actions/{id}/api-dependencies
+
+
+Root POST /sys/ui-actions/batch/delete
+
+
+Root PUT /sys/ui-actions/{id}/requirements
+
+
+Root PATCH /sys/users/{id}/role-assignments
+
+
+Root POST /sys/tenants
+
+
+Root DELETE /sys/tenants/{id}
+
+
+Root PUT /sys/tenants/{id}
+
+
+Root POST /sys/tenants/batch-delete
+
+
+Root POST /sys/tenants/{id}/decommission
+
+
+Root POST /sys/tenants/{id}/freeze
+
+
+Root POST /sys/tenants/precheck
+
+
+Root POST /sys/tenants/{id}/unfreeze
+
+
+Root PUT /sys/organization-affiliations/user/{userId}/unit/{unitId}
+
+
+Root POST /sys/organization-commands
+
+
+Root DELETE /sys/organization-commands/{id}
+
+
+Root PUT /sys/organization-commands/{id}
+
+
+Root POST /sys/numbering/business-flow/external-numbers
+
+
+Root POST /sys/numbering/business-flow/relations
+
+
+Root POST /sys/numbering/governance/derive-missing
+
+
+Root POST /sys/numbering/numbers/manual
+
+
+Root POST /sys/numbering/numbers/{allocationId}/release
+
+
+Root POST /sys/numbering/numbers/{allocationId}/replace
+
+
+Root POST /sys/numbering/numbers/{allocationId}/void
+
+
+Root POST /sys/numbering/regulatory/actions
+
+
+Root POST /sys/numbering/regulatory/actions/{id}/approve
+
+
+Root POST /sys/numbering/regulatory/actions/{id}/reject
+
+
+Root POST /sys/numbering/regulatory/postings
+
+
+Root POST /sys/numbering/rules/drafts
+
+
+Root POST /sys/numbering/rules/structured-drafts
+
+
+Root DELETE /sys/numbering/rules/{ruleCode}/versions/{version}
+
+
+Root POST /sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft
+
+
+Root POST /sys/numbering/rules/{ruleCode}/versions/{version}/detailed-preview
+
+
+Root POST /sys/numbering/rules/{ruleCode}/versions/{version}/preview
+
+
+Root POST /sys/numbering/rules/{ruleCode}/versions/{version}/publish
+
+
+Root POST /sys/numbering/rules/{ruleCode}/versions/{version}/retire
+
+
+Root POST /sys/numbering/rules/{ruleCode}/versions/{version}/schedule-publication
+
+
+Root PUT /sys/numbering/rules/{ruleCode}/versions/{version}/structured
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/control/pause
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/control/resume
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/pause
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/resume
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/retry
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/trigger
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/retry
+
+
+Root POST /scheduling/chain/{chainId}/run/{runId}/stop
+
+
+Root POST /scheduling/chain/{chainId}/trigger
+
+
+Root POST /sys/scheduling/chains
+
+
+Root POST /sys/scheduling/chains/{chainId}/versions
+
+
+Root DELETE /sys/scheduling/chains/{chainId}/versions/{versionId}
+
+
+Root PUT /sys/scheduling/chains/{chainId}/versions/{versionId}
+
+
+Root POST /sys/scheduling/chains/{chainId}/versions/{versionId}/archive
+
+
+Root POST /sys/scheduling/chains/{chainId}/versions/{versionId}/publish
+
+
+Root PUT /sys/scheduling/chains/{chainId}/versions/{versionId}/viewport
+
+
+Root DELETE /sys/scheduling/chains/{id}
+
+
+Root PUT /sys/scheduling/chains/{id}
+
+
+Root POST /scheduling/execution-log/{instanceId}/control
+
+
+Root POST /scheduling/task/{id}/trigger
+
+
+Root POST /sys/scheduling/task-types
+
+
+Root DELETE /sys/scheduling/task-types/{id}
+
+
+Root PUT /sys/scheduling/task-types/{id}
+
+
+Root POST /sys/scheduling/tasks
+
+
+Root DELETE /sys/scheduling/tasks/{id}
+
+
+Root PUT /sys/scheduling/tasks/{id}
+
+
+Root POST /sys/tenant-memberships/batch/remove
+
+
+Root POST /sys/tenant-memberships/batch/resume
+
+
+Root POST /sys/tenant-memberships/batch/suspend
+
+
+Root POST /sys/tenant-memberships/invitations
+
+
+Root POST /sys/tenant-memberships/invitations/accept
+
+
+Root POST /sys/tenant-memberships/join
+
+
+Root POST /sys/tenant-memberships/{id}/remove
+
+
+Root POST /sys/tenant-memberships/{id}/resume
+
+
+Root POST /sys/tenant-memberships/{id}/suspend
+
+
+Root POST /sys/user-provisions
+
+
+Root POST /sys/users/current/active-scope
+
+
+Root POST /sys/users/current/active-scope/reauthenticate
+
+
+Root DELETE /sys/users/current/avatar
+
+
+Root POST /sys/users/current/avatar
+
+
+Root POST /sys/users/current/avatar/delete-prepare
+
+
+Root POST /sys/users/current/avatar/prepare
+
+
+Root PUT /sys/users/{userId}/profile
+
+
+Root DELETE /self/security/operation-verification
+
+
+Root GET /self/security/operation-verification
+
+
+Root POST /self/security/operation-verification
+
+
+Root POST /auth/login
+
+
+Root POST /auth/logout
+
+
+Root GET /connect/logout
+
+
+Root POST /connect/logout
+
+
+Root GET /{issuerKey}/connect/logout
+
+
+Root POST /{issuerKey}/connect/logout
+
+
+Root GET /oauth2/authorize
+
+
+Root POST /oauth2/authorize
+
+
+Root GET /{issuerKey}/oauth2/authorize
+
+
+Root POST /{issuerKey}/oauth2/authorize
+
+
+Root POST /oauth2/introspect
+
+
+Root POST /{issuerKey}/oauth2/introspect
+
+
+Root POST /oauth2/revoke
+
+
+Root POST /{issuerKey}/oauth2/revoke
+
+
+Root POST /oauth2/token
+
+
+Root POST /{issuerKey}/oauth2/token
+
+
+Root POST /userinfo
+
+
+Root POST /{issuerKey}/userinfo
+
+
+Root POST /self/security/sessions/revoke-others
+
+
+Root DELETE /self/security/sessions/{sessionId}
+
+
+Root POST /self/security/totp/check
+
+
+Root POST /self/security/totp/check-form
+
+
+Root POST /self/identity/password
+
+
+Root PUT /self/identity/profile
+
+
+Root POST /self/identity/totp/enrollments
+
+
+Root POST /self/identity/totp/enrollments/{enrollmentId}/activate
+
+
+Root POST /self/identity/totp/revoke
+
+
+Root POST /asset-sync/usage-location
+
+
+Root POST /authentication/login
+
+
+Root POST /login
+
+
+Root POST /logout
+
+
+Root GET /oauth2/authorize
+
+
+Root POST /oauth2/authorize
+
+
+Root POST /oauth2/introspect
+
+
+Root POST /oauth2/revoke
+
+
+Root POST /oauth2/token
+
+
+Root POST /platform/dict/items
+
+
+Root POST /platform/dict/items/batch/delete
+
+
+Root DELETE /platform/dict/items/{id}
+
+
+Root PUT /platform/dict/items/{id}
+
+
+Root POST /platform/dict/types
+
+
+Root POST /platform/dict/types/batch/delete
+
+
+Root DELETE /platform/dict/types/{id}
+
+
+Root PUT /platform/dict/types/{id}
+
+
+Root DELETE /platform/audit/authorization/purge
+
+
+Root POST /platform/policies/proposals
+
+
+Root POST /platform/policies/proposals/{id}/approve
+
+
+Root POST /platform/role-assignment-requests
+
+
+Root POST /platform/role-assignment-requests/{id}/approve
+
+
+Root POST /platform/role-assignment-requests/{id}/cancel
+
+
+Root POST /platform/role-assignment-requests/precheck
+
+
+Root POST /platform/role-assignment-requests/{id}/reject
+
+
+Root DELETE /platform/role-constraints/cardinality
+
+
+Root POST /platform/role-constraints/cardinality
+
+
+Root DELETE /platform/role-constraints/hierarchy
+
+
+Root POST /platform/role-constraints/hierarchy
+
+
+Root DELETE /platform/role-constraints/mutex
+
+
+Root POST /platform/role-constraints/mutex
+
+
+Root DELETE /platform/role-constraints/prerequisite
+
+
+Root POST /platform/role-constraints/prerequisite
+
+
+Root POST /platform/workload-sources/proposals
+
+
+Root POST /platform/workload-sources/proposals/{id}/approve
+
+
+Root POST /platform/workload-sources/revoke
+
+
+Root POST /platform/scheduling/chain/{chainId}/run/{runId}/control/pause
+
+
+Root POST /platform/scheduling/chain/{chainId}/run/{runId}/control/resume
+
+
+Root POST /platform/scheduling/chains
+
+
+Root POST /platform/scheduling/chains/{chainId}/versions
+
+
+Root DELETE /platform/scheduling/chains/{chainId}/versions/{versionId}
+
+
+Root PUT /platform/scheduling/chains/{chainId}/versions/{versionId}
+
+
+Root POST /platform/scheduling/chains/{chainId}/versions/{versionId}/archive
+
+
+Root POST /platform/scheduling/chains/{chainId}/versions/{versionId}/publish
+
+
+Root PUT /platform/scheduling/chains/{chainId}/versions/{versionId}/viewport
+
+
+Root DELETE /platform/scheduling/chains/{id}
+
+
+Root PUT /platform/scheduling/chains/{id}
+
+
+Root POST /platform/scheduling/task-types
+
+
+Root DELETE /platform/scheduling/task-types/{id}
+
+
+Root PUT /platform/scheduling/task-types/{id}
+
+
+Root POST /platform/scheduling/tasks
+
+
+Root DELETE /platform/scheduling/tasks/{id}
+
+
+Root PUT /platform/scheduling/tasks/{id}
+
+
+Root POST /platform/identities
+
+
+Root PUT /platform/identities/{userId}
+
+
+Root POST /platform/identities/{userId}/deletion
+
+
+Root POST /platform/identities/{userId}/password-reset
+
+
+Root POST /platform/tenants/{tenantId}/memberships/join
+
+
+Root POST /platform/tenants/{tenantId}/memberships/{membershipId}/remove
+
+
+Root POST /platform/user-provisions
+
+
+Root POST /platform/users
+
+
+Root POST /platform/users/batch-delete
+
+
+Root PATCH /platform/users/{id}/roles
+
+
+Root POST /platform/users/{id}/roles/precheck
+
+
+Root PATCH /platform/users/{id}/status
+
+
+Root POST /demo/export-usage/commit/{verb:create|update|delete|clear|generate}
+
+
+Root POST /demo/export-usage/generate/{jobId}/retry
+
+
+Root POST /demo/export-usage/prepare/{verb:create|update|delete|clear|generate}
+
+
+Root POST /demo/export-usage/reservations/generate/{jobId}/cancel
+
+
+Root POST /demo/export-usage/reserve/generate
+
+
+Root POST /console/blacklist
+
+
+Root DELETE /console/blacklist/{id}
+
+
+Root POST /console/records/retry
+
+
+Root POST /console/rules
+
+
+Root POST /console/rules/disable
+
+
+Root POST /console/rules/enable
+
+
+Root DELETE /console/rules/{id}
+
+
+Root PUT /console/rules/{id}
+
+
+Root POST /idempotent/execute
+
+
+Root POST /idempotent/release
+
+
+Root GET /idempotent/token
+
+
+Root POST /idempotent/token
+
+
+Root POST /idempotent/validate
+
+
+Root DELETE /error
+
+
+Root PATCH /error
+
+
+Root POST /error
+
+
+Root PUT /error
+
+
+Root TRACE /error
+
+
+Root POST /sys/platform/token-debug/decode
+
+
+-------------------------------------------------
+|                         | executed |   failed |
+--------------------------+----------+-----------
+|              iterations |        1 |        0 |
+--------------------------+----------+-----------
+|                requests |        0 |        0 |
+--------------------------+----------+-----------
+|            test-scripts |        0 |        0 |
+--------------------------+----------+-----------
+|      prerequest-scripts |      273 |        0 |
+--------------------------+----------+-----------
+|              assertions |        0 |        0 |
+-------------------------------------------------
+| total run duration: 1570 ms                   |
+-------------------------------------------------
+| total data received: 0 B (approx)             |
+-------------------------------------------------
+Publishing run details to postman cloud is currently supported only for collections specified via postman collection id or collections belonging to git linked APIs
+Refer: https://go.pstmn.io/postman-cli-faq

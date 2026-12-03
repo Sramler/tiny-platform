@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "check": "真实账号参照仅返回必要字段",
+      "method": "GET",
+      "path": "/platform/users/reference-options?keyword=platform_admin",
+      "status": 400
+    },
+    {
+      "check": "真实账号参照仅返回必要字段",
+      "method": "GET",
+      "path": "/platform/users/reference-options?keyword=platform_admin",
+      "status": 200
+    },
+    {
+      "check": "空检索不得枚举",
+      "method": "GET",
+      "path": "/platform/users/reference-options?keyword=",
+      "status": 400
+    },
+    {
+      "check": "已迁移的来源页面",
+      "method": "GET",
+      "path": "/sys/menus/308/usage-references",
+      "status": 200
+    },
+    {
+      "check": "已迁移的来源页面",
+      "method": "GET",
+      "path": "/sys/menus/653/usage-references",
+      "status": 200
+    },
+    {
+      "check": "目标页面反向投影",
+      "method": "GET",
+      "path": "/sys/menus/5752/usage-references",
+      "status": 200
+    },
+    {
+      "check": "创建独立的隐藏验收页面",
+      "method": "POST",
+      "path": "/sys/menus",
+      "status": 200
+    },
+    {
+      "check": "UI手动保存后的回读",
+      "method": "GET",
+      "path": "/sys/menus/9428/usage-references",
+      "status": 200
+    },
+    {
+      "check": "旧修订修改被拒",
+      "method": "PUT",
+      "path": "/sys/menus/9428/usage-references",
+      "status": 409
+    },
+    {
+      "check": "冲突原子回滚",
+      "method": "GET",
+      "path": "/sys/menus/9428/usage-references",
+      "status": 200
+    },
+    {
+      "check": "引用中的来源禁止删除",
+      "method": "DELETE",
+      "path": "/sys/menus/9428",
+      "status": 409
+    },
+    {
+      "check": "清理前读取",
+      "method": "GET",
+      "path": "/sys/menus/9428/usage-references",
+      "status": 200
+    },
+    {
+      "check": "空集合回读",
+      "method": "GET",
+      "path": "/sys/menus/9428/usage-references",
+      "status": 200
+    },
+    {
+      "check": "删除专用页面",
+      "method": "DELETE",
+      "path": "/sys/menus/9428",
+      "status": 204
+    }
+  ],
+  "referenceProjection": {
+    "fields": [
+      "displayName",
+      "userId",
+      "username"
+    ],
+    "count": 2
+  },
+  "reference": {
+    "targetMenuId": "5752",
+    "apiEndpointId": "22247",
+    "usage": "REFERENCE_PICKER"
+  },
+  "id": "9428",
+  "manualUi": {
+    "addDraftNetworkWrites": 0,
+    "savedRoundTrip": "committed, drawer reopened with matching persisted reference",
+    "removeSave": {
+      "writes": 1,
+      "status": 204,
+      "controlsUsableAfterReadback": true
+    },
+    "screenshots": [
+      "reference-draft.png",
+      "reference-saved.png",
+      "reference-removed.png"
+    ]
+  }
+}

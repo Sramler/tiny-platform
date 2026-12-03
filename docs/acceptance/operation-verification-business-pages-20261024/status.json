@@ -1,0 +1,47 @@
+{
+  "status": "partial_actual_acceptance_with_restoration_complete",
+  "codeAudit": "PASS shared scope/action configuration, final gate and global component; no duplicate business TOTP gate",
+  "fix": {
+    "page": "PolicyProposals",
+    "cause": "new array watch value cleared draft on unchanged principal snapshot replacement",
+    "resolution": "canonical JSON value key; real identity/scope/permission version/permission set changes still clear"
+  },
+  "tests": {
+    "policy": 19,
+    "users": 66,
+    "independentPolicyCrossRun": 19,
+    "typecheck": "PASS",
+    "build": "PASS"
+  },
+  "actual": {
+    "proposal": "PASS 428 +494634 character draft retained, password verification200, draft retained, manual button available, no automatic POST; valid second submission intentionally not executed",
+    "approval": "NOT VERIFIED: zero PENDING proposals; no eligible approve button, no fake proposal or publication created",
+    "userEdit": "BLOCKED by existing PBAC explicit ENVIRONMENT.totpRecency=RECENT; actual PUT403 before configurable gate; no active TOTP on current account; account1495 unchanged",
+    "userCreateResetDelete": "component tests cover challenge/manual resubmit; real mutations not executed",
+    "disabledConfiguration": "six GET readbacks match original OFF behavior; successful business writes after OFF intentionally not executed"
+  },
+  "restoration": {
+    "complete": true,
+    "proposalRevision": "5",
+    "identityUpdateRevision": "2",
+    "effectiveRequired": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "note": "Disabled CAS/audit revision rows retained; original absence restored semantically, not raw SQL deletion."
+  },
+  "residualChallenges": 0,
+  "accounts": {
+    "count": 16,
+    "identityRevisionSum": 19,
+    "deleted": 1,
+    "modified": false
+  },
+  "policies": {
+    "proposals": 4,
+    "pending": 0,
+    "releases": 13,
+    "epoch": 13
+  },
+  "authorizationHashesUnchanged": true,
+  "privateSessionAndCandidateRemoved": true
+}

@@ -1,0 +1,11 @@
+{
+  "layoutComparison": "passed",
+  "queryHeight": 81,
+  "toolbarHeight": 51,
+  "paginationHeight": 57,
+  "controlHeight": 32,
+  "resourceTabHeight": 46,
+  "samePaginationBottom": true,
+  "tests": 40,
+  "authorizationOrAccountWrites": false
+}

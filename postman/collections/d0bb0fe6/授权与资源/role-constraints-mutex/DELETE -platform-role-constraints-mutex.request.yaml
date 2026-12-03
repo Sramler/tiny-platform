@@ -1,0 +1,45 @@
+$kind: http-request
+id: b47f1063-6447-571d-a68c-279a9591707b
+name: DELETE /platform/role-constraints/mutex
+description: |-
+  DELETE /platform/role-constraints/mutex
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  查询参数 `roleIdA`（Long · 必填）。
+
+  查询参数 `roleIdB`（Long · 必填）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：使用获准的平台活动作用域。Query 必填字段：roleIdA、roleIdB。角色 ID 取选项或现有规则。 列表中的 leftRoleId 和 rightRoleId 在提交时分别对应 roleIdA 和 roleIdB。 使用同源 Session、CSRF 和前端的 X-Idempotency-Key。相同提交重试沿用同一幂等键。
+
+  示例标识为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleConstraintRuleController.java:109`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/role-constraints/mutex?roleIdA={{roleIdA}}&roleIdB={{roleIdB}}"
+method: DELETE
+headers:
+  - key: X-Idempotency-Key
+    value: "{{roleConstraintCommandKey}}"
+    description: 为一次独立提交填写幂等键，重试时复用
+queryParams:
+  - key: roleIdA
+    value: "{{roleIdA}}"
+    description: Long · 必填
+  - key: roleIdB
+    value: "{{roleIdB}}"
+    description: Long · 必填
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色规则或选项响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/DELETE -platform-role-constraints-mutex.resources/examples
+order: 1000

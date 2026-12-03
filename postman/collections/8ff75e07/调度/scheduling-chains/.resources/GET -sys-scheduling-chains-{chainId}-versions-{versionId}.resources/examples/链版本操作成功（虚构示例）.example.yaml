@@ -1,0 +1,40 @@
+$kind: http-example
+id: abc9723a-0866-5dfa-9a46-a9ebfba2a712
+request:
+  url: "{{baseUrl}}/sys/scheduling/chains/:chainId/versions/:versionId"
+  method: GET
+  pathVariables:
+    - key: chainId
+      value: "81"
+      description: 必填 · Java 类型 String
+    - key: versionId
+      value: "85"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "record": {
+          "id": "85",
+          "chainId": "81",
+          "chainRevision": "4",
+          "revision": "5",
+          "publishedBodyRevision": null,
+          "versionNo": "1",
+          "status": "DRAFT",
+          "activatedAt": null,
+          "recordTenantId": "3"
+        },
+        "definition": "{\"editor\":\"diagram-js\",\"controlFlow\":{\"version\":1,\"start\":{\"x\":0,\"y\":0},\"end\":null,\"edges\":[]}}",
+        "viewport": null,
+        "viewportRevision": "0",
+        "nodes": [],
+        "edges": []
+      }
+order: 1000

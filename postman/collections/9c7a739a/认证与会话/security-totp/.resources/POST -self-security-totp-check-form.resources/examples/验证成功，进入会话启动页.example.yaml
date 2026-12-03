@@ -1,0 +1,25 @@
+$kind: http-example
+id: 492d9f17-415c-5d9a-ac99-426ec91d4ea2
+request:
+  url: "{{baseUrl}}/self/security/totp/check-form"
+  method: POST
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+  body:
+    type: urlencoded
+    content:
+      - key: totpCode
+        value: "{{totpCode}}"
+        description: 必填，当前六位验证码，仅在本地私有变量提供
+      - key: redirect
+        value: /
+        description: 必填，站内相对路径
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: /bootstrap?redirect=%2F
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+id: ccdb7dba-50ff-5ad9-ab0e-c538fa9c7369
+name: GET /.well-known/oauth-protected-resource/{resourcePath}
+description: |-
+  公开发现请求，无查询参数及请求体。路径参数 resourcePath 必填。用于发现指定资源路径的元数据。
+
+  成功返回 200 和 JSON。resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/.well-known/oauth-protected-resource/:resourcePath"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: resourcePath
+    value: example
+    description: 必填
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().resource).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -.well-known-oauth-protected-resource-{resourcePath}.resources/examples
+order: 2000

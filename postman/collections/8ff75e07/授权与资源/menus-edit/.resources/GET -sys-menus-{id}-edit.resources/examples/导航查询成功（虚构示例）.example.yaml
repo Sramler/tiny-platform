@@ -1,0 +1,34 @@
+$kind: http-example
+id: b0d884d7-be43-583a-9742-5c1f813b8cd6
+request:
+  url: "{{baseUrl}}/sys/menus/:id/edit"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "31",
+        "tenantId": "3",
+        "resourceLevel": "TENANT",
+        "name": "exampleUsers",
+        "title": "演示用户管理",
+        "url": "/system/user",
+        "type": 1,
+        "parentId": null,
+        "enabled": true,
+        "leaf": true,
+        "children": [],
+        "projectionKind": "MENU",
+        "presentation": "PAGE"
+      }
+order: 1000

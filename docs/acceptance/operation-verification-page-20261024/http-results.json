@@ -1,0 +1,254 @@
+[
+  {
+    "time": "2026-10-24 21:41:37.017",
+    "method": "PUT",
+    "path": "/sys/roles/{id}/navigation-grants",
+    "status": 200,
+    "requestId": "928f970d3d084be2bde302b3679ca694"
+  },
+  {
+    "time": "2026-10-24 21:41:41.892",
+    "method": "GET",
+    "path": "/sys/roles/{id}/navigation-grants",
+    "status": 200,
+    "requestId": "c034d0b631bd4c13b9b9029862490bdd"
+  },
+  {
+    "time": "2026-10-24 21:42:56.713",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "c81663546a85421db53e6b11779cb59f"
+  },
+  {
+    "time": "2026-10-24 21:43:57.201",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "3bd7d47c66b24732baa65f862538150d"
+  },
+  {
+    "time": "2026-10-24 21:44:13.244",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 428,
+    "requestId": "237d5eac4a474ea7ac6eddb23f5f6fc6"
+  },
+  {
+    "time": "2026-10-24 21:44:13.536",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "a7b9bd071a5e4856a43da5351d27c6e0"
+  },
+  {
+    "time": "2026-10-24 21:44:21.909",
+    "method": "POST",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "8ea9ed5b306d4760b0852890488ddfa1"
+  },
+  {
+    "time": "2026-10-24 21:44:22.023",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "6c80c2faee0840ed87fcac27de773fb3"
+  },
+  {
+    "time": "2026-10-24 21:44:32.261",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "a53260eba5384839ab6944a9f42efebf"
+  },
+  {
+    "time": "2026-10-24 21:44:42.445",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "b4c646a874d44cfd99dd4bfadffdc700"
+  },
+  {
+    "time": "2026-10-24 21:44:51.201",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 428,
+    "requestId": "c6ceaf2170a54c56b281904b2de35c45"
+  },
+  {
+    "time": "2026-10-24 21:44:51.280",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "aeaf1395243146bfabada15dab9d435e"
+  },
+  {
+    "time": "2026-10-24 21:44:57.685",
+    "method": "POST",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "406031c623ee43ae8811bbd721623c88"
+  },
+  {
+    "time": "2026-10-24 21:44:57.765",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "8a220878bd8f49f3a26dc5566c119e5a"
+  },
+  {
+    "time": "2026-10-24 21:45:09.423",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "853d4b189c5b44a684e097859888cac0"
+  },
+  {
+    "time": "2026-10-24 21:48:42.402",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "d559b322d4ad4f7ca85eb54fc7b92904"
+  },
+  {
+    "time": "2026-10-24 21:48:44.851",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 428,
+    "requestId": "49ffb8283964437aaf54dc8065b878f5"
+  },
+  {
+    "time": "2026-10-24 21:48:44.916",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "aeb868af17eb4cc2b83c3fa2aebd75d7"
+  },
+  {
+    "time": "2026-10-24 21:48:50.763",
+    "method": "POST",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "c3d1ee83af614cd4b05f2ed2e2de3a14"
+  },
+  {
+    "time": "2026-10-24 21:48:50.879",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "c75f91b5df65485791f99502894a2d26"
+  },
+  {
+    "time": "2026-10-24 21:48:55.001",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "d711f0f0188b47d58bf55e687a6d3b97"
+  },
+  {
+    "time": "2026-10-24 21:49:05.978",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "83956e22ba2845ad9dade4a4c0619df4"
+  },
+  {
+    "time": "2026-10-24 21:49:18.003",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 428,
+    "requestId": "56b186a1e88a443ba82ece8ffa71cedb"
+  },
+  {
+    "time": "2026-10-24 21:49:18.071",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "069cf298024a4a78a4716c341e8f57b7"
+  },
+  {
+    "time": "2026-10-24 21:49:24.267",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "70518e4ac774402e9313882b440ed71b"
+  },
+  {
+    "time": "2026-10-24 21:49:53.305",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "3fb1eef58feb48c4bd548cfcd244b93b"
+  },
+  {
+    "time": "2026-10-24 21:49:56.265",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "5eaaf2c78c564b29adc38d9215b56b59"
+  },
+  {
+    "time": "2026-10-24 21:50:42.411",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "e732cd3c445249499d8c00aa179acd61"
+  },
+  {
+    "time": "2026-10-24 21:50:53.940",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "da4ea8872e4647b482d4b701a0365ae2"
+  },
+  {
+    "time": "2026-10-24 21:51:01.555",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "93762e9482e74e67bab246aea848a171"
+  },
+  {
+    "time": "2026-10-24 21:51:16.396",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 428,
+    "requestId": "8a2e179ed7a546349a046c5f321233dd"
+  },
+  {
+    "time": "2026-10-24 21:51:16.508",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "73e29ae7f8a34b6e9e53cb7ed50746e7"
+  },
+  {
+    "time": "2026-10-24 21:51:21.565",
+    "method": "POST",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "203e85a3a6c145aea2cf6268c7163d78"
+  },
+  {
+    "time": "2026-10-24 21:51:21.628",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "c510739a418a4682b8083caa8dce2114"
+  },
+  {
+    "time": "2026-10-24 21:52:00.315",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "49461a0fd46f40d4a98cef87fb71c3ee"
+  },
+  {
+    "time": "2026-10-24 21:52:03.252",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "ec845aec250345ccb0d9e59deba5e368"
+  }
+]

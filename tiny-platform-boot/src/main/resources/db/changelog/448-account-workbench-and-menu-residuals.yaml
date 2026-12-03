@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 448-navigation-cleanup-receipt
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              CREATE TABLE navigation_cleanup_receipt (
+                menu_id BIGINT NOT NULL PRIMARY KEY,
+                original_document JSON NOT NULL,
+                reason VARCHAR(128) NOT NULL,
+                created_at DATETIME(6) NOT NULL
+              );
+  - changeSet:
+      id: 448-account-workbench-and-menu-residuals
+      author: tiny-platform
+      comment: Account workbench only; archive and remove unreferenced quarantined duplicates beside an enabled same-scope keeper. Never enables business carriers.
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              UPDATE menu SET enabled=1,hidden=0,component='/views/HomeView.vue',updated_at=NOW()
+              WHERE name='dashboard' AND path='/' AND type=1 AND parent_id IS NULL;
+              INSERT INTO navigation_cleanup_receipt(menu_id,original_document,reason,created_at)
+              SELECT m.id,JSON_OBJECT('id',m.id,'tenantId',m.tenant_id,'resourceLevel',m.resource_level,'name',m.name,'title',m.title,'path',m.path,'parentId',m.parent_id,'component',m.component,'permission',m.permission,'enabled',m.enabled,'createdAt',m.created_at,'updatedAt',m.updated_at,'hidden',CAST(m.hidden AS UNSIGNED),'icon',m.icon,'keepAlive',CAST(m.keep_alive AS UNSIGNED),'redirect',m.redirect,'showIcon',CAST(m.show_icon AS UNSIGNED),'sort',m.sort,'requiredPermissionId',m.required_permission_id,'type',m.type,'createdBy',m.created_by,'updatedBy',m.updated_by,'dependencyRevision',m.dependency_revision,'dependencyDeclared',m.dependency_declared),
+                'unreferenced-quarantined-history-duplicate',NOW(6)
+              FROM menu m
+              WHERE m.enabled=0 AND m.name='schedulingDagHistory' AND m.path='/scheduling/chain/history'
+                AND EXISTS(SELECT 1 FROM menu k WHERE k.id<>m.id AND k.enabled=1 AND k.tenant_id <=> m.tenant_id AND BINARY k.resource_level=BINARY m.resource_level AND BINARY k.path=BINARY m.path AND k.parent_id <=> m.parent_id AND BINARY k.component=BINARY m.component)
+                AND NOT EXISTS(SELECT 1 FROM menu_permission_requirement r WHERE r.menu_id=m.id)
+                AND NOT EXISTS(SELECT 1 FROM menu_api_dependency r WHERE r.menu_id=m.id)
+                AND NOT EXISTS(SELECT 1 FROM ui_action r WHERE r.parent_menu_id=m.id)
+                AND NOT EXISTS(SELECT 1 FROM menu r WHERE r.parent_id=m.id)
+                AND NOT EXISTS(SELECT 1 FROM role_navigation_grant r WHERE r.carrier_type='MENU' AND r.carrier_id=m.id)
+                AND NOT EXISTS(SELECT 1 FROM pbac_conversion_navigation_receipt r WHERE r.menu_id=m.id)
+                AND NOT EXISTS(SELECT 1 FROM pbac_conversion_carrier_receipt r WHERE r.carrier_namespace='menu' AND r.carrier_id=m.id);
+              DELETE m FROM menu m JOIN navigation_cleanup_receipt r ON r.menu_id=m.id WHERE r.reason='unreferenced-quarantined-history-duplicate';
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',t.id,IF(t.id IS NULL,'PLATFORM','TENANT'),t.id,UUID(),1,'account-workbench-and-menu-residuals',NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='account-workbench-and-menu-residuals',updated_at=NOW();

@@ -1,0 +1,28 @@
+$kind: http-request
+id: 6d72009c-7b33-514d-b05e-82184403734d
+name: GET /sys/users/{id}/avatar
+description: |-
+  发送同源会话 Cookie。
+
+  id 必填，取当前作用域下有权查看的用户 ID。无查询参数或请求体。200 返回 image/png 二进制，请按图片读取；204 表示没有头像；携带匹配的 If-None-Match 时可返回 304。使用 X-Avatar-Revision 取得头像修订号，并通过 X-Avatar-User-Id、X-Avatar-Profile-Revision 和 X-Avatar-Scope 核对响应归属。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeAvatarController.java:37`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/:id/avatar"
+method: GET
+headers:
+  - key: If-None-Match
+    value: "{{avatarEtag}}"
+    disabled: true
+    description: 可选，使用上次读取同一对象时收到的 ETag
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('头像读取返回图像或空响应', () => { pm.expect(pm.response.code).to.be.oneOf([200,204,304]); pm.expect(pm.response.headers.get('X-Avatar-Revision')).to.be.a('string').and.not.empty; if (pm.response.code === 200) pm.expect(pm.response.headers.get('Content-Type')).to.match(/^image\//); else pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/GET -sys-users-{id}-avatar.resources/examples
+order: 1000

@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "semantics": "explicit scope/action configuration only; absent and disabled impose no operation verification; no method or age presets",
+  "backendTests": 72,
+  "frontendTests": 10,
+  "startup": "PASS: existing IDEA dev DEBUG started 2026-10-24 16:39:56, PID84275, port9000, actual tiny_web",
+  "runtimeReads": {
+    "proposal": 200,
+    "approval": 200,
+    "passwordReset": 200,
+    "identityDeletion": 200,
+    "allUnconfigured": "required=false; no method/lifetime presets"
+  },
+  "accountBaseline": {
+    "count": 16,
+    "identityRevisionSum": 19,
+    "deleted": 1
+  },
+  "businessBaseline": {
+    "proposalCount": 4,
+    "releaseCount": 13,
+    "epoch": 13
+  },
+  "configurationSeed": "none; unapplied 471 withdrawn; no default table/fallback",
+  "businessWrites": "not executed; no account mutation or proposal/publication submission",
+  "authorization": "before/after four table hashes identical",
+  "residualChallenges": 0
+}

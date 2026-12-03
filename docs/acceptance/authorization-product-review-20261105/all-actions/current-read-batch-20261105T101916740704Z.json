@@ -1,0 +1,266 @@
+[
+  {
+    "path": "/sys/roles?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:role:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 5,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/roles/1040",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:role:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/roles/1040/permissions",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:role:permissions:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "list",
+    "count": 190,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/roles/1040/navigation-grants",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:role:permissions:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/menus?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:menu:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "list",
+    "count": 5,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/menus/295/api-dependencies",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:menu:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/menus/295/usage-references",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:menu:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/menus/295/requirements",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:menu:requirements:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/ui-actions?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:ui-action:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "list",
+    "count": 50,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/ui-actions/330",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:ui-action:view"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/ui-actions/330/api-dependencies",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:ui-action:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/ui-actions/330/requirements",
+    "method": "GET",
+    "status": 403,
+    "actions": [
+      "access:ui-action:requirements:view"
+    ],
+    "outcome": "GAP_REQUIRES_INVESTIGATION",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": 40301
+  },
+  {
+    "path": "/sys/api-endpoints?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:api-endpoint:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "list",
+    "count": 50,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/api-endpoints/11",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:api-endpoint:view"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/api-endpoints/11/dependents",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:api-endpoint:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/api-endpoints/11/requirements",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:api-endpoint:requirements:view"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/sys/api-endpoints/11/operation-verification?action=access%3Apermission%3Aread",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "access:api-endpoint:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 0,
+    "errorCode": null
+  },
+  {
+    "path": "/platform/scheduling/chains?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "platform:scheduling:chain:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 4,
+    "errorCode": null
+  },
+  {
+    "path": "/platform/scheduling/tasks?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "platform:scheduling:task:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 5,
+    "errorCode": null
+  },
+  {
+    "path": "/platform/scheduling/executors",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "platform:scheduling:executor:list"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "list",
+    "count": 1,
+    "errorCode": null
+  },
+  {
+    "path": "/platform/dict/types?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "platform:dict:type:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 5,
+    "errorCode": null
+  },
+  {
+    "path": "/platform/dict/items?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "actions": [
+      "platform:dict:item:read"
+    ],
+    "outcome": "READ_RESPONSE_OBSERVED",
+    "responseKind": "dict",
+    "count": 5,
+    "errorCode": null
+  }
+]

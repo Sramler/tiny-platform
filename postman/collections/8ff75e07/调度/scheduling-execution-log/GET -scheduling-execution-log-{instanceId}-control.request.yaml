@@ -1,0 +1,30 @@
+$kind: http-request
+id: 9f8b43af-14dd-5931-a326-0879fccaee4b
+name: GET /scheduling/execution-log/{instanceId}/control
+description: |-
+  GET /scheduling/execution-log/{instanceId}/control
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `instanceId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path instanceId 取执行日志列表的实例 ID。无 Query 或 Body。version 是后续控制命令使用的修订号。allowedActions、capabilities、pendingResult 用于判断页面可展示的动作。 使用获准的同源会话。保存示例为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/HandlerControlController.java:19`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/execution-log/:instanceId/control"
+method: GET
+pathVariables:
+  - key: instanceId
+    value: "{{instanceId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("执行控制响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.version).to.be.a("string"); pm.expect(body.allowedActions).to.be.an("array"); pm.expect(body.capabilities).to.be.an("object"); });
+    language: text/javascript
+examples: ./.resources/GET -scheduling-execution-log-{instanceId}-control.resources/examples
+order: 3000

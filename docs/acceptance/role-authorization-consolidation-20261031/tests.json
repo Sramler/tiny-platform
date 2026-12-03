@@ -1,0 +1,99 @@
+{
+  "tests": 78,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "class": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationPublicationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.spring.publication.PolicyApprovalAuthorizationOrderTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.pbac.RoleAuthorizationStructureTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleAssignmentEffectsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.pbac.RoleApprovalRegistryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleAssignmentQueryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleRevocationApprovalTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.core.oauth.security.DefaultSecurityAuthenticationProtocolTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.boot.OperationContractOwnershipTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

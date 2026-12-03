@@ -1,0 +1,48 @@
+$kind: http-example
+id: 44183c39-a858-528b-893b-d3961df04757
+request:
+  url: "{{baseUrl}}/demo/export-usage/reservations/generate/:jobId/cancel"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: jobId
+      value: 00000000-0000-4000-8000-000000000052
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000051",
+        "expectedActorId": "7",
+        "expectedScopeType": "TENANT",
+        "expectedScopeId": "11"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "plan": {
+          "jobId": "00000000-0000-4000-8000-000000000052",
+          "commandId": "00000000-0000-4000-8000-000000000051",
+          "productCode": "DEMO",
+          "expectedRows": 2,
+          "firstRowId": "42",
+          "lastRowId": "43",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "definitionHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "status": "CANCELLED",
+        "expiresAt": "2026-12-02T12:05:00Z",
+        "sourceHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "releaseEpoch": "1",
+        "preparation": null
+      }
+order: 1000

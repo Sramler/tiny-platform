@@ -1,5 +1,9 @@
 # Tiny Platform `api_endpoint` 统一守卫覆盖清单
 
+> 文档治理状态：专题契约 / 存量接入基线；适用分支：`sb4`；校准日期：2026-09-20。
+> 本文只维护其专题职责；PBAC 决策、元数据、动态失效和一致性契约引用目标设计，不在此另建裁决规则。存量接入不等于 PBAC 已验收。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 > 目的：把“统一守卫到底覆盖了哪些接口、还缺哪些接口”落成可交付的**覆盖清单 + 证据**，避免用“后端能力已接入”冒充“运行时已闭合”。
 
 ---
@@ -68,9 +72,9 @@
 
 - `tiny-oauth-server/src/test/java/com/tiny/platform/application/controller/resource/ResourceControllerApiEndpointTemplateUriIntegrationTest.java`
   - 覆盖：`/sys/resources`（静态 URI）、`/sys/resources/{id}`（模板 URI）、未登记（段数不一致）不误伤
-- `tiny-oauth-server/src/test/java/com/tiny/platform/core/oauth/security/ApiEndpointControllerMappingDriftIT.java`
+- `tiny-platform-boot/src/test/java/com/tiny/platform/core/oauth/security/ApiEndpointControllerMappingDriftIT.java`（真实组合根；脚本通过 `-am` 使用当前工作区依赖）
   - 在真实 MySQL/Spring MVC 上比较实际 Controller method/template 与同 scope enabled `api_endpoint`、主 permission 和 requirement；同时拒绝运行时等价的重复模板。
-  - 执行入口：`bash tiny-oauth-server/scripts/verify-api-endpoint-controller-drift.sh`。
+  - 执行入口：`bash scripts/platform/verify-api-endpoint-controller-drift.sh`。
 
 ---
 

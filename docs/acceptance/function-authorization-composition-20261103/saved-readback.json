@@ -1,0 +1,18 @@
+{
+  "navigation": {
+    "revision": "1",
+    "catalogRevision": "88f445bfd64dc1d8593408974dd6ea4432e8c42dc7844b20e98034a23acaf87a",
+    "selectedKeys": [
+      "MENU:9422",
+      "MENU:318",
+      "MENU:312",
+      "UI_ACTION:9659"
+    ]
+  },
+  "permissions": [
+    "20673",
+    "20715",
+    "20721",
+    "20733"
+  ]
+}

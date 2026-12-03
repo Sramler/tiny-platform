@@ -1,0 +1,2 @@
+PASS: retired authorization annotations, lifecycle authority/path exceptions and compiled types absent
+Scope: main application sources; authentication protocols, business invariants and final PBAC require their own tests

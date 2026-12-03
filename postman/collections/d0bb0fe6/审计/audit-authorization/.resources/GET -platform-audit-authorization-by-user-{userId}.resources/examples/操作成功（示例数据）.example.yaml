@@ -1,0 +1,20 @@
+$kind: http-example
+id: 1b067061-02b4-5749-9b64-9e39d90252ea
+request:
+  url: "{{baseUrl}}/platform/audit/authorization/by-user/:userId"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: "[]"
+order: 1000

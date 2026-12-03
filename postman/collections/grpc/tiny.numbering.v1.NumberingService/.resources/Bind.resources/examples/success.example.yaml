@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "6a615ddc-7396-590e-914f-efefb218e26f",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"allocationId\": \"42\",\n  \"businessType\": \"invoice\",\n  \"businessId\": \"invoice-42\",\n  \"requestId\": \"demo-bind-42\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "26d0fee4-82e4-5718-b437-dd4d1e2ffbae",
+        "type": "incoming",
+        "content": "{\n  \"value\": \"INV-202612-00042\",\n  \"sequence\": \"42\",\n  \"periodKey\": \"202612\",\n  \"partitionKey\": \"\",\n  \"ruleVersion\": 1,\n  \"allocationId\": \"42\"\n}"
+      }
+    ]
+  }
+}

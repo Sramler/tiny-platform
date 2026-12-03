@@ -1,0 +1,23 @@
+$kind: http-example
+id: 4e0e712b-9165-5186-8915-9a58d573b017
+request:
+  url: "{{baseUrl}}/export/task/:taskId/download"
+  method: GET
+  headers:
+    Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  pathVariables:
+    - key: taskId
+      value: 00000000-0000-4000-8000-000000000047
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Cache-Control: no-store
+    Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    Content-Disposition: attachment; filename="owned.xlsx"
+    X-Content-Type-Options: nosniff
+  body:
+    type: text
+    content: ""
+order: 1000

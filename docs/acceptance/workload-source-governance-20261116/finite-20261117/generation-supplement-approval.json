@@ -1,0 +1,13 @@
+{
+  "questionId": "call_29585d25c23345d6b7d28c580dd0a0dc",
+  "answer": "允许上述一次生成及顺序调整",
+  "subjectId": "1481",
+  "roleId": "4254",
+  "action": "platform:demo:usage:generate",
+  "productCode": "RV20261031DEMOAUTH",
+  "maxRowsPerCommand": 2,
+  "maxSuccessfulCommands": 1,
+  "windowMinutes": 30,
+  "startsBeforeFirstGenerateGrant": true,
+  "oldSourcesRemainClosed": true
+}

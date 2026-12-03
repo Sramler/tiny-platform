@@ -1,0 +1,32 @@
+$kind: http-request
+id: 113f70ed-d485-5332-b03d-fefb8bf54e1c
+name: GET /platform/role-assignment-requests/{id}
+description: |-
+  GET /platform/role-assignment-requests/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path：id 取列表或提交响应中的申请 ID。allowedActions 用于按钮展示，实际提交仍由后端授权。
+
+  使用获准的平台活动作用域。POST 需要同一会话的 CSRF。示例 ID、审查意见和修订号为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleAssignmentRequestController.java:43`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/role-assignment-requests/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("角色审批响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a("string").and.not.empty; pm.expect(body.allowedActions).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-role-assignment-requests-{id}.resources/examples
+order: 3000

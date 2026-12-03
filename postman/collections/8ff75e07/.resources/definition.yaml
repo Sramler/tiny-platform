@@ -1,0 +1,8 @@
+$kind: collection
+id: 8ff75e07-cac7-57ba-a574-895b8779eb5b
+name: tiny-platform · 租户及业务控制面
+description: 由当前 Java 源码与真实 dev 路由清单生成。按业务域/资源归档；来源见 postman/inventory/all-http-routes.json。写请求默认跳过，单次明确执行前设置 allowWrites=true 并准备清理措施。路由登记核验不代表所有业务操作已执行。
+variables:
+  baseUrl: http://localhost:9000
+  tinyWebBaseUrl: ""
+  allowWrites: "false"

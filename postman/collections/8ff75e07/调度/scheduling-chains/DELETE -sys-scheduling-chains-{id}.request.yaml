@@ -1,0 +1,46 @@
+$kind: http-request
+id: 8b7e5e68-3a5e-5273-9909-a681c6ec6a11
+name: DELETE /sys/scheduling/chains/{id}
+description: |-
+  DELETE /sys/scheduling/chains/{id}
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  前端调用契约：Path id 为链列表的记录 ID。Body 提交 commandId（新操作 UUID），同一命令重试时复用。expectedRevision 取详情 record.revision，保留字符串。删除不提交 definition。 使用获准的租户活动作用域。提交需同一会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingChainCommandController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/scheduling/chains/:id"
+method: DELETE
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{chainCommandId}}",
+      "expectedRevision": "{{chainRootRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("调度链响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); const row = body.record || body; pm.expect(row.id).to.be.a("string"); pm.expect(row.revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/DELETE -sys-scheduling-chains-{id}.resources/examples
+order: 11000

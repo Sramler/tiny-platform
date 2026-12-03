@@ -23,7 +23,7 @@
 
 当前已落地的诊断脚本：
 
-- `bash tiny-oauth-server/scripts/diagnose-sb4-maven-repository-chain.sh`
+- `bash scripts/platform/diagnose-sb4-maven-repository-chain.sh`
 
 ## 2. 本次使用的命令
 
@@ -50,7 +50,7 @@ sed -n '1,80p' /usr/local/data/repo/tools/jackson/datatype/jackson-datatype-jdk8
 - 本次只记录脱敏后的结果，不展开任何凭证
 - 当前本机未发现额外 `settings-security.xml`
 - 后续复查优先使用：
-  - `bash tiny-oauth-server/scripts/diagnose-sb4-maven-repository-chain.sh`
+  - `bash scripts/platform/diagnose-sb4-maven-repository-chain.sh`
 
 ## 3. 环境基线
 
@@ -241,7 +241,7 @@ sed -n '1,80p' /usr/local/data/repo/tools/jackson/datatype/jackson-datatype-jdk8
    - 输出 effective settings / effective POM 的仓库链摘要
    - 输出本地仓库中 `camunda-nexus` / `camunda-public-repository` / `JBoss public` 痕迹摘要
    - 当前已落地首版：
-     `bash tiny-oauth-server/scripts/diagnose-sb4-maven-repository-chain.sh`
+     `bash scripts/platform/diagnose-sb4-maven-repository-chain.sh`
 2. 在 runbook 或技术债台账里补一条正式约束：
    - `camunda-nexus` 不是项目当前主线路径
 3. 后续若需要判断“新一次构建是否还会打到 `camunda-nexus`”

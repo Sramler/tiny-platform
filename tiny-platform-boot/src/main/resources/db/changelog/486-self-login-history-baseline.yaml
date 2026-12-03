@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 486-self-login-history-baseline
+      author: tiny-platform
+      runInTransaction: true
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: '2'
+            sql: SELECT COUNT(*) FROM account_baseline_head WHERE family='SELF_SERVICE' AND scope_type IN ('TENANT','PLATFORM')
+        - sqlCheck:
+            expectedResult: '1'
+            sql: SELECT COUNT(*) FROM operation_execution_binding b JOIN operation_definition d ON d.action=b.action WHERE b.execution_point='self-authentication-audit.list' AND d.action='account:login-history:read' AND d.resource_type='self-login-event'
+        - sqlCheck:
+            expectedResult: '0'
+            sql: SELECT COUNT(*) FROM account_baseline_rule WHERE family='SELF_SERVICE' AND action='account:login-history:read'
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              SELECT epoch FROM pbac_policy_head WHERE id=1 FOR UPDATE;
+              SELECT revision FROM account_baseline_head WHERE family='SELF_SERVICE' ORDER BY scope_type FOR UPDATE;
+              SET @history_old_group_concat_max_len=@@SESSION.group_concat_max_len;
+              SET SESSION group_concat_max_len=1048576;
+              INSERT INTO account_baseline_rule(family,scope_type,action,resource_type,condition_document,revision)
+                SELECT family,scope_type,'account:login-history:read','self-login-event','{"kind":"same","left":{"namespace":"SUBJECT","name":"id"},"right":{"namespace":"RESOURCE","name":"userId"}}',revision FROM account_baseline_head WHERE family='SELF_SERVICE';
+              UPDATE account_baseline_head SET revision=revision+1 WHERE family='SELF_SERVICE';
+              UPDATE account_baseline_rule r JOIN account_baseline_head h ON h.family=r.family AND h.scope_type=r.scope_type SET r.revision=h.revision WHERE r.family='SELF_SERVICE';
+              UPDATE account_baseline_head h JOIN (SELECT scope_type,SHA2(GROUP_CONCAT(CONCAT(action,CHAR(9),resource_type,CHAR(9),revision,CHAR(9),condition_document,CHAR(10)) ORDER BY BINARY action SEPARATOR ''),256) digest FROM account_baseline_rule WHERE family='SELF_SERVICE' GROUP BY scope_type) r ON r.scope_type=h.scope_type SET h.digest=r.digest WHERE h.family='SELF_SERVICE';
+              INSERT INTO operation_configuration_migration_receipt(migration_id,document,document_sha256)
+                SELECT '486-self-login-history-baseline',document,SHA2(document,256) FROM (SELECT JSON_OBJECT('migration','486-self-login-history-baseline','action','account:login-history:read','scope','current-only','object','self-only','heads',JSON_ARRAYAGG(JSON_OBJECT('scopeType',scope_type,'revision',revision,'digest',digest,'enabled',enabled))) document FROM account_baseline_head WHERE family='SELF_SERVICE') r;
+              SET SESSION group_concat_max_len=@history_old_group_concat_max_len;

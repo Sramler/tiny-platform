@@ -1,0 +1,16 @@
+# 显式授权操作，不接入全局主 changelog，避免影响其他环境的默认授权。
+databaseChangeLog:
+  - changeSet:
+      id: approved-default-tenant-admin-export-view-20260909
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO role_permission (tenant_id,role_id,permission_id,created_by,created_at)
+              SELECT t.id,r.id,p.id,NULL,CURRENT_TIMESTAMP
+              FROM tenant t JOIN role r ON r.tenant_id=t.id AND r.code='ROLE_TENANT_ADMIN'
+              JOIN permission p ON p.tenant_id=t.id AND p.permission_code='system:export:view' AND p.enabled=1
+              WHERE t.code='default'
+                AND NOT EXISTS (SELECT 1 FROM role_permission rp
+                  WHERE rp.tenant_id=t.id AND rp.role_id=r.id AND rp.permission_id=p.id);

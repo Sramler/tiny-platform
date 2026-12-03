@@ -1,0 +1,13 @@
+checked	unexpected
+335	0
+current_tenant_self_total
+335
+same_tenant_other_subject
+58
+outside_tenant
+880
+id	principal_id	role_id	end_time	expired
+4197	1	4075	2026-10-12 13:43:00	1
+epoch
+17
+

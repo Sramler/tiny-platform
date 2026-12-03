@@ -1,0 +1,36 @@
+$kind: http-request
+id: c3a905e5-4b8f-5a2f-8bb1-7bf477b98d79
+name: POST /export/sync
+description: |-
+  使用获准的同源会话 Cookie及同一会话的 CSRF。
+
+  仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。
+
+  示例标识为虚构，执行前替换。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:33`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/export/sync"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{exportCommandId}}",
+      "previewId": "{{exportPreviewId}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('返回 XLSX 附件', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'); });
+    language: text/javascript
+examples: ./.resources/POST -export-sync.resources/examples
+order: 1000

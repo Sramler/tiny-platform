@@ -1,0 +1,51 @@
+$kind: http-example
+id: d97938a3-1480-5037-9459-39d73f22f2f0
+request:
+  url: "{{baseUrl}}/demo/export-usage/reserve/generate"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000051",
+        "expectedActorId": "7",
+        "expectedScopeType": "TENANT",
+        "expectedScopeId": "11",
+        "input": {
+          "firstDate": "2026-12-02",
+          "days": 1,
+          "rowsPerDay": 2,
+          "productCode": "DEMO"
+        },
+        "expiresAt": "2026-12-02T12:05:00Z"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "plan": {
+          "jobId": "00000000-0000-4000-8000-000000000052",
+          "commandId": "00000000-0000-4000-8000-000000000051",
+          "productCode": "DEMO",
+          "expectedRows": 2,
+          "firstRowId": "42",
+          "lastRowId": "43",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "definitionHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "status": "RESERVED",
+        "expiresAt": "2026-12-02T12:05:00Z",
+        "sourceHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "releaseEpoch": "1",
+        "preparation": null
+      }
+order: 1000

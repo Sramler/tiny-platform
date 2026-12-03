@@ -1,0 +1,94 @@
+{
+  "menuCreate": {
+    "status": 200,
+    "body": {
+      "id": "9427"
+    }
+  },
+  "menuUpdate": {
+    "status": 204
+  },
+  "menuDuplicate": {
+    "status": 409,
+    "count": 1,
+    "title": "锁范围验收目录已编辑"
+  },
+  "uiCreate": {
+    "status": 200,
+    "body": {
+      "id": "9862"
+    }
+  },
+  "uiUpdate": {
+    "status": 204,
+    "readStatus": 200,
+    "title": "锁范围验收按钮已编辑",
+    "duplicateStatus": 409
+  },
+  "apiUpdate": {
+    "status": 204,
+    "readStatus": 200,
+    "title": "权限目录查询（锁范围验收）"
+  },
+  "apiRestore": {
+    "status": 204,
+    "readStatus": 200,
+    "originalFieldsRestored": true
+  },
+  "apiDuplicate": {
+    "status": 409
+  },
+  "apiConflictDraft": {
+    "status": 409,
+    "draftPreserved": true
+  },
+  "cleanup": {
+    "uiDelete": 204,
+    "menuDelete": 204,
+    "uiRemaining": 0,
+    "menuRemaining": 0,
+    "apiOriginalName": "permission-management-list-get",
+    "apiOriginalTitle": "查询权限主数据列表"
+  },
+  "observedAt": "2026-10-31T08:43:28.337Z",
+  "baselineUnchanged": true,
+  "testCount": 54,
+  "policyEpoch": "15",
+  "migration": "483-local-resource-lock-indexes",
+  "actualConcurrentRevokeDmlTested": false,
+  "finalHttpRead": {
+    "observedAt": "2026-10-31T08:47:40.353Z",
+    "results": [
+      {
+        "path": "/sys/menus?limit=20&offset=0",
+        "status": 200,
+        "count": 5,
+        "durationMs": 156
+      },
+      {
+        "path": "/sys/ui-actions?paged=true&limit=20&offset=0",
+        "status": 200,
+        "count": 20,
+        "total": "196",
+        "durationMs": 147
+      },
+      {
+        "path": "/sys/api-endpoints?paged=true&limit=20&offset=0",
+        "status": 200,
+        "count": 20,
+        "total": "280",
+        "durationMs": 284
+      },
+      {
+        "path": "/sys/api-endpoints/11",
+        "status": 200,
+        "count": 0,
+        "durationMs": 147,
+        "restoredTitle": "查询权限主数据列表"
+      }
+    ]
+  },
+  "acceptanceComplete": true,
+  "finalDebugPid": 53723,
+  "finalStartup": "2026-10-31 16:46:56 Asia/Shanghai"
+}

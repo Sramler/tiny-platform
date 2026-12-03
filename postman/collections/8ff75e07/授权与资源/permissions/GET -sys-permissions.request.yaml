@@ -1,0 +1,44 @@
+$kind: http-request
+id: 57740328-97b3-5872-be47-df3ddf6e49c6
+name: GET /sys/permissions
+description: |-
+  GET /sys/permissions
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `keyword`（String · 可选）。
+
+  查询参数 `moduleCode`（String · 可选）。
+
+  查询参数 `enabled`（Boolean · 可选）。
+
+  此请求模板未配置请求体。
+
+  调用契约：Query：keyword、moduleCode、enabled 均可省略。enabled 是布尔筛选值。响应为权限目录数组，前端使用 id 关联权限，并展示 permissionCode、permissionName、moduleCode 与 enabled。
+
+  示例 ID 和编码为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/PermissionManagementController.java:32`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/permissions"
+method: GET
+queryParams:
+  - key: keyword
+    value: "{{keyword}}"
+    disabled: true
+    description: String · 可选
+  - key: moduleCode
+    value: "{{moduleCode}}"
+    disabled: true
+    description: String · 可选
+  - key: enabled
+    value: "{{enabled}}"
+    disabled: true
+    description: Boolean · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("权限目录响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-permissions.resources/examples
+order: 1000

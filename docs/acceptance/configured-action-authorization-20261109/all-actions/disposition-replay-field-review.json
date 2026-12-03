@@ -1,0 +1,214 @@
+{
+  "capturedAt": "2026-11-09T16:55:34.184571+00:00",
+  "deployment": {
+    "database": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "controlId": 3,
+  "instanceId": 916,
+  "readOnlyTransaction": true,
+  "comparedFields": [
+    {
+      "field": "instance_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "attempt_no",
+      "receiptPresent": true,
+      "receiptType": "int",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "execution_epoch",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "handler_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "remote_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "task_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "chain_id",
+      "receiptPresent": false,
+      "receiptType": "MISSING",
+      "currentNull": true,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": false
+    },
+    {
+      "field": "chain_run_id",
+      "receiptPresent": false,
+      "receiptType": "MISSING",
+      "currentNull": true,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": false
+    },
+    {
+      "field": "execution_subject_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "phase",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "result_digest",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "lease_digest",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "callback_digest",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "input_digest",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "original_execution_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "lease_delegation_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "lease_worker_id",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "lease_epoch",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "lease_input_hash",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "lease_workload",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "lease_until",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "instance_status",
+      "receiptPresent": true,
+      "receiptType": "str",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "execution_active",
+      "receiptPresent": true,
+      "receiptType": "bool",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "consumed",
+      "receiptPresent": true,
+      "receiptType": "bool",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    },
+    {
+      "field": "local_exited",
+      "receiptPresent": true,
+      "receiptType": "bool",
+      "currentNull": false,
+      "equalAfterNullNormalization": true,
+      "legacyComparisonEqual": true
+    }
+  ],
+  "allNonMissingEqual": true,
+  "conclusion": "Only omitted nullable fields differ under JsonNode.path().asText(); source/action/digest checks remain required."
+}

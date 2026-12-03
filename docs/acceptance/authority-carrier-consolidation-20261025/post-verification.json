@@ -1,0 +1,31 @@
+{
+  "unchangedTables": [
+    "menu",
+    "api_endpoint",
+    "permission",
+    "role_permission",
+    "role_assignment",
+    "role_navigation_grant",
+    "pbac_grant_condition",
+    "menu_permission_requirement",
+    "api_endpoint_permission_requirement",
+    "menu_api_dependency",
+    "ui_action_api_dependency",
+    "api_resource_binding",
+    "pbac_policy_release",
+    "pbac_policy_proposal"
+  ],
+  "livePlusArchiveMatchesOriginal": {
+    "ui_action": {
+      "count": 604,
+      "sha256": "abf1ab698f6722c2ba6654ba638974da70aa60feb2cd6dde9edf038e828ef477"
+    },
+    "ui_action_permission_requirement": {
+      "count": 667,
+      "sha256": "7c47f9e41130041ca4a82d0fd0e9925eb27266125a056d6ac423fc96414821b4"
+    }
+  },
+  "accountsUnchanged": true,
+  "policyVersionsUnchanged": true,
+  "status": "passed"
+}

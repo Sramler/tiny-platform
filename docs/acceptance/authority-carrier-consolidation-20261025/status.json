@@ -1,0 +1,43 @@
+{
+  "status": "passed-reviewed-subset",
+  "inventory": {
+    "authorityNodes": 122,
+    "authorityTabs": 0,
+    "authorityButtons": 122,
+    "archivedUnreferencedRetired": 20,
+    "remaining": 102,
+    "retainedActive": 13,
+    "retainedDisabledWithNavigationGrants": 4,
+    "retainedWithoutCompleteReplacementProof": 85
+  },
+  "migration": {
+    "id": "473-unreferenced-authority-carriers",
+    "executedAt": "2026-10-25 12:27:04",
+    "checksum": "9:0feed7a296f14b0aa71faacff5f112fe",
+    "debugPid": 69057
+  },
+  "tests": {
+    "resourceRegression": 46,
+    "actualDbNegativeCases": 5,
+    "exactArchiveRestoreRollback": true,
+    "postArchiveReconstruction": true
+  },
+  "policyEpoch": 13,
+  "proposalCount": 4,
+  "accountsUnchanged": true,
+  "grantsUnchanged": true,
+  "oldResourcesEnabled": 0,
+  "onlineChecks": [
+    "four tabs visible and readable",
+    "retired resource-create-authority absent",
+    "successor parent page and tab preserved",
+    "successor dependencies read with three original APIs",
+    "API detail access:ui-action:create preserved",
+    "page requirements full groups read",
+    "menus tab data read"
+  ],
+  "limits": [
+    "85 disabled authority nodes retained: no complete reviewed one-to-one or composite replacement proof; not declared safe to remove",
+    "No account/business writes, no new role navigation grants; actual UI reads use current platform_admin scope, tenant preservation established by database and transaction checks"
+  ]
+}

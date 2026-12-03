@@ -1,0 +1,37 @@
+$kind: http-example
+id: b37cb886-4e6c-5fea-acf4-b9247dc558e4
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/batch/remove"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "members": [
+          {
+            "membershipId": "71",
+            "expectedRevision": "4"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "membershipId": "71",
+          "userId": "42",
+          "tenantId": "3",
+          "status": "LEFT",
+          "revision": "5"
+        }
+      ]
+order: 1000

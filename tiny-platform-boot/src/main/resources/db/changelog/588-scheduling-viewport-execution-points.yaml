@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 588-scheduling-viewport-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled AND u.action_key='scheduling-chain-editor'
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id <=> u.tenant_id AND a.resource_level=u.resource_level AND a.method='PUT'
+              JOIN api_resource_binding b ON b.http_method=a.method AND b.scope=u.resource_level
+                AND BINARY b.route_template=BINARY REPLACE(REPLACE(a.uri,'{chainId}','{chain}'),'{versionId}','{version}')
+              JOIN operation_execution_binding e ON e.execution_point=CASE u.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.execution_point=e.execution_point,u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE d.execution_point IS NULL AND d.dependency_usage='OPTIONAL_GESTURE'
+                AND d.dependency_purpose='EXECUTE' AND d.authorization_relation='INDEPENDENT_ACTION'
+                AND BINARY d.business_action=BINARY e.action AND BINARY a.permission=BINARY e.action
+                AND ((u.resource_level='PLATFORM' AND u.tenant_id IS NULL AND u.page_path='/platform/scheduling'
+                  AND e.execution_point='platform.scheduling.chain-viewport.update')
+                  OR (u.resource_level='TENANT' AND u.tenant_id IS NOT NULL AND u.page_path='/scheduling/chain'
+                  AND e.execution_point='tenant.scheduling.chain-viewport.update'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='SCHEDULING_VIEWPORT_EXECUTION_POINTS_588',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.enabled AND u.action_key='scheduling-chain-editor' AND u.tenant_id <=> v.tenant_id
+                  AND u.resource_level=v.scope_type AND d.dependency_usage='OPTIONAL_GESTURE'
+                  AND d.execution_point IN ('platform.scheduling.chain-viewport.update','tenant.scheduling.chain-viewport.update'));

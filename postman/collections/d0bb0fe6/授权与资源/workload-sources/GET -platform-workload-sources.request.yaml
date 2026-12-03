@@ -1,0 +1,23 @@
+$kind: http-request
+id: 63744221-08df-576c-929d-13bc4f7516ea
+name: GET /platform/workload-sources
+description: |-
+  GET /platform/workload-sources
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：无 Query 或 Body。返回可见提案数组，proposalId 用于读取提案。 使用获准的平台会话。示例数据为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/WorkloadSourceController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/workload-sources"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作负载来源响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-workload-sources.resources/examples
+order: 1000

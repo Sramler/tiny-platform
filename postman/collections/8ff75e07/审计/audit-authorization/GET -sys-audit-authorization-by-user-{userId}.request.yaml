@@ -1,0 +1,27 @@
+$kind: http-request
+id: 79fc1476-1a29-53a6-a2b8-768134fe7049
+name: GET /sys/audit/authorization/by-user/{userId}
+description: |-
+  使用与接口匹配的租户活动作用域和获授权的同源会话。
+
+  userId 必填，是查询对象的正整数用户 ID。返回对此对象可见的授权审计记录数组，可能为空。无请求体。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthorizationAuditQueryController.java:44`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/audit/authorization/by-user/:userId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: userId
+    value: "{{userId}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('审计接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-audit-authorization-by-user-{userId}.resources/examples
+order: 3000

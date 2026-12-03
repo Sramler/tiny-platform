@@ -1,0 +1,43 @@
+$kind: http-example
+id: 2b8241b9-4197-5015-a40f-cb92ba77607a
+request:
+  url: "{{baseUrl}}/sys/organization-affiliations/user/:userId/unit/:unitId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 long
+    - key: unitId
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000119",
+        "expectedRevision": "2",
+        "administrativePrimary": false,
+        "status": "INACTIVE"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "tenantId": "3",
+        "userId": "42",
+        "unitId": "31",
+        "revision": "3",
+        "administrativePrimary": false,
+        "status": "INACTIVE",
+        "joinedAt": "2026-12-02T12:00:00",
+        "leftAt": "2026-12-02T12:05:00"
+      }
+order: 1000

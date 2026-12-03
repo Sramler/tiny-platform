@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-export</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-export-writer-poi</artifactId><dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-export-api</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-export-writer-support</artifactId></dependency>
+    <dependency><groupId>org.apache.poi</groupId><artifactId>poi-ooxml</artifactId></dependency>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId></dependency>
+  </dependencies>
+</project>

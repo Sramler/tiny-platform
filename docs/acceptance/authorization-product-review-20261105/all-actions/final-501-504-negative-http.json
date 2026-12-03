@@ -1,0 +1,36 @@
+{
+  "observedAt": "2026-11-05T10:19:33.712254+00:00",
+  "actor": 1481,
+  "rows": [
+    {
+      "path": "/sys/api-endpoints/11/operation-verification",
+      "expected": 400,
+      "status": 400,
+      "body": {
+        "detail": "缺少必填请求参数",
+        "instance": "/sys/api-endpoints/11/operation-verification",
+        "status": 400,
+        "title": "缺少参数",
+        "code": 40002,
+        "path": "/sys/api-endpoints/11/operation-verification",
+        "traceId": "5ebda0b071ebb3b2a043ec8c77fef32a",
+        "requestId": "afae0f557e3645feb3e420e3e884965c"
+      }
+    },
+    {
+      "path": "/sys/ui-actions/330/requirements",
+      "expected": 403,
+      "status": 403,
+      "body": {
+        "detail": "拒绝访问: Current carrier source required",
+        "instance": "/sys/ui-actions/330/requirements",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/sys/ui-actions/330/requirements",
+        "traceId": "e2b09de04cfcc2e2196d447fe6514efd",
+        "requestId": "bb6962d36d6c4cbbb4d310705978d839"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+$kind: http-request
+id: 78a3bfef-f3fc-5ed9-b524-9de5acafd2c9
+name: GET /sys/audit/authentication
+description: |-
+  使用与接口匹配的租户活动作用域和获授权的同源会话。
+
+  page 从 0 开始，默认 0；size 取 1–200，默认 20，page × size 不超过 100000。响应 content 为当前页，number 为当前页码，totalElements 为匹配条数。 sort 可省略，仅支持 createdAt 或 id 倒序。 支持按时间范围和业务字段过滤。startTime、endTime 使用 ISO 本地日期时间。 可按用户 ID、用户名、事件类型和成功状态过滤。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthenticationAuditQueryController.java:31`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/audit/authentication?page=0&size=20"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: tenantId
+    value: "{{tenantId}}"
+    disabled: true
+    description: Long
+  - key: userId
+    value: "{{userId}}"
+    disabled: true
+    description: Long
+  - key: username
+    value: "{{username}}"
+    disabled: true
+    description: String
+  - key: eventType
+    value: "{{eventType}}"
+    disabled: true
+    description: String
+  - key: success
+    value: "{{success}}"
+    disabled: true
+    description: Boolean
+  - key: startTime
+    value: "{{startTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: endTime
+    value: "{{endTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: page
+    value: "0"
+  - key: size
+    value: "20"
+  - key: sort
+    value: createdAt,desc
+    disabled: true
+    description: 可选，审计排序字段只接受倒序
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('审计接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an('array'); pm.expect(body.totalElements).to.be.a('number').and.at.least(body.content.length); });
+    language: text/javascript
+examples: ./.resources/GET -sys-audit-authentication.resources/examples
+order: 1000

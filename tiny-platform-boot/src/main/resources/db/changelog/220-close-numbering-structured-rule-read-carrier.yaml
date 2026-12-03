@@ -1,0 +1,101 @@
+databaseChangeLog:
+  - changeSet:
+      id: 220-close-numbering-structured-rule-read-carrier
+      author: codex
+      comment: 结构化编号规则读取权限、租户管理员绑定与 GET endpoint requirement 闭包
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - dbms:
+            type: mysql
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              INSERT INTO permission (
+                permission_code, permission_name, module_code, action_code, permission_type,
+                description, enabled, built_in_flag, tenant_id, created_at, updated_at
+              )
+              SELECT 'numbering:rule:read', '查看编号规则', 'numbering', 'rule:read',
+                     'OTHER', '查看编号规则（租户派生模板）', 1, 1, NULL,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              WHERE NOT EXISTS (
+                SELECT 1 FROM permission p
+                WHERE p.tenant_id IS NULL AND p.permission_code = 'numbering:rule:read'
+              );
+
+              INSERT INTO permission (
+                permission_code, permission_name, module_code, action_code, permission_type,
+                description, enabled, built_in_flag, tenant_id, created_at, updated_at
+              )
+              SELECT 'numbering:rule:read', '查看编号规则', 'numbering', 'rule:read',
+                     'OTHER', '查看编号规则', 1, 1, tenant.id,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM tenant tenant
+              WHERE NOT EXISTS (
+                SELECT 1 FROM permission p
+                WHERE p.tenant_id = tenant.id AND p.permission_code = 'numbering:rule:read'
+              );
+
+              INSERT INTO role_permission (
+                tenant_id, role_id, permission_id, created_at, created_by
+              )
+              SELECT role_entity.tenant_id, role_entity.id, permission_entity.id,
+                     CURRENT_TIMESTAMP, NULL
+              FROM role role_entity
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id <=> role_entity.tenant_id
+               AND permission_entity.permission_code = 'numbering:rule:read'
+               AND permission_entity.enabled = 1
+              WHERE role_entity.code = 'ROLE_TENANT_ADMIN'
+                AND role_entity.enabled = 1
+                AND NOT EXISTS (
+                  SELECT 1 FROM role_permission binding
+                  WHERE binding.role_id = role_entity.id
+                    AND binding.permission_id = permission_entity.id
+                );
+
+              INSERT INTO api_endpoint (
+                tenant_id, resource_level, name, title, uri, method, permission,
+                required_permission_id, enabled, created_at, updated_at
+              )
+              SELECT permission_entity.tenant_id,
+                     CASE WHEN permission_entity.tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     'numbering-rule-structured-version-read', '查看结构化编号规则版本',
+                     '/sys/numbering/rules/{ruleCode}/versions/{version}/structured',
+                     'GET', 'numbering:rule:read', permission_entity.id, 1,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM permission permission_entity
+              WHERE permission_entity.permission_code = 'numbering:rule:read'
+                AND permission_entity.enabled = 1
+                AND NOT EXISTS (
+                  SELECT 1 FROM api_endpoint endpoint
+                  WHERE endpoint.tenant_id <=> permission_entity.tenant_id
+                    AND UPPER(TRIM(endpoint.method)) = 'GET'
+                    AND TRIM(TRAILING '/' FROM endpoint.uri) =
+                        '/sys/numbering/rules/{ruleCode}/versions/{version}/structured'
+                );
+
+              INSERT INTO api_endpoint_permission_requirement (
+                tenant_id, api_endpoint_id, requirement_group, sort_order,
+                permission_id, negated, created_at, created_by, updated_at, updated_by
+              )
+              SELECT endpoint.tenant_id, endpoint.id, 0, 1, permission_entity.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint endpoint
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id <=> endpoint.tenant_id
+               AND permission_entity.permission_code = 'numbering:rule:read'
+               AND permission_entity.enabled = 1
+              WHERE UPPER(TRIM(endpoint.method)) = 'GET'
+                AND TRIM(TRAILING '/' FROM endpoint.uri) =
+                    '/sys/numbering/rules/{ruleCode}/versions/{version}/structured'
+                AND NOT EXISTS (
+                  SELECT 1 FROM api_endpoint_permission_requirement requirement
+                  WHERE requirement.api_endpoint_id = endpoint.id
+                    AND requirement.requirement_group = 0
+                    AND requirement.permission_id = permission_entity.id
+                    AND requirement.negated = 0
+                );

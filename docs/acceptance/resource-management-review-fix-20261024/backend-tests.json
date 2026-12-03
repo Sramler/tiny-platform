@@ -1,0 +1,130 @@
+[
+  {
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuDependencyQueryTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierRowsPresentationTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ParentMenuExplicitDenyTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDependencyQueryTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyReferenceTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuDefinitionReferencesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuScopeSelectionTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierParentRulesTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.RequirementsRevisionStoreTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuTransactionFreshnessTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.MenuCommandsTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierCommandsTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RequirementsRevisionContractTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierConflictExceptionHandlerTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.MenuResourceAttributesTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  },
+  {
+    "name": "com.tiny.platform.application.controller.menu.MenuControllerTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": null
+  }
+]

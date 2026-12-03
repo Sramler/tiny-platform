@@ -1,0 +1,23 @@
+$kind: http-request
+id: acdb4111-89c1-5d26-b40e-4ee3142e819f
+name: GET /sys/scheduling/executors
+description: |-
+  GET /sys/scheduling/executors
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：使用获准的租户活动作用域和同源会话。无 Path、Query 或 Body。 返回当前作用域可见的执行器数组。每条包含 id、mode、resultMode、queryable、cancellable，空数组表示当前没有可选择的执行器。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingExecutorController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/scheduling/executors"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度查询响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an("array"); for (const row of body) { for (const field of ["id","mode","resultMode"]) pm.expect(row[field],field).to.be.a("string"); for (const field of ["queryable","cancellable"]) pm.expect(row[field],field).to.be.a("boolean"); } });
+    language: text/javascript
+examples: ./.resources/GET -sys-scheduling-executors.resources/examples
+order: 1000

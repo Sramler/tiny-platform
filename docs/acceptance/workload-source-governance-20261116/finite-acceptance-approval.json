@@ -1,0 +1,15 @@
+{
+  "questionId": "call_13e8dfb9843240938d33ce57decb63d8",
+  "answer": "允许上述有限验收并清理",
+  "actors": {
+    "proposerRevoker": 1481,
+    "independentReviewer": 3289
+  },
+  "principalId": "demo-generator",
+  "productCode": "RV20261031DEMOAUTH",
+  "maxJobs": 1,
+  "maxRows": 2,
+  "maxMinutes": 30,
+  "windowStarted": false,
+  "scope": "Only current prepare job and reserved row IDs, necessary cleanup; new independent sources, no old-source activation or existing-role edits"
+}

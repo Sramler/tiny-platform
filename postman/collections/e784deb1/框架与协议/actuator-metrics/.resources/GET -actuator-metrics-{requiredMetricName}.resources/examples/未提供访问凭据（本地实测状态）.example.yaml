@@ -1,0 +1,22 @@
+$kind: http-example
+id: 00c838aa-3558-5384-a575-76f608bf1451
+request:
+  url: "{{baseUrl}}/actuator/metrics/:requiredMetricName"
+  method: GET
+  queryParams:
+    - key: tag
+      value: area:heap
+      disabled: true
+  pathVariables:
+    - key: requiredMetricName
+      value: jvm.memory.used
+      description: 必填
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    WWW-Authenticate: Bearer resource_metadata="http://localhost:9000/.well-known/oauth-protected-resource"
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,4 @@
+$kind: collection
+id: f72bc794-f79c-5ccb-bcc1-f863ef0e67a3
+name: metrics/idempotent
+order: 8000

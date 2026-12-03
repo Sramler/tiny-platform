@@ -1,0 +1,54 @@
+$kind: http-request
+id: ac49cda9-0441-5360-b2a4-9bf695f08126
+name: POST /sys/scheduling/chains
+description: |-
+  POST /sys/scheduling/chains
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  前端调用契约：Body 提交 commandId（新操作 UUID），同一命令重试时复用。definition 传完整定义，包括编码、名称、开关、调度策略和参数。chainParams 为 JSON 对象字符串。cronExpression 和 fixedRateSeconds 互斥；手动链两者均为 null。启用自动调度时还须传 UTC executionAuthorityUntil，手动链该字段为 null。 使用获准的租户活动作用域。提交需同一会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingChainCommandController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/scheduling/chains"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{chainCommandId}}",
+      "definition": {
+        "code": "{{chainCode}}",
+        "name": "{{chainName}}",
+        "description": null,
+        "enabled": true,
+        "cronExpression": null,
+        "cronTimezone": "UTC",
+        "fixedRateSeconds": null,
+        "executionStrategy": "NEW",
+        "misfireStrategy": "DO_NOTHING",
+        "failureScheduleStrategy": "STOP",
+        "chainParams": "{}",
+        "parameterStrategy": "MERGE",
+        "batchDateOffset": 0,
+        "executionAuthorityUntil": null
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("调度链响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); const row = body.record || body; pm.expect(row.id).to.be.a("string"); pm.expect(row.revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/POST -sys-scheduling-chains.resources/examples
+order: 2000

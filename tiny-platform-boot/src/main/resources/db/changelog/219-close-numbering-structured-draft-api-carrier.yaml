@@ -1,0 +1,89 @@
+databaseChangeLog:
+  - changeSet:
+      id: 219-close-numbering-structured-draft-api-carrier
+      author: codex
+      comment: 为结构化编号规则草稿入口补齐平台模板、存量租户 endpoint 与 permission requirement
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - dbms:
+            type: mysql
+        - and:
+            - tableExists:
+                tableName: tenant
+            - tableExists:
+                tableName: permission
+            - tableExists:
+                tableName: api_endpoint
+            - tableExists:
+                tableName: api_endpoint_permission_requirement
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              INSERT INTO api_endpoint (
+                tenant_id, resource_level, name, title, uri, method, permission,
+                required_permission_id, enabled, created_at, updated_at
+              )
+              SELECT NULL, 'PLATFORM', 'numbering-rule-structured-draft-create',
+                     '创建结构化编号规则草稿',
+                     '/sys/numbering/rules/structured-drafts', 'POST',
+                     'numbering:rule:create', permission_entity.id, 1,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM permission permission_entity
+              WHERE permission_entity.tenant_id IS NULL
+                AND permission_entity.permission_code = 'numbering:rule:create'
+                AND permission_entity.enabled = 1
+                AND NOT EXISTS (
+                  SELECT 1 FROM api_endpoint existing_endpoint
+                  WHERE existing_endpoint.tenant_id IS NULL
+                    AND UPPER(TRIM(existing_endpoint.method)) = 'POST'
+                    AND TRIM(TRAILING '/' FROM existing_endpoint.uri) =
+                        '/sys/numbering/rules/structured-drafts'
+                );
+
+              INSERT INTO api_endpoint (
+                tenant_id, resource_level, name, title, uri, method, permission,
+                required_permission_id, enabled, created_at, updated_at
+              )
+              SELECT tenant.id, 'TENANT', 'numbering-rule-structured-draft-create',
+                     '创建结构化编号规则草稿',
+                     '/sys/numbering/rules/structured-drafts', 'POST',
+                     'numbering:rule:create', permission_entity.id, 1,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM tenant tenant
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id = tenant.id
+               AND permission_entity.permission_code = 'numbering:rule:create'
+               AND permission_entity.enabled = 1
+              WHERE NOT EXISTS (
+                SELECT 1 FROM api_endpoint existing_endpoint
+                WHERE existing_endpoint.tenant_id = tenant.id
+                  AND UPPER(TRIM(existing_endpoint.method)) = 'POST'
+                  AND TRIM(TRAILING '/' FROM existing_endpoint.uri) =
+                      '/sys/numbering/rules/structured-drafts'
+              );
+
+              INSERT INTO api_endpoint_permission_requirement (
+                tenant_id, api_endpoint_id, requirement_group, sort_order,
+                permission_id, negated, created_at, created_by, updated_at, updated_by
+              )
+              SELECT endpoint.tenant_id, endpoint.id, 0, 1, permission_entity.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint endpoint
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id <=> endpoint.tenant_id
+               AND permission_entity.permission_code = 'numbering:rule:create'
+               AND permission_entity.enabled = 1
+              WHERE UPPER(TRIM(endpoint.method)) = 'POST'
+                AND TRIM(TRAILING '/' FROM endpoint.uri) =
+                    '/sys/numbering/rules/structured-drafts'
+                AND NOT EXISTS (
+                  SELECT 1 FROM api_endpoint_permission_requirement existing_requirement
+                  WHERE existing_requirement.api_endpoint_id = endpoint.id
+                    AND existing_requirement.requirement_group = 0
+                    AND existing_requirement.permission_id = permission_entity.id
+                    AND existing_requirement.negated = 0
+                );

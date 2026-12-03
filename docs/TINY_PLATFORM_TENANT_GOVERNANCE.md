@@ -99,7 +99,7 @@
   - production runtime 主链已只读新模型，不再通过 `user_authentication_method` 做 fallback。
   - 密码创建/更新、TOTP 预绑/激活/解绑、MFA remind skip、认证验证记录、TOTP 锁定状态均已写入新模型。
   - **读侧（CARD-13A 起）**：`UserAuthenticationMethodProfileService` 只查询与当前激活作用域一致的单个 `scope_key`，不再把 `GLOBAL` 作为平台/租户上下文下的第二段合并来源。平台登录只读 `scope_key=PLATFORM`；租户登录只读 `TENANT:{id}`；仅当会话显式为全局作用域时才读 `GLOBAL`。
-  - **历史口径**：迁移/桥接阶段曾文档化「`PLATFORM`/`TENANT` 优先、再合并 `GLOBAL`」的查询顺序；该合并逻辑已随 CARD-13A 从运行时移除，数据侧应在各 `scope_key` 上具备完整策略行。存量库若经 CARD-06 回填产生仅 `GLOBAL` 的策略行，须执行 Liquibase `135-duplicate-global-auth-scope-policy-card-13a`（或等价修复），并用 `tiny-oauth-server/scripts/verify-card-13a-global-auth-scope-policy-rollout.sh` 对账。
+  - **历史口径**：迁移/桥接阶段曾文档化「`PLATFORM`/`TENANT` 优先、再合并 `GLOBAL`」的查询顺序；该合并逻辑已随 CARD-13A 从运行时移除，数据侧应在各 `scope_key` 上具备完整策略行。存量库若经 CARD-06 回填产生仅 `GLOBAL` 的策略行，须执行 Liquibase `135-duplicate-global-auth-scope-policy-card-13a`（或等价修复），并用 `scripts/platform/verify-card-13a-global-auth-scope-policy-rollout.sh` 对账。
 - **旧表角色**：
   - `user_authentication_method` 仍保留，但当前只允许用于迁移、审计、历史对账；不再参与 production runtime 主链鉴权。
 
@@ -217,7 +217,7 @@
 
 当前 `POST /sys/tenants` 已承担“创建租户 + 从平台模板派生副本 + 创建初始管理员 + 赋 `ROLE_TENANT_ADMIN`”的一次性编排职责；而 `POST /sys/tenants/platform-template/initialize` 只负责 **`tenant_id IS NULL` 平台模板缺失时** 的全局回填。两者职责不同，不得混用。
 
-实现拆卡与执行边界见：`docs/TINY_PLATFORM_TENANT_INITIALIZATION_WIZARD_CURSOR_TASK_CARDS.md`。
+向导实施过程见[历史任务卡](history/implementation/TINY_PLATFORM_TENANT_INITIALIZATION_WIZARD_TASK_CARDS.md)。当前执行要求以本节及[租户治理规则](../.agent/src/rules/94-tiny-platform-tenant-governance.rules.md)为准。
 
 #### 4.6.0 当前实现快照（2026-04-20）
 
@@ -337,3 +337,8 @@
 5. 打通计费与生命周期事件：冻结降费/停费、解冻恢复计费、下线前账单结清与导出路径需要和治理审计一起设计。
 6. 针对扩容、迁移、地域搬迁、合并与拆分等高级运维操作补专题章节，定义停机窗口、一致性保障、权限迁移与命名冲突处理。
 7. 继续与规则文档（90/91/93/94）对齐，把冻结期限、再激活流程、高风险治理操作审批链等待定策略逐步收成明确约束。
+
+
+### 2026-10-30：用户人数配额NULL语义纠偏
+
+`maxUsers = null`遵循规则94，表示不限制人数；不是未授权或未配置错误。`TenantUserQuota`供配额服务、原生用户创建与成员恢复共同消费，保留锁定用量、原始授权、扫描预算及防溢出。0不允许增加人数，负数非法；存储与其他领域配额不由此推导无限。默认租户的NULL来自020/021及历史seed的可空字段，不通过回填一个猜测的上限处理。有限配额不足应为业务状态409，不能伪装成权限403。实际修复与验收及尚未闭环的测试身份清理见`docs/acceptance/tenant-role-revocation-20261030/README.md`。

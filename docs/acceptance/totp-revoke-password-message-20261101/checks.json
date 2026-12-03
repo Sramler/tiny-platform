@@ -1,0 +1,25 @@
+{
+  "backend": [
+    {
+      "tests": 2,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeTotpLabelTest"
+    },
+    {
+      "tests": 2,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityAuthorizationProofTest"
+    },
+    {
+      "tests": 1,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityVerificationBindingTest"
+    },
+    {
+      "tests": 1,
+      "name": "com.tiny.platform.application.controller.user.NativeTotpRecentPasswordResponseTest"
+    }
+  ],
+  "backendTotal": 6,
+  "frontendTotal": 10,
+  "typecheck": "vue-tsc --noEmit -p tsconfig.app.json passed",
+  "factorWrites": 0,
+  "unchangedFingerprints": 12
+}

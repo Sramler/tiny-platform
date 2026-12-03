@@ -1,0 +1,227 @@
+{
+  "/sys/roles/1040/permission-grants/22027": {
+    "status": 200,
+    "body": {
+      "roleId": "1040",
+      "permissionId": "22027",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}}]}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-row",
+      "fieldRulesDocument": "{\"readable\":[\"amount\",\"apiKey\",\"attachmentInfo\",\"billable\",\"categoryPath\",\"currency\",\"customerName\",\"departmentId\",\"description\",\"discountPercentage\",\"endDate\",\"endTime\",\"maxValue\",\"metadata\",\"minValue\",\"notes\",\"paymentMethod\",\"planTier\",\"priority\",\"productCode\",\"productName\",\"qualityScore\",\"region\",\"searchKeyword\",\"selectedFeatures\",\"startDate\",\"startTime\",\"status\",\"tags\",\"taxRate\",\"themeColor\",\"unit\",\"unitPrice\",\"usageDate\",\"usageQty\",\"usageTime\"],\"writable\":[\"amount\",\"apiKey\",\"attachmentInfo\",\"billable\",\"categoryPath\",\"currency\",\"customerName\",\"departmentId\",\"description\",\"discountPercentage\",\"endDate\",\"endTime\",\"maxValue\",\"metadata\",\"minValue\",\"notes\",\"paymentMethod\",\"planTier\",\"priority\",\"productCode\",\"productName\",\"qualityScore\",\"region\",\"searchKeyword\",\"selectedFeatures\",\"startDate\",\"startTime\",\"status\",\"tags\",\"taxRate\",\"themeColor\",\"unit\",\"unitPrice\",\"usageDate\",\"usageQty\",\"usageTime\"]}",
+      "readableFields": [
+        "selectedFeatures",
+        "searchKeyword",
+        "categoryPath",
+        "unit",
+        "usageQty",
+        "maxValue",
+        "minValue",
+        "amount",
+        "currency",
+        "taxRate",
+        "description",
+        "apiKey",
+        "priority",
+        "startTime",
+        "startDate",
+        "attachmentInfo",
+        "billable",
+        "planTier",
+        "qualityScore",
+        "region",
+        "productCode",
+        "usageTime",
+        "usageDate",
+        "endTime",
+        "endDate",
+        "status",
+        "metadata",
+        "notes",
+        "customerName",
+        "discountPercentage",
+        "themeColor",
+        "unitPrice",
+        "paymentMethod",
+        "tags",
+        "productName",
+        "departmentId"
+      ],
+      "writableFields": [
+        "selectedFeatures",
+        "searchKeyword",
+        "categoryPath",
+        "unit",
+        "usageQty",
+        "maxValue",
+        "minValue",
+        "amount",
+        "currency",
+        "taxRate",
+        "description",
+        "apiKey",
+        "priority",
+        "startTime",
+        "startDate",
+        "attachmentInfo",
+        "billable",
+        "planTier",
+        "qualityScore",
+        "region",
+        "productCode",
+        "usageTime",
+        "usageDate",
+        "endTime",
+        "endDate",
+        "status",
+        "metadata",
+        "notes",
+        "customerName",
+        "discountPercentage",
+        "themeColor",
+        "unitPrice",
+        "paymentMethod",
+        "tags",
+        "productName",
+        "departmentId"
+      ],
+      "fieldLabels": {
+        "selectedFeatures": "选中功能",
+        "searchKeyword": "搜索关键词",
+        "categoryPath": "分类路径",
+        "unit": "单位",
+        "maxValue": "最大值",
+        "usageQty": "用量数量",
+        "minValue": "最小值",
+        "amount": "金额",
+        "currency": "币种",
+        "taxRate": "税率",
+        "description": "描述信息",
+        "apiKey": "API密钥",
+        "priority": "优先级",
+        "startTime": "开始时间",
+        "startDate": "开始日期",
+        "attachmentInfo": "附件",
+        "billable": "是否计费",
+        "planTier": "套餐档位",
+        "qualityScore": "质量评分",
+        "region": "区域",
+        "productCode": "产品编码",
+        "usageTime": "使用时间",
+        "usageDate": "用量日期",
+        "endTime": "结束时间",
+        "endDate": "结束日期",
+        "status": "状态",
+        "metadata": "扩展信息",
+        "customerName": "客户名称",
+        "notes": "备注",
+        "discountPercentage": "折扣百分比",
+        "themeColor": "主题颜色",
+        "unitPrice": "单价",
+        "paymentMethod": "支付方式",
+        "tags": "标签",
+        "productName": "产品名称",
+        "departmentId": "部门"
+      }
+    }
+  },
+  "/scheduling/execution-log/871/control": {
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: Log instance unavailable",
+      "instance": "/scheduling/execution-log/871/control",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/scheduling/execution-log/871/control",
+      "traceId": "7ffee534e2ea1ffefb01cac3e670be81",
+      "requestId": "f094eec6a99e4b0abda02e56b2423a0b"
+    }
+  }
+}

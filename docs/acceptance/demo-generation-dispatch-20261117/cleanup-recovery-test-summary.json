@@ -1,0 +1,51 @@
+[
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoCleanupRecoveryTest",
+    "tests": "6",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoCleanupRecoveryWiringTest",
+    "tests": "4",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoTechnicalBoundaryTest",
+    "tests": "12",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationCleanupStatusTest",
+    "tests": "4",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoDispatchDiagnosticsTest",
+    "tests": "6",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoDispatchLockedPhaseTest",
+    "tests": "5",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationLifecycleDispatchTest",
+    "tests": "4",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  }
+]

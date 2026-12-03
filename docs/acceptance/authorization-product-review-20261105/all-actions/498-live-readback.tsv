@@ -1,0 +1,7 @@
+tiny_web	dc67ad14-9914-11f0-8286-9863279b9310
+5799	TENANT	1	8	/system/user	memberships	1	2
+5799	21405	REQUIRED	TENANT	1	GET	/sys/tenant-memberships	1
+ENTRY	0	20994	identity:membership:list	0
+API	0	20994	identity:membership:list	0
+MENU_CONFIG	TENANT	1	713	17dbfae4-d8f2-11f1-a7cb-82347cd1a4c3	MEMBERSHIP_ENTRY_DEPENDENCY_498
+498-membership-entry-dependency	2026-11-05 16:22:51	EXECUTED

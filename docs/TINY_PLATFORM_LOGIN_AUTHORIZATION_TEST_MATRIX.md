@@ -1,5 +1,7 @@
 # Tiny Platform 登录链路与权限模型测试矩阵
 
+> 2026-10-03 迁移校准：下文 `OrganizationUnitService` 旧树读取、`ExportTaskService.findReadableTasks`、用户名/用户 ID OR 范围及其旧测试均为历史记录，已由 PBAC 最终查询替换；不再作为新增接入依据。当前状态仅见[任务清单](./TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md)，目标见[PBAC 设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 > 目标：以“脚本门禁 + integration + 少量真实 E2E”的分层策略，锁住登录主链、权限主断点与数据权限默认安全边界。  
 > 状态术语口径：按 `docs/TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md` 的术语字典（已落地 / 已闭合 / 待闭合）解释。  
 > 当前文档角色：执行清单（可直接分配给实现与审计）。
@@ -58,9 +60,9 @@
 
 | 脚本ID         | 脚本                                                            | 目标覆盖                                                                     | 对应任务ID                   | 执行时机               | 本轮执行结果      |
 | -------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------- | ---------------------- | ----------------- |
-| AUTH-SCRIPT-01 | `tiny-oauth-server/scripts/verify-platform-login-auth-chain.sh` | 登录主链可用性、认证上下文基础契约                                           | `AUTH-P0-01` ~ `AUTH-P0-05`  | 本地提交前 + CI PR     | PASS (2026-03-27) |
-| AUTH-SCRIPT-02 | `tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh`    | 开发环境 bootstrap + 登录链连通性，避免环境性假阳性/假阴性                   | `AUTH-P0-*`（环境前置）      | 每日首轮验证 + CI 夜间 | PASS (2026-03-27) |
-| AUTH-SCRIPT-03 | `tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh`  | 本地 AI 默认入口，覆盖后端/dev bootstrap、平台模板、登录链与前端 Vite 可达性 | `AUTH-P0-*` + 前端启动可达性 | 本地 AI 验证默认先跑   | PASS (2026-05-04) |
+| AUTH-SCRIPT-01 | `scripts/platform/verify-platform-login-auth-chain.sh` | 登录主链可用性、认证上下文基础契约                                           | `AUTH-P0-01` ~ `AUTH-P0-05`  | 本地提交前 + CI PR     | PASS (2026-03-27) |
+| AUTH-SCRIPT-02 | `scripts/platform/verify-platform-dev-bootstrap.sh`    | 开发环境 bootstrap + 登录链连通性，避免环境性假阳性/假阴性                   | `AUTH-P0-*`（环境前置）      | 每日首轮验证 + CI 夜间 | PASS (2026-03-27) |
+| AUTH-SCRIPT-03 | `scripts/platform/verify-platform-local-dev-stack.sh`  | 本地 AI 默认入口，覆盖后端/dev bootstrap、平台模板、登录链与前端 Vite 可达性 | `AUTH-P0-*` + 前端启动可达性 | 本地 AI 验证默认先跑   | PASS (2026-05-04) |
 
 ## 2.2 Session / Bearer 来源矩阵覆盖映射
 
@@ -98,7 +100,7 @@
 
 ## 2.5 前端启动 / 认证编排回归矩阵
 
-> 当前前端启动链路以 `/bootstrap` 为统一编排入口，详细设计见 `tiny-oauth-server/src/main/webapp/docs/features/STARTUP_AUTH_BOOTSTRAP.md`。本节用于锁住“可见启动态 + 轻量守卫 + fail-closed 权限菜单”的测试口径，避免后续把重型异步逻辑重新塞回 router guard。
+> 当前前端启动链路以 `/bootstrap` 为统一编排入口，详细设计见 `tiny-platform-ui/docs/features/STARTUP_AUTH_BOOTSTRAP.md`。本节用于锁住“可见启动态 + 轻量守卫 + fail-closed 权限菜单”的测试口径，避免后续把重型异步逻辑重新塞回 router guard。
 
 | 场景                    | 核心断言                                                                                                                     | 当前主要证据                                                                                                             |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -114,14 +116,14 @@
 建议的本地最小验证命令：
 
 ```bash
-cd tiny-oauth-server/src/main/webapp
+cd tiny-platform-ui
 npm run type-check
 npm run test:unit -- src/router/index.test.ts src/auth/auth.test.ts src/api/security.test.ts src/views/security/TotpBind.test.ts src/views/security/TotpVerify.test.ts
 npm run build-only
 
 cd /Users/bliu/code/tiny-platform
 mvn -pl tiny-oauth-server -Dtest=SecurityControllerRedirectTest test
-bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh
+bash scripts/platform/verify-platform-local-dev-stack.sh
 ```
 
 ---
@@ -153,20 +155,20 @@ bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh
 - `docs/TINY_PLATFORM_DATASCOPE_EXPANSION_GUIDE.md`
 - `docs/TINY_PLATFORM_TESTING_PLAYBOOK.md`
 - `docs/TINY_PLATFORM_AI_TEST_TASK_TEMPLATE.md`
-- `tiny-oauth-server/src/main/webapp/docs/features/STARTUP_AUTH_BOOTSTRAP.md`
+- `tiny-platform-ui/docs/features/STARTUP_AUTH_BOOTSTRAP.md`
 
 ---
 
 ## 6. 本轮执行命令记录（2026-03-27）
 
 ```bash
-bash tiny-oauth-server/scripts/verify-platform-login-auth-chain.sh
-DB_PASSWORD='Tianye0903.' bash tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh
+bash scripts/platform/verify-platform-login-auth-chain.sh
+DB_PASSWORD='Tianye0903.' bash scripts/platform/verify-platform-dev-bootstrap.sh
 
 mvn -pl tiny-oauth-server -Dtest=MultiAuthenticationProviderTest,PartialMfaFormLoginIntegrationTest,TenantContextFilterTest,AuthUserResolutionServiceTest,ResourceControllerApiEndpointTemplateUriIntegrationTest,ResourceControllerRbacIntegrationTest -DfailIfNoTests=false test
 
 mvn -pl tiny-oauth-server -Dtest=PermissionVersionServiceTest,AuthorizationAuditControllerTest,AuthorizationAuditServiceTest,MenuServiceImplTest -DfailIfNoTests=false test
-npm --prefix tiny-oauth-server/src/main/webapp run test:unit -- src/views/menu/Menu.test.ts src/views/user/user.test.ts src/views/role/role.test.ts src/views/tenant/Tenant.test.ts src/views/resource/resource.test.ts src/views/audit/AuthorizationAudit.test.ts
+npm --prefix tiny-platform-ui run test:unit -- src/views/menu/Menu.test.ts src/views/user/user.test.ts src/views/role/role.test.ts src/views/tenant/Tenant.test.ts src/views/resource/resource.test.ts src/views/audit/AuthorizationAudit.test.ts
 
 mvn -pl tiny-oauth-server -Dtest=DataScopeResolverServiceTest,UserServiceImplTest,ResourceServiceImplTest,OrganizationUnitServiceTest,UserUnitServiceTest -DfailIfNoTests=false test
 

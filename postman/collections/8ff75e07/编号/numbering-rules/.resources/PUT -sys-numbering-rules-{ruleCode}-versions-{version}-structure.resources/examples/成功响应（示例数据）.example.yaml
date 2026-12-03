@@ -1,0 +1,85 @@
+$kind: http-example
+id: 3cd2f1f1-47ce-5af5-847c-f79cd59ca38d
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/structured?expectedVersionLock=0"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  queryParams:
+    - key: expectedVersionLock
+      value: "0"
+      description: long · 必填
+  pathVariables:
+    - key: ruleCode
+      value: SO
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+  body:
+    type: json
+    content: |-
+      {
+        "ruleCode": "SO",
+        "encodingMode": "AUTO",
+        "duplicatePolicy": "REJECT",
+        "gapPolicy": "ALLOW_WITH_AUDIT",
+        "synchronizationPolicy": "SNAPSHOT_ON_GENERATE",
+        "identifier": true,
+        "resetCycle": "DAY",
+        "timezone": "UTC",
+        "initialValue": 1,
+        "step": 1,
+        "elements": [
+          {
+            "elementId": "sequence",
+            "order": 0,
+            "type": "SEQUENCE",
+            "length": 6,
+            "paddingDirection": "LEFT",
+            "paddingChar": "0",
+            "overflowPolicy": "REJECT",
+            "includedInSequencePartition": false
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "ruleCode": "SO",
+        "encodingMode": "AUTO",
+        "duplicatePolicy": "REJECT",
+        "gapPolicy": "ALLOW_WITH_AUDIT",
+        "synchronizationPolicy": "SNAPSHOT_ON_GENERATE",
+        "identifier": true,
+        "resetCycle": "DAY",
+        "timezone": "UTC",
+        "initialValue": 1,
+        "step": 1,
+        "elements": [
+          {
+            "elementId": "sequence",
+            "order": 0,
+            "type": "SEQUENCE",
+            "length": 6,
+            "paddingDirection": "LEFT",
+            "paddingChar": "0",
+            "overflowPolicy": "REJECT",
+            "includedInSequencePartition": false
+          }
+        ],
+        "version": 1,
+        "lockVersion": 1,
+        "versionLock": 1,
+        "status": "DRAFT",
+        "compiledPattern": "{seq:6}"
+      }
+order: 1000

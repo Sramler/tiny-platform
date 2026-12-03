@@ -1,0 +1,107 @@
+[
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoEntryDispatchTest",
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcDelegationAuthorityExpiryTest",
+    "tests": "11",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest",
+    "tests": "11",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationReservationTest",
+    "tests": "14",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoDispatchLockedPhaseTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationRetryBoundaryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoReservationExpiryTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoDispatchDiagnosticsTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoReservationStoreTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationRetryTransactionTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationLifecycleDispatchTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoPreparedExpiryTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationPublicationFieldTest",
+    "tests": "11",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoTechnicalBoundaryTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationCleanupStatusTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

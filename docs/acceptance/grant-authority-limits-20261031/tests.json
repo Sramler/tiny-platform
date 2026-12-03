@@ -1,0 +1,98 @@
+{
+  "backendTests": 34,
+  "backendBuildSuccess": true,
+  "backend": [
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.identityaccess.application.dto.role.GrantConditionCommandTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.GrantAuthorityLimitsTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.GrantAuthorityLimitsCodecTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.GrantAuthorityLimitsGuardTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcGrantAuthorityLimitsActivationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcSourceAuthorizationStoreTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionSourceActivationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.NavigationGrantAuthenticationConditionTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionVerificationBindingTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionRangeEnforcementTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.tenantmanagement.infrastructure.spring.pbac.TenantBaselineTemplateValidatorTest"
+    }
+  ],
+  "frontendTests": 20,
+  "frontendFiles": 4,
+  "frontendPassed": true,
+  "typecheckPassed": true,
+  "controllerTests": {
+    "name": "com.tiny.platform.application.controller.role.GrantConditionControllerTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "backendTotalTests": 36,
+  "finalBootCompileSuccess": true,
+  "finalUiTypecheckSuccess": true,
+  "uiLayoutTests": true
+}

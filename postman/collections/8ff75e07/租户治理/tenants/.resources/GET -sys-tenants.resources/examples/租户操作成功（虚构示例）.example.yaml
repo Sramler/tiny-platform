@@ -1,0 +1,59 @@
+$kind: http-example
+id: 2a0cf16e-ff88-5fc5-80a1-e5923abe295b
+request:
+  url: "{{baseUrl}}/sys/tenants?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+    - key: size
+      value: "10"
+    - key: code
+      value: example
+      disabled: true
+      description: 可选的租户筛选项
+    - key: name
+      value: 演示
+      disabled: true
+      description: 可选的租户筛选项
+    - key: domain
+      value: example.invalid
+      disabled: true
+      description: 可选的租户筛选项
+    - key: enabled
+      value: "true"
+      disabled: true
+      description: 可选的租户筛选项
+    - key: lifecycleStatus
+      value: ACTIVE
+      disabled: true
+      description: 可选的租户筛选项
+    - key: includeDeleted
+      value: "false"
+      disabled: true
+      description: 可选的租户筛选项
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "3",
+            "code": "example",
+            "name": "演示租户",
+            "enabled": true,
+            "lifecycleStatus": "ACTIVE"
+          }
+        ],
+        "totalElements": "1",
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

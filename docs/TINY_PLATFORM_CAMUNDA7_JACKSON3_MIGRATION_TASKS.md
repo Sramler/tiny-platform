@@ -109,10 +109,12 @@ Camunda REST 的传递依赖取得 Jackson 2 core/databind。现在一方主代�
 
 ## 4. 命令
 
+第一条省略模式参数，使用脚本的 Engine Only 模式。第二条显式启用 REST profile。
+
 ```bash
-bash tiny-oauth-server/scripts/verify-camunda-runtime-boundary.sh default
-bash tiny-oauth-server/scripts/verify-camunda-runtime-boundary.sh rest
-set -a; source tiny-oauth-server/src/main/webapp/.env.e2e.local; set +a
+bash scripts/platform/verify-camunda-runtime-boundary.sh
+bash scripts/platform/verify-camunda-runtime-boundary.sh rest
+set -a; source tiny-platform-ui/.env.e2e.local; set +a
 mvn -Pcamunda-rest -pl tiny-oauth-server -Dtest=CamundaRestJackson3MySqlE2eTest test
 ```
 

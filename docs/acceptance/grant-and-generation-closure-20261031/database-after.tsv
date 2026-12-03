@@ -1,0 +1,55 @@
+@@server_uuid	DATABASE()
+dc67ad14-9914-11f0-8286-9863279b9310	tiny_web
+epoch
+15
+role_permissions
+940
+active_sources
+875
+role_count
+61
+id	identity_revision	builtin	enabled	deleted_at
+1	1	0	1	NULL
+1298	1	0	1	NULL
+1299	1	0	1	NULL
+1301	1	0	1	NULL
+1302	1	0	1	NULL
+1304	1	0	1	NULL
+1481	1	1	1	NULL
+1495	1	0	1	NULL
+1784	1	0	1	NULL
+3287	1	0	1	NULL
+3288	1	0	1	NULL
+3289	1	0	1	NULL
+3290	1	0	1	NULL
+3291	1	0	1	NULL
+3294	3	0	0	NULL
+3295	2	0	0	2026-10-21 15:47:27.718483
+3296	3	0	0	2026-10-30 17:38:07.574593
+3297	2	0	0	2026-10-31 12:14:28.577942
+demo_rows
+0
+generation_jobs
+3
+test_bindings
+0
+id	code	enabled
+4186	RV20261031_GRANTOR	0
+active_test_assignments
+0
+user_id	status	revision
+3297	REMOVED	2
+test_challenges
+0
+active_test_generations
+0
+test_demo_rows
+0
+scope_owner_id	action	revision	verification_required	accepted_methods	max_age_seconds
+0	access:api-endpoint:list	10	0		0
+0	access:api-endpoint:requirements:change	8	0		0
+0	platform:demo:usage:generate	5	0		0
+0	platform:identity:update	2	0		0
+0	platform:policy:propose	5	0		0
+0	platform:user:avatar:read	4	0		0
+

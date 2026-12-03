@@ -1,0 +1,21 @@
+$kind: http-request
+id: ed59652f-bc01-587b-bddb-e52f89ff3bf5
+name: GET /oauth2/jwks
+description: |-
+  公开的签名公钥集合，无查询参数和请求体。从发现响应的 jwks_uri 取得当前环境的端点。
+
+  成功返回 200 和 keys 数组。RSA 公钥的 kty 为 RSA，kid 为密钥标识，n 和 e 分别是 Base64URL 编码的模数和指数。按实际令牌头的 kid 选择公钥。示例中的 n 是格式占位符。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/oauth2/jwks"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('JWKS 返回公开签名密钥', () => { pm.response.to.have.status(200); const keys = pm.response.json().keys; pm.expect(keys).to.be.an('array'); for (const key of keys) { pm.expect(key.kty).to.be.a('string'); pm.expect(key).not.to.have.property('d'); } });
+    language: text/javascript
+examples: ./.resources/GET -oauth2-jwks.resources/examples
+order: 1000

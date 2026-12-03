@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 431-pbac-platform-user-provision
+      author: codex
+      comment: Atomic platform account provisioning is distinct from existing identity profile attachment. Explicit sources and policies required.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:user:provision','新建平台用户','native-identity','provision','BUTTON','Atomic platform identity, profile and credential creation; no role grants',TRUE,FALSE,NULL,NOW(),NOW()
+              WHERE NOT EXISTS(SELECT 1 FROM permission WHERE normalized_tenant_id=0 AND permission_code='platform:user:provision');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','identity.platform.provision','新建平台用户','/platform/user-provisions','POST',p.permission_code,p.id,TRUE,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:user:provision';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,p.id,FALSE,NOW(),NOW() FROM api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:user:provision' WHERE e.tenant_id IS NULL AND e.uri='/platform/user-provisions' AND e.method='POST';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Reconcile platform provisioning policies, sources and command receipts before rollback'

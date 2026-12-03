@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 589-crud-permission-display-names
+      author: tiny-platform
+      dbms: mysql
+      comment: Clarify existing CRUD actions without changing authorization identities
+      changes:
+        - sql:
+            sql: |
+              UPDATE permission
+              SET permission_name=CASE permission_code
+                WHEN 'access:role:update' THEN '编辑角色'
+                WHEN 'access:menu:update' THEN '编辑目录与页面'
+                WHEN 'platform:identity:update' THEN '编辑统一账号'
+                WHEN 'platform:user:delete' THEN '移除平台资格'
+                WHEN 'platform:user:profile:status' THEN '停用或恢复平台用户'
+              END, updated_at=NOW()
+              WHERE (permission_code='access:role:update' AND permission_name='修改角色')
+                 OR (permission_code='access:menu:update' AND permission_name=permission_code)
+                 OR (tenant_id IS NULL AND (
+                       (permission_code='platform:identity:update' AND permission_name=permission_code)
+                    OR (permission_code='platform:user:delete' AND permission_name='删除平台用户资格')
+                    OR (permission_code='platform:user:profile:status' AND permission_name='变更平台用户状态')
+                 ));

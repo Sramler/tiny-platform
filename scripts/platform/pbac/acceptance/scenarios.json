@@ -1,0 +1,958 @@
+{
+  "schemaVersion": 1,
+  "target": "docs/TINY_PLATFORM_PBAC_TARGET_DESIGN.md#6",
+  "executionPolicy": "Only current-source execution receipts may establish PASS; inventory and component success are not App/cluster proof.",
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "跨角色范围拼接",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyDecisionPointTest.java",
+          "sha256": "10a6fe1a81d650cbebb585b28a70a7d03b3627319b560b7a682f0af06e765d0a",
+          "method": "retainsActionResourceCorrelationAcrossRoles",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyDecisionPointTest#retainsActionResourceCorrelationAcrossRoles' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyDecisionPointTest#retainsActionResourceCorrelationAcrossRoles",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "rolePredicatePreventsDelegationOutsideAllowedTargetRole",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#rolePredicatePreventsDelegationOutsideAllowedTargetRole' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#rolePredicatePreventsDelegationOutsideAllowedTargetRole",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "rolePredicatePreventsDelegationOutsideAllowedTargetRole",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "需实际甲乙机构审批/修改组合矩阵，组件关联证明不能替代该业务场景"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S02",
+      "title": "缺少规则与未知属性",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyDecisionPointTest.java",
+          "sha256": "10a6fe1a81d650cbebb585b28a70a7d03b3627319b560b7a682f0af06e765d0a",
+          "method": "missingOrWrongTypeAttributesNeverBecomeAllowUnderNegation",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyDecisionPointTest#missingOrWrongTypeAttributesNeverBecomeAllowUnderNegation' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyDecisionPointTest#missingOrWrongTypeAttributesNeverBecomeAllowUnderNegation",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "missingPolicyNeverFallsBackToLegacyAuthorities",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#missingPolicyNeverFallsBackToLegacyAuthorities' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#missingPolicyNeverFallsBackToLegacyAuthorities",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "missingPolicyNeverFallsBackToLegacyAuthorities",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "显式合法 self-service 对照需实际HTTP证据"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S03",
+      "title": "禁止优先与跨租户",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyDecisionPointTest.java",
+          "sha256": "10a6fe1a81d650cbebb585b28a70a7d03b3627319b560b7a682f0af06e765d0a",
+          "method": "denyOverridesAllowRegardlessOfOrder",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyDecisionPointTest#denyOverridesAllowRegardlessOfOrder' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyDecisionPointTest#denyOverridesAllowRegardlessOfOrder",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyDecisionPointTest.java",
+          "sha256": "10a6fe1a81d650cbebb585b28a70a7d03b3627319b560b7a682f0af06e765d0a",
+          "method": "crossTenantAndDisabledSubjectCannotBeRescuedByPolicy",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyDecisionPointTest#crossTenantAndDisabledSubjectCannotBeRescuedByPolicy' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyDecisionPointTest#crossTenantAndDisabledSubjectCannotBeRescuedByPolicy",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeStructuralNavigationMySqlIT.java",
+          "sha256": "4bcaa3f4d822d9a74fd7e27393d8319783233f842d220eccf2c7ef2f997daf37",
+          "method": "platformExplicitDirectoryDenyNeverPromotesAllowedLeaf",
+          "level": "OWNED_MYSQL_APPLICATION_PEP_PARTIAL_SCENARIO",
+          "environment": "Random owned UUID database; actual native source/current policy/application PEP. Not actual App HTTP or standard_cluster. Parent fixtures may be minimal migrated schemas.",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=NativeStructuralNavigationMySqlIT#platformExplicitDirectoryDenyNeverPromotesAllowedLeaf' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "NativeStructuralNavigationMySqlIT#platformExplicitDirectoryDenyNeverPromotesAllowedLeaf",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact Surefire testcase without failure/error/skipped, source SHA and command/environment binding; aggregate prior logs or source existence are insufficient",
+          "coverage": "Partial scenario only; listed full-scenario gaps remain open"
+        }
+      ],
+      "gaps": [
+        "租户策略不能覆盖平台强制规则需最终App发布+业务双负例"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S04",
+      "title": "所有接入点最终PEP",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "directApplicationCallExecutesRealPbacBeforeRoleWrites",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#directApplicationCallExecutesRealPbacBeforeRoleWrites' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#directApplicationCallExecutesRealPbacBeforeRoleWrites",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "directApplicationCallExecutesRealPbacBeforeRoleWrites",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "durableExecutionRequiresRegisteredWorkloadPermissionAndOriginalUserTogether",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#durableExecutionRequiresRegisteredWorkloadPermissionAndOriginalUserTogether' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#durableExecutionRequiresRegisteredWorkloadPermissionAndOriginalUserTogether",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "durableExecutionRequiresRegisteredWorkloadPermissionAndOriginalUserTogether",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "最终App入口库存及standard_cluster多入口执行记录"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S05",
+      "title": "元数据异常",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyDecisionPointTest.java",
+          "sha256": "10a6fe1a81d650cbebb585b28a70a7d03b3627319b560b7a682f0af06e765d0a",
+          "method": "registryRejectsAmbiguousMissingAndUnprotectedExecutionPoints",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyDecisionPointTest#registryRejectsAmbiguousMissingAndUnprotectedExecutionPoints' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyDecisionPointTest#registryRejectsAmbiguousMissingAndUnprotectedExecutionPoints",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/application/pbac/PolicyPublicationTest.java",
+          "sha256": "e3a564f5887fd480df7608c54ff606226c590e14247a22c96c9e7d899de743c4",
+          "method": "metadataAggregationRejectsAnyAmbiguity",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyPublicationTest#metadataAggregationRejectsAnyAmbiguity' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyPublicationTest#metadataAggregationRejectsAnyAmbiguity",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "真实App缺绑定/弱绑定/悬挂引用启动拒绝需负向制品"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S06",
+      "title": "动作改名拆分",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTaskClaimPbacMySqlIT.java",
+          "sha256": "5f760be82f80aa7c2eb38a7f325c88f188a7f5b337c7977a0595ead35e4b2dad",
+          "method": "definitionMigrationRegistersIndependentActionsWithoutCopyingGrants",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=WorkflowTaskClaimPbacMySqlIT#definitionMigrationRegistersIndependentActionsWithoutCopyingGrants' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "WorkflowTaskClaimPbacMySqlIT#definitionMigrationRegistersIndependentActionsWithoutCopyingGrants",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "改displayName/同义转换/approve-reject拆分完整source转换回执"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S07",
+      "title": "查询对象一致",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTaskClaimPbacMySqlIT.java",
+          "sha256": "5f760be82f80aa7c2eb38a7f325c88f188a7f5b337c7977a0595ead35e4b2dad",
+          "method": "taskQueryPushesSelfPolicyBeforeCountAndPagination",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=WorkflowTaskClaimPbacMySqlIT#taskQueryPushesSelfPolicyBeforeCountAndPagination' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "WorkflowTaskClaimPbacMySqlIT#taskQueryPushesSelfPolicyBeforeCountAndPagination",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "queueQueryAndCountExcludeTenantRoleObjectsBeforePagination",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#queueQueryAndCountExcludeTenantRoleObjectsBeforePagination' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#queueQueryAndCountExcludeTenantRoleObjectsBeforePagination",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "queueQueryAndCountExcludeTenantRoleObjectsBeforePagination",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "同版本列表/count/聚合/read/export集合比对及实际EXPLAIN扫描行数"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S08",
+      "title": "对象归属字段变更",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "constraintMutationPoliciesSeeBeforeAndProposedLimitsAndRollbackAuditFailure",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#constraintMutationPoliciesSeeBeforeAndProposedLimitsAndRollbackAuditFailure' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#constraintMutationPoliciesSeeBeforeAndProposedLimitsAndRollbackAuditFailure",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "constraintMutationPoliciesSeeBeforeAndProposedLimitsAndRollbackAuditFailure",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTaskClaimPbacMySqlIT.java",
+          "sha256": "5f760be82f80aa7c2eb38a7f325c88f188a7f5b337c7977a0595ead35e4b2dad",
+          "method": "modelDraftRealJpaWritesRequireProposedFactsAndCurrentSource",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=WorkflowTaskClaimPbacMySqlIT#modelDraftRealJpaWritesRequireProposedFactsAndCurrentSource' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "WorkflowTaskClaimPbacMySqlIT#modelDraftRealJpaWritesRequireProposedFactsAndCurrentSource",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeAvatarCommandsMySqlIT.java",
+          "sha256": "ff27a339612d6c5b50d23b3d87e857fb2e21845bfd13a4689f8c66cc1bc23273",
+          "method": "avatarPreparedCommandRejectsAnotherScopeAtTheSameRevision",
+          "level": "OWNED_MYSQL_APPLICATION_PEP_PARTIAL_SCENARIO",
+          "environment": "Random owned UUID database; actual native source/current policy/application PEP. Not actual App HTTP or standard_cluster. Parent fixtures may be minimal migrated schemas.",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=NativeAvatarCommandsMySqlIT#avatarPreparedCommandRejectsAnotherScopeAtTheSameRevision' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "NativeAvatarCommandsMySqlIT#avatarPreparedCommandRejectsAnotherScopeAtTheSameRevision",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact Surefire testcase without failure/error/skipped, source SHA and command/environment binding; aggregate prior logs or source existence are insufficient",
+          "coverage": "Partial scenario only; listed full-scenario gaps remain open"
+        }
+      ],
+      "gaps": [
+        "敏感字段/owner/unit/tenant完整场景矩阵"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S09",
+      "title": "预检后转派",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTaskClaimPbacMySqlIT.java",
+          "sha256": "5f760be82f80aa7c2eb38a7f325c88f188a7f5b337c7977a0595ead35e4b2dad",
+          "method": "taskQueryFencesConcurrentReassignmentThroughResponseCommit",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=WorkflowTaskClaimPbacMySqlIT#taskQueryFencesConcurrentReassignmentThroughResponseCommit' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "WorkflowTaskClaimPbacMySqlIT#taskQueryFencesConcurrentReassignmentThroughResponseCommit",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTaskClaimPbacMySqlIT.java",
+          "sha256": "5f760be82f80aa7c2eb38a7f325c88f188a7f5b337c7977a0595ead35e4b2dad",
+          "method": "claimedOrSuspendedTaskCannotBeOverwritten",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=WorkflowTaskClaimPbacMySqlIT#claimedOrSuspendedTaskCannotBeOverwritten' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "WorkflowTaskClaimPbacMySqlIT#claimedOrSuspendedTaskCannotBeOverwritten",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "deploy/standard_cluster/verify-pbac-export-crossnode.py",
+          "sha256": "73c8a32823567335e21e373b910303f78f58c9d3893048f6bd013b6be7ca4ba7",
+          "level": "STANDARD_CLUSTER_DOMAIN_CROSS_NODE_PARTIAL",
+          "environment": "standard_cluster two distinct pinned nodes; four SOURCE/STRONG domain scenarios; exact owned MySQL/fullmaster; finally cleanup",
+          "command": "python3 deploy/standard_cluster/verify-pbac-export-crossnode.py",
+          "selector": "EXPORT+GENERATION SOURCE+STRONG handoffs",
+          "receiptRequirement": "Exact restricted r7 receipt with current script/probe/resource SHA and successful owned cleanup; script success cannot imply entire scenario PASS",
+          "coverage": "407/414 fixed physical epoch rejects stale claimant; not workflow reassignment final write"
+        }
+      ],
+      "gaps": [
+        "实际挂起写事务→另一事务转派→恢复写时间线，查询回执不能等同最终写"
+      ],
+      "executionReceipts": [
+        {
+          "id": "standard-cluster-export-generation-r7-20261009",
+          "status": "PARTIAL",
+          "environment": "standard_cluster two distinct pinned nodes; four SOURCE/STRONG domain scenarios; exact owned MySQL/fullmaster; finally cleanup",
+          "receipt": "/tmp/pbac-final-native-export-generation-crossnode-r7-20261009.log",
+          "receiptSha256": "0f6316fe701049d70a1012da9f83c9185ac47cc73ce525ffbe5d4b26710a0bc5",
+          "sources": {
+            "deploy/standard_cluster/verify-pbac-export-crossnode.py": "73c8a32823567335e21e373b910303f78f58c9d3893048f6bd013b6be7ca4ba7",
+            "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/NativeExportCrossNodeProbe.java": "5dea6d99e991442d0b1fbfce8320b2a2fea56dadcb9fb9fc1995bc76bc489111",
+            "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoGenerationCrossNodeProbe.java": "a3e28a9222b602be5b0b2525c8069971020d95b17097e18eb85564ab2ff900a0",
+            "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/OwnedNativeCrossNodeMigration.java": "5e1e89817c0cb752476f3ed7908270d53c25244b42a368631b076d3eb8b86ceb"
+          },
+          "notProven": [
+            "Business HTTP Session/Bearer matrix",
+            "UI convergence",
+            "JPA audit/capacity by this cluster run",
+            "Whole S01-S22 acceptance"
+          ],
+          "coverage": "407/414 fixed physical epoch rejects stale claimant; not workflow reassignment final write"
+        }
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S10",
+      "title": "义务无法执行",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyBundleTest.java",
+          "sha256": "46c22fe569d456072ab74007d3c9be24582d756895c3b3aadce2bfa2f30f00d0",
+          "method": "rejectsUnknownActionWrongResourceAndUnsupportedObligationBeforePublication",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyBundleTest#rejectsUnknownActionWrongResourceAndUnsupportedObligationBeforePublication' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyBundleTest#rejectsUnknownActionWrongResourceAndUnsupportedObligationBeforePublication",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "实际业务PEP不能翻译查询/裁剪义务时无输出断言"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S11",
+      "title": "规则热变更",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PolicyPublicationPbacMySqlIT.java",
+          "sha256": "6e0229406d0dfee4e179040d4d30176fc5b23299981fe8ca283f30452bf9193e",
+          "method": "independentReviewerAtomicallyPublishesTheStoredCandidate",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PolicyPublicationPbacMySqlIT#independentReviewerAtomicallyPublishesTheStoredCandidate' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyPublicationPbacMySqlIT#independentReviewerAtomicallyPublishesTheStoredCandidate",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PolicyPublicationPbacMySqlIT.java",
+          "sha256": "6e0229406d0dfee4e179040d4d30176fc5b23299981fe8ca283f30452bf9193e",
+          "method": "reviewerGrantIsReloadedDespiteUnchangedAuthentication",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PolicyPublicationPbacMySqlIT#reviewerGrantIsReloadedDespiteUnchangedAuthentication' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyPublicationPbacMySqlIT#reviewerGrantIsReloadedDespiteUnchangedAuthentication",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "阈值/MFA时效变更双节点新epoch生效，无业务重新编译证据"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S12",
+      "title": "旧页面旧认证撤权",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "oldSessionAuthorityCannotRescueCurrentRevocation",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#oldSessionAuthorityCannotRescueCurrentRevocation' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#oldSessionAuthorityCannotRescueCurrentRevocation",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "oldSessionAuthorityCannotRescueCurrentRevocation",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/WorkflowTaskClaimPbacMySqlIT.java",
+          "sha256": "5f760be82f80aa7c2eb38a7f325c88f188a7f5b337c7977a0595ead35e4b2dad",
+          "method": "revokedSourceBlocksOldAuthenticatedSession",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=WorkflowTaskClaimPbacMySqlIT#revokedSourceBlocksOldAuthenticatedSession' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "WorkflowTaskClaimPbacMySqlIT#revokedSourceBlocksOldAuthenticatedSession",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeStructuralNavigationMySqlIT.java",
+          "sha256": "4bcaa3f4d822d9a74fd7e27393d8319783233f842d220eccf2c7ef2f997daf37",
+          "method": "tenantCurrentAllowedLeafGetsOnlyStructuralAncestorAndRevocationDropsWholeBranch",
+          "level": "OWNED_MYSQL_APPLICATION_PEP_PARTIAL_SCENARIO",
+          "environment": "Random owned UUID database; actual native source/current policy/application PEP. Not actual App HTTP or standard_cluster. Parent fixtures may be minimal migrated schemas.",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=NativeStructuralNavigationMySqlIT#tenantCurrentAllowedLeafGetsOnlyStructuralAncestorAndRevocationDropsWholeBranch' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "NativeStructuralNavigationMySqlIT#tenantCurrentAllowedLeafGetsOnlyStructuralAncestorAndRevocationDropsWholeBranch",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact Surefire testcase without failure/error/skipped, source SHA and command/environment binding; aggregate prior logs or source existence are insufficient",
+          "coverage": "Partial scenario only; listed full-scenario gaps remain open"
+        },
+        {
+          "source": "deploy/standard_cluster/verify-pbac-export-crossnode.py",
+          "sha256": "73c8a32823567335e21e373b910303f78f58c9d3893048f6bd013b6be7ca4ba7",
+          "level": "STANDARD_CLUSTER_DOMAIN_CROSS_NODE_PARTIAL",
+          "environment": "standard_cluster two distinct pinned nodes; four SOURCE/STRONG domain scenarios; exact owned MySQL/fullmaster; finally cleanup",
+          "command": "python3 deploy/standard_cluster/verify-pbac-export-crossnode.py",
+          "selector": "EXPORT+GENERATION SOURCE+STRONG handoffs",
+          "receiptRequirement": "Exact restricted r7 receipt with current script/probe/resource SHA and successful owned cleanup; script success cannot imply entire scenario PASS",
+          "coverage": "407/414 original persisted credential/source withdraw and strong reset deny remote Worker; not old HTTP Session/Bearer or UI"
+        }
+      ],
+      "gaps": [
+        "standard_cluster A撤权/B旧Session与Bearer最后允许时点及UI收敛"
+      ],
+      "executionReceipts": [
+        {
+          "id": "standard-cluster-export-generation-r7-20261009",
+          "status": "PARTIAL",
+          "environment": "standard_cluster two distinct pinned nodes; four SOURCE/STRONG domain scenarios; exact owned MySQL/fullmaster; finally cleanup",
+          "receipt": "/tmp/pbac-final-native-export-generation-crossnode-r7-20261009.log",
+          "receiptSha256": "0f6316fe701049d70a1012da9f83c9185ac47cc73ce525ffbe5d4b26710a0bc5",
+          "sources": {
+            "deploy/standard_cluster/verify-pbac-export-crossnode.py": "73c8a32823567335e21e373b910303f78f58c9d3893048f6bd013b6be7ca4ba7",
+            "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/NativeExportCrossNodeProbe.java": "5dea6d99e991442d0b1fbfce8320b2a2fea56dadcb9fb9fc1995bc76bc489111",
+            "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoGenerationCrossNodeProbe.java": "a3e28a9222b602be5b0b2525c8069971020d95b17097e18eb85564ab2ff900a0",
+            "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/OwnedNativeCrossNodeMigration.java": "5e1e89817c0cb752476f3ed7908270d53c25244b42a368631b076d3eb8b86ceb"
+          },
+          "notProven": [
+            "Business HTTP Session/Bearer matrix",
+            "UI convergence",
+            "JPA audit/capacity by this cluster run",
+            "Whole S01-S22 acceptance"
+          ],
+          "coverage": "407/414 original persisted credential/source withdraw and strong reset deny remote Worker; not old HTTP Session/Bearer or UI"
+        }
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S13",
+      "title": "组织任职自然到期",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyDecisionPointTest.java",
+          "sha256": "10a6fe1a81d650cbebb585b28a70a7d03b3627319b560b7a682f0af06e765d0a",
+          "method": "expiryIsExclusiveAndNeedsNoInvalidationEvent",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyDecisionPointTest#expiryIsExclusiveAndNeedsNoInvalidationEvent' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyDecisionPointTest#expiryIsExclusiveAndNeedsNoInvalidationEvent",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "nativeAffiliationCasReceiptPrimaryAndSourceRevocation",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#nativeAffiliationCasReceiptPrimaryAndSourceRevocation' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#nativeAffiliationCasReceiptPrimaryAndSourceRevocation",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "nativeAffiliationCasReceiptPrimaryAndSourceRevocation",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "任职到期无事件/组织移动关联范围重新计算及实际时钟偏差"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S14",
+      "title": "兼容完整发布包",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PolicyPublicationPbacMySqlIT.java",
+          "sha256": "6e0229406d0dfee4e179040d4d30176fc5b23299981fe8ca283f30452bf9193e",
+          "method": "corruptStoredDocumentNeverBecomesAnApprovedCandidate",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PolicyPublicationPbacMySqlIT#corruptStoredDocumentNeverBecomesAnApprovedCandidate' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyPublicationPbacMySqlIT#corruptStoredDocumentNeverBecomesAnApprovedCandidate",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/PolicyReleaseCodecTest.java",
+          "sha256": "0b55d61c9a6dec4351dbcfb324097ea564201b870554c5c5c4694f289e32d5da",
+          "method": "rejectsUnknownSubtypesMissingBooleanTrailingDataAndDuplicateKeys",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control-jpa -am '-Dtest=PolicyReleaseCodecTest#rejectsUnknownSubtypesMissingBooleanTrailingDataAndDuplicateKeys' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyReleaseCodecTest#rejectsUnknownSubtypesMissingBooleanTrailingDataAndDuplicateKeys",
+          "module": "tiny-access-control-jpa",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "A/B新schema/C旧schema及实际半包隔离/ready水位执行器"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S15",
+      "title": "撤权提交线性化",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "staleOuterSnapshotCannotResurrectRevokedGrants",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#staleOuterSnapshotCannotResurrectRevokedGrants' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#staleOuterSnapshotCannotResurrectRevokedGrants",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "staleOuterSnapshotCannotResurrectRevokedGrants",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "policyPublicationWaitsForOwningBusinessCommit",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#policyPublicationWaitsForOwningBusinessCommit' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#policyPublicationWaitsForOwningBusinessCommit",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "policyPublicationWaitsForOwningBusinessCommit",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "跨节点撤权提交先于业务授权线性化点的实际时间线"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S16",
+      "title": "丢乱重复事件",
+      "status": "NOT_EXECUTED",
+      "bindings": [],
+      "gaps": [
+        "缺实际断订阅/乱序/重复事件执行器及offset/aggregate水位/对账补偿测量"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S17",
+      "title": "重启分区",
+      "status": "NOT_EXECUTED",
+      "bindings": [],
+      "gaps": [
+        "缺旧快照冷启与权威存储/事件分区执行器；需root使用明确owned部署进行故障恢复"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S18",
+      "title": "异步流式撤权",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeAvatarCommandsMySqlIT.java",
+          "sha256": "ff27a339612d6c5b50d23b3d87e857fb2e21845bfd13a4689f8c66cc1bc23273",
+          "method": "avatarOutputCheckpointRetainsOriginalSourceAndRejectsRevocationWithoutAmbientAuthentication",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=NativeAvatarCommandsMySqlIT#avatarOutputCheckpointRetainsOriginalSourceAndRejectsRevocationWithoutAmbientAuthentication' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "NativeAvatarCommandsMySqlIT#avatarOutputCheckpointRetainsOriginalSourceAndRejectsRevocationWithoutAmbientAuthentication",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "durableExecutionRejectsTokenRevocationAndSameAssignmentRegrant",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#durableExecutionRejectsTokenRevocationAndSameAssignmentRegrant' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#durableExecutionRejectsTokenRevocationAndSameAssignmentRegrant",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "durableExecutionRejectsTokenRevocationAndSameAssignmentRegrant",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeAvatarCommandsMySqlIT.java",
+          "sha256": "ff27a339612d6c5b50d23b3d87e857fb2e21845bfd13a4689f8c66cc1bc23273",
+          "method": "avatarOutputCheckpointRetainsOriginalSourceAndRejectsRevocationWithoutAmbientAuthentication",
+          "level": "OWNED_MYSQL_APPLICATION_PEP_PARTIAL_SCENARIO",
+          "environment": "Random owned UUID database; actual native source/current policy/application PEP. Not actual App HTTP or standard_cluster. Parent fixtures may be minimal migrated schemas.",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=NativeAvatarCommandsMySqlIT#avatarOutputCheckpointRetainsOriginalSourceAndRejectsRevocationWithoutAmbientAuthentication' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "NativeAvatarCommandsMySqlIT#avatarOutputCheckpointRetainsOriginalSourceAndRejectsRevocationWithoutAmbientAuthentication",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact Surefire testcase without failure/error/skipped, source SHA and command/environment binding; aggregate prior logs or source existence are insufficient",
+          "coverage": "Partial scenario only; listed full-scenario gaps remain open"
+        }
+      ],
+      "gaps": [
+        "407跨节点流式导出/排队撤权/WebSocket实际输出最后时点证据"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S19",
+      "title": "冷热变更性能",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PbacOwnedPerformanceMySqlIT.java",
+          "sha256": "e310295c926109ca256c8347c071ab66b50dd0589889decdadd8459877b00bfb",
+          "method": "measureOwnedColdHotAndRevocationIsolationWithoutInventedBudgets",
+          "level": "OWNED_MYSQL_MEASUREMENT_NO_BUDGET_PASS",
+          "environment": "Existing owned UUID fixture; DB_PASSWORD via allowed login environment; PBAC_MEASUREMENT_OUTPUT must be fresh /tmp CSV; two isolated TENANT scopes",
+          "module": "tiny-platform-boot",
+          "selector": "PbacOwnedPerformanceMySqlIT#measureOwnedColdHotAndRevocationIsolationWithoutInventedBudgets",
+          "command": "PBAC_MEASUREMENT_OUTPUT=/tmp/pbac-owned-performance-fresh.csv mvn -pl tiny-platform-boot -am '-Dtest=PbacOwnedPerformanceMySqlIT#measureOwnedColdHotAndRevocationIsolationWithoutInventedBudgets' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "measure_http.py可实际采样；缺冻结硬件规模一致性预算、真实cold reset、业务基线、PDP/PIP/PEP分段SQL/CPU/GC采集执行器"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S20",
+      "title": "失效风暴租户干扰",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PbacOwnedPerformanceMySqlIT.java",
+          "sha256": "e310295c926109ca256c8347c071ab66b50dd0589889decdadd8459877b00bfb",
+          "method": "measureOwnedColdHotAndRevocationIsolationWithoutInventedBudgets",
+          "level": "OWNED_MYSQL_MEASUREMENT_NO_BUDGET_PASS",
+          "environment": "Existing owned UUID fixture; DB_PASSWORD via allowed login environment; PBAC_MEASUREMENT_OUTPUT must be fresh /tmp CSV; two isolated TENANT scopes",
+          "module": "tiny-platform-boot",
+          "selector": "PbacOwnedPerformanceMySqlIT#measureOwnedColdHotAndRevocationIsolationWithoutInventedBudgets",
+          "command": "PBAC_MEASUREMENT_OUTPUT=/tmp/pbac-owned-performance-fresh.csv mvn -pl tiny-platform-boot -am '-Dtest=PbacOwnedPerformanceMySqlIT#measureOwnedColdHotAndRevocationIsolationWithoutInventedBudgets' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "measure_http.py可双租户并发采样；缺owned租户批量撤权/策略增长/组织增长故障执行器、队列深度/回源/扫描行遥测和冻结隔离预算"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S21",
+      "title": "控制面提权",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PolicyPublicationPbacMySqlIT.java",
+          "sha256": "6e0229406d0dfee4e179040d4d30176fc5b23299981fe8ca283f30452bf9193e",
+          "method": "selfReviewAndRevokedProposerCannotPublish",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PolicyPublicationPbacMySqlIT#selfReviewAndRevokedProposerCannotPublish' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyPublicationPbacMySqlIT#selfReviewAndRevokedProposerCannotPublish",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PolicyPublicationPbacMySqlIT.java",
+          "sha256": "6e0229406d0dfee4e179040d4d30176fc5b23299981fe8ca283f30452bf9193e",
+          "method": "candidateCannotChangeItsOwnControlPolicyAndInactiveActorCannotPropose",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PolicyPublicationPbacMySqlIT#candidateCannotChangeItsOwnControlPolicyAndInactiveActorCannotPropose' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyPublicationPbacMySqlIT#candidateCannotChangeItsOwnControlPolicyAndInactiveActorCannotPropose",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PlatformApprovalPbacExecutionMySqlIT.java",
+          "sha256": "0a8c90e4397e2728fdcc35f74537276e7a9f1ad511526654b198c67854881538",
+          "method": "nativeConditionWriteRejectsRangeExpansionAndReplayAfterRegrant",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PlatformApprovalPbacExecutionMySqlIT#nativeConditionWriteRejectsRangeExpansionAndReplayAfterRegrant' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PlatformApprovalPbacExecutionMySqlIT#nativeConditionWriteRejectsRangeExpansionAndReplayAfterRegrant",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS",
+          "historicalExecutions": [
+            {
+              "status": "PASS",
+              "coverage": "OWNED_APPLICATION_PEP_ONLY",
+              "log": "/tmp/pbac-final-risk14-governed-stepup-maven-r1-20261009.log",
+              "logSha256": "87bd6a869a23093c7803047be9d211ed231c58519a7540859d304a438832f590",
+              "xmlSha256": "4d2d709a7e515ef2c6e56c54a63747252a95ad1e2fe8a3cfa69c9421b581e00b",
+              "actualSuite": "com.tiny.platform.boot.pbac.NativeStructuralNavigationMySqlIT",
+              "method": "nativeConditionWriteRejectsRangeExpansionAndReplayAfterRegrant",
+              "sourceSha256": "f1c3fa7c03dbfb215c99fe40893dcd4d4b068df1c99a916c8eff2f9544662b46",
+              "finalArtifactFrozen": false,
+              "historicalOnly": true,
+              "currentSourceMatch": false
+            }
+          ]
+        },
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/NativeAvatarActualAuditMySqlIT.java",
+          "sha256": "dc64f2a74f6ddcabf0b8389c4ac091770ee723964a70fec0f399766396d3e894",
+          "method": "avatarActualAuditSqlFailureRollsBackBlobReceiptAndAllowsExactRetry",
+          "level": "OWNED_MYSQL_APPLICATION_PEP_PARTIAL_SCENARIO",
+          "environment": "Random owned UUID database; actual native source/current policy/application PEP. Not actual App HTTP or standard_cluster. Parent fixtures may be minimal migrated schemas.",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=NativeAvatarActualAuditMySqlIT#avatarActualAuditSqlFailureRollsBackBlobReceiptAndAllowsExactRetry' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "NativeAvatarActualAuditMySqlIT#avatarActualAuditSqlFailureRollsBackBlobReceiptAndAllowsExactRetry",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact Surefire testcase without failure/error/skipped, source SHA and command/environment binding; aggregate prior logs or source existence are insufficient",
+          "coverage": "Partial scenario only; listed full-scenario gaps remain open"
+        }
+      ],
+      "gaps": [
+        "实际租户管理员越域发布/自批/自身grant扩大HTTP矩阵"
+      ],
+      "coverageReview": "PARTIAL_LOCAL_PASS_PENDING_FINAL_APP_CLUSTER"
+    },
+    {
+      "id": "S22",
+      "title": "回滚插件升级",
+      "status": "NOT_EXECUTED",
+      "bindings": [
+        {
+          "source": "tiny-platform-boot/src/test/java/com/tiny/platform/boot/pbac/PolicyPublicationPbacMySqlIT.java",
+          "sha256": "6e0229406d0dfee4e179040d4d30176fc5b23299981fe8ca283f30452bf9193e",
+          "method": "concurrentBaseEpochProposalsCannotBothPublish",
+          "level": "OWNED_MYSQL_APPLICATION_PEP",
+          "environment": "explicit owned UUID MySQL fixture; DB/E2E_DB credentials via existing test harness; no personal schema cleanup",
+          "command": "mvn -pl tiny-platform-boot -am '-Dtest=PolicyPublicationPbacMySqlIT#concurrentBaseEpochProposalsCannotBothPublish' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyPublicationPbacMySqlIT#concurrentBaseEpochProposalsCannotBothPublish",
+          "module": "tiny-platform-boot",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        },
+        {
+          "source": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/PolicyBundleTest.java",
+          "sha256": "46c22fe569d456072ab74007d3c9be24582d756895c3b3aadce2bfa2f30f00d0",
+          "method": "rejectsUnknownActionWrongResourceAndUnsupportedObligationBeforePublication",
+          "level": "COMPONENT_ONLY",
+          "environment": "JVM component; cannot prove App or cluster",
+          "command": "mvn -pl tiny-access-control -am '-Dtest=PolicyBundleTest#rejectsUnknownActionWrongResourceAndUnsupportedObligationBeforePublication' -Dsurefire.failIfNoSpecifiedTests=false test",
+          "selector": "PolicyBundleTest#rejectsUnknownActionWrongResourceAndUnsupportedObligationBeforePublication",
+          "module": "tiny-access-control",
+          "receiptRequirement": "Fresh exact execution receipt bound to source SHA/selector/environment; no source-only PASS"
+        }
+      ],
+      "gaps": [
+        "实际旧内容新epoch回滚、插件解析器缺失、滚动schema升级制品执行器"
+      ],
+      "coverageReview": "PENDING_FINAL_APP_CLUSTER"
+    }
+  ]
+}

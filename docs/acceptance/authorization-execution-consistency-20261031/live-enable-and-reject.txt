@@ -1,0 +1,30 @@
+### Result
+{
+  "saved": 200,
+  "configuration": {
+    "action": "platform:user:avatar:read",
+    "revision": "1",
+    "required": true,
+    "methods": [
+      "PASSWORD"
+    ],
+    "maxAgeSeconds": 60
+  },
+  "avatarStatus": 428,
+  "rejection": {
+    "message": "Operation verification required; retain the draft and confirm submission after verification",
+    "action": "platform:user:avatar:read",
+    "code": "OPERATION_VERIFICATION_REQUIRED",
+    "revision": "1"
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const action="platform:user:avatar:read",url="/sys/api-endpoints/21918/operation-verification";const baseline=await (await fetch(url+"?action="+encodeURIComponent(action))).json();if(baseline.required||baseline.revision!=="0")throw Error("Baseline drift");const csrf=await (await fetch("/csrf")).json();const saved=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json",[csrf.headerName]:csrf.token},body:JSON.stringify({action,revision:baseline.revision,required:true,methods:["PASSWORD"],maxAgeSeconds:60})});const body=await saved.json();if(saved.status!==200)return {saved:saved.status,body};const read=await fetch("/sys/users/current/avatar");return {saved:saved.status,configuration:body,avatarStatus:read.status,rejection:await read.json()};}');
+```
+### Page
+- Page URL: http://localhost:5173/system/resource/api-endpoints
+- Page Title: Tiny app
+- Console: 1 errors, 2 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-34-22-357Z.log#L1-L47

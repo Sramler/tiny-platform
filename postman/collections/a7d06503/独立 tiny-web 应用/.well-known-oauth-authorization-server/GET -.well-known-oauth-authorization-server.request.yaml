@@ -1,0 +1,23 @@
+$kind: http-request
+id: 729d46ae-cc66-5d53-a006-ae5a15e6076d
+name: GET /.well-known/oauth-authorization-server
+description: |-
+  公开发现请求，无查询参数及请求体。无需填写路径参数。
+
+  成功返回 200 和 JSON。issuer 标识发行者。authorization_endpoint、token_endpoint 和 jwks_uri 指向当前环境的协议端点。
+
+  先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/.well-known/oauth-authorization-server"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().issuer).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -.well-known-oauth-authorization-server.resources/examples
+order: 1000

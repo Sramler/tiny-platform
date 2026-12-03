@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-numbering</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-numbering-api</artifactId>
+  <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId></dependency>
+  </dependencies>
+  <build><plugins><plugin>
+    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId>
+    <executions><execution><id>remove-retired-metadata-classes</id><phase>generate-sources</phase><goals><goal>clean</goal></goals>
+      <configuration><excludeDefaultDirectories>true</excludeDefaultDirectories><filesets>
+        <fileset><directory>${project.build.outputDirectory}/com/tiny/platform/numbering/api</directory><includes><include>NumberingInvocationMetadata*.class</include></includes></fileset>
+      </filesets></configuration>
+    </execution></executions>
+  </plugin></plugins></build>
+</project>

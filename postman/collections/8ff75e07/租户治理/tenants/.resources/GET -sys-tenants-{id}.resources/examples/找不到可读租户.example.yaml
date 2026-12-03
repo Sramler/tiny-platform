@@ -1,0 +1,18 @@
+$kind: http-example
+id: ae57a3f0-29bf-5ea1-b67e-b990e818d858
+request:
+  url: "{{baseUrl}}/sys/tenants/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "3"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,30 @@
+$kind: http-request
+id: ec629ee7-5a0a-5638-834e-e2f6db3a9ebc
+name: GET /sys/organization-commands/{id}
+description: |-
+  GET /sys/organization-commands/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取组织列表。读取 definition 和 revision，用于编辑及删除。 使用当前获准的租户会话。示例数据为虚构。
+
+  实现来源：`tiny-workforce/tiny-workforce-web/src/main/java/com/tiny/platform/application/controller/org/OrganizationController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/organization-commands/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("组织响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-organization-commands-{id}.resources/examples
+order: 3000

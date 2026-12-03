@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 481-role-hierarchy-child-lock-index
+      author: tiny-platform
+      comment: Bound role ancestry current reads and next-key locks to one owner and child role.
+      changes:
+        - createIndex:
+            tableName: role_hierarchy
+            indexName: idx_role_hierarchy_tenant_child
+            columns:
+              - column:
+                  name: tenant_id
+              - column:
+                  name: child_role_id
+              - column:
+                  name: parent_role_id
+      rollback:
+        - dropIndex:
+            tableName: role_hierarchy
+            indexName: idx_role_hierarchy_tenant_child

@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 449-account-workbench-retired-requirement-receipt
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              CREATE TABLE account_workbench_requirement_receipt (
+                requirement_id BIGINT NOT NULL PRIMARY KEY,
+                original_document JSON NOT NULL,
+                created_at DATETIME(6) NOT NULL
+              );
+  - changeSet:
+      id: 449-account-workbench-retired-requirement
+      author: tiny-platform
+      comment: Remove only disabled legacy positive dashboard requirements from account baseline pages; preserve published PBAC policies.
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO account_workbench_requirement_receipt(requirement_id,original_document,created_at)
+              SELECT r.id,JSON_OBJECT('id',r.id,'tenantId',r.tenant_id,'menuId',r.menu_id,'requirementGroup',r.requirement_group,'sortOrder',r.sort_order,'permissionId',r.permission_id,'negated',r.negated,'createdAt',r.created_at,'createdBy',r.created_by,'updatedAt',r.updated_at,'updatedBy',r.updated_by,'menuPermission',m.permission,'menuRequiredPermissionId',m.required_permission_id),NOW(6)
+              FROM menu m JOIN menu_permission_requirement r ON r.menu_id=m.id AND r.tenant_id <=> m.tenant_id
+              JOIN permission p ON p.id=r.permission_id AND p.tenant_id <=> m.tenant_id
+              WHERE m.name='dashboard' AND m.path='/' AND m.type=1 AND m.parent_id IS NULL
+                AND p.permission_code='dashboard:entry:view' AND p.enabled=0 AND r.negated=0;
+              DELETE r FROM menu_permission_requirement r JOIN account_workbench_requirement_receipt receipt ON receipt.requirement_id=r.id;
+              UPDATE menu m JOIN permission p ON p.id=m.required_permission_id AND p.tenant_id <=> m.tenant_id
+              SET m.permission=NULL,m.required_permission_id=NULL,m.updated_at=NOW()
+              WHERE m.name='dashboard' AND m.path='/' AND m.type=1 AND m.parent_id IS NULL
+                AND p.permission_code='dashboard:entry:view' AND p.enabled=0 AND m.permission='dashboard:entry:view'
+                AND NOT EXISTS(SELECT 1 FROM menu_permission_requirement r WHERE r.menu_id=m.id);
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',m.tenant_id,IF(m.tenant_id IS NULL,'PLATFORM','TENANT'),m.tenant_id,UUID(),1,'account-workbench-retired-requirement',NOW(),NOW()
+              FROM menu m WHERE m.name='dashboard' AND m.path='/' AND m.type=1 AND m.parent_id IS NULL
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='account-workbench-retired-requirement',updated_at=NOW();

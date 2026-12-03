@@ -1,0 +1,38 @@
+$kind: http-request
+id: 55f06081-974e-5849-97e9-e32a3245c83d
+name: GET /platform/scheduling/chain/{chainId}/run/{runId}/control
+description: |-
+  GET /platform/scheduling/chain/{chainId}/run/{runId}/control
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  路径参数
+  - `chainId`（必填 · Java 类型 long）
+  - `runId`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path chainId、runId 取调度链和运行记录。读取运行控制状态，version 用于下次操作的 expectedVersion。 使用获准的平台活动作用域。无请求体。
+
+  示例 ID 和修订号为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/PlatformChainRunControlController.java:18`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/chain/:chainId/run/:runId/control"
+method: GET
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 long
+  - key: runId
+    value: "{{runId}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("运行控制响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); for (const field of ["version","phase","runStatus"]) pm.expect(body[field],field).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-chain-{chainId}-run-{runId}-control.resources/examples
+order: 1000

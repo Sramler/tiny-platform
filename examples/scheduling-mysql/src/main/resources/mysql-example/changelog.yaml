@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: mysql-example-001
+      author: codex
+      changes:
+        - sqlFile:
+            path: schema.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: mysql-example-002
+      author: codex
+      changes:
+        - sqlFile:
+            path: job-identity.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: mysql-example-003
+      author: codex
+      changes:
+        - sqlFile:
+            path: callback.sql
+            relativeToChangelogFile: true

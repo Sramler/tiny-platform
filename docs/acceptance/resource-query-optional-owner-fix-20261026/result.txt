@@ -1,0 +1,5 @@
+2026-10-26 资源列表500回归修复
+根因：前一轮对parentMenuId校验进行文本替换时，同时误改CarrierCommands.Query，导致列表查询未传parentMenuId时构造异常。真实trace=df796cd9ad6194a57039fef27a1f90fa。
+修复：仅恢复Query的parentMenuId为可选，非空仍须正数；UiAction写命令与最终事务父链校验仍强制要求所属页面。
+测试：CarrierCommandsTest5、CarrierPaginationHttpTest1、ResourceIdentifierTest2、CarrierDependencyQueryTest2、CarrierParentRulesTest4，共14通过，含两个实际Controller的MockMvc请求参数绑定测试；Maven BUILD SUCCESS。
+未修改权限、账号或资源数据。运行验收完成：现有IDEA dev DEBUG重启，正常platform_admin登录及现有可选暂不设置流程后，页签按钮列表202条、API列表280条均成功显示，不再跳转500。截图ui-actions-restored.png/api-restored.png。本轮仅列表只读验收，未提交资源新增或改动授权。

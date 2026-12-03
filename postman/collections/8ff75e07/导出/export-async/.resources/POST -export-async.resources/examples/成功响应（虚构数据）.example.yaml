@@ -1,0 +1,34 @@
+$kind: http-example
+id: 5eb79d1f-b2cb-5c11-a433-e8dc4653c999
+request:
+  url: "{{baseUrl}}/export/async"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000048",
+        "previewId": "00000000-0000-4000-8000-000000000049"
+      }
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+    Location: /sys/export/tasks/00000000-0000-4000-8000-000000000047
+  body:
+    type: text
+    content: |-
+      {
+        "taskId": "00000000-0000-4000-8000-000000000047",
+        "scopeType": "TENANT",
+        "scopeId": "3",
+        "subjectId": "42",
+        "status": "PENDING",
+        "authorityUntil": "2026-12-02T05:10:00Z"
+      }
+order: 1000

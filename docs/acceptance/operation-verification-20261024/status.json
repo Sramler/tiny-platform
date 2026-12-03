@@ -1,0 +1,31 @@
+{
+  "status": "superseded",
+  "businessPolicyEpoch": 13,
+  "proposalCount": 4,
+  "accountsModified": false,
+  "businessGrantsExpanded": false,
+  "pending": [],
+  "freshChallengeRejectionFix": {
+    "cause": "Request-varying Session idle deadline was incorrectly compared as authentication identity",
+    "backendTests": 9,
+    "hostTests": 5,
+    "actualVerification": "PASS: POST 200, no request replay, manual PUT 200, GET 200",
+    "startup": "2026-10-24 13:39:25",
+    "migration470": "EXECUTED 2026-10-24 13:39:04"
+  },
+  "restoration": {
+    "revision": "2",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "verifyStatus": 200,
+    "saveStatus": 200,
+    "readbackStatus": 200,
+    "pendingChallenges": 0,
+    "authorizationHashesUnchanged": true,
+    "screenshot": "config-restored-readback.png"
+  },
+  "presentationBoundary": "PASS: current unselected write entry remains read-only; no grants added",
+  "supersededBy": "../operation-verification-ui-closure-20261024/status.json",
+  "historicalNote": "Original implementation evidence retained; subsequent explicit-configuration semantics and closure recorded in newer acceptance directories."
+}

@@ -1,0 +1,102 @@
+databaseChangeLog:
+  - changeSet:
+      id: 533-demo-edit-candidates
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: "2"
+            sql: |
+              SELECT COUNT(*) FROM operation_execution_binding
+              WHERE execution_point IN ('demo.usage.native.tenant.update','demo.usage.native.platform.update');
+        - sqlCheck:
+            expectedResult: "0"
+            sql: |
+              SELECT COUNT(*) FROM api_resource_binding
+              WHERE http_method='GET' AND route_template='/demo/export-usage/edit-candidates';
+        - sqlCheck:
+            expectedResult: "0"
+            sql: |
+              SELECT COUNT(*) FROM api_endpoint
+              WHERE name='native-demo-edit-candidates' OR (method='GET' AND uri_shape='/demo/export-usage/edit-candidates');
+        - sqlCheck:
+            expectedResult: "2"
+            sql: |
+              SELECT COUNT(*) FROM ui_action u JOIN api_endpoint a
+                ON a.tenant_id <=> u.tenant_id AND a.resource_level=u.resource_level
+              JOIN ui_action_permission_requirement r ON r.ui_action_id=u.id
+                AND r.permission_id=a.required_permission_id AND r.requirement_group=0 AND NOT r.negated
+              JOIN permission p ON p.id=r.permission_id
+              WHERE u.action_key='demo-usage-update' AND u.page_path='/export/testData'
+                AND u.enabled AND a.enabled AND a.method='GET' AND a.uri='/demo/export-usage/{id}/edit'
+                AND p.permission_code IN ('platform:demo:usage:update','tenant:demo:usage:update');
+        - sqlCheck:
+            expectedResult: "2"
+            sql: |
+              SELECT COUNT(*) FROM menu_permission_requirement r JOIN permission p ON p.id=r.permission_id
+              JOIN menu m ON m.id=r.menu_id
+              WHERE m.id IN (31,306) AND m.path='/export/testData' AND r.requirement_group=1 AND NOT r.negated
+                AND p.permission_code IN ('platform:demo:usage:list','tenant:demo:usage:list')
+                AND JSON_EXTRACT(r.fixed_grant_condition,'$.expected.value')=CAST('"dataset"' AS JSON)
+                AND (SELECT COUNT(*) FROM menu_permission_requirement x WHERE x.menu_id=m.id)=1;
+        - sqlCheck:
+            expectedResult: "2"
+            sql: |
+              SELECT COUNT(*) FROM menu_api_dependency d JOIN ui_action u ON u.parent_menu_id=d.menu_id
+              WHERE (d.menu_id,d.api_endpoint_id) IN ((31,1009),(306,20055))
+                AND d.dependency_purpose='EXECUTE' AND d.authorization_relation='CURRENT_ACTION'
+                AND u.id IN (9577,9591) AND u.enabled AND u.action_key='demo-usage-view';
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission)
+              SELECT MAX(id)+1,'NativeDemoUsage','GET','/demo/export-usage/edit-candidates','{}',
+                'demo.usage.native.tenant.update','demo.usage.native.platform.update','edit-candidates',
+                'PLATFORM_OR_TENANT','HTTP_AND_FINAL_PEP' FROM api_resource_binding;
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,uri_shape,method,required_permission_id,requirements_revision,enabled)
+              SELECT a.tenant_id,a.resource_level,'native-demo-edit-candidates','查询可编辑的示例数据',
+                '/demo/export-usage/edit-candidates','/demo/export-usage/edit-candidates','GET',a.required_permission_id,1,TRUE
+              FROM api_endpoint a JOIN permission p ON p.id=a.required_permission_id
+              JOIN ui_action u ON u.tenant_id <=> a.tenant_id AND u.resource_level=a.resource_level
+              JOIN ui_action_permission_requirement r ON r.ui_action_id=u.id AND r.permission_id=p.id
+                AND r.requirement_group=0 AND NOT r.negated
+              WHERE u.action_key='demo-usage-update' AND u.page_path='/export/testData'
+                AND u.enabled AND a.enabled AND a.method='GET' AND a.uri='/demo/export-usage/{id}/edit'
+                AND p.permission_code IN ('platform:demo:usage:update','tenant:demo:usage:update');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated)
+              SELECT tenant_id,id,0,0,required_permission_id,FALSE
+              FROM api_endpoint WHERE name='native-demo-edit-candidates' AND uri='/demo/export-usage/edit-candidates';
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'REQUIRED','AUXILIARY_READ','CURRENT_ACTION',p.permission_code,
+                IF(u.resource_level='PLATFORM','demo.usage.native.platform.update','demo.usage.native.tenant.update')
+              FROM ui_action u JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND a.resource_level=u.resource_level
+              JOIN permission p ON p.id=a.required_permission_id
+              WHERE u.action_key='demo-usage-update' AND u.page_path='/export/testData' AND u.enabled
+                AND a.name='native-demo-edit-candidates' AND a.uri='/demo/export-usage/edit-candidates';
+              UPDATE ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE a.name='native-demo-edit-candidates' AND a.uri='/demo/export-usage/edit-candidates';
+              INSERT INTO menu_permission_requirement(tenant_id,menu_id,requirement_group,sort_order,permission_id,negated)
+              SELECT u.tenant_id,u.parent_menu_id,2,0,a.required_permission_id,FALSE
+              FROM ui_action u JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND a.resource_level=u.resource_level
+              WHERE u.id IN (9573,9587) AND u.parent_menu_id IN (31,306)
+                AND a.name='native-demo-edit-candidates' AND a.uri='/demo/export-usage/edit-candidates';
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,authorization_relation,business_action,execution_point)
+              SELECT u.id,d.api_endpoint_id,'REQUIRED','AUXILIARY_READ','INDEPENDENT_ACTION',d.business_action,
+                IF(u.resource_level='PLATFORM','demo.usage.native.platform.list','demo.usage.native.tenant.list')
+              FROM menu_api_dependency d JOIN ui_action u ON u.parent_menu_id=d.menu_id
+              WHERE (d.menu_id,d.api_endpoint_id) IN ((31,1009),(306,20055)) AND u.id IN (9577,9591);
+              DELETE FROM menu_api_dependency WHERE (menu_id,api_endpoint_id) IN ((31,1009),(306,20055));
+              UPDATE ui_action SET dependency_revision=dependency_revision+1,updated_at=NOW() WHERE id IN (9577,9591);
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='DEMO_EDIT_CANDIDATES_533',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND (scope_type='PLATFORM' AND tenant_id IS NULL
+                OR scope_type='TENANT' AND tenant_id IN (SELECT tenant_id FROM api_endpoint
+                  WHERE name='native-demo-edit-candidates' AND uri='/demo/export-usage/edit-candidates'));
+      rollback:
+        - sql:
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Use a reviewed forward repair for demo edit candidates'

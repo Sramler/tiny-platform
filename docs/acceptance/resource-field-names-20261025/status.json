@@ -1,0 +1,29 @@
+{
+  "changes": "presentation labels, ordering, help and empty values only; existing DTO fields and payloads retained",
+  "tests": {
+    "files": 16,
+    "passed": 144,
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "actual_ui": [
+    "资源层级：资源名称、导航／所属页面路由、界面操作标识",
+    "API列表：资源名称优先、资源标识精确查询、请求方法／接口路径",
+    "页签与按钮：资源名称／资源标识／所属页面路由／所属页面／所属页签",
+    "菜单管理：资源名称优先、资源标识与资源名称分别查询、导航路由／访问要求摘要",
+    "新建菜单表单：名称与标识说明、导航路由、页面组件、默认跳转路由；已取消未保存"
+  ],
+  "writes": 0,
+  "no_changes_to": [
+    "existing identifiers",
+    "routes",
+    "API mappings",
+    "grants",
+    "accounts",
+    "database schema"
+  ],
+  "limits": [
+    "UI_ACTION仍保留现有pagePath协议字段，选择所属页面自动填入；本轮未改后台关联模型或移除该字段。",
+    "已有数据的英文或技术性展示名称未批量改写，避免覆盖正式资源；仅规范字段及提示。"
+  ]
+}

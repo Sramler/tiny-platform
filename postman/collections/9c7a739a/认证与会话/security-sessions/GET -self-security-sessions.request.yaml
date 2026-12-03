@@ -1,0 +1,23 @@
+$kind: http-request
+id: d3fd9311-646d-5665-9402-03bdde674165
+name: GET /self/security/sessions
+description: |-
+  使用有效的同源会话 Cookie。
+
+  无路径参数、查询参数或请求体。content 是当前用户在活动作用域可见的活跃会话，current 标记本次会话。currentSessionId 用于识别应保留的会话。sessionId 为敏感标识，仅在本地使用。
+
+  示例为平台会话，标识均为虚构。租户会话也会返回活动租户与作用域标识。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/SecurityController.java:101`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/sessions"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('会话接口返回预期结果', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.content).to.be.an('array'); pm.expect(body.currentSessionId).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -self-security-sessions.resources/examples
+order: 1000

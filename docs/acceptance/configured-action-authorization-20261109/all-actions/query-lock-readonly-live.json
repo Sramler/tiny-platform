@@ -1,0 +1,188 @@
+{
+  "database": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "capturedAt": "2026-11-09T23:21:43+0800",
+  "baselineCounts": [
+    [
+      "tenant",
+      "5"
+    ],
+    [
+      "rule",
+      "0"
+    ],
+    [
+      "token",
+      "17"
+    ],
+    [
+      "blacklist",
+      "0"
+    ]
+  ],
+  "requests": [
+    {
+      "path": "/platform/audit/authentication?page=0&size=1",
+      "requests": [
+        {
+          "status": 200,
+          "durationMs": 198,
+          "totalElements": "1697"
+        },
+        {
+          "status": 200,
+          "durationMs": 1753,
+          "totalElements": "1697"
+        },
+        {
+          "status": 200,
+          "durationMs": 121,
+          "totalElements": "1697"
+        },
+        {
+          "status": 200,
+          "durationMs": 932,
+          "totalElements": "1697"
+        }
+      ]
+    },
+    {
+      "path": "/platform/audit/authorization?page=0&size=1",
+      "requests": [
+        {
+          "status": 200,
+          "durationMs": 920,
+          "totalElements": "1800442"
+        },
+        {
+          "status": 200,
+          "durationMs": 1016,
+          "totalElements": "1800448"
+        },
+        {
+          "status": 200,
+          "durationMs": 1053,
+          "totalElements": "1800454"
+        },
+        {
+          "status": 200,
+          "durationMs": 946,
+          "totalElements": "1800463"
+        }
+      ]
+    },
+    {
+      "path": "/console/rules?page=0&size=1",
+      "requests": [
+        {
+          "status": 200,
+          "durationMs": 184,
+          "totalElements": "0"
+        },
+        {
+          "status": 200,
+          "durationMs": 1761,
+          "totalElements": "0"
+        },
+        {
+          "status": 200,
+          "durationMs": 112,
+          "totalElements": "0"
+        },
+        {
+          "status": 200,
+          "durationMs": 944,
+          "totalElements": "0"
+        }
+      ]
+    },
+    {
+      "path": "/console/records?page=0&size=1",
+      "requests": [
+        {
+          "status": 200,
+          "durationMs": 186,
+          "totalElements": "17"
+        },
+        {
+          "status": 200,
+          "durationMs": 1767,
+          "totalElements": "17"
+        },
+        {
+          "status": 200,
+          "durationMs": 139,
+          "totalElements": "17"
+        },
+        {
+          "status": 200,
+          "durationMs": 1030,
+          "totalElements": "17"
+        }
+      ]
+    },
+    {
+      "path": "/console/blacklist?page=0&size=1",
+      "requests": [
+        {
+          "status": 200,
+          "durationMs": 183,
+          "totalElements": "0"
+        },
+        {
+          "status": 200,
+          "durationMs": 943,
+          "totalElements": "0"
+        },
+        {
+          "status": 200,
+          "durationMs": 917,
+          "totalElements": "0"
+        },
+        {
+          "status": 200,
+          "durationMs": 958,
+          "totalElements": "0"
+        }
+      ]
+    }
+  ],
+  "lockSampling": {
+    "samples": 112,
+    "errors": []
+  },
+  "observedLocks": [
+    [
+      "tenant",
+      "",
+      "TABLE",
+      "IS",
+      "GRANTED",
+      ""
+    ],
+    [
+      "tenant",
+      "PRIMARY",
+      "RECORD",
+      "S,REC_NOT_GAP",
+      "GRANTED",
+      "1"
+    ],
+    [
+      "tenant",
+      "PRIMARY",
+      "RECORD",
+      "S,REC_NOT_GAP",
+      "GRANTED",
+      "3"
+    ]
+  ],
+  "allGetRequestsReturned200": true,
+  "limitations": [
+    "Sampling is not a proof that no unobserved lock occurred.",
+    "No mutation, revocation or lifecycle transition is performed here.",
+    "Normal authentication and authorization audit records are retained."
+  ]
+}

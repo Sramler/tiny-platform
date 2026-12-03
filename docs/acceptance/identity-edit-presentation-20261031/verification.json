@@ -1,0 +1,16 @@
+{
+  "acceptanceComplete": true,
+  "backendTests": 26,
+  "frontendTests": 58,
+  "baselineUnchanged": true,
+  "accountWriteRequests": 0,
+  "newAccounts": 0,
+  "newGrants": 0,
+  "selfReadonlyFields": 6,
+  "selfSaveButtons": 0,
+  "ordinaryEditableFields": 5,
+  "ordinaryStableCodeReadonly": true,
+  "policyEpoch": "15",
+  "finalDebugPid": 57745,
+  "runtime": "original IDEA dev DEBUG + 5173 + tiny_web"
+}

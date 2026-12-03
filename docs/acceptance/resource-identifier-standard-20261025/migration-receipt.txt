@@ -1,0 +1,17 @@
+id	dateexecuted	exectype	md5sum
+476-unified-resource-identifiers	2026-10-25 14:09:35	EXECUTED	9:920175f90de2fd81a5044876158108fe
+proposal_count
+4
+
+
+published_epoch
+13
+version_domain	tenant_id	scope_type	version_seq
+MENU_CONFIG	NULL	PLATFORM	324
+MENU_CONFIG	3	TENANT	207
+MENU_CONFIG	1	TENANT	706
+MENU_CONFIG	5	TENANT	39
+MENU_CONFIG	6	TENANT	39
+MENU_CONFIG	7	TENANT	39
+
+

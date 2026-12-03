@@ -2,14 +2,23 @@ name: Verify migration smoke (real MySQL)
 
 on:
   push:
+    branches: [sb4]
     paths:
-      - 'tiny-oauth-server/**'
+      - 'tiny-*/**'
+      - '!tiny-platform-ui/**'
+      - '!tiny-ui-contracts/**'
+      - 'scripts/platform/**'
+      - '.github/actions/**'
       - '.github/workflows/verify-migration-smoke-mysql.yml'
       - 'pom.xml'
   pull_request:
     branches: [sb4]
     paths:
-      - 'tiny-oauth-server/**'
+      - 'tiny-*/**'
+      - '!tiny-platform-ui/**'
+      - '!tiny-ui-contracts/**'
+      - 'scripts/platform/**'
+      - '.github/actions/**'
       - '.github/workflows/verify-migration-smoke-mysql.yml'
       - 'pom.xml'
   workflow_dispatch: {}
@@ -113,17 +122,25 @@ jobs:
           fork-path: camunda-bpm-platform-fork
           maven-repo-local: ${{ env.MAVEN_REPO_LOCAL }}
 
+      - name: Prepare disposable Boot JWT key pair on the fallback path
+        if: env.CAMUNDA_FORK_LOCAL_INSTALL_ENABLED == 'true'
+        run: bash scripts/platform/bootstrap/prepare-local-jwt-keys.sh
+
       - name: Install MySQL client
         run: sudo apt-get update && sudo apt-get install -y default-mysql-client
 
       - name: Build backend (skip tests)
-        run: mvn -q -DskipTests package -pl tiny-oauth-server -am
+        run: mvn -q -DskipTests package -pl tiny-platform-boot -am
 
       - name: Start backend (Liquibase smoke) and wait ready
         shell: bash
         run: |
           set -euo pipefail
-          SPRING_PROFILES_ACTIVE=ci mvn -pl tiny-oauth-server spring-boot:run > /tmp/migration-smoke-backend.log 2>&1 &
+          export TINY_EXPORT_NATIVE_STAGING_DIRECTORY="$RUNNER_TEMP/tiny-export/staging"
+          export TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY="$RUNNER_TEMP/tiny-export/scratch"
+          export TINY_SCHEDULING_WORKLOAD_PRINCIPAL=scheduling-worker
+          install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
+          SPRING_PROFILES_ACTIVE=ci java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar > /tmp/migration-smoke-backend.log 2>&1 &
           APP_PID=$!
           trap "kill $APP_PID 2>/dev/null || true" EXIT
 
@@ -146,7 +163,7 @@ jobs:
 
       - name: Verify scheduling migration artifacts
         shell: bash
-        run: bash ./tiny-oauth-server/scripts/verify-scheduling-migration-smoke.sh
+        run: bash ./scripts/platform/verify-scheduling-migration-smoke.sh
 
       - name: "Verify auth migration: user_role_legacy dropped"
         shell: bash

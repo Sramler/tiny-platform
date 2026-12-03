@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest" time="3.945" tests="6" errors="0" skipped="0" failures="0">
+  <testcase name="resultQueriesReuseOnlyTheirExistingActionAndPreserveEveryOldExpression" classname="com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest" time="0.87" />
+  <testcase name="autocommitIsRejectedWithoutOwningTheCallersCommitOrRollback" classname="com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest" time="0.856" />
+  <testcase name="allScopesAndOwnerRequirementsAreValidatedBeforeAnyMutation" classname="com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest" time="1.482" />
+  <testcase name="lateDriftOrWriteFailureNeverPublishesCompletionEvidence" classname="com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest" time="0.608" />
+  <testcase name="masterAndTestFixturesRegisterTheExactTwoRoutesAndFourExistingActions" classname="com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest" time="0.046" />
+  <testcase name="negativeOrCrossScopeRequirementsCannotBeTreatedAsTheSameAction" classname="com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest" time="0.048" />
+</testsuite>

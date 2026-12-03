@@ -1,0 +1,27 @@
+$kind: http-example
+id: 58c7031a-e8a7-5301-a43c-c06f599a716b
+request:
+  url: "{{baseUrl}}/sys/numbering/governance/template-diff"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "tenantId": "42",
+        "templateRules": 1,
+        "tenantRules": 1,
+        "missing": 0,
+        "changed": 0,
+        "extra": 0,
+        "conflicts": 0,
+        "entries": []
+      }
+order: 1000

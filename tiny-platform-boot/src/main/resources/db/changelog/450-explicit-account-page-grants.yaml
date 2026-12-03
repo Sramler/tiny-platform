@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 450-explicit-account-page-grants-receipt
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              CREATE TABLE account_page_grant_backfill_receipt (
+                role_id BIGINT NOT NULL,
+                menu_id BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                PRIMARY KEY(role_id,menu_id)
+              );
+  - changeSet:
+      id: 450-explicit-account-page-grants
+      author: tiny-platform
+      comment: User-approved one-time explicit account page selections for existing roles. No business permission or policy changes; future revocations remain effective.
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO menu(component,hidden,icon,keep_alive,name,parent_id,path,show_icon,sort,title,tenant_id,resource_level,type,enabled)
+              SELECT seed.component,0,seed.icon,0,seed.name,NULL,seed.path,1,seed.sort,seed.title,r.tenant_id,r.role_level,seed.type,1
+              FROM (SELECT DISTINCT tenant_id,role_level FROM role WHERE role_level IN ('PLATFORM','TENANT')) r
+              CROSS JOIN (
+                SELECT '/views/HomeView.vue' component,'HomeOutlined' icon,'dashboard' name,'/' path,1 sort,'工作台' title,1 type
+                UNION ALL SELECT '', 'UserOutlined','profile','/profile',3,'个人页',0
+              ) seed
+              WHERE NOT EXISTS(SELECT 1 FROM menu m WHERE m.tenant_id <=> r.tenant_id AND BINARY m.resource_level=BINARY r.role_level AND BINARY m.path=BINARY seed.path);
+              INSERT INTO menu(component,hidden,icon,keep_alive,name,parent_id,path,show_icon,sort,title,tenant_id,resource_level,type,enabled)
+              SELECT seed.component,0,'',0,seed.name,p.id,seed.path,0,seed.sort,seed.title,p.tenant_id,p.resource_level,1,1
+              FROM menu p CROSS JOIN (
+                SELECT '/views/Profile.vue' component,'profile-center' name,'/profile/center' path,1 sort,'个人中心' title
+                UNION ALL SELECT '/views/Setting.vue','profile-setting','/profile/setting',2,'个人设置'
+              ) seed
+              WHERE p.path='/profile' AND p.type=0 AND p.enabled=1 AND p.parent_id IS NULL
+                AND EXISTS(SELECT 1 FROM role r WHERE r.tenant_id <=> p.tenant_id AND BINARY r.role_level=BINARY p.resource_level)
+                AND NOT EXISTS(SELECT 1 FROM menu m WHERE m.tenant_id <=> p.tenant_id AND BINARY m.resource_level=BINARY p.resource_level AND BINARY m.path=BINARY seed.path);
+              INSERT INTO account_page_grant_backfill_receipt(role_id,menu_id,created_at)
+              SELECT r.id,m.id,NOW(6) FROM role r JOIN menu m ON m.tenant_id <=> r.tenant_id AND BINARY m.resource_level=BINARY r.role_level
+              WHERE m.enabled=1 AND (
+                (m.path='/' AND m.type=1 AND m.parent_id IS NULL)
+                OR (m.path='/profile' AND m.type=0 AND m.parent_id IS NULL)
+                OR (m.path IN ('/profile/center','/profile/setting') AND m.type=1 AND EXISTS(
+                  SELECT 1 FROM menu p WHERE p.id=m.parent_id AND p.path='/profile' AND p.type=0 AND p.enabled=1 AND p.parent_id IS NULL AND p.tenant_id <=> m.tenant_id AND BINARY p.resource_level=BINARY m.resource_level)))
+                AND NOT EXISTS(SELECT 1 FROM role_navigation_grant g WHERE g.role_id=r.id AND g.carrier_type='MENU' AND g.carrier_id=m.id);
+              INSERT INTO role_navigation_grant(role_id,carrier_type,carrier_id,created_at,created_by)
+              SELECT role_id,'MENU',menu_id,created_at,NULL FROM account_page_grant_backfill_receipt;
+              INSERT INTO role_navigation_revision(role_id,revision)
+              SELECT DISTINCT role_id,1 FROM account_page_grant_backfill_receipt
+              ON DUPLICATE KEY UPDATE revision=revision+1;
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT DISTINCT 'MENU_CONFIG',r.tenant_id,r.role_level,r.tenant_id,UUID(),1,'explicit-account-page-grants',NOW(),NOW()
+              FROM (SELECT DISTINCT r.tenant_id,r.role_level FROM role r JOIN account_page_grant_backfill_receipt b ON b.role_id=r.id) r
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='explicit-account-page-grants',updated_at=NOW();

@@ -1,0 +1,25 @@
+$kind: http-example
+id: dbb65817-f371-5b3a-8925-48f80eb26206
+request:
+  url: "{{baseUrl}}/login?redirect=%2F"
+  method: GET
+  headers:
+    Accept: text/html
+  queryParams:
+    - key: redirect
+      value: "%2F"
+    - key: error
+      value: "true"
+      disabled: true
+    - key: message
+      value: "{{loginPageMessage}}"
+      disabled: true
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: http://localhost:5173/login?redirect=%2F
+  body:
+    type: text
+    content: ""
+order: 1000

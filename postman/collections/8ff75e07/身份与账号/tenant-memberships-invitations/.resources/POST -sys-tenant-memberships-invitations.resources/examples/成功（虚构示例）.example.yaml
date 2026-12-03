@@ -1,0 +1,30 @@
+$kind: http-example
+id: d4c6189a-6741-5cc8-82cc-aba9430e3f89
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/invitations"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "42",
+        "expiresAt": "2026-12-03T08:00:00Z"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "invitationId": "00000000-0000-4000-8000-000000000071",
+        "tenantId": "3",
+        "userId": "42",
+        "expiresAt": "2026-12-03T08:00:00Z"
+      }
+order: 1000

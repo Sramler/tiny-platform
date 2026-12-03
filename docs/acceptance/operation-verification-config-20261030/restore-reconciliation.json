@@ -1,0 +1,23 @@
+{
+  "restoredConfigurationValues": true,
+  "comparedFields": [
+    "scope_owner_id",
+    "action",
+    "verification_required",
+    "accepted_methods",
+    "max_age_seconds"
+  ],
+  "rowCount": 4,
+  "changedRevisions": [
+    {
+      "action": "access:api-endpoint:requirements:change",
+      "before": "4",
+      "after": "8"
+    }
+  ],
+  "policyEpochBefore": 14,
+  "policyEpochAfter": 14,
+  "accountOrBusinessPermissionWrites": false,
+  "temporaryAction": "access:api-endpoint:requirements:change",
+  "runtime": "IDEA dev DEBUG PID 18604; npm run dev 5173; tiny_web 3306"
+}

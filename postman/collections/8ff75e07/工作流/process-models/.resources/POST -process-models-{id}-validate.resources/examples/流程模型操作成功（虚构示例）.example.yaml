@@ -1,0 +1,26 @@
+$kind: http-example
+id: fcef2661-5a07-5a80-9b51-a8ca9d1fd786
+request:
+  url: "{{baseUrl}}/process/models/:id/validate"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "51"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "51",
+        "valid": true,
+        "message": "校验通过",
+        "warnings": [],
+        "validationStatus": "PASSED"
+      }
+order: 1000

@@ -11,4 +11,4 @@
 使用方式：
 - 直接复制一个最接近的模板
 - 替换“变更点 / 风险点 / 身份来源 / seed/reset / 断言”
-- 再交给 Cursor / Continue / Copilot / Codex 执行
+- 再交给 Codex 执行

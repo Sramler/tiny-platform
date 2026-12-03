@@ -1,0 +1,7 @@
+table_name	residual
+role	0
+navigation	0
+revision	0
+permission	0
+assignment	0
+

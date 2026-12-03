@@ -1,0 +1,24 @@
+$kind: http-example
+id: 274f1639-94b9-5898-8be2-13f8eb43604d
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/batch/delete"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ids": [
+          71
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

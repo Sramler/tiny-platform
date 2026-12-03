@@ -1,0 +1,31 @@
+$kind: http-example
+id: 1c94b539-d67e-5603-b31e-ac731750e201
+request:
+  url: "{{baseUrl}}/auth/login"
+  method: POST
+  body:
+    type: urlencoded
+    content:
+      - key: username
+        value: "{{username}}"
+        description: 必填，账号名
+      - key: password
+        value: "{{password}}"
+        description: 必填，账号密码，仅保存在私有变量
+      - key: tenantCode
+        value: "{{tenantCode}}"
+        disabled: true
+        description: 租户登录时显式启用；省略表示尝试平台登录，后端仍校验资格。
+      - key: redirect
+        value: /
+        disabled: true
+        description: 可选，站内相对路径
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: /
+  body:
+    type: text
+    content: ""
+order: 1000

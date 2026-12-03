@@ -1,0 +1,15 @@
+$kind: http-request
+id: 4cff13f0-5d10-5541-877d-ecef7ca1e6b4
+name: GET /actuator/info
+description: |-
+  查看当前实例公开的应用信息。
+
+  无请求体。主应用 dev 实例的匿名请求返回 401 和 Bearer 认证挑战。使用环境认可的管理端点访问凭据后再检查实际响应。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/actuator/info"
+method: GET
+auth:
+  type: noauth
+examples: ./.resources/GET -actuator-info.resources/examples
+order: 1000

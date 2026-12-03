@@ -1,0 +1,28 @@
+$kind: http-example
+id: 631b34d0-4748-55ea-9d56-a6d93aa8dea7
+request:
+  url: "{{baseUrl}}/sys/menus/:id/usage-references"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "revision": "9",
+        "references": [],
+        "targets": [],
+        "endpoints": [],
+        "candidates": [],
+        "incoming": [],
+        "sources": []
+      }
+order: 1000

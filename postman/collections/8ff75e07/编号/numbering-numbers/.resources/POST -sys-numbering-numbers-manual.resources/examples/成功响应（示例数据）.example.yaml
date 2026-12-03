@@ -1,0 +1,37 @@
+$kind: http-example
+id: 831f4f39-8ca1-5e74-a582-15b063ed3ac3
+request:
+  url: "{{baseUrl}}/sys/numbering/numbers/manual"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ruleCode": "invoice",
+        "requestId": "demo-manual-42",
+        "businessType": "invoice",
+        "businessId": "invoice-42",
+        "number": "INV-MANUAL-42",
+        "reason": "演示手工登记"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "allocationId": 42,
+        "value": "INV-MANUAL-42",
+        "sequence": 0,
+        "periodKey": "MANUAL",
+        "partitionKey": "",
+        "ruleVersion": 1
+      }
+order: 1000

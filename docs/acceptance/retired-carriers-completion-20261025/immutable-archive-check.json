@@ -1,0 +1,12 @@
+[
+  {
+    "operation": "UPDATE",
+    "rejected": true,
+    "sqlState": "45000"
+  },
+  {
+    "operation": "DELETE",
+    "rejected": true,
+    "sqlState": "45000"
+  }
+]

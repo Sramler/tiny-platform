@@ -1,0 +1,53 @@
+Field	Type	Null	Key	Default	Extra
+id	bigint unsigned	NO	PRI	NULL	auto_increment
+trace_id	varchar(32)	NO	MUL	NULL	
+span_id	varchar(32)	YES		NULL	
+request_id	varchar(32)	NO	UNI	NULL	
+client_request_id	varchar(32)	YES		NULL	
+trace_source	varchar(64)	YES	MUL	NULL	
+service_name	varchar(64)	NO	MUL	NULL	
+env	varchar(32)	NO		NULL	
+module	varchar(64)	YES		NULL	
+user_id	varchar(128)	YES	MUL	NULL	
+tenant_id	bigint unsigned	YES	MUL	NULL	
+issuer	varchar(255)	YES	MUL	NULL	
+client_ip	varchar(45)	YES		NULL	
+host	varchar(128)	YES		NULL	
+user_agent	varchar(512)	YES		NULL	
+http_version	varchar(16)	YES		NULL	
+method	varchar(10)	NO		NULL	
+path_template	varchar(256)	NO	MUL	NULL	
+raw_path	varchar(1024)	YES		NULL	
+query_string	varchar(1024)	YES		NULL	
+request_size	bigint	YES		NULL	
+response_size	bigint	YES		NULL	
+status	int	YES	MUL	NULL	
+success	tinyint(1)	NO		1	
+duration_ms	int	YES		NULL	
+error	varchar(512)	YES		NULL	
+request_body	mediumtext	YES		NULL	
+response_body	mediumtext	YES		NULL	
+request_at	timestamp	NO	MUL	NULL	
+created_at	timestamp	NO	MUL	CURRENT_TIMESTAMP	DEFAULT_GENERATED
+remaining_authority
+102
+id	name	action_key	enabled	display_grants	apis
+64	dict-type-create-authority	dict-type-create-authority	0	1	0
+66	dict-type-delete-authority	dict-type-delete-authority	0	1	0
+68	dict-item-create-authority	dict-item-create-authority	0	1	0
+70	dict-item-delete-authority	dict-item-delete-authority	0	1	0
+330	dict-type-create-authority	dict-type-create-authority	1	0	2
+332	dict-type-delete-authority	dict-type-delete-authority	1	0	2
+334	dict-item-create-authority	dict-item-create-authority	1	0	2
+336	dict-item-delete-authority	dict-item-delete-authority	1	0	2
+678	tenant-edit-authority	tenant-edit-authority	1	2	3
+680	tenant-delete-authority	tenant-delete-authority	1	2	3
+681	tenant-freeze-authority	tenant-freeze-authority	1	2	2
+682	tenant-unfreeze-authority	tenant-unfreeze-authority	1	2	2
+683	tenant-decommission-authority	tenant-decommission-authority	1	2	2
+5818	dict-item-create-authority.lineage462	dict-item-create-authority	1	0	2
+5819	dict-item-delete-authority.lineage462	dict-item-delete-authority	1	0	2
+5820	dict-type-create-authority.lineage462	dict-type-create-authority	1	0	2
+5821	dict-type-delete-authority.lineage462	dict-type-delete-authority	1	0	2
+
+

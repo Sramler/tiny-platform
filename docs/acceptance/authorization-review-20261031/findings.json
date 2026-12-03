@@ -1,0 +1,126 @@
+[
+  {
+    "id": "A1",
+    "priority": "P1",
+    "status": "PEP临时复现＋调用链确认",
+    "title": "局部认证事实提供器覆盖通用二次验证入口",
+    "scenario": "给头像等交互业务动作配置PASSWORD/TOTP后，局部提供器覆盖已接入配置的全局提供器，最终PEP仍可执行回调。当前相关配置未启用，不能据此宣称已发生实际账号越权。",
+    "cause": "NativeOriginalAuthenticationRiskProvider默认Gate直接返回；NativeAvatarAuthority、NativeDemoUsageAuthority自行new并重新bind，未注入统一Gate。导出/委派的另外两处同类构造需要按后台执行契约单独复核。",
+    "fix": "交互适配器复用已配置的统一Gate或提供器，构造时明确依赖；委派路径验证原始委托中与资源配置绑定的证明，避免套用HTTP会话。",
+    "acceptance": "从真实头像/演示操作入口启用PASSWORD与TOTP，缺证明必须428且业务零写入；有效证明允许；错误方式、配置修订或过期拒绝；关闭后不追加校验；后台执行分别验证委托期限。",
+    "evidence": [
+      {
+        "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/pbac/NativeOriginalAuthenticationRiskProvider.java",
+        "line": 13
+      },
+      {
+        "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/pbac/TrustedRiskPbacConfiguration.java",
+        "line": 12
+      },
+      {
+        "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeAvatarAuthority.java",
+        "line": 33
+      },
+      {
+        "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeAvatarAuthority.java",
+        "line": 76
+      }
+    ]
+  },
+  {
+    "id": "A2",
+    "priority": "P2",
+    "status": "代码路径确认",
+    "title": "演示数据增删改仍先强制近期TOTP",
+    "scenario": "资源安全配置关闭，或配置为PASSWORD，演示数据创建/修改/删除及确认流程仍先调用固定TOTP检查，密码会话会继续被阻断。",
+    "cause": "JdbcNativeDemoUsageRows、JdbcNativeDemoConfirmation直接调用requireRecentTotp；期限来自全局sensitiveTotp。它与因子绑定/解绑的凭据协议不同。",
+    "fix": "交互增删改接统一资源配置；异步生成保留原始凭据、固定输入、有限委托和世代校验，按其真实安全要求单独接入。",
+    "acceptance": "演示增删改关闭配置可操作；PASSWORD与TOTP分别按配置执行；重试/确认不刷新认证时间；生成任务越过原委托期限和撤权后拒绝。",
+    "evidence": [
+      {
+        "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoUsageRows.java",
+        "line": 53
+      },
+      {
+        "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoConfirmation.java",
+        "line": 15
+      },
+      {
+        "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthority.java",
+        "line": 96
+      }
+    ]
+  },
+  {
+    "id": "A3",
+    "priority": "P2",
+    "status": "代码路径确认",
+    "title": "租户来源与资源集合仍锁整个作用域",
+    "scenario": "同租户不同用户的操作会共同触碰全部角色、分配和来源；资源列表/菜单读取在分页前锁全集，载体超一万条可直接拒绝。",
+    "cause": "平台来源与单条API详情已收敛，但JdbcTenantRoleGrantFence仍按tenant锁全部来源；CarrierRows及MenuQueries的集合锁和容量门禁仍在。",
+    "fix": "按主体/动作的继承闭包收敛来源锁；查询与唯一性/树结构/反向引用分别设计锁范围及索引，保留幻读和并发撤权保护。",
+    "acceptance": "无关用户/对象并发不互相形成整域等待；空范围及新增继承边有保护；超过一万条无关载体不阻断局部请求；撤权提交后新操作拒绝。",
+    "evidence": [
+      {
+        "path": "tiny-identity-access-jpa/src/main/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcTenantRoleGrantFence.java",
+        "line": 74
+      },
+      {
+        "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierRows.java",
+        "line": 31
+      },
+      {
+        "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/MenuQueries.java",
+        "line": 82
+      }
+    ]
+  },
+  {
+    "id": "A4",
+    "priority": "P2",
+    "status": "界面代码确认；本轮不提交保护账号",
+    "title": "账号编辑态未体现本人及内置对象保护",
+    "scenario": "当前管理员本人/内置账号可出现修改账号入口；GlobalIdentityEditor的启用等开关与保存按钮只按页面展示授权判断，最终对象策略拒绝时才告知用户。",
+    "cause": "canUpdate只判断读取、未删除和identity-edit入口；它不代表该目标对象能编辑。删除按钮已有本人/内置限制，编辑未形成一致体验。",
+    "fix": "详情响应提供服务端对象级allowedActions或等价受控能力投影，表单据此进入只读；最终保存仍重新鉴权。",
+    "acceptance": "普通可管理账号可编辑；本人/内置受保护字段只读并说明原因；对象/授权变更后迟到数据不恢复编辑态；无权限提交403且无写入。",
+    "evidence": [
+      {
+        "path": "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/GlobalIdentityEditor.vue",
+        "line": 8
+      },
+      {
+        "path": "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/GlobalIdentityEditor.vue",
+        "line": 36
+      },
+      {
+        "path": "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "line": 165
+      }
+    ]
+  },
+  {
+    "id": "A5",
+    "priority": "P2",
+    "status": "表达式复现；依赖具体授予策略",
+    "title": "proposedUnrestricted不能证明授予范围受限",
+    "scenario": "如果治理策略仅用proposedUnrestricted=false限制不能授全部范围，Same(SUBJECT.id,SUBJECT.id)在空事实下为UNKNOWN，被归为false；真实已认证主体下却恒真且不限制任何资源。未测试真实环境提权写入。",
+    "cause": "当前标志用condition.evaluate(empty)==TRUE计算；空事实可求值与是否具有有效主体/资源边界不是同一语义。角色/权限授予PDP仍独立存在，本项不是使用权自动变授予权。",
+    "fix": "将未知范围与确有边界区分，对独立授予权定义的允许范围做保守蕴含验证；不能拿操作人的业务使用权代替授予权，也不能把UNKNOWN当成已受限。",
+    "acceptance": "受限授予者不能用自反相等、恒真变体或等价OR绕过范围限制；已证明是允许子集的谓词可授；未知表达式拒绝或明确确认；不扩大现有管理员业务权限。",
+    "evidence": [
+      {
+        "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java",
+        "line": 263
+      },
+      {
+        "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcWorkflowAccessSnapshots.java",
+        "line": 64
+      },
+      {
+        "path": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/GrantConditionContainment.java",
+        "line": 11
+      }
+    ]
+  }
+]

@@ -1,0 +1,312 @@
+{
+  "readOnly": true,
+  "mutationsPerformed": false,
+  "targets": {
+    "11": {
+      "status": 200,
+      "definition": {
+        "id": "11",
+        "kind": "API_ENDPOINT",
+        "name": "permission-management-list-get",
+        "title": "查询权限主数据列表",
+        "uri": "/sys/permissions",
+        "method": "GET",
+        "enabled": true,
+        "httpResource": {
+          "status": "REGISTERED",
+          "bindingId": "PermissionRead",
+          "scope": "PLATFORM_OR_TENANT",
+          "tenantExecutionPoint": "permission.list",
+          "platformExecutionPoint": "permission.list",
+          "resourceExpression": "scope",
+          "credentialAdmission": "SCOPE_ONLY",
+          "attributesAvailable": true,
+          "variants": [
+            {
+              "bindingId": "PermissionRead",
+              "method": "GET",
+              "template": "/sys/permissions",
+              "scope": "PLATFORM_OR_TENANT",
+              "tenantExecutionPoint": "permission.list",
+              "platformExecutionPoint": "permission.list",
+              "resourceExpression": "scope",
+              "credentialAdmission": "SCOPE_ONLY",
+              "tenantOperation": {
+                "status": "REGISTERED",
+                "executionPoint": "permission.list",
+                "action": "access:permission:read",
+                "resourceType": "permission",
+                "attributes": [
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedAuthenticationState",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedCredentialRealm",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedOriginalVerificationEpochSecond",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedTotpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "moduleCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionEnabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionName",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "SUBJECT",
+                    "name": "id",
+                    "type": "TEXT"
+                  }
+                ],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              },
+              "platformOperation": {
+                "status": "REGISTERED",
+                "executionPoint": "permission.list",
+                "action": "access:permission:read",
+                "resourceType": "permission",
+                "attributes": [
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedAuthenticationState",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedCredentialRealm",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedOriginalVerificationEpochSecond",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedTotpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "moduleCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionEnabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionName",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "SUBJECT",
+                    "name": "id",
+                    "type": "TEXT"
+                  }
+                ],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              },
+              "executionCommands": []
+            }
+          ]
+        }
+      }
+    },
+    "13": {
+      "status": 200,
+      "definition": {
+        "id": "13",
+        "kind": "API_ENDPOINT",
+        "name": "permission-management-detail-get",
+        "title": "读取权限主数据详情",
+        "uri": "/sys/permissions/{id}",
+        "method": "GET",
+        "enabled": true,
+        "httpResource": {
+          "status": "REGISTERED",
+          "bindingId": "PermissionRead",
+          "scope": "PLATFORM_OR_TENANT",
+          "tenantExecutionPoint": "permission.detail",
+          "platformExecutionPoint": "permission.detail",
+          "resourceExpression": "{id1}",
+          "credentialAdmission": "SCOPE_ONLY",
+          "attributesAvailable": true,
+          "variants": [
+            {
+              "bindingId": "PermissionRead",
+              "method": "GET",
+              "template": "/sys/permissions/{id1}",
+              "scope": "PLATFORM_OR_TENANT",
+              "tenantExecutionPoint": "permission.detail",
+              "platformExecutionPoint": "permission.detail",
+              "resourceExpression": "{id1}",
+              "credentialAdmission": "SCOPE_ONLY",
+              "tenantOperation": {
+                "status": "REGISTERED",
+                "executionPoint": "permission.detail",
+                "action": "access:permission:read",
+                "resourceType": "permission",
+                "attributes": [
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedAuthenticationState",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedCredentialRealm",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedOriginalVerificationEpochSecond",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedTotpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "moduleCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionEnabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionName",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "SUBJECT",
+                    "name": "id",
+                    "type": "TEXT"
+                  }
+                ],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              },
+              "platformOperation": {
+                "status": "REGISTERED",
+                "executionPoint": "permission.detail",
+                "action": "access:permission:read",
+                "resourceType": "permission",
+                "attributes": [
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedAuthenticationState",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedCredentialRealm",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedOriginalVerificationEpochSecond",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedTotpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "moduleCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionEnabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "permissionName",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "SUBJECT",
+                    "name": "id",
+                    "type": "TEXT"
+                  }
+                ],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              },
+              "executionCommands": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}

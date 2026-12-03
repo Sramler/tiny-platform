@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 316-pbac-managed-role-read
+      author: codex
+      comment: Policy-filtered role projections; no legacy role grant is copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'access:role:read','读取角色档案','access','read','BUTTON',
+                'PBAC policy-filtered managed role access',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id
+                AND p.permission_code='access:role:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),
+                x.name,'读取角色档案',x.uri,'GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p CROSS JOIN (
+                SELECT 'managed-role-list' name,'/sys/roles' uri
+                UNION ALL SELECT 'managed-role-options','/sys/roles/all'
+                UNION ALL SELECT 'managed-role-detail','/sys/roles/{id}') x
+              WHERE p.permission_code='access:role:read'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND e.uri=x.uri AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:role:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri IN ('/sys/roles','/sys/roles/all','/sys/roles/{id}') AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri IN ('/sys/roles','/sys/roles/all','/sys/roles/{id}') AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='access:role:read'
+              WHERE e.uri IN ('/sys/roles','/sys/roles/all','/sys/roles/{id}') AND e.method='GET';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='PBAC cutover rollback requires the matching backup and application artifact; legacy authorization must not be restored implicitly'

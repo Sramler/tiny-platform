@@ -1,0 +1,64 @@
+databaseChangeLog:
+  - changeSet:
+      id: 459-unified-account-soft-delete
+      author: tiny-platform
+      comment: Unified account tombstone and independent delete carrier; no policy or role grants.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: "SELECT COUNT(*) FROM ui_action WHERE tenant_id IS NULL AND BINARY resource_level=BINARY 'PLATFORM' AND page_path='/platform/users' AND action_key='list' AND presentation_kind='TAB' AND enabled=1"
+      changes:
+        - addColumn:
+            tableName: user
+            columns:
+              - column:
+                  name: deleted_at
+                  type: datetime(6)
+                  remarks: Permanent unified account tombstone; username and history retained.
+        - sql:
+            dbms: mysql
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER user_soft_delete_guard BEFORE UPDATE ON `user` FOR EACH ROW
+              BEGIN
+                IF OLD.deleted_at IS NOT NULL AND (NOT (NEW.deleted_at <=> OLD.deleted_at) OR NOT (NEW.enabled <=> 0) OR NOT (NEW.account_non_expired <=> 0) OR NOT (NEW.account_non_locked <=> 0) OR NOT (NEW.credentials_non_expired <=> 0) OR NOT (NEW.username <=> OLD.username) OR NOT (NEW.user_code <=> OLD.user_code)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Deleted unified account cannot be restored or renamed';
+                END IF;
+                IF NEW.deleted_at IS NOT NULL AND (OLD.builtin=1 OR NOT (NEW.enabled <=> 0) OR NOT (NEW.account_non_expired <=> 0) OR NOT (NEW.account_non_locked <=> 0) OR NOT (NEW.credentials_non_expired <=> 0)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Account deletion requires non-builtin disabled identity';
+                END IF;
+              END
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:identity:delete','软删除统一账号','native-identity','identity-delete','BUTTON','Independent platform account credential administration',TRUE,FALSE,NULL,NOW(),NOW()
+              WHERE NOT EXISTS(SELECT 1 FROM permission WHERE tenant_id IS NULL AND permission_code='platform:identity:delete');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','platform.identity.delete','软删除统一账号','/platform/identities/{userId}/deletion','POST',p.permission_code,p.id,TRUE,NOW(),NOW()
+              FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:identity:delete'
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint WHERE tenant_id IS NULL AND uri='/platform/identities/{userId}/deletion' AND method='POST');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,a.id,0,0,p.id,FALSE,NOW(),NOW() FROM api_endpoint a JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:identity:delete'
+              WHERE a.tenant_id IS NULL AND a.uri='/platform/identities/{userId}/deletion' AND a.method='POST'
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement q WHERE q.api_endpoint_id=a.id AND q.permission_id=p.id);
+              INSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,parent_ui_action_id,sort,enabled,presentation_kind,dependency_declared)
+              SELECT NULL,'PLATFORM','platform.identity.delete','删除统一账号','identity-delete','/platform/users',a.parent_menu_id,a.id,100,TRUE,'UI_ACTION',TRUE
+              FROM ui_action a WHERE a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND a.page_path='/platform/users' AND a.action_key='list' AND a.presentation_kind='TAB' AND a.enabled=1
+              AND NOT EXISTS(SELECT 1 FROM ui_action u WHERE u.tenant_id IS NULL AND u.page_path='/platform/users' AND u.action_key='identity-delete');
+              INSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,u.id,0,IF(p.permission_code='platform:identity:read',0,1),p.id,FALSE,NOW(),NOW() FROM ui_action u JOIN permission p ON p.tenant_id IS NULL AND p.permission_code IN ('platform:identity:read','platform:identity:delete')
+              WHERE u.tenant_id IS NULL AND u.page_path='/platform/users' AND u.action_key='identity-delete'
+              AND NOT EXISTS(SELECT 1 FROM ui_action_permission_requirement q WHERE q.ui_action_id=u.id AND q.permission_id=p.id);
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)
+              SELECT u.id,a.id FROM ui_action u JOIN api_endpoint a ON a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND ((a.uri='/platform/identities/{userId}' AND a.method='GET') OR (a.uri='/platform/identities/{userId}/deletion' AND a.method='POST'))
+              WHERE u.tenant_id IS NULL AND u.page_path='/platform/users' AND u.action_key='identity-delete'
+              AND NOT EXISTS(SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=CAST(version_seq AS CHAR),reason='platform-identity-delete-resource',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND tenant_id IS NULL AND scope_type='PLATFORM';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Review account tombstones, delete grants and audit before rollback'

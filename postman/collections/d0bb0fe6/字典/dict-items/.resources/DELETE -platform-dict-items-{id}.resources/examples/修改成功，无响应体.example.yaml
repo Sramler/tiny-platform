@@ -1,0 +1,16 @@
+$kind: http-example
+id: b22af792-982b-5293-a3fe-fe2da3626a70
+request:
+  url: "{{baseUrl}}/platform/dict/items/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

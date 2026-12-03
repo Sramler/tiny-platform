@@ -1,0 +1,303 @@
+{
+  "capturedAt": "2026-11-09T16:14:02.032723+08:00",
+  "readOnly": true,
+  "query": "workflow-content-readback.sql",
+  "rows": [
+    {
+      "at": "2026-11-09 16:14:02.023397",
+      "kind": "capture",
+      "models": 9,
+      "database": "tiny_web",
+      "maxHttpId": 332451,
+      "maxAuditId": 1782963,
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+      "testModels": 0,
+      "deployments": 10,
+      "policyEpoch": 17,
+      "testDefinitions": 0
+    },
+    {
+      "kind": "source",
+      "actor": 1481,
+      "cycle": 0,
+      "depth": 0,
+      "action": "workflow:content:normalize",
+      "endsAt": null,
+      "roleId": 1040,
+      "scopeId": "platform",
+      "startsAt": "2026-10-14 22:35:04",
+      "bindingId": 51505,
+      "condition": "{\"kind\":\"any\",\"conditions\":[{\"kind\":\"constant\",\"value\":true},{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"constant\",\"value\":true}]}]}",
+      "scopeKind": "PLATFORM",
+      "assignmentId": 4212,
+      "resourceType": "workflow-content",
+      "receiptMatches": true,
+      "sourceReceiptId": "migration:source-authorization:13:51505",
+      "conditionDigestValid": true,
+      "bindingGenerationValid": true,
+      "conditionRevisionValid": true,
+      "authorizationDigestValid": true,
+      "conditionGenerationValid": true
+    },
+    {
+      "kind": "source",
+      "actor": 1481,
+      "cycle": 0,
+      "depth": 0,
+      "action": "workflow:content:validate",
+      "endsAt": null,
+      "roleId": 1040,
+      "scopeId": "platform",
+      "startsAt": "2026-10-14 22:35:04",
+      "bindingId": 51506,
+      "condition": "{\"kind\":\"any\",\"conditions\":[{\"kind\":\"constant\",\"value\":true},{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"constant\",\"value\":true}]}]}",
+      "scopeKind": "PLATFORM",
+      "assignmentId": 4212,
+      "resourceType": "workflow-content",
+      "receiptMatches": true,
+      "sourceReceiptId": "migration:source-authorization:13:51506",
+      "conditionDigestValid": true,
+      "bindingGenerationValid": true,
+      "conditionRevisionValid": true,
+      "authorizationDigestValid": true,
+      "conditionGenerationValid": true
+    },
+    {
+      "at": "2026-11-09 16:13:09",
+      "id": 1782891,
+      "kind": "authorizationEvent",
+      "action": "workflow:content:validate",
+      "detail": {
+        "grantIds": [
+          "assignment:4212:role:1040:permission:20294"
+        ],
+        "policyIds": [
+          "human-finite-source-302",
+          "migration:source-authorization:13:51506"
+        ],
+        "subjectId": "1481",
+        "policyEpoch": "17",
+        "contentSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216"
+      },
+      "module": "workflow-content",
+      "reason": "COMPLETE_AUTHORIZATION",
+      "result": "ALLOW",
+      "actorId": 1481,
+      "scopeId": null,
+      "eventType": "PBAC_DECISION",
+      "scopeType": "PLATFORM"
+    },
+    {
+      "at": "2026-11-09 16:13:10",
+      "id": 1782892,
+      "kind": "authorizationEvent",
+      "action": "workflow:content:normalize",
+      "detail": {
+        "grantIds": [
+          "assignment:4212:role:1040:permission:20301"
+        ],
+        "policyIds": [
+          "human-finite-source-301",
+          "migration:source-authorization:13:51505"
+        ],
+        "subjectId": "1481",
+        "policyEpoch": "17",
+        "contentSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216"
+      },
+      "module": "workflow-content",
+      "reason": "COMPLETE_AUTHORIZATION",
+      "result": "ALLOW",
+      "actorId": 1481,
+      "scopeId": null,
+      "eventType": "PBAC_DECISION",
+      "scopeType": "PLATFORM"
+    },
+    {
+      "at": "2026-11-09 16:13:38",
+      "id": 1782895,
+      "kind": "authorizationEvent",
+      "action": "workflow:content:validate",
+      "detail": {
+        "actor": "3289",
+        "scope": {
+          "id": "platform",
+          "kind": "PLATFORM"
+        },
+        "action": "workflow:content:validate",
+        "occurredAt": "2026-11-09T08:13:38.157841Z",
+        "policyEpoch": "17",
+        "sourceReason": "No current platform authority source",
+        "objectDecisionStarted": false
+      },
+      "module": "workflow-content",
+      "reason": "SOURCE_PRECONDITION_REJECTED",
+      "result": "NOT_APPLICABLE",
+      "actorId": 3289,
+      "scopeId": null,
+      "eventType": "PBAC_SOURCE_PRECONDITION",
+      "scopeType": "PLATFORM"
+    },
+    {
+      "at": "2026-11-09 16:13:38",
+      "id": 1782896,
+      "kind": "authorizationEvent",
+      "action": "workflow:content:normalize",
+      "detail": {
+        "actor": "3289",
+        "scope": {
+          "id": "platform",
+          "kind": "PLATFORM"
+        },
+        "action": "workflow:content:normalize",
+        "occurredAt": "2026-11-09T08:13:38.237474Z",
+        "policyEpoch": "17",
+        "sourceReason": "No current platform authority source",
+        "objectDecisionStarted": false
+      },
+      "module": "workflow-content",
+      "reason": "SOURCE_PRECONDITION_REJECTED",
+      "result": "NOT_APPLICABLE",
+      "actorId": 3289,
+      "scopeId": null,
+      "eventType": "PBAC_SOURCE_PRECONDITION",
+      "scopeType": "PLATFORM"
+    },
+    {
+      "at": "2026-11-09 16:13:10",
+      "id": 332430,
+      "kind": "httpRequest",
+      "path": "/process/validate",
+      "actor": "platform_admin",
+      "method": "POST",
+      "status": 200,
+      "traceId": "3750922c8c57e463875368be10244fe1",
+      "tenantId": null,
+      "requestId": "1333f4eccbab45aab931b6ebe59497bd",
+      "pathTemplate": "/process/validate"
+    },
+    {
+      "at": "2026-11-09 16:13:10",
+      "id": 332433,
+      "kind": "httpRequest",
+      "path": "/process/fix-validation-errors",
+      "actor": "platform_admin",
+      "method": "POST",
+      "status": 200,
+      "traceId": "a0497edb92a40207c6ebb077be08998b",
+      "tenantId": null,
+      "requestId": "5265ad347018450f9b41bff4ab28c21d",
+      "pathTemplate": "/process/fix-validation-errors"
+    },
+    {
+      "at": "2026-11-09 16:13:38",
+      "id": 332439,
+      "kind": "httpRequest",
+      "path": "/process/validate",
+      "actor": "platform_governance_reviewer",
+      "method": "POST",
+      "status": 403,
+      "traceId": "a2f2ddea06160772e08291bea472a86d",
+      "tenantId": null,
+      "requestId": "c1a87a2e9c0f4d8ab17b0989bd45f4b1",
+      "pathTemplate": "/process/validate"
+    },
+    {
+      "at": "2026-11-09 16:13:38",
+      "id": 332441,
+      "kind": "httpRequest",
+      "path": "/process/fix-validation-errors",
+      "actor": "platform_governance_reviewer",
+      "method": "POST",
+      "status": 403,
+      "traceId": "a1a0e04283960fa17b105cf732ee7948",
+      "tenantId": null,
+      "requestId": "509323614f78446aa68b0f6a0cc8f8b7",
+      "pathTemplate": "/process/fix-validation-errors"
+    }
+  ],
+  "checks": {
+    "intendedDatabase": true,
+    "adminHasBothCurrentSources": true,
+    "sourceProofsValid": true,
+    "reviewerHasNoContentSource": true,
+    "dedicatedModelAndDefinitionAbsent": true,
+    "sameDatabase": true,
+    "modelCountUnchanged": true,
+    "deploymentCountUnchanged": true,
+    "policyEpochUnchanged": true,
+    "formalSourcesUnchanged": true,
+    "fourExpectedHttpStatuses": true,
+    "twoCompleteAllowDecisions": true,
+    "twoDurableSourcePreconditionRejections": true,
+    "noFabricatedFinalDeny": true,
+    "exactFourHttpRecords": true,
+    "responseTraceRequestIdsMatch": true,
+    "uniqueActorActionAndTimeCorrelation": true
+  },
+  "baseline": "workflow-content-post-fix-baseline.json",
+  "liveRequests": "workflow-content-post-fix-live.json",
+  "auditHttpCorrelation": [
+    {
+      "actorId": 1481,
+      "action": "workflow:content:validate",
+      "method": "POST",
+      "path": "/process/validate",
+      "auditIds": [
+        1782891
+      ],
+      "httpIds": [
+        332430
+      ],
+      "requestId": "1333f4eccbab45aab931b6ebe59497bd",
+      "traceId": "3750922c8c57e463875368be10244fe1",
+      "withinTenSeconds": true
+    },
+    {
+      "actorId": 1481,
+      "action": "workflow:content:normalize",
+      "method": "POST",
+      "path": "/process/fix-validation-errors",
+      "auditIds": [
+        1782892
+      ],
+      "httpIds": [
+        332433
+      ],
+      "requestId": "5265ad347018450f9b41bff4ab28c21d",
+      "traceId": "a0497edb92a40207c6ebb077be08998b",
+      "withinTenSeconds": true
+    },
+    {
+      "actorId": 3289,
+      "action": "workflow:content:validate",
+      "method": "POST",
+      "path": "/process/validate",
+      "auditIds": [
+        1782895
+      ],
+      "httpIds": [
+        332439
+      ],
+      "requestId": "c1a87a2e9c0f4d8ab17b0989bd45f4b1",
+      "traceId": "a2f2ddea06160772e08291bea472a86d",
+      "withinTenSeconds": true
+    },
+    {
+      "actorId": 3289,
+      "action": "workflow:content:normalize",
+      "method": "POST",
+      "path": "/process/fix-validation-errors",
+      "auditIds": [
+        1782896
+      ],
+      "httpIds": [
+        332441
+      ],
+      "requestId": "509323614f78446aa68b0f6a0cc8f8b7",
+      "traceId": "a1a0e04283960fa17b105cf732ee7948",
+      "withinTenSeconds": true
+    }
+  ],
+  "auditBoundary": "Source precondition rejection is NOT_APPLICABLE, not a final PDP DENY. Authorization audit has no requestId/traceId fields; linkage uses fresh ID watermarks, unique actor/action and adjacent server times. HTTP rows correlate exactly to response requestId/traceId. This does not prove UI, object-range, deployment or revocation behavior.",
+  "allChecksPassed": true
+}

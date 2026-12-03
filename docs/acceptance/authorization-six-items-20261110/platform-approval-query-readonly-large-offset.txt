@@ -1,0 +1,5 @@
+database=tiny_web, serverUuid=dc67ad14-9914-11f0-8286-9863279b9310, case=large-offset
+Technical production SQL/Hibernate smoke only; no endpoint/user authorization claim; SELECT only, rollback always
+snapshotCount=34, returned=0
+Current connection lock footprint; no object IDs or business field values:
+EMPTY: nonempty current-row/related-row locking NOT EXERCISED; count/predicate/zero-lock checks only

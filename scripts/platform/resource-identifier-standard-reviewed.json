@@ -1,0 +1,1775 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "carrier": "MENU",
+      "id": 30,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "exportTask",
+      "newName": "export-task",
+      "path": "/export/task",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 31,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "exportTestData",
+      "newName": "export-test-data",
+      "path": "/export/testData",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 38,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "schedulingDag",
+      "newName": "scheduling-dag",
+      "path": "/scheduling/chain",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 39,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "schedulingTask",
+      "newName": "scheduling-task",
+      "path": "/scheduling/task",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 41,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "schedulingDagHistory",
+      "newName": "scheduling-dag-history",
+      "path": "/scheduling/chain/history",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 42,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "schedulingAudit",
+      "newName": "scheduling-audit",
+      "path": "/scheduling/audit",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 295,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platformUsers",
+      "newName": "platform-users",
+      "path": "/platform/users",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 305,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "exportTask",
+      "newName": "export-task",
+      "path": "/export/task",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 306,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "exportTestData",
+      "newName": "export-test-data",
+      "path": "/export/testData",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 323,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platformDicts",
+      "newName": "platform-dicts",
+      "path": "/platform/dicts",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 566,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "authenticationAudit",
+      "newName": "authentication-audit",
+      "path": "/system/audit/authentication",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 568,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "dataScope",
+      "newName": "data-scope",
+      "path": "/system/datascope",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 569,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "authorizationAudit",
+      "newName": "authorization-audit",
+      "path": "/system/audit/authorization",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 570,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "roleConstraint",
+      "newName": "role-constraint",
+      "path": "/system/role/constraint",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 647,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "idempotentOps",
+      "newName": "idempotent-ops",
+      "path": "/ops/idempotent",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 648,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "authorizationAudit",
+      "newName": "authorization-audit",
+      "path": "/system/audit/authorization",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 649,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "authenticationAudit",
+      "newName": "authentication-audit",
+      "path": "/system/audit/authentication",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 652,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platformRoleConstraints",
+      "newName": "platform-role-constraints",
+      "path": "/platform/role-constraints",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 653,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platformRoleAssignmentRequests",
+      "newName": "platform-role-assignment-requests",
+      "path": "/platform/role-assignment-requests",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 971,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "schedulingDagHistory",
+      "newName": "scheduling-dag-history",
+      "path": "/scheduling/chain/history",
+      "method": null
+    },
+    {
+      "carrier": "MENU",
+      "id": 4411,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platformPolicyProposals",
+      "newName": "platform-policy-proposals",
+      "path": "/platform/policies",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5701,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.create",
+      "newName": "identity-tenant-user-create",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5702,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.create",
+      "newName": "identity-tenant-user-create",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5703,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.create",
+      "newName": "identity-tenant-user-create",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5704,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.create",
+      "newName": "identity-tenant-user-create",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5705,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.create",
+      "newName": "identity-tenant-user-create",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5706,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.create",
+      "newName": "identity-tenant-user-create",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5708,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.edit",
+      "newName": "identity-tenant-user-edit",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5709,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.edit",
+      "newName": "identity-tenant-user-edit",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5710,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.edit",
+      "newName": "identity-tenant-user-edit",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5711,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.edit",
+      "newName": "identity-tenant-user-edit",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5712,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.edit",
+      "newName": "identity-tenant-user-edit",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5713,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.tenant.user.edit",
+      "newName": "identity-tenant-user-edit",
+      "path": "/system/user",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5804,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform.user.batch-delete",
+      "newName": "platform-user-batch-delete",
+      "path": "/platform/users",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5809,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform.identity.password.reset",
+      "newName": "platform-identity-password-reset",
+      "path": "/platform/users",
+      "method": null
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5810,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform.identity.delete",
+      "newName": "platform-identity-delete",
+      "path": "/platform/users",
+      "method": null
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 563,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-get--sys-tenants",
+      "newName": "tenant-control-get-sys-tenants",
+      "path": "/sys/tenants",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 564,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-get--sys-tenants-id",
+      "newName": "tenant-control-get-sys-tenants-id",
+      "path": "/sys/tenants/{id}",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 565,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-post--sys-tenants",
+      "newName": "tenant-control-post-sys-tenants",
+      "path": "/sys/tenants",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 566,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-put--sys-tenants-id",
+      "newName": "tenant-control-put-sys-tenants-id",
+      "path": "/sys/tenants/{id}",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 568,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-post--sys-tenants-id-freeze",
+      "newName": "tenant-control-post-sys-tenants-id-freeze",
+      "path": "/sys/tenants/{id}/freeze",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 569,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-post--sys-tenants-id-unfreeze",
+      "newName": "tenant-control-post-sys-tenants-id-unfreeze",
+      "path": "/sys/tenants/{id}/unfreeze",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 570,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-post--sys-tenants-id-decommission",
+      "newName": "tenant-control-post-sys-tenants-id-decommission",
+      "path": "/sys/tenants/{id}/decommission",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 571,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "tenant-control-delete--sys-tenants-id",
+      "newName": "tenant-control-delete-sys-tenants-id",
+      "path": "/sys/tenants/{id}",
+      "method": "DELETE"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 572,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "e2eUserActiveScopeSwitch",
+      "newName": "e2e-user-active-scope-switch",
+      "path": "/sys/users/current/active-scope",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 578,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-get--sys-roles-id",
+      "newName": "platform-foundation-get-sys-roles-id",
+      "path": "/sys/roles/{id}",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 579,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-get--sys-roles-all",
+      "newName": "platform-foundation-get-sys-roles-all",
+      "path": "/sys/roles/all",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 580,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-post--sys-roles",
+      "newName": "platform-foundation-post-sys-roles",
+      "path": "/sys/roles",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 581,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-put--sys-roles-id",
+      "newName": "platform-foundation-put-sys-roles-id",
+      "path": "/sys/roles/{id}",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 582,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-delete--sys-roles-id",
+      "newName": "platform-foundation-delete-sys-roles-id",
+      "path": "/sys/roles/{id}",
+      "method": "DELETE"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 583,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-get--sys-menus",
+      "newName": "platform-foundation-get-sys-menus",
+      "path": "/sys/menus",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 584,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-get--sys-menus-tree-all",
+      "newName": "platform-foundation-get-sys-menus-tree-all",
+      "path": "/sys/menus/tree/all",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 586,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-get--sys-menus-check-name",
+      "newName": "platform-foundation-get-sys-menus-check-name",
+      "path": "/sys/menus/check-name",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 587,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-get--sys-menus-check-url",
+      "newName": "platform-foundation-get-sys-menus-check-url",
+      "path": "/sys/menus/check-url",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 588,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-post--sys-menus",
+      "newName": "platform-foundation-post-sys-menus",
+      "path": "/sys/menus",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 589,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-put--sys-menus-id",
+      "newName": "platform-foundation-put-sys-menus-id",
+      "path": "/sys/menus/{id}",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 590,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-put--sys-menus-id-sort",
+      "newName": "platform-foundation-put-sys-menus-id-sort",
+      "path": "/sys/menus/{id}/sort",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 591,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-delete--sys-menus-id",
+      "newName": "platform-foundation-delete-sys-menus-id",
+      "path": "/sys/menus/{id}",
+      "method": "DELETE"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 592,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-foundation-post--sys-menus-batch-delete",
+      "newName": "platform-foundation-post-sys-menus-batch-delete",
+      "path": "/sys/menus/batch/delete",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20891,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform-authorization-audit-by-user-userId",
+      "newName": "platform-authorization-audit-by-user-user-id",
+      "path": "/platform/audit/authorization/by-user/{userId}",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21763,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.tenant.provision",
+      "newName": "identity-tenant-provision",
+      "path": "/sys/user-provisions",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21764,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.tenant.provision",
+      "newName": "identity-tenant-provision",
+      "path": "/sys/user-provisions",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21765,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.tenant.provision",
+      "newName": "identity-tenant-provision",
+      "path": "/sys/user-provisions",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21766,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.tenant.provision",
+      "newName": "identity-tenant-provision",
+      "path": "/sys/user-provisions",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21767,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.tenant.provision",
+      "newName": "identity-tenant-provision",
+      "path": "/sys/user-provisions",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21768,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.tenant.provision",
+      "newName": "identity-tenant-provision",
+      "path": "/sys/user-provisions",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21770,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.read",
+      "newName": "identity-tenant-profile-read",
+      "path": "/sys/users/{userId}/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21771,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.read",
+      "newName": "identity-tenant-profile-read",
+      "path": "/sys/users/{userId}/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21772,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.read",
+      "newName": "identity-tenant-profile-read",
+      "path": "/sys/users/{userId}/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21773,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.read",
+      "newName": "identity-tenant-profile-read",
+      "path": "/sys/users/{userId}/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21774,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.read",
+      "newName": "identity-tenant-profile-read",
+      "path": "/sys/users/{userId}/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21775,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.read",
+      "newName": "identity-tenant-profile-read",
+      "path": "/sys/users/{userId}/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21777,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.update",
+      "newName": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21778,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.update",
+      "newName": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21779,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.update",
+      "newName": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21780,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.update",
+      "newName": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21781,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.update",
+      "newName": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21782,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.tenant.profile.update",
+      "newName": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21798,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.global.create",
+      "newName": "identity-global-create",
+      "path": "/platform/identities",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21799,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.global.read",
+      "newName": "identity-global-read",
+      "path": "/platform/identities/{userId}",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21800,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.global.update",
+      "newName": "identity-global-update",
+      "path": "/platform/identities/{userId}",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21801,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.read",
+      "newName": "identity-self-profile-read",
+      "path": "/self/identity/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21802,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.read",
+      "newName": "identity-self-profile-read",
+      "path": "/self/identity/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21803,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.read",
+      "newName": "identity-self-profile-read",
+      "path": "/self/identity/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21804,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.read",
+      "newName": "identity-self-profile-read",
+      "path": "/self/identity/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21805,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.read",
+      "newName": "identity-self-profile-read",
+      "path": "/self/identity/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21806,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.read",
+      "newName": "identity-self-profile-read",
+      "path": "/self/identity/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21808,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.update",
+      "newName": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21809,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.update",
+      "newName": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21810,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.update",
+      "newName": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21811,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.update",
+      "newName": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21812,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.update",
+      "newName": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21813,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.profile.update",
+      "newName": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21815,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.password.read",
+      "newName": "identity-self-password-read",
+      "path": "/self/identity/credential",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21816,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.password.read",
+      "newName": "identity-self-password-read",
+      "path": "/self/identity/credential",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21817,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.password.read",
+      "newName": "identity-self-password-read",
+      "path": "/self/identity/credential",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21818,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.password.read",
+      "newName": "identity-self-password-read",
+      "path": "/self/identity/credential",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21819,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.password.read",
+      "newName": "identity-self-password-read",
+      "path": "/self/identity/credential",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21820,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.password.read",
+      "newName": "identity-self-password-read",
+      "path": "/self/identity/credential",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21822,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.password.change",
+      "newName": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21823,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.password.change",
+      "newName": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21824,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.password.change",
+      "newName": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21825,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.password.change",
+      "newName": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21826,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.password.change",
+      "newName": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21827,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.password.change",
+      "newName": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21829,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.read",
+      "newName": "identity-self-totp-read",
+      "path": "/self/identity/totp",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21830,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.read",
+      "newName": "identity-self-totp-read",
+      "path": "/self/identity/totp",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21831,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.read",
+      "newName": "identity-self-totp-read",
+      "path": "/self/identity/totp",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21832,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.read",
+      "newName": "identity-self-totp-read",
+      "path": "/self/identity/totp",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21833,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.read",
+      "newName": "identity-self-totp-read",
+      "path": "/self/identity/totp",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21834,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.read",
+      "newName": "identity-self-totp-read",
+      "path": "/self/identity/totp",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21836,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.setup",
+      "newName": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21837,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.setup",
+      "newName": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21838,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.setup",
+      "newName": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21839,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.setup",
+      "newName": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21840,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.setup",
+      "newName": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21841,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.setup",
+      "newName": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21843,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.activate",
+      "newName": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21844,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.activate",
+      "newName": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21845,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.activate",
+      "newName": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21846,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.activate",
+      "newName": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21847,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.activate",
+      "newName": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21848,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.activate",
+      "newName": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21850,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.revoke",
+      "newName": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21851,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.revoke",
+      "newName": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21852,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.revoke",
+      "newName": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21853,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.revoke",
+      "newName": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21854,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.revoke",
+      "newName": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21855,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "identity.self.totp.revoke",
+      "newName": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21857,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.profile.read",
+      "newName": "identity-platform-self-profile-read",
+      "path": "/self/identity/profile",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21858,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.profile.update",
+      "newName": "identity-platform-self-profile-update",
+      "path": "/self/identity/profile",
+      "method": "PUT"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21859,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.password.read",
+      "newName": "identity-platform-self-password-read",
+      "path": "/self/identity/credential",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21860,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.password.change",
+      "newName": "identity-platform-self-password-change",
+      "path": "/self/identity/password",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21861,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.totp.read",
+      "newName": "identity-platform-self-totp-read",
+      "path": "/self/identity/totp",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21862,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.totp.setup",
+      "newName": "identity-platform-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21863,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.totp.activate",
+      "newName": "identity-platform-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21864,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.self.totp.revoke",
+      "newName": "identity-platform-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21872,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "native.export.platform.post..export.prepare.sync",
+      "newName": "native-export-platform-post-export-prepare-sync",
+      "path": "/export/prepare/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21873,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "native.export.platform.post..export.prepare.async",
+      "newName": "native-export-platform-post-export-prepare-async",
+      "path": "/export/prepare/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21874,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "native.export.platform.post..export.sync",
+      "newName": "native-export-platform-post-export-sync",
+      "path": "/export/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21875,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "native.export.platform.post..export.async",
+      "newName": "native-export-platform-post-export-async",
+      "path": "/export/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21876,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "native.export.platform.get..export.task.taskId.download",
+      "newName": "native-export-platform-get-export-task-task-id-download",
+      "path": "/export/task/{taskId}/download",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21877,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.sync",
+      "newName": "native-export-tenant-post-export-prepare-sync",
+      "path": "/export/prepare/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21878,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.async",
+      "newName": "native-export-tenant-post-export-prepare-async",
+      "path": "/export/prepare/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21879,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.sync",
+      "newName": "native-export-tenant-post-export-sync",
+      "path": "/export/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21880,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.async",
+      "newName": "native-export-tenant-post-export-async",
+      "path": "/export/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21881,
+      "tenantId": null,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.get..export.task.taskId.download",
+      "newName": "native-export-tenant-get-export-task-task-id-download",
+      "path": "/export/task/{taskId}/download",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21887,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.get..export.task.taskId.download",
+      "newName": "native-export-tenant-get-export-task-task-id-download",
+      "path": "/export/task/{taskId}/download",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21888,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.async",
+      "newName": "native-export-tenant-post-export-async",
+      "path": "/export/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21889,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.sync",
+      "newName": "native-export-tenant-post-export-sync",
+      "path": "/export/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21890,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.async",
+      "newName": "native-export-tenant-post-export-prepare-async",
+      "path": "/export/prepare/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21891,
+      "tenantId": 1,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.sync",
+      "newName": "native-export-tenant-post-export-prepare-sync",
+      "path": "/export/prepare/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21892,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.get..export.task.taskId.download",
+      "newName": "native-export-tenant-get-export-task-task-id-download",
+      "path": "/export/task/{taskId}/download",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21893,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.async",
+      "newName": "native-export-tenant-post-export-async",
+      "path": "/export/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21894,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.sync",
+      "newName": "native-export-tenant-post-export-sync",
+      "path": "/export/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21895,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.async",
+      "newName": "native-export-tenant-post-export-prepare-async",
+      "path": "/export/prepare/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21896,
+      "tenantId": 3,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.sync",
+      "newName": "native-export-tenant-post-export-prepare-sync",
+      "path": "/export/prepare/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21897,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.get..export.task.taskId.download",
+      "newName": "native-export-tenant-get-export-task-task-id-download",
+      "path": "/export/task/{taskId}/download",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21898,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.async",
+      "newName": "native-export-tenant-post-export-async",
+      "path": "/export/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21899,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.sync",
+      "newName": "native-export-tenant-post-export-sync",
+      "path": "/export/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21900,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.async",
+      "newName": "native-export-tenant-post-export-prepare-async",
+      "path": "/export/prepare/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21901,
+      "tenantId": 5,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.sync",
+      "newName": "native-export-tenant-post-export-prepare-sync",
+      "path": "/export/prepare/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21902,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.get..export.task.taskId.download",
+      "newName": "native-export-tenant-get-export-task-task-id-download",
+      "path": "/export/task/{taskId}/download",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21903,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.async",
+      "newName": "native-export-tenant-post-export-async",
+      "path": "/export/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21904,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.sync",
+      "newName": "native-export-tenant-post-export-sync",
+      "path": "/export/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21905,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.async",
+      "newName": "native-export-tenant-post-export-prepare-async",
+      "path": "/export/prepare/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21906,
+      "tenantId": 6,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.sync",
+      "newName": "native-export-tenant-post-export-prepare-sync",
+      "path": "/export/prepare/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21907,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.get..export.task.taskId.download",
+      "newName": "native-export-tenant-get-export-task-task-id-download",
+      "path": "/export/task/{taskId}/download",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21908,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.async",
+      "newName": "native-export-tenant-post-export-async",
+      "path": "/export/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21909,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.sync",
+      "newName": "native-export-tenant-post-export-sync",
+      "path": "/export/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21910,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.async",
+      "newName": "native-export-tenant-post-export-prepare-async",
+      "path": "/export/prepare/async",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21911,
+      "tenantId": 7,
+      "level": "TENANT",
+      "oldName": "native.export.tenant.post..export.prepare.sync",
+      "newName": "native-export-tenant-post-export-prepare-sync",
+      "path": "/export/prepare/sync",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21981,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "identity.platform.provision",
+      "newName": "identity-platform-provision",
+      "path": "/platform/user-provisions",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21995,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform.user.batch-delete",
+      "newName": "platform-user-batch-delete",
+      "path": "/platform/users/batch-delete",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22003,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform.identity.password.read",
+      "newName": "platform-identity-password-read",
+      "path": "/platform/identities/{userId}/password-reset",
+      "method": "GET"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22004,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform.identity.password.reset",
+      "newName": "platform-identity-password-reset",
+      "path": "/platform/identities/{userId}/password-reset",
+      "method": "POST"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22005,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "oldName": "platform.identity.delete",
+      "newName": "platform-identity-delete",
+      "path": "/platform/identities/{userId}/deletion",
+      "method": "POST"
+    }
+  ]
+}

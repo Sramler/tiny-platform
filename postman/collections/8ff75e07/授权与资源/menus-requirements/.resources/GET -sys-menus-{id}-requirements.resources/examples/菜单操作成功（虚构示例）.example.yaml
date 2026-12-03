@@ -1,0 +1,31 @@
+$kind: http-example
+id: a8b03747-ec98-53b5-9a60-868c3a1d8a46
+request:
+  url: "{{baseUrl}}/sys/menus/:id/requirements"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "revision": "4",
+        "values": [
+          {
+            "requiredPermissionId": "19",
+            "group": 0,
+            "negated": false,
+            "permissionCode": "example:read",
+            "permissionName": "读取演示记录"
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,32 @@
+$kind: http-example
+id: 8322daf5-c1e7-594c-9675-9e8888c136c4
+request:
+  url: "{{baseUrl}}/platform/tenants/:tenantId/users/:userId"
+  method: GET
+  pathVariables:
+    - key: tenantId
+      value: "3"
+      description: 必填 · Java 类型 Long
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "42",
+        "userCode": "EXAMPLE",
+        "username": "example-user",
+        "displayName": "演示成员",
+        "membershipId": "71",
+        "membershipStatus": "ACTIVE",
+        "effectiveActive": true,
+        "membershipRevision": "4"
+      }
+order: 1000

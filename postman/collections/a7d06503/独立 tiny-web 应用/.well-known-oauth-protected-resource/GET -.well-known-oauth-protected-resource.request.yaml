@@ -1,0 +1,23 @@
+$kind: http-request
+id: e693b2db-ddaf-5e11-8656-19688f109d9e
+name: GET /.well-known/oauth-protected-resource
+description: |-
+  公开发现请求，无查询参数及请求体。无需填写路径参数。
+
+  成功返回 200 和 JSON。resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。
+
+  先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/.well-known/oauth-protected-resource"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().resource).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -.well-known-oauth-protected-resource.resources/examples
+order: 1000

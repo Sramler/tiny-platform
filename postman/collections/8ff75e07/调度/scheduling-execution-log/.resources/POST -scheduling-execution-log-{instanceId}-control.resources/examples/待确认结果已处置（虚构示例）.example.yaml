@@ -1,0 +1,58 @@
+$kind: http-example
+id: 4fafe599-89b9-5b43-a0f5-b6eac3bc31fd
+request:
+  url: "{{baseUrl}}/scheduling/execution-log/:instanceId/control"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: instanceId
+      value: "83"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000121",
+        "action": "DISCARD_RESULT",
+        "expectedVersion": "4",
+        "reason": "演示处置结果",
+        "resultDisposition": "DISCARD_AND_ISOLATE",
+        "expectedAttempt": "1",
+        "expectedExecutionEpoch": "3",
+        "expectedReconcileRevision": "2",
+        "expectedResultDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "enabled": true,
+        "supported": true,
+        "version": "5",
+        "phase": "NONE",
+        "executionEpoch": "3",
+        "attemptNo": 1,
+        "executionPhase": "RUNNING",
+        "localExited": false,
+        "blockedReason": "",
+        "allowedActions": [],
+        "reconciliation": null,
+        "pendingResult": null,
+        "capabilities": {
+          "protocolVersion": 1,
+          "pauseMode": "CHECKPOINT_EXIT",
+          "checkpointResumable": true,
+          "checkpointSchemaVersion": "1",
+          "terminationMode": "COOPERATIVE_CANCEL",
+          "confirmationMode": "QUERY",
+          "checkpointPortable": false
+        }
+      }
+order: 2000

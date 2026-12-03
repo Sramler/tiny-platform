@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 239-numbering-monthly-quota-ledger
+      author: codex
+      comment: 月发号配额原子使用量账本，并回填当月既有分配量
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              CREATE TABLE numbering_monthly_usage (
+                tenant_id VARCHAR(64) NOT NULL,
+                usage_month CHAR(7) NOT NULL,
+                allocation_count BIGINT NOT NULL DEFAULT 0,
+                created_at DATETIME(6) NOT NULL,
+                updated_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (tenant_id, usage_month),
+                KEY idx_numbering_monthly_usage_month (usage_month, tenant_id)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+              INSERT INTO numbering_monthly_usage
+                (tenant_id, usage_month, allocation_count, created_at, updated_at)
+              SELECT tenant_id, DATE_FORMAT(created_at, '%Y-%m'), COUNT(*), NOW(), NOW()
+              FROM document_number_allocation
+              WHERE created_at >= DATE_FORMAT(UTC_TIMESTAMP(), '%Y-%m-01')
+                AND created_at < DATE_ADD(DATE_FORMAT(UTC_TIMESTAMP(), '%Y-%m-01'), INTERVAL 1 MONTH)
+              GROUP BY tenant_id, DATE_FORMAT(created_at, '%Y-%m');

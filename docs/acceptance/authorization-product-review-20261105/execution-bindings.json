@@ -1,0 +1,3141 @@
+[
+  {
+    "action": "access:api-endpoint:delete",
+    "revision": 1,
+    "execution_point": "api-endpoint.batch-delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:api-endpoint:create",
+    "revision": 1,
+    "execution_point": "api-endpoint.create",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:api-endpoint:delete",
+    "revision": 1,
+    "execution_point": "api-endpoint.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:api-endpoint:edit",
+    "revision": 1,
+    "execution_point": "api-endpoint.edit",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:api-endpoint:list",
+    "revision": 1,
+    "execution_point": "api-endpoint.list",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:api-endpoint:requirements:change",
+    "revision": 1,
+    "execution_point": "api-endpoint.requirements.change",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:api-endpoint:requirements:view",
+    "revision": 1,
+    "execution_point": "api-endpoint.requirements.view",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:api-endpoint:view",
+    "revision": 1,
+    "execution_point": "api-endpoint.view",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "audit:authorization:purge",
+    "revision": 1,
+    "execution_point": "authorization-audit.purge",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:avatar:delete",
+    "revision": 1,
+    "execution_point": "avatar.delete",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:user:avatar:read",
+    "revision": 1,
+    "execution_point": "avatar.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:avatar:write",
+    "revision": 1,
+    "execution_point": "avatar.write",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:generation:cleanup",
+    "revision": 1,
+    "execution_point": "demo.generation.technical.platform.cleanup",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:generation:expire",
+    "revision": 1,
+    "execution_point": "demo.generation.technical.platform.expire",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:generation:fail",
+    "revision": 1,
+    "execution_point": "demo.generation.technical.platform.fail",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:generation:cleanup",
+    "revision": 1,
+    "execution_point": "demo.generation.technical.tenant.cleanup",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:generation:expire",
+    "revision": 1,
+    "execution_point": "demo.generation.technical.tenant.expire",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:generation:fail",
+    "revision": 1,
+    "execution_point": "demo.generation.technical.tenant.fail",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:clear",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.clear",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:clear",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.clear.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:clear",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.clear.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:create",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.create",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:create",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.create.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:create",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.create.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:delete",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.delete",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:delete",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.delete.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:delete",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.delete.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.generate",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.generate.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.generate.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.generate.status",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:list",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.list",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:read",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.read",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:update",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.update",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:update",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.update.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:demo:usage:update",
+    "revision": 1,
+    "execution_point": "demo.usage.native.platform.update.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:clear",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.clear",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:clear",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.clear.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:clear",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.clear.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:create",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.create",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:create",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.create.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:create",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.create.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:delete",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.delete",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:delete",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.delete.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:delete",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.delete.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.generate",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.generate.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.generate.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:generate",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.generate.status",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:list",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.list",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:read",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.read",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:update",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.update",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:update",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.update.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:demo:usage:update",
+    "revision": 1,
+    "execution_point": "demo.usage.native.tenant.update.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:download",
+    "revision": 1,
+    "execution_point": "export.native.platform.download",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:execute",
+    "revision": 1,
+    "execution_point": "export.native.platform.execute",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:field",
+    "revision": 1,
+    "execution_point": "export.native.platform.field",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:publish",
+    "revision": 1,
+    "execution_point": "export.native.platform.publish",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:submit",
+    "revision": 1,
+    "execution_point": "export.native.platform.submit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:submit",
+    "revision": 1,
+    "execution_point": "export.native.platform.submit.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:submit",
+    "revision": 1,
+    "execution_point": "export.native.platform.submit.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:usage-row",
+    "revision": 1,
+    "execution_point": "export.native.platform.usage-row",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:user-row",
+    "revision": 1,
+    "execution_point": "export.native.platform.user-row",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:download",
+    "revision": 1,
+    "execution_point": "export.native.tenant.download",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:execute",
+    "revision": 1,
+    "execution_point": "export.native.tenant.execute",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:field",
+    "revision": 1,
+    "execution_point": "export.native.tenant.field",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:publish",
+    "revision": 1,
+    "execution_point": "export.native.tenant.publish",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:submit",
+    "revision": 1,
+    "execution_point": "export.native.tenant.submit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:submit",
+    "revision": 1,
+    "execution_point": "export.native.tenant.submit.commit",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:submit",
+    "revision": 1,
+    "execution_point": "export.native.tenant.submit.prepare",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:usage-row",
+    "revision": 1,
+    "execution_point": "export.native.tenant.usage-row",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:user-row",
+    "revision": 1,
+    "execution_point": "export.native.tenant.user-row",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:technical:cleanup",
+    "revision": 1,
+    "execution_point": "export.technical.platform.cleanup",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:technical:expire",
+    "revision": 1,
+    "execution_point": "export.technical.platform.expire",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:technical:fail",
+    "revision": 1,
+    "execution_point": "export.technical.platform.fail",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:technical:retire",
+    "revision": 1,
+    "execution_point": "export.technical.platform.retire",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:technical:cleanup",
+    "revision": 1,
+    "execution_point": "export.technical.tenant.cleanup",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:technical:expire",
+    "revision": 1,
+    "execution_point": "export.technical.tenant.expire",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:technical:fail",
+    "revision": 1,
+    "execution_point": "export.technical.tenant.fail",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "tenant:export:technical:retire",
+    "revision": 1,
+    "execution_point": "export.technical.tenant.retire",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:blacklist:create",
+    "revision": 1,
+    "execution_point": "idempotent-console.blacklist.create",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:blacklist:delete",
+    "revision": 1,
+    "execution_point": "idempotent-console.blacklist.delete",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:blacklist:read",
+    "revision": 1,
+    "execution_point": "idempotent-console.blacklist.read",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:record:read",
+    "revision": 1,
+    "execution_point": "idempotent-console.record.read",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:record:retry",
+    "revision": 1,
+    "execution_point": "idempotent-console.record.retry",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:rule:create",
+    "revision": 1,
+    "execution_point": "idempotent-console.rule.create",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:rule:delete",
+    "revision": 1,
+    "execution_point": "idempotent-console.rule.delete",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:rule:read",
+    "revision": 1,
+    "execution_point": "idempotent-console.rule.read",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:rule:status",
+    "revision": 1,
+    "execution_point": "idempotent-console.rule.status",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:rule:update",
+    "revision": 1,
+    "execution_point": "idempotent-console.rule.update",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:metrics:read",
+    "revision": 1,
+    "execution_point": "idempotent-metrics.mq",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:metrics:read",
+    "revision": 1,
+    "execution_point": "idempotent-metrics.summary",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:idempotent:metrics:read",
+    "revision": 1,
+    "execution_point": "idempotent-metrics.top-scopes",
+    "provider": "tiny-idempotent/tiny-idempotent-api/src/main/java/com/tiny/platform/authorization/contracts/IdempotentOperationContracts.java"
+  },
+  {
+    "action": "platform:identity:create",
+    "revision": 1,
+    "execution_point": "identity.global.create",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:identity:delete",
+    "revision": 1,
+    "execution_point": "identity.global.delete",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:identity:password:read",
+    "revision": 1,
+    "execution_point": "identity.global.password.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:identity:password:reset",
+    "revision": 1,
+    "execution_point": "identity.global.password.reset",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:identity:read",
+    "revision": 1,
+    "execution_point": "identity.global.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:identity:update",
+    "revision": 1,
+    "execution_point": "identity.global.update",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:create",
+    "revision": 1,
+    "execution_point": "identity.platform.provision",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:credential:change",
+    "revision": 1,
+    "execution_point": "identity.platform.self.password.change",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:credential:read",
+    "revision": 1,
+    "execution_point": "identity.platform.self.password.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:profile:read",
+    "revision": 1,
+    "execution_point": "identity.platform.self.profile.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:profile:update",
+    "revision": 1,
+    "execution_point": "identity.platform.self.profile.update",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:totp:activate",
+    "revision": 1,
+    "execution_point": "identity.platform.self.totp.activate",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:totp:read",
+    "revision": 1,
+    "execution_point": "identity.platform.self.totp.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:totp:revoke",
+    "revision": 1,
+    "execution_point": "identity.platform.self.totp.revoke",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:totp:setup",
+    "revision": 1,
+    "execution_point": "identity.platform.self.totp.setup",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:credential:change",
+    "revision": 1,
+    "execution_point": "identity.self.password.change",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:credential:read",
+    "revision": 1,
+    "execution_point": "identity.self.password.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:profile:read",
+    "revision": 1,
+    "execution_point": "identity.self.profile.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:profile:update",
+    "revision": 1,
+    "execution_point": "identity.self.profile.update",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:totp:activate",
+    "revision": 1,
+    "execution_point": "identity.self.totp.activate",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:totp:read",
+    "revision": 1,
+    "execution_point": "identity.self.totp.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:totp:revoke",
+    "revision": 1,
+    "execution_point": "identity.self.totp.revoke",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:self:totp:setup",
+    "revision": 1,
+    "execution_point": "identity.self.totp.setup",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:user:credential:read",
+    "revision": 1,
+    "execution_point": "identity.tenant.password.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:user:credential:replace",
+    "revision": 1,
+    "execution_point": "identity.tenant.password.replace",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:user:profile:read",
+    "revision": 1,
+    "execution_point": "identity.tenant.profile.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:user:profile:update",
+    "revision": 1,
+    "execution_point": "identity.tenant.profile.update",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "system:user:provision",
+    "revision": 1,
+    "execution_point": "identity.tenant.provision",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:menu:read",
+    "revision": 1,
+    "execution_point": "menu.carrier.api-dependents",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:delete",
+    "revision": 1,
+    "execution_point": "menu.carrier.batch-delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:read",
+    "revision": 1,
+    "execution_point": "menu.carrier.check-name",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:read",
+    "revision": 1,
+    "execution_point": "menu.carrier.check-url",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:create",
+    "revision": 1,
+    "execution_point": "menu.carrier.create",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:delete",
+    "revision": 1,
+    "execution_point": "menu.carrier.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:read",
+    "revision": 1,
+    "execution_point": "menu.carrier.list",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:read",
+    "revision": 1,
+    "execution_point": "menu.carrier.parent",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:update",
+    "revision": 1,
+    "execution_point": "menu.carrier.sort",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:read",
+    "revision": 1,
+    "execution_point": "menu.carrier.tree-all",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:update",
+    "revision": 1,
+    "execution_point": "menu.carrier.update",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "navigation:menu:read",
+    "revision": 1,
+    "execution_point": "menu.navigation.structural",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "navigation:menu:read",
+    "revision": 1,
+    "execution_point": "menu.navigation.tree",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:requirements:change",
+    "revision": 1,
+    "execution_point": "menu.requirement.change",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:menu:requirements:read",
+    "revision": 1,
+    "execution_point": "menu.requirement.read",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:bind",
+    "revision": 1,
+    "execution_point": "numbering.allocation.bind",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:generate",
+    "revision": 1,
+    "execution_point": "numbering.allocation.generate",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:manual",
+    "revision": 1,
+    "execution_point": "numbering.allocation.manual",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:release",
+    "revision": 1,
+    "execution_point": "numbering.allocation.release",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:replace",
+    "revision": 1,
+    "execution_point": "numbering.allocation.replace",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:reserve",
+    "revision": 1,
+    "execution_point": "numbering.allocation.reserve",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:void",
+    "revision": 1,
+    "execution_point": "numbering.allocation.void",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:audit:read",
+    "revision": 1,
+    "execution_point": "numbering.audit.list",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:flow:external:list",
+    "revision": 1,
+    "execution_point": "numbering.flow.external.list",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:flow:external:register",
+    "revision": 1,
+    "execution_point": "numbering.flow.external.register",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:flow:relation:link",
+    "revision": 1,
+    "execution_point": "numbering.flow.relation.link",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:flow:relation:list",
+    "revision": 1,
+    "execution_point": "numbering.flow.relation.list",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:governance:quota:read",
+    "revision": 1,
+    "execution_point": "numbering.governance.quota.read",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:governance:template:derive",
+    "revision": 1,
+    "execution_point": "numbering.governance.template.derive",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:governance:template:diff",
+    "revision": 1,
+    "execution_point": "numbering.governance.template.diff",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:export",
+    "revision": 1,
+    "execution_point": "numbering.ledger.export",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:history:read",
+    "revision": 1,
+    "execution_point": "numbering.ledger.history",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:allocation:list",
+    "revision": 1,
+    "execution_point": "numbering.ledger.list",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:sequence:read",
+    "revision": 1,
+    "execution_point": "numbering.ledger.sequences",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:regulatory:approve",
+    "revision": 1,
+    "execution_point": "numbering.regulatory.approve",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:regulatory:list",
+    "revision": 1,
+    "execution_point": "numbering.regulatory.list",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:regulatory:post",
+    "revision": 1,
+    "execution_point": "numbering.regulatory.post",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:regulatory:reject",
+    "revision": 1,
+    "execution_point": "numbering.regulatory.reject",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:regulatory:request",
+    "revision": 1,
+    "execution_point": "numbering.regulatory.request",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:create",
+    "revision": 1,
+    "execution_point": "numbering.rule.copy",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:delete",
+    "revision": 1,
+    "execution_point": "numbering.rule.delete",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:preview",
+    "revision": 1,
+    "execution_point": "numbering.rule.detailed-preview",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:read",
+    "revision": 1,
+    "execution_point": "numbering.rule.list",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:preview",
+    "revision": 1,
+    "execution_point": "numbering.rule.preview",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:publish",
+    "revision": 1,
+    "execution_point": "numbering.rule.publish",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:retire",
+    "revision": 1,
+    "execution_point": "numbering.rule.retire",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:create",
+    "revision": 1,
+    "execution_point": "numbering.rule.save",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:create",
+    "revision": 1,
+    "execution_point": "numbering.rule.save-structured",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:publish",
+    "revision": 1,
+    "execution_point": "numbering.rule.schedule",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:publish",
+    "revision": 1,
+    "execution_point": "numbering.rule.scheduled-publish",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:read",
+    "revision": 1,
+    "execution_point": "numbering.rule.structured",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:update",
+    "revision": 1,
+    "execution_point": "numbering.rule.update-structured",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "numbering:rule:read",
+    "revision": 1,
+    "execution_point": "numbering.rule.versions",
+    "provider": "tiny-numbering/tiny-numbering-api/src/main/java/com/tiny/platform/authorization/contracts/NumberingOperationContracts.java"
+  },
+  {
+    "action": "access:permission:create",
+    "revision": 1,
+    "execution_point": "permission.definition.create",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:update",
+    "revision": 1,
+    "execution_point": "permission.definition.update",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:read",
+    "revision": 1,
+    "execution_point": "permission.detail",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:read",
+    "revision": 1,
+    "execution_point": "permission.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:read",
+    "revision": 1,
+    "execution_point": "permission.options",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:roles:read",
+    "revision": 1,
+    "execution_point": "permission.roles.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:status:update",
+    "revision": 1,
+    "execution_point": "permission.status.update",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authentication:export",
+    "revision": 1,
+    "execution_point": "platform-authentication-audit.export",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authentication:read",
+    "revision": 1,
+    "execution_point": "platform-authentication-audit.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authentication:read",
+    "revision": 1,
+    "execution_point": "platform-authentication-audit.summary",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authorization:read",
+    "revision": 1,
+    "execution_point": "platform-authorization-audit.by-event",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authorization:read",
+    "revision": 1,
+    "execution_point": "platform-authorization-audit.by-user",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authorization:export",
+    "revision": 1,
+    "execution_point": "platform-authorization-audit.export",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authorization:read",
+    "revision": 1,
+    "execution_point": "platform-authorization-audit.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:audit:authorization:read",
+    "revision": 1,
+    "execution_point": "platform-authorization-audit.summary",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:avatar:delete",
+    "revision": 1,
+    "execution_point": "platform-avatar.delete",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:avatar:read",
+    "revision": 1,
+    "execution_point": "platform-avatar.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:self:avatar:write",
+    "revision": 1,
+    "execution_point": "platform-avatar.write",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:delete",
+    "revision": 1,
+    "execution_point": "platform-dict.item.batch-delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:read",
+    "revision": 1,
+    "execution_point": "platform-dict.item.code",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:create",
+    "revision": 1,
+    "execution_point": "platform-dict.item.create",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:delete",
+    "revision": 1,
+    "execution_point": "platform-dict.item.delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:read",
+    "revision": 1,
+    "execution_point": "platform-dict.item.detail",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:read",
+    "revision": 1,
+    "execution_point": "platform-dict.item.label",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:read",
+    "revision": 1,
+    "execution_point": "platform-dict.item.list",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:read",
+    "revision": 1,
+    "execution_point": "platform-dict.item.map",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:read",
+    "revision": 1,
+    "execution_point": "platform-dict.item.type",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:item:update",
+    "revision": 1,
+    "execution_point": "platform-dict.item.update",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:override:read",
+    "revision": 1,
+    "execution_point": "platform-dict.override.read",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:override:summary",
+    "revision": 1,
+    "execution_point": "platform-dict.override.summary",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:type:delete",
+    "revision": 1,
+    "execution_point": "platform-dict.type.batch-delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:type:read",
+    "revision": 1,
+    "execution_point": "platform-dict.type.code",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:type:create",
+    "revision": 1,
+    "execution_point": "platform-dict.type.create",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:type:delete",
+    "revision": 1,
+    "execution_point": "platform-dict.type.delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:type:read",
+    "revision": 1,
+    "execution_point": "platform-dict.type.detail",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:type:read",
+    "revision": 1,
+    "execution_point": "platform-dict.type.list",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:dict:type:update",
+    "revision": 1,
+    "execution_point": "platform-dict.type.update",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "platform:role:catalog:read",
+    "revision": 1,
+    "execution_point": "platform-role-catalog.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.cardinality",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.cardinality.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.cardinality.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.hierarchy",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.hierarchy.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.hierarchy.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.mutex",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.mutex.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.mutex.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.prerequisite",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.prerequisite.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.prerequisite.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:violations:read",
+    "revision": 1,
+    "execution_point": "platform-role-constraint.violations",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:user:view",
+    "revision": 1,
+    "execution_point": "platform-tenant-user.detail",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:user:list",
+    "revision": 1,
+    "execution_point": "platform-tenant-user.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:authorization:summary",
+    "revision": 1,
+    "execution_point": "platform-tenant.authorization.summary",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:view",
+    "revision": 1,
+    "execution_point": "platform-tenant.detail",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:decommission",
+    "revision": 1,
+    "execution_point": "platform-tenant.lifecycle.decommission",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:delete",
+    "revision": 1,
+    "execution_point": "platform-tenant.lifecycle.delete",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:freeze",
+    "revision": 1,
+    "execution_point": "platform-tenant.lifecycle.freeze",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:unfreeze",
+    "revision": 1,
+    "execution_point": "platform-tenant.lifecycle.unfreeze",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:list",
+    "revision": 1,
+    "execution_point": "platform-tenant.list",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:profile:update",
+    "revision": 1,
+    "execution_point": "platform-tenant.profile.update",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:token:inspect",
+    "revision": 1,
+    "execution_point": "platform-token.inspect",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:read",
+    "revision": 1,
+    "execution_point": "platform-user.detail",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:read",
+    "revision": 1,
+    "execution_point": "platform-user.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:profile:create",
+    "revision": 1,
+    "execution_point": "platform-user.profile.create",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:delete",
+    "revision": 1,
+    "execution_point": "platform-user.profile.delete",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:profile:status",
+    "revision": 1,
+    "execution_point": "platform-user.profile.status",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:roles:read",
+    "revision": 1,
+    "execution_point": "platform-user.roles",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:roles:change",
+    "revision": 1,
+    "execution_point": "platform-user.roles.change",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:user:roles:change",
+    "revision": 1,
+    "execution_point": "platform-user.roles.precheck",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:export:task:list",
+    "revision": 1,
+    "execution_point": "platform.export.task.list",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:export:task:read",
+    "revision": 1,
+    "execution_point": "platform.export.task.read",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:audit:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.audit.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:audit:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.audit.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-edge:create",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-edge.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-edge:delete",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-edge.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-edge:update",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-edge.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-node:create",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-node.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-node:delete",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-node.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-node:update",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-node.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-version:archive",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-version.archive",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-version:create",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-version.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-version:delete",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-version.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-version:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-version.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-version:publish",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-version.publish",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-version:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-version.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-version:update",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-version.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain-viewport:update",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain-viewport.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain:activate",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.activate",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain:create",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain:delete",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain:execute",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.execute",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:chain:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:chain:retry",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.retry",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:chain:stop",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.stop",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:chain:update",
+    "revision": 1,
+    "execution_point": "platform.scheduling.chain.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:cluster:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.cluster.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:execution:pause",
+    "revision": 1,
+    "execution_point": "platform.scheduling.execution.pause",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:execution:resume",
+    "revision": 1,
+    "execution_point": "platform.scheduling.execution.resume",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:execution:terminate",
+    "revision": 1,
+    "execution_point": "platform.scheduling.execution.terminate",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:executor:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.executor.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:instance:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.instance.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:instance:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.instance.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:log:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.log.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:node:pause",
+    "revision": 1,
+    "execution_point": "platform.scheduling.node.pause",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:node:resume",
+    "revision": 1,
+    "execution_point": "platform.scheduling.node.resume",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:node:retry",
+    "revision": 1,
+    "execution_point": "platform.scheduling.node.retry",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:node:trigger",
+    "revision": 1,
+    "execution_point": "platform.scheduling.node.trigger",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:run-control:pause",
+    "revision": 1,
+    "execution_point": "platform.scheduling.run-control.pause",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:run-control:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.run-control.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:run-control:resume",
+    "revision": 1,
+    "execution_point": "platform.scheduling.run-control.resume",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:run:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.run.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:run:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.run.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:stats:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.stats.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task-type:create",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task-type.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task-type:delete",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task-type.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task-type:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task-type.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task-type:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task-type.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task-type:update",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task-type.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task:activate",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.activate",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task:cover",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.cover",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task:create",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task:delete",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task:execute",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.execute",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:scheduling:task:list",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task:read",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:scheduling:task:update",
+    "revision": 1,
+    "execution_point": "platform.scheduling.task.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "platform:policy:approve",
+    "revision": 1,
+    "execution_point": "policy-release.approve",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/PolicyPublication.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:policy:propose",
+    "revision": 1,
+    "execution_point": "policy-release.propose",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/PolicyPublication.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:policy:read",
+    "revision": 1,
+    "execution_point": "policy-release.read",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/PolicyPublication.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "platform:role:approval:approve",
+    "revision": 1,
+    "execution_point": "role-approval.approve",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:approval:cancel",
+    "revision": 1,
+    "execution_point": "role-approval.cancel",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:approval:list",
+    "revision": 1,
+    "execution_point": "role-approval.detail",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:approval:list",
+    "revision": 1,
+    "execution_point": "role-approval.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:approval:submit",
+    "revision": 1,
+    "execution_point": "role-approval.precheck",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:approval:reject",
+    "revision": 1,
+    "execution_point": "role-approval.reject",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:approval:submit",
+    "revision": 1,
+    "execution_point": "role-approval.submit",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:delegation:grant",
+    "revision": 1,
+    "execution_point": "role-delegation.grant",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:role:delegation:revoke",
+    "revision": 1,
+    "execution_point": "role-delegation.revoke",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:create",
+    "revision": 1,
+    "execution_point": "role.create",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:delete",
+    "revision": 1,
+    "execution_point": "role.delete",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:read",
+    "revision": 1,
+    "execution_point": "role.detail",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:grant-condition:read",
+    "revision": 1,
+    "execution_point": "role.grant-condition.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:grant-condition:write",
+    "revision": 1,
+    "execution_point": "role.grant-condition.write",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:read",
+    "revision": 1,
+    "execution_point": "role.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:members:grant",
+    "revision": 1,
+    "execution_point": "role.members.candidates",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:members:change",
+    "revision": 1,
+    "execution_point": "role.members.change",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:members:grant",
+    "revision": 1,
+    "execution_point": "role.members.grant",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:members:read",
+    "revision": 1,
+    "execution_point": "role.members.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:members:revoke",
+    "revision": 1,
+    "execution_point": "role.members.revoke",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:read",
+    "revision": 1,
+    "execution_point": "role.options",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:grant",
+    "revision": 1,
+    "execution_point": "role.permission.grant",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:permission:revoke",
+    "revision": 1,
+    "execution_point": "role.permission.revoke",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:permissions:change",
+    "revision": 1,
+    "execution_point": "role.permissions.change",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:permissions:read",
+    "revision": 1,
+    "execution_point": "role.permissions.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:update",
+    "revision": 1,
+    "execution_point": "role.update",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "scheduling:run-control:pause",
+    "revision": 1,
+    "execution_point": "scheduling.run-control.pause",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:run-control:read",
+    "revision": 1,
+    "execution_point": "scheduling.run-control.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:run-control:resume",
+    "revision": 1,
+    "execution_point": "scheduling.run-control.resume",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "account:login-history:read",
+    "revision": 1,
+    "execution_point": "self-authentication-audit.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authentication:export",
+    "revision": 1,
+    "execution_point": "tenant-authentication-audit.export",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authentication:read",
+    "revision": 1,
+    "execution_point": "tenant-authentication-audit.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authentication:read",
+    "revision": 1,
+    "execution_point": "tenant-authentication-audit.summary",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authorization:read",
+    "revision": 1,
+    "execution_point": "tenant-authorization-audit.by-event",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authorization:read",
+    "revision": 1,
+    "execution_point": "tenant-authorization-audit.by-user",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authorization:export",
+    "revision": 1,
+    "execution_point": "tenant-authorization-audit.export",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authorization:read",
+    "revision": 1,
+    "execution_point": "tenant-authorization-audit.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "audit:authorization:read",
+    "revision": 1,
+    "execution_point": "tenant-authorization-audit.summary",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "dict:item:delete",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.batch-delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.code",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:create",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.create",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:delete",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.detail",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.label",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.list",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.map",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.overlay-candidates",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.overlay-detail",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.type",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:item:update",
+    "revision": 1,
+    "execution_point": "tenant-dict.item.update",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:overlay:create",
+    "revision": 1,
+    "execution_point": "tenant-dict.overlay.create",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:overlay:delete",
+    "revision": 1,
+    "execution_point": "tenant-dict.overlay.delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:overlay:update",
+    "revision": 1,
+    "execution_point": "tenant-dict.overlay.update",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:delete",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.batch-delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.code",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:create",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.create",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.current",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:delete",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.delete",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.detail",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:read",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.list",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "dict:type:update",
+    "revision": 1,
+    "execution_point": "tenant-dict.type.update",
+    "provider": "tiny-dict/tiny-dict-api/src/main/java/com/tiny/platform/authorization/contracts/DictionaryOperationContracts.java"
+  },
+  {
+    "action": "identity:membership:list",
+    "revision": 1,
+    "execution_point": "tenant-membership.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "identity:membership:read",
+    "revision": 1,
+    "execution_point": "tenant-membership.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "identity:membership:remove",
+    "revision": 1,
+    "execution_point": "tenant-membership.remove",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "identity:membership:resume",
+    "revision": 1,
+    "execution_point": "tenant-membership.resume",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "identity:membership:suspend",
+    "revision": 1,
+    "execution_point": "tenant-membership.suspend",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.cardinality",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.cardinality.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.cardinality.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.hierarchy",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.hierarchy.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.hierarchy.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.mutex",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.mutex.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.mutex.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:read",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.prerequisite",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.prerequisite.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:update",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.prerequisite.upsert",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role-constraint:violations:read",
+    "revision": 1,
+    "execution_point": "tenant-role-constraint.violations",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "system:user:read",
+    "revision": 1,
+    "execution_point": "tenant-user.detail",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:user:list",
+    "revision": 1,
+    "execution_point": "tenant-user.list",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:baseline-diff",
+    "revision": 1,
+    "execution_point": "tenant.baseline.diff",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:baseline-list",
+    "revision": 1,
+    "execution_point": "tenant.baseline.list",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:baseline-read",
+    "revision": 1,
+    "execution_point": "tenant.baseline.read",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "export:task:list",
+    "revision": 1,
+    "execution_point": "tenant.export.task.list",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "export:task:read",
+    "revision": 1,
+    "execution_point": "tenant.export.task.read",
+    "provider": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:baseline-instantiate",
+    "revision": 1,
+    "execution_point": "tenant.provision.baseline",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:create",
+    "revision": 1,
+    "execution_point": "tenant.provision.create",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "platform:tenant:initial-admin-create",
+    "revision": 1,
+    "execution_point": "tenant.provision.initial-admin",
+    "provider": "tiny-tenant-management/src/main/java/com/tiny/platform/authorization/contracts/TenantManagementOperationContracts.java"
+  },
+  {
+    "action": "scheduling:audit:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.audit.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:audit:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.audit.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-edge:create",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-edge.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-edge:delete",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-edge.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-edge:update",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-edge.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-node:create",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-node.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-node:delete",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-node.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-node:update",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-node.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-version:archive",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-version.archive",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-version:create",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-version.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-version:delete",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-version.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-version:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-version.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-version:publish",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-version.publish",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-version:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-version.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-version:update",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-version.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain-viewport:update",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain-viewport.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain:activate",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.activate",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain:create",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain:delete",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain:execute",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.execute",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:chain:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:chain:retry",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.retry",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:chain:stop",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.stop",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:chain:update",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.chain.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:execution:pause",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.execution.pause",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:execution:resume",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.execution.resume",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:execution:terminate",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.execution.terminate",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:executor:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.executor.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:instance:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.instance.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:instance:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.instance.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:log:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.log.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:node:pause",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.node.pause",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:node:resume",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.node.resume",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:node:retry",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.node.retry",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:node:trigger",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.node.trigger",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:run:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.run.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:run:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.run.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:stats:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.stats.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task-type:create",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task-type.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task-type:delete",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task-type.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task-type:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task-type.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task-type:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task-type.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task-type:update",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task-type.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task:activate",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.activate",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task:cover",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.cover",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task:create",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.create",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task:delete",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.delete",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task:execute",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.execute",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java",
+    "source_review": "manual generated/shared declaration"
+  },
+  {
+    "action": "scheduling:task:list",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.list",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task:read",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.read",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "scheduling:task:update",
+    "revision": 1,
+    "execution_point": "tenant.scheduling.task.update",
+    "provider": "tiny-scheduling/tiny-scheduling-api/src/main/java/com/tiny/platform/authorization/contracts/SchedulingOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:delete",
+    "revision": 1,
+    "execution_point": "ui-action.batch-delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:create",
+    "revision": 1,
+    "execution_point": "ui-action.create",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:delete",
+    "revision": 1,
+    "execution_point": "ui-action.delete",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:edit",
+    "revision": 1,
+    "execution_point": "ui-action.edit",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:list",
+    "revision": 1,
+    "execution_point": "ui-action.list",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "navigation:ui-action:read",
+    "revision": 1,
+    "execution_point": "ui-action.navigation.read",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:requirements:change",
+    "revision": 1,
+    "execution_point": "ui-action.requirements.change",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:requirements:view",
+    "revision": 1,
+    "execution_point": "ui-action.requirements.view",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:ui-action:view",
+    "revision": 1,
+    "execution_point": "ui-action.view",
+    "provider": "tiny-access-control/src/main/java/com/tiny/platform/authorization/contracts/AccessControlOperationContracts.java"
+  },
+  {
+    "action": "access:role:members:grant",
+    "revision": 1,
+    "execution_point": "user.roles.candidates",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:user:roles:change",
+    "revision": 1,
+    "execution_point": "user.roles.change",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "access:role:members:read",
+    "revision": 1,
+    "execution_point": "user.roles.read",
+    "provider": "tiny-identity-access/src/main/java/com/tiny/platform/authorization/contracts/IdentityAccessOperationContracts.java"
+  },
+  {
+    "action": "workflow:configuration:publish",
+    "revision": 1,
+    "execution_point": "workflow-asset.configuration.publish",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:connector:publish",
+    "revision": 1,
+    "execution_point": "workflow-asset.connector.publish",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:template:publish",
+    "revision": 1,
+    "execution_point": "workflow-asset.template.publish",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:config-change:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_config_change.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:config-change:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_config_change.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:config-change:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_config_change.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:connector-publish:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_connector_publish.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:connector-publish:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_connector_publish.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:connector-publish:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_connector_publish.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:permission-publish:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_permission_publish.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:permission-publish:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_permission_publish.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:permission-publish:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_permission_publish.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:role-baseline-change:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_role_baseline_change.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:role-baseline-change:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_role_baseline_change.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:role-baseline-change:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_role_baseline_change.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:template-publish:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_template_publish.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:template-publish:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_template_publish.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:template-publish:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_template_publish.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-onboarding:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_onboarding.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-onboarding:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_onboarding.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-onboarding:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_onboarding.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-plan-change:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_plan_change.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-plan-change:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_plan_change.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-plan-change:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_plan_change.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-suspend-restore:approve",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_suspend_restore.approve",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-suspend-restore:manage",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_suspend_restore.manage",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:platform:tenant-suspend-restore:start",
+    "revision": 1,
+    "execution_point": "workflow-business.platform_tenant_suspend_restore.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:content:normalize",
+    "revision": 1,
+    "execution_point": "workflow-content.normalize",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:content:validate",
+    "revision": 1,
+    "execution_point": "workflow-content.validate",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:definition:delete",
+    "revision": 1,
+    "execution_point": "workflow-definition.delete",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:definition:read",
+    "revision": 1,
+    "execution_point": "workflow-definition.list",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:definition:read-xml",
+    "revision": 1,
+    "execution_point": "workflow-definition.read-xml",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:instance:start",
+    "revision": 1,
+    "execution_point": "workflow-definition.start",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:deployment:create",
+    "revision": 1,
+    "execution_point": "workflow-deployment.create",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:deployment:delete",
+    "revision": 1,
+    "execution_point": "workflow-deployment.delete",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:deployment:read",
+    "revision": 1,
+    "execution_point": "workflow-deployment.list",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:engine:read",
+    "revision": 1,
+    "execution_point": "workflow-engine.read",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:history-instance:read",
+    "revision": 1,
+    "execution_point": "workflow-history-instance.list",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:history-task:read",
+    "revision": 1,
+    "execution_point": "workflow-history-task.list",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:instance:activate",
+    "revision": 1,
+    "execution_point": "workflow-instance.activate",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:instance:delete",
+    "revision": 1,
+    "execution_point": "workflow-instance.delete",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:instance:read",
+    "revision": 1,
+    "execution_point": "workflow-instance.list",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:instance:suspend",
+    "revision": 1,
+    "execution_point": "workflow-instance.suspend",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:create",
+    "revision": 1,
+    "execution_point": "workflow-model.create",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:delete",
+    "revision": 1,
+    "execution_point": "workflow-model.delete",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:deploy",
+    "revision": 1,
+    "execution_point": "workflow-model.deploy",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:read",
+    "revision": 1,
+    "execution_point": "workflow-model.groups",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:read",
+    "revision": 1,
+    "execution_point": "workflow-model.list",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:read-content",
+    "revision": 1,
+    "execution_point": "workflow-model.read-content",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:update",
+    "revision": 1,
+    "execution_point": "workflow-model.update",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:model:validate",
+    "revision": 1,
+    "execution_point": "workflow-model.validate",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:task:claim",
+    "revision": 1,
+    "execution_point": "workflow-task.claim",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:task:complete",
+    "revision": 1,
+    "execution_point": "workflow-task.complete",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workflow:task:read",
+    "revision": 1,
+    "execution_point": "workflow-task.list",
+    "provider": "tiny-workflow/tiny-workflow-api/src/main/java/com/tiny/platform/authorization/contracts/WorkflowOperationContracts.java"
+  },
+  {
+    "action": "workforce:affiliation:read",
+    "revision": 1,
+    "execution_point": "workforce.affiliation.read",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  },
+  {
+    "action": "workforce:affiliation:write",
+    "revision": 1,
+    "execution_point": "workforce.affiliation.write",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  },
+  {
+    "action": "workforce:organization:create",
+    "revision": 1,
+    "execution_point": "workforce.organization.command.create",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  },
+  {
+    "action": "workforce:organization:delete",
+    "revision": 1,
+    "execution_point": "workforce.organization.command.delete",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  },
+  {
+    "action": "workforce:organization-definition:read",
+    "revision": 1,
+    "execution_point": "workforce.organization.command.read",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  },
+  {
+    "action": "workforce:organization:update",
+    "revision": 1,
+    "execution_point": "workforce.organization.command.update",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  },
+  {
+    "action": "workforce:organization:list",
+    "revision": 1,
+    "execution_point": "workforce.organization.list",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  },
+  {
+    "action": "workforce:organization:read",
+    "revision": 1,
+    "execution_point": "workforce.organization.read",
+    "provider": "tiny-workforce/tiny-workforce-api/src/main/java/com/tiny/platform/authorization/contracts/WorkforceOperationContracts.java"
+  }
+]

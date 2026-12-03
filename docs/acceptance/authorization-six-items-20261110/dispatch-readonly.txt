@@ -1,0 +1,26 @@
+actual_database	actual_server_uuid	session_time_zone	database_now
+tiny_web	dc67ad14-9914-11f0-8286-9863279b9310	SYSTEM	2026-11-10 18:50:02.313897
+ID	EXECTYPE	DATEEXECUTED
+516-scheduling-dispatch-diagnostics	EXECUTED	2026-11-10 18:47:50
+COLUMN_NAME	COLUMN_TYPE	IS_NULLABLE	COLUMN_DEFAULT
+dispatch_state	varchar(16)	NO	READY
+dispatch_reason	varchar(64)	YES	NULL
+dispatch_revision	bigint	NO	0
+dispatch_attempts	int	NO	0
+dispatch_next_at	datetime(6)	YES	NULL
+dispatch_first_failure_at	datetime(6)	YES	NULL
+dispatch_last_failure_at	datetime(6)	YES	NULL
+CONSTRAINT_NAME	CHECK_CLAUSE
+ck_scheduling_dispatch_revision	((`dispatch_revision` >= 0) and (`dispatch_attempts` >= 0))
+ck_scheduling_dispatch_state	(`dispatch_state` in (_utf8mb4\\'READY\\',_utf8mb4\\'RETRY\\',_utf8mb4\\'BLOCKED\\'))
+INDEX_NAME	SEQ_IN_INDEX	COLUMN_NAME
+idx_scheduling_dispatch_ready	1	status
+idx_scheduling_dispatch_ready	2	node_type
+idx_scheduling_dispatch_ready	3	dispatch_state
+idx_scheduling_dispatch_ready	4	dispatch_next_at
+idx_scheduling_dispatch_ready	5	scheduled_at
+TRIGGER_NAME	unchanged_revision_trigger_sha256
+scheduling_instance_command_revision_bu	c462f8dc88beceb0eb7d0ac5deac90c16f5a61028b0f0f6104f24bf4de54d4af
+id	attempt_no	status	execution_active	reconcile_state	reconcile_reason	dispatch_diagnostic_update_eligible	immutable_disposition_receipts
+916	1	RUNNING	1	BLOCKED	RESULT_DISCARDED_OCCUPANCY_RETAINED	0	1
+920	1	RUNNING	1	BLOCKED	RESULT_DISCARDED_OCCUPANCY_RETAINED	0	1

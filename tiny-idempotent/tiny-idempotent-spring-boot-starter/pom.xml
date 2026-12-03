@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-idempotent</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-idempotent-spring-boot-starter</artifactId>
+  <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-idempotent-console</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-idempotent-redis</artifactId><optional>true</optional></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-autoconfigure</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-redis</artifactId><optional>true</optional></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+</project>

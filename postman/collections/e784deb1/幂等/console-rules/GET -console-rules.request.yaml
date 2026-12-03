@@ -1,0 +1,54 @@
+$kind: http-request
+id: b3a687f4-bd47-5f98-bbeb-5163906ff403
+name: GET /console/rules
+description: |-
+  GET /console/rules
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnWebApplication", "args": {}}, {"name": "ConditionalOnExpression", "args": {"value": "${tiny.idempotent.enabled:true} and '${tiny.idempotent.store:database}' == 'database'"}}]`
+
+  查询参数 `scene`（String · 可选）。
+
+  查询参数 `bizCode`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 10）。
+
+  此请求模板未配置请求体。
+
+  使用有权读取该控制台资源的平台会话。无请求体。
+
+  page 为可选整数，零基页码 0–10000，默认 0。size 为可选整数，范围 1–100，默认 10。scene 和 bizCode 均为可选字符串，按大小写精确匹配。可返回规则 ID、作用范围、场景、业务编码、启用状态和 TTL 秒数。筛选字符串最多 512 字符。
+
+  成功返回 200，content 为当前页数组，totalElements 和 totalPages 为总条数和总页数，pageNumber 和 pageSize 为当前分页参数。查询期间选中记录发生变化时可返回 409，重新读取当前页。
+
+  实现来源：`tiny-idempotent/tiny-idempotent-web/src/main/java/com/tiny/platform/application/controller/idempotent/controller/IdempotentConsoleController.java:19`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/console/rules?page=0&size=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: scene
+    value: "{{scene}}"
+    disabled: true
+    description: String · 可选
+  - key: bizCode
+    value: "{{bizCode}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "10"
+    description: int · 可选，默认 10
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('控制台分页响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an('array'); pm.expect(body.totalElements).to.be.a('number'); pm.expect(body.pageNumber).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/GET -console-rules.resources/examples
+order: 1000

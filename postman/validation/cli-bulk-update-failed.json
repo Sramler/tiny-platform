@@ -1,0 +1,64 @@
+{
+  "workspaceId": "27a95f80-a054-4a84-ae20-521cd44b7776",
+  "counts": {
+    "created": 0,
+    "updated": 1,
+    "deleted": 0,
+    "failed": 6,
+    "blocked": 0
+  },
+  "sdks": {
+    "uploaded": 0,
+    "failed": 0
+  },
+  "entities": [
+    {
+      "type": "collection",
+      "name": "tiny-platform · 租户及业务控制面",
+      "action": "update",
+      "result": "failed",
+      "error": "The request was rejected as a Bad Request (HTTP 400). The entity may be malformed or fail server-side validations."
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 认证与本人会话",
+      "action": "update",
+      "result": "failed",
+      "error": "The request was rejected as a Bad Request (HTTP 400). The entity may be malformed or fail server-side validations."
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 独立应用",
+      "action": "update",
+      "result": "failed",
+      "error": "The request was rejected as a Bad Request (HTTP 400). The entity may be malformed or fail server-side validations."
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 平台控制面",
+      "action": "update",
+      "result": "failed",
+      "error": "The request was rejected as a Bad Request (HTTP 400). The entity may be malformed or fail server-side validations."
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 运维与条件接口",
+      "action": "update",
+      "result": "failed",
+      "error": "The request was rejected as a Bad Request (HTTP 400). The entity may be malformed or fail server-side validations."
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · gRPC",
+      "action": "update",
+      "result": "failed",
+      "error": "The request was rejected as a Bad Request (HTTP 400). The entity may be malformed or fail server-side validations."
+    },
+    {
+      "type": "environment",
+      "name": "tiny-platform dev",
+      "action": "update",
+      "result": "updated"
+    }
+  ]
+}

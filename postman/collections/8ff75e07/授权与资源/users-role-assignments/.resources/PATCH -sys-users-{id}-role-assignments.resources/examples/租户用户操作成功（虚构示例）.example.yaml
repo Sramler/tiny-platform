@@ -1,0 +1,31 @@
+$kind: http-example
+id: 61af6336-8883-5d89-b459-dbef61c17b79
+request:
+  url: "{{baseUrl}}/sys/users/:id/role-assignments"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "addRoleIds": [
+          9
+        ],
+        "removeAssignmentIds": [
+          81
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

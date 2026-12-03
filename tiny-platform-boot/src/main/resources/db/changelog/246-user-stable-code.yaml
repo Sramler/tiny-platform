@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 246-user-stable-code
+      author: tiny
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE `user` ADD COLUMN `user_code` VARCHAR(64) NULL AFTER `id`;
+              UPDATE `user` SET `user_code` = `username` WHERE `user_code` IS NULL;
+              ALTER TABLE `user` MODIFY COLUMN `user_code` VARCHAR(64) NOT NULL;
+              CREATE UNIQUE INDEX `uk_user_user_code` ON `user` (`user_code`);

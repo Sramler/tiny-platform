@@ -1,0 +1,32 @@
+$kind: http-request
+id: 5602d3d0-7887-5f51-b26a-6fc0c4f178bc
+name: GET /sys/menus/parent/{parentId}
+description: |-
+  GET /sys/menus/parent/{parentId}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `parentId`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path parentId 取父菜单 ID。返回其可读子菜单数组。
+
+  使用当前同源会话，示例标识为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:56`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/parent/:parentId"
+method: GET
+pathVariables:
+  - key: parentId
+    value: "{{parentId}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("导航响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus-parent-{parentId}.resources/examples
+order: 1000

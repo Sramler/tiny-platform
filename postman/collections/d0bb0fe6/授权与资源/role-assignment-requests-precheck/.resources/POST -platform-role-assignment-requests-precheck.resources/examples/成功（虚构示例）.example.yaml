@@ -1,0 +1,27 @@
+$kind: http-example
+id: 08786cff-4f2c-5955-8f70-fda48c2c8f00
+request:
+  url: "{{baseUrl}}/platform/role-assignment-requests/precheck"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "targetUserId": 42,
+        "roleIds": [
+          7
+        ],
+        "actionType": "GRANT",
+        "reason": "演示授权申请"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

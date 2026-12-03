@@ -1,0 +1,63 @@
+$kind: http-request
+id: 61675c98-6ca1-5f2e-9c68-0f4046f40d39
+name: GET /process/tasks
+description: |2-
+   查询任务列表（按处理人）
+
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `name`（String · 可选）。
+
+  查询参数 `processInstanceId`（String · 可选）。
+
+  查询参数 `assignee`（String · 可选）。
+
+  查询参数 `status`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。content[].id 为任务 ID。
+
+  使用同源会话。示例使用虚构数据。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:215`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/tasks?page=0&size=20"
+method: GET
+queryParams:
+  - key: name
+    value: "{{name}}"
+    disabled: true
+    description: String · 可选
+  - key: processInstanceId
+    value: "{{processInstanceId}}"
+    disabled: true
+    description: String · 可选
+  - key: assignee
+    value: "{{assignee}}"
+    disabled: true
+    description: String · 可选
+  - key: status
+    value: "{{status}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流操作响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -process-tasks.resources/examples
+order: 1000

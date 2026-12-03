@@ -1,0 +1,24 @@
+$kind: http-example
+id: a1e1c314-5f69-50a9-89b4-836eec394d0c
+request:
+  url: "{{baseUrl}}/error"
+  method: PUT
+  headers:
+    Accept: application/json
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "timestamp": "2026-12-02T08:29:03.301Z",
+        "status": 403,
+        "error": "Forbidden",
+        "message": "Forbidden",
+        "path": "/error"
+      }
+order: 1000

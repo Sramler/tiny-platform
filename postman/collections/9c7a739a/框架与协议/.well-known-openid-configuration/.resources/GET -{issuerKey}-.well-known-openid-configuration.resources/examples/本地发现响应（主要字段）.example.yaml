@@ -1,0 +1,38 @@
+$kind: http-example
+id: 6d06ee8e-2bcb-5c5c-aef5-04ca027a6716
+request:
+  url: "{{baseUrl}}/:issuerKey/.well-known/openid-configuration"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: issuerKey
+      value: example
+      description: 必填
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "issuer": "http://localhost:9000/example",
+        "authorization_endpoint": "http://localhost:9000/example/oauth2/authorize",
+        "token_endpoint": "http://localhost:9000/example/oauth2/token",
+        "jwks_uri": "http://localhost:9000/example/oauth2/jwks",
+        "code_challenge_methods_supported": [
+          "S256"
+        ],
+        "response_types_supported": [
+          "code"
+        ],
+        "userinfo_endpoint": "http://localhost:9000/example/userinfo",
+        "end_session_endpoint": "http://localhost:9000/example/connect/logout",
+        "scopes_supported": [
+          "openid"
+        ]
+      }
+order: 1000

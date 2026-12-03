@@ -1,0 +1,27 @@
+$kind: http-example
+id: c8d36719-90a7-501e-a730-c85703d4852d
+request:
+  url: "{{tinyWebBaseUrl}}/oauth2/jwks"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "keys": [
+          {
+            "kty": "RSA",
+            "kid": "example-key",
+            "n": "exampleModulus",
+            "e": "AQAB"
+          }
+        ]
+      }
+order: 1000

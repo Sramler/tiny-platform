@@ -1,0 +1,764 @@
+- img "logo"
+- generic: Tiny app
+- list:
+  - img "home":
+  - generic: 工作台
+  - img "setting":
+  - generic: 系统管理
+  - img "down":
+  - list:
+    - generic: 角色管理
+    - generic: 菜单管理
+    - generic: 资源管理
+    - generic: 平台字典管理
+    - generic: 租户管理
+    - generic: 幂等治理
+    - generic: 认证审计
+    - generic: 用户治理
+    - generic: 平台角色赋权审批
+    - generic: 授权审计
+    - generic: 策略发布
+    - generic: 平台角色约束
+    - generic: 编号规则
+  - img "user":
+  - generic: 个人页
+  - img "right":
+  - img "alert":
+  - generic: 高级工具
+  - img "right":
+- img "menu-fold":
+- generic "默认头像":
+  - img "user":
+- generic: platform_admin
+- img "down":
+- generic: PLATFORM
+- generic: 工作台
+- img "reload":
+- generic: 资源管理
+- img "reload":
+- img "close":
+- img "more":
+- tablist:
+  - tab "资源层级"
+  - tab "目录与页面" [selected]
+  - tab "页签与按钮"
+  - tab "后端 API 接口"
+- tabpanel "目录与页面"
+- generic "资源标识": "资源标识 :"
+- textbox "请输入资源标识"
+- generic "资源名称": "资源名称 :"
+- textbox "请输入资源名称"
+- generic "是否启用": "是否启用 :"
+- combobox
+- generic: 全部
+- button "搜 索":
+  - generic: 搜 索
+- button "重 置":
+  - generic: 重 置
+- generic: 菜单列表
+- button "plus 新增":
+  - img "plus":
+  - generic: 新增
+- img "reload":
+- img "setting":
+- table:
+  - rowgroup:
+    - row "Select all 序号 资源名称 资源标识 图标 导航路由 访问要求摘要 排序 呈现方式 资源类型 是否启用 导航显示 页面缓存 操作":
+      - columnheader "Select all":
+        - checkbox "Select all"
+      - columnheader "序号"
+      - columnheader "资源名称"
+      - columnheader "资源标识"
+      - columnheader "图标"
+      - columnheader "导航路由"
+      - columnheader "访问要求摘要"
+      - columnheader "排序"
+      - columnheader "呈现方式"
+      - columnheader "资源类型"
+      - columnheader "是否启用"
+      - columnheader "导航显示"
+      - columnheader "页面缓存"
+      - columnheader "操作"
+- table:
+  - rowgroup:
+    - row "1 工作台 dashboard home / 请查看访问要求 1 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "1"
+      - cell "工作台": 工作台
+      - cell "dashboard"
+      - cell "home":
+        - img "home":
+      - cell /
+      - cell "请查看访问要求"
+      - cell "1"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "2 收起子菜单 系统管理 system setting /system 请查看访问要求 1 导航分组 目录 启用 显示 不适用 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "2"
+      - cell "收起子菜单 系统管理":
+        - button "收起子菜单" [expanded]:
+          - img "minus":
+        - text: 系统管理
+      - cell "system"
+      - cell "setting":
+        - img "setting":
+      - cell "/system"
+      - cell "请查看访问要求"
+      - cell "1"
+      - cell "导航分组"
+      - cell "目录":
+        - generic: 目录
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不适用":
+        - generic: 不适用
+      - cell "访问要求 plus 子菜单":
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单":
+          - img "plus":
+          - generic: 子菜单
+    - row "3 角色管理 role - /system/role 请查看访问要求 1 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "3"
+      - cell "角色管理": 角色管理
+      - cell "role"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/role"
+      - cell "请查看访问要求"
+      - cell "1"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "4 菜单管理 menu - /system/menu 请查看访问要求 2 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "4"
+      - cell "菜单管理": 菜单管理
+      - cell "menu"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/menu"
+      - cell "请查看访问要求"
+      - cell "2"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "5 收起子菜单 资源管理 resource - /system/resource 请查看访问要求 3 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "5"
+      - cell "收起子菜单 资源管理":
+        - button "收起子菜单" [expanded]:
+          - img "minus":
+        - text: 资源管理
+      - cell "resource"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/resource"
+      - cell "请查看访问要求"
+      - cell "3"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单":
+          - img "plus":
+          - generic: 子菜单
+    - row "6 资源层级 presentation-catalogue-17fca1e8fe66e87ef7cc8c37 - /system/resource/tree 请查看访问要求 0 路由页签 页面 启用 隐藏 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "6"
+      - cell "资源层级": 资源层级
+      - cell "presentation-catalogue-17fca1e8fe66e87ef7cc8c37"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/resource/tree"
+      - cell "请查看访问要求"
+      - cell "0"
+      - cell "路由页签"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "7 目录与页面 presentation-catalogue-8fbeacb370d78f8f09ace3e1 - /system/resource/menus 请查看访问要求 0 路由页签 页面 启用 隐藏 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "7"
+      - cell "目录与页面": 目录与页面
+      - cell "presentation-catalogue-8fbeacb370d78f8f09ace3e1"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/resource/menus"
+      - cell "请查看访问要求"
+      - cell "0"
+      - cell "路由页签"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "8 页签与按钮 presentation-catalogue-224d510911baa0658625850a - /system/resource/ui-actions 请查看访问要求 0 路由页签 页面 启用 隐藏 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "8"
+      - cell "页签与按钮": 页签与按钮
+      - cell "presentation-catalogue-224d510911baa0658625850a"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/resource/ui-actions"
+      - cell "请查看访问要求"
+      - cell "0"
+      - cell "路由页签"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "9 后端 API 接口 presentation-catalogue-8bab73166b6ebd74d9877bb8 - /system/resource/api-endpoints 请查看访问要求 0 路由页签 页面 启用 隐藏 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "9"
+      - cell "后端 API 接口": 后端 API 接口
+      - cell "presentation-catalogue-8bab73166b6ebd74d9877bb8"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/resource/api-endpoints"
+      - cell "请查看访问要求"
+      - cell "0"
+      - cell "路由页签"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "10 平台字典管理 platform-dicts - /platform/dicts 请查看访问要求 5 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "10"
+      - cell "平台字典管理": 平台字典管理
+      - cell "platform-dicts"
+      - cell "-":
+        - generic: "-"
+      - cell "/platform/dicts"
+      - cell "请查看访问要求"
+      - cell "5"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "11 租户管理 tenant menu /system/tenant 请查看访问要求 5 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "11"
+      - cell "租户管理": 租户管理
+      - cell "tenant"
+      - cell "menu":
+        - img "menu":
+      - cell "/system/tenant"
+      - cell "请查看访问要求"
+      - cell "5"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "12 幂等治理 idempotent-ops - /ops/idempotent 请查看访问要求 6 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "12"
+      - cell "幂等治理": 幂等治理
+      - cell "idempotent-ops"
+      - cell "-":
+        - generic: "-"
+      - cell "/ops/idempotent"
+      - cell "请查看访问要求"
+      - cell "6"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "13 认证审计 authentication-audit - /system/audit/authentication 请查看访问要求 7 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "13"
+      - cell "认证审计": 认证审计
+      - cell "authentication-audit"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/audit/authentication"
+      - cell "请查看访问要求"
+      - cell "7"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "14 收起子菜单 用户治理 platform-users - /platform/users 请查看访问要求 8 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "14"
+      - cell "收起子菜单 用户治理":
+        - button "收起子菜单" [expanded] [active]:
+          - img "minus":
+        - text: 用户治理
+      - cell "platform-users"
+      - cell "-":
+        - generic: "-"
+      - cell "/platform/users"
+      - cell "请查看访问要求"
+      - cell "8"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单":
+          - img "plus":
+          - generic: 子菜单
+    - row "15 平台用户 platform-users-list - /platform/users/governance 请查看访问要求 1 路由页签 页面 启用 隐藏 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "15"
+      - cell "平台用户": 平台用户
+      - cell "platform-users-list"
+      - cell "-":
+        - generic: "-"
+      - cell "/platform/users/governance"
+      - cell "请查看访问要求"
+      - cell "1"
+      - cell "路由页签"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "16 租户用户代管 platform-users-tenant-list - /platform/users/tenant-stewardship 请查看访问要求 9 路由页签 页面 启用 隐藏 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "16"
+      - cell "租户用户代管": 租户用户代管
+      - cell "platform-users-tenant-list"
+      - cell "-":
+        - generic: "-"
+      - cell "/platform/users/tenant-stewardship"
+      - cell "请查看访问要求"
+      - cell "9"
+      - cell "路由页签"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "17 平台角色赋权审批 platform-role-assignment-requests solution /platform/role-assignment-requests 请查看访问要求 9 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "17"
+      - cell "平台角色赋权审批": 平台角色赋权审批
+      - cell "platform-role-assignment-requests"
+      - cell "solution":
+        - img "solution":
+      - cell "/platform/role-assignment-requests"
+      - cell "请查看访问要求"
+      - cell "9"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "18 授权审计 authorization-audit - /system/audit/authorization 请查看访问要求 10 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "18"
+      - cell "授权审计": 授权审计
+      - cell "authorization-audit"
+      - cell "-":
+        - generic: "-"
+      - cell "/system/audit/authorization"
+      - cell "请查看访问要求"
+      - cell "10"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "19 策略发布 platform-policy-proposals menu /platform/policies 请查看访问要求 10 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "19"
+      - cell "策略发布": 策略发布
+      - cell "platform-policy-proposals"
+      - cell "menu":
+        - img "menu":
+      - cell "/platform/policies"
+      - cell "请查看访问要求"
+      - cell "10"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "20 平台角色约束 platform-role-constraints team /platform/role-constraints 请查看访问要求 13 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "20"
+      - cell "平台角色约束": 平台角色约束
+      - cell "platform-role-constraints"
+      - cell "team":
+        - img "team":
+      - cell "/platform/role-constraints"
+      - cell "请查看访问要求"
+      - cell "13"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "21 编号规则 numbering-rule menu /system/numbering 请查看访问要求 80 独立页面 页面 启用 显示 不缓存 页面关联 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "21"
+      - cell "编号规则": 编号规则
+      - cell "numbering-rule"
+      - cell "menu":
+        - img "menu":
+      - cell "/system/numbering"
+      - cell "请查看访问要求"
+      - cell "80"
+      - cell "独立页面"
+      - cell "页面":
+        - generic: 页面
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "页面关联 访问要求 plus 子菜单":
+        - button "页面关联":
+          - generic: 页面关联
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "22 展开子菜单 个人页 profile user /profile 请查看访问要求 3 导航分组 目录 启用 显示 不适用 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "22"
+      - cell "展开子菜单 个人页":
+        - button "展开子菜单":
+          - img "plus":
+        - text: 个人页
+      - cell "profile"
+      - cell "user":
+        - img "user":
+      - cell "/profile"
+      - cell "请查看访问要求"
+      - cell "3"
+      - cell "导航分组"
+      - cell "目录":
+        - generic: 目录
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不适用":
+        - generic: 不适用
+      - cell "访问要求 plus 子菜单":
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单":
+          - img "plus":
+          - generic: 子菜单
+    - row "23 异常页 exception menu /exception 请查看访问要求 4 导航分组 目录 启用 隐藏 不适用 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "23"
+      - cell "异常页": 异常页
+      - cell "exception"
+      - cell "menu":
+        - img "menu":
+      - cell "/exception"
+      - cell "请查看访问要求"
+      - cell "4"
+      - cell "导航分组"
+      - cell "目录":
+        - generic: 目录
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "不适用":
+        - generic: 不适用
+      - cell "访问要求 plus 子菜单":
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单" [disabled]:
+          - img "plus":
+          - generic: 子菜单
+    - row "24 展开子菜单 高级工具 monitor alert /monitor 请查看访问要求 5 导航分组 目录 启用 显示 不适用 访问要求 plus 子菜单":
+      - cell:
+        - checkbox
+      - cell "24"
+      - cell "展开子菜单 高级工具":
+        - button "展开子菜单":
+          - img "plus":
+        - text: 高级工具
+      - cell "monitor"
+      - cell "alert":
+        - img "alert":
+      - cell "/monitor"
+      - cell "请查看访问要求"
+      - cell "5"
+      - cell "导航分组"
+      - cell "目录":
+        - generic: 目录
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不适用":
+        - generic: 不适用
+      - cell "访问要求 plus 子菜单":
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单":
+          - img "plus":
+          - generic: 子菜单
+- generic "Toggle devtools panel":
+- generic "Toggle Component Inspector":

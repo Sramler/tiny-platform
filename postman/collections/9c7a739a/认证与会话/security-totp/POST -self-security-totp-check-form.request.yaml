@@ -1,0 +1,37 @@
+$kind: http-request
+id: 97fd1455-dd1d-55b9-850b-8b259b3b337f
+name: POST /self/security/totp/check-form
+description: |-
+  提交 TOTP 登录页面的表单。使用已有密码会话的同源 Cookie 和 CSRF。表单必填 totpCode（6 位数字，保留前导零）和 redirect（站内相对路径，例 /）。浏览器也可用 GET /csrf 得到的 parameterName 和 token 放入隐藏表单字段。
+
+  查看 302 的 Location。普通站内跳转示例先到 /bootstrap，再进入目标页。跳回登录或验证页时保留错误提示并按页面处理。完成后重新读取当前用户确认会话。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/SecurityController.java:238`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/totp/check-form"
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+body:
+  type: urlencoded
+  content:
+    - key: totpCode
+      value: "{{totpCode}}"
+      description: 必填，当前六位验证码，仅在本地私有变量提供
+    - key: redirect
+      value: /
+      description: 必填，站内相对路径
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('表单验证后进入启动页', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location') || '').to.match(/(?:^|\/)bootstrap(?:[?]|$)/); });
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/POST -self-security-totp-check-form.resources/examples
+order: 2000

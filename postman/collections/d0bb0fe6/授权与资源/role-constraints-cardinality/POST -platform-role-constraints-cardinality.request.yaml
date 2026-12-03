@@ -1,0 +1,49 @@
+$kind: http-request
+id: 017b95fc-b37c-5e02-9437-80ab959440e4
+name: POST /platform/role-constraints/cardinality
+description: |-
+  POST /platform/role-constraints/cardinality
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `roleId`：`Long`，校验声明 `[{"name": "NotNull", "args": {}}, {"name": "Min", "args": {"value": 1}}]`
+  - `scopeType`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}]`
+  - `maxAssignments`：`int`，校验声明 `[{"name": "Min", "args": {"value": 1}}]`
+
+  前端调用契约：使用获准的平台活动作用域。Body 必填字段：roleId、scopeType、maxAssignments。角色 ID 取选项或现有规则。 scopeType 使用规则作用域类型，前端默认 PLATFORM，创建时 maxAssignments 为数量上限。 使用同源 Session、CSRF 和前端的 X-Idempotency-Key。相同提交重试沿用同一幂等键。
+
+  示例标识为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleConstraintRuleController.java:76`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/role-constraints/cardinality"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: X-Idempotency-Key
+    value: "{{roleConstraintCommandKey}}"
+    description: 为一次独立提交填写幂等键，重试时复用
+body:
+  type: json
+  content: |-
+    {
+      "roleId": {{roleId}},
+      "scopeType": "PLATFORM",
+      "maxAssignments": 5
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色规则或选项响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/POST -platform-role-constraints-cardinality.resources/examples
+order: 3000

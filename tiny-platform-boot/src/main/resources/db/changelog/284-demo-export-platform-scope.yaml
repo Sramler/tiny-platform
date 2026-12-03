@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 284-demo-export-platform-scope
+      author: codex
+      comment: Allow demo export usage rows with NULL tenant_id for platform scope.
+      preConditions:
+        - onFail: MARK_RAN
+        - tableExists:
+            tableName: demo_export_usage
+      changes:
+        - dropNotNullConstraint:
+            tableName: demo_export_usage
+            columnName: tenant_id
+            columnDataType: BIGINT
+      rollback:
+        - addNotNullConstraint:
+            tableName: demo_export_usage
+            columnName: tenant_id
+            columnDataType: BIGINT

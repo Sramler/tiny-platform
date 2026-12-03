@@ -1,0 +1,163 @@
+### Result
+{
+  "detailStatus": 200,
+  "detail": {
+    "id": "2",
+    "revision": "2",
+    "definition": {
+      "amount": 2,
+      "apiKey": "",
+      "attachmentInfo": [],
+      "billable": true,
+      "categoryPath": "[]",
+      "currency": "CNY",
+      "customerName": "",
+      "description": "",
+      "discountPercentage": 0,
+      "notes": "",
+      "paymentMethod": "ALIPAY",
+      "planTier": "standard",
+      "priority": "MEDIUM",
+      "productCode": "RV20261031DEMOAUTH",
+      "productName": "RV 专用授权验收 已修改",
+      "qualityScore": 0,
+      "region": "",
+      "searchKeyword": "",
+      "selectedFeatures": [],
+      "status": "UNBILLED",
+      "tags": [],
+      "themeColor": "#1890ff",
+      "unit": "次",
+      "unitPrice": 1,
+      "usageDate": "2026-10-31",
+      "usageQty": 2
+    }
+  },
+  "listStatus": 200,
+  "list": {
+    "total": "1",
+    "rows": [
+      {
+        "id": "2",
+        "revision": "2",
+        "definition": {
+          "amount": 2,
+          "apiKey": "",
+          "attachmentInfo": [],
+          "billable": true,
+          "categoryPath": "[]",
+          "currency": "CNY",
+          "customerName": "",
+          "description": "",
+          "discountPercentage": 0,
+          "notes": "",
+          "paymentMethod": "ALIPAY",
+          "planTier": "standard",
+          "priority": "MEDIUM",
+          "productCode": "RV20261031DEMOAUTH",
+          "productName": "RV 专用授权验收 已修改",
+          "qualityScore": 0,
+          "region": "",
+          "searchKeyword": "",
+          "selectedFeatures": [],
+          "status": "UNBILLED",
+          "tags": [],
+          "themeColor": "#1890ff",
+          "unit": "次",
+          "unitPrice": 1,
+          "usageDate": "2026-10-31",
+          "usageQty": 2
+        }
+      }
+    ]
+  },
+  "update": [
+    {
+      "url": "http://localhost:5173/demo/export-usage/prepare/update",
+      "status": 200,
+      "body": {
+        "previewId": "f23cf96f-2825-4282-906e-d7aae41492f9",
+        "commandId": "90c78f5f-5f9b-4e24-a35d-6d5dc86c185c",
+        "verb": "update",
+        "inputHash": "b1c4e3d8c3fe2ad7376b5a3aedf429e4a3275a38b37ccdb3a00d2ee59e748f23",
+        "sourceHash": "860827e779c4173fcccad57382af0fe96f38cd7b166bdb6c0af6b80cc0bff292",
+        "releaseEpoch": "15",
+        "expiresAt": "2026-10-31T03:17:48.138323Z"
+      },
+      "request": {
+        "commandId": "90c78f5f-5f9b-4e24-a35d-6d5dc86c185c",
+        "input": {
+          "id": "2",
+          "expectedRevision": "1",
+          "definition": {
+            "metadata": null,
+            "usageDate": "2026-10-31",
+            "productCode": "RV20261031DEMOAUTH",
+            "productName": "RV 专用授权验收 已修改",
+            "planTier": "standard",
+            "region": "",
+            "usageQty": 2,
+            "unit": "次",
+            "unitPrice": 1,
+            "amount": 2,
+            "currency": "CNY",
+            "taxRate": null,
+            "billable": true,
+            "status": "UNBILLED",
+            "description": "",
+            "priority": "MEDIUM",
+            "tags": [],
+            "usageTime": null,
+            "qualityScore": 0,
+            "discountPercentage": 0,
+            "categoryPath": "[]",
+            "departmentId": null,
+            "customerName": "",
+            "themeColor": "#1890ff",
+            "apiKey": "",
+            "searchKeyword": "",
+            "startDate": null,
+            "endDate": null,
+            "selectedFeatures": [],
+            "minValue": null,
+            "maxValue": null,
+            "startTime": null,
+            "endTime": null,
+            "paymentMethod": "ALIPAY",
+            "notes": "",
+            "attachmentInfo": []
+          }
+        },
+        "expectedActorId": "1481",
+        "expectedScopeType": "PLATFORM",
+        "expectedScopeId": null
+      }
+    },
+    {
+      "url": "http://localhost:5173/demo/export-usage/commit/update",
+      "status": 200,
+      "body": {
+        "mutation": {
+          "commandId": "90c78f5f-5f9b-4e24-a35d-6d5dc86c185c",
+          "resultRevision": "2",
+          "affectedIds": [
+            "2"
+          ]
+        }
+      },
+      "request": {
+        "commandId": "90c78f5f-5f9b-4e24-a35d-6d5dc86c185c",
+        "previewId": "f23cf96f-2825-4282-906e-d7aae41492f9"
+      }
+    }
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const r=await fetch("/demo/export-usage/2");const l=await fetch("/demo/export-usage?page=0&size=10");return {detailStatus:r.status,detail:await r.json(),listStatus:l.status,list:await l.json(),update:window.__demoAcceptanceUpdate??null};}');
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-53-40-168Z.log#L704-L719

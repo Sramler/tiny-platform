@@ -1,0 +1,2450 @@
+[
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/ui-actions"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "POST",
+    "route_template": "/sys/ui-actions"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "POST",
+    "route_template": "/sys/ui-actions/batch/delete"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/ui-actions/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "PUT",
+    "route_template": "/sys/ui-actions/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "DELETE",
+    "route_template": "/sys/ui-actions/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/ui-actions/{id}/requirements"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "PUT",
+    "route_template": "/sys/ui-actions/{id}/requirements"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/ui-actions/{id}/api-dependencies"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "PUT",
+    "route_template": "/sys/ui-actions/{id}/api-dependencies"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/api-endpoints"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "POST",
+    "route_template": "/sys/api-endpoints"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "POST",
+    "route_template": "/sys/api-endpoints/batch/delete"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/api-endpoints/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "PUT",
+    "route_template": "/sys/api-endpoints/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "DELETE",
+    "route_template": "/sys/api-endpoints/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/api-endpoints/{id}/requirements"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "PUT",
+    "route_template": "/sys/api-endpoints/{id}/requirements"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Carrier",
+    "http_method": "GET",
+    "route_template": "/sys/api-endpoints/{id}/dependents"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "POST",
+    "route_template": "/sys/menus"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus/tree"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus/tree/all"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus/check-name"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus/check-url"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "POST",
+    "route_template": "/sys/menus/batch/delete"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus/parent/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "PUT",
+    "route_template": "/sys/menus/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "DELETE",
+    "route_template": "/sys/menus/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "PUT",
+    "route_template": "/sys/menus/{id}/sort"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus/{id}/api-dependencies"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "PUT",
+    "route_template": "/sys/menus/{id}/api-dependencies"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "GET",
+    "route_template": "/sys/menus/{id}/requirements"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Menu",
+    "http_method": "PUT",
+    "route_template": "/sys/menus/{id}/requirements"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantBaselineSelection",
+    "http_method": "GET",
+    "route_template": "/platform/tenant-baselines"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantBaselineSelection",
+    "http_method": "GET",
+    "route_template": "/platform/tenant-baselines/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TokenInspection",
+    "http_method": "POST",
+    "route_template": "/sys/platform/token-debug/decode"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "UiActionNavigation",
+    "http_method": "GET",
+    "route_template": "/sys/navigation/ui-actions"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantNativeEntry",
+    "http_method": "GET",
+    "route_template": "/sys/tenants/{id}/platform-template/diff"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantNativeEntry",
+    "http_method": "POST",
+    "route_template": "/sys/tenants"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantNativeEntry",
+    "http_method": "POST",
+    "route_template": "/sys/tenants/precheck"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentMetrics",
+    "http_method": "GET",
+    "route_template": "/metrics/idempotent"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentMetrics",
+    "http_method": "GET",
+    "route_template": "/metrics/idempotent/top-keys"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentMetrics",
+    "http_method": "GET",
+    "route_template": "/metrics/idempotent/mq"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "GET",
+    "route_template": "/console/rules"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "POST",
+    "route_template": "/console/rules"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "POST",
+    "route_template": "/console/rules/enable"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "POST",
+    "route_template": "/console/rules/disable"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "GET",
+    "route_template": "/console/records"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "POST",
+    "route_template": "/console/records/retry"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "GET",
+    "route_template": "/console/blacklist"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "POST",
+    "route_template": "/console/blacklist"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "PUT",
+    "route_template": "/console/rules/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "DELETE",
+    "route_template": "/console/rules/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "IdempotentConsole",
+    "http_method": "DELETE",
+    "route_template": "/console/blacklist/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/platform/user-provisions"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/sys/user-provisions"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "GET",
+    "route_template": "/sys/users/{id}/profile"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "PUT",
+    "route_template": "/sys/users/{id}/profile"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "NativeIdentity",
+    "http_method": "GET",
+    "route_template": "/platform/identities/{id}/password-reset"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/platform/identities/{id}/password-reset"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/platform/identities"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "NativeIdentity",
+    "http_method": "GET",
+    "route_template": "/platform/identities/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/platform/identities/{id}/deletion"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "NativeIdentity",
+    "http_method": "PUT",
+    "route_template": "/platform/identities/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "GET",
+    "route_template": "/self/identity/profile"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "PUT",
+    "route_template": "/self/identity/profile"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "GET",
+    "route_template": "/self/identity/credential"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/self/identity/password"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "GET",
+    "route_template": "/self/identity/totp"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/self/identity/totp/enrollments"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/self/identity/totp/enrollments/{enrollment}/activate"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeIdentity",
+    "http_method": "POST",
+    "route_template": "/self/identity/totp/revoke"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeAvatar",
+    "http_method": "GET",
+    "route_template": "/sys/users/current/avatar"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeAvatar",
+    "http_method": "POST",
+    "route_template": "/sys/users/current/avatar"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeAvatar",
+    "http_method": "DELETE",
+    "route_template": "/sys/users/current/avatar"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeAvatar",
+    "http_method": "POST",
+    "route_template": "/sys/users/current/avatar/prepare"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeAvatar",
+    "http_method": "POST",
+    "route_template": "/sys/users/current/avatar/delete-prepare"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeAvatar",
+    "http_method": "GET",
+    "route_template": "/sys/users/{id}/avatar"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeExport",
+    "http_method": "POST",
+    "route_template": "/export/sync"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeExport",
+    "http_method": "POST",
+    "route_template": "/export/prepare/sync"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeExport",
+    "http_method": "POST",
+    "route_template": "/export/async"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeExport",
+    "http_method": "POST",
+    "route_template": "/export/prepare/async"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeExport",
+    "http_method": "GET",
+    "route_template": "/export/task/{task}/download"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "GET",
+    "route_template": "/demo/export-usage"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "GET",
+    "route_template": "/demo/export-usage/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "GET",
+    "route_template": "/demo/export-usage/generate/{job}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/prepare/create"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/prepare/update"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/prepare/delete"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/prepare/clear"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/prepare/generate"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/commit/create"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/commit/update"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/commit/delete"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/commit/clear"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NativeDemoUsage",
+    "http_method": "POST",
+    "route_template": "/demo/export-usage/commit/generate"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingGovernance",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/governance/quota"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingGovernance",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/governance/template-diff"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingGovernance",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/governance/derive-missing"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingAllocation",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/numbers/manual"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingAllocation",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/numbers/{id}/release"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingAllocation",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/numbers/{id}/void"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingAllocation",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/numbers/{id}/replace"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingLedger",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/numbers"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingLedger",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/numbers/export"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingLedger",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/numbers/sequence-states"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingLedger",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/numbers/{id}/history"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingRegulatory",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/regulatory/entries"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingRegulatory",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/regulatory/postings"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingRegulatory",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/regulatory/actions"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingRegulatory",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/regulatory/actions/{id}/approve"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingRegulatory",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/regulatory/actions/{id}/reject"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingBusinessFlow",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/business-flow/external-numbers"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingBusinessFlow",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/business-flow/{type}/{key}/external-numbers"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingBusinessFlow",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/business-flow/relations"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "NumberingBusinessFlow",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/business-flow/{type}/{key}/relations"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/rules"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/rules/audit"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/drafts"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/structured-drafts"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/rules/{rule}/versions"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "DELETE",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "GET",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/structured"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "PUT",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/structured"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/copy-to-draft"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/preview"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/detailed-preview"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/publish"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/retire"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "NumberingRule",
+    "http_method": "POST",
+    "route_template": "/sys/numbering/rules/{rule}/versions/{version}/schedule-publication"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "GET",
+    "route_template": "/sys/tenant-memberships"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "GET",
+    "route_template": "/sys/tenant-memberships/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "POST",
+    "route_template": "/sys/tenant-memberships/{id}/suspend"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "POST",
+    "route_template": "/sys/tenant-memberships/batch/suspend"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "POST",
+    "route_template": "/sys/tenant-memberships/{id}/resume"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "POST",
+    "route_template": "/sys/tenant-memberships/batch/resume"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "POST",
+    "route_template": "/sys/tenant-memberships/{id}/remove"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantMembership",
+    "http_method": "POST",
+    "route_template": "/sys/tenant-memberships/batch/remove"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationAffiliation",
+    "http_method": "GET",
+    "route_template": "/sys/organization-affiliations/user/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationAffiliation",
+    "http_method": "GET",
+    "route_template": "/sys/organization-affiliations/unit/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationAffiliation",
+    "http_method": "PUT",
+    "route_template": "/sys/organization-affiliations/user/{user}/unit/{unit}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PolicyPublication",
+    "http_method": "GET",
+    "route_template": "/platform/policies/proposals"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PolicyPublication",
+    "http_method": "POST",
+    "route_template": "/platform/policies/proposals"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PolicyPublication",
+    "http_method": "GET",
+    "route_template": "/platform/policies/proposals/{proposal}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PolicyPublication",
+    "http_method": "POST",
+    "route_template": "/platform/policies/proposals/{proposal}/approve"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "ExportTaskQuery",
+    "http_method": "GET",
+    "route_template": "/sys/export/tasks"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "ExportTaskQuery",
+    "http_method": "GET",
+    "route_template": "/sys/export/tasks/{task}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "ChainRunControl",
+    "http_method": "GET",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/control"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "ChainRunControl",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/control/pause"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "ChainRunControl",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/control/resume"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/chains/{chain}/versions"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "POST",
+    "route_template": "/sys/scheduling/chains/{chain}/versions"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/chains/{chain}/versions/{version}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "PUT",
+    "route_template": "/sys/scheduling/chains/{chain}/versions/{version}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "DELETE",
+    "route_template": "/sys/scheduling/chains/{chain}/versions/{version}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "POST",
+    "route_template": "/sys/scheduling/chains/{chain}/versions/{version}/publish"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "POST",
+    "route_template": "/sys/scheduling/chains/{chain}/versions/{version}/archive"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "PUT",
+    "route_template": "/sys/scheduling/chains/{chain}/versions/{version}/viewport"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "ExportTaskQuery",
+    "http_method": "GET",
+    "route_template": "/platform/export/tasks"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "ExportTaskQuery",
+    "http_method": "GET",
+    "route_template": "/platform/export/tasks/{task}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "ChainRunControl",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/chain/{chain}/run/{run}/control"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "ChainRunControl",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/chain/{chain}/run/{run}/control/pause"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "ChainRunControl",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/chain/{chain}/run/{run}/control/resume"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/chains/{chain}/versions"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/chains/{chain}/versions"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/chains/{chain}/versions/{version}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "PUT",
+    "route_template": "/platform/scheduling/chains/{chain}/versions/{version}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "DELETE",
+    "route_template": "/platform/scheduling/chains/{chain}/versions/{version}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/chains/{chain}/versions/{version}/publish"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/chains/{chain}/versions/{version}/archive"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChainVersion",
+    "http_method": "PUT",
+    "route_template": "/platform/scheduling/chains/{chain}/versions/{version}/viewport"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/task/{task}/runs"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/chain/runs"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/chain/{chain}/runs"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/chain/{chain}/run/{run}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/nodes"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/node/{node}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/chain/{chain}/stats"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/execution-log"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/execution-log/{log}/control"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/execution-log/{log}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingRuntime",
+    "http_method": "GET",
+    "route_template": "/scheduling/task-instance/{instance}/log"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/execution-log/{log}/control"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/task/{task}/trigger"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/trigger"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/stop"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/retry"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/node/{node}/trigger"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/node/{node}/retry"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/node/{node}/pause"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "SchedulingDispatch",
+    "http_method": "POST",
+    "route_template": "/scheduling/chain/{chain}/run/{run}/node/{node}/resume"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/types"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "POST",
+    "route_template": "/dict/types"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/types/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "PUT",
+    "route_template": "/dict/types/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "DELETE",
+    "route_template": "/dict/types/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "POST",
+    "route_template": "/dict/types/batch/delete"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/types/code/{code}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/types/current"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/types/{id}/overlay-candidates"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/items"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "POST",
+    "route_template": "/dict/items"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/items/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "PUT",
+    "route_template": "/dict/items/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "DELETE",
+    "route_template": "/dict/items/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "POST",
+    "route_template": "/dict/items/batch/delete"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/items/code/{code}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/items/type/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/items/map/{code}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/items/label/{code}/{value}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "POST",
+    "route_template": "/dict/overlays"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "GET",
+    "route_template": "/dict/overlays/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "PUT",
+    "route_template": "/dict/overlays/{id}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantDictionary",
+    "http_method": "DELETE",
+    "route_template": "/dict/overlays/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/types"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "POST",
+    "route_template": "/platform/dict/types"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/types/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "PUT",
+    "route_template": "/platform/dict/types/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "DELETE",
+    "route_template": "/platform/dict/types/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "POST",
+    "route_template": "/platform/dict/types/batch/delete"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/types/code/{code}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/types/{id}/overrides"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/types/{id}/overrides/{tenant}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/items"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "POST",
+    "route_template": "/platform/dict/items"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/items/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "PUT",
+    "route_template": "/platform/dict/items/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "DELETE",
+    "route_template": "/platform/dict/items/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "POST",
+    "route_template": "/platform/dict/items/batch/delete"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/items/code/{code}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/items/type/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/items/map/{code}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformDictionary",
+    "http_method": "GET",
+    "route_template": "/platform/dict/items/label/{code}/{value}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "GET",
+    "route_template": "/platform/roles/options"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "GET",
+    "route_template": "/platform/role-assignment-requests"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "POST",
+    "route_template": "/platform/role-assignment-requests/precheck"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "POST",
+    "route_template": "/platform/role-assignment-requests"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "GET",
+    "route_template": "/platform/role-assignment-requests/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "POST",
+    "route_template": "/platform/role-assignment-requests/{id}/approve"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "POST",
+    "route_template": "/platform/role-assignment-requests/{id}/reject"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleApproval",
+    "http_method": "POST",
+    "route_template": "/platform/role-assignment-requests/{id}/cancel"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "PUT",
+    "route_template": "/sys/tenants/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "GET",
+    "route_template": "/sys/tenants"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "GET",
+    "route_template": "/sys/tenants/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "GET",
+    "route_template": "/sys/tenants/{id}/permission-summary"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "DELETE",
+    "route_template": "/sys/tenants/{id}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "POST",
+    "route_template": "/sys/tenants/batch-delete"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "GET",
+    "route_template": "/platform/tenants/{tenant}/users"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "GET",
+    "route_template": "/platform/tenants/{tenant}/users/{user}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "POST",
+    "route_template": "/sys/tenants/{id}/freeze"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "POST",
+    "route_template": "/sys/tenants/{id}/unfreeze"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "TenantGovernance",
+    "http_method": "POST",
+    "route_template": "/sys/tenants/{id}/decommission"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/models"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/models/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/models/{id}/validate"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "PUT",
+    "route_template": "/process/models/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "DELETE",
+    "route_template": "/process/models/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/models/{id}/deploy"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "Workflow",
+    "http_method": "DELETE",
+    "route_template": "/process/deployment/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/definition/{id}/xml"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "Workflow",
+    "http_method": "DELETE",
+    "route_template": "/process/definition/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/instance/{id}/cancellation-preview"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/engine/info"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/models"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/models/groups"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/deployments"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/definitions"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/history/instances"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/history/tasks"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/instances"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "GET",
+    "route_template": "/process/tasks"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "DELETE",
+    "route_template": "/process/instance/{id}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/validate"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/fix-validation-errors"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/deploy"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/start"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/instance/{id}/suspend"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/instance/{id}/activate"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/task/{id}/claim"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "Workflow",
+    "http_method": "POST",
+    "route_template": "/process/task/{id}/complete"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/platform/role-constraints/hierarchy"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/platform/role-constraints/hierarchy"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/platform/role-constraints/hierarchy"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/sys/role-constraints/hierarchy"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/sys/role-constraints/hierarchy"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/sys/role-constraints/hierarchy"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/platform/role-constraints/mutex"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/platform/role-constraints/mutex"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/platform/role-constraints/mutex"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/sys/role-constraints/mutex"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/sys/role-constraints/mutex"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/sys/role-constraints/mutex"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/platform/role-constraints/prerequisite"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/platform/role-constraints/prerequisite"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/platform/role-constraints/prerequisite"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/sys/role-constraints/prerequisite"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/sys/role-constraints/prerequisite"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/sys/role-constraints/prerequisite"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/platform/role-constraints/cardinality"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/platform/role-constraints/cardinality"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/platform/role-constraints/cardinality"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintRead",
+    "http_method": "GET",
+    "route_template": "/sys/role-constraints/cardinality"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "POST",
+    "route_template": "/sys/role-constraints/cardinality"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintMutation",
+    "http_method": "DELETE",
+    "route_template": "/sys/role-constraints/cardinality"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleConstraintViolation",
+    "http_method": "GET",
+    "route_template": "/platform/role-constraints/violations"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleConstraintViolation",
+    "http_method": "GET",
+    "route_template": "/sys/role-constraints/violations"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "GrantCondition",
+    "http_method": "PUT",
+    "route_template": "/sys/roles/{id1}/permission-grants"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "GrantCondition",
+    "http_method": "GET",
+    "route_template": "/sys/roles/{id1}/permission-grants/{id2}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "GrantCondition",
+    "http_method": "PUT",
+    "route_template": "/sys/roles/{id1}/permission-grants/{id2}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RolePermissionRead",
+    "http_method": "GET",
+    "route_template": "/sys/roles/{id1}/permissions"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RolePermissionRead",
+    "http_method": "GET",
+    "route_template": "/sys/roles/{id1}/navigation-grants"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RoleDefinition",
+    "http_method": "POST",
+    "route_template": "/sys/roles"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RoleDefinition",
+    "http_method": "PUT",
+    "route_template": "/sys/roles/{id1}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RoleDefinition",
+    "http_method": "DELETE",
+    "route_template": "/sys/roles/{id1}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RolePermissionChange",
+    "http_method": "PATCH",
+    "route_template": "/sys/roles/{id1}/permissions"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RolePermissionChange",
+    "http_method": "PUT",
+    "route_template": "/sys/roles/{id1}/navigation-grants"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "PermissionStatus",
+    "http_method": "PATCH",
+    "route_template": "/sys/permissions/{id1}/enabled"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "PermissionRead",
+    "http_method": "GET",
+    "route_template": "/sys/permissions"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "PermissionRead",
+    "http_method": "GET",
+    "route_template": "/sys/permissions/options"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "PermissionRead",
+    "http_method": "GET",
+    "route_template": "/sys/permissions/{id1}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "PermissionRead",
+    "http_method": "GET",
+    "route_template": "/sys/permissions/{id1}/roles"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PermissionRead",
+    "http_method": "GET",
+    "route_template": "/sys/permissions/{id1}/workflow-snapshot"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleMember",
+    "http_method": "GET",
+    "route_template": "/sys/roles/{id1}/member-candidates"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleMember",
+    "http_method": "GET",
+    "route_template": "/sys/roles/{id1}/members"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "RoleMember",
+    "http_method": "PATCH",
+    "route_template": "/sys/roles/{id1}/members"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "UserRole",
+    "http_method": "GET",
+    "route_template": "/sys/users/{id1}/role-candidates"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "UserRole",
+    "http_method": "GET",
+    "route_template": "/sys/users/{id1}/role-assignments"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "UserRole",
+    "http_method": "PATCH",
+    "route_template": "/sys/users/{id1}/role-assignments"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RoleRead",
+    "http_method": "GET",
+    "route_template": "/sys/roles"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RoleRead",
+    "http_method": "GET",
+    "route_template": "/sys/roles/all"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "RoleRead",
+    "http_method": "GET",
+    "route_template": "/sys/roles/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "RoleRead",
+    "http_method": "GET",
+    "route_template": "/sys/roles/{id1}/workflow-snapshot"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationQuery",
+    "http_method": "GET",
+    "route_template": "/sys/org/tree"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationQuery",
+    "http_method": "GET",
+    "route_template": "/sys/org/list"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationQuery",
+    "http_method": "GET",
+    "route_template": "/sys/org/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationCommand",
+    "http_method": "POST",
+    "route_template": "/sys/organization-commands"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationCommand",
+    "http_method": "GET",
+    "route_template": "/sys/organization-commands/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationCommand",
+    "http_method": "PUT",
+    "route_template": "/sys/organization-commands/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "OrganizationCommand",
+    "http_method": "DELETE",
+    "route_template": "/sys/organization-commands/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTask",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/tasks"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTask",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/tasks"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTask",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/tasks/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTask",
+    "http_method": "PUT",
+    "route_template": "/platform/scheduling/tasks/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTask",
+    "http_method": "DELETE",
+    "route_template": "/platform/scheduling/tasks/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTask",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/tasks"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTask",
+    "http_method": "POST",
+    "route_template": "/sys/scheduling/tasks"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTask",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/tasks/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTask",
+    "http_method": "PUT",
+    "route_template": "/sys/scheduling/tasks/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTask",
+    "http_method": "DELETE",
+    "route_template": "/sys/scheduling/tasks/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/task-types"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/task-types"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/task-types/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "PUT",
+    "route_template": "/platform/scheduling/task-types/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "DELETE",
+    "route_template": "/platform/scheduling/task-types/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/task-types"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "POST",
+    "route_template": "/sys/scheduling/task-types"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/task-types/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "PUT",
+    "route_template": "/sys/scheduling/task-types/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingTaskType",
+    "http_method": "DELETE",
+    "route_template": "/sys/scheduling/task-types/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChain",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/chains"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChain",
+    "http_method": "POST",
+    "route_template": "/platform/scheduling/chains"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChain",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/chains/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChain",
+    "http_method": "PUT",
+    "route_template": "/platform/scheduling/chains/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingChain",
+    "http_method": "DELETE",
+    "route_template": "/platform/scheduling/chains/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChain",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/chains"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChain",
+    "http_method": "POST",
+    "route_template": "/sys/scheduling/chains"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChain",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/chains/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChain",
+    "http_method": "PUT",
+    "route_template": "/sys/scheduling/chains/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingChain",
+    "http_method": "DELETE",
+    "route_template": "/sys/scheduling/chains/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingExecutor",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/executors"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingExecutor",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/executors"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingCluster",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/cluster"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingAudit",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/audits"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "SchedulingAudit",
+    "http_method": "GET",
+    "route_template": "/platform/scheduling/audits/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingAudit",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/audits"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "SchedulingAudit",
+    "http_method": "GET",
+    "route_template": "/sys/scheduling/audits/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "POST",
+    "route_template": "/platform/users/batch-delete"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "POST",
+    "route_template": "/platform/users"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "PATCH",
+    "route_template": "/platform/users/{id1}/status"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "PATCH",
+    "route_template": "/platform/users/{id1}/roles"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "POST",
+    "route_template": "/platform/users/{id1}/roles/precheck"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "GET",
+    "route_template": "/platform/users"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "GET",
+    "route_template": "/platform/users/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "PlatformUser",
+    "http_method": "GET",
+    "route_template": "/platform/users/{id1}/roles"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantUser",
+    "http_method": "GET",
+    "route_template": "/sys/users"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "TenantUser",
+    "http_method": "GET",
+    "route_template": "/sys/users/{id1}"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authorization"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authorization/summary"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authorization/export"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authorization/by-event-type"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authorization/by-user/{id1}"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authorization"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authorization/summary"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authorization/export"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authorization/by-event-type"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthorizationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authorization/by-user/{id1}"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "AuthenticationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/users/current/login-history"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthenticationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authentication"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthenticationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authentication/summary"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthenticationAuditRead",
+    "http_method": "GET",
+    "route_template": "/platform/audit/authentication/export"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthenticationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authentication"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthenticationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authentication/summary"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthenticationAuditRead",
+    "http_method": "GET",
+    "route_template": "/sys/audit/authentication/export"
+  },
+  {
+    "scope": "PLATFORM",
+    "binding_id": "AuthorizationAuditRetention",
+    "http_method": "DELETE",
+    "route_template": "/platform/audit/authorization/purge"
+  },
+  {
+    "scope": "TENANT",
+    "binding_id": "AuthorizationAuditRetention",
+    "http_method": "DELETE",
+    "route_template": "/sys/audit/authorization/purge"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "OperationVerificationConfiguration",
+    "http_method": "GET",
+    "route_template": "/sys/api-endpoints/{id}/operation-verification"
+  },
+  {
+    "scope": "PLATFORM_OR_TENANT",
+    "binding_id": "OperationVerificationConfiguration",
+    "http_method": "PUT",
+    "route_template": "/sys/api-endpoints/{id}/operation-verification"
+  }
+]

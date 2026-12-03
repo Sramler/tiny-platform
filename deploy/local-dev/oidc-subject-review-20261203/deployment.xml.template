@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <preConditions onFail="HALT" onError="HALT">
+        <dbms type="mysql"/>
+        <sqlCheck expectedResult="1">
+            SELECT IF(DATABASE() = 'tiny_web' AND @@server_uuid = 'dc67ad14-9914-11f0-8286-9863279b9310', 1, 0)
+        </sqlCheck>
+        <sqlCheck expectedResult="4">
+            SELECT COUNT(*) FROM `user` WHERE (id, create_time) IN (
+                (1298, '2025-12-20 23:27:32'), (1301, '2026-03-10 20:06:43'),
+                (1302, '2026-03-10 20:06:43'), (1304, '2026-03-10 20:07:50'))
+        </sqlCheck>
+    </preConditions>
+    <include file="db/changelog/db.changelog-master.yaml"/>
+    <changeSet id="dev-oidc-reviewed-subjects-20261203" author="tiny-platform" runInTransaction="true"
+               logicalFilePath="deploy/local-dev/oidc-subject-review-20261203/deployment.xml">
+        <preConditions onFail="HALT" onError="HALT">
+            <sqlCheck expectedResult="4">
+                SELECT COUNT(*) FROM DATABASECHANGELOG WHERE
+                    AUTHOR = 'tiny-platform' AND FILENAME = 'db/changelog/614-oidc-public-subject-binding.yaml'
+                    AND EXECTYPE = 'EXECUTED' AND ID IN ('614-oidc-subject-cutover', '614-oidc-public-subjects',
+                        '614-oidc-reviewed-new-issuers', '614-oidc-freeze-issued-subjects')
+            </sqlCheck>
+        </preConditions>
+        <customChange class="com.tiny.platform.migration.OidcSubjectBindingMigration">
+            <param name="mode" value="REVIEWED_BINDING"/>
+            <param name="issuer" value="http://localhost:9000"/>
+            <param name="userId" value="1298"/>
+            <param name="subject" value="@@SUB_1298@@"/>
+            <param name="evidenceRef" value="sha256:c86102d9da5f2fa5d1dc95d54cf720904ed8c10e2f5a289004a9dbf8d834b492#oauth2_authorization:9f2bb495-cdd5-44f5-9b0f-0f2e192be947"/>
+        </customChange>
+        <customChange class="com.tiny.platform.migration.OidcSubjectBindingMigration">
+            <param name="mode" value="REVIEWED_BINDING"/>
+            <param name="issuer" value="http://localhost:9000/default"/>
+            <param name="userId" value="1301"/>
+            <param name="subject" value="@@SUB_1301@@"/>
+            <param name="evidenceRef" value="sha256:c86102d9da5f2fa5d1dc95d54cf720904ed8c10e2f5a289004a9dbf8d834b492#oauth2_authorization:320f85fc-4854-4d04-ae60-42c0dc64dc84"/>
+        </customChange>
+        <customChange class="com.tiny.platform.migration.OidcSubjectBindingMigration">
+            <param name="mode" value="REVIEWED_BINDING"/>
+            <param name="issuer" value="http://localhost:9000/default"/>
+            <param name="userId" value="1302"/>
+            <param name="subject" value="@@SUB_1302@@"/>
+            <param name="evidenceRef" value="sha256:c86102d9da5f2fa5d1dc95d54cf720904ed8c10e2f5a289004a9dbf8d834b492#oauth2_authorization:faf6046d-693b-46bb-85f6-4df15c1ec429"/>
+        </customChange>
+        <customChange class="com.tiny.platform.migration.OidcSubjectBindingMigration">
+            <param name="mode" value="REVIEWED_BINDING"/>
+            <param name="issuer" value="http://localhost:9000/bench-1m"/>
+            <param name="userId" value="1304"/>
+            <param name="subject" value="@@SUB_1304@@"/>
+            <param name="evidenceRef" value="sha256:c86102d9da5f2fa5d1dc95d54cf720904ed8c10e2f5a289004a9dbf8d834b492#oauth2_authorization:9bf22e72-53ba-42fb-bdbe-1cf975be2cad"/>
+        </customChange>
+    </changeSet>
+</databaseChangeLog>

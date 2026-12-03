@@ -174,7 +174,7 @@ tiny-platform/
 **目标构建流程**：
 
 1. 构建前端模块（`packages/tiny-core-ui`、`packages/tiny-core-dict-ui`）
-2. 构建前端应用（`tiny-oauth-server/src/main/webapp`）
+2. 构建前端应用（`tiny-platform-ui`）
 3. 自动复制构建产物到 JAR
 
 **复杂度分析**：
@@ -516,7 +516,7 @@ export const dictRoutes: RouteRecordRaw[] = [
 #### 4.3.3 应用路由整合（tiny-oauth-server/webapp）
 
 ```typescript
-// applications/tiny-oauth-server/src/main/webapp/src/router/index.ts
+// applications/tiny-platform-ui/src/router/index.ts
 import { createCoreRouter, type CoreRouterConfig } from "@tiny/core-ui";
 import { dictRoutes } from "@tiny/core-dict-ui";
 import { useAuth, initPromise } from "@tiny/core-ui";
@@ -608,7 +608,7 @@ export default defineConfig({
 #### 4.4.2 应用构建配置（All-in-one）
 
 ```typescript
-// tiny-oauth-server/src/main/webapp/vite.config.ts
+// tiny-platform-ui/vite.config.ts
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { resolve } from "path";
@@ -801,7 +801,7 @@ export default defineConfig({
   "name": "tiny-platform",
   "version": "1.0.0",
   "private": true,
-  "workspaces": ["packages/*", "tiny-oauth-server/src/main/webapp"],
+  "workspaces": ["packages/*", "tiny-platform-ui"],
   "scripts": {
     "build:modules": "pnpm -r --filter './packages/*' build",
     "build:webapp": "pnpm --filter webapp build:prod",
@@ -820,7 +820,7 @@ export default defineConfig({
 ```yaml
 packages:
   - "packages/*"
-  - "tiny-oauth-server/src/main/webapp"
+  - "tiny-platform-ui"
 ```
 
 **packages/tiny-core-ui/package.json**：
@@ -851,7 +851,7 @@ packages:
 }
 ```
 
-**tiny-oauth-server/src/main/webapp/package.json**：
+**tiny-platform-ui/package.json**：
 
 ```json
 {
@@ -875,7 +875,7 @@ packages:
   "references": [
     { "path": "./packages/tiny-core-ui" },
     { "path": "./packages/tiny-core-dict-ui" },
-    { "path": "./tiny-oauth-server/src/main/webapp" }
+    { "path": "./tiny-platform-ui" }
   ]
 }
 ```
@@ -903,7 +903,7 @@ packages:
 }
 ```
 
-**tiny-oauth-server/src/main/webapp/tsconfig.json**：
+**tiny-platform-ui/tsconfig.json**：
 
 ```json
 {
@@ -929,7 +929,7 @@ packages:
 **Vite 配置支持源码引用**：
 
 ```typescript
-// tiny-oauth-server/src/main/webapp/vite.config.ts
+// tiny-platform-ui/vite.config.ts
 export default defineConfig({
   resolve: {
     alias: {
@@ -2050,7 +2050,7 @@ public class DictController {
 
 **当前状态**：
 
-- 字典管理界面当前位于 `tiny-oauth-server/src/main/webapp/src/views/dict/`
+- 字典管理界面当前位于 `tiny-platform-ui/src/views/dict/`
 - 包含 DictManagement.vue、DictTypeForm.vue、DictItemForm.vue 等组件
 - API 封装在 `api/dict.ts`，组合式函数在 `composables/useDict.ts`
 
@@ -2139,7 +2139,7 @@ const appRoutes = [
 
 **当前状态**：
 
-- Export 前端页面位于 `tiny-oauth-server/src/main/webapp/src/views/export/`
+- Export 前端页面位于 `tiny-platform-ui/src/views/export/`
 - 包含 ExportTask.vue、ExportTaskExamples.vue 等组件
 - API 封装在 `api/export.ts`
 - Export 后端模块已平台化（独立的后端模块）
@@ -2176,7 +2176,7 @@ const appRoutes = [
 **前端页面位置**：
 
 ```
-tiny-oauth-server/src/main/webapp/src/
+tiny-platform-ui/src/
 ├── views/export/
 │   ├── ExportTask.vue           # 导出任务管理页面（主要）
 │   ├── ExportTaskExamples.vue   # 示例页面
@@ -2379,7 +2379,7 @@ import { ExportTaskList } from "@tiny/core-export-ui";
 
 ```bash
 # 1. 构建前端
-cd applications/tiny-oauth-server/src/main/webapp
+cd applications/tiny-platform-ui
 npm run build:prod
 
 # 2. 构建后端（前端资源会自动打包到 JAR）
@@ -2604,7 +2604,7 @@ frontend:
 **3. 版本锁定策略**
 
 ```json
-// applications/tiny-oauth-server/src/main/webapp/package.json
+// applications/tiny-platform-ui/package.json
 {
   "name": "@tiny/oauth-server-webapp",
   "dependencies": {
@@ -2820,7 +2820,7 @@ export function mergeModuleRoutes(
 **5. 应用路由整合示例**
 
 ```typescript
-// applications/tiny-oauth-server/src/main/webapp/src/router/index.ts
+// applications/tiny-platform-ui/src/router/index.ts
 import { createCoreRouter, type CoreRouterConfig } from "@tiny/core-ui";
 import { dictRoutes } from "@tiny/core-dict-ui";
 import { mergeModuleRoutes, validateRoutes } from "@tiny/core-ui";
@@ -3050,7 +3050,7 @@ All-in-one 构建可能打包体积较大，首次加载时间较长。
 使用 Vite 的 `manualChunks` 进行模块拆分：
 
 ```typescript
-// applications/tiny-oauth-server/src/main/webapp/vite.config.ts
+// applications/tiny-platform-ui/vite.config.ts
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { resolve } from "path";
@@ -3490,7 +3490,7 @@ export default dictModule;
 **3. 应用中使用模块注册**
 
 ```typescript
-// applications/tiny-oauth-server/src/main/webapp/src/main.ts
+// applications/tiny-platform-ui/src/main.ts
 import { createApp } from "vue";
 import { createPinia } from "pinia";
 import { moduleRegistry, createCoreRouter } from "@tiny/core-ui";
@@ -3637,7 +3637,7 @@ export class ModuleLifecycleManager {
 
 **任务清单**：
 
-- [ ] 更新 `tiny-oauth-server/src/main/webapp/package.json`（添加依赖）
+- [ ] 更新 `tiny-platform-ui/package.json`（添加依赖）
 - [ ] 更新 `vite.config.ts`（配置别名）
 - [ ] 更新 `tsconfig.json`（项目引用）
 - [ ] 引入 `@tiny/core-ui` 的路由核心
@@ -4258,7 +4258,7 @@ tiny-platform/
 
 #### 13.7.1 目录结构决策
 
-**推荐**：保持现有结构（`tiny-oauth-server/src/main/webapp`）
+**推荐**：保持现有结构（`tiny-platform-ui`）
 
 - 优点：改动小，风险低
 - 缺点：结构不够清晰（但可接受）

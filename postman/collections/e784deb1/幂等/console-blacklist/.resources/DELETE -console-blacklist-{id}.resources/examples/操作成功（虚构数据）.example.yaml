@@ -1,0 +1,20 @@
+$kind: http-example
+id: 5889aaa5-b9f6-5f5b-9f38-31be28b5e974
+request:
+  url: "{{baseUrl}}/console/blacklist/:id"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

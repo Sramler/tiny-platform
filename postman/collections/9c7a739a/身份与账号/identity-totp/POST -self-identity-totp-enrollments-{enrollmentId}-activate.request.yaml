@@ -1,0 +1,46 @@
+$kind: http-request
+id: e4c70ff7-8f52-570d-8e1e-b3b588ceb31e
+name: POST /self/identity/totp/enrollments/{enrollmentId}/activate
+description: |-
+  使用本人同源会话 Cookie及同一会话的 CSRF 请求头。
+
+  响应中的 subjectId、scopeType、tenantId（租户会话）与 permissionsVersion 用于核对当前授权上下文。
+
+  commandId 是本次命令的小写 UUID。世代号和修订号必须使用十进制字符串，从本人 TOTP 查询取当前值。按服务端资源配置完成所需附加验证。
+
+  路径 enrollmentId 来自登记响应，expectedEnrollmentRevision 使用该登记的 revision，expectedCredentialGeneration 使用凭据当前世代。totpCode 必须为当期六位数字字符串。422 TOTP_ENROLLMENT_CODE_REJECTED 表示验证码未通过或尝试次数受限。
+
+  成功后旧会话失效，按 requiresRelogin 重新登录。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeTotpController.java:22`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/identity/totp/enrollments/:enrollmentId/activate"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enrollmentId
+    value: "{{enrollmentId}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{commandId}}",
+      "expectedEnrollmentRevision": "{{expectedEnrollmentRevision}}",
+      "expectedCredentialGeneration": "{{expectedCredentialGeneration}}",
+      "totpCode": "{{totpCode}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('本人 TOTP 接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.subjectId).to.be.a('string'); pm.expect(body.requiresRelogin).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/POST -self-identity-totp-enrollments-{enrollmentId}-activate.resources/examples
+order: 3000

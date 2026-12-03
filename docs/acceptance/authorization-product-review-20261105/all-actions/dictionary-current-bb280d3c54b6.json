@@ -1,0 +1,251 @@
+{
+  "run": "bb280d3c54b6",
+  "code": "INTEGRATION_DICT_BB280D3C54B6",
+  "typeId": "107",
+  "itemId": "98",
+  "events": [
+    {
+      "path": "/platform/dict/types?dictCode=INTEGRATION_DICT_BB280D3C54B6&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 108
+    },
+    {
+      "path": "/platform/dict/types",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 105
+    },
+    {
+      "path": "/platform/dict/items",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 110
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 92
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 100
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 88
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 92
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 109
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 112
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 106
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 109
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 149
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 162
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 141
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 141
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 108
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 115
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 104
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 100
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 101
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 107
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 89
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 86
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 78
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 85
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 80
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "PUT",
+      "status": 204,
+      "durationMs": 83
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 69
+    },
+    {
+      "path": "/platform/dict/items?dictTypeId=107&page=2&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 72
+    },
+    {
+      "path": "/platform/dict/types?page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 81
+    },
+    {
+      "path": "/platform/dict/items?page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 91
+    },
+    {
+      "path": "/platform/dict/types/107",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 79
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 77
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "DELETE",
+      "status": 204,
+      "durationMs": 85
+    },
+    {
+      "path": "/platform/dict/items/98",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 74
+    },
+    {
+      "path": "/platform/dict/types/107",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 74
+    },
+    {
+      "path": "/platform/dict/types/107",
+      "method": "DELETE",
+      "status": 204,
+      "durationMs": 84
+    },
+    {
+      "path": "/platform/dict/types/107",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 68
+    },
+    {
+      "path": "/platform/dict/types?dictCode=INTEGRATION_DICT_BB280D3C54B6&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 98
+    }
+  ],
+  "cleanupErrors": [],
+  "unresolved": [],
+  "concurrency": {
+    "accepted": 12,
+    "deniedRequiresAudit": 0
+  },
+  "outcome": "passed",
+  "itemDeleted": true,
+  "typeDeleted": true
+}

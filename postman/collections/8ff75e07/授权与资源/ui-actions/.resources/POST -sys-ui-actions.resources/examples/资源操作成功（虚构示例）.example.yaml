@@ -1,0 +1,34 @@
+$kind: http-example
+id: 775fee69-c1bd-58b4-9653-3338dbb9cf73
+request:
+  url: "{{baseUrl}}/sys/ui-actions"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "example_button",
+        "title": "演示按钮",
+        "actionKey": "example_read",
+        "pagePath": "/system/user",
+        "presentationKind": "UI_ACTION",
+        "parentMenuId": 30,
+        "parentUiActionId": null,
+        "sort": 10,
+        "enabled": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "31"
+      }
+order: 1000

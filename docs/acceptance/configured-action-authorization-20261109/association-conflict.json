@@ -1,0 +1,12 @@
+{
+  "saveStatus": 409,
+  "message": "关联已变化，请重新加载后编辑",
+  "draftRetained": true,
+  "draftPurpose": "REFERENCE_QUERY",
+  "autoReplay": false,
+  "discardConfirmedInUi": true,
+  "reloadStatus": 200,
+  "currentRevision": "5",
+  "linksRestoredToBaseline": true,
+  "screenshot": "output/playwright/configured-action-20261109/conflict-draft.png"
+}

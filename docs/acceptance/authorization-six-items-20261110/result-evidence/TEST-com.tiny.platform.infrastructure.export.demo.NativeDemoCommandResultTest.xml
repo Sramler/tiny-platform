@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.159" tests="9" errors="0" skipped="0" failures="0">
+  <testcase name="onlyReadyWithNoReceiptAndImmutableExpiryProvesFinalNotApplied" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.125" />
+  <testcase name="consumedWithoutReceiptAndReadyWithReceiptNeverBecomeFinalFailure" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.003" />
+  <testcase name="consumedCreateReturnsOnlyTheMatchingMinimalReceipt" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.003" />
+  <testcase name="deletedObjectOrCurrentPolicyDenialCannotBeReplacedByHistoricalFacts" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.007" />
+  <testcase name="missingPreparedIsNotProofOfFailure" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.002" />
+  <testcase name="resultProtocolDoesNotAdmitOtherMutationVerbs" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.002" />
+  <testcase name="appliedHistoricalReceiptUsesCurrentRowEvenAfterLaterRevisionAndNeverReplays" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.007" />
+  <testcase name="mismatchedConsumedResultOrTargetCannotBeReportedApplied" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.003" />
+  <testcase name="readyCreateChecksOriginalProposedObjectThroughCurrentPolicy" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest" time="0.004" />
+</testsuite>

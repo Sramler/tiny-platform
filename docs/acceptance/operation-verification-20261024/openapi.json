@@ -1,0 +1,213 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Operation verification local acceptance contract",
+    "version": "2026-10-24",
+    "description": "Independent operation verification: absent or disabled scope/action configuration does not impose verification; no preset method or lifetime. Existing authorization and credential mutation protocols remain independent. Verification never replays a business request."
+  },
+  "paths": {
+    "/sys/api-endpoints/{id}/operation-verification": {
+      "get": {
+        "summary": "Read the current-scope action configuration, guarded by current API list policy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "action, revision(string), required, methods[], maxAgeSeconds"
+          },
+          "403": {
+            "description": "Existing business policy denies"
+          }
+        }
+      },
+      "put": {
+        "summary": "Compare-and-swap configuration under existing API requirements:change policy; never grants permission",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Requirement"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New revision"
+          },
+          "403": {
+            "description": "Existing policy denies"
+          },
+          "409": {
+            "description": "Configuration revision changed; retain draft"
+          },
+          "428": {
+            "description": "OPERATION_VERIFICATION_REQUIRED; retain draft and do not replay"
+          }
+        }
+      }
+    },
+    "/self/security/operation-verification": {
+      "get": {
+        "summary": "Create bounded session challenge with available configured factors only",
+        "responses": {
+          "200": {
+            "description": "nonce, action, revision, availableMethods[], maxAgeSeconds, expiresAt, unavailableReason"
+          }
+        }
+      },
+      "post": {
+        "summary": "Verify one single-use challenge, save server-only receipt, never replay business command",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nonce",
+                  "method",
+                  "secret"
+                ],
+                "properties": {
+                  "nonce": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "enum": [
+                      "PASSWORD",
+                      "TOTP"
+                    ]
+                  },
+                  "secret": {
+                    "type": "string",
+                    "writeOnly": true,
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "verified=true, manualResubmitRequired=true"
+          },
+          "403": {
+            "description": "OPERATION_VERIFICATION_FAILED; no login MFA upgrade"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel and clean the current subject single-use challenge; does not change operation policy",
+        "responses": {
+          "204": {
+            "description": "Challenge cancelled"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Requirement": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "revision",
+          "required",
+          "methods",
+          "maxAgeSeconds"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "methods": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "PASSWORD",
+                "TOTP"
+              ]
+            }
+          },
+          "maxAgeSeconds": {
+            "type": "integer",
+            "description": "30..1800 when required; 0 and empty methods when disabled"
+          }
+        }
+      },
+      "OperationVerificationConfiguration": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "PASSWORD",
+                "TOTP"
+              ]
+            }
+          },
+          "maxAgeSeconds": {
+            "type": "integer",
+            "description": "0 when disabled; enabled configuration requires explicit value"
+          },
+          "mandatoryChecks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "description": "Credential and object protocols only; no implicit business TOTP requirement"
+          }
+        }
+      }
+    }
+  },
+  "x-boundaries": [
+    "Authenticated Session/original proof + CSRF; no browser tokens",
+    "Scopes independent; exact registered operation only",
+    "Existing mandatory business checks are additive",
+    "Configuration never grants roles, accounts or business permission",
+    "Proof binds actor/scope/action/config revision/original session/material generation/strong-state origin",
+    "No automatic business request replay"
+  ]
+}

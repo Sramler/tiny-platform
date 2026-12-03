@@ -1,0 +1,24 @@
+id	exectype	dateexecuted
+505-api-dependency-semantics-schema	EXECUTED	2026-11-06 01:58:55
+505-api-dependency-semantics-migrate	EXECUTED	2026-11-06 02:20:38
+label	amount
+menu_edges	102
+ui_edges	863
+receipts	965
+label	amount
+menu_unclassified	102
+ui_unclassified	863
+menu_mapping_unresolved	0
+ui_mapping_unresolved	0
+changed_managed_usage
+0
+stale_menu_revisions
+0
+stale_ui_revisions
+0
+epoch
+17
+revision
+4
+test_resource_residuals
+0

@@ -1,0 +1,48 @@
+$kind: http-example
+id: 312f6288-f1f6-5356-8767-baffb171511c
+request:
+  url: "{{baseUrl}}/sys/numbering/numbers/export"
+  method: GET
+  headers:
+    Accept: text/csv
+  queryParams:
+    - key: ruleCode
+      value: "{{ruleCode}}"
+      disabled: true
+      description: String · 可选
+    - key: status
+      value: "{{status}}"
+      disabled: true
+      description: String · 可选
+    - key: documentNumber
+      value: "{{documentNumber}}"
+      disabled: true
+      description: String · 可选
+    - key: businessType
+      value: "{{businessType}}"
+      disabled: true
+      description: String · 可选
+    - key: businessId
+      value: "{{businessId}}"
+      disabled: true
+      description: String · 可选
+    - key: createdFrom
+      value: "{{createdFrom}}"
+      disabled: true
+      description: java.time.Instant · 可选
+    - key: createdTo
+      value: "{{createdTo}}"
+      disabled: true
+      description: java.time.Instant · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Cache-Control: no-store
+    Content-Type: text/csv
+    Content-Disposition: attachment; filename=numbering-log.csv
+  body:
+    type: text
+    content: |
+      allocationId,number,ruleCode,ruleVersion,sequence,status,sourceType,businessType,businessId,requestId,callEntry,actorId,correlationId,nodeId,createdAt,boundAt,terminalAt,terminalReason
+order: 1000

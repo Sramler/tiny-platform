@@ -1,0 +1,37 @@
+🔍 Validate: rebuild to temp and diff
+TARGET=cursor CURSOR_FORMAT=mdc
+TMP=/tmp/agent-validate-82331
+📝 Building Cursor Project Rules (.mdc) -> /tmp/agent-validate-82331/.cursor/rules
+MAP: /Users/bliu/code/tiny-platform/.agent/src/map/rules-map.json
+✅ /tmp/agent-validate-82331/.cursor/rules/00-core.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/40-security.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/60-git.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/10-java.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/20-vue.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/25-logging.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/30-antdv.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/50-testing.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/55-code-review.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/58-cicd.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/65-performance.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/70-database.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/75-exception.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/76-idempotent.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/77-dependency.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/78-config.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/80-api.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/85-documentation.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/90-tiny-platform.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/91-tiny-platform-auth.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/92-tiny-platform-permission.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/93-tiny-platform-authorization-model.mdc
+✅ /tmp/agent-validate-82331/.cursor/rules/94-tiny-platform-tenant-governance.mdc
+✅ Build done: target=cursor, cursor-format=mdc, output-root=/tmp/agent-validate-82331
+📊 检查产物数量...
+  ✅ 数量匹配: 23 个规则
+📝 检查 frontmatter 格式...
+  ✅ 所有产物 frontmatter 格式正确
+🔍 检查产物一致性（diff）...
+  ✅ 产物与源码构建结果一致
+
+✅ Validate passed: .cursor/rules matches source build output

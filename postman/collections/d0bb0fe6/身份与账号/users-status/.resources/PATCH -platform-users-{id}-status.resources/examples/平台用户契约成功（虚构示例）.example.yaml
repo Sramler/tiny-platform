@@ -1,0 +1,26 @@
+$kind: http-example
+id: cd50d45d-9fdb-5237-a425-32de9a8f38a8
+request:
+  url: "{{baseUrl}}/platform/users/:id/status"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "status": "DISABLED"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

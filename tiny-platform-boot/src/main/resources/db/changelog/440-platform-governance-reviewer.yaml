@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 440-platform-governance-reviewer
+      author: codex
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: '0'
+            sql: >-
+              SELECT COUNT(*) FROM role r JOIN pbac_role_reviewer_initialization i ON i.role_id=r.id
+              WHERE r.code NOT IN ('INITIAL_PLATFORM_ROLE_REVIEWER','ROLE_PLATFORM_GOVERNANCE_REVIEWER')
+                OR r.tenant_id IS NOT NULL OR r.role_level<>'PLATFORM' OR r.builtin<>TRUE
+        - sqlCheck:
+            expectedResult: '0'
+            sql: >-
+              SELECT COUNT(*) FROM role r JOIN pbac_role_reviewer_initialization i ON i.role_id<>r.id
+              WHERE r.code='ROLE_PLATFORM_GOVERNANCE_REVIEWER'
+      changes:
+        - sql:
+            sql: |
+              UPDATE role r JOIN pbac_role_reviewer_initialization i ON i.role_id=r.id
+              SET r.code='ROLE_PLATFORM_GOVERNANCE_REVIEWER',r.name='平台治理审批员',
+                  r.description='独立审核平台角色授权；实际审批范围由显式授权来源与当前PBAC策略限定，要求本人近期TOTP，不得自批或审批本人受益申请。',
+                  r.definition_revision=r.definition_revision+1,r.updated_at=NOW()
+              WHERE r.code='INITIAL_PLATFORM_ROLE_REVIEWER';
+              INSERT INTO role(name,code,description,enabled,builtin,tenant_id,role_level,risk_level,approval_mode,created_at,updated_at)
+              SELECT '平台治理审批员','ROLE_PLATFORM_GOVERNANCE_REVIEWER',
+                '独立审核平台角色授权；实际审批范围由显式授权来源与当前PBAC策略限定，要求本人近期TOTP，不得自批或审批本人受益申请。',
+                TRUE,TRUE,NULL,'PLATFORM','HIGH','ONE_STEP',NOW(),NOW()
+              WHERE NOT EXISTS(SELECT 1 FROM role WHERE code='ROLE_PLATFORM_GOVERNANCE_REVIEWER');

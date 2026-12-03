@@ -1,0 +1,48 @@
+$kind: http-example
+id: 400e5071-528a-59ca-b20e-6e7afcf28cc6
+request:
+  url: "{{baseUrl}}/demo/export-usage/prepare/:verb"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: verb
+      value: update
+      description: 必填 · Java 类型 String · 路径匹配 create|update|delete|clear|generate
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000047",
+        "input": {
+          "id": "42",
+          "expectedRevision": "3",
+          "definition": {
+            "description": "导出演示更新"
+          }
+        },
+        "expectedActorId": "7",
+        "expectedScopeType": "TENANT",
+        "expectedScopeId": "11"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "previewId": "00000000-0000-4000-8000-000000000048",
+        "commandId": "00000000-0000-4000-8000-000000000047",
+        "verb": "update",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "releaseEpoch": "1",
+        "expiresAt": "2026-12-02T12:05:00Z",
+        "generationPlan": null
+      }
+order: 1000

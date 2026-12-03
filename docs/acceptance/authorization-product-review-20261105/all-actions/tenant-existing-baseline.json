@@ -1,0 +1,66 @@
+[
+  {
+    "path": "/sys/navigation/ui-actions?pagePath=%2Fsystem%2Fuser",
+    "method": "GET",
+    "status": 200,
+    "body": {
+      "actorId": "1",
+      "tenantId": "1",
+      "policyEpoch": "17",
+      "validUntil": "2026-11-05T10:06:01.399Z",
+      "items": [
+        {
+          "id": "5702",
+          "actionKey": "create",
+          "title": "创建用户",
+          "conditional": false
+        },
+        {
+          "id": "5709",
+          "actionKey": "edit",
+          "title": "编辑租户资料",
+          "conditional": false
+        },
+        {
+          "id": "5797",
+          "actionKey": "view",
+          "title": "查看用户",
+          "conditional": false
+        },
+        {
+          "id": "5798",
+          "actionKey": "roles",
+          "title": "配置用户角色分配",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "path": "/sys/tenant-memberships?page=0&size=5",
+    "method": "GET",
+    "status": 403,
+    "body": {
+      "count": 0,
+      "code": 40301
+    }
+  },
+  {
+    "path": "/dict/types?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "body": {
+      "count": 5,
+      "code": null
+    }
+  },
+  {
+    "path": "/dict/items?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "body": {
+      "count": 5,
+      "code": null
+    }
+  }
+]

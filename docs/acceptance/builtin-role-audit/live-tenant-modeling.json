@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "status": 200,
+    "id": "1",
+    "username": "admin",
+    "scope": "TENANT",
+    "tenant": "1",
+    "roles": [
+      "ROLE_TENANT_ADMIN"
+    ]
+  },
+  "url": "http://localhost:5173/process/modeling",
+  "text": "Tiny app\n工作台\n系统管理\n个人页\n高级工具\n流程管理\n流程建模\n流程部署\n流程定义\n流程实例\n流程任务\n调度管理\nadmin\nTENANT\n工作台\n流程建模\n\n当前没有可用的流程建模页签",
+  "projection": {
+    "status": 200,
+    "body": {
+      "actorId": "1",
+      "tenantId": "1",
+      "policyEpoch": "17",
+      "validUntil": "2026-11-04T04:06:07.038Z",
+      "items": []
+    }
+  }
+}

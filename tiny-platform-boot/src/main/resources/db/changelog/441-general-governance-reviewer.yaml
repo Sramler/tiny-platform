@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 441-general-governance-reviewer-receipt
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE pbac_role_reviewer_initialization MODIFY requester_id BIGINT NULL;
+              CREATE TABLE pbac_governance_reviewer_upgrade (
+                role_id BIGINT PRIMARY KEY,base_epoch BIGINT NOT NULL,result_epoch BIGINT NOT NULL,
+                base_digest CHAR(64) NOT NULL,result_digest CHAR(64) NOT NULL,
+                created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+              ) ENGINE=InnoDB;
+  - changeSet:
+      id: 441-general-governance-reviewer-policy
+      author: codex
+      validCheckSum: '9:adc64242e9f0cac7c62483ed0e3e0a14'
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.PlatformGovernanceReviewerMigration
+  - changeSet:
+      id: 441-general-governance-reviewer-receipt-immutable
+      author: codex
+      changes:
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_governance_reviewer_upgrade_no_update BEFORE UPDATE ON pbac_governance_reviewer_upgrade FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable reviewer upgrade receipt';
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_governance_reviewer_upgrade_no_delete BEFORE DELETE ON pbac_governance_reviewer_upgrade FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Reviewer upgrade receipt cannot be removed';

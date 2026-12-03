@@ -1,18 +1,26 @@
 name: Verify auth DB residuals / rollout consistency
 
-# PR/push：仅在影响 tiny-oauth-server 或本 workflow / 根 pom 时触发，避免无关改动跑重 job。
+# PR/push：后端模块、平台脚本或构建配置变更时触发。
 # schedule / workflow_dispatch：仍每次全量执行。
 on:
   push:
     branches: [sb4]
     paths:
-      - 'tiny-oauth-server/**'
+      - 'tiny-*/**'
+      - '!tiny-platform-ui/**'
+      - '!tiny-ui-contracts/**'
+      - 'scripts/platform/**'
+      - '.github/actions/**'
       - '.github/workflows/verify-auth-db-residuals.yml'
       - 'pom.xml'
   pull_request:
     branches: [sb4]
     paths:
-      - 'tiny-oauth-server/**'
+      - 'tiny-*/**'
+      - '!tiny-platform-ui/**'
+      - '!tiny-ui-contracts/**'
+      - 'scripts/platform/**'
+      - '.github/actions/**'
       - '.github/workflows/verify-auth-db-residuals.yml'
       - 'pom.xml'
   workflow_dispatch:
@@ -119,23 +127,31 @@ jobs:
           fork-path: camunda-bpm-platform-fork
           maven-repo-local: ${{ env.MAVEN_REPO_LOCAL }}
 
+      - name: Prepare disposable Boot JWT key pair on the fallback path
+        if: env.CAMUNDA_FORK_LOCAL_INSTALL_ENABLED == 'true'
+        run: bash scripts/platform/bootstrap/prepare-local-jwt-keys.sh
+
       - name: Prime backend Maven dependencies
         shell: bash
         run: |
           set -euo pipefail
-          mvn -pl tiny-oauth-server -DskipTests test-compile
+          mvn -pl tiny-platform-boot -am -DskipTests package
 
       - name: Install MySQL client
         run: sudo apt-get update && sudo apt-get install -y default-mysql-client
 
       - name: Start backend
         env:
+          TINY_EXPORT_NATIVE_STAGING_DIRECTORY: ${{ runner.temp }}/tiny-export/staging
+          TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY: ${{ runner.temp }}/tiny-export/scratch
+          TINY_SCHEDULING_WORKLOAD_PRINCIPAL: scheduling-worker
           SPRING_PROFILES_ACTIVE: ${{ env.E2E_BACKEND_PROFILE }}
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p /tmp/tiny-platform-auth-db-residuals
-          mvn -pl tiny-oauth-server spring-boot:run \
+          install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
+          java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar \
             > /tmp/tiny-platform-auth-db-residuals/backend.log 2>&1 &
           echo $! > /tmp/tiny-platform-auth-db-residuals/backend.pid
 
@@ -159,7 +175,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash tiny-oauth-server/scripts/verify-authorization-model-rollout.sh
+          bash scripts/platform/verify-authorization-model-rollout.sh
 
       - name: Stop started backend
         if: always()

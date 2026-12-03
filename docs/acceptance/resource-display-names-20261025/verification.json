@@ -1,0 +1,6662 @@
+{
+  "resource_count": 2554,
+  "changed": 1107,
+  "by_carrier": {
+    "MENU": 12,
+    "UI_ACTION": 34,
+    "API_ENDPOINT": 1061
+  },
+  "all_protected_fields_unchanged": true,
+  "residual_standard_terms": [
+    "后端 API 接口",
+    "校验流程定义内容（BPMN XML）",
+    "校验流程定义内容（BPMN）",
+    "规范化流程定义内容（BPMN XML）",
+    "规范化流程定义内容（BPMN）",
+    "读取流程定义内容（BPMN XML）"
+  ],
+  "changes": [
+    {
+      "carrier": "MENU",
+      "id": 9,
+      "before": "403",
+      "after": "无权访问（403）"
+    },
+    {
+      "carrier": "MENU",
+      "id": 10,
+      "before": "404",
+      "after": "页面不存在（404）"
+    },
+    {
+      "carrier": "MENU",
+      "id": 11,
+      "before": "500",
+      "after": "服务异常（500）"
+    },
+    {
+      "carrier": "MENU",
+      "id": 18,
+      "before": "平台 Token 调试",
+      "after": "平台令牌诊断"
+    },
+    {
+      "carrier": "MENU",
+      "id": 24,
+      "before": "任务",
+      "after": "流程任务"
+    },
+    {
+      "carrier": "MENU",
+      "id": 296,
+      "before": "平台 Token 调试",
+      "after": "平台令牌诊断"
+    },
+    {
+      "carrier": "MENU",
+      "id": 302,
+      "before": "任务",
+      "after": "流程任务"
+    },
+    {
+      "carrier": "MENU",
+      "id": 309,
+      "before": "403",
+      "after": "无权访问（403）"
+    },
+    {
+      "carrier": "MENU",
+      "id": 314,
+      "before": "404",
+      "after": "页面不存在（404）"
+    },
+    {
+      "carrier": "MENU",
+      "id": 319,
+      "before": "500",
+      "after": "服务异常（500）"
+    },
+    {
+      "carrier": "MENU",
+      "id": 570,
+      "before": "RBAC3 约束",
+      "after": "角色约束"
+    },
+    {
+      "carrier": "MENU",
+      "id": 652,
+      "before": "平台 RBAC3 约束",
+      "after": "平台角色约束"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 559,
+      "before": "RBAC3 角色约束查看权限",
+      "after": "查看角色约束"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 560,
+      "before": "RBAC3 角色约束配置权限",
+      "after": "配置角色约束"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 561,
+      "before": "RBAC3 违例日志查看权限",
+      "after": "查看角色约束违规记录"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 645,
+      "before": "RBAC3 角色约束查看权限",
+      "after": "查看角色约束"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 646,
+      "before": "RBAC3 角色约束配置权限",
+      "after": "配置角色约束"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 647,
+      "before": "RBAC3 违例日志查看权限",
+      "after": "查看角色约束违规记录"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5759,
+      "before": "查询审批",
+      "after": "查询角色赋权申请"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5793,
+      "before": "配置权限",
+      "after": "配置角色权限"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5794,
+      "before": "配置权限",
+      "after": "配置角色权限"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5796,
+      "before": "配置用户",
+      "after": "配置角色用户分配"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5798,
+      "before": "配置角色",
+      "after": "配置用户角色分配"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5802,
+      "before": "查询",
+      "after": "查询平台用户"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 5803,
+      "before": "查询",
+      "after": "查询租户用户"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9541,
+      "before": "流水状态",
+      "after": "编号流水状态"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9656,
+      "before": "读取访问要求页签或按钮",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9657,
+      "before": "保存访问要求页签或按钮",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9658,
+      "before": "新增API接口",
+      "after": "新增后端接口"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9659,
+      "before": "编辑API接口",
+      "after": "编辑后端接口"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9660,
+      "before": "删除API接口",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9661,
+      "before": "读取访问要求API接口",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9662,
+      "before": "保存访问要求API接口",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9676,
+      "before": "读取访问要求页签或按钮",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9677,
+      "before": "保存访问要求页签或按钮",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9678,
+      "before": "新增API接口",
+      "after": "新增后端接口"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9679,
+      "before": "编辑API接口",
+      "after": "编辑后端接口"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9680,
+      "before": "删除API接口",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9681,
+      "before": "读取访问要求API接口",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9682,
+      "before": "保存访问要求API接口",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9800,
+      "before": "撤销本人TOTP",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9801,
+      "before": "撤销本人TOTP",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9802,
+      "before": "撤销本人TOTP",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9803,
+      "before": "撤销本人TOTP",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9804,
+      "before": "撤销本人TOTP",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "UI_ACTION",
+      "id": 9805,
+      "before": "撤销本人TOTP",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 1,
+      "before": "RBAC3 层级约束写入",
+      "after": "角色层级约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 2,
+      "before": "RBAC3 互斥约束写入",
+      "after": "角色互斥约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 3,
+      "before": "RBAC3 前置约束写入",
+      "after": "角色前置约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 4,
+      "before": "RBAC3 基数约束写入",
+      "after": "角色基数约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 5,
+      "before": "RBAC3 层级约束查询",
+      "after": "角色层级约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 6,
+      "before": "RBAC3 互斥约束查询",
+      "after": "角色互斥约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 7,
+      "before": "RBAC3 前置约束查询",
+      "after": "角色前置约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 8,
+      "before": "RBAC3 基数约束查询",
+      "after": "角色基数约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 9,
+      "before": "RBAC3 约束违例日志查询",
+      "after": "角色约束违规记录查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 10,
+      "before": "Permission 主数据列表",
+      "after": "查询权限主数据列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 11,
+      "before": "Permission 主数据列表",
+      "after": "查询权限主数据列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 12,
+      "before": "Permission 主数据详情",
+      "after": "读取权限主数据详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 13,
+      "before": "Permission 主数据详情",
+      "after": "读取权限主数据详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 14,
+      "before": "Permission 启停切换",
+      "after": "切换权限启用状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 15,
+      "before": "角色权限读取",
+      "after": "读取角色可见权限绑定"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 30,
+      "before": "RBAC3 约束违例日志查询",
+      "after": "角色约束违规记录查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 53,
+      "before": "平台 RBAC3 层级约束写入",
+      "after": "平台 角色层级约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 54,
+      "before": "平台 RBAC3 互斥约束写入",
+      "after": "平台 角色互斥约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 55,
+      "before": "平台 RBAC3 先决条件约束写入",
+      "after": "平台 角色先决条件约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 56,
+      "before": "平台 RBAC3 基数约束写入",
+      "after": "平台 角色基数约束写入"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 57,
+      "before": "平台 RBAC3 层级约束查询",
+      "after": "平台 角色层级约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 58,
+      "before": "平台 RBAC3 互斥约束查询",
+      "after": "平台 角色互斥约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 59,
+      "before": "平台 RBAC3 先决条件约束查询",
+      "after": "平台 角色先决条件约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 60,
+      "before": "平台 RBAC3 基数约束查询",
+      "after": "平台 角色基数约束查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 61,
+      "before": "平台 RBAC3 违例日志查询",
+      "after": "平台 角色约束违规记录查询"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 62,
+      "before": "平台 RBAC3 层级约束删除",
+      "after": "平台 角色层级约束删除"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 63,
+      "before": "平台 RBAC3 互斥约束删除",
+      "after": "平台 角色互斥约束删除"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 64,
+      "before": "平台 RBAC3 先决条件约束删除",
+      "after": "平台 角色先决条件约束删除"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 65,
+      "before": "平台 RBAC3 基数约束删除",
+      "after": "平台 角色基数约束删除"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 471,
+      "before": "BPMN XML 修复",
+      "after": "规范化流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 472,
+      "before": "BPMN XML 校验",
+      "after": "校验流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 474,
+      "before": "流程定义 BPMN XML",
+      "after": "读取流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 494,
+      "before": "BPMN XML 修复",
+      "after": "规范化流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 495,
+      "before": "BPMN XML 校验",
+      "after": "校验流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 497,
+      "before": "流程定义 BPMN XML",
+      "after": "读取流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 573,
+      "before": "调度运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 574,
+      "before": "切换当前 Session 活动作用域",
+      "after": "切换当前会话作用域"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 613,
+      "before": "查询 DAG",
+      "after": "查询任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 614,
+      "before": "查询 DAG 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 615,
+      "before": "查询 DAG 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 616,
+      "before": "查询 DAG 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 620,
+      "before": "查询 DAG 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 621,
+      "before": "查询 DAG 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 622,
+      "before": "查询 DAG 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 623,
+      "before": "查询 DAG 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 624,
+      "before": "查询 DAG 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 625,
+      "before": "查询 DAG 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 626,
+      "before": "查询 DAG",
+      "after": "查询任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 627,
+      "before": "查询 DAG",
+      "after": "查询任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 644,
+      "before": "查询 DAG 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 645,
+      "before": "查询 DAG 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 646,
+      "before": "查询 DAG 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 647,
+      "before": "查询 DAG 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 648,
+      "before": "查询 DAG 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 649,
+      "before": "查询 DAG 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 650,
+      "before": "查询 DAG 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 651,
+      "before": "查询 DAG 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 652,
+      "before": "查询 DAG 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 653,
+      "before": "查询 DAG",
+      "after": "查询任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 654,
+      "before": "查询 DAG",
+      "after": "查询任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 655,
+      "before": "查询 DAG",
+      "after": "查询任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 659,
+      "before": "查询 DAG 节点",
+      "after": "查询任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 660,
+      "before": "查询 DAG 节点",
+      "after": "查询任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 661,
+      "before": "查询 DAG 节点",
+      "after": "查询任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 662,
+      "before": "查询 DAG 节点",
+      "after": "查询任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 663,
+      "before": "查询 DAG 节点",
+      "after": "查询任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 664,
+      "before": "查询 DAG 节点",
+      "after": "查询任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 733,
+      "before": "创建 DAG",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 734,
+      "before": "创建 DAG",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 735,
+      "before": "创建 DAG",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 736,
+      "before": "删除 DAG",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 737,
+      "before": "删除 DAG",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 738,
+      "before": "删除 DAG",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 739,
+      "before": "读取 DAG",
+      "after": "读取任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 740,
+      "before": "读取 DAG",
+      "after": "读取任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 741,
+      "before": "读取 DAG",
+      "after": "读取任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 742,
+      "before": "读取 DAG",
+      "after": "读取任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 743,
+      "before": "读取 DAG",
+      "after": "读取任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 744,
+      "before": "读取 DAG",
+      "after": "读取任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 745,
+      "before": "创建 DAG 依赖",
+      "after": "创建任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 746,
+      "before": "创建 DAG 依赖",
+      "after": "创建任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 747,
+      "before": "创建 DAG 依赖",
+      "after": "创建任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 748,
+      "before": "删除 DAG 依赖",
+      "after": "删除任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 749,
+      "before": "删除 DAG 依赖",
+      "after": "删除任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 750,
+      "before": "删除 DAG 依赖",
+      "after": "删除任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 751,
+      "before": "查询 DAG 依赖",
+      "after": "查询任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 752,
+      "before": "查询 DAG 依赖",
+      "after": "查询任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 753,
+      "before": "查询 DAG 依赖",
+      "after": "查询任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 754,
+      "before": "查询 DAG 依赖",
+      "after": "查询任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 755,
+      "before": "查询 DAG 依赖",
+      "after": "查询任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 756,
+      "before": "查询 DAG 依赖",
+      "after": "查询任务链依赖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 757,
+      "before": "创建 DAG 节点",
+      "after": "创建任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 758,
+      "before": "创建 DAG 节点",
+      "after": "创建任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 759,
+      "before": "创建 DAG 节点",
+      "after": "创建任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 760,
+      "before": "删除 DAG 节点",
+      "after": "删除任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 761,
+      "before": "删除 DAG 节点",
+      "after": "删除任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 762,
+      "before": "删除 DAG 节点",
+      "after": "删除任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 763,
+      "before": "读取 DAG 节点",
+      "after": "读取任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 764,
+      "before": "读取 DAG 节点",
+      "after": "读取任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 765,
+      "before": "读取 DAG 节点",
+      "after": "读取任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 766,
+      "before": "读取 DAG 节点",
+      "after": "读取任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 767,
+      "before": "读取 DAG 节点",
+      "after": "读取任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 768,
+      "before": "读取 DAG 节点",
+      "after": "读取任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 769,
+      "before": "查询 DAG 下游节点",
+      "after": "查询任务链下游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 770,
+      "before": "查询 DAG 下游节点",
+      "after": "查询任务链下游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 771,
+      "before": "查询 DAG 下游节点",
+      "after": "查询任务链下游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 772,
+      "before": "查询 DAG 下游节点",
+      "after": "查询任务链下游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 773,
+      "before": "查询 DAG 下游节点",
+      "after": "查询任务链下游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 774,
+      "before": "查询 DAG 下游节点",
+      "after": "查询任务链下游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 775,
+      "before": "暂停 DAG 节点",
+      "after": "暂停任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 776,
+      "before": "暂停 DAG 节点",
+      "after": "暂停任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 777,
+      "before": "暂停 DAG 节点",
+      "after": "暂停任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 778,
+      "before": "恢复 DAG 节点",
+      "after": "恢复任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 779,
+      "before": "恢复 DAG 节点",
+      "after": "恢复任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 780,
+      "before": "恢复 DAG 节点",
+      "after": "恢复任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 781,
+      "before": "重试 DAG 节点",
+      "after": "重试任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 782,
+      "before": "重试 DAG 节点",
+      "after": "重试任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 783,
+      "before": "重试 DAG 节点",
+      "after": "重试任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 784,
+      "before": "触发 DAG 节点",
+      "after": "触发任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 785,
+      "before": "触发 DAG 节点",
+      "after": "触发任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 786,
+      "before": "触发 DAG 节点",
+      "after": "触发任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 787,
+      "before": "更新 DAG 节点",
+      "after": "更新任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 788,
+      "before": "更新 DAG 节点",
+      "after": "更新任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 789,
+      "before": "更新 DAG 节点",
+      "after": "更新任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 790,
+      "before": "查询 DAG 上游节点",
+      "after": "查询任务链上游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 791,
+      "before": "查询 DAG 上游节点",
+      "after": "查询任务链上游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 792,
+      "before": "查询 DAG 上游节点",
+      "after": "查询任务链上游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 793,
+      "before": "查询 DAG 上游节点",
+      "after": "查询任务链上游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 794,
+      "before": "查询 DAG 上游节点",
+      "after": "查询任务链上游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 795,
+      "before": "查询 DAG 上游节点",
+      "after": "查询任务链上游节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 796,
+      "before": "暂停 DAG",
+      "after": "暂停任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 797,
+      "before": "暂停 DAG",
+      "after": "暂停任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 798,
+      "before": "暂停 DAG",
+      "after": "暂停任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 799,
+      "before": "恢复 DAG",
+      "after": "恢复任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 800,
+      "before": "恢复 DAG",
+      "after": "恢复任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 801,
+      "before": "恢复 DAG",
+      "after": "恢复任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 802,
+      "before": "重试 DAG",
+      "after": "重试任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 803,
+      "before": "重试 DAG",
+      "after": "重试任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 804,
+      "before": "重试 DAG",
+      "after": "重试任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 805,
+      "before": "读取 DAG 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 806,
+      "before": "读取 DAG 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 807,
+      "before": "读取 DAG 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 808,
+      "before": "读取 DAG 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 809,
+      "before": "读取 DAG 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 810,
+      "before": "读取 DAG 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 811,
+      "before": "读取 DAG 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 812,
+      "before": "读取 DAG 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 813,
+      "before": "读取 DAG 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 814,
+      "before": "读取 DAG 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 815,
+      "before": "读取 DAG 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 816,
+      "before": "读取 DAG 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 829,
+      "before": "重试 DAG 运行",
+      "after": "重试任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 830,
+      "before": "重试 DAG 运行",
+      "after": "重试任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 831,
+      "before": "重试 DAG 运行",
+      "after": "重试任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 832,
+      "before": "停止 DAG 运行",
+      "after": "停止任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 833,
+      "before": "停止 DAG 运行",
+      "after": "停止任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 834,
+      "before": "停止 DAG 运行",
+      "after": "停止任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 835,
+      "before": "停止 DAG",
+      "after": "停止任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 836,
+      "before": "停止 DAG",
+      "after": "停止任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 837,
+      "before": "停止 DAG",
+      "after": "停止任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 838,
+      "before": "触发 DAG",
+      "after": "触发任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 839,
+      "before": "触发 DAG",
+      "after": "触发任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 840,
+      "before": "触发 DAG",
+      "after": "触发任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 841,
+      "before": "更新 DAG",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 842,
+      "before": "更新 DAG",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 843,
+      "before": "更新 DAG",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 844,
+      "before": "创建 DAG 版本",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 845,
+      "before": "创建 DAG 版本",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 846,
+      "before": "创建 DAG 版本",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 847,
+      "before": "读取 DAG 版本",
+      "after": "读取任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 848,
+      "before": "读取 DAG 版本",
+      "after": "读取任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 849,
+      "before": "读取 DAG 版本",
+      "after": "读取任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 850,
+      "before": "读取 DAG 版本",
+      "after": "读取任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 851,
+      "before": "读取 DAG 版本",
+      "after": "读取任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 852,
+      "before": "读取 DAG 版本",
+      "after": "读取任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 853,
+      "before": "查询 DAG 版本",
+      "after": "查询任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 854,
+      "before": "查询 DAG 版本",
+      "after": "查询任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 855,
+      "before": "查询 DAG 版本",
+      "after": "查询任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 856,
+      "before": "查询 DAG 版本",
+      "after": "查询任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 857,
+      "before": "查询 DAG 版本",
+      "after": "查询任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 858,
+      "before": "查询 DAG 版本",
+      "after": "查询任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 859,
+      "before": "更新 DAG 版本",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 860,
+      "before": "更新 DAG 版本",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 861,
+      "before": "更新 DAG 版本",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20168,
+      "before": "流程模型-list",
+      "after": "查询流程模型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20169,
+      "before": "流程模型-list",
+      "after": "查询流程模型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20170,
+      "before": "流程模型-groups",
+      "after": "查询流程模型可见分组"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20171,
+      "before": "流程模型-groups",
+      "after": "查询流程模型可见分组"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20172,
+      "before": "流程模型-detail",
+      "after": "读取流程模型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20173,
+      "before": "流程模型-detail",
+      "after": "读取流程模型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20174,
+      "before": "流程模型-create",
+      "after": "创建流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20175,
+      "before": "流程模型-create",
+      "after": "创建流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20176,
+      "before": "流程模型-update",
+      "after": "更新流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20177,
+      "before": "流程模型-update",
+      "after": "更新流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20178,
+      "before": "流程模型-validate",
+      "after": "校验流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20179,
+      "before": "流程模型-validate",
+      "after": "校验流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20180,
+      "before": "流程模型-deploy",
+      "after": "部署流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20181,
+      "before": "流程模型-deploy",
+      "after": "部署流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20182,
+      "before": "流程模型-delete",
+      "after": "删除流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20183,
+      "before": "流程模型-delete",
+      "after": "删除流程模型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20234,
+      "before": "调度运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20236,
+      "before": "查询 任务链 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20237,
+      "before": "查询 任务链 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20238,
+      "before": "查询 任务链 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20239,
+      "before": "查询 任务链 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20240,
+      "before": "查询 任务链 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20241,
+      "before": "查询 任务链 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20242,
+      "before": "查询 任务链 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20243,
+      "before": "查询 任务链 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20244,
+      "before": "查询 任务链 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20247,
+      "before": "查询 任务链 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20248,
+      "before": "查询 任务链 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20249,
+      "before": "查询 任务链 运行节点",
+      "after": "查询任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20250,
+      "before": "查询 任务链 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20251,
+      "before": "查询 任务链 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20252,
+      "before": "查询 任务链 运行历史",
+      "after": "查询任务链运行历史"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20253,
+      "before": "查询 任务链 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20254,
+      "before": "查询 任务链 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20255,
+      "before": "查询 任务链 统计",
+      "after": "查询任务链统计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20307,
+      "before": "暂停 任务链 节点",
+      "after": "暂停任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20308,
+      "before": "暂停 任务链 节点",
+      "after": "暂停任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20309,
+      "before": "暂停 任务链 节点",
+      "after": "暂停任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20310,
+      "before": "恢复 任务链 节点",
+      "after": "恢复任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20311,
+      "before": "恢复 任务链 节点",
+      "after": "恢复任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20312,
+      "before": "恢复 任务链 节点",
+      "after": "恢复任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20313,
+      "before": "重试 任务链 节点",
+      "after": "重试任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20314,
+      "before": "重试 任务链 节点",
+      "after": "重试任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20315,
+      "before": "重试 任务链 节点",
+      "after": "重试任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20316,
+      "before": "触发 任务链 节点",
+      "after": "触发任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20317,
+      "before": "触发 任务链 节点",
+      "after": "触发任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20318,
+      "before": "触发 任务链 节点",
+      "after": "触发任务链节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20337,
+      "before": "读取 任务链 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20338,
+      "before": "读取 任务链 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20339,
+      "before": "读取 任务链 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20340,
+      "before": "读取 任务链 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20341,
+      "before": "读取 任务链 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20342,
+      "before": "读取 任务链 运行",
+      "after": "读取任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20343,
+      "before": "读取 任务链 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20344,
+      "before": "读取 任务链 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20345,
+      "before": "读取 任务链 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20346,
+      "before": "读取 任务链 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20347,
+      "before": "读取 任务链 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20348,
+      "before": "读取 任务链 运行节点",
+      "after": "读取任务链运行节点"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20361,
+      "before": "重试 任务链 运行",
+      "after": "重试任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20362,
+      "before": "重试 任务链 运行",
+      "after": "重试任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20363,
+      "before": "重试 任务链 运行",
+      "after": "重试任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20364,
+      "before": "停止 任务链 运行",
+      "after": "停止任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20365,
+      "before": "停止 任务链 运行",
+      "after": "停止任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20366,
+      "before": "停止 任务链 运行",
+      "after": "停止任务链运行"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20684,
+      "before": "读取流程定义 XML",
+      "after": "读取流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20685,
+      "before": "读取流程定义 XML",
+      "after": "读取流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20686,
+      "before": "读取流程定义 XML",
+      "after": "读取流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20687,
+      "before": "读取流程定义 XML",
+      "after": "读取流程定义内容（BPMN XML）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20789,
+      "before": "校验 BPMN 内容",
+      "after": "校验流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20790,
+      "before": "校验 BPMN 内容",
+      "after": "校验流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20791,
+      "before": "校验 BPMN 内容",
+      "after": "校验流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20792,
+      "before": "校验 BPMN 内容",
+      "after": "校验流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20796,
+      "before": "规范化 BPMN 内容",
+      "after": "规范化流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20797,
+      "before": "规范化 BPMN 内容",
+      "after": "规范化流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20798,
+      "before": "规范化 BPMN 内容",
+      "after": "规范化流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20799,
+      "before": "规范化 BPMN 内容",
+      "after": "规范化流程定义内容（BPMN）"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20829,
+      "before": "读取可见角色权限绑定",
+      "after": "读取角色可见权限绑定"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20830,
+      "before": "读取可见角色权限绑定",
+      "after": "读取角色可见权限绑定"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20831,
+      "before": "读取可见角色权限绑定",
+      "after": "读取角色可见权限绑定"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20832,
+      "before": "读取可见角色权限绑定",
+      "after": "读取角色可见权限绑定"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20833,
+      "before": "读取可见角色权限绑定",
+      "after": "读取角色可见权限绑定"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20874,
+      "before": "可见绑定角色查询",
+      "after": "查询权限关联的可见角色"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20875,
+      "before": "可见绑定角色查询",
+      "after": "查询权限关联的可见角色"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20876,
+      "before": "可见绑定角色查询",
+      "after": "查询权限关联的可见角色"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20877,
+      "before": "可见绑定角色查询",
+      "after": "查询权限关联的可见角色"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20878,
+      "before": "可见绑定角色查询",
+      "after": "查询权限关联的可见角色"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20879,
+      "before": "可见绑定角色查询",
+      "after": "查询权限关联的可见角色"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20881,
+      "before": "权限启停",
+      "after": "切换权限启用状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20882,
+      "before": "权限启停",
+      "after": "切换权限启用状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20883,
+      "before": "权限启停",
+      "after": "切换权限启用状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20884,
+      "before": "权限启停",
+      "after": "切换权限启用状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20885,
+      "before": "权限启停",
+      "after": "切换权限启用状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20888,
+      "before": "平台授权审计治理",
+      "after": "查询平台授权审计记录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20889,
+      "before": "平台授权审计治理",
+      "after": "读取平台授权审计概览"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20890,
+      "before": "平台授权审计治理",
+      "after": "按事件类型查询平台授权审计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20891,
+      "before": "平台授权审计治理",
+      "after": "按用户查询平台授权审计"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20892,
+      "before": "平台授权审计治理",
+      "after": "导出平台授权审计记录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20893,
+      "before": "平台授权审计保留期",
+      "after": "清理过期平台授权审计记录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20894,
+      "before": "平台认证审计治理",
+      "after": "查询平台认证审计记录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20895,
+      "before": "平台认证审计治理",
+      "after": "读取平台认证审计概览"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20896,
+      "before": "平台认证审计治理",
+      "after": "导出平台认证审计记录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20953,
+      "before": "角色约束读取",
+      "after": "读取角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20954,
+      "before": "角色约束读取",
+      "after": "读取角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20955,
+      "before": "角色约束读取",
+      "after": "读取角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20956,
+      "before": "角色约束读取",
+      "after": "读取角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20960,
+      "before": "角色约束读取",
+      "after": "读取角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20961,
+      "before": "角色约束读取",
+      "after": "读取角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20962,
+      "before": "角色约束读取",
+      "after": "读取角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20963,
+      "before": "角色约束读取",
+      "after": "读取角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20967,
+      "before": "角色约束读取",
+      "after": "读取角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20968,
+      "before": "角色约束读取",
+      "after": "读取角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20969,
+      "before": "角色约束读取",
+      "after": "读取角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20970,
+      "before": "角色约束读取",
+      "after": "读取角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20974,
+      "before": "角色约束读取",
+      "after": "读取角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20975,
+      "before": "角色约束读取",
+      "after": "读取角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20976,
+      "before": "角色约束读取",
+      "after": "读取角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20977,
+      "before": "角色约束读取",
+      "after": "读取角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20981,
+      "before": "角色约束变更",
+      "after": "保存角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20982,
+      "before": "角色约束变更",
+      "after": "保存角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20983,
+      "before": "角色约束变更",
+      "after": "保存角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20984,
+      "before": "角色约束变更",
+      "after": "保存角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20988,
+      "before": "角色约束变更",
+      "after": "保存角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20989,
+      "before": "角色约束变更",
+      "after": "保存角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20990,
+      "before": "角色约束变更",
+      "after": "保存角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20991,
+      "before": "角色约束变更",
+      "after": "保存角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20995,
+      "before": "角色约束变更",
+      "after": "保存角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20996,
+      "before": "角色约束变更",
+      "after": "保存角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20997,
+      "before": "角色约束变更",
+      "after": "保存角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 20998,
+      "before": "角色约束变更",
+      "after": "保存角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21002,
+      "before": "角色约束变更",
+      "after": "保存角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21003,
+      "before": "角色约束变更",
+      "after": "保存角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21004,
+      "before": "角色约束变更",
+      "after": "保存角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21005,
+      "before": "角色约束变更",
+      "after": "保存角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21009,
+      "before": "角色约束变更",
+      "after": "删除角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21010,
+      "before": "角色约束变更",
+      "after": "删除角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21011,
+      "before": "角色约束变更",
+      "after": "删除角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21012,
+      "before": "角色约束变更",
+      "after": "删除角色继承约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21016,
+      "before": "角色约束变更",
+      "after": "删除角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21017,
+      "before": "角色约束变更",
+      "after": "删除角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21018,
+      "before": "角色约束变更",
+      "after": "删除角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21019,
+      "before": "角色约束变更",
+      "after": "删除角色互斥约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21023,
+      "before": "角色约束变更",
+      "after": "删除角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21024,
+      "before": "角色约束变更",
+      "after": "删除角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21025,
+      "before": "角色约束变更",
+      "after": "删除角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21026,
+      "before": "角色约束变更",
+      "after": "删除角色先决条件约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21030,
+      "before": "角色约束变更",
+      "after": "删除角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21031,
+      "before": "角色约束变更",
+      "after": "删除角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21032,
+      "before": "角色约束变更",
+      "after": "删除角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21033,
+      "before": "角色约束变更",
+      "after": "删除角色基数约束"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21037,
+      "before": "Token诊断",
+      "after": "诊断访问令牌"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21038,
+      "before": "租户字典",
+      "after": "查询租户字典类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21039,
+      "before": "租户字典",
+      "after": "查询租户字典类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21040,
+      "before": "租户字典",
+      "after": "查询租户字典类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21041,
+      "before": "租户字典",
+      "after": "查询租户字典类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21042,
+      "before": "租户字典",
+      "after": "查询租户字典类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21043,
+      "before": "租户字典",
+      "after": "读取租户字典类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21044,
+      "before": "租户字典",
+      "after": "读取租户字典类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21045,
+      "before": "租户字典",
+      "after": "读取租户字典类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21046,
+      "before": "租户字典",
+      "after": "读取租户字典类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21047,
+      "before": "租户字典",
+      "after": "读取租户字典类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21048,
+      "before": "租户字典",
+      "after": "创建租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21049,
+      "before": "租户字典",
+      "after": "创建租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21050,
+      "before": "租户字典",
+      "after": "创建租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21051,
+      "before": "租户字典",
+      "after": "创建租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21052,
+      "before": "租户字典",
+      "after": "创建租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21053,
+      "before": "租户字典",
+      "after": "更新租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21054,
+      "before": "租户字典",
+      "after": "更新租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21055,
+      "before": "租户字典",
+      "after": "更新租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21056,
+      "before": "租户字典",
+      "after": "更新租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21057,
+      "before": "租户字典",
+      "after": "更新租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21058,
+      "before": "租户字典",
+      "after": "删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21059,
+      "before": "租户字典",
+      "after": "删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21060,
+      "before": "租户字典",
+      "after": "删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21061,
+      "before": "租户字典",
+      "after": "删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21062,
+      "before": "租户字典",
+      "after": "删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21063,
+      "before": "租户字典",
+      "after": "批量删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21064,
+      "before": "租户字典",
+      "after": "批量删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21065,
+      "before": "租户字典",
+      "after": "批量删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21066,
+      "before": "租户字典",
+      "after": "批量删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21067,
+      "before": "租户字典",
+      "after": "批量删除租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21068,
+      "before": "租户字典",
+      "after": "按编码读取租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21069,
+      "before": "租户字典",
+      "after": "按编码读取租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21070,
+      "before": "租户字典",
+      "after": "按编码读取租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21071,
+      "before": "租户字典",
+      "after": "按编码读取租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21072,
+      "before": "租户字典",
+      "after": "按编码读取租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21073,
+      "before": "租户字典",
+      "after": "按编码读取租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21074,
+      "before": "租户字典",
+      "after": "查询租户字典项列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21075,
+      "before": "租户字典",
+      "after": "查询租户字典项列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21076,
+      "before": "租户字典",
+      "after": "查询租户字典项列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21077,
+      "before": "租户字典",
+      "after": "查询租户字典项列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21078,
+      "before": "租户字典",
+      "after": "查询租户字典项列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21079,
+      "before": "租户字典",
+      "after": "读取租户字典项详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21080,
+      "before": "租户字典",
+      "after": "读取租户字典项详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21081,
+      "before": "租户字典",
+      "after": "读取租户字典项详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21082,
+      "before": "租户字典",
+      "after": "读取租户字典项详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21083,
+      "before": "租户字典",
+      "after": "读取租户字典项详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21084,
+      "before": "租户字典",
+      "after": "创建租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21085,
+      "before": "租户字典",
+      "after": "创建租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21086,
+      "before": "租户字典",
+      "after": "创建租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21087,
+      "before": "租户字典",
+      "after": "创建租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21088,
+      "before": "租户字典",
+      "after": "创建租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21089,
+      "before": "租户字典",
+      "after": "更新租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21090,
+      "before": "租户字典",
+      "after": "更新租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21091,
+      "before": "租户字典",
+      "after": "更新租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21092,
+      "before": "租户字典",
+      "after": "更新租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21093,
+      "before": "租户字典",
+      "after": "更新租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21094,
+      "before": "租户字典",
+      "after": "删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21095,
+      "before": "租户字典",
+      "after": "删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21096,
+      "before": "租户字典",
+      "after": "删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21097,
+      "before": "租户字典",
+      "after": "删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21098,
+      "before": "租户字典",
+      "after": "删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21099,
+      "before": "租户字典",
+      "after": "批量删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21100,
+      "before": "租户字典",
+      "after": "批量删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21101,
+      "before": "租户字典",
+      "after": "批量删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21102,
+      "before": "租户字典",
+      "after": "批量删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21103,
+      "before": "租户字典",
+      "after": "批量删除租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21104,
+      "before": "租户字典",
+      "after": "按编码读取租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21105,
+      "before": "租户字典",
+      "after": "按编码读取租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21106,
+      "before": "租户字典",
+      "after": "按编码读取租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21107,
+      "before": "租户字典",
+      "after": "按编码读取租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21108,
+      "before": "租户字典",
+      "after": "按编码读取租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21109,
+      "before": "租户字典",
+      "after": "按编码读取租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21110,
+      "before": "租户字典",
+      "after": "查询当前租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21111,
+      "before": "租户字典",
+      "after": "查询当前租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21112,
+      "before": "租户字典",
+      "after": "查询当前租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21113,
+      "before": "租户字典",
+      "after": "查询当前租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21114,
+      "before": "租户字典",
+      "after": "查询当前租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21115,
+      "before": "租户字典",
+      "after": "查询当前租户字典类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21116,
+      "before": "租户字典",
+      "after": "按类型查询租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21117,
+      "before": "租户字典",
+      "after": "按类型查询租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21118,
+      "before": "租户字典",
+      "after": "按类型查询租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21119,
+      "before": "租户字典",
+      "after": "按类型查询租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21120,
+      "before": "租户字典",
+      "after": "按类型查询租户字典项"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21121,
+      "before": "租户字典",
+      "after": "读取租户字典键值映射"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21122,
+      "before": "租户字典",
+      "after": "读取租户字典键值映射"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21123,
+      "before": "租户字典",
+      "after": "读取租户字典键值映射"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21124,
+      "before": "租户字典",
+      "after": "读取租户字典键值映射"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21125,
+      "before": "租户字典",
+      "after": "读取租户字典键值映射"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21126,
+      "before": "租户字典",
+      "after": "读取租户字典键值映射"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21127,
+      "before": "租户字典",
+      "after": "读取租户字典值标签"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21128,
+      "before": "租户字典",
+      "after": "读取租户字典值标签"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21129,
+      "before": "租户字典",
+      "after": "读取租户字典值标签"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21130,
+      "before": "租户字典",
+      "after": "读取租户字典值标签"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21131,
+      "before": "租户字典",
+      "after": "读取租户字典值标签"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21132,
+      "before": "租户字典",
+      "after": "读取租户字典值标签"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21133,
+      "before": "租户字典",
+      "after": "查询租户字典覆盖候选"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21134,
+      "before": "租户字典",
+      "after": "查询租户字典覆盖候选"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21135,
+      "before": "租户字典",
+      "after": "查询租户字典覆盖候选"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21136,
+      "before": "租户字典",
+      "after": "查询租户字典覆盖候选"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21137,
+      "before": "租户字典",
+      "after": "查询租户字典覆盖候选"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21138,
+      "before": "租户字典",
+      "after": "查询租户字典覆盖候选"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21139,
+      "before": "租户字典",
+      "after": "读取租户字典覆盖详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21140,
+      "before": "租户字典",
+      "after": "读取租户字典覆盖详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21141,
+      "before": "租户字典",
+      "after": "读取租户字典覆盖详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21142,
+      "before": "租户字典",
+      "after": "读取租户字典覆盖详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21143,
+      "before": "租户字典",
+      "after": "读取租户字典覆盖详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21144,
+      "before": "租户字典",
+      "after": "读取租户字典覆盖详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21145,
+      "before": "租户字典",
+      "after": "创建租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21146,
+      "before": "租户字典",
+      "after": "创建租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21147,
+      "before": "租户字典",
+      "after": "创建租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21148,
+      "before": "租户字典",
+      "after": "创建租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21149,
+      "before": "租户字典",
+      "after": "创建租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21150,
+      "before": "租户字典",
+      "after": "创建租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21151,
+      "before": "租户字典",
+      "after": "更新租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21152,
+      "before": "租户字典",
+      "after": "更新租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21153,
+      "before": "租户字典",
+      "after": "更新租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21154,
+      "before": "租户字典",
+      "after": "更新租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21155,
+      "before": "租户字典",
+      "after": "更新租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21156,
+      "before": "租户字典",
+      "after": "更新租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21157,
+      "before": "租户字典",
+      "after": "删除租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21158,
+      "before": "租户字典",
+      "after": "删除租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21159,
+      "before": "租户字典",
+      "after": "删除租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21160,
+      "before": "租户字典",
+      "after": "删除租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21161,
+      "before": "租户字典",
+      "after": "删除租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21162,
+      "before": "租户字典",
+      "after": "删除租户字典覆盖"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21165,
+      "before": "菜单管理",
+      "after": "查询菜单列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21166,
+      "before": "菜单管理",
+      "after": "查询菜单列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21167,
+      "before": "菜单管理",
+      "after": "查询菜单列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21168,
+      "before": "菜单管理",
+      "after": "创建目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21169,
+      "before": "菜单管理",
+      "after": "创建目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21170,
+      "before": "菜单管理",
+      "after": "创建目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21171,
+      "before": "菜单管理",
+      "after": "创建目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21172,
+      "before": "菜单管理",
+      "after": "读取完整菜单树"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21173,
+      "before": "菜单管理",
+      "after": "读取完整菜单树"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21174,
+      "before": "菜单管理",
+      "after": "读取完整菜单树"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21175,
+      "before": "菜单管理",
+      "after": "查询下级菜单"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21176,
+      "before": "菜单管理",
+      "after": "查询下级菜单"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21177,
+      "before": "菜单管理",
+      "after": "查询下级菜单"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21178,
+      "before": "菜单管理",
+      "after": "查询下级菜单"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21179,
+      "before": "菜单管理",
+      "after": "查询下级菜单"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21180,
+      "before": "菜单管理",
+      "after": "查询下级菜单"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21181,
+      "before": "菜单管理",
+      "after": "校验菜单资源标识"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21182,
+      "before": "菜单管理",
+      "after": "校验菜单资源标识"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21183,
+      "before": "菜单管理",
+      "after": "校验菜单资源标识"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21184,
+      "before": "菜单管理",
+      "after": "校验菜单导航路由"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21185,
+      "before": "菜单管理",
+      "after": "校验菜单导航路由"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21186,
+      "before": "菜单管理",
+      "after": "校验菜单导航路由"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21187,
+      "before": "菜单管理",
+      "after": "更新目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21188,
+      "before": "菜单管理",
+      "after": "更新目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21189,
+      "before": "菜单管理",
+      "after": "更新目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21190,
+      "before": "菜单管理",
+      "after": "更新目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21191,
+      "before": "菜单管理",
+      "after": "删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21192,
+      "before": "菜单管理",
+      "after": "删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21193,
+      "before": "菜单管理",
+      "after": "删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21194,
+      "before": "菜单管理",
+      "after": "删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21195,
+      "before": "菜单管理",
+      "after": "批量删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21196,
+      "before": "菜单管理",
+      "after": "批量删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21197,
+      "before": "菜单管理",
+      "after": "批量删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21198,
+      "before": "菜单管理",
+      "after": "批量删除目录或页面"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21199,
+      "before": "菜单管理",
+      "after": "更新菜单排序"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21200,
+      "before": "菜单管理",
+      "after": "更新菜单排序"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21201,
+      "before": "菜单管理",
+      "after": "更新菜单排序"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21202,
+      "before": "菜单管理",
+      "after": "更新菜单排序"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21203,
+      "before": "菜单管理",
+      "after": "读取菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21204,
+      "before": "菜单管理",
+      "after": "读取菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21205,
+      "before": "菜单管理",
+      "after": "读取菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21206,
+      "before": "菜单管理",
+      "after": "读取菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21207,
+      "before": "菜单管理",
+      "after": "读取菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21208,
+      "before": "菜单管理",
+      "after": "读取菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21209,
+      "before": "菜单管理",
+      "after": "保存菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21210,
+      "before": "菜单管理",
+      "after": "保存菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21211,
+      "before": "菜单管理",
+      "after": "保存菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21212,
+      "before": "菜单管理",
+      "after": "保存菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21213,
+      "before": "菜单管理",
+      "after": "保存菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21214,
+      "before": "菜单管理",
+      "after": "保存菜单访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21228,
+      "before": "菜单导航",
+      "after": "读取当前用户菜单导航"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21229,
+      "before": "菜单导航",
+      "after": "读取当前用户菜单导航"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21230,
+      "before": "菜单导航",
+      "after": "读取当前用户菜单导航"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21231,
+      "before": "菜单导航",
+      "after": "读取当前用户菜单导航"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21232,
+      "before": "菜单导航",
+      "after": "读取当前用户菜单导航"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21233,
+      "before": "菜单导航",
+      "after": "读取当前用户菜单导航"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21235,
+      "before": "访问载体管理",
+      "after": "查询页签或按钮列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21236,
+      "before": "访问载体管理",
+      "after": "查询页签或按钮列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21237,
+      "before": "访问载体管理",
+      "after": "查询页签或按钮列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21238,
+      "before": "访问载体管理",
+      "after": "查询页签或按钮列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21239,
+      "before": "访问载体管理",
+      "after": "查询页签或按钮列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21240,
+      "before": "访问载体管理",
+      "after": "查询页签或按钮列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21241,
+      "before": "访问载体管理",
+      "after": "创建页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21242,
+      "before": "访问载体管理",
+      "after": "创建页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21243,
+      "before": "访问载体管理",
+      "after": "创建页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21244,
+      "before": "访问载体管理",
+      "after": "创建页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21245,
+      "before": "访问载体管理",
+      "after": "创建页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21246,
+      "before": "访问载体管理",
+      "after": "创建页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21247,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21248,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21249,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21250,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21251,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21252,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21253,
+      "before": "访问载体管理",
+      "after": "更新页签或按钮属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21254,
+      "before": "访问载体管理",
+      "after": "更新页签或按钮属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21255,
+      "before": "访问载体管理",
+      "after": "更新页签或按钮属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21256,
+      "before": "访问载体管理",
+      "after": "更新页签或按钮属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21257,
+      "before": "访问载体管理",
+      "after": "更新页签或按钮属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21258,
+      "before": "访问载体管理",
+      "after": "更新页签或按钮属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21259,
+      "before": "访问载体管理",
+      "after": "删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21260,
+      "before": "访问载体管理",
+      "after": "删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21261,
+      "before": "访问载体管理",
+      "after": "删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21262,
+      "before": "访问载体管理",
+      "after": "删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21263,
+      "before": "访问载体管理",
+      "after": "删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21264,
+      "before": "访问载体管理",
+      "after": "删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21265,
+      "before": "访问载体管理",
+      "after": "批量删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21266,
+      "before": "访问载体管理",
+      "after": "批量删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21267,
+      "before": "访问载体管理",
+      "after": "批量删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21268,
+      "before": "访问载体管理",
+      "after": "批量删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21269,
+      "before": "访问载体管理",
+      "after": "批量删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21270,
+      "before": "访问载体管理",
+      "after": "批量删除页签或按钮"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21271,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21272,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21273,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21274,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21275,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21276,
+      "before": "访问载体管理",
+      "after": "读取页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21277,
+      "before": "访问载体管理",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21278,
+      "before": "访问载体管理",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21279,
+      "before": "访问载体管理",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21280,
+      "before": "访问载体管理",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21281,
+      "before": "访问载体管理",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21282,
+      "before": "访问载体管理",
+      "after": "保存页签或按钮访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21283,
+      "before": "访问载体管理",
+      "after": "查询后端接口列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21284,
+      "before": "访问载体管理",
+      "after": "查询后端接口列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21285,
+      "before": "访问载体管理",
+      "after": "查询后端接口列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21286,
+      "before": "访问载体管理",
+      "after": "查询后端接口列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21287,
+      "before": "访问载体管理",
+      "after": "查询后端接口列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21288,
+      "before": "访问载体管理",
+      "after": "查询后端接口列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21289,
+      "before": "访问载体管理",
+      "after": "创建后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21290,
+      "before": "访问载体管理",
+      "after": "创建后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21291,
+      "before": "访问载体管理",
+      "after": "创建后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21292,
+      "before": "访问载体管理",
+      "after": "创建后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21293,
+      "before": "访问载体管理",
+      "after": "创建后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21294,
+      "before": "访问载体管理",
+      "after": "创建后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21295,
+      "before": "访问载体管理",
+      "after": "读取后端接口详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21296,
+      "before": "访问载体管理",
+      "after": "读取后端接口详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21297,
+      "before": "访问载体管理",
+      "after": "读取后端接口详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21298,
+      "before": "访问载体管理",
+      "after": "读取后端接口详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21299,
+      "before": "访问载体管理",
+      "after": "读取后端接口详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21300,
+      "before": "访问载体管理",
+      "after": "读取后端接口详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21301,
+      "before": "访问载体管理",
+      "after": "更新后端接口属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21302,
+      "before": "访问载体管理",
+      "after": "更新后端接口属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21303,
+      "before": "访问载体管理",
+      "after": "更新后端接口属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21304,
+      "before": "访问载体管理",
+      "after": "更新后端接口属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21305,
+      "before": "访问载体管理",
+      "after": "更新后端接口属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21306,
+      "before": "访问载体管理",
+      "after": "更新后端接口属性"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21307,
+      "before": "访问载体管理",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21308,
+      "before": "访问载体管理",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21309,
+      "before": "访问载体管理",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21310,
+      "before": "访问载体管理",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21311,
+      "before": "访问载体管理",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21312,
+      "before": "访问载体管理",
+      "after": "删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21313,
+      "before": "访问载体管理",
+      "after": "批量删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21314,
+      "before": "访问载体管理",
+      "after": "批量删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21315,
+      "before": "访问载体管理",
+      "after": "批量删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21316,
+      "before": "访问载体管理",
+      "after": "批量删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21317,
+      "before": "访问载体管理",
+      "after": "批量删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21318,
+      "before": "访问载体管理",
+      "after": "批量删除后端接口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21319,
+      "before": "访问载体管理",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21320,
+      "before": "访问载体管理",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21321,
+      "before": "访问载体管理",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21322,
+      "before": "访问载体管理",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21323,
+      "before": "访问载体管理",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21324,
+      "before": "访问载体管理",
+      "after": "读取后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21325,
+      "before": "访问载体管理",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21326,
+      "before": "访问载体管理",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21327,
+      "before": "访问载体管理",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21328,
+      "before": "访问载体管理",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21329,
+      "before": "访问载体管理",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21330,
+      "before": "访问载体管理",
+      "after": "保存后端接口访问要求"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21362,
+      "before": "按钮投影",
+      "after": "读取页签与按钮展示授权投影"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21363,
+      "before": "按钮投影",
+      "after": "读取页签与按钮展示授权投影"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21364,
+      "before": "按钮投影",
+      "after": "读取页签与按钮展示授权投影"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21365,
+      "before": "按钮投影",
+      "after": "读取页签与按钮展示授权投影"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21366,
+      "before": "按钮投影",
+      "after": "读取页签与按钮展示授权投影"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21367,
+      "before": "按钮投影",
+      "after": "读取页签与按钮展示授权投影"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21377,
+      "before": "租户成员 read",
+      "after": "读取租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21378,
+      "before": "租户成员 read",
+      "after": "读取租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21379,
+      "before": "租户成员 read",
+      "after": "读取租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21380,
+      "before": "租户成员 read",
+      "after": "读取租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21381,
+      "before": "租户成员 read",
+      "after": "读取租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21384,
+      "before": "租户成员 suspend",
+      "after": "暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21385,
+      "before": "租户成员 suspend",
+      "after": "暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21386,
+      "before": "租户成员 suspend",
+      "after": "暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21387,
+      "before": "租户成员 suspend",
+      "after": "暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21388,
+      "before": "租户成员 suspend",
+      "after": "暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21391,
+      "before": "租户成员 resume",
+      "after": "恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21392,
+      "before": "租户成员 resume",
+      "after": "恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21393,
+      "before": "租户成员 resume",
+      "after": "恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21394,
+      "before": "租户成员 resume",
+      "after": "恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21395,
+      "before": "租户成员 resume",
+      "after": "恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21398,
+      "before": "租户成员 remove",
+      "after": "移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21399,
+      "before": "租户成员 remove",
+      "after": "移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21400,
+      "before": "租户成员 remove",
+      "after": "移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21401,
+      "before": "租户成员 remove",
+      "after": "移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21402,
+      "before": "租户成员 remove",
+      "after": "移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21405,
+      "before": "租户成员 list",
+      "after": "查询租户成员资格列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21406,
+      "before": "租户成员 list",
+      "after": "查询租户成员资格列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21407,
+      "before": "租户成员 list",
+      "after": "查询租户成员资格列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21408,
+      "before": "租户成员 list",
+      "after": "查询租户成员资格列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21409,
+      "before": "租户成员 list",
+      "after": "查询租户成员资格列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21412,
+      "before": "批量成员 suspend",
+      "after": "批量暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21413,
+      "before": "批量成员 suspend",
+      "after": "批量暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21414,
+      "before": "批量成员 suspend",
+      "after": "批量暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21415,
+      "before": "批量成员 suspend",
+      "after": "批量暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21416,
+      "before": "批量成员 suspend",
+      "after": "批量暂停租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21419,
+      "before": "批量成员 resume",
+      "after": "批量恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21420,
+      "before": "批量成员 resume",
+      "after": "批量恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21421,
+      "before": "批量成员 resume",
+      "after": "批量恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21422,
+      "before": "批量成员 resume",
+      "after": "批量恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21423,
+      "before": "批量成员 resume",
+      "after": "批量恢复租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21426,
+      "before": "批量成员 remove",
+      "after": "批量移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21427,
+      "before": "批量成员 remove",
+      "after": "批量移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21428,
+      "before": "批量成员 remove",
+      "after": "批量移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21429,
+      "before": "批量成员 remove",
+      "after": "批量移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21430,
+      "before": "批量成员 remove",
+      "after": "批量移除租户成员资格"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21433,
+      "before": "scheduling:run-control:pause",
+      "after": "暂停任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21434,
+      "before": "scheduling:run-control:pause",
+      "after": "暂停任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21435,
+      "before": "scheduling:run-control:pause",
+      "after": "暂停任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21436,
+      "before": "scheduling:run-control:pause",
+      "after": "暂停任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21437,
+      "before": "scheduling:run-control:pause",
+      "after": "暂停任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21438,
+      "before": "scheduling:run-control:pause",
+      "after": "暂停任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21440,
+      "before": "scheduling:run-control:resume",
+      "after": "恢复任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21441,
+      "before": "scheduling:run-control:resume",
+      "after": "恢复任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21442,
+      "before": "scheduling:run-control:resume",
+      "after": "恢复任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21443,
+      "before": "scheduling:run-control:resume",
+      "after": "恢复任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21444,
+      "before": "scheduling:run-control:resume",
+      "after": "恢复任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21445,
+      "before": "scheduling:run-control:resume",
+      "after": "恢复任务链运行推进"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21447,
+      "before": "workforce:organization:list",
+      "after": "查询组织目录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21448,
+      "before": "workforce:organization:list",
+      "after": "查询组织目录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21450,
+      "before": "workforce:organization:list",
+      "after": "查询组织目录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21451,
+      "before": "workforce:organization:list",
+      "after": "查询组织目录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21453,
+      "before": "workforce:organization:read",
+      "after": "读取组织详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21454,
+      "before": "workforce:organization:read",
+      "after": "读取组织详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21456,
+      "before": "export:task:list",
+      "after": "查询导出任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21457,
+      "before": "export:task:list",
+      "after": "查询导出任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21458,
+      "before": "export:task:list",
+      "after": "查询导出任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21459,
+      "before": "export:task:list",
+      "after": "查询导出任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21460,
+      "before": "export:task:list",
+      "after": "查询导出任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21463,
+      "before": "export:task:read",
+      "after": "读取导出任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21464,
+      "before": "export:task:read",
+      "after": "读取导出任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21465,
+      "before": "export:task:read",
+      "after": "读取导出任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21466,
+      "before": "export:task:read",
+      "after": "读取导出任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21467,
+      "before": "export:task:read",
+      "after": "读取导出任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21470,
+      "before": "platform:export:task:list",
+      "after": "查询平台导出任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21471,
+      "before": "platform:export:task:read",
+      "after": "读取平台导出任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21472,
+      "before": "scheduling:audit:list",
+      "after": "查询调度审计记录列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21473,
+      "before": "scheduling:audit:list",
+      "after": "查询调度审计记录列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21474,
+      "before": "scheduling:audit:list",
+      "after": "查询调度审计记录列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21475,
+      "before": "scheduling:audit:list",
+      "after": "查询调度审计记录列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21476,
+      "before": "scheduling:audit:list",
+      "after": "查询调度审计记录列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21479,
+      "before": "scheduling:audit:read",
+      "after": "读取调度审计记录详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21480,
+      "before": "scheduling:audit:read",
+      "after": "读取调度审计记录详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21481,
+      "before": "scheduling:audit:read",
+      "after": "读取调度审计记录详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21482,
+      "before": "scheduling:audit:read",
+      "after": "读取调度审计记录详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21483,
+      "before": "scheduling:audit:read",
+      "after": "读取调度审计记录详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21486,
+      "before": "platform:scheduling:audit:list",
+      "after": "平台查询调度审计记录列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21487,
+      "before": "platform:scheduling:audit:read",
+      "after": "平台读取调度审计记录详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21488,
+      "before": "platform:scheduling:cluster:read",
+      "after": "平台读取调度集群状态详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21489,
+      "before": "scheduling:executor:list",
+      "after": "查询任务执行器列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21490,
+      "before": "scheduling:executor:list",
+      "after": "查询任务执行器列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21491,
+      "before": "scheduling:executor:list",
+      "after": "查询任务执行器列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21492,
+      "before": "scheduling:executor:list",
+      "after": "查询任务执行器列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21493,
+      "before": "scheduling:executor:list",
+      "after": "查询任务执行器列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21496,
+      "before": "platform:scheduling:executor:list",
+      "after": "平台查询任务执行器列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21497,
+      "before": "scheduling:task-type:list",
+      "after": "查询任务类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21498,
+      "before": "scheduling:task-type:list",
+      "after": "查询任务类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21499,
+      "before": "scheduling:task-type:list",
+      "after": "查询任务类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21500,
+      "before": "scheduling:task-type:list",
+      "after": "查询任务类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21501,
+      "before": "scheduling:task-type:list",
+      "after": "查询任务类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21504,
+      "before": "scheduling:task-type:read",
+      "after": "读取任务类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21505,
+      "before": "scheduling:task-type:read",
+      "after": "读取任务类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21506,
+      "before": "scheduling:task-type:read",
+      "after": "读取任务类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21507,
+      "before": "scheduling:task-type:read",
+      "after": "读取任务类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21508,
+      "before": "scheduling:task-type:read",
+      "after": "读取任务类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21511,
+      "before": "platform:scheduling:task-type:list",
+      "after": "平台查询任务类型列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21512,
+      "before": "platform:scheduling:task-type:read",
+      "after": "平台读取任务类型详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21513,
+      "before": "scheduling:task-type:create",
+      "after": "创建任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21514,
+      "before": "scheduling:task-type:create",
+      "after": "创建任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21515,
+      "before": "scheduling:task-type:create",
+      "after": "创建任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21516,
+      "before": "scheduling:task-type:create",
+      "after": "创建任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21517,
+      "before": "scheduling:task-type:create",
+      "after": "创建任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21520,
+      "before": "scheduling:task-type:update",
+      "after": "更新任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21521,
+      "before": "scheduling:task-type:update",
+      "after": "更新任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21522,
+      "before": "scheduling:task-type:update",
+      "after": "更新任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21523,
+      "before": "scheduling:task-type:update",
+      "after": "更新任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21524,
+      "before": "scheduling:task-type:update",
+      "after": "更新任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21527,
+      "before": "scheduling:task-type:delete",
+      "after": "删除任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21528,
+      "before": "scheduling:task-type:delete",
+      "after": "删除任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21529,
+      "before": "scheduling:task-type:delete",
+      "after": "删除任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21530,
+      "before": "scheduling:task-type:delete",
+      "after": "删除任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21531,
+      "before": "scheduling:task-type:delete",
+      "after": "删除任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21534,
+      "before": "platform:scheduling:task-type:create",
+      "after": "平台创建任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21535,
+      "before": "platform:scheduling:task-type:update",
+      "after": "平台更新任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21536,
+      "before": "platform:scheduling:task-type:delete",
+      "after": "平台删除任务类型"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21537,
+      "before": "scheduling:task:list",
+      "after": "查询任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21538,
+      "before": "scheduling:task:list",
+      "after": "查询任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21539,
+      "before": "scheduling:task:list",
+      "after": "查询任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21540,
+      "before": "scheduling:task:list",
+      "after": "查询任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21541,
+      "before": "scheduling:task:list",
+      "after": "查询任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21544,
+      "before": "scheduling:task:read",
+      "after": "读取任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21545,
+      "before": "scheduling:task:read",
+      "after": "读取任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21546,
+      "before": "scheduling:task:read",
+      "after": "读取任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21547,
+      "before": "scheduling:task:read",
+      "after": "读取任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21548,
+      "before": "scheduling:task:read",
+      "after": "读取任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21551,
+      "before": "platform:scheduling:task:list",
+      "after": "平台查询任务列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21552,
+      "before": "platform:scheduling:task:read",
+      "after": "平台读取任务详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21553,
+      "before": "scheduling:task:create",
+      "after": "创建任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21554,
+      "before": "scheduling:task:create",
+      "after": "创建任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21555,
+      "before": "scheduling:task:create",
+      "after": "创建任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21556,
+      "before": "scheduling:task:create",
+      "after": "创建任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21557,
+      "before": "scheduling:task:create",
+      "after": "创建任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21560,
+      "before": "scheduling:task:update",
+      "after": "更新任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21561,
+      "before": "scheduling:task:update",
+      "after": "更新任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21562,
+      "before": "scheduling:task:update",
+      "after": "更新任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21563,
+      "before": "scheduling:task:update",
+      "after": "更新任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21564,
+      "before": "scheduling:task:update",
+      "after": "更新任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21567,
+      "before": "scheduling:task:delete",
+      "after": "删除任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21568,
+      "before": "scheduling:task:delete",
+      "after": "删除任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21569,
+      "before": "scheduling:task:delete",
+      "after": "删除任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21570,
+      "before": "scheduling:task:delete",
+      "after": "删除任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21571,
+      "before": "scheduling:task:delete",
+      "after": "删除任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21574,
+      "before": "platform:scheduling:task:create",
+      "after": "平台创建任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21575,
+      "before": "platform:scheduling:task:update",
+      "after": "平台更新任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21576,
+      "before": "platform:scheduling:task:delete",
+      "after": "平台删除任务"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21577,
+      "before": "scheduling:chain:list",
+      "after": "查询任务链列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21578,
+      "before": "scheduling:chain:list",
+      "after": "查询任务链列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21579,
+      "before": "scheduling:chain:list",
+      "after": "查询任务链列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21580,
+      "before": "scheduling:chain:list",
+      "after": "查询任务链列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21581,
+      "before": "scheduling:chain:list",
+      "after": "查询任务链列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21584,
+      "before": "scheduling:chain:read",
+      "after": "读取任务链详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21585,
+      "before": "scheduling:chain:read",
+      "after": "读取任务链详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21586,
+      "before": "scheduling:chain:read",
+      "after": "读取任务链详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21587,
+      "before": "scheduling:chain:read",
+      "after": "读取任务链详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21588,
+      "before": "scheduling:chain:read",
+      "after": "读取任务链详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21591,
+      "before": "platform:scheduling:chain:list",
+      "after": "平台查询任务链列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21592,
+      "before": "platform:scheduling:chain:read",
+      "after": "平台读取任务链详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21593,
+      "before": "scheduling:chain:create",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21594,
+      "before": "scheduling:chain:create",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21595,
+      "before": "scheduling:chain:create",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21596,
+      "before": "scheduling:chain:create",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21597,
+      "before": "scheduling:chain:create",
+      "after": "创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21600,
+      "before": "scheduling:chain:update",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21601,
+      "before": "scheduling:chain:update",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21602,
+      "before": "scheduling:chain:update",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21603,
+      "before": "scheduling:chain:update",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21604,
+      "before": "scheduling:chain:update",
+      "after": "更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21607,
+      "before": "scheduling:chain:delete",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21608,
+      "before": "scheduling:chain:delete",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21609,
+      "before": "scheduling:chain:delete",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21610,
+      "before": "scheduling:chain:delete",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21611,
+      "before": "scheduling:chain:delete",
+      "after": "删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21614,
+      "before": "platform:scheduling:chain:create",
+      "after": "平台创建任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21615,
+      "before": "platform:scheduling:chain:update",
+      "after": "平台更新任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21616,
+      "before": "platform:scheduling:chain:delete",
+      "after": "平台删除任务链"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21617,
+      "before": "scheduling:chain-version:list",
+      "after": "查询任务链版本列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21618,
+      "before": "scheduling:chain-version:list",
+      "after": "查询任务链版本列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21619,
+      "before": "scheduling:chain-version:list",
+      "after": "查询任务链版本列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21620,
+      "before": "scheduling:chain-version:list",
+      "after": "查询任务链版本列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21621,
+      "before": "scheduling:chain-version:list",
+      "after": "查询任务链版本列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21624,
+      "before": "scheduling:chain-version:read",
+      "after": "读取任务链版本详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21625,
+      "before": "scheduling:chain-version:read",
+      "after": "读取任务链版本详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21626,
+      "before": "scheduling:chain-version:read",
+      "after": "读取任务链版本详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21627,
+      "before": "scheduling:chain-version:read",
+      "after": "读取任务链版本详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21628,
+      "before": "scheduling:chain-version:read",
+      "after": "读取任务链版本详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21631,
+      "before": "scheduling:chain-version:create",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21632,
+      "before": "scheduling:chain-version:create",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21633,
+      "before": "scheduling:chain-version:create",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21634,
+      "before": "scheduling:chain-version:create",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21635,
+      "before": "scheduling:chain-version:create",
+      "after": "创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21638,
+      "before": "scheduling:chain-version:update",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21639,
+      "before": "scheduling:chain-version:update",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21640,
+      "before": "scheduling:chain-version:update",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21641,
+      "before": "scheduling:chain-version:update",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21642,
+      "before": "scheduling:chain-version:update",
+      "after": "更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21645,
+      "before": "scheduling:chain-version:publish",
+      "after": "发布任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21646,
+      "before": "scheduling:chain-version:publish",
+      "after": "发布任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21647,
+      "before": "scheduling:chain-version:publish",
+      "after": "发布任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21648,
+      "before": "scheduling:chain-version:publish",
+      "after": "发布任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21649,
+      "before": "scheduling:chain-version:publish",
+      "after": "发布任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21652,
+      "before": "scheduling:chain-version:archive",
+      "after": "归档任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21653,
+      "before": "scheduling:chain-version:archive",
+      "after": "归档任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21654,
+      "before": "scheduling:chain-version:archive",
+      "after": "归档任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21655,
+      "before": "scheduling:chain-version:archive",
+      "after": "归档任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21656,
+      "before": "scheduling:chain-version:archive",
+      "after": "归档任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21659,
+      "before": "scheduling:chain-version:delete",
+      "after": "删除任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21660,
+      "before": "scheduling:chain-version:delete",
+      "after": "删除任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21661,
+      "before": "scheduling:chain-version:delete",
+      "after": "删除任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21662,
+      "before": "scheduling:chain-version:delete",
+      "after": "删除任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21663,
+      "before": "scheduling:chain-version:delete",
+      "after": "删除任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21666,
+      "before": "scheduling:chain-viewport:update",
+      "after": "更新任务链个人视口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21667,
+      "before": "scheduling:chain-viewport:update",
+      "after": "更新任务链个人视口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21668,
+      "before": "scheduling:chain-viewport:update",
+      "after": "更新任务链个人视口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21669,
+      "before": "scheduling:chain-viewport:update",
+      "after": "更新任务链个人视口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21670,
+      "before": "scheduling:chain-viewport:update",
+      "after": "更新任务链个人视口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21673,
+      "before": "platform:scheduling:chain-version:list",
+      "after": "平台查询任务链版本列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21674,
+      "before": "platform:scheduling:chain-version:read",
+      "after": "平台读取任务链版本详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21675,
+      "before": "platform:scheduling:chain-version:create",
+      "after": "平台创建任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21676,
+      "before": "platform:scheduling:chain-version:update",
+      "after": "平台更新任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21677,
+      "before": "platform:scheduling:chain-version:publish",
+      "after": "平台发布任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21678,
+      "before": "platform:scheduling:chain-version:archive",
+      "after": "平台归档任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21679,
+      "before": "platform:scheduling:chain-version:delete",
+      "after": "平台删除任务链版本"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21680,
+      "before": "platform:scheduling:chain-viewport:update",
+      "after": "平台更新任务链个人视口"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21681,
+      "before": "access:grant-condition:read",
+      "after": "读取角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21682,
+      "before": "access:grant-condition:read",
+      "after": "读取角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21683,
+      "before": "access:grant-condition:read",
+      "after": "读取角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21684,
+      "before": "access:grant-condition:read",
+      "after": "读取角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21685,
+      "before": "access:grant-condition:read",
+      "after": "读取角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21688,
+      "before": "access:grant-condition:read",
+      "after": "读取角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21689,
+      "before": "access:grant-condition:write",
+      "after": "保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21690,
+      "before": "access:grant-condition:write",
+      "after": "保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21691,
+      "before": "access:grant-condition:write",
+      "after": "保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21692,
+      "before": "access:grant-condition:write",
+      "after": "保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21693,
+      "before": "access:grant-condition:write",
+      "after": "保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21696,
+      "before": "access:grant-condition:write",
+      "after": "保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21697,
+      "before": "access:grant-condition:write",
+      "after": "批量保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21698,
+      "before": "access:grant-condition:write",
+      "after": "批量保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21699,
+      "before": "access:grant-condition:write",
+      "after": "批量保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21700,
+      "before": "access:grant-condition:write",
+      "after": "批量保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21701,
+      "before": "access:grant-condition:write",
+      "after": "批量保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21704,
+      "before": "access:grant-condition:write",
+      "after": "批量保存角色授权条件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21708,
+      "before": "workforce:affiliation:read",
+      "after": "查询组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21709,
+      "before": "workforce:affiliation:read",
+      "after": "查询组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21710,
+      "before": "workforce:affiliation:read",
+      "after": "查询组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21711,
+      "before": "workforce:affiliation:read",
+      "after": "查询组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21712,
+      "before": "workforce:affiliation:read",
+      "after": "查询组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21715,
+      "before": "workforce:affiliation:read",
+      "after": "查询用户组织归属"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21716,
+      "before": "workforce:affiliation:read",
+      "after": "查询用户组织归属"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21717,
+      "before": "workforce:affiliation:read",
+      "after": "查询用户组织归属"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21718,
+      "before": "workforce:affiliation:read",
+      "after": "查询用户组织归属"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21719,
+      "before": "workforce:affiliation:read",
+      "after": "查询用户组织归属"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21722,
+      "before": "workforce:affiliation:write",
+      "after": "维护组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21723,
+      "before": "workforce:affiliation:write",
+      "after": "维护组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21724,
+      "before": "workforce:affiliation:write",
+      "after": "维护组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21725,
+      "before": "workforce:affiliation:write",
+      "after": "维护组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21726,
+      "before": "workforce:affiliation:write",
+      "after": "维护组织成员关系"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21732,
+      "before": "workforce:organization-definition:read",
+      "after": "读取组织变更定义"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21733,
+      "before": "workforce:organization-definition:read",
+      "after": "读取组织变更定义"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21734,
+      "before": "workforce:organization-definition:read",
+      "after": "读取组织变更定义"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21735,
+      "before": "workforce:organization-definition:read",
+      "after": "读取组织变更定义"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21736,
+      "before": "workforce:organization-definition:read",
+      "after": "读取组织变更定义"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21739,
+      "before": "workforce:organization:create",
+      "after": "创建组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21740,
+      "before": "workforce:organization:create",
+      "after": "创建组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21741,
+      "before": "workforce:organization:create",
+      "after": "创建组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21742,
+      "before": "workforce:organization:create",
+      "after": "创建组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21743,
+      "before": "workforce:organization:create",
+      "after": "创建组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21746,
+      "before": "workforce:organization:update",
+      "after": "更新组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21747,
+      "before": "workforce:organization:update",
+      "after": "更新组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21748,
+      "before": "workforce:organization:update",
+      "after": "更新组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21749,
+      "before": "workforce:organization:update",
+      "after": "更新组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21750,
+      "before": "workforce:organization:update",
+      "after": "更新组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21753,
+      "before": "workforce:organization:delete",
+      "after": "删除组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21754,
+      "before": "workforce:organization:delete",
+      "after": "删除组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21755,
+      "before": "workforce:organization:delete",
+      "after": "删除组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21756,
+      "before": "workforce:organization:delete",
+      "after": "删除组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21757,
+      "before": "workforce:organization:delete",
+      "after": "删除组织"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21760,
+      "before": "Native Handler control",
+      "after": "控制任务处理实例"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21761,
+      "before": "Native Handler control",
+      "after": "控制任务处理实例"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21762,
+      "before": "Native Handler control",
+      "after": "控制任务处理实例"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21763,
+      "before": "system:user:provision",
+      "after": "开通租户用户"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21764,
+      "before": "system:user:provision",
+      "after": "开通租户用户"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21765,
+      "before": "system:user:provision",
+      "after": "开通租户用户"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21766,
+      "before": "system:user:provision",
+      "after": "开通租户用户"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21767,
+      "before": "system:user:provision",
+      "after": "开通租户用户"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21768,
+      "before": "system:user:provision",
+      "after": "开通租户用户"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21770,
+      "before": "system:user:profile:read",
+      "after": "读取租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21771,
+      "before": "system:user:profile:read",
+      "after": "读取租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21772,
+      "before": "system:user:profile:read",
+      "after": "读取租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21773,
+      "before": "system:user:profile:read",
+      "after": "读取租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21774,
+      "before": "system:user:profile:read",
+      "after": "读取租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21775,
+      "before": "system:user:profile:read",
+      "after": "读取租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21777,
+      "before": "system:user:profile:update",
+      "after": "更新租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21778,
+      "before": "system:user:profile:update",
+      "after": "更新租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21779,
+      "before": "system:user:profile:update",
+      "after": "更新租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21780,
+      "before": "system:user:profile:update",
+      "after": "更新租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21781,
+      "before": "system:user:profile:update",
+      "after": "更新租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21782,
+      "before": "system:user:profile:update",
+      "after": "更新租户用户资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21798,
+      "before": "platform:identity:create",
+      "after": "创建统一账号"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21799,
+      "before": "platform:identity:read",
+      "after": "读取统一账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21800,
+      "before": "platform:identity:update",
+      "after": "更新统一账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21801,
+      "before": "system:self:profile:read",
+      "after": "读取本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21802,
+      "before": "system:self:profile:read",
+      "after": "读取本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21803,
+      "before": "system:self:profile:read",
+      "after": "读取本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21804,
+      "before": "system:self:profile:read",
+      "after": "读取本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21805,
+      "before": "system:self:profile:read",
+      "after": "读取本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21806,
+      "before": "system:self:profile:read",
+      "after": "读取本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21808,
+      "before": "system:self:profile:update",
+      "after": "更新本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21809,
+      "before": "system:self:profile:update",
+      "after": "更新本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21810,
+      "before": "system:self:profile:update",
+      "after": "更新本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21811,
+      "before": "system:self:profile:update",
+      "after": "更新本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21812,
+      "before": "system:self:profile:update",
+      "after": "更新本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21813,
+      "before": "system:self:profile:update",
+      "after": "更新本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21815,
+      "before": "system:self:credential:read",
+      "after": "读取本人密码设置状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21816,
+      "before": "system:self:credential:read",
+      "after": "读取本人密码设置状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21817,
+      "before": "system:self:credential:read",
+      "after": "读取本人密码设置状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21818,
+      "before": "system:self:credential:read",
+      "after": "读取本人密码设置状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21819,
+      "before": "system:self:credential:read",
+      "after": "读取本人密码设置状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21820,
+      "before": "system:self:credential:read",
+      "after": "读取本人密码设置状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21822,
+      "before": "system:self:credential:change",
+      "after": "修改本人密码"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21823,
+      "before": "system:self:credential:change",
+      "after": "修改本人密码"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21824,
+      "before": "system:self:credential:change",
+      "after": "修改本人密码"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21825,
+      "before": "system:self:credential:change",
+      "after": "修改本人密码"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21826,
+      "before": "system:self:credential:change",
+      "after": "修改本人密码"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21827,
+      "before": "system:self:credential:change",
+      "after": "修改本人密码"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21829,
+      "before": "system:self:totp:read",
+      "after": "读取本人验证器绑定状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21830,
+      "before": "system:self:totp:read",
+      "after": "读取本人验证器绑定状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21831,
+      "before": "system:self:totp:read",
+      "after": "读取本人验证器绑定状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21832,
+      "before": "system:self:totp:read",
+      "after": "读取本人验证器绑定状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21833,
+      "before": "system:self:totp:read",
+      "after": "读取本人验证器绑定状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21834,
+      "before": "system:self:totp:read",
+      "after": "读取本人验证器绑定状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21836,
+      "before": "system:self:totp:setup",
+      "after": "准备绑定本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21837,
+      "before": "system:self:totp:setup",
+      "after": "准备绑定本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21838,
+      "before": "system:self:totp:setup",
+      "after": "准备绑定本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21839,
+      "before": "system:self:totp:setup",
+      "after": "准备绑定本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21840,
+      "before": "system:self:totp:setup",
+      "after": "准备绑定本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21841,
+      "before": "system:self:totp:setup",
+      "after": "准备绑定本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21843,
+      "before": "system:self:totp:activate",
+      "after": "激活本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21844,
+      "before": "system:self:totp:activate",
+      "after": "激活本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21845,
+      "before": "system:self:totp:activate",
+      "after": "激活本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21846,
+      "before": "system:self:totp:activate",
+      "after": "激活本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21847,
+      "before": "system:self:totp:activate",
+      "after": "激活本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21848,
+      "before": "system:self:totp:activate",
+      "after": "激活本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21850,
+      "before": "system:self:totp:revoke",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21851,
+      "before": "system:self:totp:revoke",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21852,
+      "before": "system:self:totp:revoke",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21853,
+      "before": "system:self:totp:revoke",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21854,
+      "before": "system:self:totp:revoke",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21855,
+      "before": "system:self:totp:revoke",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21857,
+      "before": "platform:self:profile:read",
+      "after": "读取本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21858,
+      "before": "platform:self:profile:update",
+      "after": "更新本人账号资料"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21859,
+      "before": "platform:self:credential:read",
+      "after": "读取本人密码设置状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21860,
+      "before": "platform:self:credential:change",
+      "after": "修改本人密码"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21861,
+      "before": "platform:self:totp:read",
+      "after": "读取本人验证器绑定状态"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21862,
+      "before": "platform:self:totp:setup",
+      "after": "准备绑定本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21863,
+      "before": "platform:self:totp:activate",
+      "after": "激活本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21864,
+      "before": "platform:self:totp:revoke",
+      "after": "解绑本人验证器"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21872,
+      "before": "platform:export:submit",
+      "after": "预检平台同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21873,
+      "before": "platform:export:submit",
+      "after": "预检平台异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21874,
+      "before": "platform:export:submit",
+      "after": "提交平台同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21875,
+      "before": "platform:export:submit",
+      "after": "提交平台异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21876,
+      "before": "platform:export:download",
+      "after": "下载平台导出文件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21877,
+      "before": "tenant:export:submit",
+      "after": "预检租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21878,
+      "before": "tenant:export:submit",
+      "after": "预检租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21879,
+      "before": "tenant:export:submit",
+      "after": "提交租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21880,
+      "before": "tenant:export:submit",
+      "after": "提交租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21881,
+      "before": "tenant:export:download",
+      "after": "下载租户导出文件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21887,
+      "before": "tenant:export:download",
+      "after": "下载租户导出文件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21888,
+      "before": "tenant:export:submit",
+      "after": "提交租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21889,
+      "before": "tenant:export:submit",
+      "after": "提交租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21890,
+      "before": "tenant:export:submit",
+      "after": "预检租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21891,
+      "before": "tenant:export:submit",
+      "after": "预检租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21892,
+      "before": "tenant:export:download",
+      "after": "下载租户导出文件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21893,
+      "before": "tenant:export:submit",
+      "after": "提交租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21894,
+      "before": "tenant:export:submit",
+      "after": "提交租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21895,
+      "before": "tenant:export:submit",
+      "after": "预检租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21896,
+      "before": "tenant:export:submit",
+      "after": "预检租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21897,
+      "before": "tenant:export:download",
+      "after": "下载租户导出文件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21898,
+      "before": "tenant:export:submit",
+      "after": "提交租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21899,
+      "before": "tenant:export:submit",
+      "after": "提交租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21900,
+      "before": "tenant:export:submit",
+      "after": "预检租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21901,
+      "before": "tenant:export:submit",
+      "after": "预检租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21902,
+      "before": "tenant:export:download",
+      "after": "下载租户导出文件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21903,
+      "before": "tenant:export:submit",
+      "after": "提交租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21904,
+      "before": "tenant:export:submit",
+      "after": "提交租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21905,
+      "before": "tenant:export:submit",
+      "after": "预检租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21906,
+      "before": "tenant:export:submit",
+      "after": "预检租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21907,
+      "before": "tenant:export:download",
+      "after": "下载租户导出文件"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21908,
+      "before": "tenant:export:submit",
+      "after": "提交租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21909,
+      "before": "tenant:export:submit",
+      "after": "提交租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21910,
+      "before": "tenant:export:submit",
+      "after": "预检租户异步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 21911,
+      "before": "tenant:export:submit",
+      "after": "预检租户同步导出"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22130,
+      "before": "access:menu:read",
+      "after": "读取页面接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22131,
+      "before": "access:menu:read",
+      "after": "读取页面接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22132,
+      "before": "access:menu:update",
+      "after": "保存页面接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22133,
+      "before": "access:menu:update",
+      "after": "保存页面接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22134,
+      "before": "access:ui-action:list",
+      "after": "读取按钮接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22135,
+      "before": "access:ui-action:list",
+      "after": "读取按钮接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22136,
+      "before": "access:ui-action:edit",
+      "after": "保存按钮接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22137,
+      "before": "access:ui-action:edit",
+      "after": "保存按钮接口关联"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22138,
+      "before": "system:user:read",
+      "after": "读取租户用户详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22139,
+      "before": "system:user:read",
+      "after": "读取租户用户详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22140,
+      "before": "system:user:read",
+      "after": "读取租户用户详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22141,
+      "before": "system:user:read",
+      "after": "读取租户用户详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22142,
+      "before": "system:user:read",
+      "after": "读取租户用户详情"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22143,
+      "before": "access:user:list",
+      "after": "查询租户用户列表"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22144,
+      "before": "workforce:organization:list",
+      "after": "查询组织目录"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22145,
+      "before": "workforce:affiliation:read",
+      "after": "查询用户组织归属"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22161,
+      "before": "示例数据create prepare",
+      "after": "预检创建导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22162,
+      "before": "示例数据create prepare",
+      "after": "预检创建导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22163,
+      "before": "示例数据create commit",
+      "after": "提交创建导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22164,
+      "before": "示例数据create commit",
+      "after": "提交创建导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22165,
+      "before": "示例数据update prepare",
+      "after": "预检更新导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22166,
+      "before": "示例数据update prepare",
+      "after": "预检更新导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22167,
+      "before": "示例数据update commit",
+      "after": "提交更新导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22168,
+      "before": "示例数据update commit",
+      "after": "提交更新导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22169,
+      "before": "示例数据delete prepare",
+      "after": "预检删除导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22170,
+      "before": "示例数据delete prepare",
+      "after": "预检删除导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22171,
+      "before": "示例数据delete commit",
+      "after": "提交删除导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22172,
+      "before": "示例数据delete commit",
+      "after": "提交删除导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22173,
+      "before": "示例数据clear prepare",
+      "after": "预检清理导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22174,
+      "before": "示例数据clear prepare",
+      "after": "预检清理导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22175,
+      "before": "示例数据clear commit",
+      "after": "提交清理导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22176,
+      "before": "示例数据clear commit",
+      "after": "提交清理导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22177,
+      "before": "示例数据generate prepare",
+      "after": "预检生成导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22178,
+      "before": "示例数据generate prepare",
+      "after": "预检生成导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22179,
+      "before": "示例数据generate commit",
+      "after": "提交生成导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22180,
+      "before": "示例数据generate commit",
+      "after": "提交生成导出演示数据"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22225,
+      "before": "业务操作二次验证配置",
+      "after": "读取业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22226,
+      "before": "业务操作二次验证配置",
+      "after": "读取业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22227,
+      "before": "业务操作二次验证配置",
+      "after": "读取业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22228,
+      "before": "业务操作二次验证配置",
+      "after": "读取业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22229,
+      "before": "业务操作二次验证配置",
+      "after": "读取业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22230,
+      "before": "业务操作二次验证配置",
+      "after": "读取业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22231,
+      "before": "业务操作二次验证配置",
+      "after": "保存业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22232,
+      "before": "业务操作二次验证配置",
+      "after": "保存业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22233,
+      "before": "业务操作二次验证配置",
+      "after": "保存业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22234,
+      "before": "业务操作二次验证配置",
+      "after": "保存业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22235,
+      "before": "业务操作二次验证配置",
+      "after": "保存业务操作二次验证配置"
+    },
+    {
+      "carrier": "API_ENDPOINT",
+      "id": 22236,
+      "before": "业务操作二次验证配置",
+      "after": "保存业务操作二次验证配置"
+    }
+  ]
+}

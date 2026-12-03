@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 548-chain-root-refresh-dependencies
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                authorization_relation,business_action,execution_point)
+              SELECT DISTINCT target.id,a.id,'OPTIONAL_GESTURE','REFRESH','INDEPENDENT_ACTION',e.action,e.execution_point
+              FROM ui_action target
+              JOIN ui_action editor ON editor.tenant_id <=> target.tenant_id AND editor.resource_level=target.resource_level
+                AND editor.page_path=target.page_path AND editor.action_key='scheduling-chain-editor' AND editor.enabled
+              JOIN ui_action_api_dependency source ON source.ui_action_id=editor.id
+              JOIN api_endpoint a ON a.id=source.api_endpoint_id AND a.tenant_id <=> target.tenant_id
+                AND a.resource_level=target.resource_level AND a.enabled AND a.method='GET'
+              JOIN api_resource_binding b ON b.http_method=a.method
+                AND b.route_template=REPLACE(a.uri,'{id}','{id1}')
+              JOIN operation_execution_binding e ON e.execution_point=CASE target.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              WHERE target.enabled
+                AND ((target.resource_level='TENANT' AND target.page_path='/scheduling/chain')
+                  OR (target.resource_level='PLATFORM' AND target.page_path='/platform/scheduling'))
+                AND target.action_key IN ('scheduling-chain-version-create','scheduling-chain-version-update',
+                  'scheduling-chain-version-publish','scheduling-chain-version-archive','scheduling-chain-version-delete')
+                AND a.uri IN ('/sys/scheduling/chains/{id}','/platform/scheduling/chains/{id}')
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency existing
+                  WHERE existing.ui_action_id=target.id AND existing.api_endpoint_id=a.id);
+
+              UPDATE ui_action u
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.action_key IN ('scheduling-chain-version-create','scheduling-chain-version-update',
+                'scheduling-chain-version-publish','scheduling-chain-version-archive','scheduling-chain-version-delete')
+                AND u.page_path IN ('/scheduling/chain','/platform/scheduling')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.dependency_usage='OPTIONAL_GESTURE' AND d.dependency_purpose='REFRESH' AND d.execution_point IN ('tenant.scheduling.chain.read','platform.scheduling.chain.read'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='CHAIN_ROOT_REFRESH_548',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG'
+                AND EXISTS (SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                  WHERE u.tenant_id <=> v.tenant_id AND u.resource_level=v.scope_type AND u.enabled
+                    AND u.page_path IN ('/scheduling/chain','/platform/scheduling')
+                    AND u.action_key IN ('scheduling-chain-version-create','scheduling-chain-version-update',
+                      'scheduling-chain-version-publish','scheduling-chain-version-archive','scheduling-chain-version-delete')
+                    AND d.dependency_usage='OPTIONAL_GESTURE' AND d.dependency_purpose='REFRESH' AND d.execution_point IN ('tenant.scheduling.chain.read','platform.scheduling.chain.read'));

@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 253-process-model-api-carriers-collation
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              CREATE TEMPORARY TABLE tmp_process_model_routes (
+                route_key VARCHAR(32), uri VARCHAR(200), method VARCHAR(10), permission_code VARCHAR(100)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+              INSERT INTO tmp_process_model_routes VALUES
+                ('list', '/process/models', 'GET', 'workflow:console:view'),
+                ('groups', '/process/models/groups', 'GET', 'workflow:console:view'),
+                ('detail', '/process/models/{id}', 'GET', 'workflow:console:view'),
+                ('create', '/process/models', 'POST', 'workflow:console:config'),
+                ('update', '/process/models/{id}', 'PUT', 'workflow:console:config'),
+                ('validate', '/process/models/{id}/validate', 'POST', 'workflow:console:config'),
+                ('deploy', '/process/models/{id}/deploy', 'POST', 'workflow:console:config'),
+                ('delete', '/process/models/{id}', 'DELETE', 'workflow:console:config');
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT p.tenant_id, IF(p.tenant_id IS NULL, 'PLATFORM', 'TENANT'),
+                CONCAT('process-model-', r.route_key), CONCAT('流程模型-', r.route_key), r.uri, r.method,
+                p.permission_code, p.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM permission p JOIN tmp_process_model_routes r ON r.permission_code=p.permission_code
+              WHERE p.enabled=1 AND NOT EXISTS (
+                SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                AND UPPER(TRIM(e.method))=r.method AND TRIM(TRAILING '/' FROM e.uri)=r.uri);
+              INSERT INTO api_endpoint_permission_requirement (tenant_id, api_endpoint_id,
+                requirement_group, sort_order, permission_id, negated, created_at, updated_at)
+              SELECT e.tenant_id,e.id,0,0,p.id,0,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
+              FROM api_endpoint e JOIN tmp_process_model_routes r ON e.uri=r.uri AND e.method=r.method
+              JOIN permission p ON p.id=e.required_permission_id AND p.tenant_id <=> e.tenant_id
+                AND p.permission_code=r.permission_code AND p.enabled=1
+              WHERE e.name=CONCAT('process-model-',r.route_key) AND e.enabled=1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement q WHERE q.api_endpoint_id=e.id);
+              DROP TEMPORARY TABLE tmp_process_model_routes;

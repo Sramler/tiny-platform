@@ -1,0 +1,34 @@
+$kind: http-example
+id: 33a999f7-291d-5370-8937-09757c54beaf
+request:
+  url: "{{tinyWebBaseUrl}}/authentication/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userName": "{{tinyWebUsername}}",
+        "password": "{{tinyWebPassword}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": 200,
+        "message": "操作成功",
+        "data": {
+          "accessToken": "",
+          "refreshToken": "",
+          "sessionId": "example-session-id"
+        }
+      }
+order: 1000

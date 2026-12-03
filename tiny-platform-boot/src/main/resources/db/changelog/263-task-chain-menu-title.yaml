@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 263-task-chain-menu-title
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              UPDATE menu SET title='任务链管理' WHERE path IN ('/scheduling/dag','/platform/scheduling/dag') AND title IN ('DAG 管理','DAG管理');
+              INSERT INTO runtime_version_signal
+                (version_domain, tenant_id, scope_type, scope_id, version_value, version_seq, reason, created_at, updated_at)
+              SELECT DISTINCT 'MENU_CONFIG', tenant_id, CASE WHEN tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                tenant_id, UUID(), 1, 'task-chain-menu-title', NOW(), NOW()
+              FROM menu WHERE path IN ('/scheduling/dag','/platform/scheduling/dag')
+              ON DUPLICATE KEY UPDATE version_value=UUID(), version_seq=version_seq+1, reason='task-chain-menu-title', updated_at=NOW();

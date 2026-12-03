@@ -1,0 +1,34 @@
+$kind: http-example
+id: 063bd960-d54b-54ed-a645-4004047d2116
+request:
+  url: "{{baseUrl}}/process/models/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "51"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "51",
+        "modelKey": "example_process",
+        "name": "演示流程模型",
+        "description": "演示",
+        "scopeType": "TENANT",
+        "recordTenantId": "3",
+        "status": "DRAFT",
+        "runtimeState": "NOT_DEPLOYED",
+        "version": 1,
+        "validationStatus": "NOT_VALIDATED",
+        "lockVersion": "0",
+        "allowedActions": [],
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:example\">\n  <process id=\"example_process\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><endEvent id=\"end\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n  </process>\n</definitions>"
+      }
+order: 1000

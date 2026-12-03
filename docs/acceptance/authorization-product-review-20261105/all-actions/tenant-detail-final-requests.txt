@@ -1,0 +1,22 @@
+### Result
+6921. [GET] http://localhost:5173/sys/users/current => [401] Unauthorized
+6924. [GET] http://localhost:5173/csrf => [200] OK
+6925. [GET] http://localhost:5173/csrf => [200] OK
+7043. [GET] http://localhost:5173/sys/users/current => [200] OK
+7044. [GET] http://localhost:5173/self/security/status => [200] OK
+7048. [GET] http://localhost:5173/self/identity/totp => [200] OK
+7049. [GET] http://localhost:5173/self/security/status => [200] OK
+7050. [GET] http://localhost:5173/sys/users/current => [200] OK
+7051. [GET] http://localhost:5173/self/security/status => [200] OK
+7052. [GET] http://localhost:5173/sys/users/current => [200] OK
+7053. [GET] http://localhost:5173/self/security/status => [200] OK
+7054. [GET] http://localhost:5173/sys/menus/tree => [200] OK
+7077. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fsystem%2Ftenant => [200] OK
+7078. [GET] http://localhost:5173/sys/tenants/1 => [200] OK
+7079. [GET] http://localhost:5173/sys/users/current => [200] OK
+7111. [GET] http://localhost:5173/sys/users/current/avatar => [204] No Content
+7112. [GET] http://localhost:5173/sys/users/current => [200] OK
+7113. [GET] http://localhost:5173/sys/users/current => [200] OK
+7114. [GET] http://localhost:5173/sys/users/current => [200] OK
+
+Note: 291 static requests not shown, run with --static option to see them.

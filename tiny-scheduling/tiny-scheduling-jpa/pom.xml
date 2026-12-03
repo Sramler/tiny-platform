@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-scheduling</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-scheduling-jpa</artifactId>
+  <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-scheduling-api</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-scheduling-core</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-jdbc</artifactId></dependency>
+    <!-- Jackson 3 keeps the official Jackson 2 annotations namespace for wire compatibility. -->
+    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-annotations</artifactId></dependency>
+  </dependencies>
+</project>

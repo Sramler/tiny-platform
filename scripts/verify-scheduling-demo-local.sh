@@ -34,7 +34,7 @@ echo ""
 
 # 启动应用并验证（使用 spring-boot:run 避免依赖 fat jar 打包）
 echo "[1/2] 启动应用（执行 Liquibase + data.sql）..."
-mvn -q -DskipTests spring-boot:run -pl tiny-oauth-server -Dspring-boot.run.profiles=ci &
+mvn -q -DskipTests spring-boot:run -pl tiny-platform-boot -Dspring-boot.run.profiles=ci &
 APP_PID=$!
 trap "kill $APP_PID 2>/dev/null || true; exit 1" INT TERM
 trap "kill $APP_PID 2>/dev/null || true" EXIT
@@ -55,7 +55,7 @@ done
 (lsof -i:9000 -sTCP:LISTEN -t >/dev/null 2>&1) || (nc -z 127.0.0.1 9000 2>/dev/null) || { echo "FAIL: 应用未在预期时间内就绪（已等约 6 分钟）"; exit 1; }
 
 echo "[2/2] 运行验证脚本 ..."
-./tiny-oauth-server/scripts/verify-scheduling-demo.sh
+./scripts/platform/verify-scheduling-demo.sh
 
 echo ""
 echo "=== 本地验证完成 ==="

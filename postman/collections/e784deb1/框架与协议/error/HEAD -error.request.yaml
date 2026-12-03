@@ -1,0 +1,17 @@
+$kind: http-request
+id: b7a12de6-d187-53a1-bd79-5aa353d44955
+name: HEAD /error
+description: |-
+  框架错误分派入口。无业务路径参数、查询参数或请求体。应用内部错误分派时，HTTP 状态及响应字段取决于原始错误。
+
+  本地 dev 匿名直接访问时，HEAD 实测返回 401。该示例用于识别直接访问行为。POST、PUT、PATCH 和 DELETE 的集合请求仍受发送保护。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/error"
+method: HEAD
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+examples: ./.resources/HEAD -error.resources/examples
+order: 3000

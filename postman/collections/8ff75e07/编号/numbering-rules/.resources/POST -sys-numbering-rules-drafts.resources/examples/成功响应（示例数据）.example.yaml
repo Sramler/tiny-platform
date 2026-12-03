@@ -1,0 +1,35 @@
+$kind: http-example
+id: 31cc38c5-fe77-5ea9-b9d7-59ae12847481
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/drafts"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ruleCode": "PO",
+        "pattern": "PO-{seq:4}",
+        "resetCycle": "DAY",
+        "timezone": "UTC",
+        "initialValue": 1,
+        "step": 1,
+        "allowedVariables": []
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "ruleCode": "PO",
+        "version": 1,
+        "lockVersion": 0
+      }
+order: 1000

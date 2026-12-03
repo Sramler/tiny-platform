@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-tenant-management-spring</artifactId>
+  <name>tiny-tenant-management-spring</name>
+  <description>Spring application and integration adapters for Tenant Management.</description>
+  <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-workflow-api</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-tenant-management</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-tenant-management-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-spring</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-management</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-audit-spring</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-workforce-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-export-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-web-api</artifactId></dependency>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-spring</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-jdbc</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins><plugin>
+    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId>
+    <executions><execution><id>remove-retired-tenant-template-classes</id><phase>generate-sources</phase><goals><goal>clean</goal></goals>
+      <configuration><excludeDefaultDirectories>true</excludeDefaultDirectories><filesets>
+        <fileset><directory>${project.build.outputDirectory}</directory><includes>
+          <include>com/tiny/platform/core/oauth/tenant/TenantPlatformTemplateProvisioningAdapter.class</include>
+          <include>com/tiny/platform/core/oauth/tenant/TenantPlatformTemplateProvisioningAdapter$*.class</include>
+          <include>com/tiny/platform/core/oauth/tenant/JpaTenantRoleTemplateGateway.class</include>
+          <include>com/tiny/platform/core/oauth/tenant/JpaTenantRoleTemplateGateway$*.class</include>
+          <include>com/tiny/platform/core/oauth/tenant/JdbcTenantTemplatePermissionGateway.class</include>
+          <include>com/tiny/platform/core/oauth/tenant/JdbcTenantTemplatePermissionGateway$*.class</include>
+          <include>com/tiny/platform/core/oauth/tenant/JpaTenantCarrierTemplateStore.class</include>
+          <include>com/tiny/platform/core/oauth/tenant/JpaTenantCarrierTemplateStore$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/service/TenantBootstrapService.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/service/TenantBootstrapService$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/service/TenantBootstrapServiceImpl.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/service/TenantBootstrapServiceImpl$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/service/JpaHistoricalPlatformTenantResolver.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/service/JpaHistoricalPlatformTenantResolver$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/configuration/PlatformTenantProperties.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/configuration/PlatformTenantProperties$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/configuration/PlatformTemplateDevAutoBootstrapRunner.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/configuration/PlatformTemplateDevAutoBootstrapRunner$*.class</include>
+        </includes></fileset>
+        <fileset><directory>${project.build.testOutputDirectory}</directory><includes>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/TenantBootstrapServiceImplTest.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/TenantBootstrapServiceImplTest$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/PlatformTemplateDevAutoBootstrapRunnerTest.class</include>
+          <include>com/tiny/platform/tenantmanagement/infrastructure/spring/PlatformTemplateDevAutoBootstrapRunnerTest$*.class</include>
+        </includes></fileset>
+      </filesets></configuration>
+    </execution></executions>
+  </plugin></plugins></build>
+</project>

@@ -1,0 +1,82 @@
+{
+  "verifiedAt": "2026-11-09T23:30:25.106004+08:00",
+  "cases": [
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-definition-PLATFORM.txt",
+      "sha256": "f5b292947bef789eddd31c3fdcb480081ff19ab097e4d437e45f3be0fa44b94d",
+      "counts": "snapshot count=10, returned=1",
+      "rowLockExercised": true
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-definition-TENANT.txt",
+      "sha256": "b8f94cd95e91df0e1fab90107f217586bdbcfcc48cb29c1bb5bf91082afb63b3",
+      "counts": "snapshot count=0, returned=0",
+      "rowLockExercised": false
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-deployment-PLATFORM.txt",
+      "sha256": "ab0a243e6e8051ce52bfc90389f56233d9ee88505d42eaaba3680e7fba7fbf0e",
+      "counts": "snapshot count=0, returned=0",
+      "rowLockExercised": false
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-deployment-TENANT.txt",
+      "sha256": "55e9a6aa892a9a9612cb133d1f9fb555e92ba7971dbda32e975c47167536a01a",
+      "counts": "snapshot count=0, returned=0",
+      "rowLockExercised": false
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-history-instance-PLATFORM.txt",
+      "sha256": "f4a69a7b8cad1053dd3bb2311e9bc194e757549c89dafed8eab9195be2f4cc72",
+      "counts": "snapshot count=5, returned=1",
+      "rowLockExercised": true
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-history-instance-TENANT.txt",
+      "sha256": "c482b635be91687c0a569f5f60501943705c7a33ace86d065c6a320effcfe1ad",
+      "counts": "snapshot count=0, returned=0",
+      "rowLockExercised": false
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-history-task-PLATFORM.txt",
+      "sha256": "dd1e5afaea8e326e37a92772af56606bf924f7c5aa0a831f6713c5fc6b1a1ee3",
+      "counts": "snapshot count=7, returned=1",
+      "rowLockExercised": true
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-history-task-TENANT.txt",
+      "sha256": "e25a199977296173bf65ea59af22047b656cb75278b32afba474e49d24d9648e",
+      "counts": "snapshot count=0, returned=0",
+      "rowLockExercised": false
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-instance-PLATFORM.txt",
+      "sha256": "289b13153abb2abfee0cd63195b3db7c2a6367b4a5febfa4ea5318aa6bbad5aa",
+      "counts": "snapshot count=3, returned=1",
+      "rowLockExercised": true
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-instance-TENANT.txt",
+      "sha256": "b1c1eb2bb32bf75f1fa7d08ef8f50e8e31d1d1b05cf1ecef4e752f4a6606ad41",
+      "counts": "snapshot count=0, returned=0",
+      "rowLockExercised": false
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-task-PLATFORM.txt",
+      "sha256": "32615215eec786916863bed6ac3d778745d951489415de29d6b8e1c86b91e709",
+      "counts": "snapshot count=3, returned=1",
+      "rowLockExercised": true
+    },
+    {
+      "file": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-query-lock-mysql/workflow-query-readonly-task-TENANT.txt",
+      "sha256": "7c72ede85994df8e2d53b6af8fbf378c1a4bfedbd9854f8c7c949a1de5b3ffcd",
+      "counts": "snapshot count=0, returned=0",
+      "rowLockExercised": false
+    }
+  ],
+  "limitations": [
+    "Uses technical TRUE policy for SQL/lock validation, not user authorization proof.",
+    "Empty scopes are counted and syntax checked; no actual row lock can be observed for them.",
+    "All transactions rolled back."
+  ]
+}

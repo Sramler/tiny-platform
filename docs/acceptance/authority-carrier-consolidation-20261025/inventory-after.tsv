@@ -1,0 +1,126 @@
+id	name	presentation_kind	enabled	requirement_group	negated	permission_code	permission_enabled
+45	scheduling-authority-read	UI_ACTION	0	0	0	scheduling:console:view	0
+46	scheduling-authority-manage-config	UI_ACTION	0	0	0	scheduling:console:config	0
+47	scheduling-authority-operate-run	UI_ACTION	0	0	0	scheduling:run:control	0
+48	scheduling-authority-view-audit	UI_ACTION	0	0	0	scheduling:audit:view	0
+49	scheduling-authority-view-cluster-status	UI_ACTION	0	0	0	scheduling:cluster:view	0
+50	scheduling-authority-wildcard	UI_ACTION	0	0	0	scheduling:*	0
+63	dict-type-list-authority	UI_ACTION	0	0	0	dict:type:list	0
+64	dict-type-create-authority	UI_ACTION	0	0	0	dict:type:create	1
+65	dict-type-edit-authority	UI_ACTION	0	0	0	dict:type:edit	0
+66	dict-type-delete-authority	UI_ACTION	0	0	0	dict:type:delete	1
+67	dict-item-list-authority	UI_ACTION	0	0	0	dict:item:list	0
+68	dict-item-create-authority	UI_ACTION	0	0	0	dict:item:create	1
+69	dict-item-edit-authority	UI_ACTION	0	0	0	dict:item:edit	0
+70	dict-item-delete-authority	UI_ACTION	0	0	0	dict:item:delete	1
+78	system-user-list-authority	UI_ACTION	0	0	0	system:user:list	0
+79	system-role-list-authority	UI_ACTION	0	0	0	system:role:list	0
+329	dict-type-list-authority	UI_ACTION	0	0	0	dict:type:list	0
+330	dict-type-create-authority	UI_ACTION	1	0	0	dict:type:create	1
+331	dict-type-edit-authority	UI_ACTION	0	0	0	dict:type:edit	0
+332	dict-type-delete-authority	UI_ACTION	1	0	0	dict:type:delete	1
+333	dict-item-list-authority	UI_ACTION	0	0	0	dict:item:list	0
+334	dict-item-create-authority	UI_ACTION	1	0	0	dict:item:create	1
+335	dict-item-edit-authority	UI_ACTION	0	0	0	dict:item:edit	0
+336	dict-item-delete-authority	UI_ACTION	1	0	0	dict:item:delete	1
+337	scheduling-authority-read	UI_ACTION	0	0	0	scheduling:console:view	0
+338	scheduling-authority-manage-config	UI_ACTION	0	0	0	scheduling:console:config	0
+339	scheduling-authority-operate-run	UI_ACTION	0	0	0	scheduling:run:control	0
+340	scheduling-authority-view-audit	UI_ACTION	0	0	0	scheduling:audit:view	0
+341	scheduling-authority-view-cluster-status	UI_ACTION	0	0	0	scheduling:cluster:view	0
+342	scheduling-authority-wildcard	UI_ACTION	0	0	0	scheduling:*	0
+344	system-user-list-authority	UI_ACTION	0	0	0	system:user:list	0
+345	system-role-list-authority	UI_ACTION	0	0	0	system:role:list	0
+559	role-constraint-view-authority	UI_ACTION	0	0	0	system:role:constraint:view	0
+560	role-constraint-edit-authority	UI_ACTION	0	0	0	system:role:constraint:edit	0
+561	role-constraint-violation-view-authority	UI_ACTION	0	0	0	system:role:constraint:violation:view	0
+577	user-view-authority	UI_ACTION	0	0	0	system:user:list	0
+578	user-create-authority	UI_ACTION	0	0	0	system:user:create	0
+579	user-edit-authority	UI_ACTION	0	0	0	system:user:edit	0
+580	user-delete-authority	UI_ACTION	0	0	0	system:user:delete	0
+581	user-batch-delete-authority	UI_ACTION	0	0	0	system:user:batch-delete	0
+582	user-enable-authority	UI_ACTION	0	0	0	system:user:enable	0
+583	user-batch-enable-authority	UI_ACTION	0	0	0	system:user:batch-enable	0
+584	user-disable-authority	UI_ACTION	0	0	0	system:user:disable	0
+585	user-batch-disable-authority	UI_ACTION	0	0	0	system:user:batch-disable	0
+586	user-role-assign-authority	UI_ACTION	0	0	0	system:user:role:assign	0
+587	role-create-authority	UI_ACTION	0	0	0	system:role:create	0
+588	role-edit-authority	UI_ACTION	0	0	0	system:role:edit	0
+589	role-delete-authority	UI_ACTION	0	0	0	system:role:delete	0
+590	role-batch-delete-authority	UI_ACTION	0	0	0	system:role:batch-delete	0
+591	role-permission-assign-authority	UI_ACTION	0	0	0	system:role:permission:assign	0
+600	tenant-view-authority	UI_ACTION	0	0	0	system:tenant:view	1
+601	tenant-create-authority	UI_ACTION	0	0	0	system:tenant:create	1
+602	tenant-edit-authority	UI_ACTION	0	0	0	system:tenant:edit	1
+603	tenant-template-initialize-authority	UI_ACTION	0	0	0	system:tenant:template:initialize	1
+604	tenant-delete-authority	UI_ACTION	0	0	0	system:tenant:delete	1
+605	tenant-freeze-authority	UI_ACTION	0	0	0	system:tenant:freeze	1
+606	tenant-unfreeze-authority	UI_ACTION	0	0	0	system:tenant:unfreeze	1
+607	tenant-decommission-authority	UI_ACTION	0	0	0	system:tenant:decommission	1
+617	scheduling-config-authority	UI_ACTION	0	0	0	scheduling:console:config	0
+618	scheduling-run-authority	UI_ACTION	0	0	0	scheduling:run:control	0
+619	scheduling-cluster-authority	UI_ACTION	0	0	0	scheduling:cluster:view	0
+620	workflow-view-authority	UI_ACTION	0	0	0	workflow:console:view	0
+621	workflow-config-authority	UI_ACTION	0	0	0	workflow:console:config	0
+622	workflow-instance-authority	UI_ACTION	0	0	0	workflow:instance:control	0
+623	workflow-tenant-authority	UI_ACTION	0	0	0	workflow:tenant:manage	0
+624	org-list-authority	UI_ACTION	0	0	0	system:org:list	0
+625	org-view-authority	UI_ACTION	0	0	0	system:org:view	0
+626	org-create-authority	UI_ACTION	0	0	0	system:org:create	1
+627	org-edit-authority	UI_ACTION	0	0	0	system:org:edit	1
+628	org-delete-authority	UI_ACTION	0	0	0	system:org:delete	1
+629	org-user-assign-authority	UI_ACTION	0	0	0	system:org:user:assign	1
+630	org-user-remove-authority	UI_ACTION	0	0	0	system:org:user:remove	1
+631	datascope-view-authority	UI_ACTION	0	0	0	system:datascope:view	0
+632	datascope-edit-authority	UI_ACTION	0	0	0	system:datascope:edit	1
+633	audit-auth-view-authority	UI_ACTION	0	0	0	system:audit:auth:view	0
+634	audit-auth-purge-authority	UI_ACTION	0	0	0	system:audit:auth:purge	1
+635	audit-auth-export-authority	UI_ACTION	0	0	0	system:audit:auth:export	1
+636	audit-authentication-export-authority	UI_ACTION	0	0	0	system:audit:authentication:export	1
+637	export-view-authority	UI_ACTION	0	0	0	system:export:view	1
+638	export-manage-authority	UI_ACTION	0	0	0	system:export:manage	1
+643	org-list-authority	UI_ACTION	0	0	0	system:org:list	0
+644	org-view-authority	UI_ACTION	0	0	0	system:org:view	0
+645	role-constraint-view-authority	UI_ACTION	0	0	0	system:role:constraint:view	0
+646	role-constraint-edit-authority	UI_ACTION	0	0	0	system:role:constraint:edit	0
+647	role-constraint-violation-view-authority	UI_ACTION	0	0	0	system:role:constraint:violation:view	0
+648	role-create-authority	UI_ACTION	0	0	0	system:role:create	0
+649	role-edit-authority	UI_ACTION	0	0	0	system:role:edit	0
+650	role-delete-authority	UI_ACTION	0	0	0	system:role:delete	0
+651	role-batch-delete-authority	UI_ACTION	0	0	0	system:role:batch-delete	0
+652	role-permission-assign-authority	UI_ACTION	0	0	0	system:role:permission:assign	0
+676	tenant-view-authority	UI_ACTION	0	0	0	system:tenant:view	0
+677	tenant-create-authority	UI_ACTION	0	0	0	system:tenant:create	0
+678	tenant-edit-authority	UI_ACTION	1	0	0	platform:tenant:profile:update	1
+679	tenant-template-initialize-authority	UI_ACTION	0	0	0	system:tenant:template:initialize	0
+680	tenant-delete-authority	UI_ACTION	1	0	0	platform:tenant:delete	1
+681	tenant-freeze-authority	UI_ACTION	1	0	0	platform:tenant:freeze	1
+682	tenant-unfreeze-authority	UI_ACTION	1	0	0	platform:tenant:unfreeze	1
+683	tenant-decommission-authority	UI_ACTION	1	0	0	platform:tenant:decommission	1
+5818	dict-item-create-authority.lineage462	UI_ACTION	1	0	0	dict:item:create	1
+5819	dict-item-delete-authority.lineage462	UI_ACTION	1	0	0	dict:item:delete	1
+5820	dict-type-create-authority.lineage462	UI_ACTION	1	0	0	dict:type:create	1
+5821	dict-type-delete-authority.lineage462	UI_ACTION	1	0	0	dict:type:delete	1
+carrier_id	original_name
+80	"system-menu-list-authority"
+81	"system-resource-list-authority"
+346	"system-menu-list-authority"
+347	"system-resource-list-authority"
+592	"menu-create-authority"
+593	"menu-edit-authority"
+594	"menu-delete-authority"
+595	"menu-batch-delete-authority"
+596	"resource-create-authority"
+597	"resource-edit-authority"
+598	"resource-delete-authority"
+599	"resource-batch-delete-authority"
+653	"menu-create-authority"
+654	"menu-edit-authority"
+655	"menu-delete-authority"
+656	"menu-batch-delete-authority"
+657	"resource-create-authority"
+658	"resource-edit-authority"
+659	"resource-delete-authority"
+660	"resource-batch-delete-authority"
+
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-idempotent</artifactId>
+  <packaging>pom</packaging>
+  <name>Tiny Idempotent</name>
+  <modules>
+    <module>tiny-idempotent-api</module>
+    <module>tiny-idempotent-core</module>
+    <module>tiny-idempotent-jdbc</module>
+    <module>tiny-idempotent-redis</module>
+    <module>tiny-idempotent-console</module>
+    <module>tiny-idempotent-web</module>
+    <module>tiny-idempotent-spring-boot-starter</module>
+  </modules>
+</project>

@@ -1,0 +1,52 @@
+$kind: http-request
+id: 4cf34fea-9e4a-56ed-8d94-cdba17769490
+name: POST /sys/numbering/rules/{ruleCode}/versions/{version}/retire
+description: |-
+  POST /sys/numbering/rules/{ruleCode}/versions/{version}/retire
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `expectedLockVersion`：`long`，校验声明 `[{"name": "Min", "args": {"value": 0}}]`
+  - `reason`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}, {"name": "Size", "args": {"max": 500}}]`
+
+  路径参数
+  - `ruleCode`（必填 · Java 类型 String）
+  - `version`（必填 · Java 类型 int）
+
+  使用有权退役版本的租户 Session 和 CSRF token。ruleCode 为实际规则编码，version 为正整数。先读取目标版本的锁版本，填写非负 expectedLockVersion 及 1–500 字符的非空 reason。成功返回 204。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingRuleController.java:170`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/retire"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    description: 必填 · Java 类型 String
+  - key: version
+    value: "{{version}}"
+    description: 必填 · Java 类型 int
+body:
+  type: json
+  content: |-
+    {
+      "expectedLockVersion": 0,
+      "reason": "{{reason}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('编号规则操作成功且响应体为空', () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/POST -sys-numbering-rules-{ruleCode}-versions-{version}-retire.resources/examples
+order: 11000

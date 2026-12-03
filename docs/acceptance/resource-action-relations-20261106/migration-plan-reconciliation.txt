@@ -1,0 +1,14 @@
+NOW()
+2026-11-06 02:12:43
+ID	COMMAND	TIME	STATE	LEFT(INFO,100)
+1477	Query	0	executing	SELECT ID,COMMAND,TIME,STATE,LEFT(INFO,100) FROM information_schema.PROCESSLIST WHERE DB='tiny_web' 
+id	exectype
+505-api-dependency-semantics-schema	EXECUTED
+receipts
+0
+edges	actions
+102	0
+edges	actions
+863	0
+ID	LOCKED
+1	0

@@ -1,0 +1,12 @@
+### Result
+{"status":403,"body":{"detail":"拒绝访问: Field is not accessible: apiKey","instance":"/demo/export-usage/prepare/update","status":403,"title":"拒绝访问","code":40301,"path":"/demo/export-usage/prepare/update","traceId":"b6baa60165047a014c26ae0c3c6ecd96","requestId":"47610fc65aa544b6b1907a4d65785c24"}}
+### Ran Playwright code
+```js
+await (async page => await page.evaluate(async () => { const c=await (await fetch("/csrf")).json();const r=await fetch("/demo/export-usage/prepare/update",{method:"POST",headers:{"Content-Type":"application/json",[c.headerName]:c.token},body:JSON.stringify({commandId:"a6eac420-3814-4e53-82ea-8113a6d87f12",input:{id:"12",expectedRevision:"3",definition:{apiKey:"forbidden-field-probe"}},expectedActorId:"3307",expectedScopeType:"PLATFORM",expectedScopeId:null})});return {status:r.status,body:await r.json()};}))(page);
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T13-05-49-410Z.log#L18-L50

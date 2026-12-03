@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-workforce</artifactId><packaging>pom</packaging><name>Tiny Workforce</name>
+  <modules><module>tiny-workforce-api</module><module>tiny-workforce-jpa</module><module>tiny-workforce-spring</module><module>tiny-workforce-web</module></modules>
+</project>

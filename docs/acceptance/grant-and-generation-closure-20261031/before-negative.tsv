@@ -1,0 +1,5 @@
+id	role_id	permission_id	revision	condition_document	receipt_id
+52171	4187	21722	0	{"kind":"all","conditions":[{"kind":"equal","attribute":{"namespace":"RESOURCE","name":"productCode"},"expected":{"kind":"text","value":"RV20261031GRANT"}},{"kind":"equal","attribute":{"namespace":"RESOURCE","name":"id"},"expected":{"kind":"text","value":"999999999"}}]}	grant:0524a3db-1ef9-4b11-b485-ea1b0d49aa00
+receipts
+1
+

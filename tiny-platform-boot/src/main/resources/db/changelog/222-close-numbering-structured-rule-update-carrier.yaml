@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: 222-close-numbering-structured-rule-update-carrier
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code, permission_name, module_code, action_code,
+                permission_type, description, enabled, built_in_flag, tenant_id, created_at, updated_at)
+              SELECT 'numbering:rule:update', '编辑编号规则草稿', 'numbering', 'rule:update',
+                     'OTHER', '编辑编号规则草稿', 1, 1, tenant.id,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM (SELECT NULL AS id UNION ALL SELECT id FROM tenant) tenant
+              WHERE NOT EXISTS (SELECT 1 FROM permission p
+                WHERE p.tenant_id <=> tenant.id AND p.permission_code = 'numbering:rule:update');
+
+              INSERT INTO role_permission (tenant_id, role_id, permission_id, created_at, created_by)
+              SELECT r.tenant_id, r.id, p.id, CURRENT_TIMESTAMP, NULL
+              FROM role r JOIN permission p ON p.tenant_id <=> r.tenant_id
+                AND p.permission_code = 'numbering:rule:update' AND p.enabled = 1
+              WHERE r.code = 'ROLE_TENANT_ADMIN' AND r.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM role_permission rp
+                  WHERE rp.role_id = r.id AND rp.permission_id = p.id);
+
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT p.tenant_id, CASE WHEN p.tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     'numbering-rule-structured-version-update', '编辑结构化编号规则草稿',
+                     '/sys/numbering/rules/{ruleCode}/versions/{version}/structured', 'PUT',
+                     'numbering:rule:update', p.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM permission p WHERE p.permission_code = 'numbering:rule:update' AND p.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND UPPER(TRIM(e.method)) = 'PUT' AND TRIM(TRAILING '/' FROM e.uri) =
+                    '/sys/numbering/rules/{ruleCode}/versions/{version}/structured');
+
+              INSERT INTO api_endpoint_permission_requirement (tenant_id, api_endpoint_id,
+                requirement_group, sort_order, permission_id, negated,
+                created_at, created_by, updated_at, updated_by)
+              SELECT e.tenant_id, e.id, 0, 1, p.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code = 'numbering:rule:update' AND p.enabled = 1
+              WHERE UPPER(TRIM(e.method)) = 'PUT' AND TRIM(TRAILING '/' FROM e.uri) =
+                    '/sys/numbering/rules/{ruleCode}/versions/{version}/structured'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement req
+                  WHERE req.api_endpoint_id = e.id AND req.requirement_group = 0
+                    AND req.permission_id = p.id AND req.negated = 0);

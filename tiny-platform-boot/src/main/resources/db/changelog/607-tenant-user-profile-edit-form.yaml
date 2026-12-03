@@ -1,0 +1,85 @@
+databaseChangeLog:
+  - changeSet:
+      id: 607-tenant-user-profile-edit-form
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: SELECT COUNT(*) FROM api_resource_binding WHERE http_method='PUT' AND route_template='/sys/users/{id}/profile' AND scope='TENANT' AND tenant_execution_point='identity.tenant.profile.update'
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,
+                tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission)
+              SELECT (SELECT MAX(existing.id)+1 FROM api_resource_binding existing),b.binding_id,'GET',
+                CONCAT(b.route_template,'/edit'),b.variable_types,b.tenant_execution_point,b.platform_execution_point,
+                b.resource_expression,b.scope,b.credential_admission
+              FROM api_resource_binding b WHERE b.http_method='PUT' AND b.route_template='/sys/users/{id}/profile'
+                AND b.scope='TENANT' AND b.tenant_execution_point='identity.tenant.profile.update';
+
+              DELETE v FROM api_endpoint_permission_requirement v
+              JOIN api_endpoint e ON e.id=v.api_endpoint_id
+              JOIN permission vp ON vp.id=v.permission_id AND vp.permission_code='system:user:profile:view'
+              JOIN api_endpoint_permission_requirement w ON w.api_endpoint_id=e.id
+                AND w.requirement_group=v.requirement_group AND w.negated=FALSE
+              JOIN permission wp ON wp.id=w.permission_id AND wp.permission_code='system:user:profile:edit'
+              WHERE e.resource_level='TENANT' AND e.method='PUT' AND e.uri_shape='/sys/users/{}/profile'
+                AND e.permission='system:user:profile:edit' AND v.requirement_group=0 AND v.sort_order=1
+                AND w.sort_order=2 AND v.negated=FALSE;
+
+              UPDATE api_endpoint SET requirements_revision=requirements_revision+1,updated_at=NOW()
+              WHERE resource_level='TENANT' AND method='PUT' AND uri_shape='/sys/users/{}/profile' AND permission='system:user:profile:edit';
+
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled)
+              SELECT tenant_id,resource_level,'tenant-user-profile-edit-form','读取租户用户资料编辑表单',
+                CONCAT(uri,'/edit'),'GET',permission,required_permission_id,enabled FROM api_endpoint
+              WHERE resource_level='TENANT' AND method='PUT' AND uri_shape='/sys/users/{}/profile' AND permission='system:user:profile:edit';
+
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated)
+              SELECT r.tenant_id,form.id,r.requirement_group,r.sort_order,r.permission_id,r.negated
+              FROM api_endpoint_permission_requirement r JOIN api_endpoint save ON save.id=r.api_endpoint_id
+              JOIN api_endpoint form ON form.tenant_id <=> save.tenant_id AND form.resource_level=save.resource_level
+                AND form.name='tenant-user-profile-edit-form' AND form.method='GET'
+              WHERE save.resource_level='TENANT' AND save.method='PUT' AND save.uri_shape='/sys/users/{}/profile'
+                AND save.permission='system:user:profile:edit';
+
+              DELETE v FROM ui_action_permission_requirement v JOIN ui_action u ON u.id=v.ui_action_id
+              JOIN permission vp ON vp.id=v.permission_id AND vp.permission_code='system:user:profile:view'
+              JOIN ui_action_permission_requirement w ON w.ui_action_id=u.id
+                AND w.requirement_group=v.requirement_group AND w.negated=FALSE
+              JOIN permission wp ON wp.id=w.permission_id AND wp.permission_code='system:user:profile:edit'
+              WHERE u.resource_level='TENANT' AND u.page_path='/system/user' AND u.action_key='edit'
+                AND u.name='identity-tenant-user-edit' AND v.requirement_group=0 AND v.sort_order=1
+                AND w.sort_order=2 AND v.negated=FALSE;
+
+              DELETE d FROM ui_action_api_dependency d JOIN ui_action u ON u.id=d.ui_action_id
+              JOIN api_endpoint e ON e.id=d.api_endpoint_id AND e.tenant_id <=> u.tenant_id AND e.resource_level=u.resource_level
+              WHERE u.resource_level='TENANT' AND u.page_path='/system/user' AND u.action_key='edit'
+                AND u.name='identity-tenant-user-edit' AND e.method='GET' AND d.dependency_usage='REQUIRED'
+                AND d.execution_point IS NULL AND (
+                   (e.uri_shape='/sys/users/{}/profile' AND d.authorization_relation='CURRENT_ACTION' AND d.business_action='system:user:profile:view' AND d.dependency_purpose='AUXILIARY_READ')
+                OR (e.uri_shape='/sys/users/{}' AND d.authorization_relation='INDEPENDENT_ACTION' AND d.business_action='system:user:view' AND d.dependency_purpose='AUXILIARY_READ')
+                OR (e.uri_shape='/sys/organization-affiliations/user/{}' AND d.authorization_relation='INDEPENDENT_ACTION' AND d.business_action='workforce:affiliation:read' AND d.dependency_purpose='AUXILIARY_READ')
+                OR (e.uri_shape='/sys/org/list' AND d.authorization_relation='INDEPENDENT_ACTION' AND d.business_action='workforce:organization:list' AND d.dependency_purpose='REFERENCE_QUERY'));
+
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_purpose,authorization_relation,business_action,execution_point)
+              SELECT u.id,form.id,'AUXILIARY_READ','CURRENT_ACTION',save.permission,'identity.tenant.profile.update'
+              FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                AND d.dependency_purpose='EXECUTE' AND d.authorization_relation='CURRENT_ACTION'
+              JOIN api_endpoint save ON save.id=d.api_endpoint_id AND save.method='PUT' AND save.uri_shape='/sys/users/{}/profile'
+                AND save.permission='system:user:profile:edit' AND d.business_action=save.permission
+                AND save.tenant_id <=> u.tenant_id AND save.resource_level=u.resource_level
+              JOIN api_endpoint form ON form.tenant_id <=> u.tenant_id AND form.resource_level=u.resource_level
+                AND form.name='tenant-user-profile-edit-form' AND form.method='GET'
+              WHERE u.resource_level='TENANT' AND u.page_path='/system/user' AND u.action_key='edit' AND u.name='identity-tenant-user-edit';
+
+              UPDATE ui_action SET requirements_revision=requirements_revision+1,dependency_revision=dependency_revision+1,
+                permission=IF(permission='system:user:profile:update','system:user:profile:edit',permission),updated_at=NOW()
+              WHERE resource_level='TENANT' AND page_path='/system/user' AND action_key='edit' AND name='identity-tenant-user-edit';
+
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='607-tenant-user-profile-edit-form',updated_at=NOW()
+              WHERE version_domain IN ('MENU_CONFIG','AUTHORIZATION') AND scope_type='TENANT';

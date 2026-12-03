@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 266-scheduling-chain-contract
+      author: codex
+      comment: Chain canonical API and menus; retain DAG aliases with identical authorization requirements
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method, permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT e.tenant_id, e.resource_level, CONCAT('chain-alias-',e.id), REPLACE(e.title,'DAG','任务链'),
+                CONCAT('/scheduling/chain',SUBSTRING(e.uri,16)), e.method, e.permission, e.required_permission_id, e.enabled, NOW(), NOW()
+              FROM api_endpoint e
+              WHERE (e.uri='/scheduling/dag' OR e.uri LIKE '/scheduling/dag/%')
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint n WHERE n.tenant_id <=> e.tenant_id
+                  AND n.uri=CONCAT('/scheduling/chain',SUBSTRING(e.uri,16)) AND n.method=e.method);
+              INSERT INTO api_endpoint_permission_requirement
+                (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT r.tenant_id,n.id,r.requirement_group,r.sort_order,r.permission_id,r.negated,NOW(),NOW()
+              FROM api_endpoint e JOIN api_endpoint n ON n.tenant_id <=> e.tenant_id
+                AND n.uri=CONCAT('/scheduling/chain',SUBSTRING(e.uri,16)) AND n.method=e.method
+              JOIN api_endpoint_permission_requirement r ON r.api_endpoint_id=e.id
+              WHERE (e.uri='/scheduling/dag' OR e.uri LIKE '/scheduling/dag/%')
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement nr WHERE nr.api_endpoint_id=n.id);
+              UPDATE menu SET path=REPLACE(path,'/scheduling/dag','/scheduling/chain'),updated_at=NOW()
+              WHERE path IN ('/scheduling/dag','/scheduling/dag/detail','/scheduling/dag/history',
+                '/platform/scheduling/dag','/platform/scheduling/dag/detail','/platform/scheduling/dag/history');
+              INSERT INTO runtime_version_signal
+                (version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT DISTINCT 'MENU_CONFIG',tenant_id,CASE WHEN tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                tenant_id,UUID(),1,'scheduling-chain-contract',NOW(),NOW()
+              FROM menu WHERE path LIKE '%/scheduling/chain%'
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='scheduling-chain-contract',updated_at=NOW();

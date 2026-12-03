@@ -1,0 +1,29 @@
+$kind: http-example
+id: 543bf2b2-2309-58bb-a22e-6998c308d87f
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id/requirements"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "revision": "4",
+        "values": [
+          {
+            "requiredPermissionId": "19",
+            "group": 0,
+            "negated": false
+          }
+        ]
+      }
+order: 1000

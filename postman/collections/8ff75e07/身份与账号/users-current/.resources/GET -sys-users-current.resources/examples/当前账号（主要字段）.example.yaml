@@ -1,0 +1,32 @@
+$kind: http-example
+id: 69b390f7-f9e3-5179-b710-2972dcd7e70b
+request:
+  url: "{{baseUrl}}/sys/users/current"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "42",
+        "username": "demo-user",
+        "activeScopeType": "TENANT",
+        "activeScopeId": "3",
+        "authorities": [
+          "system:user:list"
+        ],
+        "authenticationMethods": [
+          "password"
+        ],
+        "roles": [
+          "ROLE_EXAMPLE"
+        ]
+      }
+order: 1000

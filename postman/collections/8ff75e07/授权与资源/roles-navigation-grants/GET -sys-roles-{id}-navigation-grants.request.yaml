@@ -1,0 +1,32 @@
+$kind: http-request
+id: a3f6f23a-c6c9-56c3-9d67-5eefd811af0b
+name: GET /sys/roles/{id}/navigation-grants
+description: |-
+  GET /sys/roles/{id}/navigation-grants
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为角色 ID。响应 revision 对应 expectedRevision，catalogRevision 对应同名字段，businessRevision 用于含业务权限修改时的 expectedBusinessRevision。nodes 和 selectedKeys 用于编辑界面。
+
+  示例值为虚构数据，实际请求使用同一角色的最新读取结果。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleNavigationGrantController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id/navigation-grants"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("角色授权响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-{id}-navigation-grants.resources/examples
+order: 1000

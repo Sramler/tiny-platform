@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-10-31T09:35:34.684Z",
+  "reads": [
+    {
+      "path": "/sys/roles/1040/permission-grants/21722",
+      "status": 200,
+      "revision": "0",
+      "roleId": "1040",
+      "permissionId": "21722"
+    },
+    {
+      "path": "/platform/identities/1481",
+      "status": 200,
+      "revision": "1",
+      "editPresentation": {
+        "state": "UNAVAILABLE",
+        "editableFields": []
+      }
+    }
+  ]
+}

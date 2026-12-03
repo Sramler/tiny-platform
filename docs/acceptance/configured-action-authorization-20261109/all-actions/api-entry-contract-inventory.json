@@ -1,0 +1,1630 @@
+{
+  "source": {
+    "type": "capture",
+    "database": "tiny_web",
+    "capturedAt": "2026-11-09 13:56:39.000000",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "scope": "all API rows in captured real tiny_web snapshot; no current DB writes or role/source changes",
+  "counts": {
+    "apiTotal": 1607,
+    "enabled": 1607,
+    "platform": 289,
+    "tenantIncludingTemplates": 1318,
+    "extraCandidateRows": 44,
+    "negatedApiRequirementRows": 0,
+    "emptySupplementalWithBusinessMapping": 5,
+    "nonBusinessMappingRows": 2
+  },
+  "extraCandidates": [
+    {
+      "id": 29,
+      "name": "platform-tenant-users-get",
+      "path": "/platform/tenants/{tenantId}/users",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "平台租户用户列表",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "platform-tenant-user.list"
+      ],
+      "actions": [
+        "platform:tenant:user:list"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:tenant:user:list",
+          "permissionId": 20814,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "platform:tenant:list",
+          "permissionId": 20817,
+          "negated": false
+        },
+        {
+          "group": 1,
+          "action": "platform:tenant:user:list",
+          "permissionId": 20814,
+          "negated": false
+        },
+        {
+          "group": 1,
+          "action": "platform:tenant:view",
+          "permissionId": 20818,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "platform-role-assignment-requests-get",
+      "path": "/platform/role-assignment-requests",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "平台角色赋权审批列表",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "role-approval.list"
+      ],
+      "actions": [
+        "platform:role:approval:list"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:role:approval:list",
+          "permissionId": 633,
+          "negated": false
+        },
+        {
+          "group": 1,
+          "action": "platform:role:approval:submit",
+          "permissionId": 634,
+          "negated": false
+        },
+        {
+          "group": 2,
+          "action": "platform:role:approval:approve",
+          "permissionId": 635,
+          "negated": false
+        },
+        {
+          "group": 3,
+          "action": "platform:role:approval:reject",
+          "permissionId": 636,
+          "negated": false
+        },
+        {
+          "group": 4,
+          "action": "platform:role:approval:cancel",
+          "permissionId": 637,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 1057,
+      "name": "controller-closure-platform-tenant-user-detail",
+      "path": "/platform/tenants/{tenantId}/users/{userId}",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "平台租户用户详情",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "platform-tenant-user.detail"
+      ],
+      "actions": [
+        "platform:tenant:user:view"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:tenant:user:view",
+          "permissionId": 20815,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "platform:tenant:list",
+          "permissionId": 20817,
+          "negated": false
+        },
+        {
+          "group": 1,
+          "action": "platform:tenant:user:view",
+          "permissionId": 20815,
+          "negated": false
+        },
+        {
+          "group": 1,
+          "action": "platform:tenant:view",
+          "permissionId": 20818,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21777,
+      "name": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新租户用户资料",
+      "method": "PUT",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.tenant.profile.update"
+      ],
+      "actions": [
+        "system:user:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:user:profile:read",
+          "permissionId": 21478,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:user:profile:update",
+          "permissionId": 21486,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21778,
+      "name": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新租户用户资料",
+      "method": "PUT",
+      "tenant": 1,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.tenant.profile.update"
+      ],
+      "actions": [
+        "system:user:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:user:profile:read",
+          "permissionId": 21479,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:user:profile:update",
+          "permissionId": 21487,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21779,
+      "name": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新租户用户资料",
+      "method": "PUT",
+      "tenant": 3,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.tenant.profile.update"
+      ],
+      "actions": [
+        "system:user:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:user:profile:read",
+          "permissionId": 21480,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:user:profile:update",
+          "permissionId": 21488,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21780,
+      "name": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新租户用户资料",
+      "method": "PUT",
+      "tenant": 5,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.tenant.profile.update"
+      ],
+      "actions": [
+        "system:user:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:user:profile:read",
+          "permissionId": 21481,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:user:profile:update",
+          "permissionId": 21489,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21781,
+      "name": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新租户用户资料",
+      "method": "PUT",
+      "tenant": 6,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.tenant.profile.update"
+      ],
+      "actions": [
+        "system:user:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:user:profile:read",
+          "permissionId": 21482,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:user:profile:update",
+          "permissionId": 21490,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21782,
+      "name": "identity-tenant-profile-update",
+      "path": "/sys/users/{userId}/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新租户用户资料",
+      "method": "PUT",
+      "tenant": 7,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.tenant.profile.update"
+      ],
+      "actions": [
+        "system:user:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:user:profile:read",
+          "permissionId": 21483,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:user:profile:update",
+          "permissionId": 21491,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21808,
+      "name": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新本人账号资料",
+      "method": "PUT",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.profile.update"
+      ],
+      "actions": [
+        "system:self:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:profile:read",
+          "permissionId": 21513,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:profile:update",
+          "permissionId": 21521,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21809,
+      "name": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新本人账号资料",
+      "method": "PUT",
+      "tenant": 1,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.profile.update"
+      ],
+      "actions": [
+        "system:self:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:profile:read",
+          "permissionId": 21514,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:profile:update",
+          "permissionId": 21522,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21810,
+      "name": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新本人账号资料",
+      "method": "PUT",
+      "tenant": 3,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.profile.update"
+      ],
+      "actions": [
+        "system:self:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:profile:read",
+          "permissionId": 21515,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:profile:update",
+          "permissionId": 21523,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21811,
+      "name": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新本人账号资料",
+      "method": "PUT",
+      "tenant": 5,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.profile.update"
+      ],
+      "actions": [
+        "system:self:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:profile:read",
+          "permissionId": 21516,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:profile:update",
+          "permissionId": 21524,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21812,
+      "name": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新本人账号资料",
+      "method": "PUT",
+      "tenant": 6,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.profile.update"
+      ],
+      "actions": [
+        "system:self:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:profile:read",
+          "permissionId": 21517,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:profile:update",
+          "permissionId": 21525,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21813,
+      "name": "identity-self-profile-update",
+      "path": "/self/identity/profile",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "更新本人账号资料",
+      "method": "PUT",
+      "tenant": 7,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.profile.update"
+      ],
+      "actions": [
+        "system:self:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:profile:read",
+          "permissionId": 21518,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:profile:update",
+          "permissionId": 21526,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21822,
+      "name": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "修改本人密码",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.password.change"
+      ],
+      "actions": [
+        "system:self:credential:change"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:credential:read",
+          "permissionId": 21529,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:credential:change",
+          "permissionId": 21537,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21823,
+      "name": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "修改本人密码",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.password.change"
+      ],
+      "actions": [
+        "system:self:credential:change"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:credential:read",
+          "permissionId": 21530,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:credential:change",
+          "permissionId": 21538,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21824,
+      "name": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "修改本人密码",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.password.change"
+      ],
+      "actions": [
+        "system:self:credential:change"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:credential:read",
+          "permissionId": 21531,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:credential:change",
+          "permissionId": 21539,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21825,
+      "name": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "修改本人密码",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.password.change"
+      ],
+      "actions": [
+        "system:self:credential:change"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:credential:read",
+          "permissionId": 21532,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:credential:change",
+          "permissionId": 21540,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21826,
+      "name": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "修改本人密码",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.password.change"
+      ],
+      "actions": [
+        "system:self:credential:change"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:credential:read",
+          "permissionId": 21533,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:credential:change",
+          "permissionId": 21541,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21827,
+      "name": "identity-self-password-change",
+      "path": "/self/identity/password",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "修改本人密码",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.password.change"
+      ],
+      "actions": [
+        "system:self:credential:change"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:credential:read",
+          "permissionId": 21534,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:credential:change",
+          "permissionId": 21542,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21836,
+      "name": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "准备绑定本人验证器",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.setup"
+      ],
+      "actions": [
+        "system:self:totp:setup"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21545,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:setup",
+          "permissionId": 21553,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21837,
+      "name": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "准备绑定本人验证器",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.setup"
+      ],
+      "actions": [
+        "system:self:totp:setup"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21546,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:setup",
+          "permissionId": 21554,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21838,
+      "name": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "准备绑定本人验证器",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.setup"
+      ],
+      "actions": [
+        "system:self:totp:setup"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21547,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:setup",
+          "permissionId": 21555,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21839,
+      "name": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "准备绑定本人验证器",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.setup"
+      ],
+      "actions": [
+        "system:self:totp:setup"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21548,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:setup",
+          "permissionId": 21556,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21840,
+      "name": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "准备绑定本人验证器",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.setup"
+      ],
+      "actions": [
+        "system:self:totp:setup"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21549,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:setup",
+          "permissionId": 21557,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21841,
+      "name": "identity-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "准备绑定本人验证器",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.setup"
+      ],
+      "actions": [
+        "system:self:totp:setup"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21550,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:setup",
+          "permissionId": 21558,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21843,
+      "name": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "激活本人验证器",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.activate"
+      ],
+      "actions": [
+        "system:self:totp:activate"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21545,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:activate",
+          "permissionId": 21561,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21844,
+      "name": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "激活本人验证器",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.activate"
+      ],
+      "actions": [
+        "system:self:totp:activate"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21546,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:activate",
+          "permissionId": 21562,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21845,
+      "name": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "激活本人验证器",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.activate"
+      ],
+      "actions": [
+        "system:self:totp:activate"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21547,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:activate",
+          "permissionId": 21563,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21846,
+      "name": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "激活本人验证器",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.activate"
+      ],
+      "actions": [
+        "system:self:totp:activate"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21548,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:activate",
+          "permissionId": 21564,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21847,
+      "name": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "激活本人验证器",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.activate"
+      ],
+      "actions": [
+        "system:self:totp:activate"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21549,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:activate",
+          "permissionId": 21565,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21848,
+      "name": "identity-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "激活本人验证器",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.activate"
+      ],
+      "actions": [
+        "system:self:totp:activate"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21550,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:activate",
+          "permissionId": 21566,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21850,
+      "name": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "解绑本人验证器",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.revoke"
+      ],
+      "actions": [
+        "system:self:totp:revoke"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21545,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:revoke",
+          "permissionId": 21569,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21851,
+      "name": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "解绑本人验证器",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.revoke"
+      ],
+      "actions": [
+        "system:self:totp:revoke"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21546,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:revoke",
+          "permissionId": 21570,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21852,
+      "name": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "解绑本人验证器",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.revoke"
+      ],
+      "actions": [
+        "system:self:totp:revoke"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21547,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:revoke",
+          "permissionId": 21571,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21853,
+      "name": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "解绑本人验证器",
+      "method": "POST",
+      "tenant": 5,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.revoke"
+      ],
+      "actions": [
+        "system:self:totp:revoke"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21548,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:revoke",
+          "permissionId": 21572,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21854,
+      "name": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "解绑本人验证器",
+      "method": "POST",
+      "tenant": 6,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.revoke"
+      ],
+      "actions": [
+        "system:self:totp:revoke"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21549,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:revoke",
+          "permissionId": 21573,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21855,
+      "name": "identity-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "解绑本人验证器",
+      "method": "POST",
+      "tenant": 7,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.self.totp.revoke"
+      ],
+      "actions": [
+        "system:self:totp:revoke"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "system:self:totp:read",
+          "permissionId": 21550,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "system:self:totp:revoke",
+          "permissionId": 21574,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21858,
+      "name": "identity-platform-self-profile-update",
+      "path": "/self/identity/profile",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "更新本人账号资料",
+      "method": "PUT",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.platform.self.profile.update"
+      ],
+      "actions": [
+        "platform:self:profile:update"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:self:profile:read",
+          "permissionId": 21577,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "platform:self:profile:update",
+          "permissionId": 21578,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21860,
+      "name": "identity-platform-self-password-change",
+      "path": "/self/identity/password",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "修改本人密码",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.platform.self.password.change"
+      ],
+      "actions": [
+        "platform:self:credential:change"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:self:credential:read",
+          "permissionId": 21579,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "platform:self:credential:change",
+          "permissionId": 21580,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21862,
+      "name": "identity-platform-self-totp-setup",
+      "path": "/self/identity/totp/enrollments",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "准备绑定本人验证器",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.platform.self.totp.setup"
+      ],
+      "actions": [
+        "platform:self:totp:setup"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:self:totp:read",
+          "permissionId": 21581,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "platform:self:totp:setup",
+          "permissionId": 21582,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21863,
+      "name": "identity-platform-self-totp-activate",
+      "path": "/self/identity/totp/enrollments/{enrollmentId}/activate",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "激活本人验证器",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.platform.self.totp.activate"
+      ],
+      "actions": [
+        "platform:self:totp:activate"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:self:totp:read",
+          "permissionId": 21581,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "platform:self:totp:activate",
+          "permissionId": 21583,
+          "negated": false
+        }
+      ]
+    },
+    {
+      "id": 21864,
+      "name": "identity-platform-self-totp-revoke",
+      "path": "/self/identity/totp/revoke",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "解绑本人验证器",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1,
+      "executionPoints": [
+        "identity.platform.self.totp.revoke"
+      ],
+      "actions": [
+        "platform:self:totp:revoke"
+      ],
+      "requirements": [
+        {
+          "group": 0,
+          "action": "platform:self:totp:read",
+          "permissionId": 21581,
+          "negated": false
+        },
+        {
+          "group": 0,
+          "action": "platform:self:totp:revoke",
+          "permissionId": 21584,
+          "negated": false
+        }
+      ]
+    }
+  ],
+  "emptySupplemental": [
+    {
+      "id": 22232,
+      "name": "operation-verification-put",
+      "path": "/sys/api-endpoints/{id}/operation-verification",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "保存业务操作二次验证配置",
+      "method": "PUT",
+      "tenant": 7,
+      "enabled": 1,
+      "executionPoints": [
+        "api-endpoint.requirements.change"
+      ],
+      "actions": [
+        "access:api-endpoint:requirements:change"
+      ],
+      "requirements": []
+    },
+    {
+      "id": 22233,
+      "name": "operation-verification-put",
+      "path": "/sys/api-endpoints/{id}/operation-verification",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "保存业务操作二次验证配置",
+      "method": "PUT",
+      "tenant": 6,
+      "enabled": 1,
+      "executionPoints": [
+        "api-endpoint.requirements.change"
+      ],
+      "actions": [
+        "access:api-endpoint:requirements:change"
+      ],
+      "requirements": []
+    },
+    {
+      "id": 22234,
+      "name": "operation-verification-put",
+      "path": "/sys/api-endpoints/{id}/operation-verification",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "保存业务操作二次验证配置",
+      "method": "PUT",
+      "tenant": 5,
+      "enabled": 1,
+      "executionPoints": [
+        "api-endpoint.requirements.change"
+      ],
+      "actions": [
+        "access:api-endpoint:requirements:change"
+      ],
+      "requirements": []
+    },
+    {
+      "id": 22235,
+      "name": "operation-verification-put",
+      "path": "/sys/api-endpoints/{id}/operation-verification",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "保存业务操作二次验证配置",
+      "method": "PUT",
+      "tenant": 3,
+      "enabled": 1,
+      "executionPoints": [
+        "api-endpoint.requirements.change"
+      ],
+      "actions": [
+        "access:api-endpoint:requirements:change"
+      ],
+      "requirements": []
+    },
+    {
+      "id": 22236,
+      "name": "operation-verification-put",
+      "path": "/sys/api-endpoints/{id}/operation-verification",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "保存业务操作二次验证配置",
+      "method": "PUT",
+      "tenant": 1,
+      "enabled": 1,
+      "executionPoints": [
+        "api-endpoint.requirements.change"
+      ],
+      "actions": [
+        "access:api-endpoint:requirements:change"
+      ],
+      "requirements": []
+    }
+  ],
+  "nonBusinessProtocolRows": [
+    {
+      "id": 572,
+      "name": "e2e-user-active-scope-switch",
+      "path": "/sys/users/current/active-scope",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "活动作用域切换",
+      "method": "POST",
+      "tenant": 3,
+      "enabled": 1
+    },
+    {
+      "id": 574,
+      "name": "current-user-active-scope-post",
+      "path": "/sys/users/current/active-scope",
+      "type": "api",
+      "scope": "TENANT",
+      "title": "切换当前会话作用域",
+      "method": "POST",
+      "tenant": 1,
+      "enabled": 1
+    }
+  ],
+  "passwordResetMissingDependency": {
+    "api": {
+      "id": 22004,
+      "name": "platform-identity-password-reset",
+      "path": "/platform/identities/{userId}/password-reset",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "重置他人账号密码",
+      "method": "POST",
+      "tenant": null,
+      "enabled": 1
+    },
+    "beforeRequirements": [
+      {
+        "kind": "API",
+        "sort": 0,
+        "type": "req",
+        "fixed": null,
+        "group": 0,
+        "owner": 22004,
+        "negated": 0,
+        "permission": 21928
+      }
+    ],
+    "requiredReadPermission": {
+      "id": 21927,
+      "type": "permission",
+      "action": "platform:identity:password:read",
+      "enabled": 1
+    },
+    "actualCode": "JdbcNativeIdentityPasswords.reset obtains read+reset authority, decides read, then write decides reset",
+    "affectedOwner": 5809,
+    "ownerRequirements": [
+      {
+        "kind": "UI_ACTION",
+        "sort": 0,
+        "type": "req",
+        "fixed": null,
+        "group": 0,
+        "owner": 5809,
+        "negated": 0,
+        "permission": 21927
+      },
+      {
+        "kind": "UI_ACTION",
+        "sort": 1,
+        "type": "req",
+        "fixed": null,
+        "group": 0,
+        "owner": 5809,
+        "negated": 0,
+        "permission": 21928
+      }
+    ],
+    "ownerEdges": [
+      {
+        "api": 22003,
+        "kind": "UI_ACTION",
+        "type": "edge",
+        "owner": 5809,
+        "usage": "REQUIRED",
+        "selectedPoint": null
+      },
+      {
+        "api": 22004,
+        "kind": "UI_ACTION",
+        "type": "edge",
+        "owner": 5809,
+        "usage": "REQUIRED",
+        "selectedPoint": null
+      }
+    ],
+    "ownerNavigationGrants": [
+      {
+        "id": 5809,
+        "kind": "UI_ACTION",
+        "role": 1040,
+        "type": "grant"
+      }
+    ],
+    "effect": "Adding existing read permission 21927 to API22004 group0 preserves current owner5809 closure: it already requires read+reset and also depends on GET22003. No role_permission/source/account change. Root must recheck current rows and perform formal migration."
+  },
+  "scopeLimitations": [
+    "Not a proof that all entry points have complete composite checks. Unknown contracts keep existing runtime/read semantics.",
+    "Single point is not assumed single HTTP semantics: ui-action.list/edit, api-endpoint.list, menu.carrier.list/update remain unreviewed because relation endpoints add other actions.",
+    "Requirements equality is only action-expression consistency; individual scope, object, field, original workload and credential checks remain final business PEP responsibilities."
+  ]
+}

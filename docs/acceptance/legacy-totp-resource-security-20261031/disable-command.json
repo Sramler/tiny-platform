@@ -1,0 +1,12 @@
+{
+  "commandId": "901f96ac-aac2-4b2d-ae70-01b6b8307c35",
+  "expectedRevision": "1",
+  "definition": {
+    "username": "rbac3_dryrun_user_rv",
+    "userCode": "RV20261030ABCFED",
+    "enabled": false,
+    "accountNonExpired": true,
+    "accountNonLocked": true,
+    "credentialsNonExpired": true
+  }
+}

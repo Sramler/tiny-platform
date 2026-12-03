@@ -1,0 +1,27 @@
+$kind: http-example
+id: c0e68752-4c07-5d48-bae5-ee72c0e3cf6c
+request:
+  url: "{{baseUrl}}/process/task/:taskId/claim"
+  method: POST
+  headers:
+    - key: X-Idempotency-Key
+      value: "{{workflowTaskCommandKey}}"
+      description: 同一次提交重试沿用该键
+  pathVariables:
+    - key: taskId
+      value: example-task
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "error": "示例：任务已结束"
+      }
+order: 2000

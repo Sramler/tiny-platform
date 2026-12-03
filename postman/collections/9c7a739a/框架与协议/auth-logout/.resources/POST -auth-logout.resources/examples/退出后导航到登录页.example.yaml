@@ -1,0 +1,14 @@
+$kind: http-example
+id: a90b7748-00e2-5966-b7a8-87361390e267
+request:
+  url: "{{baseUrl}}/auth/logout"
+  method: POST
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: /login?logout
+  body:
+    type: text
+    content: ""
+order: 1000

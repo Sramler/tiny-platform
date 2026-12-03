@@ -1,0 +1,51 @@
+$kind: http-example
+id: 81e01a9b-e8a0-5c6f-9006-a3e61eda74ef
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/detailed-preview"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: ruleCode
+      value: SO
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+  body:
+    type: json
+    content: |-
+      {
+        "sampleSequence": 42,
+        "variables": {},
+        "at": "2026-12-02T05:00:00Z"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "value": "000042",
+        "compiledPattern": "{seq:6}",
+        "sampleSequence": 42,
+        "at": "2026-12-02T05:00:00Z",
+        "timezone": "UTC",
+        "length": 6,
+        "missingVariables": [],
+        "elements": [
+          {
+            "elementId": "sequence",
+            "type": "SEQUENCE",
+            "renderedValue": "000042",
+            "startInclusive": 0,
+            "endExclusive": 6
+          }
+        ]
+      }
+order: 1000

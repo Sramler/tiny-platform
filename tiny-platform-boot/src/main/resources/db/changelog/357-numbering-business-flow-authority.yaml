@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 357-numbering-business-flow-authority
+      author: tiny-platform
+      comment: Stable actors and complete receipts; historical labels are not identity evidence.
+      changes:
+        - addColumn:
+            tableName: numbering_external_identifier
+            columns:
+              - column: { name: created_by_user_id, type: BIGINT }
+              - column: { name: request_fingerprint, type: CHAR(64) }
+        - addColumn:
+            tableName: numbering_business_relation
+            columns:
+              - column: { name: created_by_user_id, type: BIGINT }
+              - column: { name: request_fingerprint, type: CHAR(64) }
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching authorized snapshot and PBAC artifact'

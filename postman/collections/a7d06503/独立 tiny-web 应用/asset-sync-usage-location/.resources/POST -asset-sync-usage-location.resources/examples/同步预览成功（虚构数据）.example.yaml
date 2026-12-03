@@ -1,0 +1,42 @@
+$kind: http-example
+id: b54e47e0-4f32-5787-8c4e-bc13cdc8b99b
+request:
+  url: "{{tinyWebBaseUrl}}/asset-sync/usage-location"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dataDate": "2026-12-01",
+        "dryRun": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": 200,
+        "message": "操作成功",
+        "data": {
+          "syncRunId": "00000000-0000-4000-8000-000000000055",
+          "dataDate": "2026-12-01",
+          "dryRun": true,
+          "sourceRows": 2,
+          "sourceDistinctAssets": 2,
+          "matchedRows": 1,
+          "targetNotFoundRows": 1,
+          "targetDetailNotFoundRows": 0,
+          "changedRows": 1,
+          "updatedRows": 0,
+          "loggedRows": 1
+        }
+      }
+order: 1000

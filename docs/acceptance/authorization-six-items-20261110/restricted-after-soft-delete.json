@@ -1,0 +1,1 @@
+{"status": 401, "body": {"error": "token_revoked", "error_description": "session original credential evidence is missing or outdated"}}

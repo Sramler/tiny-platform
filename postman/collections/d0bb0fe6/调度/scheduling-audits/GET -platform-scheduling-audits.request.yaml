@@ -1,0 +1,46 @@
+$kind: http-request
+id: ab7be70c-b208-5ead-bd2a-eb1a6c56c0d6
+name: GET /platform/scheduling/audits
+description: |-
+  GET /platform/scheduling/audits
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `objectType`（String · 可选）。
+
+  查询参数 `action`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 10）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query 可选 objectType、action；page 从 0 开始，size 默认 10、范围 1–200，page × size 不超过 100000。content[].id 用于详情。totalElements 是十进制字符串。 使用获准的平台会话。平台记录的 recordTenantId 为 null。示例使用虚构数据。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingAuditController.java:10`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/audits?page=0&size=10"
+method: GET
+queryParams:
+  - key: objectType
+    value: "{{objectType}}"
+    disabled: true
+    description: String · 可选
+  - key: action
+    value: "{{action}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "10"
+    description: int · 可选，默认 10
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度审计响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); pm.expect(body.totalElements).to.match(/^\d+$/); const records = body.content; for (const row of records) { pm.expect(row.id).to.match(/^[1-9][0-9]*$/); pm.expect(row.objectType).to.be.a("string"); pm.expect(row.recordTenantId, "recordTenantId").to.eql(null); } });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-audits.resources/examples
+order: 1000

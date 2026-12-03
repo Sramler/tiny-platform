@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 245-numbering-platform-template-scope
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              -- 平台作用域只管理 tenant_id IS NULL 的编号模板；运行态编号权限不授予平台管理员。
+              ALTER TABLE numbering_rule_administration_audit
+                MODIFY tenant_id VARCHAR(64) NULL;
+
+              INSERT IGNORE INTO role_permission (
+                tenant_id, role_id, permission_id, created_by, created_at
+              )
+              SELECT NULL, role_entity.id, permission_entity.id, NULL, CURRENT_TIMESTAMP
+              FROM role role_entity
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id IS NULL
+               AND permission_entity.permission_code IN (
+                 'numbering:rule:read', 'numbering:rule:create', 'numbering:rule:update',
+                 'numbering:rule:preview', 'numbering:rule:publish',
+                 'numbering:rule:delete', 'numbering:rule:retire'
+               )
+               AND permission_entity.enabled = 1
+              WHERE role_entity.tenant_id IS NULL
+                AND role_entity.code = 'ROLE_PLATFORM_ADMIN'
+                AND role_entity.enabled = 1;

@@ -1,0 +1,62 @@
+{
+  "classes": [
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeCatalogCoverageTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManagerTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.PersistentHttpAuthorizationTest"
+    },
+    {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.JdbcHttpResourceBindingSourceTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpRouteResolutionTest"
+    },
+    {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.core.oauth.config.DefaultSecurityConfigUserEndpointIntegrationTest"
+    },
+    {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.tiny.platform.boot.CarrierHttpOwnershipConfigurationTest"
+    }
+  ],
+  "totalTests": 74,
+  "buildSuccess": true
+}

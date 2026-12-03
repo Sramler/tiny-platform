@@ -1,0 +1,11 @@
+test_menu_residual
+0
+test_ui_residual
+0
+test_api_residual
+0
+action	scope_owner_id
+access:permission:read	0
+epoch
+15
+

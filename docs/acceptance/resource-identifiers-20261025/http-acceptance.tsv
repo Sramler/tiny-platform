@@ -1,0 +1,10 @@
+request_at	method	path_template	query_string	status	user_id	request_id
+2026-10-25 13:22:17	GET	/sys/ui-actions/{id}/api-dependencies	NULL	200	platform_admin	0e615d59bfff4dd0a082b425e7171a53
+2026-10-25 13:22:06	GET	/sys/menus/tree/all	NULL	200	platform_admin	73ce7a93ba0b46ad8dde4b675e1720f5
+2026-10-25 13:22:05	GET	/sys/ui-actions	limit=20&offset=0	200	platform_admin	c60f9292c5e245739dcb590a1f30f486
+2026-10-25 13:22:02	GET	/sys/ui-actions	limit=100&offset=200	200	platform_admin	39827001875d4ec5961c549137236d8a
+2026-10-25 13:22:02	GET	/sys/ui-actions	limit=100&offset=100	200	platform_admin	b19b59d76a6e4a06836fcbf54800c306
+2026-10-25 13:22:02	GET	/sys/ui-actions	limit=100&offset=0	200	platform_admin	828c2bf0efa3442785e645f50284fe9e
+2026-10-25 13:22:01	GET	/sys/menus/tree/all	NULL	200	platform_admin	9e7b0a59e7a54d0cba1286e36407bc62
+
+

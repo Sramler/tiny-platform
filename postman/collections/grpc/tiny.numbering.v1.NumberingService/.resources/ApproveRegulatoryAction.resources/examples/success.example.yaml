@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "386f3037-a645-5a82-91f2-165cb87b2aae",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"governanceRequestId\": \"12\",\n  \"requestId\": \"demo-approve\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "d8042f2c-a946-589a-80f0-c3da748172bb",
+        "type": "incoming",
+        "content": "{\n  \"id\": \"12\",\n  \"ledgerEntryId\": \"7\",\n  \"actionType\": \"VOID\",\n  \"status\": \"APPROVED\",\n  \"reason\": \"演示作废申请\",\n  \"requestedBy\": \"requester-demo\",\n  \"requestedAt\": \"2026-12-02T05:00:00Z\",\n  \"approvedBy\": \"reviewer-demo\",\n  \"decidedAt\": \"2026-12-02T05:01:00Z\"\n}"
+      }
+    ]
+  }
+}

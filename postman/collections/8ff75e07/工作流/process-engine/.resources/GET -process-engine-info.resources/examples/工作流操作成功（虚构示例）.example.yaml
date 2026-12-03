@@ -1,0 +1,19 @@
+$kind: http-example
+id: d66e0cb3-f826-57c7-b779-ebb13903f81d
+request:
+  url: "{{baseUrl}}/process/engine/info"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "engine": "camunda",
+        "version": "7.24.0"
+      }
+order: 1000

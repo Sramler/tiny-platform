@@ -1,0 +1,36 @@
+$kind: http-example
+id: c1bc8c1c-4ab9-53cf-afd9-334a42ecdb8d
+request:
+  url: "{{baseUrl}}/demo/export-usage/commands/:verb/:commandId/result"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: verb
+      value: update
+      description: 必填 · Java 类型 String · 路径匹配 create|update
+    - key: commandId
+      value: 00000000-0000-4000-8000-000000000047
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000047",
+        "verb": "update",
+        "status": "APPLIED",
+        "mutation": {
+          "commandId": "00000000-0000-4000-8000-000000000047",
+          "resultRevision": "4",
+          "affectedIds": [
+            "42"
+          ]
+        }
+      }
+order: 1000

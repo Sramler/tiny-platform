@@ -1,0 +1,8 @@
+# Explicit cloned-data validation profile; not a read-only API mode.
+camunda:
+  bpm:
+    job-execution:
+      enabled: false
+spring:
+  quartz:
+    auto-startup: false

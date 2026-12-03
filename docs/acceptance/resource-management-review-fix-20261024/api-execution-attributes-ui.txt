@@ -1,0 +1,152 @@
+"查看与维护调用接口 维护所属页面":
+          - button "查看与维护调用接口":
+            - generic: 查看与维护调用接口
+          - button "维护所属页面" [disabled]:
+            - generic: 维护所属页面
+      - row "读取访问要求API接口 api-endpoint-requirements-read 后端 API 接口 (#9422) 已关联页面 查看与维护调用接口 维护所属页面":
+        - cell "读取访问要求API接口"
+        - cell "api-endpoint-requirements-read"
+        - cell "后端 API 接口 (#9422)"
+        - cell "已关联页面":
+          - generic: 已关联页面
+        - cell "查看与维护调用接口 维护所属页面":
+          - button "查看与维护调用接口":
+            - generic: 查看与维护调用接口
+          - button "维护所属页面" [disabled]:
+            - generic: 维护所属页面
+      - row "保存访问要求API接口 api-endpoint-requirements-change 后端 API 接口 (#9422) 已关联页面 查看与维护调用接口 维护所属页面":
+        - cell "保存访问要求API接口"
+        - cell "api-endpoint-requirements-change"
+        - cell "后端 API 接口 (#9422)"
+        - cell "已关联页面":
+          - generic: 已关联页面
+        - cell "查看与维护调用接口 维护所属页面":
+          - button "查看与维护调用接口":
+            - generic: 查看与维护调用接口
+          - button "维护所属页面" [disabled]:
+            - generic: 维护所属页面
+      - row "读取按钮接口关联 ui-action-api-dependencies-read 页签与按钮 (#9421) 已关联页面 查看与维护调用接口 维护所属页面":
+        - cell "读取按钮接口关联"
+        - cell "ui-action-api-dependencies-read"
+        - cell "页签与按钮 (#9421)"
+        - cell "已关联页面":
+          - generic: 已关联页面
+        - cell "查看与维护调用接口 维护所属页面":
+          - button "查看与维护调用接口":
+            - generic: 查看与维护调用接口
+          - button "维护所属页面" [disabled]:
+            - generic: 维护所属页面
+      - row "保存按钮接口关联 ui-action-api-dependencies-change 页签与按钮 (#9421) 已关联页面 查看与维护调用接口 维护所属页面":
+        - cell "保存按钮接口关联"
+        - cell "ui-action-api-dependencies-change"
+        - cell "页签与按钮 (#9421)"
+        - cell "已关联页面":
+          - generic: 已关联页面
+        - cell "查看与维护调用接口 维护所属页面":
+          - button "查看与维护调用接口":
+            - generic: 查看与维护调用接口
+          - button "维护所属页面" [disabled]:
+            - generic: 维护所属页面
+      - row "查看接口关联资源 api-endpoint-dependents 后端 API 接口 (#9422) 已关联页面 查看与维护调用接口 维护所属页面":
+        - cell "查看接口关联资源"
+        - cell "api-endpoint-dependents"
+        - cell "后端 API 接口 (#9422)"
+        - cell "已关联页面":
+          - generic: 已关联页面
+        - cell "查看与维护调用接口 维护所属页面":
+          - button "查看与维护调用接口":
+            - generic: 查看与维护调用接口
+          - button "维护所属页面" [disabled]:
+            - generic: 维护所属页面
+  - button "上一页" [disabled]:
+    - generic: 上一页
+  - button "下一页" [disabled]:
+    - generic: 下一页
+- button "Close":
+  - img "close":
+- generic: 按钮调用的 API
+- alert:
+  - generic: 按钮调用接口：该操作触发的接口。关联不授予调用权限，各接口仍独立执行 PBAC。
+- generic: 已声明接口依赖
+- table:
+  - rowgroup:
+    - row "接口名称 标题 方法 路径 状态":
+      - columnheader
+      - columnheader "接口名称"
+      - columnheader "标题"
+      - columnheader "方法"
+      - columnheader "路径"
+      - columnheader "状态"
+  - rowgroup:
+    - row "关闭行 platform-foundation-get--sys-menus-tree-all 查询完整菜单树 GET /sys/menus/tree/all 启用":
+      - cell "关闭行":
+        - button "关闭行" [expanded] [active]
+      - cell "platform-foundation-get--sys-menus-tree-all"
+      - cell "查询完整菜单树"
+      - cell "GET"
+      - cell "/sys/menus/tree/all"
+      - cell "启用":
+        - generic: 启用
+    - row "接口资源属性":
+      - cell "接口资源属性":
+        - region "接口资源属性":
+          - paragraph: 已部署接口的持久化资源属性（只读），不代表当前用户已有业务权限。访问要求通过独立配置维护。
+          - term: 登记状态
+          - definition: 已登记
+          - term: 声明标识
+          - definition: Menu
+          - term: 作用域
+          - definition: PLATFORM_OR_TENANT
+          - term: 租户执行检查点
+          - definition: menu.carrier.tree-all
+          - term: 平台执行检查点
+          - definition: menu.carrier.tree-all
+          - term: 目标资源表达式
+          - definition: query
+          - term: 凭据检查位置
+          - definition: HTTP 作用域准入
+          - region "租户业务操作属性":
+            - strong: 租户业务操作
+            - term: 权限标识
+            - definition: access:menu:read
+            - term: 资源类型
+            - definition: menu
+            - generic "可用于策略条件的属性（58）"
+            - paragraph: 这里只展示入口关联的操作；执行时还会校验目标对象及关联业务。属性值由服务端取得，不能在此填写。
+          - region "平台业务操作属性":
+            - strong: 平台业务操作
+            - term: 权限标识
+            - definition: access:menu:read
+            - term: 资源类型
+            - definition: menu
+            - generic "可用于策略条件的属性（58）"
+            - paragraph: 这里只展示入口关联的操作；执行时还会校验目标对象及关联业务。属性值由服务端取得，不能在此填写。
+    - row "展开行 pbac-ui-action-0 访问载体管理 GET /sys/ui-actions 启用":
+      - cell "展开行":
+        - button "展开行"
+      - cell "pbac-ui-action-0"
+      - cell "访问载体管理"
+      - cell "GET"
+      - cell "/sys/ui-actions"
+      - cell "启用":
+        - generic: 启用
+- separator:
+  - generic: 维护接口关联
+- checkbox "已核对接口依赖（空集合表示明确无需接口）" [checked]
+- generic: 已核对接口依赖（空集合表示明确无需接口）
+- textbox "按接口名称精确查询"
+- button "查询接口":
+  - generic: 查询接口
+- generic "GET /sys/menus/tree/all · 查询完整菜单树":
+  - generic: GET /sys/menus/tree/all · 查询完整菜单树
+- generic "GET /sys/ui-actions · 访问载体管理":
+  - generic: GET /sys/ui-actions · 访问载体管理
+- combobox
+- button "上一页接口" [disabled]:
+  - generic: 上一页接口
+- button "下一页接口" [disabled]:
+  - generic: 下一页接口
+- button "保存关联":
+  - generic: 保存关联
+- button "重新加载":
+  - generic: 重新加载

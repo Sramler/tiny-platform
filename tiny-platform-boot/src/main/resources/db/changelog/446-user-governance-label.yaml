@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 446-user-governance-label
+      author: tiny-platform
+      comment: Rename the shared platform user entry without changing routes or authorization.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE menu SET title='用户治理',updated_at=NOW()
+              WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND path='/platform/users';
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              VALUES('MENU_CONFIG',NULL,'PLATFORM',NULL,UUID(),1,'user-governance-label',NOW(),NOW())
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='user-governance-label',updated_at=NOW();
+      rollback:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE menu SET title='平台用户治理',updated_at=NOW()
+              WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND path='/platform/users';
+              UPDATE runtime_version_signal SET version_value=UUID(),version_seq=version_seq+1,reason='user-governance-label-rollback',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND tenant_id IS NULL AND scope_type='PLATFORM' AND scope_id IS NULL;

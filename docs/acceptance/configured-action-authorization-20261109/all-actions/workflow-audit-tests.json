@@ -1,0 +1,48 @@
+{
+  "capturedAt": "2026-11-09T16:10:58.091422+08:00",
+  "command": "JAVA_HOME=<jdk21> mvn -o -pl tiny-platform-boot -am -Dtest=WorkflowContentSourceRejectionAuditTest,AuthorizationAuditServiceTest,CarrierSourceRejectionAuditTest -Dsurefire.failIfNoSpecifiedTests=false test",
+  "buildSuccess": true,
+  "suites": [
+    {
+      "name": "com.tiny.platform.infrastructure.workflow.pbac.WorkflowContentSourceRejectionAuditTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-workflow/tiny-workflow-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.workflow.pbac.WorkflowContentSourceRejectionAuditTest.xml",
+      "reportSha256": "b331574e6d96f1c72714e27ba333eaa6fc6f95fa5155d5afc00e0c242e0c6e31"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-audit/tiny-audit-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditServiceTest.xml",
+      "reportSha256": "4ef46c56efa5b5fdf8145865204a73ca12260abf929fc1a04cfb533a2409600b"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierSourceRejectionAuditTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.resource.pbac.CarrierSourceRejectionAuditTest.xml",
+      "reportSha256": "6141fbde932ec3e0c5bc632eadc6bee0c01ef1ad8be2f800f3709ccc7742b2d7"
+    }
+  ],
+  "totals": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceSha256": {
+    "tiny-workflow/tiny-workflow-spring/src/main/java/com/tiny/platform/infrastructure/workflow/pbac/WorkflowContentExecutor.java": "07e2f090c16d770b55c6f3d6ceeef40760db10621b890c978250b925fee8f7b3",
+    "tiny-workflow/tiny-workflow-spring/src/main/java/com/tiny/platform/infrastructure/workflow/pbac/WorkflowContentPbacConfiguration.java": "fa4d55a8a93ed4c124c2d8b6002d4bfc3c08866b61543b2909d338dbae09aa16",
+    "tiny-audit/tiny-audit-spring/src/main/java/com/tiny/platform/infrastructure/auth/audit/service/AuthorizationAuditService.java": "42d77f57163cae45c84ed91df135da118ee687352f4c70bef33beb6c160248b1"
+  },
+  "scope": "Unit-only; boot test-compile covers constructor call sites. No MySqlIT or database setup/teardown executed.",
+  "initialFailure": "First run: workflow fixture omitted explicit null activeTenantId for PLATFORM, so 5 cases stopped at existing scope admission. Fixture corrected; production scope validation unchanged.",
+  "log": "/private/tmp/tiny-workflow-source-audit-test-final.log"
+}

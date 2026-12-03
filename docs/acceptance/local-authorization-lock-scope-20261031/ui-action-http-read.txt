@@ -1,0 +1,32 @@
+### Result
+{
+  "url": "http://localhost:5173/system/resource/ui-actions",
+  "results": [
+    {
+      "path": "/sys/ui-actions",
+      "status": 200
+    },
+    {
+      "path": "/sys/ui-actions/330",
+      "status": 200,
+      "id": "330",
+      "name": "dict-type-create"
+    },
+    {
+      "path": "/sys/ui-actions/330/requirements",
+      "status": 403
+    }
+  ],
+  "detailVisible": true,
+  "text": "\n\n新增平台用户\tplatform-users-create\t\n/platform/users/governance\n\t按钮\t\n平台用户\n\t\n—\n\t启用\t\n\n修改平台用户状态\tplatform-users-edit\t\n/platform/users/governance\n\t按钮\t\n平台用户\n\t\n—\n\t启用\t\n\n查看角色\tplatform-users-roles-view\t\n/platform/users/governance\n\t按钮\t\n平台用户\n\t\n—\n\t启用\t\n\n直接调整角色授权\tplatform-users-roles-edit\t\n/platform/users/governance\n\t按钮\t\n平台用户\n\t\n—\n\t启用\t\n共 196 条\n1\n2\n3\n4\n5\n•••\n10\n20 条/页\n查看资源\n基本信息\n资源名称\n资源标识\n资源类型\n按钮\n界面操作标识\n所属页面\n平台字典管理 (/platform/dicts)\n所属页面路由\n所属页签（可选）\n直接属于页面时留空\n排序\n启用\n访问权限"
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r=await fetch("/sys/ui-actions?limit=1&offset=0&paged=true",{credentials:"same-origin"}); const b=await r.json(); const first=b.content?.[0]; const results=[{path:"/sys/ui-actions",status:r.status}]; if(first) for(const path of [`/sys/ui-actions/${first.id}`,`/sys/ui-actions/${first.id}/requirements`]) { const rr=await fetch(path,{credentials:"same-origin"}); const bb=await rr.json(); results.push({path,status:rr.status,id:bb.id,name:bb.name,revision:bb.revision,requirementCount:bb.values?.length}); } return {url:location.href,results,detailVisible:document.body.innerText.includes("查看资源"),text:document.body.innerText.slice(-450)}; }');
+```
+### Page
+- Page URL: http://localhost:5173/system/resource/ui-actions
+- Page Title: Tiny app
+- Console: 1 errors, 10 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T16-34-12-375Z.log#L478-L522

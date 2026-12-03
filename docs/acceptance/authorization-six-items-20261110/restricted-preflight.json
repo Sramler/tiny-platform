@@ -1,0 +1,153 @@
+{
+  "permissionIds": {
+    "platform:demo:usage:create": "22025",
+    "platform:demo:usage:list": "21721",
+    "platform:demo:usage:read": "21722",
+    "platform:demo:usage:update": "22027"
+  },
+  "navigation": {
+    "entries": {
+      "demo-usage-create": [
+        "UI_ACTION:9572",
+        "MENU:306",
+        "MENU:322"
+      ],
+      "demo-usage-view": [
+        "UI_ACTION:9577",
+        "MENU:306",
+        "MENU:322"
+      ],
+      "demo-usage-update": [
+        "UI_ACTION:9573",
+        "MENU:306",
+        "MENU:322"
+      ]
+    },
+    "nodes": {
+      "UI_ACTION:9572": {
+        "key": "UI_ACTION:9572",
+        "parentKey": "MENU:306",
+        "title": "新增示例数据",
+        "kind": "UI_ACTION",
+        "path": "/export/testData",
+        "actionKey": "demo-usage-create",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "21721",
+            "negated": false
+          },
+          {
+            "group": 0,
+            "permissionId": "22025",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "79bf70325d59cba029a1eab661db7b1d233a38b51198f3100761b37e634a02d7",
+        "ownPermissionIds": [
+          "22025"
+        ],
+        "independentPermissionIds": [
+          "21721"
+        ]
+      },
+      "MENU:306": {
+        "key": "MENU:306",
+        "parentKey": "MENU:322",
+        "title": "导出测试数据",
+        "kind": "MENU",
+        "path": "/export/testData",
+        "actionKey": "",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "21721",
+            "negated": false,
+            "fixedGrantCondition": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"dataset\"}}"
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "473718cff600998eeabbd8467d8a4376f4b0c5acc68114c7f1ab77c80be787db",
+        "ownPermissionIds": [
+          "21721"
+        ],
+        "independentPermissionIds": []
+      },
+      "MENU:322": {
+        "key": "MENU:322",
+        "title": "高级工具",
+        "kind": "DIRECTORY",
+        "path": "/monitor",
+        "actionKey": "",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "84",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "",
+        "ownPermissionIds": [
+          "84"
+        ],
+        "independentPermissionIds": []
+      },
+      "UI_ACTION:9577": {
+        "key": "UI_ACTION:9577",
+        "parentKey": "MENU:306",
+        "title": "查看示例数据",
+        "kind": "UI_ACTION",
+        "path": "/export/testData",
+        "actionKey": "demo-usage-view",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "21722",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "4292ab159fccbde22932b0832b6e1ab27a584c235a5748e7624807dd9c2cb588",
+        "ownPermissionIds": [
+          "21722"
+        ],
+        "independentPermissionIds": []
+      },
+      "UI_ACTION:9573": {
+        "key": "UI_ACTION:9573",
+        "parentKey": "MENU:306",
+        "title": "编辑示例数据",
+        "kind": "UI_ACTION",
+        "path": "/export/testData",
+        "actionKey": "demo-usage-update",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "22027",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "8e51fd36b7e17660414e666b1aa2f76e66e32d7594fe27395350ce8c747e23cf",
+        "ownPermissionIds": [
+          "22027"
+        ],
+        "independentPermissionIds": []
+      }
+    }
+  },
+  "codeRows": "0",
+  "timerStarted": false
+}

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: standard-cluster-network-check
+  namespace: tiny-platform
+  labels:
+    access: mysql
+    purpose: standard-cluster-acceptance
+spec:
+  nodeName: tiny-worker-01
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65534
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: check
+      image: docker.io/library/busybox:1.37.0
+      imagePullPolicy: Never
+      command: [sh, -c, 'sleep 1800']
+      resources:
+        requests: {cpu: 10m, memory: 16Mi}
+        limits: {cpu: 100m, memory: 32Mi}
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: [ALL]}

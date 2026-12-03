@@ -1,0 +1,47 @@
+{
+  "actorId": 3289,
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/sys/api-endpoints/11",
+      "status": 403,
+      "reason": null
+    },
+    {
+      "method": "GET",
+      "path": "/sys/api-endpoints/11/edit",
+      "status": 403,
+      "reason": null
+    },
+    {
+      "method": "GET",
+      "path": "/sys/ui-actions/9659/edit",
+      "status": 403,
+      "reason": null
+    },
+    {
+      "method": "GET",
+      "path": "/sys/menus/9422/edit",
+      "status": 403,
+      "reason": null
+    },
+    {
+      "method": "PUT",
+      "path": "/sys/api-endpoints/11",
+      "status": 403,
+      "reason": null
+    }
+  ],
+  "apiDefinitionUnchanged": true,
+  "baselineRestored": true,
+  "rejectionDetail": {
+    "detail": "拒绝访问: Current carrier source required",
+    "instance": "/sys/api-endpoints/11/edit",
+    "status": 403,
+    "title": "拒绝访问",
+    "code": 40301,
+    "path": "/sys/api-endpoints/11/edit",
+    "traceId": "e52b7ab50bc3cd08eb1081dee137c129",
+    "requestId": "121d27c94ed447e4b0182d8551fbe439"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "capturedAt": "2026-11-04T03:19:49.967Z",
+  "id": "1",
+  "username": "admin",
+  "scope": "TENANT",
+  "tenant": "1",
+  "roles": [
+    "ROLE_TENANT_ADMIN"
+  ]
+}

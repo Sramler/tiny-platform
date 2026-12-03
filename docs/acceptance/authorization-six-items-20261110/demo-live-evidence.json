@@ -1,0 +1,287 @@
+{
+  "scope": "PLATFORM",
+  "actorId": "1481",
+  "run": "E2E_SIX_ITEMS_20261110_1954",
+  "protectedAccountsAndAuthorizationsChanged": false,
+  "restrictedIdentityAcceptance": false,
+  "rejection": {
+    "status": 403,
+    "reason": "NO_COMPLETE_AUTHORIZATION",
+    "commandId": "951d0653-0224-4d95-b700-3fe97239e3d8",
+    "definitionKeys": [
+      "amount",
+      "billable",
+      "currency",
+      "planTier",
+      "productCode",
+      "productName",
+      "status",
+      "unit",
+      "unitPrice",
+      "usageDate",
+      "usageQty"
+    ],
+    "drawerStayedOpen": true,
+    "draftProductNameRetained": true,
+    "url": "http://localhost:5173/export/testData",
+    "autoCommitCount": 0,
+    "businessRowsAfter": 0,
+    "preparedRowsUnchanged": 27,
+    "receiptsUnchanged": 20
+  },
+  "create": {
+    "at": "2026-11-10T11:55:54.218Z",
+    "prepareStatus": 200,
+    "commitStatus": 200,
+    "receipt": {
+      "mutation": {
+        "commandId": "b826ddda-6098-4c63-92aa-a3af825e5489",
+        "resultRevision": "1",
+        "affectedIds": [
+          "11"
+        ]
+      }
+    },
+    "calls": [
+      {
+        "path": "/demo/export-usage/prepare/create",
+        "commandId": "b826ddda-6098-4c63-92aa-a3af825e5489",
+        "keys": [
+          "amount",
+          "billable",
+          "currency",
+          "planTier",
+          "productCode",
+          "productName",
+          "status",
+          "unit",
+          "unitPrice",
+          "usageDate",
+          "usageQty"
+        ]
+      },
+      {
+        "path": "/demo/export-usage/commit/create",
+        "commandId": "b826ddda-6098-4c63-92aa-a3af825e5489",
+        "keys": []
+      }
+    ],
+    "url": "http://localhost:5173/export/testData",
+    "drawer": false
+  },
+  "editRead": {
+    "status": 200,
+    "id": "11",
+    "revision": "1",
+    "productCode": "RV20261031DEMOAUTH",
+    "productName": "E2E_SIX_ITEMS_20261110_1954",
+    "definitionKeys": [
+      "amount",
+      "billable",
+      "currency",
+      "planTier",
+      "productCode",
+      "productName",
+      "status",
+      "unit",
+      "unitPrice",
+      "usageDate",
+      "usageQty"
+    ],
+    "nullFields": [],
+    "fieldAccess": {
+      "readable": [
+        "planTier",
+        "billable",
+        "attachmentInfo",
+        "startDate",
+        "startTime",
+        "priority",
+        "apiKey",
+        "description",
+        "taxRate",
+        "currency",
+        "amount",
+        "minValue",
+        "maxValue",
+        "usageQty",
+        "unit",
+        "categoryPath",
+        "searchKeyword",
+        "selectedFeatures",
+        "departmentId",
+        "productName",
+        "tags",
+        "paymentMethod",
+        "unitPrice",
+        "themeColor",
+        "discountPercentage",
+        "customerName",
+        "notes",
+        "metadata",
+        "status",
+        "endDate",
+        "endTime",
+        "usageDate",
+        "usageTime",
+        "productCode",
+        "region",
+        "qualityScore"
+      ],
+      "writable": [
+        "planTier",
+        "billable",
+        "attachmentInfo",
+        "startDate",
+        "startTime",
+        "priority",
+        "apiKey",
+        "description",
+        "taxRate",
+        "currency",
+        "amount",
+        "minValue",
+        "maxValue",
+        "usageQty",
+        "unit",
+        "categoryPath",
+        "searchKeyword",
+        "selectedFeatures",
+        "departmentId",
+        "productName",
+        "tags",
+        "paymentMethod",
+        "unitPrice",
+        "themeColor",
+        "discountPercentage",
+        "customerName",
+        "notes",
+        "metadata",
+        "status",
+        "endDate",
+        "endTime",
+        "usageDate",
+        "usageTime",
+        "productCode",
+        "region",
+        "qualityScore"
+      ]
+    }
+  },
+  "update": {
+    "at": "2026-11-10T11:56:50.250Z",
+    "responses": [
+      {
+        "path": "/demo/export-usage/prepare/update",
+        "status": 200,
+        "commandId": "41d695f4-170d-4cd3-ab9e-25275ae1ca93",
+        "input": {
+          "definition": {
+            "description": "E2E_SIX_ITEMS_20261110_1954_after"
+          },
+          "expectedRevision": "1",
+          "id": "11"
+        },
+        "body": {
+          "commandId": "41d695f4-170d-4cd3-ab9e-25275ae1ca93"
+        }
+      },
+      {
+        "path": "/demo/export-usage/commit/update",
+        "status": 200,
+        "commandId": "41d695f4-170d-4cd3-ab9e-25275ae1ca93",
+        "body": {
+          "mutation": {
+            "commandId": "41d695f4-170d-4cd3-ab9e-25275ae1ca93",
+            "resultRevision": "2",
+            "affectedIds": [
+              "11"
+            ]
+          }
+        }
+      }
+    ],
+    "url": "http://localhost:5173/export/testData"
+  },
+  "readback": {
+    "status": 200,
+    "id": "11",
+    "revision": "2",
+    "productCode": "RV20261031DEMOAUTH",
+    "productName": "E2E_SIX_ITEMS_20261110_1954",
+    "description": "E2E_SIX_ITEMS_20261110_1954_after",
+    "definitionKeys": [
+      "amount",
+      "billable",
+      "currency",
+      "description",
+      "planTier",
+      "productCode",
+      "productName",
+      "status",
+      "unit",
+      "unitPrice",
+      "usageDate",
+      "usageQty"
+    ]
+  },
+  "cleanup": {
+    "at": "2026-11-10T11:57:51.235Z",
+    "events": [
+      {
+        "path": "/demo/export-usage/prepare/delete",
+        "status": 200,
+        "commandId": "ed47b377-09f2-4402-a638-dc96d990578d",
+        "input": {
+          "targets": [
+            {
+              "id": "11",
+              "revision": "2"
+            }
+          ]
+        }
+      },
+      {
+        "path": "/demo/export-usage/commit/delete",
+        "status": 200,
+        "commandId": "ed47b377-09f2-4402-a638-dc96d990578d",
+        "receipt": {
+          "mutation": {
+            "commandId": "ed47b377-09f2-4402-a638-dc96d990578d",
+            "resultRevision": "3",
+            "affectedIds": [
+              "11"
+            ]
+          }
+        }
+      }
+    ],
+    "empty": true
+  },
+  "finalDatabase": {
+    "businessRows": 0,
+    "approvedCodeRows": 0,
+    "runRows": 0,
+    "preparedRows": 30,
+    "commandReceipts": 23,
+    "auditAndReceiptsRetained": true
+  },
+  "protectedTablesEqual": true,
+  "screenshots": [
+    "output/playwright/authorization-six-items-20261110/demo-denied-draft-retained.png",
+    "output/playwright/authorization-six-items-20261110/demo-saved-readback.png",
+    "output/playwright/authorization-six-items-20261110/demo-cleanup-empty.png"
+  ],
+  "limits": [
+    "Existing administrator has all 36 field capabilities; this does not prove restricted fields or cross-role projection.",
+    "No natural-expiry, revocation, UNKNOWN network result, or background execution writes were tested in this sequence."
+  ],
+  "sourceSha256": {
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue": "cf5db3e826e748996ba5c9cbf5d57b2cc16e0f9907c2dfaa43ca1d1f4869b59b",
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts": "00d51b3029b166074f7dcec920264c110ed8abe3bcb33c8b3d22f938e79d903b",
+    "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.ts": "31d41a47b70ea327800d05130fcfeb407309ca5399b63dbd9cc1fa2c44f8630d",
+    "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts": "06fb76e92f579af99cfeb2b6f51a8d983ef69505e26e9ee45b068836dd9a5e0e",
+    "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.ts": "283c4d954cf37b4304037d7a8c5efa8c992c54a0979df7d3b05350a24c5a9166",
+    "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts": "d0f46467901d06d787e8c030b3615b5a63e08acff56faea79e44a223819d419e"
+  }
+}

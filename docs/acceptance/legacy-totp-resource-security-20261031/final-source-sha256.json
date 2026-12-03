@@ -1,0 +1,11 @@
+{
+  "tiny-platform-migration/src/main/java/com/tiny/platform/migration/LegacyTotpVerificationMigration.java": "4ad30e0560bb6b823d79fae60f8c0bb65c4eb0c787a1f2042dd61a325308b08c",
+  "tiny-platform-migration/src/main/resources/com/tiny/platform/migration/482-legacy-totp-review.json": "80cddc0eba30439d94efc5df5c3ad6e9d8bacee12af92315cbe0cb72ffb145cd",
+  "tiny-platform-boot/src/main/resources/db/changelog/482-legacy-totp-resource-security.yaml": "6995528a6b84668a64ffc820b1808256d785afa7ac2f0e43bce841d780e55f0b",
+  "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/OperationVerification.java": "f15dba3a00ace2751866e81042e2e0ae4db03f01b80adace640f1a57e932533f",
+  "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/PlatformGovernanceReviewConditions.java": "c22e8590c903d57808bbf3d5f588fc15831a9dac1e6402f3e45b158bd681bb26",
+  "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/PolicyPublication.java": "b21eb9e2b38f117cf47de850412076ff9d13b4c10b95e6ed4f7c3f4c19fe3ca1",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java": "038fb92067ba3ae9e5fa74093e7e979ca3cbf0cff495323dc60053853511763a",
+  "tiny-tenant-management-spring/src/main/java/com/tiny/platform/tenantmanagement/infrastructure/spring/pbac/TenantBaselineTemplateValidator.java": "fbb9f5aee99fe7a0192591737bd24e49eda16c673b7f317462726f0760c30fe5",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/JdbcNativeGlobalIdentities.java": "0929633b28fb6cec9c7326de69db089487056151af7e714156f9907982e3791a"
+}

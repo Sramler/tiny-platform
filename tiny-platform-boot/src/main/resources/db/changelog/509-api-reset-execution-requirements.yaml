@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 509-api-reset-execution-requirements
+      author: tiny-platform
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.ApiResetExecutionRequirementsMigration

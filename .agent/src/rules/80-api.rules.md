@@ -4,11 +4,12 @@
 
 - 适用于：`**/controller/**`、`**/*Controller.java`、Controller 相关代码
 - 不适用于：OAuth2 标准端点（由框架自动处理）
+- 下文 Postman 同步要求覆盖项目登记的 HTTP 与 gRPC 接口，包括框架端点的项目配置变更。
 
 ## 总体策略
 
 1. **RESTful 设计**：遵循 REST 原则，使用资源名词和 HTTP 方法表示操作。
-2. **统一响应格式**：成功使用 `GlobalResponse<T>`，失败使用 `ErrorResponse`。
+2. **响应契约**：业务接口按 HTTP 状态与各端点定义返回 DTO、分页结构或空响应。公共 MVC 错误映射复用项目异常处理器。
 3. **版本管理**：API 版本通过路径（如 `/v1/users`）或 Header（如 `Accept: application/vnd.api+json;version=1`）管理。
 
 ---
@@ -23,9 +24,9 @@
 
 ### 2) 响应格式
 
-- ❌ Controller 中手动返回错误格式（应抛出异常，由 GlobalExceptionHandler 统一处理）。
+- ❌ Controller 中手动返回错误格式（业务异常由对应的项目异常处理器映射）。
 - ❌ 使用 `Map.of("success", false, "error", "...")` 等临时格式。
-- ❌ 混用不同的响应格式（必须统一使用 GlobalResponse 或 ErrorResponse）。
+- ❌ 在没有更新接口契约及调用方的情况下改变现有响应结构；避免为新端点引入额外公共包装。
 - ❌ 返回纯文本错误信息（应返回结构化错误响应）。
 
 ### 3) HTTP 方法
@@ -49,8 +50,9 @@
 
 ### 2) 响应格式
 
-- ✅ 统一响应格式：成功使用 `GlobalResponse<T>`，失败使用 `ErrorResponse`（code, message, detail, status, path, timestamp）。
-- ✅ HTTP 状态码：200（成功）、400（参数错误）、401（未授权）、403（无权限）、404（不存在）、500（服务器错误）。
+- ✅ 成功按端点契约返回 DTO、分页结构或空响应。保留兼容接口已有的 `GlobalResponse<T>` 等包装。
+- ✅ 公共 MVC 错误复用现有 `ProblemDetail` 响应；保留已有特殊错误契约。与调用方对齐 HTTP 状态、响应媒体类型及错误扩展字段。
+- ✅ HTTP 状态码：按语义使用 200（成功）、201（已创建）、202（已接受）、204（无内容）、400（参数错误）、401（未通过认证）、403（无权限）、404（不存在）和 500（服务器错误）。
 
 ### 3) 参数规范
 
@@ -60,8 +62,8 @@
 
 ### 4) 异常处理
 
-- ✅ 异常处理：Service 层抛出异常，Controller 不捕获，由 `GlobalExceptionHandler` 统一处理。
-- ✅ 错误码：使用 `ResponseCode` 枚举，不硬编码错误码。
+- ✅ 异常处理：Service 层抛出异常，由对应的现有 MVC 异常处理器映射为 HTTP 响应。
+- ✅ 错误码：复用对应模块的现有语义错误码，例如公共处理器使用的 `ErrorCode`。
 
 ### 5) 请求验证
 
@@ -81,7 +83,7 @@
 ### 2) 响应头
 
 - ⚠️ 响应头：跨域、缓存控制等通过 `ResponseEntity` 的 `HttpHeaders` 设置。
-- ⚠️ 内容类型：使用 `Content-Type: application/json`，字符集 `UTF-8`。
+- ⚠️ 内容类型：按响应契约设置，例如业务 JSON 使用 `application/json`、问题详情使用 `application/problem+json`。
 
 ### 3) API 文档
 
@@ -104,6 +106,14 @@
 
 ---
 
+## Postman 同步（必须）
+
+- 接口新增、删除、废弃，或路径、方法、请求参数、DTO、响应契约、认证方式、启用条件、gRPC 定义有变化时，执行开发任务的 AI 必须主动识别影响，并在同一变更中同步受影响的 Postman 请求、说明和样例。仅影响内部实现的重构无需同步。
+- 接口源码、配置和 protobuf 定义是生成依据。运行 `scripts/postman/sync.sh preview`，检查覆盖、结构和差异，并将受影响的生成资产纳入同一交付。生成器未覆盖的契约信息应补在生成依据或生成逻辑中。路由注册变化时，按实际环境核对并更新运行态快照。
+- AI 在交付前自行执行生成和校验。已获授权的云端同步由 AI 运行 `scripts/postman/sync.sh apply` 完成，更新已绑定的集合并读回核验。保持现有集合 ID，避免重复创建。已有授权无需重复确认。遇到权限、环境或登录阻塞时，先完成本地同步，报告具体阻塞及云端状态。
+- 新增 Postman 变量引用时，同次交付运行同步脚本。生成阶段补齐开发环境定义，`preview` 显示云端缺项，`apply` 向已绑定的 `tiny-platform dev` 追加空值并读回核验。保留原变量与值。密码、令牌等凭据只填本地私有值。
+- 维护命令和验证说明见 [Postman 接口资产](../../../postman/README.md)。
+
 ## 例外与裁决
 
 ### OAuth2 端点
@@ -122,121 +132,8 @@
 
 ---
 
-## 示例
+## 已有实现
 
-### ✅ 正例：RESTful 设计
-
-```java
-@RestController
-@RequestMapping("/scheduling")
-@Api(tags = "任务调度管理")
-public class SchedulingController {
-
-    @GetMapping("/task-type/{id}")
-    @ApiOperation(value = "获取任务类型", notes = "根据ID获取任务类型详情")
-    public ResponseEntity<GlobalResponse<TaskTypeDTO>> getTaskType(
-            @ApiParam(value = "任务类型ID", required = true) @PathVariable Long id) {
-        TaskTypeDTO taskType = schedulingService.getTaskTypeById(id);
-        return ResponseUtil.ok(taskType);
-    }
-
-    @PostMapping("/task-type")
-    @ApiOperation(value = "创建任务类型", notes = "创建新的任务类型")
-    public ResponseEntity<GlobalResponse<TaskTypeDTO>> createTaskType(
-            @Valid @RequestBody CreateTaskTypeRequest request) {
-        TaskTypeDTO taskType = schedulingService.createTaskType(request);
-        return ResponseUtil.ok(taskType);
-    }
-
-    @PutMapping("/task-type/{id}")
-    @ApiOperation(value = "更新任务类型", notes = "全量更新任务类型")
-    public ResponseEntity<GlobalResponse<TaskTypeDTO>> updateTaskType(
-            @PathVariable Long id,
-            @Valid @RequestBody UpdateTaskTypeRequest request) {
-        TaskTypeDTO taskType = schedulingService.updateTaskType(id, request);
-        return ResponseUtil.ok(taskType);
-    }
-
-    @DeleteMapping("/task-type/{id}")
-    @ApiOperation(value = "删除任务类型", notes = "删除指定任务类型")
-    public ResponseEntity<GlobalResponse<Void>> deleteTaskType(
-            @ApiParam(value = "任务类型ID", required = true) @PathVariable Long id) {
-        schedulingService.deleteTaskType(id); // 内部抛出 BusinessException
-        return ResponseUtil.ok(null);
-    }
-
-    @GetMapping("/task-type/list")
-    @ApiOperation(value = "查询任务类型列表", notes = "分页查询任务类型列表")
-    public ResponseEntity<GlobalResponse<PageResponse<TaskTypeDTO>>> listTaskTypes(
-            @ApiParam(value = "页码", defaultValue = "1") @RequestParam(defaultValue = "1") Integer page,
-            @ApiParam(value = "每页数量", defaultValue = "20") @RequestParam(defaultValue = "20") Integer size,
-            @ApiParam(value = "排序字段") @RequestParam(required = false) String sort,
-            @ApiParam(value = "排序方向", allowableValues = "asc,desc") @RequestParam(required = false) String order,
-            @ApiParam(value = "关键词搜索") @RequestParam(required = false) String keyword) {
-        Pageable pageable = PageRequest.of(page - 1, size,
-            Sort.by(Sort.Direction.fromString(order != null ? order : "desc"),
-                sort != null ? sort : "id"));
-        PageResponse<TaskTypeDTO> result = schedulingService.listTaskTypes(pageable, keyword);
-        return ResponseUtil.ok(result);
-    }
-}
-```
-
-### ❌ 反例：手动返回错误格式、路径使用动词、使用 /api/ 前缀、混用响应格式
-
-```java
-// 错误：手动返回错误格式、路径使用动词、使用 /api/ 前缀、混用响应格式
-@RestController
-@RequestMapping("/api/scheduling") // ❌ 不应使用 /api/ 前缀
-public class SchedulingController {
-
-    @GetMapping("/getTaskType/{id}") // ❌ 路径使用动词
-    public Map<String, Object> getTaskType(@PathVariable Long id) {
-        TaskType taskType = schedulingService.getTaskTypeById(id);
-        if (taskType == null) {
-            return Map.of("success", false, "error", "任务类型不存在"); // ❌ 手动返回错误格式
-        }
-        return Map.of("success", true, "data", taskType); // ❌ 混用响应格式
-    }
-}
-```
-
-### ✅ 正例：批量操作
-
-```java
-@PostMapping("/task/batch")
-@ApiOperation(value = "批量创建任务", notes = "批量创建多个任务")
-public ResponseEntity<GlobalResponse<List<TaskDTO>>> batchCreateTasks(
-        @Valid @RequestBody List<CreateTaskRequest> requests) {
-    List<TaskDTO> tasks = schedulingService.batchCreateTasks(requests);
-    return ResponseUtil.ok(tasks);
-}
-```
-
-### ✅ 正例：复杂查询（POST /query）
-
-```java
-@PostMapping("/task/query")
-@ApiOperation(value = "复杂查询任务", notes = "使用POST请求体进行复杂条件查询")
-public ResponseEntity<GlobalResponse<PageResponse<TaskDTO>>> queryTasks(
-        @RequestBody TaskQueryRequest queryRequest,
-        @RequestParam(defaultValue = "1") Integer page,
-        @RequestParam(defaultValue = "20") Integer size) {
-    Pageable pageable = PageRequest.of(page - 1, size);
-    PageResponse<TaskDTO> result = schedulingService.queryTasks(queryRequest, pageable);
-    return ResponseUtil.ok(result);
-}
-```
-
-### ✅ 正例：文件上传
-
-```java
-@PostMapping("/task/{id}/upload")
-@ApiOperation(value = "上传任务附件", notes = "上传任务相关附件文件")
-public ResponseEntity<GlobalResponse<FileDTO>> uploadFile(
-        @PathVariable Long id,
-        @RequestParam("file") MultipartFile file) {
-    FileDTO fileDTO = schedulingService.uploadFile(id, file);
-    return ResponseUtil.ok(fileDTO);
-}
-```
+- `TenantController` 展示 DTO、分页结构和 `202 Accepted`。
+- `TenantLifecycleController` 展示 `204 No Content`。
+- `BaseExceptionHandler` 与 `PbacAuthorizationExceptionHandler` 分别展示通用问题详情及授权拒绝。

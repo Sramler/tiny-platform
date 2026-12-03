@@ -1,0 +1,31 @@
+$kind: http-request
+id: 12cc58e4-ab36-544c-8b31-d42c09910ecb
+name: GET /platform/users/reference-options
+description: |-
+  Minimal account reference projection; list policies still filter records before paging. 
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `keyword`（String · 必填）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query：keyword 必填，去掉首尾空白后为 1–128 字符。返回最多 20 条可读的账号引用。userId 为字符串，用于审批表单的目标账号。
+
+  使用获准的平台活动作用域。写请求需要同一会话的 CSRF。示例中的账号、角色及修订号为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java:49`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/users/reference-options?keyword=example"
+method: GET
+queryParams:
+  - key: keyword
+    value: example
+    description: String · 必填
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("平台用户响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-users-reference-options.resources/examples
+order: 1000

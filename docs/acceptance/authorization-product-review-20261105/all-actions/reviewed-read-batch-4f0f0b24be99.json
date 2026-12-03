@@ -1,0 +1,178 @@
+{
+  "allowlist": [
+    "/console/rules?page=0&size=1",
+    "/console/records?page=0&size=1",
+    "/console/blacklist?page=0&size=1",
+    "/process/deployments?page=0&size=1",
+    "/process/definitions?page=0&size=1",
+    "/process/history/instances?page=0&size=1",
+    "/process/engine/info",
+    "/sys/numbering/rules?offset=0&limit=1",
+    "/sys/numbering/numbers?limit=1&afterId=0"
+  ],
+  "events": [
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/console/rules?page=0&size=1",
+      "status": 200,
+      "totalElements": "0",
+      "returnedCount": 0
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/console/records?page=0&size=1",
+      "status": 200,
+      "totalElements": "17",
+      "returnedCount": 1
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/console/blacklist?page=0&size=1",
+      "status": 200,
+      "totalElements": "0",
+      "returnedCount": 0
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/process/deployments?page=0&size=1",
+      "status": 403
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/process/definitions?page=0&size=1",
+      "status": 200,
+      "totalElements": "10",
+      "returnedCount": 1
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/process/history/instances?page=0&size=1",
+      "status": 200,
+      "totalElements": "5",
+      "returnedCount": 1
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/process/engine/info",
+      "status": 200
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/sys/numbering/rules?offset=0&limit=1",
+      "status": 200,
+      "returnedCount": 0
+    },
+    {
+      "scope": "PLATFORM",
+      "actorId": "1481",
+      "tenantId": null,
+      "method": "GET",
+      "path": "/sys/numbering/numbers?limit=1&afterId=0",
+      "status": 403
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/console/rules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/console/records?page=0&size=1",
+      "status": 403
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/console/blacklist?page=0&size=1",
+      "status": 403
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/process/deployments?page=0&size=1",
+      "status": 200,
+      "totalElements": "0",
+      "returnedCount": 0
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/process/definitions?page=0&size=1",
+      "status": 200,
+      "totalElements": "0",
+      "returnedCount": 0
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/process/history/instances?page=0&size=1",
+      "status": 200,
+      "totalElements": "0",
+      "returnedCount": 0
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/process/engine/info",
+      "status": 403
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/sys/numbering/rules?offset=0&limit=1",
+      "status": 200,
+      "returnedCount": 0
+    },
+    {
+      "scope": "TENANT",
+      "actorId": "1",
+      "tenantId": "1",
+      "method": "GET",
+      "path": "/sys/numbering/numbers?limit=1&afterId=0",
+      "status": 200,
+      "returnedCount": 0
+    }
+  ]
+}

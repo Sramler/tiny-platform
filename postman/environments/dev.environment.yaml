@@ -1,0 +1,659 @@
+name: tiny-platform dev
+values:
+  - key: baseUrl
+    value: 'http://localhost:9000'
+    description: 现有 IDEA DEBUG 主应用；使用该主机的 Cookie jar。
+  - key: tinyWebBaseUrl
+    value: ''
+    description: 独立 tiny-web 应用地址，运行前显式填写。
+  - key: issuerKey
+    value: ''
+    description: 已登记租户编码或 platform，后端仍校验资格。
+  - key: tenantCode
+    value: ''
+    description: 仅租户表单登录时显式启用 tenantCode 参数。
+  - key: username
+    value: ''
+    description: 主应用测试登录账号，仅填本地值。
+  - key: password
+    value: ''
+    description: 主应用测试登录密码，仅填本地私有值。
+  - key: totpCode
+    value: ''
+    description: 当前六位验证码，保留前导零，仅填本地私有值。
+  - key: tinyWebUsername
+    value: ''
+    description: 独立 tiny-web 测试账号，仅填本地值。
+  - key: tinyWebPassword
+    value: ''
+    description: 独立 tiny-web 测试密码，仅填本地私有值。
+  - key: tinyWebCsrf
+    value: ''
+    description: 独立 tiny-web 登录或退出表单中的 _csrf，沿用同一 Cookie jar。
+  - key: exportCommandId
+    value: ''
+    description: 本次导出命令的小写 UUID。从预检到确认保持一致。
+  - key: exportActorId
+    value: ''
+    description: 当前会话主体 ID，使用十进制字符串。
+  - key: exportScopeId
+    value: ''
+    description: 当前活动租户 ID。平台会话在预检 Body 中使用 JSON null。
+  - key: exportPreviewId
+    value: ''
+    description: 同一会话和导出命令的预检响应 previewId。
+  - key: workflowStartKey
+    value: ''
+    description: 流程定义列表返回的 key。
+  - key: workflowStartDefinitionId
+    value: ''
+    description: 与 workflowStartKey 对应的流程定义 ID。
+  - key: workflowStartConfirmationId
+    value: ''
+    description: 同一会话预检响应的 prepared.confirmationId。
+  - key: userId
+    value: ''
+    description: 目标用户 ID。按请求说明从当前作用域的用户列表取得。
+  - key: profileRevision
+    value: ''
+    description: 同一目标的账号资料编辑响应 revision。
+  - key: avatarEtag
+    value: ''
+    description: 可选，从同一头像请求上次响应的 ETag 取得。
+  - key: avatarCommandId
+    value: ''
+    description: 本次头像命令的小写 UUID，预检与确认使用同一个值。
+  - key: avatarPreviewId
+    value: ''
+    description: 同一会话与命令的头像预检响应 previewId。
+  - key: avatarRevision
+    value: ''
+    description: 读取本人头像时取得的 X-Avatar-Revision。
+  - key: avatarActorId
+    value: ''
+    description: 当前会话主体的十进制 ID 字符串。
+  - key: avatarScopeId
+    value: ''
+    description: 当前活动租户 ID。平台调用时，按请求说明省略表单项或发送 JSON null。
+  - key: numberingGrpcUrl
+    value: ''
+    description: 启用编号 gRPC 后填写实际主机与端口；请求默认验证 TLS。
+  - key: demoGrpcUrl
+    value: ''
+    description: 可选调度 gRPC 示例地址。
+  - key: allowWrites
+    value: 'false'
+    description: 仅对已准备输入和补偿的请求临时开启。
+  - key: allowGrpcWrites
+    value: 'false'
+    description: 仅对已准备输入和补偿的 gRPC 调用临时开启。
+  - key: If-None-Match
+    value: ''
+  - key: action
+    value: ''
+  - key: actionType
+    value: ''
+  - key: activeTenantId
+    value: ''
+  - key: actorUserId
+    value: ''
+  - key: aggregateId
+    value: ''
+  - key: aggregateType
+    value: ''
+  - key: allocationId
+    value: ''
+  - key: allowedVariables
+    value: ''
+  - key: apiDependencyRevision
+    value: ''
+  - key: approvalRoleId
+    value: ''
+  - key: approvalTargetUserId
+    value: ''
+  - key: assignee
+    value: ''
+  - key: at
+    value: ''
+  - key: attempt
+    value: ''
+  - key: authorizationCode
+    value: ''
+  - key: bizCode
+    value: ''
+  - key: businessId
+    value: ''
+  - key: businessType
+    value: ''
+  - key: cancelAuthorityStamp
+    value: ''
+  - key: cancelDefinitionId
+    value: ''
+  - key: cancelEngineRevision
+    value: ''
+  - key: carrierId
+    value: ''
+  - key: carrierName
+    value: ''
+  - key: carrierParentMenuId
+    value: ''
+  - key: carrierPermissionId
+    value: ''
+  - key: carrierRequirementsRevision
+    value: ''
+  - key: carrierType
+    value: ''
+  - key: chainCode
+    value: ''
+  - key: chainCommandId
+    value: ''
+  - key: chainGraphTaskId
+    value: ''
+  - key: chainId
+    value: ''
+  - key: chainName
+    value: ''
+  - key: chainRootRevision
+    value: ''
+  - key: chainVersionCommandId
+    value: ''
+  - key: chainVersionRevision
+    value: ''
+  - key: chainViewportRevision
+    value: ''
+  - key: childRoleId
+    value: ''
+  - key: clientId
+    value: ''
+  - key: clientSecret
+    value: ''
+  - key: code
+    value: ''
+  - key: codeVerifier
+    value: ''
+  - key: commandId
+    value: ''
+  - key: consoleBlacklistId
+    value: ''
+  - key: consoleRuleId
+    value: ''
+  - key: createdAtFrom
+    value: ''
+  - key: createdAtTo
+    value: ''
+  - key: createdFrom
+    value: ''
+  - key: createdTo
+    value: ''
+  - key: csrfHeaderName
+    value: ''
+  - key: csrfToken
+    value: ''
+  - key: decision
+    value: ''
+  - key: deleteIdentityRevision
+    value: ''
+  - key: deleteIdentityUserId
+    value: ''
+  - key: demoActorId
+    value: ''
+  - key: demoCommandId
+    value: ''
+  - key: demoDispatchRevision
+    value: ''
+  - key: demoGenerationJobId
+    value: ''
+  - key: demoGenerationRevision
+    value: ''
+  - key: demoPayload
+    value: ''
+  - key: demoPreviewId
+    value: ''
+  - key: demoReservationExpiresAt
+    value: ''
+  - key: demoReservationJobId
+    value: ''
+  - key: demoScopeId
+    value: ''
+  - key: demoServiceSecret
+    value: ''
+  - key: demoUsageId
+    value: ''
+  - key: demoUsageRevision
+    value: ''
+  - key: demoUsageStatus
+    value: ''
+  - key: dependencyApiEndpointId
+    value: ''
+  - key: dependencyBusinessAction
+    value: ''
+  - key: deploymentId
+    value: ''
+  - key: description
+    value: ''
+  - key: detailReason
+    value: ''
+  - key: dictCode
+    value: ''
+  - key: dictName
+    value: ''
+  - key: dictTypeId
+    value: ''
+  - key: documentNumber
+    value: ''
+  - key: enabled
+    value: ''
+  - key: endTime
+    value: ''
+  - key: ended
+    value: ''
+  - key: enrollmentId
+    value: ''
+  - key: eventType
+    value: ''
+  - key: excludeId
+    value: ''
+  - key: executionControlCommandId
+    value: ''
+  - key: executionControlVersion
+    value: ''
+  - key: expectedCredentialGeneration
+    value: ''
+  - key: expectedCredentialId
+    value: ''
+  - key: expectedEnrollmentId
+    value: ''
+  - key: expectedEnrollmentRevision
+    value: ''
+  - key: expectedGeneration
+    value: ''
+  - key: expectedRevision
+    value: ''
+  - key: expectedVersionLock
+    value: ''
+  - key: expiresAt
+    value: ''
+  - key: externalNumber
+    value: ''
+  - key: externalSystem
+    value: ''
+  - key: externalType
+    value: ''
+  - key: fiscalPeriod
+    value: ''
+  - key: from
+    value: ''
+  - key: grantPermissionId
+    value: ''
+  - key: id
+    value: ''
+  - key: idempotentExecutionKey
+    value: ''
+  - key: idempotentToken
+    value: ''
+  - key: identifier
+    value: ''
+  - key: identityRevision
+    value: ''
+  - key: ids
+    value: ''
+  - key: initialPassword
+    value: ''
+  - key: inspectionToken
+    value: ''
+  - key: instanceId
+    value: ''
+  - key: key
+    value: ''
+  - key: keyword
+    value: ''
+  - key: label
+    value: ''
+  - key: ledgerBook
+    value: ''
+  - key: localOnlyEnrollmentUri
+    value: ''
+  - key: loginPageMessage
+    value: ''
+  - key: memberAssignmentId
+    value: ''
+  - key: memberUserId
+    value: ''
+  - key: membershipId
+    value: ''
+  - key: membershipInvitationExpiresAt
+    value: ''
+  - key: membershipInvitationId
+    value: ''
+  - key: membershipRevision
+    value: ''
+  - key: menuId
+    value: ''
+  - key: menuName
+    value: ''
+  - key: menuPermissionId
+    value: ''
+  - key: menuRequirementsRevision
+    value: ''
+  - key: menuTitle
+    value: ''
+  - key: menuUrl
+    value: ''
+  - key: menuUsageRevision
+    value: ''
+  - key: method
+    value: ''
+  - key: mode
+    value: ''
+  - key: modelKey
+    value: ''
+  - key: moduleCode
+    value: ''
+  - key: name
+    value: ''
+  - key: navigationCatalogRevision
+    value: ''
+  - key: navigationRevision
+    value: ''
+  - key: newPassword
+    value: ''
+  - key: newTenantCode
+    value: ''
+  - key: newTenantName
+    value: ''
+  - key: nodeId
+    value: ''
+  - key: number
+    value: ''
+  - key: numberingGrpcToken
+    value: ''
+  - key: oauthCodeChallenge
+    value: ''
+  - key: oauthConsentState
+    value: ''
+  - key: oauthState
+    value: ''
+  - key: objectType
+    value: ''
+  - key: oidcAccessToken
+    value: ''
+  - key: oidcIdToken
+    value: ''
+  - key: oidcLogoutRedirectUri
+    value: ''
+  - key: oidcLogoutState
+    value: ''
+  - key: oldPassword
+    value: ''
+  - key: operationAction
+    value: ''
+  - key: operationVerificationNonce
+    value: ''
+  - key: operationVerificationRevision
+    value: ''
+  - key: operationVerificationSecret
+    value: ''
+  - key: organizationCommandId
+    value: ''
+  - key: organizationRevision
+    value: ''
+  - key: parentId
+    value: ''
+  - key: parentMenuId
+    value: ''
+  - key: parentRoleId
+    value: ''
+  - key: pattern
+    value: ''
+  - key: permissionGrantRevision
+    value: ''
+  - key: permissionId
+    value: ''
+  - key: platformRoleId
+    value: ''
+  - key: platformTargetUserId
+    value: ''
+  - key: platformUserId
+    value: ''
+  - key: platformUserRevision
+    value: ''
+  - key: policyEpoch
+    value: ''
+  - key: policyReviewedDigest
+    value: ''
+  - key: principalId
+    value: ''
+  - key: principalType
+    value: ''
+  - key: processDefinitionId
+    value: ''
+  - key: processInstanceId
+    value: ''
+  - key: processKey
+    value: ''
+  - key: processModelLockVersion
+    value: ''
+  - key: profile
+    value: ''
+  - key: protocolToken
+    value: ''
+  - key: provisionUserCode
+    value: ''
+  - key: provisionUsername
+    value: ''
+  - key: publishAt
+    value: ''
+  - key: reason
+    value: ''
+  - key: redirectUri
+    value: ''
+  - key: referenceApiEndpointId
+    value: ''
+  - key: referenceSourceId
+    value: ''
+  - key: referenceTargetId
+    value: ''
+  - key: referenceTargetMenuId
+    value: ''
+  - key: relationType
+    value: ''
+  - key: requestId
+    value: ''
+  - key: requiredRoleId
+    value: ''
+  - key: requirementGroup
+    value: ''
+  - key: resetCredentialGeneration
+    value: ''
+  - key: resetCredentialId
+    value: ''
+  - key: resetCycle
+    value: ''
+  - key: resourcePermission
+    value: ''
+  - key: result
+    value: ''
+  - key: reversalBusinessId
+    value: ''
+  - key: reversalBusinessType
+    value: ''
+  - key: reviewedPolicyDocument
+    value: ''
+  - key: revokePermissionId
+    value: ''
+  - key: roleBusinessRevision
+    value: ''
+  - key: roleCode
+    value: ''
+  - key: roleConstraintCommandKey
+    value: ''
+  - key: roleGrantCommandId
+    value: ''
+  - key: roleId
+    value: ''
+  - key: roleIdA
+    value: ''
+  - key: roleIdB
+    value: ''
+  - key: roleName
+    value: ''
+  - key: ruleCode
+    value: ''
+  - key: runId
+    value: ''
+  - key: runNo
+    value: ''
+  - key: scene
+    value: ''
+  - key: schedulingCommandId
+    value: ''
+  - key: schedulingExpectedInstanceRevision
+    value: ''
+  - key: schedulingExpectedRunRevision
+    value: ''
+  - key: schedulingExpectedVersion
+    value: ''
+  - key: schedulingInstanceId
+    value: ''
+  - key: scope
+    value: ''
+  - key: scopeId
+    value: ''
+  - key: scopeType
+    value: ''
+  - key: sessionId
+    value: ''
+  - key: source
+    value: ''
+  - key: sourceId
+    value: ''
+  - key: sourceType
+    value: ''
+  - key: startTime
+    value: ''
+  - key: startTimeFrom
+    value: ''
+  - key: startTimeTo
+    value: ''
+  - key: state
+    value: ''
+  - key: status
+    value: ''
+  - key: success
+    value: ''
+  - key: targetId
+    value: ''
+  - key: targetScopeId
+    value: ''
+  - key: targetScopePassword
+    value: ''
+  - key: targetTenantId
+    value: ''
+  - key: targetType
+    value: ''
+  - key: targetUserId
+    value: ''
+  - key: taskCode
+    value: ''
+  - key: taskCommandId
+    value: ''
+  - key: taskExecutorId
+    value: ''
+  - key: taskId
+    value: ''
+  - key: taskName
+    value: ''
+  - key: taskRevision
+    value: ''
+  - key: taskTypeCode
+    value: ''
+  - key: taskTypeCommandId
+    value: ''
+  - key: taskTypeName
+    value: ''
+  - key: taskTypeRevision
+    value: ''
+  - key: templateRuleId
+    value: ''
+  - key: templateVersionId
+    value: ''
+  - key: tenantBaselineId
+    value: ''
+  - key: tenantBaselineSha256
+    value: ''
+  - key: tenantBaselineVersion
+    value: ''
+  - key: tenantCandidateRoleId
+    value: ''
+  - key: tenantId
+    value: ''
+  - key: tenantInitialAdminPassword
+    value: ''
+  - key: tenantProfileRevision
+    value: ''
+  - key: tenantProvisionConfirmationId
+    value: ''
+  - key: tenantProvisionDefinitionId
+    value: ''
+  - key: tenantRoleAssignmentId
+    value: ''
+  - key: ticketId
+    value: ''
+  - key: timezone
+    value: ''
+  - key: to
+    value: ''
+  - key: triggerCommandId
+    value: ''
+  - key: triggerExpectedPublishedBodyRevision
+    value: ''
+  - key: triggerExpectedRootRevision
+    value: ''
+  - key: triggerExpectedTaskRevision
+    value: ''
+  - key: triggerType
+    value: ''
+  - key: triggerVersionId
+    value: ''
+  - key: typeId
+    value: ''
+  - key: unitId
+    value: ''
+  - key: value
+    value: ''
+  - key: version
+    value: ''
+  - key: versionId
+    value: ''
+  - key: viewportCommandId
+    value: ''
+  - key: violationCode
+    value: ''
+  - key: violationType
+    value: ''
+  - key: worker
+    value: ''
+  - key: workflowCancelCommandId
+    value: ''
+  - key: workflowTaskCommandKey
+    value: ''
+  - key: workloadAction
+    value: ''
+  - key: workloadDefinitionSha256
+    value: ''
+  - key: workloadEndsAt
+    value: ''
+  - key: workloadExpectedHeadRevision
+    value: ''
+  - key: workloadExpectedRevision
+    value: ''
+  - key: workloadGeneration
+    value: ''
+  - key: workloadPrincipalId
+    value: ''
+  - key: workloadResourceType
+    value: ''
+  - key: workloadSourceId
+    value: ''
+  - key: workloadStartsAt
+    value: ''

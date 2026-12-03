@@ -1,0 +1,53 @@
+$kind: http-example
+id: 303f8d85-99d3-57b9-8511-e59bee1354fc
+request:
+  url: "{{baseUrl}}/platform/scheduling/tasks/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "86"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000116",
+        "expectedRevision": "4",
+        "definition": {
+          "code": "example_task",
+          "name": "演示任务",
+          "description": null,
+          "executor": "example-executor",
+          "owner": null,
+          "params": "{}",
+          "paramSchema": null,
+          "timeoutSec": 60,
+          "maxRetry": 0,
+          "retryPolicy": null,
+          "blockStrategy": "WAIT",
+          "routeStrategy": "FIRST",
+          "enabled": true,
+          "scheduleType": "NONE",
+          "autoScheduleEnabled": false,
+          "scheduleConfig": "",
+          "scheduleTimezone": "UTC",
+          "misfireStrategy": "DO_NOTHING",
+          "executionAuthorityUntil": null
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "86",
+        "revision": "5"
+      }
+order: 1000

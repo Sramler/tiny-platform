@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 251-tenant-foundation-api-carriers
+      author: codex
+      comment: 为已有租户补齐 197 平台基础控制面对应载体，不复制平台授权或覆盖已有限制
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              -- Only the explicit foundation catalog from migration 197 is eligible.
+              -- Require a single positive canonical requirement; never flatten AND/OR policies.
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT p.tenant_id, 'TENANT', CONCAT('tenant-foundation-', source.id),
+                     source.title, source.uri, source.method, p.permission_code, p.id,
+                     1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM api_endpoint source
+              JOIN permission original ON original.id = source.required_permission_id
+                AND original.tenant_id IS NULL AND original.enabled = 1
+              JOIN permission p ON p.permission_code = original.permission_code
+                AND p.tenant_id IS NOT NULL AND p.enabled = 1
+              WHERE source.tenant_id IS NULL AND source.resource_level = 'PLATFORM'
+                AND source.enabled = 1 AND source.name LIKE 'platform-foundation-%'
+                AND (source.uri = '/sys/roles' OR source.uri LIKE '/sys/roles/%'
+                  OR source.uri = '/sys/menus' OR source.uri LIKE '/sys/menus/%'
+                  OR source.uri = '/sys/resources' OR source.uri LIKE '/sys/resources/%')
+                AND (SELECT COUNT(*) FROM api_endpoint_permission_requirement r
+                     WHERE r.api_endpoint_id = source.id) = 1
+                AND EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r
+                     WHERE r.api_endpoint_id = source.id AND r.permission_id = original.id
+                       AND r.negated = 0)
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e
+                     WHERE e.tenant_id = p.tenant_id AND e.resource_level = 'TENANT'
+                       AND UPPER(TRIM(e.method)) = UPPER(TRIM(source.method))
+                       AND TRIM(TRAILING '/' FROM e.uri) = TRIM(TRAILING '/' FROM source.uri));
+
+              INSERT INTO api_endpoint_permission_requirement (tenant_id, api_endpoint_id,
+                requirement_group, sort_order, permission_id, negated,
+                created_at, created_by, updated_at, updated_by)
+              SELECT e.tenant_id, e.id, 0, 0, p.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint e JOIN permission p
+                ON p.id = e.required_permission_id AND p.tenant_id = e.tenant_id
+              WHERE e.resource_level = 'TENANT' AND e.name LIKE 'tenant-foundation-%'
+                AND e.enabled = 1 AND p.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r
+                  WHERE r.api_endpoint_id = e.id);

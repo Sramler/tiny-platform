@@ -1,0 +1,10 @@
+tiny-access-control/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.AccessControlOperationContracts
+tiny-dict/tiny-dict-api/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.DictionaryOperationContracts
+tiny-export/tiny-export-api/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.ExportOperationContracts
+tiny-idempotent/tiny-idempotent-api/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.IdempotentOperationContracts
+tiny-identity-access/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.IdentityAccessOperationContracts
+tiny-numbering/tiny-numbering-api/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.NumberingOperationContracts
+tiny-scheduling/tiny-scheduling-api/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.SchedulingOperationContracts
+tiny-tenant-management/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.TenantManagementOperationContracts
+tiny-workflow/tiny-workflow-api/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.WorkflowOperationContracts
+tiny-workforce/tiny-workforce-api/src/main/resources/META-INF/services/com.tiny.platform.accesscontrol.domain.pbac.OperationContractProvider	com.tiny.platform.authorization.contracts.WorkforceOperationContracts

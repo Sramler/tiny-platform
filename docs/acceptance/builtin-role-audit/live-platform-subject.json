@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-11-04T03:09:48.605Z",
+  "id": "1481",
+  "username": "platform_admin",
+  "scope": "PLATFORM",
+  "roleCodes": [
+    "ROLE_SUPER_ADMIN",
+    "SELF_ACCOUNT_1481_BASELINE",
+    "policy-standing-b15989b5-proposer"
+  ],
+  "permissionsVersion": "8ccf2a0d999682f61326160c94c63339c550f39f19dd180b8fada812264ad78d",
+  "permissionCount": 198
+}

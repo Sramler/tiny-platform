@@ -1,0 +1,20 @@
+$kind: http-example
+id: c41b96ca-9dd3-581e-b3e6-258d567d7873
+request:
+  url: "{{tinyWebBaseUrl}}/oauth2/authorize"
+  method: POST
+  body:
+    type: urlencoded
+    content:
+      client_id: "{{clientId}}"
+      state: "{{oauthConsentState}}"
+      scope: openid
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/callback?code=example-code&state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

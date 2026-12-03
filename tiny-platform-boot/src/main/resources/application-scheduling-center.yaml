@@ -1,0 +1,9 @@
+# Overlay after dev/prod: trusted scheduling center, does not claim business tasks.
+scheduling:
+  dispatcher:
+    enabled: true
+  worker:
+    enabled: false
+spring:
+  quartz:
+    auto-startup: true

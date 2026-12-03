@@ -1,0 +1,142 @@
+databaseChangeLog:
+  - changeSet:
+      id: 444-explicit-role-navigation-schema
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              CREATE TABLE role_navigation_revision (
+                role_id BIGINT NOT NULL PRIMARY KEY,
+                revision BIGINT NOT NULL DEFAULT 0,
+                CONSTRAINT fk_navigation_revision_role FOREIGN KEY(role_id) REFERENCES role(id) ON DELETE CASCADE
+              );
+              CREATE TABLE role_navigation_grant (
+                role_id BIGINT NOT NULL,
+                carrier_type VARCHAR(16) NOT NULL,
+                carrier_id BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                created_by BIGINT NULL,
+                PRIMARY KEY(role_id,carrier_type,carrier_id),
+                INDEX idx_navigation_carrier(carrier_type,carrier_id),
+                CONSTRAINT ck_navigation_carrier CHECK(carrier_type IN ('MENU','UI_ACTION')),
+                CONSTRAINT fk_navigation_grant_role FOREIGN KEY(role_id) REFERENCES role(id) ON DELETE RESTRICT
+              );
+              CREATE TABLE role_navigation_receipt (
+                command_id CHAR(36) NOT NULL PRIMARY KEY,
+                role_id BIGINT NOT NULL,
+                actor_id BIGINT NOT NULL,
+                scope_owner_id BIGINT NULL,
+                payload_hash CHAR(64) NOT NULL,
+                result_revision BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                INDEX idx_navigation_receipt_role(role_id,created_at)
+              );
+              ALTER TABLE ui_action ADD COLUMN parent_ui_action_id BIGINT NULL,
+                ADD CONSTRAINT fk_ui_action_parent FOREIGN KEY(parent_ui_action_id) REFERENCES ui_action(id) ON DELETE RESTRICT;
+              UPDATE ui_action child JOIN ui_action parent ON parent.tenant_id IS NULL AND parent.page_path='/platform/users' AND parent.action_key='list'
+                SET child.parent_ui_action_id=parent.id
+                WHERE child.tenant_id IS NULL AND child.page_path='/platform/users'
+                  AND child.action_key IN ('view','create','edit','roles-view','roles-edit','submit','approval-list','identity-view','identity-edit','identity-create');
+              UPDATE ui_action child JOIN ui_action parent ON parent.tenant_id IS NULL AND parent.page_path='/platform/users' AND parent.action_key='tenant-list'
+                SET child.parent_ui_action_id=parent.id
+                WHERE child.tenant_id IS NULL AND child.page_path='/platform/users' AND child.action_key IN ('tenant-view','tenant-directory-view');
+  - changeSet:
+      id: 444-explicit-role-navigation-existing-selection
+      author: tiny-platform
+      comment: One-time materialization of existing role carrier eligibility. Does not create business permissions, sources or policy ALLOWs. Subsequent changes require explicit selection.
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO role_navigation_grant(role_id,carrier_type,carrier_id,created_at,created_by)
+              WITH RECURSIVE role_closure(root_id,role_id,tenant_id,role_level,depth) AS (
+                SELECT id,id,tenant_id,role_level,0 FROM role WHERE enabled=1
+                UNION ALL
+                SELECT c.root_id,p.id,c.tenant_id,c.role_level,c.depth+1
+                FROM role_closure c JOIN role_hierarchy h ON h.child_role_id=c.role_id AND h.tenant_id <=> c.tenant_id
+                JOIN role p ON p.id=h.parent_role_id AND p.tenant_id <=> c.tenant_id AND p.role_level=c.role_level AND p.enabled=1
+                WHERE c.depth<32
+              ), permission_set AS (
+                SELECT DISTINCT c.root_id,rp.permission_id FROM role_closure c JOIN role_permission rp ON rp.role_id=c.role_id
+                JOIN permission p ON p.id=rp.permission_id AND p.enabled=1 AND p.tenant_id <=> c.tenant_id
+              ), requirements AS (
+                SELECT 'MENU' carrier_type,menu_id carrier_id,tenant_id,requirement_group,permission_id,negated FROM menu_permission_requirement
+                UNION ALL
+                SELECT 'UI_ACTION',ui_action_id,tenant_id,requirement_group,permission_id,negated FROM ui_action_permission_requirement
+              ), eligible AS (
+                SELECT r.id role_id,q.carrier_type,q.carrier_id
+                FROM role r JOIN requirements q ON q.tenant_id <=> r.tenant_id
+                LEFT JOIN permission_set p ON p.root_id=r.id AND p.permission_id=q.permission_id
+                WHERE r.enabled=1
+                GROUP BY r.id,q.carrier_type,q.carrier_id,q.requirement_group
+                HAVING SUM(CASE WHEN q.negated=0 AND p.permission_id IS NULL OR q.negated=1 AND p.permission_id IS NOT NULL THEN 1 ELSE 0 END)=0
+                  AND SUM(CASE WHEN q.negated=0 THEN 1 ELSE 0 END)>0
+              ), nodes AS (
+                SELECT 'MENU' carrier_type,id carrier_id,tenant_id,CONVERT(resource_level USING utf8mb4) COLLATE utf8mb4_unicode_ci resource_level,'MENU' parent_type,NULLIF(parent_id,0) parent_id,type FROM menu WHERE enabled=1
+                UNION ALL
+                SELECT 'UI_ACTION',id,tenant_id,CONVERT(resource_level USING utf8mb4) COLLATE utf8mb4_unicode_ci,IF(parent_ui_action_id IS NULL,'MENU','UI_ACTION'),COALESCE(parent_ui_action_id,parent_menu_id),2 FROM ui_action WHERE enabled=1 AND parent_menu_id IS NOT NULL
+              ), closure(role_id,carrier_type,carrier_id,parent_type,parent_id,depth) AS (
+                SELECT e.role_id,n.carrier_type,n.carrier_id,n.parent_type,n.parent_id,0
+                FROM eligible e JOIN role r ON r.id=e.role_id JOIN nodes n ON n.carrier_type=e.carrier_type AND n.carrier_id=e.carrier_id AND n.tenant_id <=> r.tenant_id AND n.resource_level=r.role_level
+                UNION ALL
+                SELECT c.role_id,n.carrier_type,n.carrier_id,n.parent_type,n.parent_id,c.depth+1
+                FROM closure c JOIN role r ON r.id=c.role_id JOIN nodes n ON n.carrier_type=c.parent_type AND n.carrier_id=c.parent_id AND n.tenant_id <=> r.tenant_id AND n.resource_level=r.role_level
+                WHERE c.depth<64 AND (n.type=0 OR EXISTS(SELECT 1 FROM eligible e WHERE e.role_id=c.role_id AND e.carrier_type=n.carrier_type AND e.carrier_id=n.carrier_id))
+              ), candidates AS (
+                SELECT DISTINCT role_id,carrier_type,carrier_id,parent_type,parent_id FROM closure
+              ), complete_chain(role_id,carrier_type,carrier_id,depth) AS (
+                SELECT role_id,carrier_type,carrier_id,0 FROM candidates WHERE parent_id IS NULL
+                UNION ALL
+                SELECT c.role_id,c.carrier_type,c.carrier_id,p.depth+1 FROM candidates c JOIN complete_chain p
+                  ON p.role_id=c.role_id AND p.carrier_type=c.parent_type AND p.carrier_id=c.parent_id WHERE p.depth<64
+              )
+              SELECT DISTINCT role_id,carrier_type,carrier_id,CURRENT_TIMESTAMP(6),NULL FROM complete_chain;
+              INSERT INTO role_navigation_revision(role_id,revision) SELECT DISTINCT role_id,1 FROM role_navigation_grant;
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+                SELECT 'MENU_CONFIG',tenant_id,role_level,tenant_id,UUID(),1,'explicit-role-navigation',NOW(),NOW() FROM role_navigation_grant g JOIN role r ON r.id=g.role_id GROUP BY tenant_id,role_level
+                ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='explicit-role-navigation',updated_at=NOW();
+  - changeSet:
+      id: 444-role-navigation-policy-receipt
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_navigation_policy_upgrade (
+                id BIGINT NOT NULL PRIMARY KEY,base_epoch BIGINT NOT NULL,result_epoch BIGINT NOT NULL,
+                base_digest CHAR(64) NOT NULL,result_digest CHAR(64) NOT NULL,changed_actions VARCHAR(512) NOT NULL,
+                created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+              );
+  - changeSet:
+      id: 444-role-navigation-policy
+      author: tiny-platform
+      validCheckSum: '9:58c0fbbed70fc859ba123ea298f58fb1'
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.RoleBasedPresentationPolicyMigration
+  - changeSet:
+      id: 444-role-navigation-policy-receipt-immutable
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_navigation_policy_upgrade_no_update BEFORE UPDATE ON pbac_navigation_policy_upgrade FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable navigation upgrade receipt';
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_navigation_policy_upgrade_no_delete BEFORE DELETE ON pbac_navigation_policy_upgrade FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Navigation upgrade receipt cannot be removed';
+  - changeSet:
+      id: 444-role-navigation-http-carriers
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,required_permission_id,enabled)
+                SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'role-navigation-read','读取角色展示授权','/sys/roles/{id}/navigation-grants','GET',p.id,1
+                FROM permission p WHERE p.permission_code='access:role:permissions:read' AND p.enabled=1;
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,required_permission_id,enabled)
+                SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'role-navigation-change','修改角色展示授权','/sys/roles/{id}/navigation-grants','PUT',p.id,1
+                FROM permission p WHERE p.permission_code='access:role:permissions:change' AND p.enabled=1;
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated)
+                SELECT tenant_id,id,0,0,required_permission_id,0 FROM api_endpoint WHERE uri='/sys/roles/{id}/navigation-grants';

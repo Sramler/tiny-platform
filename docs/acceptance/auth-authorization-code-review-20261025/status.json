@@ -1,0 +1,30 @@
+{
+  "status": "analysis_complete_not_implemented",
+  "scope": [
+    "authentication",
+    "authorization",
+    "frontend failure handling and drafts",
+    "backend source reads and module dependencies"
+  ],
+  "workers": 3,
+  "productionCodeChanged": false,
+  "permissionsOrAccountsChanged": false,
+  "existingTests": {
+    "files": 3,
+    "passed": 33
+  },
+  "isolatedBehaviorReproductions": {
+    "passed": 2,
+    "meaning": "Assertions observed undesired current behavior, not evidence of fixes",
+    "cases": [
+      "successful save followed by403 readback shown as save rejected",
+      "reload clears an unsaved selection before server response"
+    ],
+    "temporarySourceTestRemoved": true
+  },
+  "staticFindings": 9,
+  "performanceRootCauseMeasured": false,
+  "moduleBoundaryGate": "PASS",
+  "liveBrowserAcceptanceThisRound": false,
+  "nextImplementation": "Fix acknowledged save/readback and draft bugs before request/transaction dependency consolidation"
+}

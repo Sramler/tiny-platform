@@ -1,0 +1,39 @@
+$kind: http-example
+id: d809e98c-ea04-515b-9d4e-c6efa1aed617
+request:
+  url: "{{baseUrl}}/demo/export-usage/generate/:jobId"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: jobId
+      value: 00000000-0000-4000-8000-000000000049
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "jobId": "00000000-0000-4000-8000-000000000049",
+        "revision": "4",
+        "status": "PENDING",
+        "expectedRows": 2,
+        "stagedRows": 0,
+        "authorityUntil": "2026-12-02T12:05:00Z",
+        "dispatchState": "BLOCKED",
+        "dispatchRevision": "2",
+        "dispatchReason": null,
+        "dispatchNextAt": null,
+        "retryEligible": true,
+        "cleanupState": null,
+        "cleanupRevision": null,
+        "cleanupReason": null,
+        "cleanupNextAt": null,
+        "privateRowsRemaining": null
+      }
+order: 1000

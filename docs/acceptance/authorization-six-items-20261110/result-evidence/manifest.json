@@ -1,0 +1,268 @@
+{
+  "capturedAt": "2026-11-10T12:32:11.309133+00:00",
+  "evidenceScope": "Final successful selector only; excludes first failed run and earlier gates. XML archives omit JVM properties and console output.",
+  "backend": {
+    "tests": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "/private/tmp/six-items-command-result-tests-final.log",
+    "logSha256": "866434a5c32854fcb26c0bd84d4dffaf7565630656d31e07d11ddb50f6c9da44",
+    "reports": [
+      {
+        "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeDemoUsageHttpAuthorizationTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.NativeDemoUsageHttpAuthorizationTest.xml",
+        "originalSha256": "ae71db4c4df87a92c763767193ee006745f5e6ca616063c4c5f96436913d9ef2",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.NativeDemoUsageHttpAuthorizationTest.xml",
+        "archiveSha256": "f199eae6647f3d66493fc22d43f387100dd8130ec9eaa10d7679313c05cfbc82"
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageAuthorityVerificationTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-export/tiny-export-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoUsageAuthorityVerificationTest.xml",
+        "originalSha256": "34b47132ce7b63c25358474fc9d8abc1e023438d19f9737e9d293ac26f0ad395",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoUsageAuthorityVerificationTest.xml",
+        "archiveSha256": "071664096352bcc5f598a14c727a096d88a120f33938069c31660b546ac00ccf"
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoPreparedExpiryTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-export/tiny-export-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoPreparedExpiryTest.xml",
+        "originalSha256": "211c7b95346ef51b75ccc1ddf25c49f003aa715611ef93537037c1c3cb4b67c5",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoPreparedExpiryTest.xml",
+        "archiveSha256": "2373e3f939c885f9e02d53c7120e6b67d1dd3c2c9c0fbdb93082f778408e2ef4"
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultStoreTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-export/tiny-export-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultStoreTest.xml",
+        "originalSha256": "f14bafa4b15a949069b5e02430418b9a25bebf9da9f26ef51a3386cf29d3d0e0",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultStoreTest.xml",
+        "archiveSha256": "16067c182c169b6a83b9753da45c8a14acd027bfc3590aedfcdaa77c7c3c1392"
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-export/tiny-export-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest.xml",
+        "originalSha256": "6bfc463f940a17f1a59e0547b49c6d4f0ba2a9806f2fab249b1f1019f6c91aa2",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoCommandResultTest.xml",
+        "archiveSha256": "ae4a50581a336a64fcba9202592ae6ab28841018ed4f3970caf4d0737370dbe0"
+      },
+      {
+        "class": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-export/tiny-export-web/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest.xml",
+        "originalSha256": "40d294028ce07a8b5c165e4ff3e517937705e66216e9ef307658f2ffd7328163",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest.xml",
+        "archiveSha256": "8bff8ac74ac7a68ce19a766e553adb753f4847f208bd6d4bd8ecdc93cfeaae3c"
+      },
+      {
+        "class": "com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-platform-migration/target/surefire-reports/TEST-com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest.xml",
+        "originalSha256": "3ef5f03d105aaaaad1cdb64efe30d256cad34b9c2b792d111fcecc80ef9d3379",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.migration.NativeDemoCommandResultConfigurationMigrationTest.xml",
+        "archiveSha256": "4124c3bce8deb1fe6aabf86062eda1d26c53cb1797057954ba9fb8beed5ff01f"
+      },
+      {
+        "class": "com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "original": "/Users/bliu/code/tiny-platform/tiny-platform-migration/target/surefire-reports/TEST-com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest.xml",
+        "originalSha256": "76aa7ff61265dc680fef9d1bf4a5b241a2c4d82fe1e9aba5af1565f350c5f54e",
+        "archive": "docs/acceptance/authorization-six-items-20261110/result-evidence/TEST-com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest.xml",
+        "archiveSha256": "05bfd8a1b6d7cef52bf371a7581b9d3eba8a8e8b007fb58827bbbaa3365b7e0f"
+      }
+    ]
+  },
+  "frontend": {
+    "total": 163,
+    "passed": 163,
+    "failed": 0,
+    "pending": 0,
+    "startTime": 1794313454140,
+    "original": "/private/tmp/tiny-demo-result-ui-tests.json",
+    "originalSha256": "41d8a63a856f45f126af9edafe431be2bdc621f799a02e55e1758a8c7f6b0846",
+    "files": [
+      {
+        "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts",
+        "status": "passed",
+        "tests": 27,
+        "passed": 27
+      },
+      {
+        "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts",
+        "status": "passed",
+        "tests": 117,
+        "passed": 117
+      },
+      {
+        "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts",
+        "status": "passed",
+        "tests": 19,
+        "passed": 19
+      }
+    ]
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "command": "npm run type-check (vue-tsc --build)",
+    "log": "/private/tmp/tiny-demo-result-typecheck.log",
+    "sha256": "849f148c301defb30adb7cfd48b0c0fc9dccadb26d80dc1b316ae07fb9977540"
+  },
+  "sources": [
+    {
+      "path": "docs/acceptance/configured-action-authorization-20261109/test-execution-bindings.tsv",
+      "sha256": "d2f475d81926889fdaf39e7b67e6b849a097ece0a1f51983b4b0490dff8792e8"
+    },
+    {
+      "path": "docs/acceptance/configured-action-authorization-20261109/test-http-bindings.tsv",
+      "sha256": "0e1076af771dd4eec000a96dc5a7f155e8cc4374c024db3c67f4a70809fd790a"
+    },
+    {
+      "path": "tiny-access-control-web/src/test/java/com/tiny/platform/accesscontrol/adapter/web/pbac/NativeDemoUsageHttpAuthorizationTest.java",
+      "sha256": "988903b8dda5a55e87a69dfdf28d6e9c335f2257545e4faf8bf9233edf5308c2"
+    },
+    {
+      "path": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/authorization/contracts/ExportOperationContracts.java",
+      "sha256": "2403a8342d8edb8ee5c767563d6eb45e147ebaa557912b32100cdab02652c076"
+    },
+    {
+      "path": "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/infrastructure/export/core/NativeDemoUsageConfirmation.java",
+      "sha256": "22ab435e14708ba7fa7fa36b79a12f614bb1059ff89999299db9bacea1f9fd5e"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoConfirmation.java",
+      "sha256": "cb8ff24d76fe4c9bbea7f73610e9845c729a8fde067648f957edad73c3c71366"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoPreparedCommands.java",
+      "sha256": "d8104788fa82b1c827440afce3472713e134d6eeffc39070889da1e0f2054e51"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoUsageRows.java",
+      "sha256": "1691149d63d7e994138a7ca05bc8de0fc6a08e291946269925aa62060b88460b"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthority.java",
+      "sha256": "918f354f85f1112181493b98f725fdcd3669adc118a06321e607d28b33b34216"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoCommandResultStoreTest.java",
+      "sha256": "9b86a73cd036495561763854b3fe87e178159da2e765ed4ae59459d28efb0f61"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoCommandResultTest.java",
+      "sha256": "f7e2da5f8c32db9d10ef19c6e205321de27a346d9479095099d640d111ec9c0e"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoPreparedExpiryTest.java",
+      "sha256": "de55030c6130e6ef008bb9db7bf7f33be6c76d051d4827b273878a667bc46be8"
+    },
+    {
+      "path": "tiny-export/tiny-export-spring/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthorityVerificationTest.java",
+      "sha256": "c8bc500ad20d025d4e45495e166b61f69441873416d85ed239804795984b9423"
+    },
+    {
+      "path": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java",
+      "sha256": "a6b713b41a9111c5712c0591f3fe5ab06033ac4c303d65cbe5524263516f0295"
+    },
+    {
+      "path": "tiny-export/tiny-export-web/src/test/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageControllerTest.java",
+      "sha256": "b9f8176bba17363dfb87715c53b64f8f52159f51011aa8b311cc13c2dd8df197"
+    },
+    {
+      "path": "tiny-numbering/tiny-numbering-server/src/main/resources/db/changelog/db.changelog-master.yaml",
+      "sha256": "96bdedc53d11ff6df585efd1937e77bd79f3b47c0f90df8da2f217ca263c548a"
+    },
+    {
+      "path": "tiny-platform-boot/src/main/resources/db/changelog/513-scheduling-result-discard-configuration.yaml",
+      "sha256": "52ee9c121e63e9d24628d18a4c8f93f38e963abdb21797fbd2e8a0e88ad2de26"
+    },
+    {
+      "path": "tiny-platform-boot/src/main/resources/db/changelog/517-native-demo-command-result-configuration.yaml",
+      "sha256": "f6fc0cccb2076839ef95fbe55a0749be52d73a41e173332f7bfc21de30d1666b"
+    },
+    {
+      "path": "tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml",
+      "sha256": "a06e176ee7d0dbd69181ab90e7193d396973f1c2e70f891e8cd774d7f4b6391e"
+    },
+    {
+      "path": "tiny-platform-migration/src/main/java/com/tiny/platform/migration/NativeDemoCommandResultConfigurationMigration.java",
+      "sha256": "28d1244f9a43b62b68dfe9550281beb9d4f89f6a45c93159b6658c3a10479d9b"
+    },
+    {
+      "path": "tiny-platform-migration/src/main/java/com/tiny/platform/migration/SchedulingResultDiscardConfigurationMigration.java",
+      "sha256": "7fa7b40b087e4e548d6474c2d5ae10b4f26ab5bcd96ff596fb25319f4299787a"
+    },
+    {
+      "path": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/NativeDemoCommandResultConfigurationMigrationTest.java",
+      "sha256": "7424d6d7df057b4f5d02aa48c96a19548e9d37c2e9c7bb21a55cae3b5de87c04"
+    },
+    {
+      "path": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/SchedulingResultDiscardConfigurationMigrationTest.java",
+      "sha256": "41f04f2fcc2d68819c20966003df7298a6eeeb50c40821b8c06a848c5bdacd1f"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts",
+      "sha256": "1200f1ed9aa941b644788dda9c3517dba38da881a964ecd66fd3d8aa51380283"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.ts",
+      "sha256": "933759254d5c7fda3d9cf248d476a15b657c1e69b14dc1f38edbd60b56a54739"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts",
+      "sha256": "f23b3cdc1d1e832551ec1791dcccc5b1f46e2b2ec751eaf413bdfb22cea435ca"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue",
+      "sha256": "9a34abd15857d904e82c0082b41d3a49a5beeddc49ca475e3ee232979a2e7613"
+    },
+    {
+      "path": "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts",
+      "sha256": "c478a4088dad542bc7651d5b29ac6afb5a427e9509759a0c04ab4c64277bfea9"
+    },
+    {
+      "path": "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.ts",
+      "sha256": "50be40ad0ed04444178c349e91520306c4e141e2cdb16a4c2630178d7e957602"
+    }
+  ],
+  "notVerified": [
+    "Real SpringLiquibase/application startup for 517",
+    "Real authenticated result GET for current target and revoked source",
+    "Concurrent MySQL commit/result transaction behavior"
+  ]
+}

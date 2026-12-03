@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 418-pbac-first-policy-publication-intent
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_first_policy_intent (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                operator_identity VARCHAR(160) NOT NULL,
+                environment_name VARCHAR(80) NOT NULL,
+                database_name VARCHAR(64) NOT NULL,
+                namespace_name VARCHAR(80) NOT NULL,
+                deployment_uid VARCHAR(80) NOT NULL,
+                change_ticket_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                intent_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_fence_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                workload_source_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                catalog_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                schema_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                write_freeze_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                platform_constraints_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                candidate_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                approval_review_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                runtime_validation_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                status VARCHAR(16) NOT NULL,
+                published_epoch BIGINT NOT NULL,
+                audit_document LONGTEXT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                CONSTRAINT ck_first_policy_epoch CHECK (published_epoch=1),
+                CONSTRAINT ck_first_policy_status CHECK (status IN ('APPROVED','COMMITTED'))
+              );
+      rollback:
+        - sql:
+            sql: "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='First policy publication requires explicit governed recovery; automatic rollback is prohibited'"

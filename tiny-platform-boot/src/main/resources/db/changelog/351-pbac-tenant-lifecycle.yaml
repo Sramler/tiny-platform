@@ -1,0 +1,60 @@
+databaseChangeLog:
+  - changeSet:
+      id: 351-pbac-tenant-lifecycle
+      author: codex
+      comment: Independent lifecycle final commands; no inherited role grants.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:tenant:freeze','租户生命周期 freeze','platform','freeze','BUTTON','PBAC final lifecycle command',1,0,NULL,NOW(),NOW() WHERE NOT EXISTS(SELECT 1 FROM permission WHERE tenant_id IS NULL AND permission_code='platform:tenant:freeze');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/tenants/{id}/freeze' AND e.method='POST';
+              DELETE FROM api_endpoint WHERE uri='/sys/tenants/{id}/freeze' AND method='POST' AND tenant_id IS NOT NULL;
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','tenant-lifecycle-freeze','租户生命周期 freeze','/sys/tenants/{id}/freeze','POST',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:tenant:freeze' AND NOT EXISTS(SELECT 1 FROM api_endpoint WHERE tenant_id IS NULL AND uri='/sys/tenants/{id}/freeze' AND method='POST');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:freeze' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}/freeze' AND e.method='POST';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}/freeze' AND e.method='POST';
+              UPDATE ui_action_permission_requirement r JOIN permission oldp ON oldp.id=r.permission_id AND oldp.tenant_id IS NULL JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:freeze' SET r.permission_id=p.id,r.updated_at=NOW() WHERE r.tenant_id IS NULL AND oldp.permission_code='system:tenant:freeze';
+              UPDATE ui_action e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:freeze' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.permission='system:tenant:freeze';
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:tenant:unfreeze','租户生命周期 unfreeze','platform','unfreeze','BUTTON','PBAC final lifecycle command',1,0,NULL,NOW(),NOW() WHERE NOT EXISTS(SELECT 1 FROM permission WHERE tenant_id IS NULL AND permission_code='platform:tenant:unfreeze');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/tenants/{id}/unfreeze' AND e.method='POST';
+              DELETE FROM api_endpoint WHERE uri='/sys/tenants/{id}/unfreeze' AND method='POST' AND tenant_id IS NOT NULL;
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','tenant-lifecycle-unfreeze','租户生命周期 unfreeze','/sys/tenants/{id}/unfreeze','POST',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:tenant:unfreeze' AND NOT EXISTS(SELECT 1 FROM api_endpoint WHERE tenant_id IS NULL AND uri='/sys/tenants/{id}/unfreeze' AND method='POST');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:unfreeze' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}/unfreeze' AND e.method='POST';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}/unfreeze' AND e.method='POST';
+              UPDATE ui_action_permission_requirement r JOIN permission oldp ON oldp.id=r.permission_id AND oldp.tenant_id IS NULL JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:unfreeze' SET r.permission_id=p.id,r.updated_at=NOW() WHERE r.tenant_id IS NULL AND oldp.permission_code='system:tenant:unfreeze';
+              UPDATE ui_action e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:unfreeze' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.permission='system:tenant:unfreeze';
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:tenant:decommission','租户生命周期 decommission','platform','decommission','BUTTON','PBAC final lifecycle command',1,0,NULL,NOW(),NOW() WHERE NOT EXISTS(SELECT 1 FROM permission WHERE tenant_id IS NULL AND permission_code='platform:tenant:decommission');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/tenants/{id}/decommission' AND e.method='POST';
+              DELETE FROM api_endpoint WHERE uri='/sys/tenants/{id}/decommission' AND method='POST' AND tenant_id IS NOT NULL;
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','tenant-lifecycle-decommission','租户生命周期 decommission','/sys/tenants/{id}/decommission','POST',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:tenant:decommission' AND NOT EXISTS(SELECT 1 FROM api_endpoint WHERE tenant_id IS NULL AND uri='/sys/tenants/{id}/decommission' AND method='POST');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:decommission' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}/decommission' AND e.method='POST';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}/decommission' AND e.method='POST';
+              UPDATE ui_action_permission_requirement r JOIN permission oldp ON oldp.id=r.permission_id AND oldp.tenant_id IS NULL JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:decommission' SET r.permission_id=p.id,r.updated_at=NOW() WHERE r.tenant_id IS NULL AND oldp.permission_code='system:tenant:decommission';
+              UPDATE ui_action e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:decommission' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.permission='system:tenant:decommission';
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:tenant:delete','租户生命周期 delete','platform','delete','BUTTON','PBAC final lifecycle command',1,0,NULL,NOW(),NOW() WHERE NOT EXISTS(SELECT 1 FROM permission WHERE tenant_id IS NULL AND permission_code='platform:tenant:delete');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/tenants/{id}' AND e.method='DELETE';
+              DELETE FROM api_endpoint WHERE uri='/sys/tenants/{id}' AND method='DELETE' AND tenant_id IS NOT NULL;
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','tenant-lifecycle-delete','租户生命周期 delete','/sys/tenants/{id}','DELETE',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:tenant:delete' AND NOT EXISTS(SELECT 1 FROM api_endpoint WHERE tenant_id IS NULL AND uri='/sys/tenants/{id}' AND method='DELETE');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:delete' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}' AND e.method='DELETE';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/{id}' AND e.method='DELETE';
+              UPDATE ui_action_permission_requirement r JOIN permission oldp ON oldp.id=r.permission_id AND oldp.tenant_id IS NULL JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:delete' SET r.permission_id=p.id,r.updated_at=NOW() WHERE r.tenant_id IS NULL AND oldp.permission_code='system:tenant:delete';
+              UPDATE ui_action e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:delete' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.permission='system:tenant:delete';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/tenants/batch-delete' AND e.method='POST';
+              DELETE FROM api_endpoint WHERE uri='/sys/tenants/batch-delete' AND method='POST' AND tenant_id IS NOT NULL;
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','tenant-lifecycle-batch-delete','批量删除租户','/sys/tenants/batch-delete','POST',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:tenant:delete' AND NOT EXISTS(SELECT 1 FROM api_endpoint WHERE tenant_id IS NULL AND uri='/sys/tenants/batch-delete' AND method='POST');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:tenant:delete' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/batch-delete' AND e.method='POST';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri='/sys/tenants/batch-delete' AND e.method='POST';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching backup and PBAC artifact'

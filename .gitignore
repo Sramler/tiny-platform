@@ -21,6 +21,10 @@ logs/
 **/playwright-report/
 **/blob-report/
 /output/
+/.local/
+**/__pycache__/
+*.pyc
+/src/components.d.ts
 
 # Java 编译产物
 *.class
@@ -33,3 +37,4 @@ out/
 **/.vscode/
 **/package-lock.json
 **/.DS_Store
+/tiny-platform-boot/src/main/resources/keys/

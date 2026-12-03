@@ -1,0 +1,8 @@
+source=deployment, scope=PLATFORM, database=tiny_web, server=dc67ad14-9914-11f0-8286-9863279b9310
+technical SQL/lock smoke only; policy predicate TRUE; all transactions rollback; no fixture writes
+snapshot count=0, returned=0
+current connection lock footprint (no object IDs):
+EXPLAIN FORMAT=TRADITIONAL SELECT w.ID_,w.* FROM (SELECT t.ID_,t.NAME_,t.SOURCE_,t.TENANT_ID_,t.DEPLOY_TIME_,t.TENANT_ID_ AS tenant_id,t.ID_ AS deployment_id,t.NAME_ AS deployment_name,t.SOURCE_ AS deployment_source FROM ACT_RE_DEPLOYMENT t FORCE INDEX (PRIMARY) WHERE t.ID_ IN (:workflowPageIds) AND t.TENANT_ID_=:queryTenant ORDER BY t.ID_ ASC LIMIT 18446744073709551615 FOR SHARE) w WHERE TRUE ORDER BY w.ID_ ASC
+{id=1, select_type=PRIMARY, table=null, partitions=null, type=null, possible_keys=null, key=null, key_len=null, ref=null, rows=null, filtered=null, Extra=no matching row in const table}
+{id=2, select_type=DERIVED, table=null, partitions=null, type=null, possible_keys=null, key=null, key_len=null, ref=null, rows=null, filtered=null, Extra=no matching row in const table}
+EMPTY: current-row lock and mapper assertions NOT EXERCISED; syntax and plan only

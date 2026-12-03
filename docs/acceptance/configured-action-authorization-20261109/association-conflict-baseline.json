@@ -1,0 +1,933 @@
+{
+  "revision": "4",
+  "declared": true,
+  "endpoints": [
+    {
+      "id": "20592",
+      "kind": "API_ENDPOINT",
+      "name": "scheduling-execution-control-read",
+      "title": "查看实例控制状态",
+      "uri": "/scheduling/execution-log/{instanceId}/control",
+      "method": "GET",
+      "enabled": true,
+      "httpResource": {
+        "status": "REGISTERED",
+        "bindingId": "SchedulingRuntime",
+        "scope": "PLATFORM_OR_TENANT",
+        "tenantExecutionPoint": "tenant.scheduling.log.read",
+        "platformExecutionPoint": "platform.scheduling.log.read",
+        "resourceExpression": "{log}",
+        "credentialAdmission": "SCOPE_ONLY",
+        "attributesAvailable": true,
+        "variants": [
+          {
+            "bindingId": "SchedulingRuntime",
+            "method": "GET",
+            "template": "/scheduling/execution-log/{log}/control",
+            "scope": "PLATFORM_OR_TENANT",
+            "tenantExecutionPoint": "tenant.scheduling.log.read",
+            "platformExecutionPoint": "platform.scheduling.log.read",
+            "resourceExpression": "{log}",
+            "credentialAdmission": "SCOPE_ONLY",
+            "tenantOperation": {
+              "status": "REGISTERED",
+              "executionPoint": "tenant.scheduling.log.read",
+              "action": "scheduling:log:read",
+              "resourceType": "scheduling-runtime",
+              "attributes": [
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "recentTotp",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedAuthenticationState",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedCredentialRealm",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedOriginalVerificationEpochSecond",
+                  "type": "INTEGER"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedTotpRecency",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "attemptNo",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "chainId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "createdBy",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "id",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "nodeCode",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "nodeType",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "revision",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "runId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "status",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "taskId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "tenantId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "triggerType",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "versionId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "SUBJECT",
+                  "name": "id",
+                  "type": "TEXT"
+                }
+              ],
+              "coverage": "DIRECT_ENTRY_ONLY"
+            },
+            "platformOperation": {
+              "status": "REGISTERED",
+              "executionPoint": "platform.scheduling.log.read",
+              "action": "platform:scheduling:log:read",
+              "resourceType": "scheduling-runtime",
+              "attributes": [
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "recentTotp",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedAuthenticationState",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedCredentialRealm",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedOriginalVerificationEpochSecond",
+                  "type": "INTEGER"
+                },
+                {
+                  "namespace": "ENVIRONMENT",
+                  "name": "trustedTotpRecency",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "attemptNo",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "chainId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "createdBy",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "id",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "nodeCode",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "nodeType",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "revision",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "runId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "status",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "taskId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "tenantId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "triggerType",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "RESOURCE",
+                  "name": "versionId",
+                  "type": "TEXT"
+                },
+                {
+                  "namespace": "SUBJECT",
+                  "name": "id",
+                  "type": "TEXT"
+                }
+              ],
+              "coverage": "DIRECT_ENTRY_ONLY"
+            },
+            "executionCommands": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "20598",
+      "kind": "API_ENDPOINT",
+      "name": "scheduling-execution-control-write",
+      "title": "控制任务执行实例",
+      "uri": "/scheduling/execution-log/{instanceId}/control",
+      "method": "POST",
+      "enabled": true,
+      "httpResource": {
+        "status": "REGISTERED",
+        "bindingId": "SchedulingDispatch",
+        "scope": "PLATFORM_OR_TENANT",
+        "resourceExpression": "{log}",
+        "credentialAdmission": "SCOPE_ONLY",
+        "attributesAvailable": true,
+        "variants": [
+          {
+            "bindingId": "SchedulingDispatch",
+            "method": "POST",
+            "template": "/scheduling/execution-log/{log}/control",
+            "scope": "PLATFORM_OR_TENANT",
+            "resourceExpression": "{log}",
+            "credentialAdmission": "SCOPE_ONLY",
+            "executionCommands": [
+              {
+                "commandKey": "PAUSE",
+                "tenantOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "tenant.scheduling.execution.pause",
+                  "action": "scheduling:execution:pause",
+                  "resourceType": "scheduling-handler-control",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "attemptNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executionEpoch",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "handlerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "instanceId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "revision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "runId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "taskId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.execution.pause",
+                  "action": "platform:scheduling:execution:pause",
+                  "resourceType": "scheduling-handler-control",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "attemptNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executionEpoch",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "handlerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "instanceId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "revision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "runId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "taskId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              },
+              {
+                "commandKey": "RESUME",
+                "tenantOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "tenant.scheduling.execution.resume",
+                  "action": "scheduling:execution:resume",
+                  "resourceType": "scheduling-handler-control",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "attemptNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executionEpoch",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "handlerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "instanceId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "revision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "runId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "taskId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.execution.resume",
+                  "action": "platform:scheduling:execution:resume",
+                  "resourceType": "scheduling-handler-control",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "attemptNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executionEpoch",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "handlerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "instanceId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "revision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "runId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "taskId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              },
+              {
+                "commandKey": "TERMINATE",
+                "tenantOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "tenant.scheduling.execution.terminate",
+                  "action": "scheduling:execution:terminate",
+                  "resourceType": "scheduling-handler-control",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "attemptNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executionEpoch",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "handlerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "instanceId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "revision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "runId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "taskId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.execution.terminate",
+                  "action": "platform:scheduling:execution:terminate",
+                  "resourceType": "scheduling-handler-control",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "attemptNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executionEpoch",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "handlerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "instanceId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "revision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "runId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "taskId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "optionalGestureEndpointIds": [],
+  "scope": "PLATFORM",
+  "links": [
+    {
+      "apiEndpointId": "20592",
+      "purpose": "AUXILIARY_READ",
+      "authorizationRelation": "INDEPENDENT_ACTION",
+      "businessAction": "platform:scheduling:log:read",
+      "dependencyUsage": "REQUIRED",
+      "managed": false,
+      "validationStatus": "VALID",
+      "actualAction": "platform:scheduling:log:read"
+    },
+    {
+      "apiEndpointId": "20598",
+      "purpose": "EXECUTE",
+      "authorizationRelation": "CURRENT_ACTION",
+      "businessAction": "platform:scheduling:execution:resume",
+      "dependencyUsage": "REQUIRED",
+      "managed": false,
+      "validationStatus": "VALID",
+      "actualAction": "platform:scheduling:execution:resume",
+      "executionPoint": "platform.scheduling.execution.resume"
+    }
+  ]
+}

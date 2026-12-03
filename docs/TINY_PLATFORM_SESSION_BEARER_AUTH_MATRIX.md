@@ -1,5 +1,9 @@
 # Tiny Platform Session / Bearer 认证来源与冲突处理矩阵
 
+> 文档治理状态：专题契约 / 存量接入基线；适用分支：`sb4`；校准日期：2026-09-20。
+> 本文只维护其专题职责；PBAC 决策、元数据、动态失效和一致性契约引用目标设计，不在此另建裁决规则。存量接入不等于 PBAC 已验收。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 > 状态：运行态认证来源专题文档  
 > 目的：统一回答“当前请求到底信 Session 还是 Bearer”“`activeTenantId / activeScopeType / activeScopeId` 从哪里取”“二者同时存在时如何裁决”。  
 > 适用范围：`/login`、`/csrf`、业务控制面接口、`/oauth2/**`、OIDC 浏览器回调、静默续期、`TenantContextFilter` 所覆盖的请求主链。  
@@ -212,7 +216,7 @@
 | M5 Bearer + Session 并存但冲突（fail-closed） | `TenantContextFilterTest.shouldReject401WhenBearerAndSessionActiveScopeConflict`、`shouldClearSessionSecurityContextOnBearerInvalidActiveScope`（unit/integration） | 后端单测 + 集成测试 job（PR/main） |
 
 补充：
-- real-link 用例 `e2e/real/active-scope-session.spec.ts` 必须从 **租户态 HttpOnly Session** 进入（`e2e/.auth/scheduling-user.json`），否则会因平台态缺失 `activeTenantId` 导致“用例前提不成立”的伪失败；该用例不得提取 access token 或发送 Bearer。
+- real-link 用例 `e2e/real/active-scope-session.spec.ts` 必须从 **租户态 HttpOnly Session** 进入（默认使用 `e2e/.auth/scheduling-user.json`，本地可复用真实登录所得的既有租户会话），否则会因平台态缺失 `activeTenantId` 导致“用例前提不成立”的伪失败；该用例不得提取 access token 或发送 Bearer。
 
 ---
 
@@ -242,41 +246,78 @@
 | --- | --- |
 | **契约类型** | **变更** 服务端 Session 中冻结的 `AUTH_ACTIVE_SCOPE_*`，并刷新 `UserDetails`；**不修改** JWT 本身。 |
 | **session-first（持久化）** | **权威落点始终是 HttpSession**（`SESSION_ACTIVE_SCOPE_TYPE_KEY` / `SESSION_ACTIVE_SCOPE_ID_KEY`）。无论请求是否带 Bearer，**写入目标**都是 Session；**不是**“只写 JWT”。 |
-| **M4 含义** | 在过滤器已通过 M4 的前提下，**允许**带 Bearer/JWT 完成同一次写；控制器校验 `userId` 与 `sub` 解析用户一致（见 `bearer_subject_user_mismatch`）。 |
-| **写后 refresh 契约** | 若请求为 **Bearer 或 JWT 主体**，成功响应 **`tokenRefreshRequired: true`**，并带 **`newActiveScopeType` / `newActiveScopeId`**（及 `tokenRefreshReason`）。含义：**Access Token 不会随本接口自动改写**；若 JWT **显式携带**过时的 `activeScopeType`/`activeScopeId`，**下一请求**可能落入 **M5**（通常 **401** `invalid_active_scope`），直至 **refresh / 重新签发** 与 Session 再次对齐。若 JWT **未显式带** `activeScopeType`，成对 scope 可能仍由 Session 推导（§5.2），行为见矩阵。 |
-| **纯 Session 主体写** | 无 Bearer、主体为 `SecurityUser` 时，成功响应 **`tokenRefreshRequired: false`**（无“必须刷新 token”的机器信号）。 |
+| **M4 含义** | 在过滤器已通过 M4 的前提下，**允许**带 Bearer/JWT 完成同一次写；控制器比对已验证的账号 ID、原凭据的主体和目标作用域重新读取的账号 ID。 |
+| **Bearer 或 JWT 主体写** | `bearerAuthorizationRequired: true`，并带 `newActiveScopeType` 与 `newActiveScopeId`。Session 写入不改写 Access Token。后续请求若仍携带显式不一致的 scope，按 M5 拒绝。客户端通过独立 OAuth2/OIDC 链路取得适用凭据。 |
+| **纯 Session 主体写** | `bearerAuthorizationRequired: false`，由原会话流程承接后续请求。 |
 
-### 8.3 Cursor / Codex / 实现者的默认口径
+原会话有效时，目标租户不存在、停用、成员资格无效或缺少目标作用域资料均返回 `403 TARGET_SCOPE_UNAVAILABLE`。弹窗保留原作用域，管理员可以直接选择其他目标。目标凭据需要重新验证时返回 `409 TARGET_REAUTHENTICATION_REQUIRED`。密码验证失败返回 `403 TARGET_VERIFICATION_FAILED`，换目标或关闭弹窗会清除挑战和已输入的密码。原会话过期或凭据被撤销仍进入 401 处理。提交后响应丢失时，客户端重新读取服务端会话再进入业务区。
+
+2026-11-23 在 dev 浏览器复验了从默认租户切换到无成员资格的租户 5。目标返回 403，原身份和菜单仍返回 200，未发起 OAuth 请求。[验收记录](acceptance/identity-controls-20261123/README.md)
+
+### 8.3 实现者的默认口径
 
 1. **`/sys/users/current`**：按 **只读 + M4 读契约**（§8.1）理解；不要要求“写后 refresh”。
-2. **`/sys/users/current/active-scope`**：默认理解为 **会话 active scope 变更写接口**；持久化 **session-first**（§8.2）；在 **M4** 下 **额外**支持 Bearer 写，且 **必须**消费 **`tokenRefreshRequired`** 规划后续 token 更新。
+2. **`/sys/users/current/active-scope`**：默认理解为 **会话 active scope 变更写接口**；持久化 **session-first**（§8.2）；M4 写响应通过 `bearerAuthorizationRequired` 指示后续 Bearer 授权要求。
 3. **禁止**：从“§4 表格里 M4 放行”直接推出“所有 `/sys/users/**` 都可无差别带 Bearer”——须先区分 **读 / 写** 与本节。
 
 ### 8.4 Vue Web 与 API 客户端的最终边界
 
-- **Vue Web**：固定使用 HttpOnly Session + CSRF；`switchActiveScope` 成功后重读 `/sys/users/current`，不读取 `tokenRefreshRequired`，因为浏览器不存在待刷新的 access token。
+- **Vue Web**：固定使用 HttpOnly Session + CSRF；`switchActiveScope` 成功后重读 `/sys/users/current`，后续仍使用 HttpOnly Session。
 - **Vue Web 禁止项**：认证模式开关、OIDC browser SDK、OAuth callback、silent renew、access/refresh token 存储或解析、`Authorization` 注入。
-- **API 客户端**：CLI、移动端、第三方与服务间 Bearer 仍须消费后端 `tokenRefreshRequired=true` 并通过各自 OAuth2/OIDC 客户端刷新或重新签发 token；不得把该逻辑放回 Vue 包。
-- 实现参考：`tiny-oauth-server/src/main/webapp` 中 `auth/auth.ts`、`api/user.ts`、`layouts/HeaderBar.vue`。
+- **API 客户端**：CLI、移动端、第三方与服务间 Bearer 读取 `bearerAuthorizationRequired`，通过各自 OAuth2/OIDC 客户端处理后续授权；不得把该逻辑放回 Vue 包。
+- 实现参考：`tiny-platform-ui` 中 `auth/auth.ts`、`api/user.ts`、`layouts/HeaderBar.vue`。
 - **自动化证据**：Web 边界门禁、`auth/auth.test.ts`、`layouts/HeaderBar.test.ts`、后端 Session/Bearer 矩阵测试。
-- **Isolated real-link 抽样**：`e2e/real/active-scope-session.spec.ts`（Playwright **chromium** + globalSetup 生成的 `scheduling-user` HttpOnly Session storageState）：断言 `POST /sys/users/current/active-scope` 响应 `tokenRefreshRequired: false`，不请求 `/oauth2/**`，写后 `/sys/users/current` 的用户名与 active scope 仍由同一 Session 正确承接；浏览器不读取、保存或发送 access/refresh token。
+- **现行本地 real-link 复验（2026-11-19）**：`active-scope-session.spec.ts` 使用 Chrome 和真实租户 HttpOnly Session。提交显式 `scopeType: TENANT` 与当前租户 ID，返回 HTTP 200、`bearerAuthorizationRequired: false` 和目标作用域。随后仅凭 Session Cookie 重新读取 `/sys/users/current`，主体及租户作用域一致。发起切换至读回期间未请求 OAuth2/OIDC 端点。该用例覆盖同租户重新设定作用域，证据见[本地浏览器复验](acceptance/self-functions-review-20261102/README.md#2026-11-19-纯-session-作用域切换复验)。
+- **请求头负向回归**：同日使用本机 Chrome 重新登录后复跑，浏览器上下文监测覆盖写入至独立回读，两个身份端点均无 `Authorization` 请求头，OAuth2/OIDC 请求为 0。见[复跑记录](acceptance/self-functions-review-20261102/README.md#同日复跑请求头与-oauth2-负向断言)。
+- **历史跨租户拒绝复验（修复前）**：纯 Session 从 `default`（1）请求切换到无有效成员资格的现有租户 `gray-mid-tenant`（5），实际返回 `401 / token_revoked`。随后同一 Cookie 回读身份、权限版本、权限列表及菜单均与原租户快照一致，OAuth2/OIDC 请求为 0。当时 `tiny_web` 无同时拥有两个 ACTIVE 租户成员资格的主体，跨租户成功和切回尚无真实结果。见[跨租户验收记录](acceptance/self-functions-review-20261102/README.md#跨租户作用域验收)。
+- **跨租户正向验收前置**：正式命令 `POST /sys/tenant-memberships/join` 可为已有普通账号建立当前租户的成员资格和作用域资料。迁移 534/535 已在本机生效，调用需要独立的 `identity:membership:join` 及对象鉴权。本机目前没有该动作角色绑定，且第二租户缺少符合 dev 验收范围的治理会话。现有租户缺少平台独立审批签发受限治理身份的入口。跨租户成功与切回仍无真实结果。见[治理会话预检](acceptance/self-functions-review-20261102/README.md#第二租户专用治理会话预检)。 [迁移 536](acceptance/self-functions-review-20261102/README.md#委派回执结构迁移)已在本机执行，回执表为空，平台审批签发和精确撤销写入仍待接入。
+- **成员管理双入口复跑**：迁移 537–541 已在本机运行。专用账号在同一 Chrome Session 实测租户 1 → 3 → 1，身份、菜单及权限均从服务端重新读取。租户 1 的工作台与专用角色读取权在租户 3 消失，切回后恢复。目标租户成员移出后，旧 Session 读取本人和菜单均返回 401，重新登录来源租户成功。切换及移出期间 OAuth2/OIDC 请求数为 0。[双入口实际验收](acceptance/self-functions-review-20261102/README.md#双入口验收续跑基线)
+- **邀请接受与切换**：无业务菜单的租户会话可通过启动页接受本人的邀请。Chrome 实测返回 201，切入新租户返回 200 且 `bearerAuthorizationRequired=false`。其他账号接受及本人重复使用均返回 403。[邀请与清理记录](acceptance/self-functions-review-20261102/README.md#双入口验收续跑基线)
+- **历史 isolated real-link 抽样**：`e2e/real/active-scope-session.spec.ts`（Playwright **chromium** + globalSetup 生成的 `scheduling-user` HttpOnly Session storageState）：`POST /sys/users/current/active-scope` 曾断言旧响应字段 `tokenRefreshRequired: false`，不请求 `/oauth2/**`，写后 `/sys/users/current` 的用户名与 active scope 仍由同一 Session 正确承接；浏览器不读取、保存或发送 access/refresh token。
 
 ### 8.5 字段与错误码（摘要）
 
 **`GET /sys/users/current`**
 
-- 始终返回 `permissionsVersion`（可为 `null`）。
+| 业务含义 | 当前用户和令牌诊断的 JSON 字段 | 新签发的用户访问令牌 |
+| --- | --- | --- |
+| 指定作用域的业务权限，例如 `system:user:list` | `authorities` | `authorities` |
+| 本次登录实际使用的认证方式 | `authenticationMethods`，例如 `["password", "totp"]` | `amr`，例如 `["otp", "pwd"]` |
+| 当前作用域的角色编码，例如 `["ROLE_TENANT_ADMIN"]` | `roles` | `roles` |
+| 业务权限快照版本 | `permissionsVersion`（当前用户响应可为 `null`） | `permissionsVersion` |
+
+用户访问令牌采用 RFC 9068 的可选 `roles` 声明。本项目在已支持角色信息的身份接口中也使用该名称，返回角色编码的字符串数组。Session 从当前作用域的用户主体读取角色；Bearer 及令牌诊断从已验签令牌读取角色。没有角色时返回 `[]`。角色编码保留原值，Camunda 在工作流边界沿用既有的组名映射。[RFC 9068 §2.2.3.1](https://www.rfc-editor.org/rfc/rfc9068.html#section-2.2.3.1)
+
+先部署兼容读取器，再切换签发端和接口。新签发的用户访问令牌及新版接口只写 `roles`。旧令牌及旧版身份接口仍可在缺少 `roles` 时读取原 `roleCodes` 数组。如果 `roles` 已存在但为空或格式无效，角色结果为空。业务权限、认证因子和 OAuth scope 均不能补出角色。服务端既有 Session 的内部序列化字段继续使用其持久化格式。
+
+当前用户接口返回当前作用域的展示快照。令牌诊断接口返回被检查令牌签发时的快照。业务操作仍由后端结合目标对象和当前策略裁决。
+
+账号即使已绑定动态验证码，仅使用密码登录时，当前用户接口仍返回 `authenticationMethods: ["password"]`，新签发的 JWT 返回 `amr: ["pwd"]`。验证 TOTP 对应 `otp`。只有原始验证证据能确定具体方式时才加入 `amr`，无法映射出任何值时省略该可选字段。资源服务按原始凭据证明执行认证检查，因此已签发令牌中的旧拼写不影响判定。OAuth `scope` 表达客户端获准的访问范围。[RFC 8176 §2](https://www.rfc-editor.org/rfc/rfc8176.html#section-2)
+
+OIDC ID Token 向客户端证明本次登录，使用发行方的固定 `sub`，保留框架生成的 `iss`、`aud` 及适用的 `nonce`、`sid` 等声明，并从原验证记录生成 `auth_time` 和可选的 `amr`。资源服务所用的 `authorities`、`roles`、活动作用域、权限版本及 `verified_factors` 放在用户访问令牌中。外部客户端若原先从 ID Token 读取项目扩展字段，需要切换到受支持的身份或资源接口。既有签名令牌在其剩余有效期内按既有格式处理。[OpenID Connect Core §2](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)
+
+OIDC 刷新沿用原登录的 `auth_time`。签名 JWT 对外使用 Unix 时间戳（秒）；Spring 生成刷新后的 ID Token 时使用日期对象。读取旧授权记录时，仅在刷新所用的内存对象中转换历史值，保留原签名及持久化元数据。格式错误或晚于原签发时间的值会导致刷新被拒。
+
+HTTP 审计的 `userId` 记录平台稳定用户 ID。已认证的 Session 从主体或 MFA 详情取值，用户 Bearer 从已签名的 `userId` 取值。请求缺少可确认的平台用户 ID 时，该字段留空，请求结果仍记入审计。
+
+受保护资源在 MVC 内判定已认证 Bearer 凭据失效时，返回 401 和 `WWW-Authenticate: Bearer error="invalid_token"`。已确认授权不足时，403 挑战可带 `insufficient_scope`；对象权限没有对应的 OAuth scope 时省略 `scope` 参数。浏览器 Session 继续使用原有错误处理。[RFC 6750 §3](https://www.rfc-editor.org/rfc/rfc6750.html#section-3)
+
+**OIDC 账号关联。** 新版本以发行方和内部账号 ID 查询持久绑定。已签发的公开 `sub` 优先从历史签发回执恢复，新账号首次签发时取得固定 UUID。现存账号缺少历史证据时需要补录。客户端以 `(iss, sub)` 关联账号，并核对 UserInfo 和同次授权 ID Token 的 `sub` 完全一致。正式改名后使用新凭据登录，原绑定继续有效。[OpenID Connect Core §5.7](https://openid.net/specs/openid-connect-core-1_0.html#ClaimStabilityAndUniqueness) · [614 迁移及现场覆盖](acceptance/stable-subject-account-idempotency-20261203/README.md)
+
+**幂等操作人。** 新版本对已认证用户的 HTTP 操作按活动作用域、内部账号 ID、HTTP 方法、路径和请求键去重。Session 与用户 Bearer 共用这份占用。仍有效的旧键可以拦截重试，保留原到期时间。切换前排空旧写入并核对旧键归属。[升级和回退步骤](TINY_PLATFORM_IDEMPOTENCY_KEY_CUTOVER.md) · [交叉重试验收](acceptance/stable-subject-account-idempotency-20261203/README.md)
+
+新版接口和用户访问令牌只写一份业务权限。兼容已签发的旧令牌时，若存在 `permissions`，只使用其中的规范业务动作，即使为空也不从旧 `authorities` 补回。滚动发布先升级 Web 客户端及 Bearer 消费端，再升级身份接口和签发端。旧版 Web 收到新接口时可能隐藏功能按钮，应刷新到新版。
 
 **`POST /sys/users/current/active-scope` 成功时**
 
-- `tokenRefreshRequired`、`newActiveScopeType`、`newActiveScopeId`、`tokenRefreshReason`（Bearer/JWT 写时）。
+- `bearerAuthorizationRequired`、`newActiveScopeType` 和 `newActiveScopeId`。现行 Maven 控制器用例分别断言纯 Session 为 false、Bearer 为 true，且响应无旧字段 `tokenRefreshRequired`。历史 Playwright 结果保留旧字段证据；现行用例按新字段复验。
 
 **相关错误**
 
 - `token_revoked`：用户 token/session 安全状态已过期；前端不得 silent retry，必须清理运行态并重新登录。
 - `stale_permissions`：权限快照漂移；Vue Web 重读 Session principal，仍失败则回登录；只有独立 Bearer 客户端可按 OAuth2/OIDC 协议刷新或重新签发 token。
 - `bearer_subject_user_mismatch`：主体 `userId` 与绑定用户不一致。  
-- 历史码 `active_scope_switch_requires_session_principal`：**保留兼容**；当前主线以 §8.2 **M4 写 + refresh 信号**为准。
+- 历史码 `active_scope_switch_requires_session_principal`：**保留兼容**；当前主线以 §8.2 **M4 写及后续 Bearer 授权信号**为准。
 
 ---
 

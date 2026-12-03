@@ -1,0 +1,9 @@
+{
+  "tiny-platform-boot/src/main/resources/db/changelog/460-resource-api-carrier-closure.yaml": "eab8b76340ac6245401194c3c6e2a685ab850c0fbb8570f05d1d5cbf3bde58cf",
+  "tiny-platform-boot/src/main/resources/db/changelog/461-native-demo-api-carrier-closure.json": "cf27ba9366aab78efec72029907aaa00da7b1b58a63aba02a5a66decfa62fdc3",
+  "tiny-platform-boot/src/main/resources/db/changelog/462-resource-presentation-lineage-repair.yaml": "051730726c71e0b21e0eee9552e47525be1c21e60de124b4a8c3ad49debdddb4",
+  "tiny-platform-boot/src/main/resources/db/changelog/463-resource-api-dependency-closure.json": "843017e1c207abd6fe0c95cea09b5892c65f6b5e6606e661f590f2dd3a596fa7",
+  "tiny-platform-boot/src/main/resources/db/changelog/464-platform-run-control-carriers.json": "b127cfe14cab291fce408c3817b3c2846623590eda73eea2011a7ccd9b09d1c2",
+  "tiny-platform-boot/src/main/resources/db/changelog/465-resource-presentation-catalogue.json": "79e81a41b18da0ffb1c3919373244c01428d9a8c591b9293f00fdccbcc6ea16c",
+  "tiny-platform-boot/src/main/resources/db/changelog/466-parent-direct-api-dependencies.json": "edbe521709409310e6e0371ece8f73585c800ceb2342230e39508e4a900b29a2"
+}

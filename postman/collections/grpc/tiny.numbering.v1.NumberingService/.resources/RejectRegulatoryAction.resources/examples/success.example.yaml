@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "6aa5e6f2-e039-54b0-9f3d-9baadb7cdb32",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"governanceRequestId\": \"12\",\n  \"reason\": \"保留已入账记录\",\n  \"requestId\": \"demo-reject\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "c57f2870-0c58-51e6-b629-0470e5c5f126",
+        "type": "incoming",
+        "content": "{\n  \"id\": \"12\",\n  \"ledgerEntryId\": \"7\",\n  \"actionType\": \"VOID\",\n  \"status\": \"REJECTED\",\n  \"reason\": \"演示作废申请\",\n  \"requestedBy\": \"requester-demo\",\n  \"requestedAt\": \"2026-12-02T05:00:00Z\",\n  \"approvedBy\": \"reviewer-demo\",\n  \"decidedAt\": \"2026-12-02T05:01:00Z\"\n}"
+      }
+    ]
+  }
+}

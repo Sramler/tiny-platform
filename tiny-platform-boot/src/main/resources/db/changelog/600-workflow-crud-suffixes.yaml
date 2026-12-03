@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 600-workflow-crud-suffixes
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.WorkflowCrudSuffixMigration

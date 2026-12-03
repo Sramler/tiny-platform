@@ -1,0 +1,62 @@
+databaseChangeLog:
+  - changeSet:
+      id: 388-pbac-workflow-business-delegation
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE workflow_business_request
+                ADD COLUMN submitted_subject_id BIGINT NULL,
+                ADD COLUMN submitted_input_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                ADD COLUMN submitted_input_keys TEXT NULL,
+                ADD COLUMN submission_delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                ADD COLUMN approval_delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                ADD COLUMN approval_bindings TEXT NULL;
+              ALTER TABLE workflow_business_request
+                ADD CONSTRAINT chk_workflow_business_delegation_binding CHECK (
+                  (submitted_subject_id IS NULL AND submitted_input_hash IS NULL AND submitted_input_keys IS NULL AND submission_delegation_id IS NULL)
+                  OR (submitted_subject_id > 0 AND submitted_input_hash REGEXP '^[a-f0-9]{64}$' AND submitted_input_keys IS NOT NULL));
+  - changeSet:
+      id: 388-pbac-workflow-governance-publication-head
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE workflow_governance_asset_head (
+                asset_type VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                asset_key VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                asset_id BIGINT NOT NULL,
+                revision BIGINT NOT NULL,
+                PRIMARY KEY (asset_type,asset_key),
+                CONSTRAINT fk_workflow_asset_head FOREIGN KEY (asset_id) REFERENCES workflow_governance_asset(id),
+                CONSTRAINT chk_workflow_asset_head_revision CHECK (revision > 0),
+                CONSTRAINT chk_workflow_asset_head_type CHECK (asset_type IN ('CONNECTOR','TEMPLATE','CONFIG'))
+              );
+  - changeSet:
+      id: 388-pbac-workflow-published-asset-immutable
+      author: codex
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workflow_asset_immutable_update BEFORE UPDATE ON workflow_governance_asset
+              FOR EACH ROW
+              BEGIN
+                IF OLD.status = 'PUBLISHED' AND (
+                  NOT (NEW.scope_type <=> OLD.scope_type) OR NOT (NEW.tenant_id <=> OLD.tenant_id)
+                  OR NOT (NEW.asset_type <=> OLD.asset_type) OR NOT (NEW.asset_key <=> OLD.asset_key)
+                  OR NOT (NEW.asset_name <=> OLD.asset_name) OR NOT (NEW.version <=> OLD.version)
+                  OR NOT (NEW.payload_json <=> OLD.payload_json) OR NOT (NEW.status <=> OLD.status)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Published workflow asset is immutable';
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_workflow_asset_immutable_delete BEFORE DELETE ON workflow_governance_asset
+              FOR EACH ROW
+              BEGIN
+                IF OLD.status = 'PUBLISHED' THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Published workflow asset cannot be deleted';
+                END IF;
+              END

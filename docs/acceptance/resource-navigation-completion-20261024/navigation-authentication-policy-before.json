@@ -1,0 +1,213 @@
+{
+  "epoch": 13,
+  "policies": [
+    {
+      "id": "human-finite-source-340",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:role:permissions:change",
+      "resourceType": "managed-role",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-341",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:permission:grant",
+      "resourceType": "permission",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-342",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:permission:revoke",
+      "resourceType": "permission",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    }
+  ],
+  "platformConstraints": []
+}

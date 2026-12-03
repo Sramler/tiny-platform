@@ -1,0 +1,103 @@
+$kind: http-request
+id: ddb5e316-68ba-5a79-9f54-fa1d34961a0a
+name: POST /sys/platform/token-debug/decode
+description: |-
+  使用有令牌诊断权限的平台会话，按当前策略完成必要的 TOTP 验证。启用 allowWrites 后前置脚本获取 CSRF。无路径或查询参数。
+
+  JSON 只传 token，必填非空字符串，最多 16384 个字符。填写由服务端信任的发行者签发且尚未过期的测试令牌。使用本地私有变量 inspectionToken。
+
+  authorities、authenticationMethods 和 roles 描述被检令牌签发时的业务权限、认证方式和角色编码。claims 仅含允许展示的诊断信息。平台令牌的 activeTenantId 为 null。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/application/controller/audit/PlatformTokenDebugController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/platform/token-debug/decode"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "{{inspectionToken}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('响应成功', () => pm.response.to.have.status(200));
+      pm.test('业务权限、认证方式与角色符合契约', () => {
+        pm.response.to.have.jsonSchema({
+        "type": "object",
+        "allOf": [
+          {
+            "type": "object",
+            "required": [
+              "authorities",
+              "authenticationMethods",
+              "roles"
+            ],
+            "properties": {
+              "permissions": false,
+              "roleCodes": false,
+              "authorities": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*(:[a-z][a-z0-9-]*){2,3}$"
+                }
+              },
+              "authenticationMethods": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "password",
+                    "totp",
+                    "email",
+                    "oauth2",
+                    "mfa"
+                  ]
+                }
+              },
+              "roles": {
+                "description": "保留原始拼写的角色编码，每个编码最长 50 个 Unicode 码点。",
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                }
+              }
+            }
+          }
+        ],
+        "required": [
+          "activeScopeType",
+          "claims"
+        ],
+        "properties": {
+          "activeScopeType": {
+            "type": "string",
+            "enum": [
+              "PLATFORM",
+              "TENANT"
+            ]
+          },
+          "claims": {
+            "type": "object"
+          }
+        }
+      });
+      });
+    language: text/javascript
+examples: ./.resources/POST -sys-platform-token-debug-decode.resources/examples
+order: 1000

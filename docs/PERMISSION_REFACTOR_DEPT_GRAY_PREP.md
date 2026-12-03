@@ -1,5 +1,9 @@
 # Permission Refactor DEPT Gray Preparation
 
+> 文档治理状态：历史 / 阶段记录（就地归档）；适用分支：`sb4`；校准日期：2026-09-20。
+> 正文中的“当前”“最终”“已完成”“下一步”仅属于原记录窗口，不是最新运行态或新增设计依据；旧操作命令执行前必须重新核验当前版本前置条件。保留原路径供历史引用。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 ## 1) Candidate DEPT (Locked)
 
 DEPT candidate:
@@ -71,11 +75,11 @@ Pre-baseline:
 1. focused tests
    - `mvn -pl tiny-oauth-server -Dpermission.signal.source=TEST -Dtest=UserDetailsServiceImplTest,SecurityUserAuthorityServiceTest,PermissionVersionServiceTest test`
 2. smoke
-   - `tiny-oauth-server/scripts/run-permission-dev-smoke-10m.sh`
+   - `scripts/platform/run-permission-dev-smoke-10m.sh`
 3. e2e
-   - `tiny-oauth-server/scripts/e2e/run-permission-refactor-e2e.sh`
+   - `scripts/platform/e2e/run-permission-refactor-e2e.sh`
 4. runtime strict export
-   - `python3 tiny-oauth-server/scripts/export-runtime-permission-signals.py --log-dir tiny-oauth-server/logs --json-out test-results/permission-runtime-signals-breakdown.json --markdown-out test-results/permission-runtime-signals-breakdown.md`
+   - `python3 scripts/platform/export-runtime-permission-signals.py --log-dir logs/legacy-oauth-server --json-out test-results/permission-runtime-signals-breakdown.json --markdown-out test-results/permission-runtime-signals-breakdown.md`
 
 Post-change: run same commands in same order.
 

@@ -1,0 +1,38 @@
+$kind: http-example
+id: ab7f02e4-cd28-5798-b12c-39e09778d0ad
+request:
+  url: "{{baseUrl}}/process/start?processKey=platform_config_change&expectedDefinitionId=platform_config_change:1:example&phase=COMMIT"
+  method: POST
+  headers:
+    Content-Type: application/json
+  queryParams:
+    - key: processKey
+      value: platform_config_change
+      description: String · 必填
+    - key: expectedDefinitionId
+      value: platform_config_change:1:example
+      description: String · 必填
+    - key: phase
+      value: COMMIT
+      description: String · 可选，默认 COMMIT
+  body:
+    type: json
+    content: |-
+      {
+        "confirmationId": "00000000-0000-4000-8000-000000000099"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "instanceId": "example-instance",
+        "message": "流程实例启动成功"
+      }
+order: 2000

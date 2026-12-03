@@ -1,0 +1,30 @@
+$kind: http-request
+id: 27f40176-fc16-507e-af67-f0755a877591
+name: GET /platform/policies/proposals/{id}
+description: |-
+  GET /platform/policies/proposals/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 来自提案列表。读取并审查 document，保存同一份响应中的 digest 用于独立审批。 使用获准的平台会话。示例标识与摘要为虚构值，document 占位符须用经审阅的文档替换。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/PolicyPublicationController.java:23`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/policies/proposals/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("策略提案响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a("string"); pm.expect(body.digest).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/GET -platform-policies-proposals-{id}.resources/examples
+order: 3000

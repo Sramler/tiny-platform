@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "reviewedDisabled": 404,
+  "archived": {
+    "menu": 22,
+    "ui_action": 114,
+    "api_endpoint": 264
+  },
+  "preservedReferencedDisabled": [
+    64,
+    66,
+    68,
+    70
+  ],
+  "unclassifiedDisabled": 0,
+  "activeAuthorityPreserved": 13,
+  "remainingAuthorityTotal": 17,
+  "archiveTable": "resource_carrier_archive",
+  "immutableArchive": true,
+  "sourceDefinitionsAndRequirementsRestorable": true,
+  "realSpringLiquibase": {
+    "structure": {
+      "id": "474-reviewed-retired-carriers-archive",
+      "executedAt": "2026-10-25 12:55:46",
+      "checksum": "9:f159e40d700328a33d715ab87726dd5b"
+    },
+    "data": {
+      "id": "474-reviewed-retired-carriers",
+      "executedAt": "2026-10-25 12:55:59",
+      "checksum": "9:e883e5efb57a36255f116d5d77b150a9"
+    },
+    "debugPid": 74265
+  },
+  "tests": {
+    "resourceRegression": 53,
+    "frontendRouteAndResourceTests": 59,
+    "actualDbDriftExclusions": 5,
+    "full400ArchiveRestoreRollback": true,
+    "actualImmutableRejections": 2
+  },
+  "policyEpoch": 13,
+  "proposalCount": 4,
+  "accountsUnchanged": true,
+  "permissionsAndNavigationGrantsUnchanged": true,
+  "onlineReadOnlyAcceptance": [
+    "all four resource tabs",
+    "old dictionary list absent",
+    "old scheduling authority absent",
+    "old DAG API carrier absent",
+    "valid dictionary create API links preserved",
+    "dictionary edit successor and parent tab preserved",
+    "current scheduling API and original business operation preserved",
+    "menu tree and static 404 route work"
+  ],
+  "limits": [
+    "Four disabled tenant-1 dictionary carriers remain because explicit navigation grants still reference them; no automatic transfer to enabled replacements.",
+    "Business write commands were not invoked; page/interface acceptance checks resource metadata and dependencies only."
+  ]
+}

@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 273-scheduling-execution-log
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE scheduling_execution_log (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                tenant_id BIGINT NULL,
+                instance_id BIGINT NOT NULL,
+                attempt_no INT NOT NULL,
+                event_code VARCHAR(40) NOT NULL,
+                message TEXT NOT NULL,
+                trace_id VARCHAR(64) NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                INDEX idx_execution_log_scope_cursor(tenant_id,instance_id,attempt_no,id)
+              );
+              CREATE INDEX idx_task_instance_scope_created ON scheduling_task_instance(tenant_id,created_at,id);
+              ALTER TABLE scheduling_task_instance ADD COLUMN trigger_type VARCHAR(32) NULL;
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),r.name,r.title,r.uri,'GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT 'scheduling-execution-log-list' name,'查询调度日志' title,'/scheduling/execution-log' uri
+                    UNION ALL SELECT 'scheduling-execution-log-detail','读取逐次执行日志','/scheduling/execution-log/{instanceId}') r
+              JOIN permission p ON p.permission_code='scheduling:console:view' AND p.enabled=1
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri=r.uri AND e.method='GET');
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.uri IN ('/scheduling/execution-log','/scheduling/execution-log/{instanceId}') AND e.method='GET'
+                AND e.required_permission_id IS NOT NULL
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);

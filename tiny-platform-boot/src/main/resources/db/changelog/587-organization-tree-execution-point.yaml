@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 587-organization-tree-execution-point
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE menu_api_dependency d
+              JOIN menu m ON m.id=d.menu_id AND m.enabled AND m.path='/system/org'
+                AND m.resource_level='TENANT' AND m.tenant_id IS NOT NULL
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id <=> m.tenant_id AND BINARY a.resource_level=BINARY m.resource_level
+                AND a.method='GET' AND a.uri='/sys/org/tree'
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND b.scope='TENANT'
+                AND b.tenant_execution_point='workforce.organization.list'
+              JOIN operation_execution_binding e ON e.execution_point='workforce.organization.list'
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.execution_point=e.execution_point,m.dependency_revision=m.dependency_revision+1,m.updated_at=NOW()
+              WHERE d.execution_point IS NULL AND d.dependency_purpose='EXECUTE'
+                AND d.authorization_relation='CURRENT_ACTION'
+                AND e.action='workforce:organization:list' AND BINARY d.business_action=BINARY e.action;
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='ORGANIZATION_TREE_EXECUTION_POINT_587',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM menu m JOIN menu_api_dependency d ON d.menu_id=m.id
+                WHERE m.enabled AND m.path='/system/org' AND m.tenant_id <=> v.tenant_id
+                  AND BINARY m.resource_level=BINARY v.scope_type AND d.execution_point='workforce.organization.list');

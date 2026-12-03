@@ -1,5 +1,9 @@
 # Permission Refactor Phase F Gray Report
 
+> 文档治理状态：历史 / 阶段记录（就地归档）；适用分支：`sb4`；校准日期：2026-09-20。
+> 正文中的“当前”“最终”“已完成”“下一步”仅属于原记录窗口，不是最新运行态或新增设计依据；旧操作命令执行前必须重新核验当前版本前置条件。保留原路径供历史引用。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 ## 1. Gray Scope
 
 - Run window: 2026-03-24 (single run, on-demand)
@@ -36,8 +40,8 @@ Notes:
 Executed SQL:
 
 ```bash
-mysql -h<host> -P<port> -u<user> -p <db_name> < tiny-oauth-server/scripts/verify-permission-phase-e-observability.sql
-mysql -h<host> -P<port> -u<user> -p <db_name> < tiny-oauth-server/scripts/verify-permission-phase-e-scope-bucket.sql
+mysql -h<host> -P<port> -u<user> -p <db_name> < scripts/platform/verify-permission-phase-e-observability.sql
+mysql -h<host> -P<port> -u<user> -p <db_name> < scripts/platform/verify-permission-phase-e-scope-bucket.sql
 ```
 
 Artifacts:
@@ -51,7 +55,7 @@ Artifacts:
 Collector script:
 
 ```bash
-python3 tiny-oauth-server/scripts/collect-permission-phase-f-24h.py \
+python3 scripts/platform/collect-permission-phase-f-24h.py \
   --log-dir logs \
   --markdown-out test-results/phase-f-2-runtime-signals.md
 ```
@@ -172,7 +176,7 @@ Validation rerun:
   - `mvn -pl tiny-oauth-server -Dtest=UserDetailsServiceImplTest,SecurityUserAuthorityServiceTest,PermissionVersionServiceTest test`
   - Result: PASS
 - E2E summary rerun:
-  - `tiny-oauth-server/scripts/e2e/run-permission-refactor-e2e.sh`
+  - `scripts/platform/e2e/run-permission-refactor-e2e.sh`
   - Result: PASS (`Suite1~Suite6` all PASS)
 
 Signal observation for rerun:
@@ -230,7 +234,7 @@ To increase ORG-scoped signal evidence, a dedicated ORG test-path was added in `
 Rerun commands:
 
 - `mvn -pl tiny-oauth-server -Dtest=SecurityUserAuthorityServiceTest test`
-- `tiny-oauth-server/scripts/e2e/run-permission-refactor-e2e.sh`
+- `scripts/platform/e2e/run-permission-refactor-e2e.sh`
 
 Rerun result:
 

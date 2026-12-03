@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 258-scheduling-task-block-strategy
+      author: codex
+      changes:
+        - addColumn:
+            tableName: scheduling_task
+            columns:
+              - column:
+                  name: block_strategy
+                  type: varchar(16)
+                  defaultValue: WAIT
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropColumn:
+            tableName: scheduling_task
+            columnName: block_strategy

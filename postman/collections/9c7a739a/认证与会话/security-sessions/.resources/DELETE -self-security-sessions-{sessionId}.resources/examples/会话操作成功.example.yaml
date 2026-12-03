@@ -1,0 +1,26 @@
+$kind: http-example
+id: 47bc1e86-2238-52e4-a66f-ab68578c0aeb
+request:
+  url: "{{baseUrl}}/self/security/sessions/:sessionId"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: sessionId
+      value: demo-other-session
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "会话已强制下线",
+        "activeScopeType": "PLATFORM"
+      }
+order: 1000

@@ -1,0 +1,42 @@
+$kind: http-request
+id: 2137795d-7296-5591-ac07-6873c701898f
+name: POST /oauth2/token
+description: |-
+  从发行者发现文档获取 token_endpoint。无查询参数。
+
+  模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。
+
+  模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。
+
+  成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。
+
+  ID Token 向客户端证明登录身份。业务 API 使用访问令牌。项目新签发的用户访问令牌以 authorities 表达业务权限、roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/oauth2/token"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: urlencoded
+  content:
+    grant_type: authorization_code
+    code: "{{authorizationCode}}"
+    redirect_uri: "{{redirectUri}}"
+    code_verifier: "{{codeVerifier}}"
+auth:
+  type: basic
+  credentials:
+    username: "{{clientId}}"
+    password: "{{clientSecret}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('授权码交换返回令牌响应', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.access_token).to.be.a('string').and.not.be.empty; pm.expect(body.token_type).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/POST -oauth2-token.resources/examples
+order: 1000

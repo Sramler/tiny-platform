@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-11-09T16:39:13.088634+08:00",
+  "buildSuccess": true,
+  "totals": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonFilterTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-identity-access-management/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonFilterTest.xml",
+      "reportSha256": "4da8ffcde18fa99c6b8020c51d5382e8822a1fa004e42b5d081f1c15b8bcf4f7"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonReadOnlyMySqlIT",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-identity-access-management/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonReadOnlyMySqlIT.xml",
+      "reportSha256": "2c0362286712813971a7a2dd0e80ed4d7fa2058553c8f2a799a408e2c8bd299f"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.workflow.pbac.WorkflowContentSourceRejectionAuditTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-workflow/tiny-workflow-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.workflow.pbac.WorkflowContentSourceRejectionAuditTest.xml",
+      "reportSha256": "4d853aca1efa028739093cc623179788331ac0c0147ae18a111b7f06f580a9c0"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-audit/tiny-audit-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditServiceTest.xml",
+      "reportSha256": "16970496c68eb8bd940b1b451e17e4af417c00db0bdba11ea1d7c43e659a1a63"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierSourceRejectionAuditTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.resource.pbac.CarrierSourceRejectionAuditTest.xml",
+      "reportSha256": "ecf1adacaee8852e3daeb81899f59b320db988224c4647943fecb654c90c49ac"
+    }
+  ],
+  "sourceSha256": {
+    "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/audit/pbac/JdbcAuthorizationAuditQueries.java": "ae50278d65e96384e45fe52d8959cac0e6c9a8da2107eb2e270fe8556bc85b26",
+    "tiny-workflow/tiny-workflow-spring/src/main/java/com/tiny/platform/infrastructure/workflow/pbac/WorkflowContentExecutor.java": "07e2f090c16d770b55c6f3d6ceeef40760db10621b890c978250b925fee8f7b3",
+    "tiny-workflow/tiny-workflow-spring/src/main/java/com/tiny/platform/infrastructure/workflow/pbac/WorkflowContentPbacConfiguration.java": "fa4d55a8a93ed4c124c2d8b6002d4bfc3c08866b61543b2909d338dbae09aa16",
+    "tiny-audit/tiny-audit-spring/src/main/java/com/tiny/platform/infrastructure/auth/audit/service/AuthorizationAuditService.java": "42d77f57163cae45c84ed91df135da118ee687352f4c70bef33beb6c160248b1"
+  },
+  "log": "/private/tmp/tiny-authorization-audit-final-tests.log",
+  "command": "mvn -o -pl tiny-platform-boot -am -Dtest=AuthorizationAuditReasonFilterTest,AuthorizationAuditReasonReadOnlyMySqlIT,WorkflowContentSourceRejectionAuditTest,AuthorizationAuditServiceTest,CarrierSourceRejectionAuditTest -Dsurefire.failIfNoSpecifiedTests=false test",
+  "databaseTestScope": "Explicit opt-in: SELECT DATABASE(), SELECT @@server_uuid and parameterized SELECT derived rows only; tiny_web UUID dc67ad14-9914-11f0-8286-9863279b9310; no DDL/DML/test database/schema/data fixtures. No other MySqlIT executed."
+}

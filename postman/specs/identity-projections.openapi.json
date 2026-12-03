@@ -1,0 +1,137 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "当前用户与平台令牌诊断",
+    "description": "当前用户的作用域信息，以及受控诊断中令牌签发时的业务权限与认证方式。",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/sys/users/current": {
+      "get": {
+        "operationId": "getCurrentUser",
+        "summary": "读取当前账号和活动作用域",
+        "description": "authorities 列出当前作用域的业务权限标识。authenticationMethods 列出本次认证实际使用的认证方式，例如 password、totp。roles 单独列出角色编码。Web 页面使用同源 Session 读取，业务操作仍由服务端针对具体对象授权。",
+        "security": [{"webSession": []}, {"bearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "当前用户与授权提示",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "allOf": [{"$ref": "#/components/schemas/AuthorizationFields"}],
+                  "required": ["id", "username"],
+                  "properties": {
+                    "id": {"type": "string", "minLength": 1},
+                    "username": {"type": "string", "minLength": 1},
+                    "activeScopeType": {"type": "string"},
+                    "activeScopeId": {"type": "string"},
+                    "permissionsVersion": {"type": ["string", "null"]}
+                  }
+                },
+                "example": {
+                  "id": "42",
+                  "username": "demo-user",
+                  "activeScopeType": "TENANT",
+                  "activeScopeId": "3",
+                  "authorities": ["system:user:list"],
+                  "authenticationMethods": ["password"],
+                  "roles": ["ROLE_EXAMPLE"]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未通过认证。Bearer 访问令牌失效时返回 invalid_token 挑战。",
+            "headers": {"WWW-Authenticate": {"$ref": "#/components/headers/InvalidBearer"}}
+          },
+          "403": {"description": "访问被拒绝"},
+          "404": {"description": "账号不存在"},
+          "500": {"description": "读取当前用户失败"}
+        }
+      }
+    },
+    "/sys/platform/token-debug/decode": {
+      "post": {
+        "operationId": "inspectPlatformToken",
+        "summary": "诊断已签发的令牌",
+        "description": "authorities、authenticationMethods 和 roles 描述被检令牌签发时的业务权限、认证方式和角色编码。claims 仅含允许展示的诊断信息。平台令牌的 activeTenantId 为 null。",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object", "additionalProperties": false, "required": ["token"],
+                "properties": {"token": {"type": "string", "minLength": 1, "maxLength": 16384, "writeOnly": true}}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "令牌签发时的诊断信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "allOf": [{"$ref": "#/components/schemas/AuthorizationFields"}],
+                  "required": ["activeScopeType", "claims"],
+                  "properties": {
+                    "activeScopeType": {"type": "string", "enum": ["PLATFORM", "TENANT"]},
+                    "claims": {"type": "object"}
+                  }
+                },
+                "example": {
+                  "authorities": ["platform:user:list"], "authenticationMethods": ["password"], "roles": [],
+                  "permissionsVersion": "example-version", "activeScopeType": "PLATFORM", "activeTenantId": null,
+                  "claims": {"sub": "example-subject", "userId": "42", "activeScopeType": "PLATFORM"}
+                }
+              }
+            }
+          },
+          "400": {"description": "诊断请求无效"},
+          "401": {"description": "未通过认证"},
+          "403": {"description": "诊断未获授权"}
+        }
+      }
+    }
+  },
+  "components": {
+    "headers": {
+      "InvalidBearer": {
+        "description": "Bearer 访问令牌失效时的挑战。Session 错误沿用会话处理流程。",
+        "schema": {"type": "string"},
+        "example": "Bearer error=\"invalid_token\""
+      }
+    },
+    "securitySchemes": {
+      "webSession": {"type": "apiKey", "in": "cookie", "name": "JSESSIONID"},
+      "bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"},
+      "csrfHeader": {"type": "apiKey", "in": "header", "name": "X-XSRF-TOKEN"}
+    },
+    "schemas": {
+      "AuthorizationFields": {
+        "type": "object",
+        "required": ["authorities", "authenticationMethods", "roles"],
+        "properties": {
+          "permissions": false,
+          "roleCodes": false,
+          "authorities": {
+            "type": "array", "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(:[a-z][a-z0-9-]*){2,3}$"}
+          },
+          "authenticationMethods": {
+            "type": "array", "uniqueItems": true,
+            "items": {"type": "string", "enum": ["password", "totp", "email", "oauth2", "mfa"]}
+          },
+          "roles": {
+            "description": "保留原始拼写的角色编码，每个编码最长 50 个 Unicode 码点。",
+            "type": "array", "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1, "maxLength": 50}
+          }
+        }
+      }
+    }
+  }
+}

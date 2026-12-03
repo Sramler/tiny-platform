@@ -1,0 +1,48 @@
+$kind: http-request
+id: bc87c208-e416-5034-b782-fe8d8da55f9a
+name: PATCH /platform/users/{id}/status
+description: |-
+  PATCH /platform/users/{id}/status
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `status`：`String`
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  前端调用契约：Path：id 取平台用户列表。Body：status 必填，前端启用或停用时分别提交 ACTIVE 或 DISABLED。成功后重新读取平台用户列表。
+
+  使用获准的平台活动作用域。写请求需要同一会话的 CSRF。示例中的账号、角色及修订号为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java:93`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/users/:id/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+body:
+  type: json
+  content: |-
+    {
+      "status": "DISABLED"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("平台用户响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PATCH -platform-users-{id}-status.resources/examples
+order: 1000

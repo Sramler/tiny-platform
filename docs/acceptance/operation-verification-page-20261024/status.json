@@ -1,0 +1,66 @@
+{
+  "status": "complete_with_explicit_limits",
+  "migration471": "EXECUTED 2026-10-24 21:30:21; real SpringLiquibase",
+  "startup": "PASS existing IDEA dev DEBUG 21:30:56; tiny_web",
+  "display": {
+    "role": 1040,
+    "added": [
+      "UI_ACTION:9858"
+    ],
+    "removed": [],
+    "businessConditionsAdded": false,
+    "businessPermissionsAdded": false,
+    "roleAssignmentsChanged": false
+  },
+  "pageMatrix": {
+    "PASSWORD60": "saved and read200 after independent password verification",
+    "PASSWORD30": "saved and read200 after independent password verification",
+    "PASSWORD_OR_TOTP45": "saved and read200 using available PASSWORD",
+    "TOTP45": "saved; read428; no available bound factor; challenge cancelled",
+    "listOFF": "saved/read200",
+    "saveActionPASSWORD60": "saved/read200",
+    "saveActionRestoreAttempt": "428, OFF draft retained",
+    "verification": "POST200, no automatic save; persisted revision3 still PASSWORD60",
+    "manualResubmit": "PUT200 only after second manual click; revision4OFF/read200"
+  },
+  "restoration": {
+    "access:api-endpoint:list": {
+      "revision": "10",
+      "required": false,
+      "methods": [],
+      "maxAgeSeconds": 0
+    },
+    "access:api-endpoint:requirements:change": {
+      "revision": "4",
+      "required": false,
+      "methods": [],
+      "maxAgeSeconds": 0
+    }
+  },
+  "residualChallenges": 0,
+  "accounts": {
+    "count": 16,
+    "identityRevisionSum": 19,
+    "deleted": 1,
+    "modified": false
+  },
+  "policy": {
+    "proposals": 4,
+    "releases": 13,
+    "epoch": 13,
+    "newWrites": false
+  },
+  "businessAuthorizationHashesUnchanged": true,
+  "limitations": [
+    "TOTP not active on current account; validated unavailable-factor refusal, no TOTP success claim or account binding change.",
+    "TOTP-only read is intentionally428; persisted values verified from save response/current form and read-only database."
+  ],
+  "typecheck": "PASS",
+  "build": "PASS",
+  "tests": {
+    "targetedFrontend": 32,
+    "catalogueContracts": 12,
+    "independentWorkerEditorHost": 18
+  },
+  "crossReview": "PASS: independent worker verified migration, API closure, no replay, restoration and business/grant baselines"
+}

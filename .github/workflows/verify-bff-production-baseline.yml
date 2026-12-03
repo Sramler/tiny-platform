@@ -1,0 +1,119 @@
+name: Verify BFF edge and shared Session
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 3 * * *"
+  pull_request:
+    branches: [sb4]
+    paths:
+      - 'deploy/bff/**'
+      - 'tiny-*/**'
+      - 'pom.xml'
+      - 'scripts/platform/**'
+      - '.github/actions/**'
+      - '.github/workflows/verify-bff-production-baseline.yml'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  gateway-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install isolated gateway prerequisites
+        run: sudo apt-get update && sudo apt-get install -y nginx openssl
+      - name: Real TLS proxy contract (stub upstreams, not application E2E)
+        run: node --test deploy/bff/gateway.test.mjs
+
+  session-cluster:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        store: [jdbc, redis]
+    env:
+      CAMUNDA_PACKAGES_USERNAME: ${{ secrets.CAMUNDA_PACKAGES_USERNAME || github.actor }}
+      CAMUNDA_PACKAGES_TOKEN: ${{ secrets.CAMUNDA_PACKAGES_TOKEN || github.token }}
+      E2E_IGNORE_LOCAL_ENV: "true"
+      E2E_DB_HOST: 127.0.0.1
+      E2E_DB_PORT: "3306"
+      E2E_DB_USER: root
+      E2E_DB_PASSWORD: ${{ secrets.E2E_DB_PASSWORD }}
+      E2E_USERNAME: ${{ secrets.E2E_USERNAME }}
+      E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+      E2E_TOTP_SECRET: ${{ secrets.E2E_TOTP_SECRET }}
+      SPRING_DATA_REDIS_HOST: 127.0.0.1
+      SPRING_DATA_REDIS_PORT: "6379"
+      PLAYWRIGHT_HTML_OPEN: never
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ${{ secrets.E2E_DB_PASSWORD }}
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -p${MYSQL_ROOT_PASSWORD}"
+          --health-interval=10s --health-timeout=5s --health-retries=20
+      redis:
+        image: redis:7.4
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s --health-timeout=3s --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate only this gate's required secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in E2E_DB_PASSWORD E2E_USERNAME E2E_PASSWORD E2E_TOTP_SECRET; do
+            if [ -z "${!key:-}" ]; then echo "Missing required secret: $key"; exit 1; fi
+          done
+      - uses: ./.github/actions/setup-camunda-fork-java
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install test clients and browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y default-mysql-client redis-tools
+          npm --prefix tiny-platform-ui install
+          cd tiny-platform-ui
+          npx playwright install --with-deps chromium
+      - name: Type-check the cluster spec (outside the application tsconfig)
+        working-directory: tiny-platform-ui
+        run: npx tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution bundler --types node --skipLibCheck playwright.cluster.config.ts e2e/cluster/session-cluster.spec.ts
+      - name: Fresh owned DB, sequential application nodes, browser login and security mutations
+        run: node scripts/platform/verify-bff-cluster.mjs ${{ matrix.store }}
+      - name: Write evidence boundary
+        if: always()
+        run: |
+          {
+            echo "## BFF ${{ matrix.store }} cluster gate"
+            echo "- SHA: $GITHUB_SHA"
+            echo "- Two real application nodes, fresh MySQL, dedicated Session store namespace."
+            echo "- Browser password + MFA, shared Session, CSRF, logout/revocation, password/TOTP changes, real TTL, node loss."
+            echo "- NOT production HTTPS browser, firewall, real certificate or rolling-release compatibility acceptance."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload result and failure diagnostics (no credential state/trace)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bff-cluster-${{ matrix.store }}-${{ github.sha }}
+          retention-days: 3
+          path: |
+            tiny-platform-boot/target/bff-cluster-*/result.json
+            tiny-platform-boot/target/bff-cluster-*/node-*.log
+            tiny-platform-boot/target/bff-cluster-*/frontend.log
+            tiny-platform-ui/test-results/bff-cluster/

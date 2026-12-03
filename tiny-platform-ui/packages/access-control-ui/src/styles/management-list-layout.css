@@ -1,0 +1,80 @@
+/* Shared list layout: role management and resource carrier lists. */
+.form-container {
+  padding: 24px;
+  border-bottom: 1px solid #f0f0f0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.toolbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 24px;
+  min-height: 51px;
+  box-sizing: border-box;
+}
+
+.pagination-container {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;                /* 启用flex布局 */
+  align-items: center;          /* 垂直居中 */
+  justify-content: flex-end;    /* 右对齐 */
+  background: #fff;             /* 可选，分页条背景 */
+  padding: 12px 24px;
+  /* 上下留白，确保有足够空间垂直居中 */
+  min-height: 56px;
+  /* 最小高度，确保有足够的垂直空间 */
+  border-top: 1px solid #f0f0f0;
+}
+
+:deep(.ant-pagination) {
+  min-height: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+:deep(.ant-pagination-item),
+:deep(.ant-pagination-item-link),
+:deep(.ant-pagination-prev),
+:deep(.ant-pagination-next),
+:deep(.ant-pagination-jump-next),
+:deep(.ant-pagination-jump-prev) {
+  height: 32px !important;
+  min-width: 32px !important;
+  line-height: 32px !important;
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+:deep(.ant-pagination-item-ellipsis) {
+  line-height: 32px !important;
+  vertical-align: middle !important;
+  display: inline-block !important;
+  font-size: 16px !important;
+}
+
+.ml-2 { margin-left: 8px; }
+
+.table-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #222;
+}
+
+
+:deep(.ant-pagination-item-container) { position: relative; width: 100%; height: 32px; }
+:deep(.ant-pagination-item-ellipsis) { top: 0; }

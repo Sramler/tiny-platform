@@ -1,0 +1,5869 @@
+[
+  {
+    "name": "delete test row prepare",
+    "status": 200,
+    "body": {
+      "previewId": "58f0ef3c-95d7-4aad-8261-60613e09e9fb",
+      "commandId": "4142409a-452b-4f5f-8a20-001a91503243",
+      "verb": "delete",
+      "inputHash": "44e63029c039b295b51fc8365fed3adb564f9f4e7288348a5200c90519483d08",
+      "sourceHash": "80cace6acd9629314b67a5288f0112d331f794cd298cd4976a66d6d5dbc0e003",
+      "releaseEpoch": "17",
+      "expiresAt": "2026-11-03T12:28:50.364356Z"
+    }
+  },
+  {
+    "name": "delete test row commit",
+    "status": 200,
+    "body": {
+      "mutation": {
+        "commandId": "4142409a-452b-4f5f-8a20-001a91503243",
+        "resultRevision": "3",
+        "affectedIds": [
+          "6"
+        ]
+      }
+    }
+  },
+  {
+    "name": "revoke assignment request",
+    "status": 200,
+    "body": [
+      {
+        "id": "14",
+        "targetUserId": "3298",
+        "roleId": "4191",
+        "roleCode": "TEST_EDIT_FUNCTION_NOV",
+        "roleName": "TEST_EDIT_FUNCTION_20261103",
+        "actionType": "REVOKE",
+        "status": "PENDING",
+        "requestedBy": "1481",
+        "requestedAt": "2026-11-03T20:23:51",
+        "reason": "专用编辑功能验收完成，清理测试分配",
+        "allowedActions": []
+      }
+    ]
+  },
+  {
+    "name": "revoke assignment approved",
+    "status": 200,
+    "body": {
+      "id": "14",
+      "targetUserId": "3298",
+      "roleId": "4191",
+      "roleCode": "TEST_EDIT_FUNCTION_NOV",
+      "roleName": "TEST_EDIT_FUNCTION_20261103",
+      "actionType": "REVOKE",
+      "status": "APPLIED",
+      "requestedBy": "1481",
+      "requestedAt": "2026-11-03T20:23:51",
+      "reviewedBy": "3289",
+      "reviewedAt": "2026-11-03T20:23:52",
+      "reason": "专用编辑功能验收完成，清理测试分配",
+      "reviewComment": "独立确认验收后清理唯一测试分配",
+      "appliedAt": "2026-11-03T20:23:52",
+      "allowedActions": []
+    }
+  },
+  {
+    "name": "remaining business revoked",
+    "status": 200,
+    "body": {
+      "grants": [],
+      "removedPermissionIds": [
+        "21721",
+        "21722"
+      ]
+    }
+  },
+  {
+    "name": "presentation revoked",
+    "status": 200,
+    "body": {
+      "revision": "3",
+      "catalogRevision": "baf898358b366335c5f651b65d15a29af108c45f5d62eef3dc1a50ceac9eea52",
+      "nodes": [
+        {
+          "key": "MENU:295",
+          "parentKey": "MENU:312",
+          "title": "用户治理",
+          "kind": "MENU",
+          "path": "/platform/users",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20814",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20817",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "MENU:296",
+          "parentKey": "MENU:322",
+          "title": "平台令牌诊断",
+          "kind": "MENU",
+          "path": "/platform/token-debug",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20517",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "57e0902392296fae61a6e9ce9136b71e9968a7d67b489e78fd4a784804dbbb47"
+        },
+        {
+          "key": "MENU:298",
+          "parentKey": "MENU:322",
+          "title": "平台流程管理",
+          "kind": "MENU",
+          "path": "/platform/process",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20214",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "MENU:305",
+          "parentKey": "MENU:322",
+          "title": "导出任务",
+          "kind": "MENU",
+          "path": "/export/task",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21050",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "1f352761db440300611139e57c8d263cfb1a67b22da3aef8ec8fff73ceb94e20"
+        },
+        {
+          "key": "MENU:306",
+          "parentKey": "MENU:322",
+          "title": "导出测试数据",
+          "kind": "MENU",
+          "path": "/export/testData",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21721",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a6dac94fbffbb66ab6a43ff40a04fce0ad434a3fe21d7ad380ee50f3321f498a"
+        },
+        {
+          "key": "MENU:307",
+          "title": "工作台",
+          "kind": "MENU",
+          "path": "/",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [],
+          "accountBaseline": true,
+          "businessIssue": "",
+          "dependencyRevision": ""
+        },
+        {
+          "key": "MENU:308",
+          "parentKey": "MENU:312",
+          "title": "角色管理",
+          "kind": "MENU",
+          "path": "/system/role",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20317",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "f1f96e49e618ec30a979021263d62d066bead7d4e6a2569ac713d5e754b10a81"
+        },
+        {
+          "key": "MENU:310",
+          "parentKey": "MENU:317",
+          "title": "个人中心",
+          "kind": "MENU",
+          "path": "/profile/center",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 1,
+              "permissionId": "21577",
+              "negated": false
+            }
+          ],
+          "accountBaseline": true,
+          "businessIssue": "",
+          "dependencyRevision": ""
+        },
+        {
+          "key": "MENU:312",
+          "title": "系统管理",
+          "kind": "DIRECTORY",
+          "path": "/system",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "191",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": ""
+        },
+        {
+          "key": "MENU:313",
+          "parentKey": "MENU:312",
+          "title": "菜单管理",
+          "kind": "MENU",
+          "path": "/system/menu",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0d55c1c19d3d486910f617271f6265d46fcc3d2209afa2d3f53d70b3f333ff51"
+        },
+        {
+          "key": "MENU:315",
+          "parentKey": "MENU:317",
+          "title": "个人设置",
+          "kind": "MENU",
+          "path": "/profile/setting",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 1,
+              "permissionId": "21579",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21577",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21581",
+              "negated": false
+            }
+          ],
+          "accountBaseline": true,
+          "businessIssue": "",
+          "dependencyRevision": ""
+        },
+        {
+          "key": "MENU:317",
+          "title": "个人页",
+          "kind": "DIRECTORY",
+          "path": "/profile",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "79",
+              "negated": false
+            }
+          ],
+          "accountBaseline": true,
+          "businessIssue": "",
+          "dependencyRevision": ""
+        },
+        {
+          "key": "MENU:318",
+          "parentKey": "MENU:312",
+          "title": "资源管理",
+          "kind": "MENU",
+          "path": "/system/resource",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "MENU:320",
+          "parentKey": "MENU:322",
+          "title": "平台调度管理",
+          "kind": "MENU",
+          "path": "/platform/scheduling",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21066",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21179",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "21068",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "MENU:322",
+          "title": "高级工具",
+          "kind": "DIRECTORY",
+          "path": "/monitor",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "84",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": ""
+        },
+        {
+          "key": "MENU:323",
+          "parentKey": "MENU:312",
+          "title": "平台字典管理",
+          "kind": "MENU",
+          "path": "/platform/dicts",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20520",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20526",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20520",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20523",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20526",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20520",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20522",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20526",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "24cf594d6399d36c6919c6e5492f7bbd21b0107145c1448274fb422b25d68163"
+        },
+        {
+          "key": "MENU:4367",
+          "parentKey": "MENU:312",
+          "title": "编号规则",
+          "kind": "MENU",
+          "path": "/system/numbering",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18766",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "fe75f8270128b4cc25e0ea3dc255beb6f9b2d0e1cf802ef09ad8e753a041f439"
+        },
+        {
+          "key": "MENU:4411",
+          "parentKey": "MENU:312",
+          "title": "策略发布",
+          "kind": "MENU",
+          "path": "/platform/policies",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20218",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9769bb4a9cb5c3617a200a7b366122ebc7bdd3c7d2ac7efae3152d09a8ced0a0"
+        },
+        {
+          "key": "MENU:5752",
+          "parentKey": "MENU:295",
+          "title": "平台用户",
+          "kind": "MENU",
+          "path": "/platform/users/governance",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9b2fcf495f24306297bc625ceb19c2016567fb7bb3682e7c2ef4fd4d5bbb9877"
+        },
+        {
+          "key": "MENU:5760",
+          "parentKey": "MENU:295",
+          "title": "租户用户代管",
+          "kind": "MENU",
+          "path": "/platform/users/tenant-stewardship",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20814",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20814",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20818",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a12d3bf29d81acbe8516f9cdd8b83e8550f6d95c69d2de63489533c8b83e1f05"
+        },
+        {
+          "key": "MENU:646",
+          "parentKey": "MENU:312",
+          "title": "租户管理",
+          "kind": "MENU",
+          "path": "/system/tenant",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0c3a61c93050ae5422eb0dab05f1617d606274703cac75064bad2471d2b4f528"
+        },
+        {
+          "key": "MENU:647",
+          "parentKey": "MENU:312",
+          "title": "幂等治理",
+          "kind": "MENU",
+          "path": "/ops/idempotent",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20501",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ded74db5ab020c0b19ad5db94af2349d03f94f3b2fd92f4dc7b8c0d33483ee56"
+        },
+        {
+          "key": "MENU:648",
+          "parentKey": "MENU:312",
+          "title": "授权审计",
+          "kind": "MENU",
+          "path": "/system/audit/authorization",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20420",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2c19a9d92cee883cfaf9045134ad2c272542ff28ff4d777e860ca22195eba99f"
+        },
+        {
+          "key": "MENU:649",
+          "parentKey": "MENU:312",
+          "title": "认证审计",
+          "kind": "MENU",
+          "path": "/system/audit/authentication",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20436",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "4d9556638a03bd5b020324c2a3aeb35a864360093e49c12be01a8186d6903c03"
+        },
+        {
+          "key": "MENU:652",
+          "parentKey": "MENU:312",
+          "title": "平台角色约束",
+          "kind": "MENU",
+          "path": "/platform/role-constraints",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "MENU:653",
+          "parentKey": "MENU:312",
+          "title": "平台角色赋权审批",
+          "kind": "MENU",
+          "path": "/platform/role-assignment-requests",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 5,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 5,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 5,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 6,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 6,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 6,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 7,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 7,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 7,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 8,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 8,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 8,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 9,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 9,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 9,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 10,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 10,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 10,
+              "permissionId": "637",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5074eef660e986861859e296d2d66c962fcb9d284241509ab59c954496e6e79b"
+        },
+        {
+          "key": "MENU:9419",
+          "parentKey": "MENU:318",
+          "title": "资源层级",
+          "kind": "MENU",
+          "path": "/system/resource/tree",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "808360ef6a5083092f4cc223c3e093fc27a8351e3cfda733baa869e34b7086d3"
+        },
+        {
+          "key": "MENU:9420",
+          "parentKey": "MENU:318",
+          "title": "目录与页面",
+          "kind": "MENU",
+          "path": "/system/resource/menus",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "400b202e4f1c9faad501645bdbf5050f98f87bbbee72a33ec318fa34194fcd8b"
+        },
+        {
+          "key": "MENU:9421",
+          "parentKey": "MENU:318",
+          "title": "页签与按钮",
+          "kind": "MENU",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7e11f82c9639eb3a9552e9c8c052b3acc50d59a2e77050d54ead4d800eae9314"
+        },
+        {
+          "key": "MENU:9422",
+          "parentKey": "MENU:318",
+          "title": "后端 API 接口",
+          "kind": "MENU",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "8da6ea703a5ad7602a95b324f52d5104cb16e758a5a08dd8ab4843ddab98aed9"
+        },
+        {
+          "key": "UI_ACTION:330",
+          "parentKey": "MENU:323",
+          "title": "字典类型新增",
+          "kind": "UI_ACTION",
+          "path": "/platform/dicts",
+          "actionKey": "dict-type-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "89",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20524",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20526",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "171bd54490e795d82bf923b14be47936e6e762c5f64c401c7a5b7ea2e95aa344"
+        },
+        {
+          "key": "UI_ACTION:332",
+          "parentKey": "MENU:323",
+          "title": "字典类型删除",
+          "kind": "UI_ACTION",
+          "path": "/platform/dicts",
+          "actionKey": "dict-type-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "91",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20525",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20526",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "fbc1a7550f6fd54fdf76825557b32076c1d2abb89b7c10796b9f6c5f657f691a"
+        },
+        {
+          "key": "UI_ACTION:334",
+          "parentKey": "MENU:323",
+          "title": "字典项新增",
+          "kind": "UI_ACTION",
+          "path": "/platform/dicts",
+          "actionKey": "dict-item-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "93",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20518",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20520",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "54ef54a4d0e3aba2f9af4c487088318a292205670492566a985ff7bcb29df662"
+        },
+        {
+          "key": "UI_ACTION:336",
+          "parentKey": "MENU:323",
+          "title": "字典项删除",
+          "kind": "UI_ACTION",
+          "path": "/platform/dicts",
+          "actionKey": "dict-item-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "95",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20519",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20520",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "91c14f1c86bcf2efbc0ec2f48f2b5a847c616b3002757264d89f3b784aa0ed50"
+        },
+        {
+          "key": "UI_ACTION:5656",
+          "parentKey": "MENU:4367",
+          "title": "停用编号规则",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-retire",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18809",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "4c5e8581cec5b91ac238eaaea93f0abb47343de447992c6ff6543078ef745e72"
+        },
+        {
+          "key": "UI_ACTION:5657",
+          "parentKey": "MENU:4367",
+          "title": "删除编号草稿",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18810",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0a6fa2d0409132c81f2e4018d22c0f1fde389ddb4d45226b3e6484091bbb54a1"
+        },
+        {
+          "key": "UI_ACTION:5658",
+          "parentKey": "MENU:4367",
+          "title": "发布编号规则",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-publish",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18747",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5818b05ec4b399bfb637082869888fb0c66a4880d182da52f89f09a73d71c4f6"
+        },
+        {
+          "key": "UI_ACTION:5659",
+          "parentKey": "MENU:4367",
+          "title": "预览编号规则",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-preview",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18746",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "df4d860bf868d09be5f98dd3a31803e4589c3b2575515b609e8edf94ae60fc51"
+        },
+        {
+          "key": "UI_ACTION:5660",
+          "parentKey": "MENU:4367",
+          "title": "编辑编号规则",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-update",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18766",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "18775",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "8f355231553b3cef878d29ad5503afe87663e3722df44fbdd5653ecb939afa70"
+        },
+        {
+          "key": "UI_ACTION:5661",
+          "parentKey": "MENU:4367",
+          "title": "新建编号规则",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18745",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "28b5ebef1ec558c0c724865f96c46a5a87d8881a3008b50d4f47c3f63eda5348"
+        },
+        {
+          "key": "UI_ACTION:5753",
+          "parentKey": "MENU:5752",
+          "title": "查看平台用户",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20306",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20306",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20306",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "20306",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "20306",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "d2d36ce20b7ffe588eb9f2850643dee92df99bff896ae64201222e100e17e989"
+        },
+        {
+          "key": "UI_ACTION:5754",
+          "parentKey": "MENU:5752",
+          "title": "新增平台用户",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21741",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "f3bac069411c70312cb5711dd1fd523f70fbbf5f16a866df78cdae33d4950e55"
+        },
+        {
+          "key": "UI_ACTION:5755",
+          "parentKey": "MENU:5752",
+          "title": "修改平台用户状态",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20310",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "d8b1aab25e6572eb65be8962db757b85b43bf021ac30446dd249ef799d8849ab"
+        },
+        {
+          "key": "UI_ACTION:5756",
+          "parentKey": "MENU:5752",
+          "title": "查看角色",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "roles-view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20306",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e2484c26d596e36f233657f4408b2e1063f716c60271980b7f6556c944042bde"
+        },
+        {
+          "key": "UI_ACTION:5757",
+          "parentKey": "MENU:5752",
+          "title": "直接调整角色授权",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "roles-edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20306",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20308",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21735",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20306",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20308",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21736",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "726a5b49365949bdecaf6f00fde4805b3287fdc0f81ff38182a6df3cca0ddca9"
+        },
+        {
+          "key": "UI_ACTION:5758",
+          "parentKey": "MENU:5752",
+          "title": "申请角色授权",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "submit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "634",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:5759",
+          "parentKey": "MENU:5752",
+          "title": "查询角色赋权申请",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "approval-list",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "637",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cd4734575f5273dfe01b25e82de8c4b0e5b935a0ffb3979b1628df0f8cb99a52"
+        },
+        {
+          "key": "UI_ACTION:5761",
+          "parentKey": "MENU:5760",
+          "title": "查看租户成员",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/tenant-stewardship",
+          "actionKey": "tenant-view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20815",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20818",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20815",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20818",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "927792d5a207222f26561aa43d6f4012605ba23bf64b4c0f49ed8826757dc839"
+        },
+        {
+          "key": "UI_ACTION:5762",
+          "parentKey": "MENU:5760",
+          "title": "查看租户",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/tenant-stewardship",
+          "actionKey": "tenant-directory-view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20818",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "788f4ceaaba974dc77da9de0ab7b04eb7839b1360117feb0635758578c023146"
+        },
+        {
+          "key": "UI_ACTION:5763",
+          "parentKey": "MENU:5752",
+          "title": "查看账号",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "identity-view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21511",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "8849620df41246eefe8ec6c3975e3586e2de892378a522f26969b73a1ac7d87a"
+        },
+        {
+          "key": "UI_ACTION:5764",
+          "parentKey": "MENU:5752",
+          "title": "修改账号",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "identity-edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21511",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21512",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cf9c6c3886cde43a0eca09043c032e0545b3e95b4c92c7cdc773f9cf26a89e5e"
+        },
+        {
+          "key": "UI_ACTION:5785",
+          "parentKey": "MENU:308",
+          "title": "新增角色",
+          "kind": "UI_ACTION",
+          "path": "/system/role",
+          "actionKey": "create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20317",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20362",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "91c12a3257d9bfde72650bab214affdc6c81bb3682aac20c76e083487ab8e3ac"
+        },
+        {
+          "key": "UI_ACTION:5788",
+          "parentKey": "MENU:308",
+          "title": "修改角色",
+          "kind": "UI_ACTION",
+          "path": "/system/role",
+          "actionKey": "edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20317",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20369",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0aee96a83a8f700501ef3e641adaf3f93aa819092323e7971fd044b5d583ee6b"
+        },
+        {
+          "key": "UI_ACTION:5791",
+          "parentKey": "MENU:308",
+          "title": "删除角色",
+          "kind": "UI_ACTION",
+          "path": "/system/role",
+          "actionKey": "delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20317",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20376",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "36e6fe5a1e174f4e821e602a2b8e42a22a01353ae38764b233c26eea4342ce7b"
+        },
+        {
+          "key": "UI_ACTION:5794",
+          "parentKey": "MENU:308",
+          "title": "配置角色权限",
+          "kind": "UI_ACTION",
+          "path": "/system/role",
+          "actionKey": "permissions",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20336",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20355",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20383",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21332",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21340",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "1cbccba2757e165bd9a524d98e693cfb81bebdc77b0ac712501c35d43485faae"
+        },
+        {
+          "key": "UI_ACTION:5802",
+          "parentKey": "MENU:5752",
+          "title": "查询平台用户",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "list-query",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "90fb5d1efe97d0477f5149e9f0f44def7db487bf06b1f061aa7aba615df576ee"
+        },
+        {
+          "key": "UI_ACTION:5803",
+          "parentKey": "MENU:5760",
+          "title": "查询租户用户",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/tenant-stewardship",
+          "actionKey": "tenant-list-query",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20814",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20814",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20818",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "928c814af85149f57fc775f0a0af5535adc7c512d70b4bf44cbdba576de7e2bd"
+        },
+        {
+          "key": "UI_ACTION:5804",
+          "parentKey": "MENU:5752",
+          "title": "批量删除",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "batch-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21913",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "b267db13f1c8ddd9dc77ea1a09ccf1bcd18239b96d223b0ef9348751731e7503"
+        },
+        {
+          "key": "UI_ACTION:5809",
+          "parentKey": "MENU:5752",
+          "title": "重置密码",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "identity-password-reset",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21927",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21928",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "b1dbeebe5bf7c67f78e08baf3b5c853dc6146661f01081193b7d0786e821ed50"
+        },
+        {
+          "key": "UI_ACTION:5810",
+          "parentKey": "MENU:5752",
+          "title": "删除统一账号",
+          "kind": "UI_ACTION",
+          "path": "/platform/users/governance",
+          "actionKey": "identity-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21511",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21942",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0c5db3c718351236d24413259de6c3c350572b4e1e3a65856a839c500db238f7"
+        },
+        {
+          "key": "UI_ACTION:678",
+          "parentKey": "MENU:646",
+          "title": "租户编辑",
+          "kind": "UI_ACTION",
+          "path": "/system/tenant",
+          "actionKey": "tenant-edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20818",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20825",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9aea4f377f32457c24d411e60103c60a606aa20bd7407fcc4ede2f8d32bdc5fb"
+        },
+        {
+          "key": "UI_ACTION:680",
+          "parentKey": "MENU:646",
+          "title": "租户删除",
+          "kind": "UI_ACTION",
+          "path": "/system/tenant",
+          "actionKey": "tenant-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20824",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cb75da5457aec1098ab68adbf4522d0f08d0bb0221211fba76ab4aeeac52d115"
+        },
+        {
+          "key": "UI_ACTION:681",
+          "parentKey": "MENU:646",
+          "title": "租户冻结",
+          "kind": "UI_ACTION",
+          "path": "/system/tenant",
+          "actionKey": "tenant-freeze",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20821",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "34c8e92bae723f6251532fa900993ac8117c467fded7141af563a98992f2e6a4"
+        },
+        {
+          "key": "UI_ACTION:682",
+          "parentKey": "MENU:646",
+          "title": "租户解冻",
+          "kind": "UI_ACTION",
+          "path": "/system/tenant",
+          "actionKey": "tenant-unfreeze",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20822",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "df61a41d59faa077d24845086d0652c4a4d46e8dde3d2ecf8fc5cd9c70ccf3d5"
+        },
+        {
+          "key": "UI_ACTION:683",
+          "parentKey": "MENU:646",
+          "title": "租户下线",
+          "kind": "UI_ACTION",
+          "path": "/system/tenant",
+          "actionKey": "tenant-decommission",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20823",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "c5f38eddd415404e081d18262463200dbf07551048a1d0fc6805fbbf630fcd55"
+        },
+        {
+          "key": "UI_ACTION:9427",
+          "parentKey": "MENU:4411",
+          "title": "提交策略提案",
+          "kind": "UI_ACTION",
+          "path": "/platform/policies",
+          "actionKey": "propose",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20216",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20218",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "bd008ecd8116be7b3f6b400e162b45bf68854083c466a6c06c6816c075ebe375"
+        },
+        {
+          "key": "UI_ACTION:9428",
+          "parentKey": "MENU:4411",
+          "title": "审阅策略提案",
+          "kind": "UI_ACTION",
+          "path": "/platform/policies",
+          "actionKey": "view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20218",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cd21daf01773fdcec279ca6a3eade4503838d6478b7888af6b835a25fe67ded6"
+        },
+        {
+          "key": "UI_ACTION:9429",
+          "parentKey": "MENU:4411",
+          "title": "批准并发布策略",
+          "kind": "UI_ACTION",
+          "path": "/platform/policies",
+          "actionKey": "approve",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20217",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20218",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e907ef254c347c6f1a6978d9bbd7ddfffc70db8a722b4cd6da4a1e558f8c6597"
+        },
+        {
+          "key": "UI_ACTION:9430",
+          "parentKey": "MENU:653",
+          "title": "发起角色赋权申请",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-assignment-requests",
+          "actionKey": "submit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20305",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "20305",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7f3c6f2c3e3c2d740321a1154b841ab19b2d6621adc04467bd20c5f17fa82d6b"
+        },
+        {
+          "key": "UI_ACTION:9431",
+          "parentKey": "MENU:653",
+          "title": "查看赋权申请详情",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-assignment-requests",
+          "actionKey": "view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3bfda1d75fbcfee957acbb6dda992fb3f4afbeceb36cde30e4c1ff9cdc697ea6"
+        },
+        {
+          "key": "UI_ACTION:9432",
+          "parentKey": "MENU:653",
+          "title": "批准角色赋权申请",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-assignment-requests",
+          "actionKey": "approve",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "637",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "f7872b61a6379e5e5005e433c8054ac1cfb9ae0003a249652f044dc02111471d"
+        },
+        {
+          "key": "UI_ACTION:9433",
+          "parentKey": "MENU:653",
+          "title": "拒绝角色赋权申请",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-assignment-requests",
+          "actionKey": "reject",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "637",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "aec78fbf8e28cdf6b6787b1bebe40b7f7ff367dcd2821a79d489c2e852c93c62"
+        },
+        {
+          "key": "UI_ACTION:9434",
+          "parentKey": "MENU:653",
+          "title": "撤销本人赋权申请",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-assignment-requests",
+          "actionKey": "cancel",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "634",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "635",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "637",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "633",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "636",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "637",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "110d7db5fe75b311dcfcaa181bf2be07eacbb1bf7d65c43a91ea69e0bf83c933"
+        },
+        {
+          "key": "UI_ACTION:9435",
+          "parentKey": "MENU:323",
+          "title": "字典类型",
+          "kind": "TAB",
+          "path": "/platform/dicts",
+          "actionKey": "type",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20526",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7681c0752255509a9527f0e944165f6e5f9b518573d1e27ac7f3b28c1bd73125"
+        },
+        {
+          "key": "UI_ACTION:9436",
+          "parentKey": "MENU:323",
+          "title": "字典项",
+          "kind": "TAB",
+          "path": "/platform/dicts",
+          "actionKey": "item",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20520",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20526",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "54aa6e54c8211e8b90eaa00668f1f931632f9592d76103e284dcea422715b850"
+        },
+        {
+          "key": "UI_ACTION:9437",
+          "parentKey": "MENU:323",
+          "title": "租户覆盖关系",
+          "kind": "TAB",
+          "path": "/platform/dicts",
+          "actionKey": "overrides",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20523",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20526",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ad3324c14fc36e80ac87dfe48db40f5d5d4fe5fd93a3de75b08b99a644b73840"
+        },
+        {
+          "key": "UI_ACTION:9440",
+          "parentKey": "MENU:313",
+          "title": "新增目录或页面",
+          "kind": "UI_ACTION",
+          "path": "/system/menu",
+          "actionKey": "create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20383",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20637",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3d60b4920aff49933545854e504cd7f7d840150b5f75835188c772d7da0e8d5c"
+        },
+        {
+          "key": "UI_ACTION:9441",
+          "parentKey": "MENU:313",
+          "title": "修改目录或页面",
+          "kind": "UI_ACTION",
+          "path": "/system/menu",
+          "actionKey": "edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20636",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "35aab2e83cdd6f598801ace1835fa6d5f48b31a00fb177d7154103ffeb61901a"
+        },
+        {
+          "key": "UI_ACTION:9442",
+          "parentKey": "MENU:313",
+          "title": "删除目录或页面",
+          "kind": "UI_ACTION",
+          "path": "/system/menu",
+          "actionKey": "delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20635",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5cc8e54d53ff1f02cf59041be379c31cdfb7b1c54c32875bee91777dbdf457f8"
+        },
+        {
+          "key": "UI_ACTION:9443",
+          "parentKey": "MENU:313",
+          "title": "读取访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/menu",
+          "actionKey": "requirements-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20634",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "62d96420d8e3c76a6203d554f65d7bc8992c77ba20825067b8ec66be8153ef3e"
+        },
+        {
+          "key": "UI_ACTION:9444",
+          "parentKey": "MENU:313",
+          "title": "保存访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/menu",
+          "actionKey": "requirements-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20383",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20633",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20634",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9e23b3c4c94180ed9067cd21f355bb2efc584cda3f9612a818d7c458324b2a3a"
+        },
+        {
+          "key": "UI_ACTION:9458",
+          "parentKey": "MENU:652",
+          "title": "角色继承",
+          "kind": "TAB",
+          "path": "/platform/role-constraints",
+          "actionKey": "hierarchy",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ea65ac17aba0fe9bce657e43385006b7b5cc1c01441887ef3264146df0501807"
+        },
+        {
+          "key": "UI_ACTION:9459",
+          "parentKey": "MENU:652",
+          "title": "互斥约束",
+          "kind": "TAB",
+          "path": "/platform/role-constraints",
+          "actionKey": "mutex",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cb1c33c5a2fb7ec443e2cb0d5b9235f618463575d288c6ccc8e78436a2962899"
+        },
+        {
+          "key": "UI_ACTION:9460",
+          "parentKey": "MENU:652",
+          "title": "先决条件",
+          "kind": "TAB",
+          "path": "/platform/role-constraints",
+          "actionKey": "prerequisite",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "829ca278be3ce55b7e8fbca19d2e678bf8db1ccfad8d639399ecb9f6ea22f277"
+        },
+        {
+          "key": "UI_ACTION:9461",
+          "parentKey": "MENU:652",
+          "title": "基数限制",
+          "kind": "TAB",
+          "path": "/platform/role-constraints",
+          "actionKey": "cardinality",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "58d7c195ac295b418fbafd3a4df04edb24f083b80caa0e96045039f013d8e7c9"
+        },
+        {
+          "key": "UI_ACTION:9462",
+          "parentKey": "MENU:652",
+          "title": "违规记录",
+          "kind": "TAB",
+          "path": "/platform/role-constraints",
+          "actionKey": "violations",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20304",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20485",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a800824107eada846c93152c83eec47af808e9ce3a6c2872aaff25ceab32e777"
+        },
+        {
+          "key": "UI_ACTION:9468",
+          "parentKey": "MENU:646",
+          "title": "发起租户开通申请",
+          "kind": "UI_ACTION",
+          "path": "/system/tenant",
+          "actionKey": "create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "1920",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20214",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20817",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21362",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21363",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "93173a8de283a2309bc28b35e98b7433446a0bce1129d9de8afb1e4696bed3c9"
+        },
+        {
+          "key": "UI_ACTION:9469",
+          "parentKey": "MENU:298",
+          "title": "流程建模",
+          "kind": "TAB",
+          "path": "/platform/process",
+          "actionKey": "process-modeling",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20259",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9470",
+          "parentKey": "MENU:298",
+          "title": "流程定义",
+          "kind": "TAB",
+          "path": "/platform/process",
+          "actionKey": "process-definition",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20214",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "6a5ad33a5be09600ef708412901e1011c16c5000157610bff2c2fe5812873fdc"
+        },
+        {
+          "key": "UI_ACTION:9471",
+          "parentKey": "MENU:298",
+          "title": "流程实例",
+          "kind": "TAB",
+          "path": "/platform/process",
+          "actionKey": "process-instance",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20165",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20172",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "d87272e3f48236c326b17641d571f6488d8c7eb21d483b79f2602c591c965dff"
+        },
+        {
+          "key": "UI_ACTION:9472",
+          "parentKey": "MENU:298",
+          "title": "流程任务",
+          "kind": "TAB",
+          "path": "/platform/process",
+          "actionKey": "process-task",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20144",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5474dfdaf87dc24a7e3fe65380c088b983c265378b994a6db76dad94c9041b9a"
+        },
+        {
+          "key": "UI_ACTION:9487",
+          "parentKey": "MENU:320",
+          "title": "任务链管理",
+          "kind": "TAB",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21179",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "017b58660ddecbeed8eba3ff794738940a5ac03b9c267963bea551bed310ac99"
+        },
+        {
+          "key": "UI_ACTION:9488",
+          "parentKey": "MENU:320",
+          "title": "任务管理",
+          "kind": "TAB",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21131",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "81c0c53f7e9e2122e8fa126a8f9ef5c2ec55f879cd720447340067e350a8a4dc"
+        },
+        {
+          "key": "UI_ACTION:9489",
+          "parentKey": "MENU:320",
+          "title": "任务日志",
+          "kind": "TAB",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-logs",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21388",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "497945b361641e761157fc65cf341e21f73aba02330077945dbdd848fb91f332"
+        },
+        {
+          "key": "UI_ACTION:9490",
+          "parentKey": "MENU:320",
+          "title": "任务链运行历史",
+          "kind": "TAB",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-history",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21372",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "005ec4da29719d24a2aaf9d1736740ac593f4c425fd8dc3ae2a498f3400303c9"
+        },
+        {
+          "key": "UI_ACTION:9491",
+          "parentKey": "MENU:320",
+          "title": "调度审计",
+          "kind": "TAB",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-audit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21066",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "13fe4f4c48698fc4e5611fdf7a6a4033580cbbbd20bdbb1e696935a4d77f0ad6"
+        },
+        {
+          "key": "UI_ACTION:9492",
+          "parentKey": "MENU:320",
+          "title": "集群监控",
+          "kind": "TAB",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-cluster",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21068",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "20d752dbf298cf954385fbdce71128a9f74e3b6d1e5f8928b932f9f894d949da"
+        },
+        {
+          "key": "UI_ACTION:9535",
+          "parentKey": "MENU:4367",
+          "title": "规则定义",
+          "kind": "TAB",
+          "path": "/system/numbering",
+          "actionKey": "numbering-detail-definition",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18766",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "b686cfb61a79e48faa601c5b580609dc20220a7bc2471d9ea5e89325e4cc3d02"
+        },
+        {
+          "key": "UI_ACTION:9536",
+          "parentKey": "MENU:4367",
+          "title": "规则变更日志",
+          "kind": "TAB",
+          "path": "/system/numbering",
+          "actionKey": "numbering-detail-audit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20596",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cd9a618f743822cc54c90fb8a5b8cf377c110dd4195d91e451efe36fdf1f18d4"
+        },
+        {
+          "key": "UI_ACTION:9537",
+          "parentKey": "MENU:4367",
+          "title": "复制编号规则草稿",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-copy",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18745",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ccd814043ee907592b6986b7c2407ef4f9c21c72ed525141ddf4c1f908ffb343"
+        },
+        {
+          "key": "UI_ACTION:9538",
+          "parentKey": "MENU:4367",
+          "title": "查看编号规则版本",
+          "kind": "UI_ACTION",
+          "path": "/system/numbering",
+          "actionKey": "numbering-rule-versions",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "18766",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "bfafb8b7c5af562aec834edd4ee28710642682078b1a3bc3d253c700dd8eec7f"
+        },
+        {
+          "key": "UI_ACTION:9566",
+          "parentKey": "MENU:649",
+          "title": "导出审计记录",
+          "kind": "UI_ACTION",
+          "path": "/system/audit/authentication",
+          "actionKey": "audit-authentication-export",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20437",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "25d2ecdf0a0263b51f66f7d0091b550434b27280c7f54af5c0203cb544c2be25"
+        },
+        {
+          "key": "UI_ACTION:9567",
+          "parentKey": "MENU:648",
+          "title": "导出审计记录",
+          "kind": "UI_ACTION",
+          "path": "/system/audit/authorization",
+          "actionKey": "audit-authorization-export",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20421",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "bc6918475d5d05d77d5984ca81840ae81608c28d16c4d9509aea46c8f184f95d"
+        },
+        {
+          "key": "UI_ACTION:9568",
+          "parentKey": "MENU:648",
+          "title": "清理过期授权审计",
+          "kind": "UI_ACTION",
+          "path": "/system/audit/authorization",
+          "actionKey": "audit-authorization-purge",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20404",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20420",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9b8c64cca9c09eb0439741f86ba86b972f3659599f5fa0a95bd636b860423feb"
+        },
+        {
+          "key": "UI_ACTION:9569",
+          "parentKey": "MENU:305",
+          "title": "查看导出任务",
+          "kind": "UI_ACTION",
+          "path": "/export/task",
+          "actionKey": "export-task-view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21051",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5d2df2530bed9029792d8b90bb4121a593eecc54021e5ab81052e46b82e62c10"
+        },
+        {
+          "key": "UI_ACTION:9570",
+          "parentKey": "MENU:305",
+          "title": "下载导出文件",
+          "kind": "UI_ACTION",
+          "path": "/export/task",
+          "actionKey": "export-task-download",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21588",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3210bf9e07619dfdb17cd4d86c9740002606f1f02ba985bd0c1293b854bc109c"
+        },
+        {
+          "key": "UI_ACTION:9571",
+          "parentKey": "MENU:305",
+          "title": "创建导出任务",
+          "kind": "UI_ACTION",
+          "path": "/export/task",
+          "actionKey": "export-task-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21585",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9572",
+          "parentKey": "MENU:306",
+          "title": "新增示例数据",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-usage-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21721",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "22025",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "617e31ce13346c146bf5094f624db285b98e5918fef8c9d5b72c1888de51fa3c"
+        },
+        {
+          "key": "UI_ACTION:9573",
+          "parentKey": "MENU:306",
+          "title": "编辑示例数据",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-usage-update",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "22027",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0f677b24fb19e22f8ceaaab25886e11dbbbbfc849f451517a88802e53b2bd2ef"
+        },
+        {
+          "key": "UI_ACTION:9574",
+          "parentKey": "MENU:306",
+          "title": "删除示例数据",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-usage-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21721",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "22029",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "05fe5adecaf36a3cf261560218ab123cbed120037983598ee7c45c2e3ca103a5"
+        },
+        {
+          "key": "UI_ACTION:9575",
+          "parentKey": "MENU:306",
+          "title": "生成示例数据",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-usage-generate",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21721",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "22033",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "fca2e1c385089c4d014fd95e6075470e0578e8628255d115cffba91198c2e4d5"
+        },
+        {
+          "key": "UI_ACTION:9576",
+          "parentKey": "MENU:306",
+          "title": "清理选中示例数据",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-usage-clear",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21721",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "22031",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9f454afedbf45d9ec8141959db80aa377c9ac2624ec24709664877044ce79b1c"
+        },
+        {
+          "key": "UI_ACTION:9577",
+          "parentKey": "MENU:306",
+          "title": "查看示例数据",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-usage-view",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21722",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cdbc6bed0626b88be6d320e0fa0cd4e5304fafca3cdb02f0fac1c4a6bb472809"
+        },
+        {
+          "key": "UI_ACTION:9578",
+          "parentKey": "MENU:306",
+          "title": "同步导出",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-export-sync",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21585",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "f57565b16b325e385f405a667e1460a2cc95e8f60ccd9941e9ab2efbe8e58878"
+        },
+        {
+          "key": "UI_ACTION:9579",
+          "parentKey": "MENU:306",
+          "title": "异步导出",
+          "kind": "UI_ACTION",
+          "path": "/export/testData",
+          "actionKey": "demo-export-async",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21585",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5c0015baa5dcc64d8896acbf6e007da42b940c0fa1661aadc2bcd2120ca0ad0f"
+        },
+        {
+          "key": "UI_ACTION:9594",
+          "parentKey": "MENU:315",
+          "title": "基本信息",
+          "kind": "TAB",
+          "path": "/profile/setting",
+          "actionKey": "self-basic",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21577",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9fa4b23c0f83f925d779de0990f4043409262afedc9e5f764a5f3a6d3ae7f8bf"
+        },
+        {
+          "key": "UI_ACTION:9595",
+          "parentKey": "MENU:315",
+          "title": "修改密码",
+          "kind": "TAB",
+          "path": "/profile/setting",
+          "actionKey": "self-password",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21579",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e5085d24ac92beb9337e4962d91fb7521b97d8860b5151f6504756abe0111f1c"
+        },
+        {
+          "key": "UI_ACTION:9596",
+          "parentKey": "MENU:315",
+          "title": "安全设置",
+          "kind": "TAB",
+          "path": "/profile/setting",
+          "actionKey": "self-security",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21581",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a9abe105c8a3226903fbae7c7c356a2ede24109ed5988ae0f365cdc9355145c9"
+        },
+        {
+          "key": "UI_ACTION:9618",
+          "parentKey": "MENU:305",
+          "title": "同步导出示例",
+          "kind": "UI_ACTION",
+          "path": "/export/task",
+          "actionKey": "export-task-sync",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21585",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e01b8df746d0bb9d6f65af8014363d9d12403b38f6da07c794ad0495fc3e74d5"
+        },
+        {
+          "key": "UI_ACTION:9619",
+          "parentKey": "MENU:305",
+          "title": "异步导出示例",
+          "kind": "UI_ACTION",
+          "path": "/export/task",
+          "actionKey": "export-task-async",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21585",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ed9c6b2d40ab1a66e8689ca7cadf565a69ce84bb9b210b69febe84ff8626725c"
+        },
+        {
+          "key": "UI_ACTION:9622",
+          "parentKey": "MENU:310",
+          "title": "基本信息",
+          "kind": "TAB",
+          "path": "/profile/center",
+          "actionKey": "profile-base",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21680",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2f9b97f4b6204d7c175925219764eaa3457b0ee365f66287c6261291c399e5d1"
+        },
+        {
+          "key": "UI_ACTION:9623",
+          "parentKey": "MENU:310",
+          "title": "账户安全",
+          "kind": "TAB",
+          "path": "/profile/center",
+          "actionKey": "profile-security",
+          "enabled": true,
+          "requirements": [],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9624",
+          "parentKey": "MENU:310",
+          "title": "登录历史",
+          "kind": "TAB",
+          "path": "/profile/center",
+          "actionKey": "profile-login-history",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20471",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3135a361c2fd780372f1f91b2cd9ffdaa19ee0d7b0287431593fdbeee88d2f01"
+        },
+        {
+          "key": "UI_ACTION:9646",
+          "parentKey": "MENU:9420",
+          "title": "新增目录或页面",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/menus",
+          "actionKey": "menu-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20637",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "f1360ae36ec3e8cbca8341d63b0f0a31039cff11c49fbdf4e957c46944a5aee1"
+        },
+        {
+          "key": "UI_ACTION:9647",
+          "parentKey": "MENU:9420",
+          "title": "修改目录或页面",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/menus",
+          "actionKey": "menu-edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20636",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "24c5ca94bdbfa52167922cadbe0d7489e52872132e395cb46f24d13e7e7370be"
+        },
+        {
+          "key": "UI_ACTION:9648",
+          "parentKey": "MENU:9420",
+          "title": "删除目录或页面",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/menus",
+          "actionKey": "menu-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20635",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "bb8867d4f284828448c6e6e0496c599fb6466f8e8032f883963eb8600e0fd663"
+        },
+        {
+          "key": "UI_ACTION:9649",
+          "parentKey": "MENU:9420",
+          "title": "读取页面访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/menus",
+          "actionKey": "menu-requirements-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20634",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3520595b8150f7106f557da312bc00566af3b72c2e7368b27eca243149d69e81"
+        },
+        {
+          "key": "UI_ACTION:9650",
+          "parentKey": "MENU:9420",
+          "title": "保存页面访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/menus",
+          "actionKey": "menu-requirements-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20383",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20633",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20634",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ef4b05f888474878f88593cfbdede1df05261dc0a296f038866dc5a02579e4cf"
+        },
+        {
+          "key": "UI_ACTION:9651",
+          "parentKey": "MENU:9420",
+          "title": "读取页面接口关联",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/menus",
+          "actionKey": "menu-api-dependencies-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3aebd7eac18a1bbdc126fc3e55154dea3b055987bb13d0907f730946a044f7db"
+        },
+        {
+          "key": "UI_ACTION:9652",
+          "parentKey": "MENU:9420",
+          "title": "保存页面接口关联",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/menus",
+          "actionKey": "menu-api-dependencies-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20636",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a4ea28eacb64bd3839618de22154754dc4c8e56da9fea7d921acc2b9af941467"
+        },
+        {
+          "key": "UI_ACTION:9653",
+          "parentKey": "MENU:9421",
+          "title": "新增页签或按钮",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "ui-action-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20685",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a34104e8c091438cf5070d346ad4d9e6315c42f37a071985258b9481dee249b9"
+        },
+        {
+          "key": "UI_ACTION:9654",
+          "parentKey": "MENU:9421",
+          "title": "编辑页签或按钮",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "ui-action-edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20638",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20679",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20691",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9e177b6670f43a890b7665e82554bd665800e52a8a49caddf3c69bd6300495c4"
+        },
+        {
+          "key": "UI_ACTION:9655",
+          "parentKey": "MENU:9421",
+          "title": "删除页签或按钮",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "ui-action-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20697",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "b9765315b509ac8157f3bc2ca69c9d379d859397433179478181b3d5227f48bf"
+        },
+        {
+          "key": "UI_ACTION:9656",
+          "parentKey": "MENU:9421",
+          "title": "读取页签或按钮访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "ui-action-requirements-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20703",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2657e0114c859a5f667bb3adfbee2ef80cf186b1607cfda9763764a6aaa8a324"
+        },
+        {
+          "key": "UI_ACTION:9657",
+          "parentKey": "MENU:9421",
+          "title": "保存页签或按钮访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "ui-action-requirements-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20383",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20703",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20709",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "bd85e5066504f6a8afdd7e850e59359ae27f097ff7487fb8aa6fbf088129b7b3"
+        },
+        {
+          "key": "UI_ACTION:9658",
+          "parentKey": "MENU:9422",
+          "title": "新增后端接口",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "api-endpoint-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20727",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "22ac1336654943649d68b5dec955cf9fa2d21ca06b130fe328b7091d0e29b561"
+        },
+        {
+          "key": "UI_ACTION:9659",
+          "parentKey": "MENU:9422",
+          "title": "编辑后端接口",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "api-endpoint-edit",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20721",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20733",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cc25211d5c22d9f566b5e4d033f82ece2b90a310a65981184f7232f81d1069c4"
+        },
+        {
+          "key": "UI_ACTION:9660",
+          "parentKey": "MENU:9422",
+          "title": "删除后端接口",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "api-endpoint-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20739",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "6319f554097c2d8089f56d7ad53af90e1a4965aeca604da93ffe9afb3c3fcc21"
+        },
+        {
+          "key": "UI_ACTION:9661",
+          "parentKey": "MENU:9422",
+          "title": "读取后端接口访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "api-endpoint-requirements-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20745",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ce2184ef5048a8a6797a8126c109841d7f6abb72d8e67fe5dabc2f0a8e84b413"
+        },
+        {
+          "key": "UI_ACTION:9662",
+          "parentKey": "MENU:9422",
+          "title": "保存后端接口访问要求",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "api-endpoint-requirements-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20383",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20745",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20751",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3e8adce9c484266096119ab22f1a18870ca3fcdfac14957f79cfe079462c4268"
+        },
+        {
+          "key": "UI_ACTION:9663",
+          "parentKey": "MENU:9421",
+          "title": "读取按钮接口关联",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "ui-action-api-dependencies-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3a210d892cc5fa4789886a454a96a98eeb086795aa62b782be88e6d97eceb8cf"
+        },
+        {
+          "key": "UI_ACTION:9664",
+          "parentKey": "MENU:9421",
+          "title": "保存按钮接口关联",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/ui-actions",
+          "actionKey": "ui-action-api-dependencies-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20673",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20691",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7bbda3115f2a3a9b751b184d7676c9abf517fcc2718b8166e538599573d0564e"
+        },
+        {
+          "key": "UI_ACTION:9665",
+          "parentKey": "MENU:9422",
+          "title": "查看接口关联资源",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "api-endpoint-dependents",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a42365334fdd9a0dfa8925cfd9ee723591732c807b464741b636a7d24c4ea7ad"
+        },
+        {
+          "key": "UI_ACTION:9686",
+          "parentKey": "UI_ACTION:9435",
+          "title": "编辑字典类型",
+          "kind": "UI_ACTION",
+          "path": "/platform/dicts",
+          "actionKey": "dict-type-update",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20526",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20527",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "c0f79cd73f6fcaa47da8c17274a82a3684fbdf266e92e35bb547522c96c1baad"
+        },
+        {
+          "key": "UI_ACTION:9687",
+          "parentKey": "UI_ACTION:9436",
+          "title": "编辑字典项",
+          "kind": "UI_ACTION",
+          "path": "/platform/dicts",
+          "actionKey": "dict-item-update",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20520",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20521",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e6b7725e3a2f07f78bbe89a28e3f7195411516a39739c5e0446d855d17b4a200"
+        },
+        {
+          "key": "UI_ACTION:9688",
+          "parentKey": "UI_ACTION:9437",
+          "title": "查看租户覆盖差异",
+          "kind": "UI_ACTION",
+          "path": "/platform/dicts",
+          "actionKey": "override-detail",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20522",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "6dba9a11ac429ef5dcb0f5fea17493800102a9b6bbbe40df13db44fbf72bae49"
+        },
+        {
+          "key": "UI_ACTION:9691",
+          "parentKey": "UI_ACTION:9458",
+          "title": "新增角色继承",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "hierarchy-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "b5b0cb5bcca780cb5ef0a7a7abfc5cea9191a1bc6ca3224a9f451d102d42327a"
+        },
+        {
+          "key": "UI_ACTION:9692",
+          "parentKey": "UI_ACTION:9458",
+          "title": "删除角色继承",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "hierarchy-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "232a1b4a80b39b98a5210fba1bcb3fd02430f54d862a7b8533f4bf9b7bf5a082"
+        },
+        {
+          "key": "UI_ACTION:9693",
+          "parentKey": "UI_ACTION:9459",
+          "title": "新增互斥约束",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "mutex-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "669d364b6115b1b2429bcf4a2db429f1d3b3bb989c3f335ab159ca0f8ec5cbd2"
+        },
+        {
+          "key": "UI_ACTION:9694",
+          "parentKey": "UI_ACTION:9459",
+          "title": "删除互斥约束",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "mutex-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2e04bd0b96015079934a90c1055ee7cb1762e912473bfd6c1aca29bd3ba2a3f8"
+        },
+        {
+          "key": "UI_ACTION:9695",
+          "parentKey": "UI_ACTION:9460",
+          "title": "新增先决条件",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "prerequisite-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "d2062576c67a30cd055a4b3e9900e6668c7f608a3429fe5d6971b20f760a0484"
+        },
+        {
+          "key": "UI_ACTION:9696",
+          "parentKey": "UI_ACTION:9460",
+          "title": "删除先决条件",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "prerequisite-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "4f5ab5759405109a5a97e516ba765dbc7ced994622f232abff696ab91323bf83"
+        },
+        {
+          "key": "UI_ACTION:9697",
+          "parentKey": "UI_ACTION:9461",
+          "title": "新增基数限制",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "cardinality-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "4deb76b32fc0fdb85f3a17d57c9ed8fea20f602cbefd0ff1eeda34d88d5a9267"
+        },
+        {
+          "key": "UI_ACTION:9698",
+          "parentKey": "UI_ACTION:9461",
+          "title": "删除基数限制",
+          "kind": "UI_ACTION",
+          "path": "/platform/role-constraints",
+          "actionKey": "cardinality-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20492",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20499",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "02badeab530c24387b2de1745466d2555f56035769097178b3cf77955e37117f"
+        },
+        {
+          "key": "UI_ACTION:9709",
+          "parentKey": "UI_ACTION:9469",
+          "title": "流程草稿",
+          "kind": "TAB",
+          "path": "/platform/process",
+          "actionKey": "process-model-drafts",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20259",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "38e62f6ab0dbee5319a18ae184e289af5f34797910df35a5327cd76bd0b8d09b"
+        },
+        {
+          "key": "UI_ACTION:9710",
+          "parentKey": "UI_ACTION:9469",
+          "title": "流程设计",
+          "kind": "TAB",
+          "path": "/platform/process",
+          "actionKey": "process-model-design",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20266",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2e61c044f434d87ef2d534828d21c0c6c5e5fd0a092aae61eb12f390b5df7d15"
+        },
+        {
+          "key": "UI_ACTION:9711",
+          "parentKey": "UI_ACTION:9470",
+          "title": "预览流程定义",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-definition-preview",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20200",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "397ee4fc93198985a29b9ee52c7008cfecc91c5f60265952fd2ea8b65d6d636b"
+        },
+        {
+          "key": "UI_ACTION:9712",
+          "parentKey": "UI_ACTION:9471",
+          "title": "挂起流程实例",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-suspend",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20151",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "bed5d3f85e34ea9c78bc19848feb00407a43dd5e9aa46a3b36b57975b3d8a6a8"
+        },
+        {
+          "key": "UI_ACTION:9713",
+          "parentKey": "UI_ACTION:9471",
+          "title": "激活流程实例",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-activate",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20158",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "9480ea40ca55407211643f2305630aa58dcb2012df108e6cc9c86ab42b9a66a6"
+        },
+        {
+          "key": "UI_ACTION:9714",
+          "parentKey": "UI_ACTION:9471",
+          "title": "取消流程实例",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20186",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "bb834ae37cfb3986e62c5a66711999eb5ebd01329c488bf75cdcfb812fc1129a"
+        },
+        {
+          "key": "UI_ACTION:9715",
+          "parentKey": "UI_ACTION:9471",
+          "title": "查看实例任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-tasks",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20144",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "87e2df856a0eeba92a4e31512f3021f4be2269db6acb5e34824cb31a50489ead"
+        },
+        {
+          "key": "UI_ACTION:9716",
+          "parentKey": "UI_ACTION:9471",
+          "title": "领取实例任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-claim",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20130",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5662df21510f314688d285470fbc9cfc9408fc456e66fbdcc7f1bb593b18111b"
+        },
+        {
+          "key": "UI_ACTION:9717",
+          "parentKey": "UI_ACTION:9471",
+          "title": "完成实例任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-complete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20137",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "776ad23c2efa3ffd769952217c320e4f2cb1c46aa4cd6fd232887440ed3c99a0"
+        },
+        {
+          "key": "UI_ACTION:9718",
+          "parentKey": "UI_ACTION:9472",
+          "title": "领取流程任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-task-claim",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20130",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "92670fd73a275cafc464d68bc0cfba38a9fed14b98afba1980254e0cbd006f62"
+        },
+        {
+          "key": "UI_ACTION:9719",
+          "parentKey": "UI_ACTION:9472",
+          "title": "完成流程任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-task-complete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20137",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "483c70267e62e4c1085a03520095ef26c9df14a387edebe99cc05022c1761051"
+        },
+        {
+          "key": "UI_ACTION:9725",
+          "parentKey": "UI_ACTION:9487",
+          "title": "新建任务链",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21202",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "1881fbf2adcaf086eb03864d7a304382f339ea066556f14fdd5d958ff45c1dc4"
+        },
+        {
+          "key": "UI_ACTION:9726",
+          "parentKey": "UI_ACTION:9487",
+          "title": "配置任务链",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-update",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21180",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21203",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3b14d72704aaa9c9039dcaa4c6e6d3c83f389fb4e02724b9da085768ec54332a"
+        },
+        {
+          "key": "UI_ACTION:9727",
+          "parentKey": "UI_ACTION:9487",
+          "title": "删除任务链",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21204",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "c5d15d347f87e95aa14cb3c132aa086ffefafb5b1708dbd875b45ce8d33454f5"
+        },
+        {
+          "key": "UI_ACTION:9728",
+          "parentKey": "UI_ACTION:9487",
+          "title": "执行任务链",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-execute",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21180",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21311",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21694",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "90a50c13dda7608e6ad7144c900425f66fc840d8ef562ed69def63f7adae0ad0"
+        },
+        {
+          "key": "UI_ACTION:9729",
+          "parentKey": "UI_ACTION:9488",
+          "title": "新建任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21076",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21154",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7c061fde5093ee9eeec4f23b9687736123adadcd2df6536853d1af0cd7055dbc"
+        },
+        {
+          "key": "UI_ACTION:9730",
+          "parentKey": "UI_ACTION:9488",
+          "title": "配置任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task-update",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21076",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21132",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21155",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3c212f791a7626248e923710f9f9998d2c0186822aadf22340be7d93d786c9db"
+        },
+        {
+          "key": "UI_ACTION:9731",
+          "parentKey": "UI_ACTION:9488",
+          "title": "删除任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21156",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "49fcc039191f9989063d9ed81ae6eb11db40c34d7837719a042fa4072302ab8e"
+        },
+        {
+          "key": "UI_ACTION:9732",
+          "parentKey": "UI_ACTION:9488",
+          "title": "执行任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task-execute",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21132",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21701",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "cdd288da694b40810f738c0a27aac0f928a35bcadac693d23643f163d8b87be0"
+        },
+        {
+          "key": "UI_ACTION:9733",
+          "parentKey": "UI_ACTION:9488",
+          "title": "查看任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21132",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "f456e058c48c430e0b365b53dda12acacad8acf24b4e56b81911fba1eebd20e6"
+        },
+        {
+          "key": "UI_ACTION:9734",
+          "parentKey": "UI_ACTION:9488",
+          "title": "查看任务执行记录",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task-runs",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21388",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7f688664c4cdd31c394a4b61ac6398c52353f6a239b2281cb87042c2196b58b0"
+        },
+        {
+          "key": "UI_ACTION:9735",
+          "parentKey": "UI_ACTION:9488",
+          "title": "查看任务实例日志",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-task-run-log",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21404",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a45539dac4e4edd81d1ba585966ed6e45e8ccd1923018d8bde7f1f6f016784f8"
+        },
+        {
+          "key": "UI_ACTION:9736",
+          "parentKey": "UI_ACTION:9487",
+          "title": "节点编排",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-editor",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21131",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21180",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21311",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21312",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0a018ee9bb05cef069804963de80ef9db8cda541fadd31368e9ea0d756fa2adb"
+        },
+        {
+          "key": "UI_ACTION:9737",
+          "parentKey": "UI_ACTION:9487",
+          "title": "新建编排草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-version-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21313",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "a68cbf207be60b2b55b2368a6166ab8ef186f5f9a4ddd0d9a3b6b23e3be6b65a"
+        },
+        {
+          "key": "UI_ACTION:9738",
+          "parentKey": "UI_ACTION:9487",
+          "title": "保存编排草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-version-update",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21314",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "17fe3e00f6eb3f072bcc40351a251515128ce50f1f5d9a7815f25b27a729e2b4"
+        },
+        {
+          "key": "UI_ACTION:9739",
+          "parentKey": "UI_ACTION:9487",
+          "title": "保存并发布编排",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-version-publish",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21315",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0b0c11bf6a6ca3be0a5284021fad49b6fe6cbabd473edad08127b26572188822"
+        },
+        {
+          "key": "UI_ACTION:9740",
+          "parentKey": "UI_ACTION:9487",
+          "title": "归档编排版本",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-version-archive",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21316",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3c9500edfa3605c1ca1239c9d7cabd993f45410196aa86ee94a115c6d262cd01"
+        },
+        {
+          "key": "UI_ACTION:9741",
+          "parentKey": "UI_ACTION:9487",
+          "title": "删除编排草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-chain-version-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21317",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "58f99ecb61b7d364a4b6cd5554ea6c69be4ee217187ce5c0d1b10e0c577d4ce3"
+        },
+        {
+          "key": "UI_ACTION:9742",
+          "parentKey": "UI_ACTION:9490",
+          "title": "查看任务链运行",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-run-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21380",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "f37f3ab139eebb4bc3823de4ec871a5862a098bd944a32750a43a9c807a374ed"
+        },
+        {
+          "key": "UI_ACTION:9743",
+          "parentKey": "UI_ACTION:9490",
+          "title": "查看运行节点",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-run-nodes",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21312",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21388",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21404",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7f2660499448f1776a7b758b675ea1cc6ed561c9fc819166055b8c669ede4ccc"
+        },
+        {
+          "key": "UI_ACTION:9744",
+          "parentKey": "UI_ACTION:9490",
+          "title": "停止运行",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-run-stop",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21380",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21696",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "403a1bb4cf3c07ccb08bfebc0343f70231d3a1cb62dd83fa16c19c064ef14a98"
+        },
+        {
+          "key": "UI_ACTION:9745",
+          "parentKey": "UI_ACTION:9490",
+          "title": "重试运行",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-run-retry",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21380",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21695",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "14bcd664fcf9dd83b7769e71ecdac34d3d37f0e66b41d9b71240641e02e051b2"
+        },
+        {
+          "key": "UI_ACTION:9746",
+          "parentKey": "UI_ACTION:9490",
+          "title": "触发节点",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-node-trigger",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21380",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21388",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21700",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5d0135c381617039ed16d7fc6f198763026539b7ecacbfedf57b29eaa288a159"
+        },
+        {
+          "key": "UI_ACTION:9747",
+          "parentKey": "UI_ACTION:9490",
+          "title": "重试节点",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-node-retry",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21380",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21388",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21699",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3e1319e3ad91970cf5b148919a5ff2b33fe727bbf142a647fa079e7861017752"
+        },
+        {
+          "key": "UI_ACTION:9748",
+          "parentKey": "UI_ACTION:9490",
+          "title": "暂停节点",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-node-pause",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21380",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21388",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21697",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "10e996015534f8534f41fd5452469692378c1f3232a08674010833327927a599"
+        },
+        {
+          "key": "UI_ACTION:9749",
+          "parentKey": "UI_ACTION:9490",
+          "title": "恢复节点",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-node-resume",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21380",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21388",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21698",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "17898038c0f7941c04139b29b974b612ee134c3efa463679782be4b6572bbf2c"
+        },
+        {
+          "key": "UI_ACTION:9750",
+          "parentKey": "UI_ACTION:9489",
+          "title": "查看执行日志详情",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-execution-detail",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21404",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "975641428ae3088fa495ebbb2bcfc38fa2f5eac9cd071c811750aa776c7d38b1"
+        },
+        {
+          "key": "UI_ACTION:9751",
+          "parentKey": "UI_ACTION:9489",
+          "title": "暂停执行",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-execution-pause",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21404",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21459",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21404",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21459",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21460",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "21404",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "21459",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "21461",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "1bc65f5bd3d75940b195b2bec7efe8c8cdf47e32a3ff4e8df67916346043819d"
+        },
+        {
+          "key": "UI_ACTION:9752",
+          "parentKey": "UI_ACTION:9489",
+          "title": "恢复执行",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-execution-resume",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21404",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21459",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21460",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21404",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21459",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21460",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21461",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5f7ea2ca720b71a6070ff3e412bfac06af275f68d0e777841075962420719975"
+        },
+        {
+          "key": "UI_ACTION:9753",
+          "parentKey": "UI_ACTION:9489",
+          "title": "终止执行",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-execution-terminate",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21404",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21459",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21461",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21404",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21459",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21460",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "21461",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2a673543cb5fbc53077e600302519ba30b5d8bdd1b251639d547974d1a9c3eef"
+        },
+        {
+          "key": "UI_ACTION:9754",
+          "parentKey": "UI_ACTION:9491",
+          "title": "查看调度审计详情",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-audit-detail",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21067",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "01ab93849f3aa77524881d7685054aea7bf57bc3934ffd1570c06c45746c711b"
+        },
+        {
+          "key": "UI_ACTION:9757",
+          "parentKey": "UI_ACTION:9470",
+          "title": "启动流程",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-definition-start",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "1920",
+              "negated": false
+            },
+            {
+              "group": 1,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "1923",
+              "negated": false
+            },
+            {
+              "group": 2,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "1926",
+              "negated": false
+            },
+            {
+              "group": 3,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "1929",
+              "negated": false
+            },
+            {
+              "group": 4,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 5,
+              "permissionId": "1932",
+              "negated": false
+            },
+            {
+              "group": 5,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 6,
+              "permissionId": "1935",
+              "negated": false
+            },
+            {
+              "group": 6,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 7,
+              "permissionId": "1938",
+              "negated": false
+            },
+            {
+              "group": 7,
+              "permissionId": "20193",
+              "negated": false
+            },
+            {
+              "group": 8,
+              "permissionId": "1941",
+              "negated": false
+            },
+            {
+              "group": 8,
+              "permissionId": "20193",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "c3a1d3edee95ba4b5b713066f80e6d4af3ece6d195bed0a45a5f47c9419fd75b"
+        },
+        {
+          "key": "UI_ACTION:9758",
+          "parentKey": "UI_ACTION:9490",
+          "title": "查看运行控制",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-run-control-read",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "22071",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "4804cf031893b6f1b09aba07ceef82622ced997c79bc1a201e4a1926b6796af5"
+        },
+        {
+          "key": "UI_ACTION:9759",
+          "parentKey": "UI_ACTION:9490",
+          "title": "暂停任务链运行推进",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-run-control-pause",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "22072",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "0d229f16666221892cfba133a2ad2181951b01aa900dfee5e240dd73b22f9bc0"
+        },
+        {
+          "key": "UI_ACTION:9760",
+          "parentKey": "UI_ACTION:9490",
+          "title": "恢复任务链运行推进",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-run-control-resume",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "22073",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3f5950cc10d7c629a65b62975ec4e5dd8e877551ace733f8d097f35f4330adcc"
+        },
+        {
+          "key": "UI_ACTION:9762",
+          "parentKey": "UI_ACTION:9471",
+          "title": "批量挂起流程实例",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-batch-suspend",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20151",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ecb698c73876db13fb2b75c0ac091870044c80b7bef2346eb644be31e76353c8"
+        },
+        {
+          "key": "UI_ACTION:9763",
+          "parentKey": "UI_ACTION:9471",
+          "title": "批量激活流程实例",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-batch-activate",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20158",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "01801d88a2eca534aa11f4f6a12d4ebfc6b05def6ff654761d9efafbac12d63e"
+        },
+        {
+          "key": "UI_ACTION:9764",
+          "parentKey": "UI_ACTION:9471",
+          "title": "批量取消流程实例",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-instance-batch-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20186",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "45da4ec930fa5fe4cd8fa24bd9ea8b48fdda56f3fd37f7001bf0f6ac7ec73587"
+        },
+        {
+          "key": "UI_ACTION:9765",
+          "parentKey": "UI_ACTION:9472",
+          "title": "批量领取流程任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-task-batch-claim",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20130",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "91effe336a1521d638cde98bd18377c3e885367c254d36c60bc0f8edf60fe02d"
+        },
+        {
+          "key": "UI_ACTION:9766",
+          "parentKey": "UI_ACTION:9472",
+          "title": "批量完成流程任务",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-task-batch-complete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20137",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2437979bf071f20c58d52f7b152ac7bf10adae885c44e3560ef31e44cd48ff56"
+        },
+        {
+          "key": "UI_ACTION:9767",
+          "parentKey": "UI_ACTION:9490",
+          "title": "查看运行节点详情",
+          "kind": "UI_ACTION",
+          "path": "/platform/scheduling",
+          "actionKey": "scheduling-node-detail",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21396",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ffa36a46f7d36b55dcfdd599340f15bd894683fe6d227882586963b12db112a2"
+        },
+        {
+          "key": "UI_ACTION:9768",
+          "parentKey": "UI_ACTION:9594",
+          "title": "保存本人资料",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-profile-save",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21577",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21578",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21579",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21680",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "40ed652c1e67fe2b8ee5780a384ea06088c1944a8c5883d5ced1dd36f255b171"
+        },
+        {
+          "key": "UI_ACTION:9769",
+          "parentKey": "UI_ACTION:9595",
+          "title": "修改本人密码",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-password-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21579",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21580",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "266521313387805959bc60e0f4dca257f1a02fcff42d3b35b4a6b60a671cd9b2"
+        },
+        {
+          "key": "UI_ACTION:9770",
+          "parentKey": "UI_ACTION:9594",
+          "title": "上传本人头像",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-avatar-write",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21679",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21680",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "35653d01e03909ad9c5f20a5aa391e812e9655dff126c6f9478b9465e6675ee1"
+        },
+        {
+          "key": "UI_ACTION:9771",
+          "parentKey": "UI_ACTION:9594",
+          "title": "删除本人头像",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-avatar-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21678",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21680",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "227a974de29d80dfb95c6892d74d4499f0db7254292b3771c4af1460e2d576e1"
+        },
+        {
+          "key": "UI_ACTION:9800",
+          "parentKey": "UI_ACTION:9596",
+          "title": "解绑本人验证器",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-totp-revoke",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "21581",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "21584",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "2a021cc4e9b4569448ace038788dd8c929faa667b38f4f9ed4b1fc9348ced5ed"
+        },
+        {
+          "key": "UI_ACTION:9808",
+          "parentKey": "UI_ACTION:9622",
+          "title": "编辑个人设置",
+          "kind": "UI_ACTION",
+          "path": "/profile/center",
+          "actionKey": "profile-settings",
+          "enabled": true,
+          "requirements": [],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9809",
+          "parentKey": "UI_ACTION:9623",
+          "title": "绑定两步验证",
+          "kind": "UI_ACTION",
+          "path": "/profile/center",
+          "actionKey": "profile-totp-bind",
+          "enabled": true,
+          "requirements": [],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9824",
+          "parentKey": "UI_ACTION:9596",
+          "title": "下线指定会话",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-session-revoke",
+          "enabled": true,
+          "requirements": [],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9825",
+          "parentKey": "UI_ACTION:9596",
+          "title": "下线其他会话",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-sessions-revoke-others",
+          "enabled": true,
+          "requirements": [],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9826",
+          "parentKey": "UI_ACTION:9596",
+          "title": "绑定两步验证",
+          "kind": "UI_ACTION",
+          "path": "/profile/setting",
+          "actionKey": "self-totp-bind",
+          "enabled": true,
+          "requirements": [],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "key": "UI_ACTION:9848",
+          "parentKey": "UI_ACTION:9709",
+          "title": "新建流程草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20273",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "c59d31a9b6dbc969109664e3388b8bf1505e98a8654daa8b2923971ad07fe805"
+        },
+        {
+          "key": "UI_ACTION:9849",
+          "parentKey": "UI_ACTION:9709",
+          "title": "校验流程草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-validate",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20245",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "6a9ba26a1f46595ef090eeba2a8fbde2263a0f2ac297b787cda9dc1f86a11125"
+        },
+        {
+          "key": "UI_ACTION:9850",
+          "parentKey": "UI_ACTION:9709",
+          "title": "部署流程草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-deploy",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20287",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "7f75f950d1dd7314c0d5aa58518f36844b6dd2941e867e6bc27c80f1a7f094bc"
+        },
+        {
+          "key": "UI_ACTION:9851",
+          "parentKey": "UI_ACTION:9709",
+          "title": "删除流程草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-delete",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20252",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "57f0fea8bc6b90025330d039dbf08a1c4cba7d741fccfa997a3c345e416052d5"
+        },
+        {
+          "key": "UI_ACTION:9852",
+          "parentKey": "UI_ACTION:9710",
+          "title": "保存流程设计",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-save",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20280",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "c2faee4c319bfc66edca218f1c330dd50788545e7f5bce630c62e406da9e752b"
+        },
+        {
+          "key": "UI_ACTION:9853",
+          "parentKey": "UI_ACTION:9709",
+          "title": "从平台模板创建草稿",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-template-create",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20273",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3b9f521f8dac7f4da0704f517eade82f4507d8d303e774a3e519068c4c30e606"
+        },
+        {
+          "key": "UI_ACTION:9854",
+          "parentKey": "UI_ACTION:9709",
+          "title": "校验平台流程模板",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-template-validate",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20245",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20273",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "5870f1942cb2c49ce4c9530224c68b9e66825e3f58c68fa4647db5252824ab15"
+        },
+        {
+          "key": "UI_ACTION:9855",
+          "parentKey": "UI_ACTION:9709",
+          "title": "创建并部署平台模板",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-template-deploy",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20245",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20273",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20287",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "ead076e027fbac1a61fcd2beadb9c76fd9984d61228fc48f5d61309a18ee3cce"
+        },
+        {
+          "key": "UI_ACTION:9856",
+          "parentKey": "UI_ACTION:9709",
+          "title": "批量部署平台模板",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-template-batch-deploy",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20245",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20273",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20287",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "d41e5a587ddbe5cf394ec76dcfbcf020c8a26695eb838a4afeaa543d0b790c5d"
+        },
+        {
+          "key": "UI_ACTION:9857",
+          "parentKey": "UI_ACTION:9710",
+          "title": "部署流程设计",
+          "kind": "UI_ACTION",
+          "path": "/platform/process",
+          "actionKey": "process-model-design-deploy",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20238",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "243be07518a04670bf6eac6130e5a7c7eaa719a379cdb0a7e23fcc62cae8b7df"
+        },
+        {
+          "key": "UI_ACTION:9858",
+          "parentKey": "MENU:9422",
+          "title": "配置业务操作二次验证",
+          "kind": "UI_ACTION",
+          "path": "/system/resource/api-endpoints",
+          "actionKey": "api-endpoint-operation-verification-change",
+          "enabled": true,
+          "requirements": [
+            {
+              "group": 0,
+              "permissionId": "20715",
+              "negated": false
+            },
+            {
+              "group": 0,
+              "permissionId": "20751",
+              "negated": false
+            }
+          ],
+          "accountBaseline": false,
+          "businessIssue": "",
+          "dependencyRevision": "3bce578662c87eea6ec84fccde60a6711db17e7bb45263d2aa8b383ab07432f9"
+        }
+      ],
+      "selectedKeys": []
+    }
+  },
+  {
+    "name": "test role deleted",
+    "status": 400,
+    "body": {
+      "detail": "角色仍有绑定或历史引用，请停用角色并显式治理关联",
+      "instance": "/sys/roles/4191",
+      "status": 400,
+      "title": "参数校验失败",
+      "code": 40001,
+      "path": "/sys/roles/4191",
+      "traceId": "e241a3ea294ce9055649b670bc3ba714",
+      "requestId": "010cecae46ce4034b95178ae96e0dc46"
+    }
+  },
+  {
+    "name": "test role disabled preserving approval audit",
+    "status": 204,
+    "body": ""
+  },
+  {
+    "name": "test account soft deleted",
+    "status": 200,
+    "body": {
+      "subjectId": "1481",
+      "scopeType": "PLATFORM",
+      "permissionsVersion": "8ccf2a0d999682f61326160c94c63339c550f39f19dd180b8fada812264ad78d",
+      "userId": "3298",
+      "revision": "2",
+      "definition": {
+        "username": "test-edit-function-nov",
+        "userCode": "TEST_EDIT_FUNCTION_NOV",
+        "enabled": false,
+        "accountNonExpired": false,
+        "accountNonLocked": false,
+        "credentialsNonExpired": false
+      },
+      "builtin": false,
+      "deleted": true,
+      "editPresentation": {
+        "state": "UNAVAILABLE",
+        "editableFields": []
+      }
+    }
+  },
+  {
+    "name": "final test product list",
+    "status": 200,
+    "body": {
+      "total": "0",
+      "rows": []
+    }
+  },
+  {
+    "name": "deleted test user old session invalid",
+    "status": 401
+  }
+]

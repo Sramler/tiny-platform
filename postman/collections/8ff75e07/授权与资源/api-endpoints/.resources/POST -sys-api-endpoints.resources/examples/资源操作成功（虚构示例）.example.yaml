@@ -1,0 +1,30 @@
+$kind: http-example
+id: 5b3c7af3-9c0b-5bd2-af79-369c2fb606a0
+request:
+  url: "{{baseUrl}}/sys/api-endpoints"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "example_read",
+        "title": "演示读取",
+        "uri": "/example/items/{id}",
+        "method": "GET",
+        "enabled": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "71"
+      }
+order: 1000

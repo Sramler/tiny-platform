@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "bb0eff20-6213-543a-9bfa-7487b801bf1a",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"ruleCode\": \"invoice\",\n  \"requestId\": \"demo-manual-42\",\n  \"businessType\": \"invoice\",\n  \"businessId\": \"invoice-42\",\n  \"number\": \"INV-MANUAL-42\",\n  \"reason\": \"演示手工登记\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "6e186583-0a49-5a7a-89c4-efde161ee41e",
+        "type": "incoming",
+        "content": "{\n  \"value\": \"INV-MANUAL-42\",\n  \"sequence\": \"0\",\n  \"periodKey\": \"MANUAL\",\n  \"partitionKey\": \"\",\n  \"ruleVersion\": 1,\n  \"allocationId\": \"42\"\n}"
+      }
+    ]
+  }
+}

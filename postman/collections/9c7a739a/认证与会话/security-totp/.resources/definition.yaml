@@ -1,0 +1,4 @@
+$kind: collection
+id: 9f46df60-bc86-5856-83b5-a985b33702d6
+name: security/totp
+order: 5000

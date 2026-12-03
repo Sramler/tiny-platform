@@ -1,0 +1,11 @@
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+13:44:25.215 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2
+13:44:25.235 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2
+13:44:25.301 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_VERIFIED subject=1481 scope=PLATFORM action=access:permission:read revision=2 method=PASSWORD
+13:44:25.324 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2
+13:44:25.331 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2
+13:44:25.332 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2
+13:44:25.332 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2
+13:44:25.333 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2
+13:44:25.333 [main] INFO com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification -- OPERATION_VERIFICATION_REQUIRED subject=1481 scope=Scope[kind=PLATFORM, id=platform] action=access:permission:read revision=2

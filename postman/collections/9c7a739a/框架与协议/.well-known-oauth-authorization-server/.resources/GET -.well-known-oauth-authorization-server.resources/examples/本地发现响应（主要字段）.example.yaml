@@ -1,0 +1,29 @@
+$kind: http-example
+id: 6dea50ec-ad38-5571-ad29-b8c7544e05e4
+request:
+  url: "{{baseUrl}}/.well-known/oauth-authorization-server"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "issuer": "http://localhost:9000",
+        "authorization_endpoint": "http://localhost:9000/oauth2/authorize",
+        "token_endpoint": "http://localhost:9000/oauth2/token",
+        "jwks_uri": "http://localhost:9000/oauth2/jwks",
+        "code_challenge_methods_supported": [
+          "S256"
+        ],
+        "response_types_supported": [
+          "code"
+        ]
+      }
+order: 1000

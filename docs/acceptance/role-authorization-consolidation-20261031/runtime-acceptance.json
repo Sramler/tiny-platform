@@ -1,0 +1,40 @@
+{
+  "taskStarted": "2026-10-31",
+  "accepted": "2026-11-01",
+  "debugPid": 32034,
+  "subject": "1481",
+  "environment": "original IDEA dev DEBUG + npm dev 5173 + actual tiny_web",
+  "reads": [
+    {
+      "path": "/sys/users/current",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles?page=0&size=20",
+      "status": 200,
+      "rows": 20
+    },
+    {
+      "path": "/platform/role-assignment-requests?page=0&size=20",
+      "status": 200,
+      "rows": 12
+    },
+    {
+      "path": "/platform/role-assignment-requests/12",
+      "status": 200
+    },
+    {
+      "path": "/platform/policies/proposals?page=0&size=20",
+      "status": 200,
+      "epoch": 17,
+      "pending": 0
+    }
+  ],
+  "beforeAfterFingerprints": "all 8 equal",
+  "businessWritesPerformed": false,
+  "newAuthorization": false,
+  "screenshots": [
+    "roles-after-consolidation.png",
+    "approval-queue-after-consolidation.png"
+  ]
+}

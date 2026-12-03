@@ -1,0 +1,25 @@
+$kind: http-request
+id: a1bbc50c-13b9-5f22-b448-b3363f93f3d1
+name: GET /platform/role-constraints/mutex
+description: |-
+  GET /platform/role-constraints/mutex
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：使用获准的平台活动作用域。无查询参数或请求体。返回规则数组，角色 ID 为字符串。
+
+  示例标识为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleConstraintRuleController.java:100`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/role-constraints/mutex"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("角色规则或选项响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-role-constraints-mutex.resources/examples
+order: 2000

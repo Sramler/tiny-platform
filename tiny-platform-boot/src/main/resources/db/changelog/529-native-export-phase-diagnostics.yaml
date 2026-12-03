@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 529-native-export-phase-diagnostics
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE pbac_export_job
+                ADD COLUMN dispatch_revision BIGINT NOT NULL DEFAULT 0,
+                ADD COLUMN dispatch_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+                ADD COLUMN dispatch_reason VARCHAR(64) NULL,
+                ADD COLUMN dispatch_next_at DATETIME(6) NULL,
+                ADD COLUMN retention_revision BIGINT NOT NULL DEFAULT 0,
+                ADD COLUMN retention_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+                ADD COLUMN retention_reason VARCHAR(64) NULL,
+                ADD COLUMN retention_next_at DATETIME(6) NULL,
+                ADD INDEX idx_pbac_export_dispatch_due (status, dispatch_blocked, dispatch_next_at),
+                ADD INDEX idx_pbac_export_retention_due (retention_blocked, retention_next_at, status);

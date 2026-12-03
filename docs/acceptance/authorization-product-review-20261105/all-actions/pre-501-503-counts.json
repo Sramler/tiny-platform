@@ -1,0 +1,10 @@
+{
+  "observedAt": "2026-11-05T10:10:55.865139+00:00",
+  "database": "tiny_web",
+  "roles": 64,
+  "users": 21,
+  "role_permission": 940,
+  "role_navigation_grant": 418,
+  "migration500": "EXECUTED",
+  "migrations501to503": "NOT_EXECUTED"
+}

@@ -1,0 +1,30 @@
+$kind: http-example
+id: a8eda55f-326b-5c08-93de-a3a85a1d4d9b
+request:
+  url: "{{baseUrl}}/dict/items"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dictTypeId": 42,
+        "value": "1",
+        "label": "启用",
+        "enabled": true,
+        "sortOrder": 0
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "id": 71
+      }
+order: 1000

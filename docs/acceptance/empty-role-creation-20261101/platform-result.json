@@ -1,0 +1,47 @@
+{
+  "scope": "PLATFORM",
+  "actor": "1481",
+  "code": "ROLE_EMPTY_ACCEPT_PLATFORM",
+  "status": 201,
+  "body": {
+    "id": "4189"
+  },
+  "checks": [
+    {
+      "path": "/sys/roles/4189",
+      "status": 200,
+      "keys": [
+        "id",
+        "name",
+        "code",
+        "builtin",
+        "enabled",
+        "createdAt",
+        "updatedAt",
+        "approvalMode",
+        "riskLevel"
+      ]
+    },
+    {
+      "path": "/sys/roles/4189/navigation-grants",
+      "status": 200,
+      "revision": "0",
+      "selectedKeys": [],
+      "keys": [
+        "revision",
+        "catalogRevision",
+        "nodes",
+        "selectedKeys"
+      ]
+    },
+    {
+      "path": "/sys/roles/4189/permissions",
+      "status": 200,
+      "keys": [],
+      "size": 0
+    }
+  ],
+  "deletedStatus": 204,
+  "policyEpoch": "17",
+  "pending": 0
+}

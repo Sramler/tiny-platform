@@ -1,0 +1,20 @@
+### Result
+{
+  "status": 200,
+  "body": {
+    "actorId": "1481",
+    "policyEpoch": "17",
+    "validUntil": "2026-11-10T11:49:27.185Z",
+    "items": []
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch("/sys/navigation/ui-actions?pagePath=%2Fplatform%2Frole-assignment-requests", {credentials:"same-origin"}); return {status:r.status,body:await r.json()}; }');
+```
+### Page
+- Page URL: http://localhost:5173/platform/role-assignment-requests
+- Page Title: Tiny app
+- Console: 0 errors, 3 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-52-17-045Z.log#L363-L568

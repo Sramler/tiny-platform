@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 349-pbac-tenant-directory
+      author: codex
+      comment: Platform tenant directory list and detail use independent policies; no grants copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.method='GET' AND e.uri IN ('/sys/tenants','/sys/tenants/{id}') AND e.tenant_id IS NOT NULL;
+              DELETE FROM api_endpoint WHERE method='GET' AND uri IN ('/sys/tenants','/sys/tenants/{id}') AND tenant_id IS NOT NULL;
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT x.code,x.name,'platform','read','BUTTON','PBAC filtered platform user projection',1,0,NULL,NOW(),NOW()
+              FROM (SELECT 'platform:tenant:list' code,'读取租户基础信息列表' name UNION ALL SELECT 'platform:tenant:view','读取租户基础信息详情') x
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code=x.code);
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM',x.name,x.title,x.uri,'GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT 'platform-tenant-directory-list' name,'平台用户列表' title,'/sys/tenants' uri,'platform:tenant:list' code
+                UNION ALL SELECT 'platform-tenant-directory-detail','租户基础信息详情','/sys/tenants/{id}','platform:tenant:view') x
+              JOIN permission p ON p.tenant_id IS NULL AND p.permission_code=x.code
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.method='GET' AND e.uri=x.uri);
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code=IF(e.uri='/sys/tenants/{id}','platform:tenant:view','platform:tenant:list')
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.tenant_id IS NULL AND e.method='GET' AND e.uri IN ('/sys/tenants','/sys/tenants/{id}');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.tenant_id IS NULL AND e.method='GET' AND e.uri IN ('/sys/tenants','/sys/tenants/{id}');
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.tenant_id IS NULL AND e.method='GET' AND e.uri IN ('/sys/tenants','/sys/tenants/{id}');
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching backup and PBAC artifact; no implicit legacy authority restoration'

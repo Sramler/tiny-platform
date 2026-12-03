@@ -1,0 +1,4 @@
+$kind: collection
+id: 836055ce-e99c-553c-9b3c-e7182815e753
+name: security/totp-bind
+order: 6000

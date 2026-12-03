@@ -1,0 +1,36 @@
+$kind: http-request
+id: 49d64b74-2505-52a3-b807-0ca7f1a16bb3
+name: GET /sys/numbering/business-flow/{aggregateType}/{aggregateId}/relations
+description: |-
+  GET /sys/numbering/business-flow/{aggregateType}/{aggregateId}/relations
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `aggregateType`（必填 · Java 类型 String）
+  - `aggregateId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  使用实际业务对象的类型和标识，返回该对象的编号关系。 使用具备相应编号读取权限的会话。保存的示例展示成功且没有匹配记录的情况。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingBusinessFlowController.java:30`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/business-flow/:aggregateType/:aggregateId/relations"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: aggregateType
+    value: "{{aggregateType}}"
+    description: 必填 · Java 类型 String
+  - key: aggregateId
+    value: "{{aggregateId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号查询返回 JSON 数组', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-business-flow-{aggregateType}-{aggregateId}-r.resources/examples
+order: 4000

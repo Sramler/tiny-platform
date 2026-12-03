@@ -1,0 +1,14 @@
+{
+  "identity": {
+    "database": "tiny_web",
+    "hostname": "dongkangdeMacBook-Pro.local",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "rows": 406,
+  "families": 56,
+  "allFieldsEqualToMigration": true,
+  "liquibaseReceipts": [
+    "467-api-resource-binding-schema\tEXECUTED\t9:123981ca533d3d587332a3e5dd90a4b8",
+    "467-api-resource-binding-registration\tEXECUTED\t9:b279e9487378e86b2225380d2e1fb8e1"
+  ]
+}

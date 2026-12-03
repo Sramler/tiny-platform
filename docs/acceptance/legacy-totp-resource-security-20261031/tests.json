@@ -1,0 +1,79 @@
+[
+  {
+    "name": "com.tiny.platform.migration.LegacyTotpVerificationMigrationTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.migration.PlatformGovernanceReviewerMigrationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest",
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.application.pbac.OperationVerificationExecutionTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeGlobalIdentityFactsTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionSourceActivationTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.tenantmanagement.infrastructure.spring.pbac.TenantBaselineTemplateValidatorTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.application.controller.user.NativeIdentityControllerTest",
+    "tests": "15",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerificationTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationVerificationStoreTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyProposalOperationVerificationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

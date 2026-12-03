@@ -1,0 +1,36 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "487-demo-edit-function",
+        "author": "tiny-platform",
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": true,
+              "sql": "INSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission)\nSELECT (SELECT COALESCE(MAX(b.id),0)+1 FROM api_resource_binding b),'native-demo-edit-read','GET','/demo/export-usage/{id}/edit',variable_types,'demo.usage.native.tenant.update','demo.usage.native.platform.update',resource_expression,scope,credential_admission\nFROM api_resource_binding WHERE http_method='GET' AND route_template='/demo/export-usage/{id}';\nINSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)\nSELECT a.tenant_id,a.resource_level,'native-demo-edit-read','读取示例数据编辑表单','/demo/export-usage/{id}/edit','GET',p.permission_code,p.id,TRUE,NOW(),NOW()\nFROM api_endpoint a JOIN permission p ON p.tenant_id <=> a.tenant_id AND p.permission_code=CONCAT(IF(a.resource_level='PLATFORM','platform','tenant'),':demo:usage:update') AND p.enabled=TRUE\nWHERE a.method='GET' AND a.uri='/demo/export-usage/{id}' AND a.enabled=TRUE;\nINSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT tenant_id,id,0,0,required_permission_id,FALSE,NOW(),NOW() FROM api_endpoint WHERE uri='/demo/export-usage/{id}/edit' AND method='GET';\nCREATE TEMPORARY TABLE edit487_owners AS\nSELECT DISTINCT d.ui_action_id FROM ui_action_api_dependency d JOIN api_endpoint a ON a.id=d.api_endpoint_id\nWHERE a.method='POST' AND a.uri='/demo/export-usage/prepare/update';\nDELETE d FROM ui_action_api_dependency d JOIN edit487_owners o ON o.ui_action_id=d.ui_action_id JOIN api_endpoint a ON a.id=d.api_endpoint_id\nWHERE a.method='GET' AND a.uri IN('/demo/export-usage/{id}','/demo/export-usage');\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)\nSELECT u.id,a.id FROM edit487_owners o JOIN ui_action u ON u.id=o.ui_action_id JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND a.resource_level=u.resource_level AND a.uri='/demo/export-usage/{id}/edit' AND a.method='GET';\nDELETE r FROM ui_action_permission_requirement r JOIN edit487_owners o ON o.ui_action_id=r.ui_action_id JOIN permission p ON p.id=r.permission_id\nWHERE p.permission_code IN('platform:demo:usage:read','tenant:demo:usage:read') AND r.negated=FALSE;\nUPDATE ui_action u JOIN edit487_owners o ON o.ui_action_id=u.id SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW();\nDROP TEMPORARY TABLE edit487_owners;\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='DEMO_EDIT_FUNCTION_487',updated_at=NOW()\nWHERE version_domain='MENU_CONFIG' AND (scope_type='PLATFORM' OR (scope_type='TENANT' AND scope_id IN(SELECT tenant_id FROM api_endpoint WHERE uri='/demo/export-usage/{id}/edit')));\n"
+            }
+          }
+        ],
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding WHERE http_method='GET' AND route_template='/demo/export-usage/{id}'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding WHERE route_template='/demo/export-usage/{id}/edit'"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

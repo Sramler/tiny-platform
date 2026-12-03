@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 457-api-endpoint-dependents
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'pbac-api-endpoint-dependents','读取接口关联资源','/sys/api-endpoints/{id}/dependents','GET','',p.id,1,NOW(),NOW()
+              FROM permission p WHERE BINARY p.permission_code=BINARY 'access:api-endpoint:list' AND p.enabled=1
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint a WHERE a.tenant_id <=> p.tenant_id AND BINARY a.uri=BINARY '/sys/api-endpoints/{id}/dependents' AND a.method='GET');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT a.tenant_id,a.id,0,1,a.required_permission_id,0,NOW(),NOW() FROM api_endpoint a
+              WHERE BINARY a.uri=BINARY '/sys/api-endpoints/{id}/dependents' AND a.method='GET' AND a.required_permission_id IS NOT NULL
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=a.id);

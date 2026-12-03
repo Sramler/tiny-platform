@@ -1,0 +1,32 @@
+$kind: http-example
+id: cfdf86b2-07e4-507c-a030-97347b150a15
+request:
+  url: "{{baseUrl}}/idempotent/execute"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "key": "http:postman-demo:example-command",
+        "payload": {
+          "message": "演示执行"
+        }
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "IDEMPOTENT_CONFLICT",
+        "message": "示例：同一 key 已处理",
+        "status": 409
+      }
+order: 2000

@@ -1,0 +1,164 @@
+{
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "epoch": 14,
+  "releaseSha256": "658ae1e87510eba6bba1ccaa81b74b5c06649dde735e3281ff583ccb3d136470",
+  "activeSourceCount": 870,
+  "inactiveSourceCount": 65,
+  "changes": [
+    {
+      "sourceId": 1724,
+      "receiptId": "migration:source-authorization:13:1724",
+      "roleId": 1050,
+      "action": "platform:role:approval:approve",
+      "revision": 0,
+      "authorizationSha256": "12de53830ea0063c22ab58f3756674114fa09977ff7ffe03dbde160079067078",
+      "conditionSha256": "46208226937e21be2b74a300575fe3c16fb3bc0696b7fc93d72acacb5c65283e",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 1727,
+      "receiptId": "migration:source-authorization:13:1727",
+      "roleId": 1050,
+      "action": "platform:role:approval:reject",
+      "revision": 0,
+      "authorizationSha256": "63e2da4ddd8af99dd1aaf768b9b1f544351b928e5d9fd4da4eb231bb1d1c9d80",
+      "conditionSha256": "46208226937e21be2b74a300575fe3c16fb3bc0696b7fc93d72acacb5c65283e",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 51763,
+      "receiptId": "migration:source-authorization:13:51763",
+      "roleId": 1050,
+      "action": "platform:user:create",
+      "revision": 1,
+      "authorizationSha256": "654fb8b0ef09b6d259dece27b484507a1e429df9005f33b69912a14096e9239d",
+      "conditionSha256": "00691000c58eb3476facba4642945264cdbc29339e0e946bfef1e2b0616465c3",
+      "bindingGeneration": 1,
+      "conditionGeneration": 2
+    },
+    {
+      "sourceId": 51790,
+      "receiptId": "migration:source-authorization:13:51790",
+      "roleId": 4091,
+      "action": "platform:role:approval:approve",
+      "revision": 1,
+      "authorizationSha256": "7a305d02d9f8578b8c647c736f0043ead73b6118569ecfb130ab0ecf32dc6f71",
+      "conditionSha256": "6aaafa14f358a2ea16f38d30d668da18af010747e92a9629907a5c302ba88e23",
+      "bindingGeneration": 1,
+      "conditionGeneration": 2
+    },
+    {
+      "sourceId": 51791,
+      "receiptId": "migration:source-authorization:13:51791",
+      "roleId": 4091,
+      "action": "platform:role:approval:reject",
+      "revision": 1,
+      "authorizationSha256": "48f89309f6c8e1cc045e9117bb9fd5a1668fc8ad404098268e495eed5b452ff0",
+      "conditionSha256": "6aaafa14f358a2ea16f38d30d668da18af010747e92a9629907a5c302ba88e23",
+      "bindingGeneration": 1,
+      "conditionGeneration": 2
+    },
+    {
+      "sourceId": 51792,
+      "receiptId": "migration:source-authorization:13:51792",
+      "roleId": 4091,
+      "action": "platform:role:delegation:grant",
+      "revision": 1,
+      "authorizationSha256": "e8a404b2d8c5bab5648f4370517141cea986db0317832ee516ea10102802cd47",
+      "conditionSha256": "6aaafa14f358a2ea16f38d30d668da18af010747e92a9629907a5c302ba88e23",
+      "bindingGeneration": 1,
+      "conditionGeneration": 2
+    },
+    {
+      "sourceId": 51934,
+      "receiptId": "migration:source-authorization:13:51934",
+      "roleId": 1040,
+      "action": "platform:role:approval:approve",
+      "revision": 1,
+      "authorizationSha256": "467aa0da4b12fe20564a2e36d7e323c80b15b9aaebe153d3bb506be5d2f48e5f",
+      "conditionSha256": "9ae2c82704013400f2761edf45eb46472d107421b5673667921d0c7769b8a859",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 51937,
+      "receiptId": "migration:source-authorization:13:51937",
+      "roleId": 1040,
+      "action": "platform:role:approval:reject",
+      "revision": 1,
+      "authorizationSha256": "6e7171793673d6bfe16fef00834714d34e51406f051eae0b9156a3e76ed1f9f8",
+      "conditionSha256": "9ae2c82704013400f2761edf45eb46472d107421b5673667921d0c7769b8a859",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 52067,
+      "receiptId": "migration:source-authorization:13:52067",
+      "roleId": 1040,
+      "action": "platform:user:create",
+      "revision": 1,
+      "authorizationSha256": "128895993070b900e8f9864765a70c1f58f114733b572ea63b88baf28855c45c",
+      "conditionSha256": "97e4703a010d559c95b00af22be915c267dd2e06c51b3c8bde9c20415b8d0f38",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 52068,
+      "receiptId": "migration:source-authorization:13:52068",
+      "roleId": 4091,
+      "action": "platform:role:delegation:revoke",
+      "revision": 1,
+      "authorizationSha256": "61cf450751429bc566fa694ab94b0a341ece1558368e6913a0e848e1e7111876",
+      "conditionSha256": "6aaafa14f358a2ea16f38d30d668da18af010747e92a9629907a5c302ba88e23",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 52091,
+      "receiptId": "migration:source-authorization:13:52091",
+      "roleId": 1040,
+      "action": "platform:user:delete",
+      "revision": 0,
+      "authorizationSha256": "8bb135397e1a19e1f16c9255738cf877dc260c3ef83f78fb3f5f558bbbcad38a",
+      "conditionSha256": "46208226937e21be2b74a300575fe3c16fb3bc0696b7fc93d72acacb5c65283e",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 52094,
+      "receiptId": "grant:f581f657-7999-359b-9b35-19bd2611baaa",
+      "roleId": 1040,
+      "action": "platform:identity:update",
+      "revision": 1,
+      "authorizationSha256": "2c1ea22327c339ab9e5247d0d04c10fffdbf35d177505853af2dd38151ff1d44",
+      "conditionSha256": "c23d71eac4a5f844af401564133eb42c3c7c97f042efde92b7e28e947ab277cd",
+      "bindingGeneration": 1,
+      "conditionGeneration": 2
+    },
+    {
+      "sourceId": 52097,
+      "receiptId": "migration:source-authorization:13:52097",
+      "roleId": 1040,
+      "action": "platform:identity:password:reset",
+      "revision": 0,
+      "authorizationSha256": "255acb0101a2db23e2f37b8d3393d51c7193cb30418906761990898d0a4ce2c5",
+      "conditionSha256": "46208226937e21be2b74a300575fe3c16fb3bc0696b7fc93d72acacb5c65283e",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    },
+    {
+      "sourceId": 52126,
+      "receiptId": "migration:source-authorization:13:52126",
+      "roleId": 4172,
+      "action": "platform:identity:delete",
+      "revision": 0,
+      "authorizationSha256": "645448772ff12c1c7cae6cea110c9e735202811d4adae24d0e60a8be7030776f",
+      "conditionSha256": "8b86e2b7543ddbb9381ef8c4a4bebcb21c65796265385e6dc3a4d0ccb046e0e3",
+      "bindingGeneration": 1,
+      "conditionGeneration": 1
+    }
+  ]
+}

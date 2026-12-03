@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 364-run-control-authority
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE scheduling_run_control
+                ADD COLUMN actor_user_id BIGINT NULL,
+                ADD COLUMN expected_version BIGINT NULL,
+                ADD COLUMN request_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                ADD CONSTRAINT chk_run_control_authority CHECK ((actor_user_id IS NULL AND expected_version IS NULL AND request_sha256 IS NULL) OR (actor_user_id>0 AND expected_version>=0 AND request_sha256 IS NOT NULL AND actor_user_id IS NOT NULL AND expected_version IS NOT NULL));

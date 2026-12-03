@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/platform/workload-sources",
+    "status": 403,
+    "response": {
+      "detail": "拒绝访问: Original proposer source required",
+      "instance": "/platform/workload-sources",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/platform/workload-sources",
+      "traceId": "c24624c723d23c8c529ff9acb797b7ea",
+      "requestId": "8dc2040331444e829ac2b87aa288cc6a"
+    }
+  },
+  {
+    "path": "/platform/workload-sources/workloads",
+    "status": 403,
+    "response": {
+      "detail": "拒绝访问: Original proposer source required",
+      "instance": "/platform/workload-sources/workloads",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/platform/workload-sources/workloads",
+      "traceId": "8e73cc38aeaad0be444ca1cf65ddf429",
+      "requestId": "57900dea706447fe9b00efb07f4ca5dd"
+    }
+  }
+]

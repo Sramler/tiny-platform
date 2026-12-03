@@ -1,0 +1,44 @@
+{
+  "capturedAt": "2026-11-16T15:59:47.745558+00:00",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "readOnly": true,
+  "tables": {
+    "user": {
+      "sha256": "a5d264d3818bafa8e734205f3fde4718e8639f25b34191405b74204a19509a09",
+      "rows": 28
+    },
+    "role": {
+      "sha256": "0c054f04254cba9905e13038210a9ea18606444d0e00f274856e56717c9a98d3",
+      "rows": 126
+    },
+    "role_permission": {
+      "sha256": "2cca023523f3753f024eab43a7184e263df6d0c9c7ebe44eef74df4089a673c2",
+      "rows": 941
+    },
+    "role_assignment": {
+      "sha256": "eed631458fcf0a11839bf57e01b38d89cdd01797acea2004b8f143d1c51575b6",
+      "rows": 43
+    },
+    "role_navigation_grant": {
+      "sha256": "7da1e03e87294a408ee2316c2ab1bf6bc52dead5fb37ffd23addb55242002e33",
+      "rows": 421
+    },
+    "pbac_grant_condition": {
+      "sha256": "2b4644caaa7988fb2d7582fa1324b53cbfa2910b96711062b182243793921fda",
+      "rows": 941
+    },
+    "pbac_source_authorization": {
+      "sha256": "4274027e8d63f072660fb8d5ad30000c356f369a9e8d028d2db39ff3ecc127fe",
+      "rows": 876
+    },
+    "pbac_workload_principal": {
+      "sha256": "f1368a70b7c2cdfde6734a17f770116a3b939c93db66d9e661f0f6c85d0a226a",
+      "rows": 5
+    },
+    "pbac_workload_grant": {
+      "sha256": "c415bfc58993a51290fb0cc5dae6eb336cf52adb150eaa55422fda8934e0365e",
+      "rows": 98
+    }
+  }
+}

@@ -1,0 +1,30 @@
+$kind: http-example
+id: 689b2700-f12c-5c81-bddf-e38cb76526da
+request:
+  url: "{{baseUrl}}/dict/items/:id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": 71,
+        "dictTypeId": 42,
+        "dictCode": "DEMO_STATUS",
+        "value": "1",
+        "label": "启用",
+        "enabled": true,
+        "sortOrder": 0
+      }
+order: 1000

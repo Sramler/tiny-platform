@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 602-dictionary-edit-suffixes
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - sql:
+            sql: |
+              DELETE p FROM permission p
+              WHERE p.enabled=FALSE AND p.permission_code IN ('dict:type:edit','dict:item:edit')
+                AND NOT EXISTS (SELECT 1 FROM role_permission r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM standalone_role_action s WHERE s.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM menu m WHERE m.required_permission_id=p.id OR BINARY m.permission=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM ui_action a WHERE a.required_permission_id=p.id OR BINARY a.permission=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.required_permission_id=p.id OR BINARY e.permission=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM menu_permission_requirement r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM ui_action_permission_requirement r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.permission_id=p.id)
+                AND NOT EXISTS (SELECT 1 FROM menu_api_dependency d WHERE BINARY d.business_action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE BINARY d.business_action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM operation_definition o WHERE BINARY o.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM account_baseline_rule b WHERE BINARY b.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM operation_verification_policy v WHERE BINARY v.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM pbac_workload_source_grant w WHERE BINARY w.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM pbac_source_authorization a WHERE BINARY a.action=BINARY p.permission_code)
+                AND NOT EXISTS (SELECT 1 FROM pbac_workload_grant w WHERE BINARY w.action=BINARY p.permission_code)
+                AND EXISTS (
+                    SELECT 1 FROM pbac_policy_head h JOIN pbac_policy_release s ON s.epoch=h.epoch
+                    WHERE h.id=1 AND LOCATE(p.permission_code,s.document)=0
+                );
+        - customChange:
+            class: com.tiny.platform.migration.DictionaryEditSuffixMigration

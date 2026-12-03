@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "MENU:295",
+    "title": "用户治理",
+    "route": "/platform/users",
+    "landed": "/platform/users/governance",
+    "titleVisible": true,
+    "characters": 1374,
+    "tabs": [
+      "平台用户",
+      "租户用户代管"
+    ],
+    "buttons": [
+      "查询",
+      "重 置",
+      "新增",
+      "详情",
+      "申请角色授权",
+      "删除统一账号",
+      "账号信息",
+      "重置密码",
+      "禁用"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/platform/users",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:298",
+    "title": "平台流程管理",
+    "route": "/platform/process",
+    "landed": "/platform/process/definition",
+    "titleVisible": true,
+    "characters": 96,
+    "tabs": [],
+    "buttons": [],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:306",
+    "title": "导出测试数据",
+    "route": "/export/testData",
+    "landed": "/export/testData",
+    "titleVisible": true,
+    "characters": 304,
+    "tabs": [],
+    "buttons": [
+      "搜 索",
+      "重 置",
+      "新建"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/demo/export-usage",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:307",
+    "title": "工作台",
+    "route": "/",
+    "landed": "/",
+    "titleVisible": true,
+    "characters": 310,
+    "tabs": [],
+    "buttons": [
+      "进入治理页",
+      "刷新指标"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/metrics/idempotent",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/metrics/idempotent/top-keys",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:308",
+    "title": "角色管理",
+    "route": "/system/role",
+    "landed": "/system/role",
+    "titleVisible": true,
+    "characters": 1416,
+    "tabs": [],
+    "buttons": [
+      "搜 索",
+      "重 置",
+      "新建",
+      "展示与业务授权",
+      "编辑",
+      "删除"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/roles",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:310",
+    "title": "个人中心",
+    "route": "/profile/center",
+    "landed": "/profile/center",
+    "titleVisible": true,
+    "characters": 338,
+    "tabs": [
+      "基本信息",
+      "账户安全",
+      "登录历史"
+    ],
+    "buttons": [
+      "编辑个人设置"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:313",
+    "title": "菜单管理",
+    "route": "/system/menu",
+    "landed": "/system/menu",
+    "titleVisible": true,
+    "characters": 559,
+    "tabs": [],
+    "buttons": [
+      "查询",
+      "重置",
+      "查看",
+      "展开子菜单"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:315",
+    "title": "个人设置",
+    "route": "/profile/setting",
+    "landed": "/profile/setting",
+    "titleVisible": true,
+    "characters": 160,
+    "tabs": [
+      "基本信息",
+      "修改密码",
+      "安全设置"
+    ],
+    "buttons": [
+      "保 存",
+      "重 置"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/identity/totp",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/identity/profile",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/identity/credential",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:318",
+    "title": "资源管理",
+    "route": "/system/resource",
+    "landed": "/system/resource/tree",
+    "titleVisible": true,
+    "characters": 11883,
+    "tabs": [
+      "资源层级",
+      "目录与页面",
+      "页签与按钮",
+      "后端 API 接口"
+    ],
+    "buttons": [
+      "全部收起",
+      "关闭行"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree/all",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/sys/ui-actions",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:320",
+    "title": "平台调度管理",
+    "route": "/platform/scheduling",
+    "landed": "/platform/scheduling/chain",
+    "titleVisible": true,
+    "characters": 97,
+    "tabs": [],
+    "buttons": [],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:323",
+    "title": "平台字典管理",
+    "route": "/platform/dicts",
+    "landed": "/platform/dicts/type",
+    "titleVisible": true,
+    "characters": 147,
+    "tabs": [],
+    "buttons": [],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:4367",
+    "title": "编号规则",
+    "route": "/system/numbering",
+    "landed": "/system/numbering",
+    "titleVisible": true,
+    "characters": 176,
+    "tabs": [],
+    "buttons": [
+      "刷 新",
+      "新建规则"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/numbering/rules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:5752",
+    "title": "平台用户",
+    "route": "/platform/users/governance",
+    "landed": "/platform/users/governance",
+    "titleVisible": true,
+    "characters": 1374,
+    "tabs": [
+      "平台用户",
+      "租户用户代管"
+    ],
+    "buttons": [
+      "查询",
+      "重 置",
+      "新增",
+      "详情",
+      "申请角色授权",
+      "删除统一账号",
+      "账号信息",
+      "重置密码",
+      "禁用"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/platform/users",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:5760",
+    "title": "租户用户代管",
+    "route": "/platform/users/tenant-stewardship",
+    "landed": "/platform/users/tenant-stewardship",
+    "titleVisible": true,
+    "characters": 208,
+    "tabs": [
+      "平台用户",
+      "租户用户代管"
+    ],
+    "buttons": [
+      "查询",
+      "重 置"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/sys/tenants",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:646",
+    "title": "租户管理",
+    "route": "/system/tenant",
+    "landed": "/system/tenant",
+    "titleVisible": true,
+    "characters": 848,
+    "tabs": [],
+    "buttons": [
+      "二次验证",
+      "搜 索",
+      "重 置",
+      "详情",
+      "编辑",
+      "冻结",
+      "下线",
+      "删除"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/sys/tenants",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:647",
+    "title": "幂等治理",
+    "route": "/ops/idempotent",
+    "landed": "/ops/idempotent",
+    "titleVisible": true,
+    "characters": 572,
+    "tabs": [],
+    "buttons": [
+      "返回工作台",
+      "刷新治理数据"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/metrics/idempotent/mq",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/metrics/idempotent",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/metrics/idempotent/top-keys",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:648",
+    "title": "授权审计",
+    "route": "/system/audit/authorization",
+    "landed": "/system/audit/authorization",
+    "titleVisible": true,
+    "characters": 361,
+    "tabs": [],
+    "buttons": [
+      "Increase Value",
+      "Decrease Value",
+      "搜 索",
+      "重 置"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:649",
+    "title": "认证审计",
+    "route": "/system/audit/authentication",
+    "landed": "/system/audit/authentication",
+    "titleVisible": true,
+    "characters": 1355,
+    "tabs": [],
+    "buttons": [
+      "搜 索",
+      "重 置",
+      "展开行"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/platform/audit/authentication/summary",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/platform/audit/authentication",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:652",
+    "title": "平台角色约束",
+    "route": "/platform/role-constraints",
+    "landed": "/platform/role-constraints/hierarchy",
+    "titleVisible": true,
+    "characters": 149,
+    "tabs": [],
+    "buttons": [],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:653",
+    "title": "平台角色赋权审批",
+    "route": "/platform/role-assignment-requests",
+    "landed": "/platform/role-assignment-requests",
+    "titleVisible": true,
+    "characters": 2064,
+    "tabs": [],
+    "buttons": [
+      "Increase Value",
+      "Decrease Value",
+      "查 询"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/platform/role-assignment-requests",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:9419",
+    "title": "资源层级",
+    "route": "/system/resource/tree",
+    "landed": "/system/resource/tree",
+    "titleVisible": true,
+    "characters": 11883,
+    "tabs": [
+      "资源层级",
+      "目录与页面",
+      "页签与按钮",
+      "后端 API 接口"
+    ],
+    "buttons": [
+      "全部收起",
+      "关闭行"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree/all",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/sys/ui-actions",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:9420",
+    "title": "目录与页面",
+    "route": "/system/resource/menus",
+    "landed": "/system/resource/menus",
+    "titleVisible": true,
+    "characters": 565,
+    "tabs": [
+      "资源层级",
+      "目录与页面",
+      "页签与按钮",
+      "后端 API 接口"
+    ],
+    "buttons": [
+      "查询",
+      "重置",
+      "新增",
+      "查看",
+      "编辑",
+      "新增子资源",
+      "删除",
+      "更多操作",
+      "展开子菜单"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "id": "MENU:9421",
+    "title": "页签与按钮",
+    "route": "/system/resource/ui-actions",
+    "landed": "/system/resource/ui-actions",
+    "titleVisible": true,
+    "characters": 1614,
+    "tabs": [
+      "资源层级",
+      "目录与页面",
+      "页签与按钮",
+      "后端 API 接口"
+    ],
+    "buttons": [
+      "查询",
+      "重置",
+      "新增",
+      "查看",
+      "编辑",
+      "删除",
+      "更多操作"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree/all",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "MENU:9422",
+    "title": "后端 API 接口",
+    "route": "/system/resource/api-endpoints",
+    "landed": "/system/resource/api-endpoints",
+    "titleVisible": true,
+    "characters": 1756,
+    "tabs": [
+      "资源层级",
+      "目录与页面",
+      "页签与按钮",
+      "后端 API 接口"
+    ],
+    "buttons": [
+      "查询",
+      "重置",
+      "新增",
+      "查看",
+      "编辑",
+      "删除",
+      "更多操作"
+    ],
+    "alerts": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "method": "GET",
+        "path": "/sys/navigation/ui-actions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/api-endpoints",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  }
+]

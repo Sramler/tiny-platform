@@ -1,0 +1,47 @@
+- img "logo"
+- generic: Tiny app
+- list:
+  - img "home":
+  - generic: 工作台
+  - img "setting":
+  - generic: 系统管理
+  - img "down":
+  - list:
+    - generic: 角色管理
+    - generic: 菜单管理
+    - generic: 资源管理
+    - generic: 平台字典管理
+    - generic: 租户管理
+    - generic: 幂等治理
+    - generic: 认证审计
+    - generic: 用户治理
+    - generic: 平台角色赋权审批
+    - generic: 授权审计
+    - generic: 策略发布
+    - generic: 平台角色约束
+    - generic: 编号规则
+  - img "user":
+  - generic: 个人页
+  - img "right":
+  - img "alert":
+  - generic: 高级工具
+  - img "right":
+- img "menu-fold":
+- generic "默认头像":
+  - img "user":
+- generic: platform_admin
+- img "down":
+- generic: PLATFORM
+- generic: 工作台
+- img "reload":
+- generic: 菜单管理
+- img "close":
+- generic: 角色管理
+- img "close":
+- generic: 平台字典类型
+- img "reload":
+- img "close":
+- img "more":
+- status: 当前没有可用的字典页签。
+- generic "Toggle devtools panel":
+- generic "Toggle Component Inspector":

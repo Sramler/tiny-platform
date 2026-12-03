@@ -1,0 +1,73 @@
+{
+  "role": {
+    "beforeCount": 26,
+    "afterCount": 26,
+    "unchanged": true,
+    "beforeSha256": "a7dc37dae4d710cab73ad647d45e454934c2ad6292cc70c789a6f62d0de78636",
+    "afterSha256": "a7dc37dae4d710cab73ad647d45e454934c2ad6292cc70c789a6f62d0de78636"
+  },
+  "grant": {
+    "beforeCount": 299,
+    "afterCount": 299,
+    "unchanged": true,
+    "beforeSha256": "28a56b07710f7dda33c393d15141068f8dd30c578cec2d186e56bcf7b929fd50",
+    "afterSha256": "28a56b07710f7dda33c393d15141068f8dd30c578cec2d186e56bcf7b929fd50"
+  },
+  "permission": {
+    "beforeCount": 1597,
+    "afterCount": 1597,
+    "unchanged": true,
+    "beforeSha256": "3698fb7f6942e7e52adde34d2f23b5ee73fe1378736725a47b33ce5e9019f0b3",
+    "afterSha256": "3698fb7f6942e7e52adde34d2f23b5ee73fe1378736725a47b33ce5e9019f0b3"
+  },
+  "rolePermission": {
+    "beforeCount": 830,
+    "afterCount": 830,
+    "unchanged": true,
+    "beforeSha256": "8acedcd01a5171c2ac9b8a684870c3b862f0e3904e07e5dca0d53da6fdfacd5d",
+    "afterSha256": "8acedcd01a5171c2ac9b8a684870c3b862f0e3904e07e5dca0d53da6fdfacd5d"
+  },
+  "binding": {
+    "beforeCount": 412,
+    "afterCount": 412,
+    "unchanged": true,
+    "beforeSha256": "f1285c4fbdabee29fefcebfe31864c3338f050cc2de00068a7ed86e89d8acf0a",
+    "afterSha256": "f1285c4fbdabee29fefcebfe31864c3338f050cc2de00068a7ed86e89d8acf0a"
+  },
+  "operation": {
+    "beforeCount": 518,
+    "afterCount": 518,
+    "unchanged": true,
+    "beforeSha256": "d248342f5874d6992803dded4ed20e5766daaab7ec319e7d231f4b5fb0815a26",
+    "afterSha256": "d248342f5874d6992803dded4ed20e5766daaab7ec319e7d231f4b5fb0815a26"
+  },
+  "definition": {
+    "beforeCount": 409,
+    "afterCount": 409,
+    "unchanged": true,
+    "beforeSha256": "75ffa23da0dfbe2f1a4a99aee41eb79ae9e5f0573dcdf7cd4467ad6faeb7f23b",
+    "afterSha256": "75ffa23da0dfbe2f1a4a99aee41eb79ae9e5f0573dcdf7cd4467ad6faeb7f23b"
+  },
+  "api": {
+    "beforeCount": 1587,
+    "afterCount": 1587,
+    "unchanged": true,
+    "beforeSha256": "842b2d61681a8cbde911c8f3742d881e7b1393216259571ca560dbad35e8fec5",
+    "afterSha256": "842b2d61681a8cbde911c8f3742d881e7b1393216259571ca560dbad35e8fec5"
+  },
+  "edge": {
+    "beforeCount": 965,
+    "afterCount": 965,
+    "unchanged": true,
+    "beforeSha256": "6dcd75e88a2b9aadde41a12914bd8e0d0beed13bd5aa9d79bbcb4e7b4d5456f7",
+    "afterSha256": "6dcd75e88a2b9aadde41a12914bd8e0d0beed13bd5aa9d79bbcb4e7b4d5456f7"
+  },
+  "req": {
+    "beforeCount": 2286,
+    "afterCount": 2286,
+    "unchanged": true,
+    "beforeSha256": "6593d0dbbba39ee51976d0256ce0bb8568cb9c5d936c708216d9be07b1693250",
+    "afterSha256": "6593d0dbbba39ee51976d0256ce0bb8568cb9c5d936c708216d9be07b1693250"
+  },
+  "testResourcesRemaining": []
+}

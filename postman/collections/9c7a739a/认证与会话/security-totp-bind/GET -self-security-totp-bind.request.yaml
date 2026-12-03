@@ -1,0 +1,27 @@
+$kind: http-request
+id: d67d0885-9600-5762-85d8-f5854cf2ce50
+name: GET /self/security/totp-bind
+description: |-
+  使用已通过密码校验的同源会话，打开TOTP 绑定页面。无路径参数和请求体。查询参数 redirect 可选，传入同源站内路径，默认 /。
+
+  开发配置返回 302，Location 指向配置的 Vite 页面并携带处理后的查询参数。生产配置转发到 SPA，返回 200 和 HTML。页面操作继续通过浏览器完成。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/SecurityController.java:214`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/totp-bind?redirect=%2F"
+method: GET
+headers:
+  Accept: text/html
+queryParams:
+  - key: redirect
+    value: "%2F"
+    description: String · 可选，默认 /
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回页面或开发跳转', () => { pm.expect(pm.response.code).to.be.oneOf([200,302]); if (pm.response.code === 302) pm.expect(pm.response.headers.get('Location')).to.include('/self/security/totp-bind'); else pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); });
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/GET -self-security-totp-bind.resources/examples
+order: 1000

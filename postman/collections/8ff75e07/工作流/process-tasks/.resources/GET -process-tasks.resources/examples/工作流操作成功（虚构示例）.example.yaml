@@ -1,0 +1,56 @@
+$kind: http-example
+id: 1c982d9d-f139-5325-a0d8-07ce23da95c4
+request:
+  url: "{{baseUrl}}/process/tasks?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String · 可选
+    - key: processInstanceId
+      value: "{{processInstanceId}}"
+      disabled: true
+      description: String · 可选
+    - key: assignee
+      value: "{{assignee}}"
+      disabled: true
+      description: String · 可选
+    - key: status
+      value: "{{status}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "example-task",
+            "name": "演示任务",
+            "assignee": "",
+            "createTime": "",
+            "dueDate": "",
+            "priority": 50,
+            "processInstanceId": "example-instance",
+            "recordTenantId": "3",
+            "allowedActions": []
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 20
+      }
+order: 1000

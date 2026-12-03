@@ -1,0 +1,94 @@
+ delete 删除":
+      - cell:
+        - checkbox
+      - cell "19"
+      - cell "exception"
+      - cell "展开子菜单 异常页":
+        - button "展开子菜单":
+          - img "plus":
+        - text: 异常页
+      - cell "menu":
+        - img "menu":
+      - cell "/exception"
+      - cell
+      - cell "4"
+      - cell "目录":
+        - generic: 目录
+      - cell "启用":
+        - generic: 启用
+      - cell "隐藏":
+        - generic: 隐藏
+      - cell "缓存":
+        - generic: 缓存
+      - cell "访问要求 plus 子菜单 delete 删除":
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单":
+          - img "plus":
+          - generic: 子菜单
+        - button "delete 删除":
+          - img "delete":
+          - generic: 删除
+    - row "20 monitor 展开子菜单 高级工具 alert /monitor 5 目录 启用 显示 不缓存 访问要求 plus 子菜单 delete 删除":
+      - cell:
+        - checkbox
+      - cell "20"
+      - cell "monitor"
+      - cell "展开子菜单 高级工具":
+        - button "展开子菜单":
+          - img "plus":
+        - text: 高级工具
+      - cell "alert":
+        - img "alert":
+      - cell "/monitor"
+      - cell
+      - cell "5"
+      - cell "目录":
+        - generic: 目录
+      - cell "启用":
+        - generic: 启用
+      - cell "显示":
+        - generic: 显示
+      - cell "不缓存":
+        - generic: 不缓存
+      - cell "访问要求 plus 子菜单 delete 删除":
+        - button "访问要求":
+          - generic: 访问要求
+        - button "plus 子菜单":
+          - img "plus":
+          - generic: 子菜单
+        - button "delete 删除":
+          - img "delete":
+          - generic: 删除
+- generic "Toggle devtools panel":
+- generic "Toggle Component Inspector":
+- button "Close":
+  - img "close":
+- generic: 菜单访问要求
+- paragraph: 同组条件全部满足即可；不同组之间任一组满足即可。保存会替换当前显示的完整要求。
+- combobox
+- generic "access:api-endpoint:list (access:api-endpoint:list)"
+- button "Increase Value":
+  - img "up":
+- button "Decrease Value":
+  - img "down":
+- spinbutton: "1"
+- checkbox "取反"
+- generic: 取反
+- button "移 除":
+  - generic: 移 除
+- combobox
+- generic "access:ui-action:list (access:ui-action:list)"
+- button "Increase Value":
+  - img "up":
+- button "Decrease Value":
+  - img "down":
+- spinbutton: "1"
+- checkbox "取反"
+- generic: 取反
+- button "移 除":
+  - generic: 移 除
+- button "添加条件":
+  - generic: 添加条件
+- button "保存完整要求":
+  - generic: 保存完整要求

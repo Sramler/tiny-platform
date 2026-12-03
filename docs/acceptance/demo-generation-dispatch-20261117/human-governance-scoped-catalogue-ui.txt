@@ -1,0 +1,19 @@
+2026-11-17 scoped workload catalogue frontend verification
+No database writes, user changes or authorization provisioning.
+
+Command:
+/Users/bliu/.nvm/versions/node/v22.22.1/bin/node tiny-platform-ui/node_modules/vitest/vitest.mjs run --root tiny-platform-ui packages/access-control-ui/src/pages/platform/policies/WorkloadSources.test.ts packages/access-control-ui/src/api/workload-sources.test.ts
+Observed exit: 0
+Test Files 2 passed (2)
+Tests 12 passed (12)
+Start at 11:54:48
+Duration 10.67s
+
+Coverage includes explicit PLATFORM request, selected TENANT request, no tenant catalogue before ID selection, future row default scope, draft-preserving scope rejection, explicit discard, no scope change/discard while writing, late prior-scope response rejection, manual resubmission after challenge, exact approval/revocation targets, current-source flattened field display and no-source label.
+
+Command (cwd tiny-platform-ui):
+/Users/bliu/.nvm/versions/node/v22.22.1/bin/node node_modules/vue-tsc/bin/vue-tsc.js --build --pretty false
+Observed exit: 0, no TypeScript diagnostics.
+Shell emitted an unrelated pyenv rehash permissions warning before running the command.
+
+These tests use component/API mocks; they do not prove live scoped catalogue authorization or actual proposal/approval. Real application startup and actual browser/API acceptance remain required.

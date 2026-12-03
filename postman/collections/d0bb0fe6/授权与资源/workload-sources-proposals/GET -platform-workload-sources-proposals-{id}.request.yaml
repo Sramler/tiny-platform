@@ -1,0 +1,30 @@
+$kind: http-request
+id: beefa06a-9349-5902-ad77-2cf9530efd2d
+name: GET /platform/workload-sources/proposals/{id}
+description: |-
+  GET /platform/workload-sources/proposals/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取列表中的 proposalId。审阅定义后，使用同一提案响应中的 definitionSha256 与 expectedHeadRevision。 使用获准的平台会话。示例数据为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/WorkloadSourceController.java:22`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/workload-sources/proposals/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作负载来源响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.proposalId).to.be.a("string"); pm.expect(body.definitionSha256).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/GET -platform-workload-sources-proposals-{id}.resources/examples
+order: 2000

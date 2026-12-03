@@ -1,0 +1,105 @@
+{
+  "capturedAt": "2026-11-17T04:21:51.096163+00:00",
+  "identity": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "counts": [
+    [
+      "28",
+      "80",
+      "43",
+      "941",
+      "421",
+      "6",
+      "0"
+    ]
+  ],
+  "migration": [
+    [
+      "526-native-demo-generation-reservation",
+      "EXECUTED"
+    ],
+    [
+      "526-native-demo-generation-reservation-configuration",
+      "EXECUTED"
+    ]
+  ],
+  "expiryIndex": [
+    [
+      "native_demo_usage_generation",
+      "1",
+      "idx_native_demo_reservation_expiry",
+      "1",
+      "status",
+      "A",
+      "2",
+      "NULL",
+      "NULL",
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      "NULL"
+    ],
+    [
+      "native_demo_usage_generation",
+      "1",
+      "idx_native_demo_reservation_expiry",
+      "2",
+      "reservation_expires_at",
+      "A",
+      "2",
+      "NULL",
+      "NULL",
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      "NULL"
+    ],
+    [
+      "native_demo_usage_generation",
+      "1",
+      "idx_native_demo_reservation_expiry",
+      "3",
+      "id",
+      "A",
+      "6",
+      "NULL",
+      "NULL",
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      "NULL"
+    ]
+  ],
+  "expiryExplain": [
+    [
+      "-> Limit: 32 row(s)  (cost=0.71 rows=0.167)"
+    ],
+    [
+      "    -> Filter: ((native_demo_usage_generation.lease_token = 0) and (native_demo_usage_generation.staged_rows = 0) and (native_demo_usage_generation.delegation_id is null) and (native_demo_usage_generation.lease_owner is null) and (native_demo_usage_generation.lease_until is null) and (native_demo_usage_generation.authority_until is null))  (cost=0.71 rows=0.167)"
+    ],
+    [
+      "        -> Index range scan on native_demo_usage_generation using idx_native_demo_reservation_expiry over (status = 'PREPARING' AND NULL < reservation_expires_at <= '2026-11-17 12:21:51.000000'), with index condition: ((native_demo_usage_generation.`status` = 'PREPARING') and (native_demo_usage_generation.reservation_expires_at is not null) and (native_demo_usage_generation.reservation_expires_at <= <cache>(now())))  (cost=0.71 rows=1)"
+    ]
+  ],
+  "businessWrites": 0,
+  "http": [
+    {
+      "path": "/platform/workload-sources/workloads?targetScopeType=PLATFORM",
+      "status": 403,
+      "code": 40301
+    },
+    {
+      "path": "/demo/export-usage/reserve/generate/00000000-0000-4000-8000-000000000000",
+      "status": 403,
+      "code": 40301
+    }
+  ]
+}

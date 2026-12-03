@@ -1,0 +1,194 @@
+[
+  {
+    "name": "baseline",
+    "status": 200,
+    "body": {
+      "total": "0",
+      "rows": []
+    }
+  },
+  {
+    "name": "create prepare 1481",
+    "status": 200,
+    "body": {
+      "previewId": "4c8d2bd9-86e2-4efd-8052-206061f0faef",
+      "commandId": "7d100107-5ce9-4279-a0a1-1c81ace7081e",
+      "verb": "create",
+      "inputHash": "2ed4e49afad828f36d574158620dd326c0910edb380bb5044ca9f0d67d146862",
+      "sourceHash": "d5de14fbe37fcc8b47cc09ba52a8c66e0f7cdecbc550d80c1992ae1d16986c68",
+      "releaseEpoch": "17",
+      "expiresAt": "2026-11-03T12:27:12.324196Z"
+    }
+  },
+  {
+    "name": "create commit",
+    "status": 200,
+    "body": {
+      "mutation": {
+        "commandId": "7d100107-5ce9-4279-a0a1-1c81ace7081e",
+        "resultRevision": "1",
+        "affectedIds": [
+          "6"
+        ]
+      }
+    }
+  },
+  {
+    "name": "restricted edit read",
+    "status": 200,
+    "body": {
+      "id": "6",
+      "revision": "1",
+      "definition": {
+        "amount": 1,
+        "apiKey": "",
+        "attachmentInfo": [],
+        "billable": true,
+        "categoryPath": "[]",
+        "currency": "CNY",
+        "customerName": "",
+        "description": "",
+        "discountPercentage": 0,
+        "notes": "",
+        "paymentMethod": "ALIPAY",
+        "planTier": "standard",
+        "priority": "MEDIUM",
+        "productCode": "RV20261031DEMOAUTH",
+        "productName": "TEST_EDIT_FUNCTION_20261103",
+        "qualityScore": 0,
+        "region": "",
+        "searchKeyword": "",
+        "selectedFeatures": [],
+        "status": "UNBILLED",
+        "tags": [],
+        "themeColor": "#1890ff",
+        "unit": "次",
+        "unitPrice": 1,
+        "usageDate": "2026-11-03",
+        "usageQty": 1
+      }
+    }
+  },
+  {
+    "name": "update prepare 3298",
+    "status": 200,
+    "body": {
+      "previewId": "5c20fd96-c509-455b-83dc-8f800d317156",
+      "commandId": "981ba941-72e0-442d-acee-b92c28bcb4ef",
+      "verb": "update",
+      "inputHash": "70d40d93e4f30c573f69c74e25862e5043c4f4bdce9191560b8dbab460633e12",
+      "sourceHash": "8660337a6c8db899894bd3bc854fc9561717e72cd9af8f856491d920aea03d3f",
+      "releaseEpoch": "17",
+      "expiresAt": "2026-11-03T12:27:12.709588Z"
+    }
+  },
+  {
+    "name": "restricted update commit",
+    "status": 200,
+    "body": {
+      "mutation": {
+        "commandId": "981ba941-72e0-442d-acee-b92c28bcb4ef",
+        "resultRevision": "2",
+        "affectedIds": [
+          "6"
+        ]
+      }
+    }
+  },
+  {
+    "name": "save readback",
+    "status": 200,
+    "body": {
+      "id": "6",
+      "revision": "2",
+      "definition": {
+        "amount": 1,
+        "apiKey": "",
+        "attachmentInfo": [],
+        "billable": true,
+        "categoryPath": "[]",
+        "currency": "CNY",
+        "customerName": "",
+        "description": "",
+        "discountPercentage": 0,
+        "notes": "",
+        "paymentMethod": "ALIPAY",
+        "planTier": "standard",
+        "priority": "MEDIUM",
+        "productCode": "RV20261031DEMOAUTH",
+        "productName": "TEST_EDIT_FUNCTION_20261103_UPDATED",
+        "qualityScore": 0,
+        "region": "",
+        "searchKeyword": "",
+        "selectedFeatures": [],
+        "status": "UNBILLED",
+        "tags": [],
+        "themeColor": "#1890ff",
+        "unit": "次",
+        "unitPrice": 1,
+        "usageDate": "2026-11-03",
+        "usageQty": 1
+      }
+    }
+  },
+  {
+    "name": "update prepare 3298",
+    "status": 403,
+    "body": {
+      "detail": "当前操作未获得授权",
+      "instance": "/demo/export-usage/prepare/update",
+      "status": 403,
+      "title": "权限不足",
+      "reason": "NO_COMPLETE_AUTHORIZATION"
+    }
+  },
+  {
+    "name": "denial rollback readback",
+    "status": 200,
+    "body": {
+      "id": "6",
+      "revision": "2",
+      "definition": {
+        "amount": 1,
+        "apiKey": "",
+        "attachmentInfo": [],
+        "billable": true,
+        "categoryPath": "[]",
+        "currency": "CNY",
+        "customerName": "",
+        "description": "",
+        "discountPercentage": 0,
+        "notes": "",
+        "paymentMethod": "ALIPAY",
+        "planTier": "standard",
+        "priority": "MEDIUM",
+        "productCode": "RV20261031DEMOAUTH",
+        "productName": "TEST_EDIT_FUNCTION_20261103_UPDATED",
+        "qualityScore": 0,
+        "region": "",
+        "searchKeyword": "",
+        "selectedFeatures": [],
+        "status": "UNBILLED",
+        "tags": [],
+        "themeColor": "#1890ff",
+        "unit": "次",
+        "unitPrice": 1,
+        "usageDate": "2026-11-03",
+        "usageQty": 1
+      }
+    }
+  },
+  {
+    "name": "update prepare 3298",
+    "status": 200,
+    "body": {
+      "previewId": "2080cdec-6694-49c1-966a-1807e4288bcd",
+      "commandId": "e4ddb11f-3b17-4c96-824d-48aecd21d56f",
+      "verb": "update",
+      "inputHash": "741339a24d295848a5c8bb8080a7be2f9a9a6ba2f691c7470d40f96a79073f8b",
+      "sourceHash": "8660337a6c8db899894bd3bc854fc9561717e72cd9af8f856491d920aea03d3f",
+      "releaseEpoch": "17",
+      "expiresAt": "2026-11-03T12:27:13.783816Z"
+    }
+  }
+]

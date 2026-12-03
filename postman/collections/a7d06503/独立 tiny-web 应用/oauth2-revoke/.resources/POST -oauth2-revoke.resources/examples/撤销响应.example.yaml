@@ -1,0 +1,22 @@
+$kind: http-example
+id: 807cc8fe-3944-50ac-8bea-f2577a8415ca
+request:
+  url: "{{tinyWebBaseUrl}}/oauth2/revoke"
+  method: POST
+  body:
+    type: urlencoded
+    content:
+      - key: token
+        value: "{{protocolToken}}"
+      - key: token_type_hint
+        value: access_token
+        description: 可选，令牌类型提示
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

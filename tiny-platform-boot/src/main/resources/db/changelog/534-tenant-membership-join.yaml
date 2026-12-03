@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 534-tenant-membership-join
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.TenantMembershipJoinConfigurationMigration

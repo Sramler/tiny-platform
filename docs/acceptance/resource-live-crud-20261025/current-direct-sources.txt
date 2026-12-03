@@ -1,0 +1,18 @@
+assignment_id	role_id	status	scope_type	start_time	end_time	permission_code	enabled
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:api-endpoint:create	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:api-endpoint:delete	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:api-endpoint:edit	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:api-endpoint:list	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:api-endpoint:requirements:change	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:menu:create	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:menu:delete	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:menu:read	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:menu:requirements:change	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:menu:requirements:read	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:ui-action:create	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:ui-action:delete	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:ui-action:edit	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:ui-action:list	1
+4212	1040	ACTIVE	PLATFORM	2026-10-14 22:35:04	NULL	access:ui-action:requirements:change	1
+
+

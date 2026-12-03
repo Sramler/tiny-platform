@@ -1,0 +1,18 @@
+{
+  "backend": "IDEA original dev DEBUG",
+  "database": "tiny_web",
+  "migration484": "EXECUTED 2026-10-31 19:06:51",
+  "finalStartup": "2026-10-31 19:21:53.122",
+  "finalPid": 71034,
+  "baselineUnchanged": true,
+  "existingGovernanceCeilings": 4,
+  "unrestrictedPreserved": 4,
+  "missingCeilings": 0,
+  "invalidConfigurationStatus": 400,
+  "configurationAndGrantReadbackUnchanged": true,
+  "liveBoundedGrantWriteTested": false,
+  "liveBoundedGrantWriteLimitation": "No new test authorization or modification of existing broad governance source permitted",
+  "policyEpoch": 15,
+  "grantConfigurationSaved": false,
+  "accountsModified": false
+}

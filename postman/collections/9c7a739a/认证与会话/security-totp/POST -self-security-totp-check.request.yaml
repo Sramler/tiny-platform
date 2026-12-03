@@ -1,0 +1,33 @@
+$kind: http-request
+id: df43e1b1-578c-5c1f-9b54-568d7025dd24
+name: POST /self/security/totp/check
+description: |-
+  在已有密码会话中验证当前 TOTP。发送同源 Cookie 和 CSRF 请求头。JSON 仅需 totpCode，必须是 6 位数字字符串，保留前导零。
+
+  200 时读取 success。true 表示会话验证通过，随后读取当前用户；false 表示验证未通过。400 表示格式有误，401 表示没有有效认证或认证被拒绝。不要把验证码保存在共享环境。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/SecurityController.java:193`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/totp/check"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "totpCode": "{{totpCode}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('TOTP 已验证', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().success).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/POST -self-security-totp-check.resources/examples
+order: 1000

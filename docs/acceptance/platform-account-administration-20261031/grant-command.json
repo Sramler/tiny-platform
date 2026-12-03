@@ -1,0 +1,16 @@
+{
+  "commandId": "8cda336f-a481-4afe-908e-b4500639c461",
+  "additions": [
+    {
+      "permissionId": "21512",
+      "expectedRevision": "0",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":false}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"targetBuiltin\"},\"expected\":{\"kind\":\"flag\",\"value\":false}}]}"
+    },
+    {
+      "permissionId": "21942",
+      "expectedRevision": "ABSENT",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"scopeType\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"ownedBySubject\"},\"expected\":{\"kind\":\"flag\",\"value\":false}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"targetBuiltin\"},\"expected\":{\"kind\":\"flag\",\"value\":false}}]}"
+    }
+  ],
+  "removePermissionIds": []
+}

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 420-pbac-structural-carrier-receipt
+      author: tiny-platform
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: >-
+              SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS t
+              JOIN information_schema.CHECK_CONSTRAINTS c ON c.CONSTRAINT_SCHEMA=t.CONSTRAINT_SCHEMA AND c.CONSTRAINT_NAME=t.CONSTRAINT_NAME
+              WHERE t.TABLE_SCHEMA=DATABASE() AND t.TABLE_NAME='pbac_conversion_carrier_receipt'
+                AND t.CONSTRAINT_TYPE='CHECK' AND c.CHECK_CLAUSE LIKE '%disposition%'
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              SET @pbac_structural_check=(SELECT t.CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS t JOIN information_schema.CHECK_CONSTRAINTS c ON c.CONSTRAINT_SCHEMA=t.CONSTRAINT_SCHEMA AND c.CONSTRAINT_NAME=t.CONSTRAINT_NAME WHERE t.TABLE_SCHEMA=DATABASE() AND t.TABLE_NAME='pbac_conversion_carrier_receipt' AND t.CONSTRAINT_TYPE='CHECK' AND c.CHECK_CLAUSE LIKE '%disposition%');
+              SET @pbac_structural_ddl=CONCAT('ALTER TABLE pbac_conversion_carrier_receipt DROP CHECK `',REPLACE(@pbac_structural_check,'`','``'),'`, ADD CONSTRAINT ck_pbac_carrier_disposition CHECK(disposition IN (''CONDITIONAL'',''RETIRE_NO_ALLOW'',''STRUCTURAL_DIRECTORY''))');
+              PREPARE pbac_structural_statement FROM @pbac_structural_ddl;
+              EXECUTE pbac_structural_statement;
+              DEALLOCATE PREPARE pbac_structural_statement;
+              SET @pbac_structural_check=NULL;
+              SET @pbac_structural_ddl=NULL;

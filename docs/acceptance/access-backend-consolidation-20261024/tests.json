@@ -1,0 +1,202 @@
+[
+  {
+    "module": "tiny-platform-boot",
+    "name": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest",
+    "tests": "13",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "com.tiny.platform.application.controller.menu.MenuControllerTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PersistentHttpBindingCatalogTest",
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.MenuCommandsTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierCommandsTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PbacHttpBindingCatalogTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RequirementsRevisionContractTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceAdmissionTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.JdbcHttpResourceBindingSourceTest",
+    "tests": "12",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeBoundaryRegressionTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control",
+    "name": "com.tiny.platform.accesscontrol.domain.navigation.RoleNavigationCatalogTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuDependencyQueryTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.NavigationRequirementRowsTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ExplicitNavigationReferenceGuardTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ParentMenuExplicitDenyTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDependencyQueryTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.menu.pbac.ExplicitNavigationSelectionsTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuDefinitionReferencesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierTransactionFreshnessTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuScopeSelectionTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.RequirementPermissionFactsTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierParentRulesTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.RequirementsRevisionStoreTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.UiActionDependencyStepUpTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "module": "tiny-access-control-spring",
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuTransactionFreshnessTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

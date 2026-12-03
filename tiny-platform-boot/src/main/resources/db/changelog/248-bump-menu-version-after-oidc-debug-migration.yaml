@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 248-bump-menu-version-after-oidc-debug-migration
+      author: codex
+      comment: OIDC 调试菜单迁移后推进 MENU_CONFIG 版本，强制客户端重新校验菜单树缓存
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - dbms:
+            type: mysql
+        - tableExists:
+            tableName: menu
+        - tableExists:
+            tableName: runtime_version_signal
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              INSERT INTO `runtime_version_signal` (
+                `version_domain`, `tenant_id`, `scope_type`, `scope_id`,
+                `version_value`, `version_seq`, `reason`,
+                `created_at`, `created_by`, `updated_at`, `updated_by`
+              )
+              SELECT DISTINCT
+                     'MENU_CONFIG',
+                     migrated_menu.`tenant_id`,
+                     CASE WHEN migrated_menu.`tenant_id` IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     migrated_menu.`tenant_id`,
+                     UUID(), 1, 'migrate-legacy-oidc-debug-menu',
+                     NOW(), NULL, NOW(), NULL
+              FROM `menu` migrated_menu
+              WHERE migrated_menu.`component` = '/views/platform/token-debug/TokenDebug.vue'
+              ON DUPLICATE KEY UPDATE
+                `version_value` = UUID(),
+                `version_seq` = `version_seq` + 1,
+                `reason` = 'migrate-legacy-oidc-debug-menu',
+                `updated_at` = NOW(),
+                `updated_by` = NULL;

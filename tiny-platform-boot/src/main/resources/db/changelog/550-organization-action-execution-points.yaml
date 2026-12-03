@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 550-organization-action-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id=u.tenant_id AND a.resource_level='TENANT'
+              JOIN api_resource_binding b ON b.http_method=a.method AND b.scope='TENANT'
+                AND b.route_template=CASE a.uri
+                  WHEN '/sys/organization-commands/{id}' THEN '/sys/organization-commands/{id1}'
+                  WHEN '/sys/organization-affiliations/unit/{unitId}' THEN '/sys/organization-affiliations/unit/{id}'
+                  WHEN '/sys/organization-affiliations/user/{userId}/unit/{unitId}' THEN '/sys/organization-affiliations/user/{user}/unit/{unit}'
+                  ELSE a.uri END
+              JOIN operation_execution_binding e ON e.execution_point=b.tenant_execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/org'
+                AND d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND (
+                  (u.action_key IN ('create','edit','delete') AND a.method='GET' AND a.uri='/sys/org/tree' AND e.execution_point='workforce.organization.list')
+                  OR (u.action_key='create' AND a.method='POST' AND a.uri='/sys/organization-commands' AND e.execution_point='workforce.organization.command.create')
+                  OR (u.action_key IN ('edit','delete') AND a.method='GET' AND a.uri='/sys/organization-commands/{id}' AND e.execution_point='workforce.organization.command.read')
+                  OR (u.action_key='edit' AND a.method='PUT' AND a.uri='/sys/organization-commands/{id}' AND e.execution_point='workforce.organization.command.update')
+                  OR (u.action_key='delete' AND a.method='DELETE' AND a.uri='/sys/organization-commands/{id}' AND e.execution_point='workforce.organization.command.delete')
+                  OR (u.action_key IN ('members-read','member-add','member-remove') AND a.method='GET' AND a.uri='/sys/organization-affiliations/unit/{unitId}' AND e.execution_point='workforce.affiliation.read')
+                  OR (u.action_key IN ('member-add','member-remove') AND a.method='PUT' AND a.uri='/sys/organization-affiliations/user/{userId}/unit/{unitId}' AND e.execution_point='workforce.affiliation.write')
+                );
+
+              UPDATE ui_action u
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/org'
+                AND u.action_key IN ('create','edit','delete','members-read','member-add','member-remove')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.execution_point LIKE 'workforce.%');
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='ORGANIZATION_ACTION_EXECUTION_POINTS_550',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT'
+                AND EXISTS (SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                  WHERE u.tenant_id=v.tenant_id AND u.resource_level='TENANT' AND u.enabled AND u.page_path='/system/org'
+                    AND u.action_key IN ('create','edit','delete','members-read','member-add','member-remove')
+                    AND d.execution_point LIKE 'workforce.%');

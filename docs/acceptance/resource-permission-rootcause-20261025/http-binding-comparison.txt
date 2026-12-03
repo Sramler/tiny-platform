@@ -1,0 +1,10 @@
+id	method	uri	permission_code	enabled
+589	PUT	/sys/menus/{id}	access:menu:update	1
+21247	GET	/sys/ui-actions/{id}	access:ui-action:view	1
+21295	GET	/sys/api-endpoints/{id}	access:api-endpoint:view	1
+binding_id	http_method	route_template	tenant_execution_point	platform_execution_point
+Carrier	GET	/sys/api-endpoints/{id}	api-endpoint.view	api-endpoint.view
+Carrier	GET	/sys/ui-actions/{id}	ui-action.view	ui-action.view
+Menu	PUT	/sys/menus/{id}	menu.carrier.update	menu.carrier.update
+
+

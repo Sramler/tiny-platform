@@ -1,0 +1,76 @@
+version_domain	tenant_id	scope_type	scope_id	version_seq	reason
+MENU_CONFIG	NULL	PLATFORM	NULL	321	473-unreferenced-authority-carriers
+MENU_CONFIG	1	TENANT	1	703	473-unreferenced-authority-carriers
+request_at	method	path_template	status	user_id	request_id
+2026-10-25 12:33:17	GET	/sys/navigation/ui-actions	200	platform_admin	58c11fd756c946a2bb0056f0a7fb4dd2
+2026-10-25 12:33:14	GET	/sys/navigation/ui-actions	200	platform_admin	4c2a7f68a70f48188f6c4e2e9a6ace26
+2026-10-25 12:33:11	GET	/sys/navigation/ui-actions	200	platform_admin	7f957c8f61de43cd8fbb43adfc4fc95a
+2026-10-25 12:33:09	GET	/sys/navigation/ui-actions	200	platform_admin	42190e6f52644e48be521048e11953a8
+2026-10-25 12:33:06	GET	/sys/navigation/ui-actions	200	platform_admin	c9500b72d2694740baf381e71e30cee1
+2026-10-25 12:33:03	GET	/sys/navigation/ui-actions	200	platform_admin	386482f2247b4ea98b8936c37f0d9575
+2026-10-25 12:33:03	GET	/sys/menus/tree	304	platform_admin	c973f6d6d4f34865993648f24c2b6ef0
+2026-10-25 12:33:01	GET	/sys/navigation/ui-actions	200	platform_admin	f143aaf1769344dab0711e38d1a3cc6d
+2026-10-25 12:32:58	GET	/sys/navigation/ui-actions	200	platform_admin	4a8349103702470a9a02a5a137ddd44c
+2026-10-25 12:32:55	GET	/sys/navigation/ui-actions	200	platform_admin	94ee31b99d8f406cb824af2ed8ba9422
+2026-10-25 12:32:53	GET	/sys/navigation/ui-actions	200	platform_admin	90d09908523a4dcd81caf59c9db92e18
+2026-10-25 12:32:50	GET	/sys/navigation/ui-actions	200	platform_admin	f3896376a9a44456ba2369d73b3da406
+2026-10-25 12:32:47	GET	/sys/navigation/ui-actions	200	platform_admin	fa19c06fabb246c0be92c658ea626ac7
+2026-10-25 12:32:45	GET	/sys/navigation/ui-actions	200	platform_admin	3c9cf0e2046e4217ad92cfb42cd8b531
+2026-10-25 12:32:42	GET	/sys/navigation/ui-actions	200	platform_admin	d2681fdc27cc44808c0a1471e1caa35f
+2026-10-25 12:32:39	GET	/sys/navigation/ui-actions	200	platform_admin	fbd4cfb813d64984b516668c664d24b8
+2026-10-25 12:32:37	GET	/sys/navigation/ui-actions	200	platform_admin	82df5a6b7e104fba91677002ed8ac4c5
+2026-10-25 12:32:34	GET	/sys/navigation/ui-actions	200	platform_admin	dea6d109664445319ed641abef53ad06
+2026-10-25 12:32:31	GET	/sys/navigation/ui-actions	200	platform_admin	14aa762e7d1844ceba1695de3ec009ea
+2026-10-25 12:32:28	GET	/sys/navigation/ui-actions	200	platform_admin	f92ad34b0d0949c2b4d5fd8c61a67317
+2026-10-25 12:32:26	GET	/sys/navigation/ui-actions	200	platform_admin	562e31976f9342b4b6ecf9ca6e24415c
+2026-10-25 12:32:23	GET	/sys/navigation/ui-actions	200	platform_admin	f3a190ef162e42e2be9452ad2c120e0a
+2026-10-25 12:32:20	GET	/sys/navigation/ui-actions	200	platform_admin	826acdbd01e049968c5f3e65d9d50db1
+2026-10-25 12:32:18	GET	/sys/navigation/ui-actions	200	platform_admin	65ce6ebc83324425adc36be4d85ac3b2
+2026-10-25 12:32:15	GET	/sys/navigation/ui-actions	200	platform_admin	69805853d0b64b41b007a92522ec91dc
+2026-10-25 12:32:12	GET	/sys/navigation/ui-actions	200	platform_admin	005921c7512a4ed4bee9191978adac42
+2026-10-25 12:32:10	GET	/sys/navigation/ui-actions	200	platform_admin	fe06297cd20342f9b78e7589801cfb05
+2026-10-25 12:32:07	GET	/sys/navigation/ui-actions	200	platform_admin	ae3a31591a7845de98964c53e5b31f9b
+2026-10-25 12:32:04	GET	/sys/navigation/ui-actions	200	platform_admin	806d26bd0c90465db562a41846822e08
+2026-10-25 12:32:03	GET	/sys/menus	200	platform_admin	2dd879a3983d43e48318eeb766cc1b13
+2026-10-25 12:32:02	GET	/sys/navigation/ui-actions	200	platform_admin	8c10d28b2dd842d097b5b29c284e5093
+2026-10-25 12:32:00	GET	/sys/menus/tree	304	platform_admin	156adba1091b4ba7a587a77eab886353
+2026-10-25 12:31:59	GET	/sys/navigation/ui-actions	200	platform_admin	288bd23d08a845a6be16fee7174697b5
+2026-10-25 12:31:56	GET	/sys/navigation/ui-actions	200	platform_admin	2402e27315bd49c4960361a8c9cd78bc
+2026-10-25 12:31:54	GET	/sys/navigation/ui-actions	200	platform_admin	9715cadad08b47cb9cf857fedd7dc9c0
+2026-10-25 12:31:51	GET	/sys/navigation/ui-actions	200	platform_admin	60dab44b9a3f43bdac7849e26de232be
+2026-10-25 12:31:48	GET	/sys/navigation/ui-actions	200	platform_admin	294d3cf22a344e2fa86baaa67e6a799c
+2026-10-25 12:31:46	GET	/sys/navigation/ui-actions	200	platform_admin	c07e3f2f8f0c485a9762966534ce5df3
+2026-10-25 12:31:43	GET	/sys/navigation/ui-actions	200	platform_admin	9cb5cd6e080b4e2b91ef589b955098a6
+2026-10-25 12:31:43	GET	/sys/menus/{id}/requirements	200	platform_admin	f2ce9d7e72b64a78bfcf1485640cf80c
+2026-10-25 12:31:40	GET	/sys/navigation/ui-actions	200	platform_admin	a236deb36df84bfc94fecabbf51dba36
+2026-10-25 12:31:38	GET	/sys/ui-actions	200	platform_admin	8bf4d3c91603499ea7d4da5433db7eb9
+2026-10-25 12:31:38	GET	/sys/navigation/ui-actions	200	platform_admin	09d2baa493ae40a9a48ec5b193a48533
+2026-10-25 12:31:37	GET	/sys/ui-actions	200	platform_admin	f91de167122c4c7a86cbd7f253eba504
+2026-10-25 12:31:37	GET	/sys/ui-actions	200	platform_admin	31818a0219f04903b06e532f648b1197
+2026-10-25 12:31:36	GET	/sys/menus/tree/all	200	platform_admin	3f3f764f38a24b8abb6dcf1882c1af30
+2026-10-25 12:31:35	GET	/sys/navigation/ui-actions	200	platform_admin	8b42e8a90d6e4c0faaecd3d8819019de
+2026-10-25 12:31:32	GET	/sys/navigation/ui-actions	200	platform_admin	b795fc8bfbc84020bf586d994831a8f8
+2026-10-25 12:31:29	GET	/sys/navigation/ui-actions	200	platform_admin	460c2fcd2462447ebdb5b6af7563ed82
+2026-10-25 12:31:26	GET	/sys/navigation/ui-actions	200	platform_admin	d3c592039baf4321b7ed83503222c0b4
+2026-10-25 12:31:23	GET	/sys/navigation/ui-actions	200	platform_admin	fb5101457c934b759caf9575e8cff594
+2026-10-25 12:31:21	GET	/sys/navigation/ui-actions	200	platform_admin	cecdba18a6354b289a39835458cb4ccf
+2026-10-25 12:31:18	GET	/sys/navigation/ui-actions	200	platform_admin	99a5a893586842118aa5d06cec0e2595
+2026-10-25 12:31:15	GET	/sys/navigation/ui-actions	200	platform_admin	cca9c5bd9c6c4a81835b86faf6f15743
+2026-10-25 12:31:13	GET	/sys/navigation/ui-actions	200	platform_admin	01cc56fad7064a38be3e12e0d3f896ed
+2026-10-25 12:31:10	GET	/sys/navigation/ui-actions	200	platform_admin	995e586c0400449e92447358ce9ad431
+2026-10-25 12:31:07	GET	/sys/navigation/ui-actions	200	platform_admin	2d6417303a424fe6979e2773d70059ed
+2026-10-25 12:31:05	GET	/sys/navigation/ui-actions	200	platform_admin	a393c05c463e45deb2949f00e33e1d3a
+2026-10-25 12:31:04	GET	/sys/api-endpoints	200	platform_admin	51ed90eb53724b63b8484a260f4b1925
+2026-10-25 12:31:02	GET	/sys/navigation/ui-actions	200	platform_admin	54faf870cd7a497d803a0456913244c2
+2026-10-25 12:31:00	GET	/sys/api-endpoints	200	platform_admin	4d206d1bc74e44a2ae8d66b6066c568d
+2026-10-25 12:30:59	GET	/sys/navigation/ui-actions	200	platform_admin	f81780e9eada4ef19f3469151fcf8713
+2026-10-25 12:30:57	GET	/sys/menus/tree	304	platform_admin	c3faf37ca2e847aca804449152486e65
+2026-10-25 12:30:56	GET	/sys/navigation/ui-actions	200	platform_admin	0425e78dea92482590cea6b6752ae25c
+2026-10-25 12:30:54	GET	/sys/navigation/ui-actions	200	platform_admin	5bed5f5a00cd467aa6f5c20b8e1318f6
+2026-10-25 12:30:51	GET	/sys/navigation/ui-actions	200	platform_admin	d372cfa7d15f4332a99e4888e1b34066
+2026-10-25 12:30:48	GET	/sys/navigation/ui-actions	200	platform_admin	dc2d5948c66c496cb21ff2975cb5d262
+2026-10-25 12:30:46	GET	/sys/navigation/ui-actions	200	platform_admin	1acd92a0972748779654b736d1447562
+2026-10-25 12:30:43	GET	/sys/navigation/ui-actions	200	platform_admin	57d9db0ed2af4afcb71187e0ea4c3be5
+2026-10-25 12:30:40	GET	/sys/navigation/ui-actions	200	platform_admin	c1b893ca12884fe4b15112d09cda8bac
+
+

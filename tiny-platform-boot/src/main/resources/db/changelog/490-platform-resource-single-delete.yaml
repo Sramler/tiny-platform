@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 490-platform-resource-single-delete
+      author: tiny-platform
+      dbms: mysql
+      comment: Match the three platform resource management row actions to their single-object DELETE.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "3"
+            sql: |
+              SELECT COUNT(*) FROM ui_action u
+              JOIN api_endpoint a ON a.resource_level=u.resource_level AND a.tenant_id IS NULL AND a.enabled=TRUE
+                AND a.method='DELETE' AND a.uri=CONCAT('/sys/',SUBSTRING_INDEX(u.page_path,'/',-1),'/{id}')
+              WHERE u.resource_level='PLATFORM' AND u.tenant_id IS NULL AND u.enabled=TRUE
+                AND (u.action_key,u.page_path) IN (('menu-delete','/system/resource/menus'),
+                  ('ui-action-delete','/system/resource/ui-actions'),('api-endpoint-delete','/system/resource/api-endpoints'))
+      changes:
+        - sql:
+            sql: |
+              CREATE TEMPORARY TABLE resource_delete_490 (
+                owner_id BIGINT PRIMARY KEY, object_api BIGINT NOT NULL, batch_path VARCHAR(255) NOT NULL
+              );
+              INSERT INTO resource_delete_490(owner_id,object_api,batch_path)
+              SELECT u.id,a.id,CONCAT('/sys/',SUBSTRING_INDEX(u.page_path,'/',-1),'/batch/delete')
+              FROM ui_action u JOIN api_endpoint a ON a.resource_level=u.resource_level AND a.tenant_id IS NULL
+                AND a.enabled=TRUE AND a.method='DELETE' AND a.uri=CONCAT('/sys/',SUBSTRING_INDEX(u.page_path,'/',-1),'/{id}')
+              WHERE u.resource_level='PLATFORM' AND u.tenant_id IS NULL AND u.enabled=TRUE
+                AND (u.action_key,u.page_path) IN (('menu-delete','/system/resource/menus'),
+                  ('ui-action-delete','/system/resource/ui-actions'),('api-endpoint-delete','/system/resource/api-endpoints'));
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)
+              SELECT t.owner_id,t.object_api FROM resource_delete_490 t
+              WHERE NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=t.owner_id AND d.api_endpoint_id=t.object_api);
+              DELETE d FROM ui_action_api_dependency d JOIN resource_delete_490 t ON t.owner_id=d.ui_action_id
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.resource_level='PLATFORM' AND a.tenant_id IS NULL
+                AND a.method='POST' AND a.uri=t.batch_path;
+              UPDATE ui_action u JOIN resource_delete_490 t ON t.owner_id=u.id
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW();
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='PLATFORM_RESOURCE_SINGLE_DELETE_490',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM';
+              DROP TEMPORARY TABLE resource_delete_490;

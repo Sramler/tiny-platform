@@ -1,0 +1,50 @@
+$kind: http-request
+id: 182d283c-efea-5bdc-84e0-ac7110b2fd39
+name: GET /process/models
+description: |-
+  GET /process/models
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `name`（String · 可选）。
+
+  查询参数 `modelKey`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query 可选 name（最多 200 字符）、modelKey（最多 128 字符）、page（0–10000，默认 0）和 size（1–100，默认 20）。读取当前作用域内可见模型。 content[].id 用于读取明细，列表不含 BPMN XML。
+
+  使用获准的同源会话。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/model/ProcessModelController.java:29`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/models?page=0&size=20"
+method: GET
+queryParams:
+  - key: name
+    value: "{{name}}"
+    disabled: true
+    description: String · 可选
+  - key: modelKey
+    value: "{{modelKey}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("流程模型响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -process-models.resources/examples
+order: 1000

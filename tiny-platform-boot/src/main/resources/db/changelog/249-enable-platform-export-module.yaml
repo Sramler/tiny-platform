@@ -1,0 +1,76 @@
+databaseChangeLog:
+  - changeSet:
+      id: 249-enable-platform-export-module
+      author: codex
+      comment: 为导出模块建立 PLATFORM 权限与 API 载体，使平台和租户作用域共享模块但保持独立授权
+      preConditions:
+        onFail: HALT
+        onError: HALT
+        and:
+          - tableExists:
+              tableName: permission
+          - tableExists:
+              tableName: role_permission
+          - tableExists:
+              tableName: api_endpoint
+          - tableExists:
+              tableName: api_endpoint_permission_requirement
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              INSERT IGNORE INTO `permission` (
+                `permission_code`, `permission_name`, `module_code`, `action_code`,
+                `permission_type`, `description`, `enabled`, `built_in_flag`, `tenant_id`,
+                `created_by`, `created_at`, `updated_by`, `updated_at`
+              )
+              SELECT src.`permission_code`, src.`permission_name`, src.`module_code`, src.`action_code`,
+                     src.`permission_type`, CONCAT('平台作用域：', src.`description`), 1, 1, NULL,
+                     NULL, NOW(), NULL, NOW()
+              FROM `permission` src
+              WHERE src.`tenant_id` IS NOT NULL
+                AND src.`permission_code` IN ('system:export:view', 'system:export:manage');
+
+              INSERT IGNORE INTO `role_permission` (`tenant_id`, `role_id`, `permission_id`, `created_by`, `created_at`)
+              SELECT NULL, role_entity.`id`, permission_entity.`id`, NULL, NOW()
+              FROM `role` role_entity
+              JOIN `permission` permission_entity
+                ON permission_entity.`tenant_id` IS NULL
+               AND permission_entity.`permission_code` IN ('system:export:view', 'system:export:manage')
+              WHERE role_entity.`tenant_id` IS NULL
+                AND role_entity.`code` = 'ROLE_PLATFORM_ADMIN';
+
+              INSERT IGNORE INTO `api_endpoint` (
+                `tenant_id`, `resource_level`, `name`, `title`, `uri`, `method`, `permission`,
+                `required_permission_id`, `enabled`, `created_at`, `updated_at`
+              )
+              SELECT NULL, 'PLATFORM', route_entry.`name`, route_entry.`title`, route_entry.`uri`, route_entry.`method`,
+                     route_entry.`permission_code`, permission_entity.`id`, 1, NOW(), NOW()
+              FROM (
+                SELECT 'platform-export-sync' name, '平台同步导出' title, '/export/sync' uri, 'POST' method, 'system:export:view' permission_code
+                UNION ALL SELECT 'platform-export-async', '平台异步导出', '/export/async', 'POST', 'system:export:view'
+                UNION ALL SELECT 'platform-export-demo-list', '平台查询导出演示数据', '/demo/export-usage', 'GET', 'system:export:view'
+                UNION ALL SELECT 'platform-export-demo-detail', '平台读取导出演示数据', '/demo/export-usage/{id}', 'GET', 'system:export:view'
+                UNION ALL SELECT 'platform-export-demo-create', '平台创建导出演示数据', '/demo/export-usage', 'POST', 'system:export:manage'
+                UNION ALL SELECT 'platform-export-demo-update', '平台更新导出演示数据', '/demo/export-usage/{id}', 'PUT', 'system:export:manage'
+                UNION ALL SELECT 'platform-export-demo-delete', '平台删除导出演示数据', '/demo/export-usage/{id}', 'DELETE', 'system:export:manage'
+                UNION ALL SELECT 'platform-export-demo-generate', '平台生成导出演示数据', '/demo/export-usage/generate', 'POST', 'system:export:manage'
+                UNION ALL SELECT 'platform-export-demo-clear', '平台清理导出演示数据', '/demo/export-usage/clear', 'POST', 'system:export:manage'
+              ) route_entry
+              JOIN `permission` permission_entity
+                ON permission_entity.`tenant_id` IS NULL
+               AND permission_entity.`permission_code` = route_entry.`permission_code`;
+
+              INSERT IGNORE INTO `api_endpoint_permission_requirement` (
+                `tenant_id`, `api_endpoint_id`, `requirement_group`, `sort_order`, `permission_id`, `negated`, `created_at`, `updated_at`
+              )
+              SELECT NULL, endpoint_entity.`id`, 0, 1, endpoint_entity.`required_permission_id`, 0, NOW(), NOW()
+              FROM `api_endpoint` endpoint_entity
+              WHERE endpoint_entity.`tenant_id` IS NULL
+                AND endpoint_entity.`uri` IN (
+                  '/export/sync', '/export/async', '/demo/export-usage', '/demo/export-usage/{id}',
+                  '/demo/export-usage/generate', '/demo/export-usage/clear'
+                )
+                AND endpoint_entity.`required_permission_id` IS NOT NULL;

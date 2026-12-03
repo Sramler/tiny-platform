@@ -1,0 +1,95 @@
+id	tenant_id	resource_level	name	action_key	page_path	parent_menu_id	parent_ui_action_id	enabled	req	apis
+344	NULL	PLATFORM	system-user-list-authority	system-user-list-authority		312	NULL	0	0:system:user:list:0:0	NULL
+345	NULL	PLATFORM	system-role-list-authority	system-role-list-authority		312	NULL	0	0:system:role:list:0:0	NULL
+346	NULL	PLATFORM	system-menu-list-authority	system-menu-list-authority		312	NULL	0	0:system:menu:list:0:0	NULL
+347	NULL	PLATFORM	system-resource-list-authority	system-resource-list-authority		312	NULL	0	0:system:resource:list:0:0	NULL
+653	NULL	PLATFORM	menu-create-authority	menu-create-authority	/system/menu	313	NULL	0	0:system:menu:create:0:0	NULL
+654	NULL	PLATFORM	menu-edit-authority	menu-edit-authority	/system/menu	313	NULL	0	0:system:menu:edit:0:0	NULL
+655	NULL	PLATFORM	menu-delete-authority	menu-delete-authority	/system/menu	313	NULL	0	0:system:menu:delete:0:0	NULL
+656	NULL	PLATFORM	menu-batch-delete-authority	menu-batch-delete-authority	/system/menu	313	NULL	0	0:system:menu:batch-delete:0:0	NULL
+657	NULL	PLATFORM	resource-create-authority	resource-create-authority	/system/resource	318	NULL	0	0:system:resource:create:0:0	NULL
+658	NULL	PLATFORM	resource-edit-authority	resource-edit-authority	/system/resource	318	NULL	0	0:system:resource:edit:0:0	NULL
+659	NULL	PLATFORM	resource-delete-authority	resource-delete-authority	/system/resource	318	NULL	0	0:system:resource:delete:0:0	NULL
+660	NULL	PLATFORM	resource-batch-delete-authority	resource-batch-delete-authority	/system/resource	318	NULL	0	0:system:resource:batch-delete:0:0	NULL
+9419	NULL	PLATFORM	presentation-catalogue-17fca1e8fe66e87ef7cc8c37	resource-tree	/system/resource	318	NULL	1	0:access:menu:read:1:0	GET /sys/menus/tree/all|GET /sys/ui-actions
+9420	NULL	PLATFORM	presentation-catalogue-8fbeacb370d78f8f09ace3e1	resource-menu	/system/resource	318	NULL	1	0:access:menu:read:1:0	GET /sys/menus|GET /sys/menus/tree/all
+9421	NULL	PLATFORM	presentation-catalogue-224d510911baa0658625850a	resource-ui-actions	/system/resource	318	NULL	1	0:access:ui-action:list:1:0	GET /sys/ui-actions
+9422	NULL	PLATFORM	presentation-catalogue-8bab73166b6ebd74d9877bb8	resource-api-endpoints	/system/resource	318	NULL	1	0:access:api-endpoint:list:1:0	GET /sys/api-endpoints
+9440	NULL	PLATFORM	presentation-catalogue-cec1ab7a880294d61a8941a3	create	/system/menu	313	NULL	1	0:access:menu:create:1:0	GET /sys/menus|GET /sys/menus/tree/all|GET /sys/permissions/options|POST /sys/menus
+9441	NULL	PLATFORM	presentation-catalogue-8cb693a038ac2d340fe4a4c9	edit	/system/menu	313	NULL	1	0:access:menu:update:1:0	GET /sys/menus|GET /sys/menus/tree/all|PUT /sys/menus/{id}
+9442	NULL	PLATFORM	presentation-catalogue-17b4794ae0726dd294eeba0d	delete	/system/menu	313	NULL	1	0:access:menu:delete:1:0	DELETE /sys/menus/{id}|GET /sys/menus|POST /sys/menus/batch/delete
+9443	NULL	PLATFORM	presentation-catalogue-1a305b1fc0a198b32df8fa59	requirements-read	/system/menu	313	NULL	1	0:access:menu:requirements:read:1:0	GET /sys/menus/{id}/requirements
+9444	NULL	PLATFORM	presentation-catalogue-d70fc93913fd12dc789b78b7	requirements-change	/system/menu	313	NULL	1	0:access:menu:requirements:read:1:0|0:access:menu:requirements:change:1:0	GET /sys/menus/{id}/requirements|GET /sys/permissions/options|PUT /sys/menus/{id}/requirements
+9646	NULL	PLATFORM	presentation-catalogue-a79b94d0ec468127d5bda637	menu-create	/system/resource	318	9420	1	0:access:menu:create:1:0	GET /sys/menus|POST /sys/menus
+9647	NULL	PLATFORM	presentation-catalogue-84b2639c0cfe9fd9ef80bf35	menu-edit	/system/resource	318	9420	1	0:access:menu:update:1:0	GET /sys/menus|PUT /sys/menus/{id}
+9648	NULL	PLATFORM	presentation-catalogue-ae7d73de7ac8f0878a2c9798	menu-delete	/system/resource	318	9420	1	0:access:menu:delete:1:0	DELETE /sys/menus/{id}|GET /sys/menus|POST /sys/menus/batch/delete
+9649	NULL	PLATFORM	presentation-catalogue-2355992c455470ebdbafaed1	menu-requirements-read	/system/resource	318	9420	1	0:access:menu:requirements:read:1:0	GET /sys/menus/{id}/requirements
+9650	NULL	PLATFORM	presentation-catalogue-2968cf09b20602fa7d2f02f4	menu-requirements-change	/system/resource	318	9420	1	0:access:menu:requirements:read:1:0|0:access:menu:requirements:change:1:0	GET /sys/menus/{id}/requirements|GET /sys/permissions/options|PUT /sys/menus/{id}/requirements
+9651	NULL	PLATFORM	presentation-catalogue-13bc9df23b613b50eb8f5217	menu-api-dependencies-read	/system/resource	318	9420	1	0:access:menu:read:1:0	GET /sys/menus/{id}/api-dependencies
+9652	NULL	PLATFORM	presentation-catalogue-120751b4af8ac073a8d9a65f	menu-api-dependencies-change	/system/resource	318	9420	1	0:access:menu:read:1:0|0:access:menu:update:1:0	GET /sys/api-endpoints|GET /sys/menus/{id}/api-dependencies|PUT /sys/menus/{id}/api-dependencies
+9653	NULL	PLATFORM	presentation-catalogue-71afc424da307594171b6d3c	ui-action-create	/system/resource	318	9421	1	0:access:ui-action:create:1:0|0:access:ui-action:list:1:0	GET /sys/menus/tree/all|GET /sys/ui-actions|POST /sys/ui-actions
+9654	NULL	PLATFORM	presentation-catalogue-6dd080f710553b0438712b25	ui-action-edit	/system/resource	318	9421	1	0:access:ui-action:view:1:0|0:access:ui-action:edit:1:0	GET /sys/menus/tree/all|GET /sys/ui-actions|GET /sys/ui-actions/{id}|PUT /sys/ui-actions/{id}
+9655	NULL	PLATFORM	presentation-catalogue-2aff2e16172c32ef0c9af5d0	ui-action-delete	/system/resource	318	9421	1	0:access:ui-action:delete:1:0	GET /sys/ui-actions|POST /sys/ui-actions/batch/delete
+9656	NULL	PLATFORM	presentation-catalogue-095bbdde8f5abf144d31a20c	ui-action-requirements-read	/system/resource	318	9421	1	0:access:ui-action:requirements:view:1:0	GET /sys/ui-actions/{id}/requirements
+9657	NULL	PLATFORM	presentation-catalogue-ac2a6380768322f6c8c19d01	ui-action-requirements-change	/system/resource	318	9421	1	0:access:ui-action:requirements:view:1:0|0:access:ui-action:requirements:change:1:0	GET /sys/permissions/options|GET /sys/ui-actions/{id}/requirements|PUT /sys/ui-actions/{id}/requirements
+9658	NULL	PLATFORM	presentation-catalogue-8539aaf6d99e6ee1b201b730	api-endpoint-create	/system/resource	318	9422	1	0:access:api-endpoint:create:1:0|0:access:api-endpoint:list:1:0	GET /sys/api-endpoints|POST /sys/api-endpoints
+9659	NULL	PLATFORM	presentation-catalogue-9c5c36a62437110a9d254711	api-endpoint-edit	/system/resource	318	9422	1	0:access:api-endpoint:view:1:0|0:access:api-endpoint:edit:1:0	GET /sys/api-endpoints/{id}|PUT /sys/api-endpoints/{id}
+9660	NULL	PLATFORM	presentation-catalogue-87ab109c16cbf1bd05f9c9ea	api-endpoint-delete	/system/resource	318	9422	1	0:access:api-endpoint:delete:1:0	GET /sys/api-endpoints|POST /sys/api-endpoints/batch/delete
+9661	NULL	PLATFORM	presentation-catalogue-0213cd2bb4396926ffe15fd7	api-endpoint-requirements-read	/system/resource	318	9422	1	0:access:api-endpoint:requirements:view:1:0	GET /sys/api-endpoints/{id}/requirements
+9662	NULL	PLATFORM	presentation-catalogue-0275b629402012687c19bd9b	api-endpoint-requirements-change	/system/resource	318	9422	1	0:access:api-endpoint:requirements:view:1:0|0:access:api-endpoint:requirements:change:1:0	GET /sys/api-endpoints/{id}/requirements|GET /sys/permissions/options|PUT /sys/api-endpoints/{id}/requirements
+9663	NULL	PLATFORM	presentation-catalogue-4dd11b715d3260964682caac	ui-action-api-dependencies-read	/system/resource	318	9421	1	0:access:ui-action:list:1:0	GET /sys/ui-actions/{id}/api-dependencies
+9664	NULL	PLATFORM	presentation-catalogue-f8a48b35411cc50386e609fd	ui-action-api-dependencies-change	/system/resource	318	9421	1	0:access:ui-action:list:1:0|0:access:ui-action:edit:1:0	GET /sys/api-endpoints|GET /sys/ui-actions/{id}/api-dependencies|PUT /sys/ui-actions/{id}/api-dependencies
+9665	NULL	PLATFORM	presentation-catalogue-b604576470dbb0b7d91f4961	api-endpoint-dependents	/system/resource	318	9422	1	0:access:api-endpoint:list:1:0	GET /sys/api-endpoints/{id}/dependents
+9858	NULL	PLATFORM	presentation-catalogue-caecf06a1dea2029b2283446	api-endpoint-operation-verification-change	/system/resource	318	9422	1	0:access:api-endpoint:list:1:0|0:access:api-endpoint:requirements:change:1:0	GET /sys/api-endpoints/{id}/operation-verification|PUT /sys/api-endpoints/{id}/operation-verification
+78	1	TENANT	system-user-list-authority	system-user-list-authority	/system	2	NULL	0	0:system:user:list:0:0	NULL
+79	1	TENANT	system-role-list-authority	system-role-list-authority	/system	2	NULL	0	0:system:role:list:0:0	NULL
+80	1	TENANT	system-menu-list-authority	system-menu-list-authority	/system	2	NULL	0	0:system:menu:list:0:0	NULL
+81	1	TENANT	system-resource-list-authority	system-resource-list-authority	/system	2	NULL	0	0:system:resource:list:0:0	NULL
+592	1	TENANT	menu-create-authority	menu-create-authority	/system/menu	6	NULL	0	0:system:menu:create:0:0	NULL
+593	1	TENANT	menu-edit-authority	menu-edit-authority	/system/menu	6	NULL	0	0:system:menu:edit:0:0	NULL
+594	1	TENANT	menu-delete-authority	menu-delete-authority	/system/menu	6	NULL	0	0:system:menu:delete:0:0	NULL
+595	1	TENANT	menu-batch-delete-authority	menu-batch-delete-authority	/system/menu	6	NULL	0	0:system:menu:batch-delete:0:0	NULL
+596	1	TENANT	resource-create-authority	resource-create-authority	/system/resource	7	NULL	0	0:system:resource:create:0:0	NULL
+597	1	TENANT	resource-edit-authority	resource-edit-authority	/system/resource	7	NULL	0	0:system:resource:edit:0:0	NULL
+598	1	TENANT	resource-delete-authority	resource-delete-authority	/system/resource	7	NULL	0	0:system:resource:delete:0:0	NULL
+599	1	TENANT	resource-batch-delete-authority	resource-batch-delete-authority	/system/resource	7	NULL	0	0:system:resource:batch-delete:0:0	NULL
+9423	1	TENANT	presentation-catalogue-fd377c1c25fac5cf3487ecb5	resource-tree	/system/resource	7	NULL	1	0:access:menu:read:1:0	GET /sys/menus/tree/all|GET /sys/ui-actions
+9424	1	TENANT	presentation-catalogue-49fab61cac5eac5fb5c2d224	resource-menu	/system/resource	7	NULL	1	0:access:menu:read:1:0	GET /sys/menus|GET /sys/menus/tree/all
+9425	1	TENANT	presentation-catalogue-b8ef78649bbcea6660f949f3	resource-ui-actions	/system/resource	7	NULL	1	0:access:ui-action:list:1:0	GET /sys/ui-actions
+9426	1	TENANT	presentation-catalogue-3088dca5426c3772238df03f	resource-api-endpoints	/system/resource	7	NULL	1	0:access:api-endpoint:list:1:0	GET /sys/api-endpoints
+9445	1	TENANT	presentation-catalogue-f996160622932e6bec9b9ba7	create	/system/menu	6	NULL	1	0:access:menu:create:1:0	GET /sys/menus|GET /sys/menus/tree/all|GET /sys/permissions/options|POST /sys/menus
+9446	1	TENANT	presentation-catalogue-00d1df0474b66feffef5feb8	edit	/system/menu	6	NULL	1	0:access:menu:update:1:0	GET /sys/menus|GET /sys/menus/tree/all|PUT /sys/menus/{id}
+9447	1	TENANT	presentation-catalogue-5ddfbc7ecbce8256538af889	delete	/system/menu	6	NULL	1	0:access:menu:delete:1:0	DELETE /sys/menus/{id}|GET /sys/menus|POST /sys/menus/batch/delete
+9448	1	TENANT	presentation-catalogue-589bd88dcc8d4eead2a87f8f	requirements-read	/system/menu	6	NULL	1	0:access:menu:requirements:read:1:0	GET /sys/menus/{id}/requirements
+9449	1	TENANT	presentation-catalogue-f26db7c89d4536a1b6e2b665	requirements-change	/system/menu	6	NULL	1	0:access:menu:requirements:read:1:0|0:access:menu:requirements:change:1:0	GET /sys/menus/{id}/requirements|GET /sys/permissions/options|PUT /sys/menus/{id}/requirements
+9666	1	TENANT	presentation-catalogue-f7cd2ce389c3c2fb468ea828	menu-create	/system/resource	7	9424	1	0:access:menu:create:1:0	GET /sys/menus|POST /sys/menus
+9667	1	TENANT	presentation-catalogue-fb056c95153e891294897779	menu-edit	/system/resource	7	9424	1	0:access:menu:update:1:0	GET /sys/menus|PUT /sys/menus/{id}
+9668	1	TENANT	presentation-catalogue-7a406451eb5aba49b282d4a8	menu-delete	/system/resource	7	9424	1	0:access:menu:delete:1:0	DELETE /sys/menus/{id}|GET /sys/menus|POST /sys/menus/batch/delete
+9669	1	TENANT	presentation-catalogue-6c33c55f1e082d586047cd68	menu-requirements-read	/system/resource	7	9424	1	0:access:menu:requirements:read:1:0	GET /sys/menus/{id}/requirements
+9670	1	TENANT	presentation-catalogue-f7a27dc341f6c50723643a1c	menu-requirements-change	/system/resource	7	9424	1	0:access:menu:requirements:read:1:0|0:access:menu:requirements:change:1:0	GET /sys/menus/{id}/requirements|GET /sys/permissions/options|PUT /sys/menus/{id}/requirements
+9671	1	TENANT	presentation-catalogue-cb0887bd1e13cf4ba336d1ba	menu-api-dependencies-read	/system/resource	7	9424	1	0:access:menu:read:1:0	GET /sys/menus/{id}/api-dependencies
+9672	1	TENANT	presentation-catalogue-ca420fb83ce560a7ffa38566	menu-api-dependencies-change	/system/resource	7	9424	1	0:access:menu:read:1:0|0:access:menu:update:1:0	GET /sys/api-endpoints|GET /sys/menus/{id}/api-dependencies|PUT /sys/menus/{id}/api-dependencies
+9673	1	TENANT	presentation-catalogue-5956e66546c6a73fa88b373e	ui-action-create	/system/resource	7	9425	1	0:access:ui-action:create:1:0|0:access:ui-action:list:1:0	GET /sys/menus/tree/all|GET /sys/ui-actions|POST /sys/ui-actions
+9674	1	TENANT	presentation-catalogue-5a2ad0bc192be950c8ba954b	ui-action-edit	/system/resource	7	9425	1	0:access:ui-action:view:1:0|0:access:ui-action:edit:1:0	GET /sys/menus/tree/all|GET /sys/ui-actions|GET /sys/ui-actions/{id}|PUT /sys/ui-actions/{id}
+9675	1	TENANT	presentation-catalogue-d92476e9ffa70bbcb465c375	ui-action-delete	/system/resource	7	9425	1	0:access:ui-action:delete:1:0	GET /sys/ui-actions|POST /sys/ui-actions/batch/delete
+9676	1	TENANT	presentation-catalogue-f373bc3fad3e58f893f8578a	ui-action-requirements-read	/system/resource	7	9425	1	0:access:ui-action:requirements:view:1:0	GET /sys/ui-actions/{id}/requirements
+9677	1	TENANT	presentation-catalogue-01e55babaf469e800beeca3e	ui-action-requirements-change	/system/resource	7	9425	1	0:access:ui-action:requirements:view:1:0|0:access:ui-action:requirements:change:1:0	GET /sys/permissions/options|GET /sys/ui-actions/{id}/requirements|PUT /sys/ui-actions/{id}/requirements
+9678	1	TENANT	presentation-catalogue-b4cab3c4ab0e06ec40f3f83f	api-endpoint-create	/system/resource	7	9426	1	0:access:api-endpoint:create:1:0|0:access:api-endpoint:list:1:0	GET /sys/api-endpoints|POST /sys/api-endpoints
+9679	1	TENANT	presentation-catalogue-0bc5556742026600bfd22c03	api-endpoint-edit	/system/resource	7	9426	1	0:access:api-endpoint:view:1:0|0:access:api-endpoint:edit:1:0	GET /sys/api-endpoints/{id}|PUT /sys/api-endpoints/{id}
+9680	1	TENANT	presentation-catalogue-42fbfb08d505e9a771a33a2e	api-endpoint-delete	/system/resource	7	9426	1	0:access:api-endpoint:delete:1:0	GET /sys/api-endpoints|POST /sys/api-endpoints/batch/delete
+9681	1	TENANT	presentation-catalogue-d6c32af324d837899ccd24ad	api-endpoint-requirements-read	/system/resource	7	9426	1	0:access:api-endpoint:requirements:view:1:0	GET /sys/api-endpoints/{id}/requirements
+9682	1	TENANT	presentation-catalogue-4d0d23b1d81ffed7af9b1c4a	api-endpoint-requirements-change	/system/resource	7	9426	1	0:access:api-endpoint:requirements:view:1:0|0:access:api-endpoint:requirements:change:1:0	GET /sys/api-endpoints/{id}/requirements|GET /sys/permissions/options|PUT /sys/api-endpoints/{id}/requirements
+9683	1	TENANT	presentation-catalogue-cdb35da8f284c02f054c5081	ui-action-api-dependencies-read	/system/resource	7	9425	1	0:access:ui-action:list:1:0	GET /sys/ui-actions/{id}/api-dependencies
+9684	1	TENANT	presentation-catalogue-a9c03e45d3c84867ee77cba0	ui-action-api-dependencies-change	/system/resource	7	9425	1	0:access:ui-action:list:1:0|0:access:ui-action:edit:1:0	GET /sys/api-endpoints|GET /sys/ui-actions/{id}/api-dependencies|PUT /sys/ui-actions/{id}/api-dependencies
+9685	1	TENANT	presentation-catalogue-bc694d7ce1eaee4e54f62f35	api-endpoint-dependents	/system/resource	7	9426	1	0:access:api-endpoint:list:1:0	GET /sys/api-endpoints/{id}/dependents
+9859	1	TENANT	presentation-catalogue-98cf338561ae7852ae5d2610	api-endpoint-operation-verification-change	/system/resource	7	9426	1	0:access:api-endpoint:list:1:0|0:access:api-endpoint:requirements:change:1:0	GET /sys/api-endpoints/{id}/operation-verification|PUT /sys/api-endpoints/{id}/operation-verification
+TABLE_NAME	COLUMN_NAME
+pbac_conversion_carrier_receipt	carrier_id
+pbac_platform_delete_initialization	ui_action_id
+resource_lineage_repair_receipt	carrier_id
+role_navigation_grant	carrier_id
+ui_action	parent_ui_action_id
+ui_action_api_dependency	ui_action_id
+ui_action_permission_requirement	ui_action_id
+
+

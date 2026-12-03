@@ -1,0 +1,28 @@
+$kind: http-example
+id: 2cc4e695-1225-52e7-840d-9c2a44cd2b3b
+request:
+  url: "{{baseUrl}}/idempotent/token"
+  method: POST
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: scope
+      value: "{{scope}}"
+      disabled: true
+      description: String · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "token": "http:default:00000000000040008000000000000056",
+        "ttl": 300,
+        "expireAt": "2026-12-02T12:05:00"
+      }
+order: 1000

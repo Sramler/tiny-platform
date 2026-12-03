@@ -1,0 +1,25 @@
+$kind: http-example
+id: ec96d78b-efb1-584d-a6f1-77b9a2335958
+request:
+  url: "{{baseUrl}}/sys/role-constraints/prerequisite?roleId=7&requiredRoleId=8"
+  method: DELETE
+  headers:
+    - key: X-Idempotency-Key
+      value: "{{roleConstraintCommandKey}}"
+      description: 为一次独立提交填写幂等键，重试时复用
+  queryParams:
+    - key: roleId
+      value: "7"
+      description: Long · 必填
+    - key: requiredRoleId
+      value: "8"
+      description: Long · 必填
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,102 @@
+{
+  "success": true,
+  "totals": {
+    "tests": 75,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.ResourceAttributeExecutionBoundaryTest"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.OperationContractsTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.AttributeSchemaTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationMigrationEquivalenceTest"
+    },
+    {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.PolicyDecisionPointTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.numbering.server.StandaloneOperationContractsTest"
+    },
+    {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.boot.CarrierHttpOwnershipConfigurationTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.boot.OperationContractOwnershipTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceOperationLinkageTest"
+    }
+  ]
+}

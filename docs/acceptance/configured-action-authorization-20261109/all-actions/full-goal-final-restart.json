@@ -1,0 +1,17 @@
+{
+  "oldPid": 72092,
+  "pid": 93024,
+  "profile": "dev",
+  "classpathHash": "f778cd637ea27b0bfab26f67f0d2d7c33c8d0680a939c34f316da89b655934c9",
+  "log": "/private/tmp/tiny-full-goal-final-dev.log",
+  "startedBy": "same verified original CLI dev command",
+  "startedAt": "2026-11-09T23:19:07.152616+08:00",
+  "observedStartup": {
+    "startedAt": "23:19:39.666",
+    "liquibaseRan": [
+      "511-handler-result-disposition",
+      "512-api-composite-execution-requirements"
+    ],
+    "totalChangeSets": 593
+  }
+}

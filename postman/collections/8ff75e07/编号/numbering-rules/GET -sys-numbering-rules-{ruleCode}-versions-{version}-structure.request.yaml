@@ -1,0 +1,36 @@
+$kind: http-request
+id: 3b2cfbb5-173c-56e3-bc3a-699f7f607d23
+name: GET /sys/numbering/rules/{ruleCode}/versions/{version}/structured
+description: |-
+  GET /sys/numbering/rules/{ruleCode}/versions/{version}/structured
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `ruleCode`（必填 · Java 类型 String）
+  - `version`（必填 · Java 类型 int）
+
+  此请求模板未配置请求体。
+
+  读取实际规则版本的结构、编译后的 pattern 和 versionLock，编辑前先读此接口。 需要有相关权限的租户会话。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingRuleController.java:86`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/structured"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    description: 必填 · Java 类型 String
+  - key: version
+    value: "{{version}}"
+    description: 必填 · Java 类型 int
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.ruleCode).to.be.a('string').and.not.empty; pm.expect(body.version).to.be.a('number').and.above(0); pm.expect(body.lockVersion).to.be.a('number'); pm.expect(body.elements).to.be.an('array').and.not.empty; pm.expect(body.compiledPattern).to.be.a('string').and.not.empty; });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-rules-{ruleCode}-versions-{version}-structure.resources/examples
+order: 13000

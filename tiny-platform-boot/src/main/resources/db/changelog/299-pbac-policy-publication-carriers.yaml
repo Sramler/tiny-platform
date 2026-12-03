@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 299-pbac-policy-publication-carriers
+      author: tiny-platform
+      comment: Platform policy control capabilities; no role grants or legacy wildcard expansion.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT CONCAT('platform:policy:',x.action),x.title,'platform',x.action,'BUTTON',
+                'PBAC governed policy publication; current platform policy and source required',1,0,NULL,NOW(),NOW()
+              FROM (SELECT 'propose' action,'提交策略发布提案' title UNION ALL
+                    SELECT 'approve','审批策略发布提案' UNION ALL SELECT 'read','读取策略发布提案') x
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code=CONCAT('platform:policy:',x.action));
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM',x.name,x.title,x.uri,x.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT 'propose' action,'platform-policy-propose' name,'提交策略发布提案' title,
+                           '/platform/policies/proposals' uri,'POST' method UNION ALL
+                    SELECT 'read','platform-policy-proposal-list','查询策略发布提案','/platform/policies/proposals','GET' UNION ALL
+                    SELECT 'read','platform-policy-proposal-detail','策略发布提案详情','/platform/policies/proposals/{id}','GET' UNION ALL
+                    SELECT 'approve','platform-policy-approve','审批策略发布提案','/platform/policies/proposals/{id}/approve','POST') x
+              JOIN permission p ON p.tenant_id IS NULL AND p.permission_code=CONCAT('platform:policy:',x.action) AND p.enabled=1
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri=x.uri AND e.method=x.method);
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW()
+              FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.name IN
+                ('platform-policy-propose','platform-policy-proposal-list','platform-policy-proposal-detail','platform-policy-approve')
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);
+      rollback:
+        - sql:
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Policy publication authority requires explicit forward recovery; no implicit grant rollback'

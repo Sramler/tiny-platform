@@ -1,0 +1,8 @@
+id	name	path	resource_level	tenant_id	enabled
+653	platform-role-assignment-requests	/platform/role-assignment-requests	PLATFORM	NULL	1
+id	name	title	action_key	page_path	resource_level	tenant_id	enabled	parent_menu_id	role_id
+9430	presentation-catalogue-d5c8f79ec3e3462c00ec7847	发起角色赋权申请	submit	/platform/role-assignment-requests	PLATFORM	NULL	1	653	NULL
+9431	presentation-catalogue-6f61680507ddc0c64115e759	查看赋权申请详情	view	/platform/role-assignment-requests	PLATFORM	NULL	1	653	NULL
+9432	presentation-catalogue-ed654212b1d776cf3ec809cb	批准角色赋权申请	approve	/platform/role-assignment-requests	PLATFORM	NULL	1	653	NULL
+9433	presentation-catalogue-5b6dd1cec926faa510c643be	拒绝角色赋权申请	reject	/platform/role-assignment-requests	PLATFORM	NULL	1	653	NULL
+9434	presentation-catalogue-d8fceae8cd699dc644a6c59c	撤销本人赋权申请	cancel	/platform/role-assignment-requests	PLATFORM	NULL	1	653	NULL

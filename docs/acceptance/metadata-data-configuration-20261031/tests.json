@@ -1,0 +1,186 @@
+{
+  "success": true,
+  "totals": {
+    "tests": 118,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.OperationVerificationProtocolTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.AccountSelfServiceBaselineTest"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.OperationContractsTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.ConfigurationChangesTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationMigrationEquivalenceTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.ConfiguredOperationRegistryTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.PolicyConfigurationCodecTest"
+    },
+    {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationPublicationTest"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcAccountBaselineStoreTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.core.oauth.security.pbac.DelegationResolverConfigurationTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyProposalOperationVerificationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyApprovalAuthorizationOrderTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeAvatarPreviewEvidenceTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityAuthorizationProofTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.numbering.server.StandaloneOperationContractsTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.migration.FrozenOperationConfigurationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.migration.OperationConfigurationMigrationTest"
+    },
+    {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.boot.CarrierHttpOwnershipConfigurationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.boot.OperationContractOwnershipTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceOperationLinkageTest"
+    }
+  ]
+}

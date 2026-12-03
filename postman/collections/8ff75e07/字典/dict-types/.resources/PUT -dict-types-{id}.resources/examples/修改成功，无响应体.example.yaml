@@ -1,0 +1,27 @@
+$kind: http-example
+id: ff93cc67-87d7-5b3f-8c04-e95c0afa3b8e
+request:
+  url: "{{baseUrl}}/dict/types/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "dictCode": "DEMO_STATUS",
+        "dictName": "演示状态",
+        "enabled": true,
+        "sortOrder": 0
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

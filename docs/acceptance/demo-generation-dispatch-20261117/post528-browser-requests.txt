@@ -1,0 +1,30 @@
+### Result
+655. [GET] http://localhost:5173/sys/users/current => [401] Unauthorized
+658. [GET] http://localhost:5173/csrf => [200] OK
+659. [GET] http://localhost:5173/csrf => [200] OK
+777. [GET] http://localhost:5173/sys/users/current => [200] OK
+778. [GET] http://localhost:5173/self/security/status => [200] OK
+782. [GET] http://localhost:5173/self/identity/totp => [200] OK
+783. [GET] http://localhost:5173/self/security/status => [200] OK
+784. [GET] http://localhost:5173/sys/users/current => [200] OK
+785. [GET] http://localhost:5173/sys/users/current => [200] OK
+786. [GET] http://localhost:5173/self/security/status => [200] OK
+787. [GET] http://localhost:5173/sys/users/current => [200] OK
+788. [GET] http://localhost:5173/self/security/status => [200] OK
+789. [GET] http://localhost:5173/sys/menus/tree => [304] Not Modified
+820. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fexport%2FtestData => [200] OK
+821. [GET] http://localhost:5173/sys/users/current => [200] OK
+855. [GET] http://localhost:5173/sys/users/current/avatar => [204] No Content
+856. [GET] http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10 => [200] OK
+857. [GET] http://localhost:5173/sys/users/current => [200] OK
+858. [GET] http://localhost:5173/sys/users/current => [200] OK
+860. [GET] http://localhost:5173/sys/users/current => [200] OK
+861. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fexport%2FtestData => [200] OK
+862. [GET] http://localhost:5173/sys/menus/tree => [304] Not Modified
+
+Note: 302 static requests not shown, run with --static option to see them.
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-11-17T05-08-06-725Z.log#L11-L12

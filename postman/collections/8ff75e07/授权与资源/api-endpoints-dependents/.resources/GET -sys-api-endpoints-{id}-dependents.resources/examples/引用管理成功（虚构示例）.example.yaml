@@ -1,0 +1,23 @@
+$kind: http-example
+id: 8570351f-12bc-507b-a822-f2212de4a9da
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id/dependents"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "owners": [],
+        "restricted": false
+      }
+order: 1000

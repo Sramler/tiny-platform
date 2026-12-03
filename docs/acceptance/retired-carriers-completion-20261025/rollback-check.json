@@ -1,0 +1,83 @@
+{
+  "before": [
+    [
+      "menu",
+      "106",
+      "ddc1b35e89e014e837644e66eff24ccbe2ec0e4d8e5f7259887d910a91430935"
+    ],
+    [
+      "menu_permission_requirement",
+      "112",
+      "7d205836131da08c3db085b7370a0caa986284cf019290c96c306ef8603001cf"
+    ],
+    [
+      "ui_action",
+      "584",
+      "2a8df70e954d982e513cb772d701aed7ba3e1421230a5077ca5a708c6836fc45"
+    ],
+    [
+      "ui_action_permission_requirement",
+      "647",
+      "fa30a4536154dd82c7eaab07d5a0398de51ef694a339d611677ca0009b7cec6b"
+    ],
+    [
+      "api_endpoint",
+      "1844",
+      "244ee3f7607145f19c36ec9ce40f0d530b4e525673cf9aa92d68a90b6730d4b0"
+    ],
+    [
+      "api_endpoint_permission_requirement",
+      "1910",
+      "7f8071c3719710149d42bf1d85291ce936ad61f2d4985bc100b4e1300a4e87c5"
+    ]
+  ],
+  "archived": [
+    [
+      "api_endpoint",
+      "264"
+    ],
+    [
+      "menu",
+      "22"
+    ],
+    [
+      "ui_action",
+      "114"
+    ]
+  ],
+  "restored": [
+    [
+      "menu",
+      "106",
+      "ddc1b35e89e014e837644e66eff24ccbe2ec0e4d8e5f7259887d910a91430935"
+    ],
+    [
+      "menu_permission_requirement",
+      "112",
+      "7d205836131da08c3db085b7370a0caa986284cf019290c96c306ef8603001cf"
+    ],
+    [
+      "ui_action",
+      "584",
+      "2a8df70e954d982e513cb772d701aed7ba3e1421230a5077ca5a708c6836fc45"
+    ],
+    [
+      "ui_action_permission_requirement",
+      "647",
+      "fa30a4536154dd82c7eaab07d5a0398de51ef694a339d611677ca0009b7cec6b"
+    ],
+    [
+      "api_endpoint",
+      "1844",
+      "244ee3f7607145f19c36ec9ce40f0d530b4e525673cf9aa92d68a90b6730d4b0"
+    ],
+    [
+      "api_endpoint_permission_requirement",
+      "1910",
+      "7f8071c3719710149d42bf1d85291ce936ad61f2d4985bc100b4e1300a4e87c5"
+    ]
+  ],
+  "lastAction": "ROLLBACK",
+  "archiveTable": "TEMPORARY shadow table only",
+  "status": "passed"
+}

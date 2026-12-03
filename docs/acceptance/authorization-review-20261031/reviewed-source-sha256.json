@@ -1,0 +1,16 @@
+{
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/pbac/NativeOriginalAuthenticationRiskProvider.java": "874d08b4562384ab4f3b4b9d100c973c09b000a226438b57d327874fd432196b",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/pbac/TrustedRiskPbacConfiguration.java": "c37e7503d9019741b632753c1360ac55f29e6c0f08df45569badf733e2059bf7",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierRows.java": "6fba22d9a453971b1b5002f050e876f4ec4e038f438ef9fcb81cc79023df3c10",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/MenuQueries.java": "0e16c41eb0b313c326f6192f927998b3cea8b34bf323d3fb6a0782d66bf1a549",
+  "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/GrantConditionContainment.java": "78cd5b31ca74724897677e114cf172d5e5b81ab2c6dec436cda92da2d6418d0c",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoConfirmation.java": "616c67418713fd05a9c2bd36bb9482463c8ca4109db438cf1429274b05229e1a",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoUsageRows.java": "6981e9c2d1baab3ff852f04e9cc5fb6e1da8b6acc52868b3cffe59d8b8a4e8a3",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthority.java": "ebac722515d1700b5e99168909762d4a446818e626d252f6182e72f045b5ac47",
+  "tiny-identity-access-jpa/src/main/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcTenantRoleGrantFence.java": "a2bbb3c3d33c993d9599d7ce59a68fbc407d872d94ae8f9f26278ea2d96f0a41",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java": "038fb92067ba3ae9e5fa74093e7e979ca3cbf0cff495323dc60053853511763a",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcWorkflowAccessSnapshots.java": "e1731914e05dd8d8f9b8fa5231be787fad1f81b791532098bd693f7b6488be5e",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeAvatarAuthority.java": "d661c154ae16a52b8f0983f1d85d9d294960dbb2b9e623bbd076d6f5c885f603",
+  "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/GlobalIdentityEditor.vue": "63e41faa9f4b80aed928d6cba6088f6ef7202ec5dc27acc496ef691eba7b4009",
+  "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue": "b52104d7af2777e8154ef8771979f8b085f6c9cfceca3ba962e2c895480733d6"
+}

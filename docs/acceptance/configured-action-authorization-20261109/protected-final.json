@@ -1,0 +1,38 @@
+{
+  "role": {
+    "rows": 120,
+    "sha256": "90f09661e00b06715f73b1d449385059f588d40db84f0afa49674075b8f8be03"
+  },
+  "role_permission": {
+    "rows": 941,
+    "sha256": "a0c5fbbddce74c9d4ba4b15ce3ea1402807b3e4d4e118d3871c8f335bcad8f1c"
+  },
+  "role_navigation_grant": {
+    "rows": 418,
+    "sha256": "b1f591453b55bc61b68f514471a07b5cf30363f9863813b175d6f47391888fa4"
+  },
+  "pbac_grant_condition": {
+    "rows": 941,
+    "sha256": "194005db3edc461389ec6532b4dc570b6c35be3eb657a83dd591b6c206a379aa"
+  },
+  "pbac_source_authorization": {
+    "rows": 876,
+    "sha256": "b376af626766bc2714939133870a8c5c63c60686fe7ee7fa00a0a429fc62eda1"
+  },
+  "pbac_source_authorization_receipt": {
+    "rows": 941,
+    "sha256": "2a00590de650761c9988f63463a4e262709cd1e18d4ccd8ce45a1949f4326a4c"
+  },
+  "permission": {
+    "rows": 1597,
+    "sha256": "893a692ab796e8d7e5e8073f69510734167357d2c660cfea41d268bcdce594d0"
+  },
+  "role_assignment": {
+    "rows": 43,
+    "sha256": "d724597134c798c7002a58e40961c135eaba923731cef4756c46b5f9e3925d7c"
+  },
+  "user": {
+    "rows": 25,
+    "sha256": "e46e040fb8670ce663c9bee63402157adc78c9f3a03e5e3281007f9993b39456"
+  }
+}

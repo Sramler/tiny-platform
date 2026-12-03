@@ -1,0 +1,30 @@
+$kind: http-example
+id: 94bbcfd2-5764-5454-8050-5bc653364b50
+request:
+  url: "{{baseUrl}}/oauth2/token"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: urlencoded
+    content:
+      grant_type: authorization_code
+      code: "{{authorizationCode}}"
+      redirect_uri: "{{redirectUri}}"
+      code_verifier: "{{codeVerifier}}"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+    Pragma: no-cache
+  body:
+    type: text
+    content: |-
+      {
+        "access_token": "example-access-token",
+        "token_type": "Bearer",
+        "expires_in": 300
+      }
+order: 1000

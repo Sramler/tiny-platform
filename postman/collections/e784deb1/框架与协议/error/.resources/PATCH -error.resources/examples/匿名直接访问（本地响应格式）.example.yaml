@@ -1,0 +1,24 @@
+$kind: http-example
+id: 245d743a-f570-5fda-b5c9-14b3f1272e70
+request:
+  url: "{{baseUrl}}/error"
+  method: PATCH
+  headers:
+    Accept: application/json
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "timestamp": "2026-12-02T08:29:03.301Z",
+        "status": 403,
+        "error": "Forbidden",
+        "message": "Forbidden",
+        "path": "/error"
+      }
+order: 1000

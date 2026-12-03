@@ -1,0 +1,61 @@
+$kind: http-example
+id: f4c9cf68-c8f2-5ce4-869a-8060e722c8bc
+request:
+  url: "{{baseUrl}}/sys/menus"
+  method: GET
+  queryParams:
+    - key: name
+      value: example
+      disabled: true
+      description: 可选，菜单筛选或分页
+    - key: title
+      value: 演示
+      disabled: true
+      description: 可选，菜单筛选或分页
+    - key: parentId
+      value: "31"
+      disabled: true
+      description: 可选，菜单筛选或分页
+    - key: enabled
+      value: "true"
+      disabled: true
+      description: 可选，菜单筛选或分页
+    - key: url
+      value: /system/user
+      disabled: true
+      description: 可选，菜单筛选或分页
+    - key: limit
+      value: "20"
+      disabled: true
+      description: 可选，菜单筛选或分页
+    - key: offset
+      value: "0"
+      disabled: true
+      description: 可选，菜单筛选或分页
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": "31",
+          "tenantId": "3",
+          "resourceLevel": "TENANT",
+          "name": "exampleUsers",
+          "title": "演示用户管理",
+          "url": "/system/user",
+          "type": 1,
+          "parentId": null,
+          "enabled": true,
+          "leaf": true,
+          "children": [],
+          "projectionKind": "MENU",
+          "presentation": "PAGE"
+        }
+      ]
+order: 1000

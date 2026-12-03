@@ -1,0 +1,291 @@
+{
+  "preparationOnly": false,
+  "mutationsPerformed": true,
+  "credentialStorage": "Do not serialize admin/reviewer/test passwords or cookies; generated test password lives in process memory.",
+  "authorizationStatus": "Explicitly approved in this chat; executed and cleaned. See restricted-carrier-20261109064754_eb1400-journal.json.",
+  "preferredApiTargetConstraint": {
+    "rule": "API create requires existing current-scope business binding; method+URI shape is unique.",
+    "currentReadOnlyFinding": "All PLATFORM/PLATFORM_OR_TENANT bindings with a platform execution point already have a platform carrier. No legitimate unused API template was found.",
+    "prohibitedShortcut": "Do not invent HTTP routes, create duplicate shapes, change an existing operational API or add runtime binding merely to obtain a test object.",
+    "alternatives": "Use two new UI_ACTION targets A/B through the same generic carrier edit-read chain, or ask root to identify an already dedicated unreferenced API test target explicitly."
+  },
+  "objectPredicate": {
+    "attribute": "RESOURCE.id",
+    "type": "TEXT",
+    "notResourceId": true,
+    "condition": {
+      "kind": "equal",
+      "attribute": {
+        "namespace": "RESOURCE",
+        "name": "id"
+      },
+      "expected": {
+        "kind": "text",
+        "value": "<A_ID>"
+      }
+    }
+  },
+  "roleCreate": {
+    "method": "POST",
+    "path": "/sys/roles",
+    "expectedStatus": 201,
+    "body": {
+      "name": "RBAC3 carrier edit <run>",
+      "code": "ROLE_RBAC3_CARRIER_<RUN>",
+      "description": "Dedicated carrier edit-only and revocation acceptance",
+      "builtin": false,
+      "enabled": true,
+      "riskLevel": "LOW",
+      "approvalMode": "ONE_STEP"
+    },
+    "assertAfterCreate": "role has zero selected navigation, zero permission sources, zero assignments"
+  },
+  "createUiActionTargetsByAdmin": {
+    "method": "POST",
+    "path": "/sys/ui-actions",
+    "expectedStatus": 200,
+    "repeatFor": [
+      "a",
+      "b"
+    ],
+    "body": {
+      "name": "rbac3-carrier-<run>-<a-or-b>",
+      "title": "专用编辑验收 <run> <A-or-B>",
+      "actionKey": "rbac3-carrier-<run>-<a-or-b>",
+      "pagePath": "/system/resource/ui-actions",
+      "presentationKind": "UI_ACTION",
+      "parentMenuId": 9421,
+      "parentUiActionId": null,
+      "sort": 9999,
+      "enabled": true
+    },
+    "constraints": "No requirements, API dependencies, navigation grants or accounts point to these targets. They are editable test definitions, not newly authorized executable functions."
+  },
+  "platformUserProvision": {
+    "method": "POST",
+    "path": "/platform/user-provisions",
+    "expectedStatus": 201,
+    "body": {
+      "commandId": "<fresh UUID>",
+      "username": "rbac3_enforce_user_<run>",
+      "userCode": "rbac3-carrier-<run>",
+      "profile": {
+        "displayName": "RBAC3 carrier edit <run>",
+        "email": null,
+        "phone": null
+      },
+      "initialPassword": "<generated only in process memory>"
+    },
+    "result": "userId + profile revision; provisioning creates identity, password and platform profile without role assignment"
+  },
+  "phase1UiActionGrant": {
+    "method": "PUT",
+    "path": "/sys/roles/<ROLE_ID>/navigation-grants",
+    "body": {
+      "commandId": "<fresh UUID>",
+      "expectedRevision": "<fresh navigation revision>",
+      "catalogRevision": "<fresh catalog SHA256>",
+      "expectedBusinessRevision": "<fresh business SHA256>",
+      "addKeys": [
+        "MENU:312",
+        "MENU:318",
+        "MENU:9421",
+        "UI_ACTION:9654"
+      ],
+      "removeKeys": [],
+      "businessConditions": [
+        {
+          "permissionId": "20691",
+          "expectedRevision": "<fresh permission-grants revision, ABSENT only when confirmed>",
+          "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"<A_ID>\"}}"
+        },
+        {
+          "permissionId": "20673",
+          "expectedRevision": "<fresh permission-grants revision, ABSENT only when confirmed>",
+          "conditionDocument": "{\"kind\":\"any\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"<A_ID>\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"<B_ID>\"}}]}"
+        },
+        {
+          "permissionId": "20638",
+          "expectedRevision": "<fresh permission-grants revision, ABSENT only when confirmed>",
+          "conditionDocument": "{\"kind\":\"any\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"312\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"318\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"9421\"}}]}"
+        },
+        {
+          "permissionId": "20715",
+          "expectedRevision": "<fresh permission-grants revision, ABSENT only when confirmed>",
+          "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"<registered UI-action-list API carrier ID>\"}}"
+        }
+      ],
+      "removeBusinessPermissionIds": [],
+      "explicitBusinessPermissionIds": [
+        "20691",
+        "20673",
+        "20638",
+        "20715"
+      ],
+      "sharedScopes": []
+    },
+    "mustBeAbsent": [
+      "access:ui-action:view (20679)",
+      "access:ui-action:requirements:view/change",
+      "access:ui-action:create/delete",
+      "access:api-endpoint:view/edit",
+      "delegation/governance permissions"
+    ],
+    "rationale": "Exact A edit, A/B inventory for selecting controlled negative B, existing menu parent-reference read only, one registered API list carrier to satisfy unchanged resource-management parent requirement."
+  },
+  "apiVariantIfDedicatedTargetExists": {
+    "phase1PermissionIds": {
+      "edit": "20733",
+      "list": "20715",
+      "uiActionList": "20673"
+    },
+    "phase1Navigation": [
+      "MENU:312",
+      "MENU:318",
+      "MENU:9422",
+      "UI_ACTION:9659"
+    ],
+    "independentViewMustBeAbsent": "20721",
+    "notes": "Use exact RESOURCE.id=A for edit; inventory scoped A/B; UI-action-list scoped only required existing navigation/config carrier. No requirements read/change."
+  },
+  "formalAssignment": {
+    "precheck": {
+      "method": "POST",
+      "path": "/platform/role-assignment-requests/precheck",
+      "body": {
+        "targetUserId": "<USER_ID numeric>",
+        "roleIds": [
+          "<ROLE_ID numeric>"
+        ],
+        "actionType": "GRANT",
+        "reason": "Dedicated carrier edit acceptance; cleanup after verification",
+        "activationReviewDigest": null
+      }
+    },
+    "submit": {
+      "method": "POST",
+      "path": "/platform/role-assignment-requests",
+      "expectedStatus": 200,
+      "sameBodyAsPrecheck": true
+    },
+    "independentApprove": {
+      "actor": "platform_governance_reviewer / 3289",
+      "method": "POST",
+      "path": "/platform/role-assignment-requests/<REQUEST_ID>/approve",
+      "body": {
+        "comment": "Only dedicated carrier test subject and role",
+        "activationReviewDigest": null
+      },
+      "expectedResult": "status=APPLIED"
+    },
+    "conditionalReview": "On 409 roleAssignmentReview, inspect exact target/role/action set and AVAILABLE/CONDITIONAL only, canConfirm=true; resubmit same command explicitly with returned digest. Never ignore or invent a digest."
+  },
+  "phase1Assertions": [
+    "tester is new subject with only the dedicated active role; capture current sources and no independent view grant.",
+    "GET /sys/ui-actions/<A_ID> => 403 (no independent view).",
+    "GET /sys/ui-actions/<A_ID>/edit => 200 (same configured edit action).",
+    "GET /sys/ui-actions/<B_ID>/edit => 403 (object outside edit range).",
+    "PUT /sys/ui-actions/<A_ID> with full original definition and only title changed => 204; GET A/edit returns exact saved title.",
+    "PUT /sys/ui-actions/<B_ID> with captured exact original plus changed title => 403; admin read verifies B entirely unchanged.",
+    "Actual page shows edit entry, loads A through /edit and preserves manual submit; do not call list-based drawer display an independent view proof."
+  ],
+  "phase2AddIndependentView": {
+    "method": "PUT",
+    "path": "/sys/roles/<ROLE_ID>/navigation-grants",
+    "body": {
+      "commandId": "<fresh UUID>",
+      "expectedRevision": "<fresh navigation revision>",
+      "catalogRevision": "<fresh catalog SHA256>",
+      "expectedBusinessRevision": "<fresh business SHA256>",
+      "addKeys": [],
+      "removeKeys": [],
+      "businessConditions": [
+        {
+          "permissionId": "20679",
+          "expectedRevision": "<fresh permission-grants revision, ABSENT only when confirmed>",
+          "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"<A_ID>\"}}"
+        }
+      ],
+      "removeBusinessPermissionIds": [],
+      "explicitBusinessPermissionIds": [
+        "20679"
+      ],
+      "sharedScopes": []
+    },
+    "assertion": "Only now GET A ordinary detail changes from403 to200; save pre-revocation body in same already authenticated tester session."
+  },
+  "phase3RevokeOnlyEdit": {
+    "method": "PUT",
+    "path": "/sys/roles/<ROLE_ID>/navigation-grants",
+    "body": {
+      "commandId": "<fresh UUID>",
+      "expectedRevision": "<fresh navigation revision>",
+      "catalogRevision": "<fresh catalog SHA256>",
+      "expectedBusinessRevision": "<fresh business SHA256>",
+      "addKeys": [],
+      "removeKeys": [
+        "UI_ACTION:9654"
+      ],
+      "businessConditions": [],
+      "removeBusinessPermissionIds": [
+        "20691"
+      ],
+      "explicitBusinessPermissionIds": [],
+      "sharedScopes": []
+    },
+    "assertions": [
+      "Do not re-login tester. GET /sys/users/current still200 proves authentication remains valid.",
+      "Same old tester session GET A/edit and PUT A =>403.",
+      "Same old tester session GET A ordinary =>200 under independent20679; title equals pre-revocation committed value.",
+      "GET B ordinary stays403; range did not expand.",
+      "No hidden callback automatically repeats the rejected save."
+    ]
+  },
+  "cleanup": [
+    {
+      "step": 1,
+      "action": "Read/cancel any PENDING request for exactly test user+role via POST /platform/role-assignment-requests/{id}/cancel; 204."
+    },
+    {
+      "step": 2,
+      "action": "Submit actionType=REVOKE using same formal request DTO and independently approve. Verify platform/users/{user}/roles no longer contains role."
+    },
+    {
+      "step": 3,
+      "action": "Fresh navigation snapshot; remove all remaining test role businessPermissionIds and selectedKeys atomically, no role1040 edits. Verify both empty."
+    },
+    {
+      "step": 4,
+      "action": "DELETE /sys/roles/{role} only if unreferenced. Formal approval/assignment history necessarily retains references: if protected deletion rejects, PUT original role definition with enabled=false; keep history and report disabled, not deleted."
+    },
+    {
+      "step": 5,
+      "action": "Admin DELETE /sys/ui-actions/A and B after no dependencies/navigation refs; expect204, ordinary GET rejected404/403/410 and list name query empty."
+    },
+    {
+      "step": 6,
+      "action": "Admin GET /platform/identities/{user}; verify exact generated username+builtin=false. POST /platform/identities/{user}/deletion body {commandId:fresh UUID,expectedRevision:current}; expect200 deleted=true."
+    },
+    {
+      "step": 7,
+      "action": "Old tester session /sys/users/current=>401 after account deletion; no active role assignment/source/navigation left. Preserve audit/approval/soft-deleted identity evidence. Do not erase immutable history."
+    }
+  ],
+  "payloadTypeNotes": [
+    "Role nav permission IDs serialize as strings; key IDs MENU:/UI_ACTION: use exact namespace.",
+    "Carrier parentMenuId/sort are JSON numbers and flags are JSON booleans; reject strings.",
+    "GrantConditionCommand conditionDocument is a JSON-encoded string, not nested object.",
+    "Carrier edit PUT accepts only definition fields, no id/kind/tenantId/httpResource/createdBy or fabricated expected revision.",
+    "Use current per-source revision and navigation/business/catalog snapshots immediately before each mutation."
+  ],
+  "sourceFiles": [
+    "tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleAssignmentRequestController.java",
+    "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/api/RoleNavigationGrantUseCase.java",
+    "tiny-identity-access/src/main/java/com/tiny/platform/identityaccess/application/dto/role/GrantConditionBatchCommand.java",
+    "tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java",
+    "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/CarrierCommands.java",
+    "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacCarrierAdministration.java",
+    "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcRoleDefinitions.java"
+  ],
+  "approvedScope": "PLATFORM; fresh dedicated role and dedicated non-builtin user only; current admin/reviewer unchanged."
+}

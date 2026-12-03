@@ -1,0 +1,58 @@
+{
+  "workspaceId": "27a95f80-a054-4a84-ae20-521cd44b7776",
+  "counts": {
+    "created": 7,
+    "updated": 0,
+    "deleted": 0,
+    "failed": 0,
+    "blocked": 0
+  },
+  "sdks": {
+    "uploaded": 0,
+    "failed": 0
+  },
+  "entities": [
+    {
+      "type": "collection",
+      "name": "tiny-platform · 租户及业务控制面",
+      "action": "create",
+      "result": "created"
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 认证与本人会话",
+      "action": "create",
+      "result": "created"
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 独立应用",
+      "action": "create",
+      "result": "created"
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 平台控制面",
+      "action": "create",
+      "result": "created"
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · 运维与条件接口",
+      "action": "create",
+      "result": "created"
+    },
+    {
+      "type": "collection",
+      "name": "tiny-platform · gRPC",
+      "action": "create",
+      "result": "created"
+    },
+    {
+      "type": "environment",
+      "name": "tiny-platform dev",
+      "action": "create",
+      "result": "created"
+    }
+  ]
+}

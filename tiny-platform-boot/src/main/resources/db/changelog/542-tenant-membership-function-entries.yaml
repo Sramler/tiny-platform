@@ -1,0 +1,77 @@
+databaseChangeLog:
+  - changeSet:
+      id: 542-tenant-membership-function-entries
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,
+                sort,enabled,presentation_kind,dependency_revision,dependency_declared,requirements_revision,required_permission_id)
+              SELECT u.tenant_id,'TENANT',a.name,
+                CASE a.name WHEN 'tenant-membership-join' THEN '添加已有账号' ELSE '邀请已有账号' END,
+                a.name,u.page_path,u.parent_menu_id,
+                CASE a.name WHEN 'tenant-membership-join' THEN 89 ELSE 88 END,
+                TRUE,'UI_ACTION',1,TRUE,1,a.required_permission_id
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id=u.tenant_id AND a.resource_level='TENANT'
+                AND a.method='POST' AND a.enabled AND a.required_permission_id IS NOT NULL
+                AND ((a.name='tenant-membership-join' AND a.uri='/sys/tenant-memberships/join')
+                  OR (a.name='tenant-membership-invite' AND a.uri='/sys/tenant-memberships/invitations'))
+              WHERE u.resource_level='TENANT' AND u.name='explicit-user-memberships'
+                AND u.action_key='memberships' AND u.page_path='/system/user' AND u.enabled
+                AND NOT EXISTS (SELECT 1 FROM ui_action present WHERE present.tenant_id=u.tenant_id
+                  AND present.resource_level=u.resource_level AND present.page_path=u.page_path AND present.action_key=a.name);
+
+              INSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated)
+              SELECT u.tenant_id,u.id,0,0,u.required_permission_id,FALSE
+              FROM ui_action u
+              WHERE u.resource_level='TENANT' AND u.page_path='/system/user'
+                AND u.name IN ('tenant-membership-join','tenant-membership-invite') AND u.action_key=u.name
+                AND u.required_permission_id IS NOT NULL
+                AND NOT EXISTS (SELECT 1 FROM ui_action_permission_requirement q WHERE q.ui_action_id=u.id);
+
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'REQUIRED','EXECUTE','CURRENT_ACTION',p.permission_code,
+                CASE u.name WHEN 'tenant-membership-join' THEN 'tenant-membership.join' ELSE 'tenant-membership.invite' END
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id=u.tenant_id AND a.resource_level=u.resource_level
+                AND a.name=u.name AND a.required_permission_id=u.required_permission_id AND a.method='POST' AND a.enabled
+                AND ((a.name='tenant-membership-join' AND a.uri='/sys/tenant-memberships/join')
+                  OR (a.name='tenant-membership-invite' AND a.uri='/sys/tenant-memberships/invitations'))
+              JOIN permission p ON p.id=a.required_permission_id AND p.tenant_id=u.tenant_id
+              WHERE u.resource_level='TENANT' AND u.page_path='/system/user'
+                AND u.name IN ('tenant-membership-join','tenant-membership-invite') AND u.action_key=u.name
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'REQUIRED','AUXILIARY_READ','INDEPENDENT_ACTION','identity:membership:list','tenant-membership.list'
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id=u.tenant_id AND a.resource_level=u.resource_level
+                AND a.name='pbac-tenant-membership-list' AND a.uri='/sys/tenant-memberships' AND a.method='GET' AND a.enabled
+              WHERE u.resource_level='TENANT' AND u.page_path='/system/user'
+                AND u.action_key IN ('tenant-membership-join','tenant-membership-invite','tenant-membership-remove')
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'REQUIRED','AUXILIARY_READ','INDEPENDENT_ACTION','platform:tenant:user:list','platform-tenant-user.list'
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id IS NULL AND a.resource_level='PLATFORM' AND a.enabled
+                AND a.method='GET' AND a.uri='/platform/tenants/{tenantId}/users'
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='/platform/users/tenant-stewardship'
+                AND u.action_key IN ('platform-tenant-membership-join','platform-tenant-membership-remove')
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+
+              UPDATE runtime_version_signal
+              SET version_seq=version_seq+1,version_value=UUID(),reason='PLATFORM_MEMBERSHIP_FUNCTION_ENTRIES_542',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL;
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),
+                  v.reason='TENANT_MEMBERSHIP_FUNCTION_ENTRIES_542',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT'
+                AND EXISTS (SELECT 1 FROM ui_action u WHERE u.tenant_id=v.tenant_id AND u.resource_level='TENANT'
+                  AND u.page_path='/system/user' AND u.action_key IN ('tenant-membership-join','tenant-membership-invite','tenant-membership-remove'));

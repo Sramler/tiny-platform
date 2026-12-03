@@ -1,0 +1,30 @@
+{
+  "database": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "mode": "EXPLAIN only in read-only transaction, rollback",
+  "plans": {
+    "quota": [
+      [
+        "-> Aggregate: count(0)  (cost=1.58 rows=1)\\n    -> Covering index lookup on tenant_user using idx_tenant_user_tenant_status (tenant_id = 1, status = 'ACTIVE')  (cost=0.657 rows=4)\\n"
+      ]
+    ],
+    "organization_children": [
+      [
+        "-> Sort: organization_unit.id  (cost=0.35 rows=1)\\n    -> Filter: (organization_unit.parent_id = 1)  (cost=0.35 rows=1)\\n        -> Index lookup on organization_unit using uk_org_unit_tenant_code (tenant_id = 1)  (cost=0.35 rows=1)\\n"
+      ]
+    ],
+    "numbering_root": [
+      [
+        "-> Zero rows (no matching row in const table)  (cost=0..0 rows=0)\\n"
+      ]
+    ],
+    "numbering_versions": [
+      [
+        "-> Zero rows (no matching row in const table)  (cost=0..0 rows=0)\\n"
+      ]
+    ]
+  },
+  "limits": "Query plans do not replace concurrent runtime execution evidence."
+}

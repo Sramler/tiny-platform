@@ -1,0 +1,24 @@
+rows_count
+0
+scoped_test_rows
+0
+active_failed_previews
+0
+id	command_id	status	expires_at
+76eaa5dc-eff8-4b15-a918-0bd53cbbf11c	66a48753-e64d-4497-92f2-6e668bd9fc51	CONSUMED	2026-10-31 11:19:13.508788
+b2cc5468-afda-45cd-8fd4-6529411a8cb2	ef7883d0-623e-477e-844a-e04246e5101b	READY	2026-10-31 11:04:24.238367
+f08d2f16-ae19-4ec7-a41f-be7d0740541c	4464f2a1-6f71-452b-8bf1-16e11f0a64b2	CONSUMED	2026-10-31 11:08:17.134569
+f23cf96f-2825-4282-906e-d7aae41492f9	90c78f5f-5f9b-4e24-a35d-6d5dc86c185c	CONSUMED	2026-10-31 11:17:48.138323
+binding_count
+940
+source_count
+875
+inactive_count
+65
+epoch
+15
+id	enabled	builtin	deleted_at
+1481	1	1	NULL
+3289	1	0	NULL
+3296	0	0	2026-10-30 17:38:07.574593
+

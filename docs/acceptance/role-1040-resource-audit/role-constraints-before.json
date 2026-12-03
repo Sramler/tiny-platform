@@ -1,0 +1,138 @@
+{
+  "url": "http://localhost:5173/platform/role-constraints/hierarchy",
+  "body": [
+    "Tiny app",
+    "工作台",
+    "系统管理",
+    "角色管理",
+    "菜单管理",
+    "资源管理",
+    "平台字典管理",
+    "租户管理",
+    "幂等治理",
+    "认证审计",
+    "用户治理",
+    "平台角色赋权审批",
+    "授权审计",
+    "策略发布",
+    "平台角色约束",
+    "编号规则",
+    "个人页",
+    "高级工具",
+    "platform_admin",
+    "PLATFORM",
+    "工作台",
+    "平台角色继承",
+    "角色继承",
+    "互斥约束",
+    "先决条件",
+    "基数限制",
+    "违规记录",
+    "角色",
+    "搜 索重 置",
+    "角色继承",
+    "新建",
+    "父角色ID\t父角色名称\t当前角色ID\t角色名称\t相关描述\t操作",
+    " ",
+    "\t",
+    " ",
+    "\t",
+    " ",
+    "\t",
+    " ",
+    "\t",
+    " ",
+    "\t",
+    " ",
+    "1928\t-\t1927\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1929\t-\t1928\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1944\t-\t1943\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1945\t-\t1944\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1956\t-\t1955\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1957\t-\t1956\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1968\t-\t1967\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1969\t-\t1968\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1980\t-\t1979\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "1981\t-\t1980\t-\t当前角色 - 继承父角色 - 的权限能力\t删除",
+    "共 28 条",
+    "1",
+    "2",
+    "3",
+    "10 条/页"
+  ],
+  "tabs": [
+    "角色继承",
+    "互斥约束",
+    "先决条件",
+    "基数限制",
+    "违规记录"
+  ],
+  "buttons": [
+    "搜 索",
+    "重 置",
+    "新建",
+    "删除",
+    "删除",
+    "删除",
+    "删除",
+    "删除",
+    "删除",
+    "删除",
+    "删除",
+    "删除",
+    "删除",
+    "",
+    ""
+  ],
+  "projection": [],
+  "requests": [
+    {
+      "path": "/sys/users/current",
+      "status": 200
+    },
+    {
+      "path": "/self/security/status",
+      "status": 200
+    },
+    {
+      "path": "/self/identity/totp",
+      "status": 200
+    },
+    {
+      "path": "/self/security/status",
+      "status": 200
+    },
+    {
+      "path": "/self/security/status",
+      "status": 200
+    },
+    {
+      "path": "/sys/users/current",
+      "status": 200
+    },
+    {
+      "path": "/self/security/status",
+      "status": 200
+    },
+    {
+      "path": "/sys/menus/tree",
+      "status": 304
+    },
+    {
+      "path": "/sys/users/current",
+      "status": 200
+    },
+    {
+      "path": "/platform/role-constraints/hierarchy",
+      "status": 200
+    },
+    {
+      "path": "/platform/roles/options",
+      "status": 200
+    },
+    {
+      "path": "/sys/users/current/avatar",
+      "status": 204
+    }
+  ]
+}

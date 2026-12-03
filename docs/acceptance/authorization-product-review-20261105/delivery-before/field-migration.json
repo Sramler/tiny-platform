@@ -1,0 +1,123 @@
+{
+  "deployment": {
+    "at": "2026-11-05 13:51:27.000000",
+    "database": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "head": {
+    "digest": "1e75cbcf6ca187281ccec8eb977ed6ec50cf883009334846e432e4e7b7582608",
+    "revision": 1
+  },
+  "counts": {
+    "roles": 63,
+    "users": 20,
+    "policy": 17,
+    "sources": 875,
+    "bindings": 940,
+    "assignments": 43
+  },
+  "bindings": [
+    {
+      "point": "demo.usage.native.platform.read",
+      "action": "platform:demo:usage:read"
+    },
+    {
+      "point": "demo.usage.native.platform.update",
+      "action": "platform:demo:usage:update"
+    },
+    {
+      "point": "demo.usage.native.platform.update.commit",
+      "action": "platform:demo:usage:update"
+    },
+    {
+      "point": "demo.usage.native.platform.update.prepare",
+      "action": "platform:demo:usage:update"
+    },
+    {
+      "point": "demo.usage.native.tenant.read",
+      "action": "tenant:demo:usage:read"
+    },
+    {
+      "point": "demo.usage.native.tenant.update",
+      "action": "tenant:demo:usage:update"
+    },
+    {
+      "point": "demo.usage.native.tenant.update.commit",
+      "action": "tenant:demo:usage:update"
+    },
+    {
+      "point": "demo.usage.native.tenant.update.prepare",
+      "action": "tenant:demo:usage:update"
+    }
+  ],
+  "sources": [
+    {
+      "scope": "PLATFORM",
+      "action": "platform:demo:usage:read",
+      "digest": "7517a2fed3f3e3e130985b251c0e4db78f10c3973a515395934b33c90af3afa4",
+      "binding": 52158,
+      "receipt": "grant:0aea27a1-d3d1-3d7c-bc43-bc99e2cabe12",
+      "scopeId": "platform",
+      "document": "{\"id\":\"grant:0aea27a1-d3d1-3d7c-bc43-bc99e2cabe12\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:read\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}",
+      "conditionDigest": "f9fd0f6641a3acd0c18db1626f3934d908bce14ed1f3f8c4fa11ada1980e3086",
+      "bindingGeneration": 1,
+      "conditionRevision": 0,
+      "conditionGeneration": 1
+    },
+    {
+      "scope": "PLATFORM",
+      "action": "platform:demo:usage:update",
+      "digest": "8e876100dd81a003a5f17989f88d67c1f4f64fb19dbce077e2099c03a6e9854f",
+      "binding": 52160,
+      "receipt": "grant:305f7b19-36ea-3fb7-b65e-a4b32379b4dd",
+      "scopeId": "platform",
+      "document": "{\"id\":\"grant:305f7b19-36ea-3fb7-b65e-a4b32379b4dd\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:update\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}",
+      "conditionDigest": "f9fd0f6641a3acd0c18db1626f3934d908bce14ed1f3f8c4fa11ada1980e3086",
+      "bindingGeneration": 1,
+      "conditionRevision": 0,
+      "conditionGeneration": 1
+    }
+  ],
+  "receipts": [
+    {
+      "digest": "9f276bc3ce98f492185b2ee0ac06d527e4e3cf1dece90dfd9d2d6731f2d27f1b",
+      "receipt": "grant:0524a3db-1ef9-4b11-b485-ea1b0d49aa00",
+      "document": "{\"id\":\"grant:0524a3db-1ef9-4b11-b485-ea1b0d49aa00\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:read\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "4cb0e367b3aded772a43224801e539e93ca2ef160d560239f1f0b7cd1a52ade8",
+      "receipt": "grant:0ae55f3d-16d5-3257-babb-a2ea05d68134",
+      "document": "{\"id\":\"grant:0ae55f3d-16d5-3257-babb-a2ea05d68134\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:read\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "7517a2fed3f3e3e130985b251c0e4db78f10c3973a515395934b33c90af3afa4",
+      "receipt": "grant:0aea27a1-d3d1-3d7c-bc43-bc99e2cabe12",
+      "document": "{\"id\":\"grant:0aea27a1-d3d1-3d7c-bc43-bc99e2cabe12\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:read\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "6d89205ebb1344c87afa61f5eb559ea0e593dc6ea87ebd481330bb74139fa194",
+      "receipt": "grant:2a35780b-c81f-36c6-93ae-7b9ed7a0bb28",
+      "document": "{\"id\":\"grant:2a35780b-c81f-36c6-93ae-7b9ed7a0bb28\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:read\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "8e876100dd81a003a5f17989f88d67c1f4f64fb19dbce077e2099c03a6e9854f",
+      "receipt": "grant:305f7b19-36ea-3fb7-b65e-a4b32379b4dd",
+      "document": "{\"id\":\"grant:305f7b19-36ea-3fb7-b65e-a4b32379b4dd\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:update\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "8235266d196010f681aafc6f5af6de90bba121462e916798a02f044706d9626c",
+      "receipt": "grant:9dd591f8-9452-3ede-815d-a081d7abe229",
+      "document": "{\"id\":\"grant:9dd591f8-9452-3ede-815d-a081d7abe229\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:update\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "8be909f65f114d79ef7ab86aa26eae9128578cf87aebd329379cf4e84ebcd623",
+      "receipt": "grant:a2c0900e-16de-3d25-83ad-f8567b20b771",
+      "document": "{\"id\":\"grant:a2c0900e-16de-3d25-83ad-f8567b20b771\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:update\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "592ca38fd51aec008c92f4773aa9965dc08af109243fe7be01b7cea66da0f78d",
+      "receipt": "grant:ecf16348-ac3c-307e-a5c6-490634c24faf",
+      "document": "{\"id\":\"grant:ecf16348-ac3c-307e-a5c6-490634c24faf\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:read\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    }
+  ]
+}

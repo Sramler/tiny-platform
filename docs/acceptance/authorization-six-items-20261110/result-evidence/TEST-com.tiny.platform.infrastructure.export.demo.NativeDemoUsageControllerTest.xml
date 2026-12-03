@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="2.599" tests="9" errors="0" skipped="0" failures="0">
+  <testcase name="resultIsPrivateReadOnlyAndReturnsOnlyTheMinimalHistoricalReceipt" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="2.32">
+    </testcase>
+  <testcase name="editListCannotSelectArbitraryActionsOrFallBackToRead" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.027">
+    </testcase>
+  <testcase name="unknownAuthorityAndCoercedCommandsFailBeforeOwner" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.074">
+    </testcase>
+  <testcase name="editFormUsesEditAuthorityPortAndKeepsIndependentReadSeparate" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.029">
+    </testcase>
+  <testcase name="resultRejectsOtherVerbsAndNoncanonicalCommands" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.022">
+    </testcase>
+  <testcase name="stringIdsRevisionsRemainExactAboveJavascriptSafeIntegerAndPrivate" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.019">
+    </testcase>
+  <testcase name="generationAcceptsOnlyTheFixedPreviewAndNeverDirectGeneration" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.031">
+    </testcase>
+  <testcase name="allTenantSelectionAndDuplicatePaginationQueriesAreRejected" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.015">
+    </testcase>
+  <testcase name="preparationPassesOnlyTypedAssertionsAndImmutableIntent" classname="com.tiny.platform.infrastructure.export.demo.NativeDemoUsageControllerTest" time="0.031">
+    </testcase>
+</testsuite>

@@ -1,0 +1,19 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "470-operation-verification-presentation",
+        "author": "tiny-platform",
+        "comment": "Connect operation verification to the existing explicitly selected API requirements change presentation; no role grants or account bindings.",
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "sql": "INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)\nSELECT u.id,a.id FROM ui_action u JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level\nWHERE u.page_path='/system/resource' AND u.action_key='api-endpoint-requirements-change'\nAND a.uri='/sys/api-endpoints/{id}/operation-verification' AND a.method IN ('GET','PUT')\nAND NOT EXISTS(SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);\nUPDATE ui_action u SET dependency_revision=dependency_revision+1,dependency_declared=TRUE\nWHERE u.page_path='/system/resource' AND u.action_key='api-endpoint-requirements-change'\nAND EXISTS(SELECT 1 FROM ui_action_api_dependency d JOIN api_endpoint a ON a.id=d.api_endpoint_id WHERE d.ui_action_id=u.id AND a.uri='/sys/api-endpoints/{id}/operation-verification');\nINSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)\nSELECT 'MENU_CONFIG',u.tenant_id,u.resource_level,u.tenant_id,UUID(),1,'470-operation-verification-presentation',NOW(),NOW()\nFROM ui_action u WHERE u.page_path='/system/resource' AND u.action_key='api-endpoint-requirements-change'\nAND ((u.resource_level='PLATFORM' AND u.tenant_id IS NULL) OR (u.resource_level='TENANT' AND u.tenant_id IS NOT NULL))\nGROUP BY u.tenant_id,u.resource_level\nON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='470-operation-verification-presentation',updated_at=NOW();\n"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

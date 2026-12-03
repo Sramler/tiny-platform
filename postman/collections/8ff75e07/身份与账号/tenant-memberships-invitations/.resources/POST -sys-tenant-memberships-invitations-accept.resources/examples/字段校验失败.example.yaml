@@ -1,0 +1,23 @@
+$kind: http-example
+id: 5751cfd9-7bfe-5adf-9302-fa689a27ee3a
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/invitations/accept"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_membership_invitation"
+      }
+order: 2000

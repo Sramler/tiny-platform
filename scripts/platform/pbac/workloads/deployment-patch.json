@@ -1,0 +1,148 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "tiny-platform",
+    "namespace": "tiny-platform"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "initContainers": [
+          {
+            "name": "native-export-private-directories",
+            "image": "__REVIEWED_APPLICATION_IMAGE_DIGEST__",
+            "command": [
+              "sh",
+              "-ec",
+              "umask 077; mkdir -p /var/private-export/staging /var/private-export/scratch; chmod 0700 /var/private-export/staging /var/private-export/scratch; test \"$(stat -c %a /var/private-export/staging)\" = 700; test \"$(stat -c %a /var/private-export/scratch)\" = 700"
+            ],
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "native-export-private",
+                "mountPath": "/var/private-export"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "name": "app",
+            "env": [
+              {
+                "name": "SPRING_CONFIG_IMPORT",
+                "value": "configtree:/run/pbac-workloads/"
+              },
+              {
+                "name": "TINY_EXPORT_NATIVE_STAGING_DIRECTORY",
+                "value": "/var/private-export/staging"
+              },
+              {
+                "name": "TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY",
+                "value": "/var/private-export/scratch"
+              },
+              {
+                "name": "TINY_SCHEDULING_WORKLOAD_PRINCIPAL",
+                "value": "scheduling-worker"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "pbac-workloads",
+                "mountPath": "/run/pbac-workloads",
+                "readOnly": true
+              },
+              {
+                "name": "native-export-private",
+                "mountPath": "/var/private-export"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "pbac-workloads",
+            "projected": {
+              "defaultMode": 288,
+              "sources": [
+                {
+                  "secret": {
+                    "name": "pbac-scheduling-worker",
+                    "items": [
+                      {
+                        "key": "credential",
+                        "path": "tiny.pbac.workloads.scheduling-worker.credential"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "secret": {
+                    "name": "pbac-camunda-engine",
+                    "items": [
+                      {
+                        "key": "credential",
+                        "path": "tiny.pbac.workloads.camunda-engine.credential"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "secret": {
+                    "name": "pbac-export-worker",
+                    "items": [
+                      {
+                        "key": "credential",
+                        "path": "tiny.pbac.workloads.export-worker.credential"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "secret": {
+                    "name": "pbac-numbering-publication-worker",
+                    "items": [
+                      {
+                        "key": "credential",
+                        "path": "tiny.pbac.workloads.numbering-publication-worker.credential"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "secret": {
+                    "name": "pbac-demo-generator",
+                    "items": [
+                      {
+                        "key": "credential",
+                        "path": "tiny.pbac.workloads.demo-generator.credential"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "native-export-private",
+            "emptyDir": {
+              "sizeLimit": "512Mi"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

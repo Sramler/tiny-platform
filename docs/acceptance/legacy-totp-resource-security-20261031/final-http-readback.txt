@@ -1,0 +1,49 @@
+### Result
+[
+  {
+    "path": "/platform/identities/3296",
+    "status": 200,
+    "body": {
+      "subjectId": "1481",
+      "scopeType": "PLATFORM",
+      "permissionsVersion": "71edc675d2872a1404c5ac3be5cb656bb92dd9c53e3bd733c6bf2ab073c8f29b",
+      "userId": "3296",
+      "revision": "3",
+      "definition": {
+        "username": "rbac3_dryrun_user_rv",
+        "userCode": "RV20261030ABCFED",
+        "enabled": false,
+        "accountNonExpired": false,
+        "accountNonLocked": false,
+        "credentialsNonExpired": false
+      },
+      "builtin": false,
+      "deleted": true
+    }
+  },
+  {
+    "path": "/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fusers%2Fgovernance",
+    "status": 200,
+    "body": {
+      "identityEdit": true,
+      "identityDelete": true
+    }
+  },
+  {
+    "path": "/sys/roles/1040/navigation-grants",
+    "status": 200,
+    "body": {
+      "revision": "24",
+      "selected": true
+    }
+  }
+]
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const out=[]; for(const path of ["/platform/identities/3296","/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fusers%2Fgovernance","/sys/roles/1040/navigation-grants"]){const r=await fetch(path,{credentials:"same-origin"});const b=await r.json();out.push({path,status:r.status,body:path.includes("navigation-grants")?{revision:b.revision,selected:b.selectedKeys?.includes("UI_ACTION:5810")}:path.includes("ui-actions")?{identityEdit:JSON.stringify(b).includes("identity-edit"),identityDelete:JSON.stringify(b).includes("identity-delete")}:b});}return out; }');
+```
+### Page
+- Page URL: http://localhost:5173/self/security/totp-bind?redirect=/platform/users/governance
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T17-41-56-791Z.log#L1-L2

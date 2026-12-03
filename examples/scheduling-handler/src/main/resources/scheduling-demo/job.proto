@@ -1,0 +1,5 @@
+syntax = "proto3";
+package tiny.demo;
+import "google/protobuf/wrappers.proto";
+// Opt-in demo envelope; production contracts should use typed messages.
+service Job { rpc Execute(google.protobuf.StringValue) returns (google.protobuf.StringValue); }

@@ -1,0 +1,9 @@
+carriers	0
+requirements	0
+api_dependencies	0
+navigation_grants	0
+TENANT	UI_ACTION	117
+PLATFORM	UI_ACTION	82
+PLATFORM	TAB	2
+enabled_invalid_parent	0
+platform_reference_exists	1

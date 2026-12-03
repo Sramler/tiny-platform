@@ -1,0 +1,36 @@
+$kind: http-request
+id: c1fe844e-b112-5606-9232-9bef98cbf88d
+name: GET /platform/tenants/{tenantId}/users/{userId}
+description: |-
+  GET /platform/tenants/{tenantId}/users/{userId}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `tenantId`（必填 · Java 类型 Long）
+  - `userId`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path tenantId 取目标租户 ID，userId 取该租户成员列表 content[].id。成员不存在或不可读取时返回 404。
+
+  使用获准的同源 Session。保存示例中的 ID、修订号和邀请截止时间为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformTenantUserManagementController.java:37`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/tenants/:tenantId/users/:userId"
+method: GET
+pathVariables:
+  - key: tenantId
+    value: "{{tenantId}}"
+    description: 必填 · Java 类型 Long
+  - key: userId
+    value: "{{userId}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("成员管理响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body["id"]).to.be.a("string").and.not.empty; });
+    language: text/javascript
+examples: ./.resources/GET -platform-tenants-{tenantId}-users-{userId}.resources/examples
+order: 2000

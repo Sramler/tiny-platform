@@ -1,0 +1,72 @@
+{
+  "archived_at": "2026-11-02",
+  "scope": "归档前工作区文档，非Git HEAD快照；不修改原验收结果",
+  "documents": [
+    {
+      "file": "TINY_PLATFORM_AUTHORIZATION_MODEL.md",
+      "original_sha256": "9f9bfbf845e97960a203cc56ad03daa94b9f219224b31dbaeed0e639bcaec2a7",
+      "archive_sha256": "e2183d70a5a009b197449895c657b682977bec9e25785716422fbf61d2084616",
+      "original_lines": 1054
+    },
+    {
+      "file": "TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md",
+      "original_sha256": "b45e22a7de070b63eb9e138628d2d0cbb99901f250edea7cde5823b28fd40937",
+      "archive_sha256": "1e2988e4532c082d7fcb2aed7dddcee40d61d1253ac4931378b910c79363fc40",
+      "original_lines": 883
+    },
+    {
+      "file": "TINY_PLATFORM_AUTHORIZATION_LAYERED_MODEL.md",
+      "original_sha256": "2d0c9c6b825e96ffcb4d06555fe1beefa88c9f8eed95ad03d00ea464925d4c3a",
+      "archive_sha256": "6c3ae51c6894f4ff302bdc96c4db8da7bdf874f03f83d448a9b1670b2b433ce0",
+      "original_lines": 308
+    },
+    {
+      "file": "TINY_PLATFORM_AUTHORIZATION_NEXT_PHASE_AND_IMPROVEMENTS.md",
+      "original_sha256": "a57ddc12ac1fc8c3d22cc8ba6e691bd8ab52933d66c2534afd2e9b4a67e89547",
+      "archive_sha256": "038ef928084e31511521fa3b65febe6aff26e0e7d470bc997ed940d9f983a6a8",
+      "original_lines": 168
+    },
+    {
+      "file": "TINY_PLATFORM_PBAC_IMPLEMENTATION_EVIDENCE.md",
+      "original_sha256": "f8a2a6ee62f0e799a6891317cf7608468f49e5d10ef897e1d5915c81b2595324",
+      "archive_sha256": "040524fde881f505bb0b003089f2f495bf6351bea6370d8f3f058f3812f8ef53",
+      "original_lines": 2546
+    },
+    {
+      "file": "TINY_PLATFORM_AUTHORIZATION_PHASE1_TECHNICAL_DESIGN.md",
+      "original_sha256": "02a1e63a858dde6fef95c0c9b3bcd48050dbd2f5f848e363f9b90cb5813fea63",
+      "archive_sha256": "28bf54b07438d43437c8971500265664d4eb86848274adb735b9f03ba061e0fb",
+      "original_lines": 657
+    },
+    {
+      "file": "TINY_PLATFORM_AUTHORIZATION_PHASE2_RBAC3_TECHNICAL_DESIGN.md",
+      "original_sha256": "2941996e16624b17618fb448a960f8d16e1ceec0cb31db38e134be8d83e79b9a",
+      "archive_sha256": "d1f70b492cb38a4f656273e77bc833e8e613c518b33eb190fe6bae048b7c7a94",
+      "original_lines": 254
+    },
+    {
+      "file": "TINY_PLATFORM_AUTHORIZATION_LEGACY_REMOVAL_PLAN.md",
+      "original_sha256": "9d27cd8745983ebf0cfff6989ae89e16b30a9e02451ae9a6e7b6d27dc4eaa4b2",
+      "archive_sha256": "5b7f3f45b4acc95bbae63b5aef43cc472e71c145cfc07633ebf02eb048334e8f",
+      "original_lines": 173
+    },
+    {
+      "file": "TINY_PLATFORM_PERMISSION_REFACTOR_FINAL_APPROVAL.md",
+      "original_sha256": "fb3ba2ce253c21268f4f76f5a6bbdbaae83d55f0524f85035d4fccb32fd7d6e9",
+      "archive_sha256": "4561313f0992382836a0f7f68373b65900afeca75164d7ac221a1326d0ae3bbd",
+      "original_lines": 1310
+    },
+    {
+      "file": "TINY_PLATFORM_DATASCOPE_EXPANSION_GUIDE.md",
+      "original_sha256": "7e65abe821c97bf7ee02c3b088466a9e8e61a5d8f0686a9bc7a5da3a29c62d18",
+      "archive_sha256": "92499aa4f0c5a730c24fc2a9c7577bac785ce766bbfafdc0add76cd954fe8c39",
+      "original_lines": 286
+    },
+    {
+      "file": "TINY_PLATFORM_RBAC3_ENFORCE_ROLLOUT_SOP.md",
+      "original_sha256": "8681bce2e02d2fb80aecc5f9c7307d26f2654cc8a3bdad0472209d56364401ea",
+      "archive_sha256": "7ad8cf4e51f71c3cb3f2f57a9996ba985222901d286badb072f0022888b52b59",
+      "original_lines": 89
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+$kind: http-example
+id: 5e9fbfba-c9d2-5caf-bce7-7986f6fe57ef
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/batch/suspend"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_membership_revision"
+      }
+order: 2000

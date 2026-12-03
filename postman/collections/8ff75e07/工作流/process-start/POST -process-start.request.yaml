@@ -1,0 +1,57 @@
+$kind: http-request
+id: 2b802e43-78e1-56e1-884b-3699d7f1400d
+name: POST /process/start
+description: |2-
+   启动流程实例
+
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `processKey`（String · 必填）。
+
+  查询参数 `expectedDefinitionId`（String · 必填）。
+
+  JSON 请求体可省略。
+
+  查询参数 `phase`（String · 可选，默认 COMMIT）。
+
+  前端调用契约：Query 的 processKey、expectedDefinitionId 取同一条流程定义的 key、id，phase 为 PREPARE 或 COMMIT。已登记业务流程先用 PREPARE，Body 直接传对应业务输入对象，包含申请编号、标题、理由及流程专属字段。预检返回 prepared，并记录待确认申请。随后保持同一会话、活动作用域和流程定义，用 COMMIT，只传 prepared.confirmationId。修改申请字段时须创建新的申请并重新预检。普通流程直接 COMMIT，Body 为流程变量对象。
+
+  使用同源会话及其 CSRF。请求默认展示业务确认提交模板。单独点击 Send 时，将预检响应的 prepared.confirmationId 填入本地 workflowStartConfirmationId，然后用 COMMIT 发送。另存有业务预检和普通启动示例。示例版本、修订及标识为虚构值。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:85`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/start?processKey={{workflowStartKey}}&expectedDefinitionId={{workflowStartDefinitionId}}&phase=COMMIT"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  - key: processKey
+    value: "{{workflowStartKey}}"
+    description: String · 必填
+  - key: expectedDefinitionId
+    value: "{{workflowStartDefinitionId}}"
+    description: String · 必填
+  - key: phase
+    value: COMMIT
+    description: String · 可选，默认 COMMIT
+body:
+  type: json
+  content: |-
+    {
+      "confirmationId": "{{workflowStartConfirmationId}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("流程启动阶段响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); const phase = pm.request.url.query.get("phase"); if (phase === "PREPARE") { pm.expect(body.prepared.confirmationId).to.match(/^[0-9a-f-]{36}$/); pm.expect(body.prepared.inputHash).to.match(/^[0-9a-f]{64}$/); pm.variables.set("workflowStartConfirmationId",body.prepared.confirmationId); } else { pm.expect(body.instanceId).to.be.a("string").and.not.empty; } });
+    language: text/javascript
+examples: ./.resources/POST -process-start.resources/examples
+order: 1000

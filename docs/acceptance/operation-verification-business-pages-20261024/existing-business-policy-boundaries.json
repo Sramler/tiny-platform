@@ -1,0 +1,38 @@
+[
+  {
+    "policyId": "initial-platform-user-create-1481",
+    "action": "platform:user:create",
+    "scope": {
+      "kind": "PLATFORM",
+      "id": "platform"
+    },
+    "explicitTotpCondition": true
+  },
+  {
+    "policyId": "account-administration-1481-platform-identity-update",
+    "action": "platform:identity:update",
+    "scope": {
+      "kind": "PLATFORM",
+      "id": "platform"
+    },
+    "explicitTotpCondition": true
+  },
+  {
+    "policyId": "account-administration-1481-platform-identity-password-reset",
+    "action": "platform:identity:password:reset",
+    "scope": {
+      "kind": "PLATFORM",
+      "id": "platform"
+    },
+    "explicitTotpCondition": true
+  },
+  {
+    "policyId": "account-soft-delete-1481-target-3295",
+    "action": "platform:identity:delete",
+    "scope": {
+      "kind": "PLATFORM",
+      "id": "platform"
+    },
+    "explicitTotpCondition": true
+  }
+]

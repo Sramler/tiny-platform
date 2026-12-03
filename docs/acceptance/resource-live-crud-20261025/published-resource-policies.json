@@ -1,0 +1,2284 @@
+{
+  "rootKeys": [
+    "schemaVersion",
+    "release"
+  ],
+  "matches": [
+    {
+      "id": "human-finite-source-68",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:menu:read",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-69",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:ui-action:list",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-70",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:api-endpoint:list",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-127",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:menu:read",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-128",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:ui-action:list",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-129",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:api-endpoint:list",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-242",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:menu:create",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-243",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:menu:requirements:read",
+      "resourceType": "menu-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-244",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:menu:requirements:change",
+      "resourceType": "menu-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-245",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:menu:update",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-246",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:menu:delete",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-247",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:ui-action:create",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-248",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:api-endpoint:create",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-249",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:ui-action:requirements:change",
+      "resourceType": "ui-action-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-250",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:api-endpoint:requirements:change",
+      "resourceType": "api-endpoint-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-251",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:ui-action:edit",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-252",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:api-endpoint:edit",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-253",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:ui-action:delete",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-254",
+      "scope": {
+        "kind": "TENANT",
+        "id": "1"
+      },
+      "action": "access:api-endpoint:delete",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1302"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-323",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:menu:delete",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-324",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:ui-action:delete",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-325",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:api-endpoint:delete",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-326",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:menu:create",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-327",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:ui-action:create",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-328",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:api-endpoint:create",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-329",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:menu:requirements:change",
+      "resourceType": "menu-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-330",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:ui-action:requirements:change",
+      "resourceType": "ui-action-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-331",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:api-endpoint:requirements:change",
+      "resourceType": "api-endpoint-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-332",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:menu:update",
+      "resourceType": "menu",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-333",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:ui-action:edit",
+      "resourceType": "ui-action",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-334",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:api-endpoint:edit",
+      "resourceType": "api-endpoint",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      },
+      "obligations": []
+    },
+    {
+      "id": "human-finite-source-345",
+      "scope": {
+        "kind": "PLATFORM",
+        "id": "platform"
+      },
+      "action": "access:menu:requirements:read",
+      "resourceType": "menu-requirement",
+      "effect": "ALLOW",
+      "condition": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1301"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1304"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1481"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "SUBJECT",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "1495"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "any",
+                "conditions": [
+                  {
+                    "kind": "not",
+                    "condition": {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "obligations": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 443a-platform-user-presentation-bootstrap
+      author: codex
+      comment: Replace the exact retired 145 presentation requirements with the existing native read action.
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - changeSetExecuted:
+                id: 443-platform-user-presentation
+                author: tiny-platform
+                changeLogFile: db/changelog/443-platform-user-presentation.yaml
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              SET @legacy_platform_users_menu = (
+                SELECT m.id FROM menu m
+                WHERE m.tenant_id IS NULL AND m.resource_level='PLATFORM' AND m.type=1
+                  AND m.name='platformUsers' AND m.path='/platform/users'
+                  AND (SELECT COUNT(*) FROM menu_permission_requirement r WHERE r.menu_id=m.id)=2
+                  AND (SELECT COUNT(*) FROM menu_permission_requirement r JOIN permission p ON p.id=r.permission_id
+                       WHERE r.menu_id=m.id AND r.tenant_id IS NULL AND r.negated=FALSE AND p.tenant_id IS NULL
+                         AND ((r.requirement_group=0 AND p.permission_code='platform:user:list')
+                           OR (r.requirement_group=1 AND p.permission_code='platform:user:view')))=2
+                  AND (SELECT COUNT(*) FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:user:read' AND p.enabled=TRUE)=1
+              );
+              DELETE FROM menu_permission_requirement WHERE menu_id=@legacy_platform_users_menu;
+              INSERT INTO menu_permission_requirement(tenant_id,menu_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,@legacy_platform_users_menu,1,0,p.id,FALSE,NOW(),NOW()
+              FROM permission p WHERE @legacy_platform_users_menu IS NOT NULL AND p.tenant_id IS NULL AND p.permission_code='platform:user:read' AND p.enabled=TRUE;
+              SET @legacy_platform_users_menu = NULL;

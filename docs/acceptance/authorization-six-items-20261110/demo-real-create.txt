@@ -1,0 +1,12 @@
+### Result
+{"at":"2026-11-10T11:55:54.218Z","prepareStatus":200,"commitStatus":200,"receipt":{"mutation":{"commandId":"b826ddda-6098-4c63-92aa-a3af825e5489","resultRevision":"1","affectedIds":["11"]}},"calls":[{"path":"/demo/export-usage/prepare/create","commandId":"b826ddda-6098-4c63-92aa-a3af825e5489","keys":["amount","billable","currency","planTier","productCode","productName","status","unit","unitPrice","usageDate","usageQty"]},{"path":"/demo/export-usage/commit/create","commandId":"b826ddda-6098-4c63-92aa-a3af825e5489","keys":[]}],"url":"http://localhost:5173/export/testData","drawer":false}
+### Ran Playwright code
+```js
+await (async page => { await page.locator(".ant-drawer-body .ant-form-item").filter({has:page.locator("label",{hasText:"产品编码"})}).getByRole("textbox").fill("RV20261031DEMOAUTH"); const calls=[]; const onRequest=r=>{if(r.method()==="POST"&&r.url().includes("/demo/export-usage/")){const b=r.postDataJSON();calls.push({path:new URL(r.url()).pathname,commandId:b.commandId,keys:Object.keys(b.input?.definition??b.definition??{}).sort()});}};page.on("request",onRequest);const prepared=page.waitForResponse(r=>r.request().method()==="POST"&&r.url().includes("/demo/export-usage/prepare/create"));await page.getByRole("button",{name:"保 存",exact:true}).click(); const p=await prepared; let result={prepareStatus:p.status()}; if(p.status()===200){const c=await page.waitForResponse(r=>r.request().method()==="POST"&&r.url().includes("/demo/export-usage/commit/create"));result.commitStatus=c.status(); result.receipt=await c.json();}else result.problem=await p.json(); await page.waitForTimeout(500); page.off("request",onRequest);return {at:new Date().toISOString(),...result,calls,url:page.url(),drawer:await page.getByText("新建测试数据",{exact:true}).isVisible()}; })(page);
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-52-17-045Z.log#L833-L840

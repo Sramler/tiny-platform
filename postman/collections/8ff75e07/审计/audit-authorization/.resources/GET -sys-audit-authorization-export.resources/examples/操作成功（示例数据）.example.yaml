@@ -1,0 +1,73 @@
+$kind: http-example
+id: 492c43cf-ed27-59d1-a47c-20eadbf5fc32
+request:
+  url: "{{baseUrl}}/sys/audit/authorization/export?reason=%E9%A2%84%E6%9C%9F%E5%AE%A1%E8%AE%A1%E6%A0%B8%E6%9F%A5&ticketId=DEMO-42"
+  method: GET
+  headers:
+    Accept: text/csv
+  queryParams:
+    - key: tenantId
+      value: "{{tenantId}}"
+      disabled: true
+      description: Long
+    - key: eventType
+      value: "{{eventType}}"
+      disabled: true
+      description: String
+    - key: actorUserId
+      value: "{{actorUserId}}"
+      disabled: true
+      description: Long
+    - key: targetUserId
+      value: "{{targetUserId}}"
+      disabled: true
+      description: Long
+    - key: result
+      value: "{{result}}"
+      disabled: true
+      description: String
+    - key: resourcePermission
+      value: "{{resourcePermission}}"
+      disabled: true
+      description: String
+    - key: detailReason
+      value: "{{detailReason}}"
+      disabled: true
+      description: String
+    - key: carrierType
+      value: "{{carrierType}}"
+      disabled: true
+      description: String
+    - key: requirementGroup
+      value: "{{requirementGroup}}"
+      disabled: true
+      description: Integer
+    - key: decision
+      value: "{{decision}}"
+      disabled: true
+      description: String
+    - key: startTime
+      value: "{{startTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: endTime
+      value: "{{endTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: reason
+      value: 预期审计核查
+      description: String · 可选
+    - key: ticketId
+      value: DEMO-42
+      description: String · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv;charset=UTF-8
+    Content-Disposition: attachment; filename="authorization-audit-20261202_130000.csv"
+  body:
+    type: text
+    content: |
+      ﻿"ID","TenantId","EventType","ActorUserId","TargetUserId","ScopeType","ScopeId","RoleId","Module","ResourcePermission","Result","ResultReason","IpAddress","CreatedAt","EventDetail"
+order: 1000

@@ -1,0 +1,52 @@
+$kind: http-example
+id: 873927c7-7076-584c-a881-d01527c99b82
+request:
+  url: "{{baseUrl}}/scheduling/task-instance/:instanceId/log?after=0"
+  method: GET
+  queryParams:
+    - key: attempt
+      value: "{{attempt}}"
+      disabled: true
+      description: Integer · 可选
+    - key: after
+      value: "0"
+      description: long · 可选，默认 0
+  pathVariables:
+    - key: instanceId
+      value: "83"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "instance": {
+          "id": "83",
+          "taskId": "86",
+          "chainId": "81",
+          "runId": "82",
+          "chainRunId": "82",
+          "recordTenantId": "3",
+          "status": "RUNNING",
+          "dispatchStatus": "RUNNING",
+          "source": "CHAIN",
+          "attemptNo": 1,
+          "attempt": 1,
+          "revision": "2",
+          "commandRevision": "2",
+          "controlCleanup": null
+        },
+        "attempts": [],
+        "selectedAttempt": 1,
+        "diagnostic": null,
+        "handler": null,
+        "events": [],
+        "nextCursor": "0",
+        "hasMore": false
+      }
+order: 1000

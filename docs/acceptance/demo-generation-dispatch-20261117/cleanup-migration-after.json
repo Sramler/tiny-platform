@@ -1,0 +1,39 @@
+{
+  "identity": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "time": "2026-11-17T04:36:55.787168+00:00",
+  "generationStates": [
+    [
+      "PREPARING",
+      "READY",
+      "READY",
+      "3"
+    ],
+    [
+      "PUBLISHED",
+      "READY",
+      "READY",
+      "3"
+    ]
+  ],
+  "counts": [
+    [
+      "28",
+      "80",
+      "43",
+      "941",
+      "421",
+      "0"
+    ]
+  ],
+  "migration": [
+    [
+      "527-demo-generation-cleanup-diagnostics",
+      "EXECUTED"
+    ]
+  ],
+  "writes": 0,
+  "runtimePid": 34971
+}

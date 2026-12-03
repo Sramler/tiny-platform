@@ -1,0 +1,10 @@
+### Ran Playwright code
+```js
+await (async page => { const calls=[]; const onRequest=request=>{ if(request.method()==="POST"&&request.url().includes("/demo/export-usage/")){const b=request.postDataJSON(); calls.push({path:new URL(request.url()).pathname,commandId:b.commandId,keys:Object.keys(b.input?.definition??b.definition??{}).sort()});}}; page.on("request",onRequest); const awaited=page.waitForResponse(r=>r.request().method()==="POST"&&r.url().includes("/demo/export-usage/prepare/create")); await page.getByRole("button",{name:"保 存",exact:true}).click(); const response=await awaited; let body={}; try{body=await response.json();}catch{} await page.waitForTimeout(1000); page.off("request",onRequest); console.log(JSON.stringify({at:new Date().toISOString(),status:response.status(),code:body.code??body.errorCode??body.error??body.type,detail:body.detail,url:page.url(),calls,drawer:await page.getByText("新建测试数据",{exact:true}).isVisible(),productName:await page.locator(".ant-drawer-body .ant-form-item").filter({has:page.locator("label",{hasText:"产品名称"})}).getByRole("textbox").inputValue()},null,2)); })(page);
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-52-17-045Z.log#L829-L830

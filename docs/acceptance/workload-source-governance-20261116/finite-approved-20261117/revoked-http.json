@@ -1,0 +1,14 @@
+{
+  "admin": {
+    "actorId": "1481",
+    "status": 403,
+    "traceId": "5fe08188819c78fb6f1bd5507ef368d8"
+  },
+  "reviewer": {
+    "actorId": "3289",
+    "status": 403,
+    "traceId": "40d7b14fe87cc640cd848ace783f4576"
+  },
+  "path": "/platform/workload-sources",
+  "accountChanges": false
+}

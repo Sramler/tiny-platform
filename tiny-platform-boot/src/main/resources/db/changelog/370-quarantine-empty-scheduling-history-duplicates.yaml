@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 370-quarantine-empty-scheduling-history-duplicates
+      author: tiny-platform
+      comment: Disable only empty duplicate history carriers beside one explicitly authorized carrier; retain records and grants.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE menu duplicate
+              JOIN (
+                SELECT m.tenant_id,m.parent_id,m.component,m.permission,MIN(m.id) AS keep_id
+                FROM menu m
+                JOIN menu_permission_requirement r ON r.menu_id=m.id AND r.tenant_id <=> m.tenant_id
+                JOIN permission p ON p.id=r.permission_id AND p.tenant_id <=> m.tenant_id
+                WHERE m.name='schedulingDagHistory' AND m.enabled=TRUE
+                  AND m.path IN ('/scheduling/chain/history','/scheduling/dag/history')
+                  AND m.component='/views/scheduling/ChainHistory.vue'
+                  AND m.permission='scheduling:console:view'
+                  AND p.permission_code='scheduling:console:view' AND p.enabled=TRUE AND r.negated=FALSE
+                GROUP BY m.tenant_id,m.parent_id,m.component,m.permission
+                HAVING COUNT(*)=1
+              ) keeper ON keeper.tenant_id <=> duplicate.tenant_id
+                AND keeper.parent_id <=> duplicate.parent_id
+                AND keeper.component=duplicate.component AND keeper.permission=duplicate.permission
+              LEFT JOIN menu_permission_requirement requirement_row ON requirement_row.menu_id=duplicate.id
+              LEFT JOIN menu child ON child.parent_id=duplicate.id
+              LEFT JOIN ui_action action_row ON action_row.parent_menu_id=duplicate.id
+              SET duplicate.enabled=FALSE,duplicate.updated_at=NOW()
+              WHERE duplicate.name='schedulingDagHistory' AND duplicate.enabled=TRUE
+                AND duplicate.path IN ('/scheduling/chain/history','/scheduling/dag/history')
+                AND duplicate.id<>keeper.keep_id AND requirement_row.id IS NULL
+                AND child.id IS NULL AND action_row.id IS NULL;
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',t.id,IF(t.id IS NULL,'PLATFORM','TENANT'),t.id,UUID(),1,'quarantine-empty-scheduling-history-duplicates',NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='quarantine-empty-scheduling-history-duplicates',updated_at=NOW();

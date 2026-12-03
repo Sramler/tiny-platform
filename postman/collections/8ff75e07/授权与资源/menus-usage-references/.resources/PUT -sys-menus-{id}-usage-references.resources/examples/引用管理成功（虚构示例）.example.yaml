@@ -1,0 +1,33 @@
+$kind: http-example
+id: 712065ac-9be3-5c64-9cfe-f61d73da723b
+request:
+  url: "{{baseUrl}}/sys/menus/:id/usage-references"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "expectedRevision": "9",
+        "references": [
+          {
+            "targetMenuId": "32",
+            "apiEndpointId": "71",
+            "usage": "REFERENCE_PICKER"
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

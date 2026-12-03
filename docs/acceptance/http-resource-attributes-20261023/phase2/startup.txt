@@ -1,0 +1,2 @@
+23:11:07.176 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Tomcat started on port 9000 (http) with context path '/'
+23:11:07.374 [main] INFO  c.tiny.platform.boot.TinyPlatformBootApplication.logStarted:60 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Started TinyPlatformBootApplication in 38.44 seconds (process running for 41.435)

@@ -1,0 +1,4 @@
+$kind: collection
+id: 9a751531-be11-57f8-978d-6c8ff3c69a3a
+description: 使用 tiny-platform dev 在 Collection Runner 中运行此文件夹。只提交一次登录。登录后响应脚本通过同一 Cookie jar 并发读取当前用户、MFA 状态和菜单树。三个响应均须返回 200。Runner 等三个请求完成后再注销，随后验证当前用户接口返回 401。
+order: 6000

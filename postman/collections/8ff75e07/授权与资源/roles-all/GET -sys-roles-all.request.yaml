@@ -1,0 +1,26 @@
+$kind: http-request
+id: ece02562-a313-5f9d-99b9-377ab7c02b89
+name: GET /sys/roles/all
+description: |2-
+   获取所有角色列表（不分页，适用于a-transfer）
+
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：无查询参数，返回供选择的角色数组。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleController.java:55`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/all"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-all.resources/examples
+order: 1000

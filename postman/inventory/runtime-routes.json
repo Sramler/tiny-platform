@@ -1,0 +1,6895 @@
+{
+  "routes": [
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.controller.IndexController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "Index",
+      "headers": "[]",
+      "paths": [
+        "/"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.WebMvcEndpointHandlerMapping$WebMvcLinksHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "links",
+      "headers": "[]",
+      "paths": [
+        "/actuator"
+      ],
+      "produces": "[application/vnd.spring-boot.actuator.v3+json || application/vnd.spring-boot.actuator.v2+json || application/json]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "handle",
+      "headers": "[]",
+      "paths": [
+        "/actuator/health"
+      ],
+      "produces": "[application/vnd.spring-boot.actuator.v3+json || application/vnd.spring-boot.actuator.v2+json || application/json]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "handle",
+      "headers": "[]",
+      "paths": [
+        "/actuator/health/**"
+      ],
+      "produces": "[application/vnd.spring-boot.actuator.v3+json || application/vnd.spring-boot.actuator.v2+json || application/json]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "handle",
+      "headers": "[]",
+      "paths": [
+        "/actuator/info"
+      ],
+      "produces": "[application/vnd.spring-boot.actuator.v3+json || application/vnd.spring-boot.actuator.v2+json || application/json]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "handle",
+      "headers": "[]",
+      "paths": [
+        "/actuator/metrics"
+      ],
+      "produces": "[application/vnd.spring-boot.actuator.v3+json || application/vnd.spring-boot.actuator.v2+json || application/json]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "handle",
+      "headers": "[]",
+      "paths": [
+        "/actuator/metrics/{requiredMetricName}"
+      ],
+      "produces": "[application/vnd.spring-boot.actuator.v3+json || application/vnd.spring-boot.actuator.v2+json || application/json]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "handle",
+      "headers": "[]",
+      "paths": [
+        "/actuator/threaddump"
+      ],
+      "produces": "[application/vnd.spring-boot.actuator.v3+json || application/vnd.spring-boot.actuator.v2+json || application/json]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "handle",
+      "headers": "[]",
+      "paths": [
+        "/actuator/threaddump"
+      ],
+      "produces": "[text/plain;charset=UTF-8]",
+      "mappingBean": "webEndpointServletHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getBlacklist",
+      "headers": "[]",
+      "paths": [
+        "/console/blacklist"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "addBlacklist",
+      "headers": "[]",
+      "paths": [
+        "/console/blacklist"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteBlacklist",
+      "headers": "[]",
+      "paths": [
+        "/console/blacklist/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getRecords",
+      "headers": "[]",
+      "paths": [
+        "/console/records"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "retryRecord",
+      "headers": "[]",
+      "paths": [
+        "/console/records/retry"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getRules",
+      "headers": "[]",
+      "paths": [
+        "/console/rules"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "createRule",
+      "headers": "[]",
+      "paths": [
+        "/console/rules"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "disableRules",
+      "headers": "[]",
+      "paths": [
+        "/console/rules/disable"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "enableRules",
+      "headers": "[]",
+      "paths": [
+        "/console/rules/enable"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteRule",
+      "headers": "[]",
+      "paths": [
+        "/console/rules/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentConsoleController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateRule",
+      "headers": "[]",
+      "paths": [
+        "/console/rules/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.CsrfController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "csrf",
+      "headers": "[]",
+      "paths": [
+        "/csrf"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "result",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/commands/{verb:create|update}/{commandId}/result"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "commit",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/commit/{verb:create|update|delete|clear|generate}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "editCandidates",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/edit-candidates"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "generationStatus",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/generate/{jobId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationRetryController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "retry",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/generate/{jobId}/retry"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "prepare",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/prepare/{verb:create|update|delete|clear|generate}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "cancelReservation",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/reservations/generate/{jobId}/cancel"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "reserveGeneration",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/reserve/generate"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "generationReservation",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/reserve/generate/{commandId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/{id:[1-9][0-9]*}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "readForEdit",
+      "headers": "[]",
+      "paths": [
+        "/demo/export-usage/{id:[1-9][0-9]*}/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItems",
+      "headers": "[]",
+      "paths": [
+        "/dict/items"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "createDictItem",
+      "headers": "[]",
+      "paths": [
+        "/dict/items"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "batchDeleteDictItems",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/batch/delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItemsByCode",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/code/{dictCode}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getLabel",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/label/{dictCode}/{value}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictMap",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/map/{dictCode}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItemsByType",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/type/{dictTypeId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteDictItem",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItem",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateDictItem",
+      "headers": "[]",
+      "paths": [
+        "/dict/items/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "createOverlay",
+      "headers": "[]",
+      "paths": [
+        "/dict/overlays"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteOverlay",
+      "headers": "[]",
+      "paths": [
+        "/dict/overlays/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "overlayDetail",
+      "headers": "[]",
+      "paths": [
+        "/dict/overlays/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateOverlay",
+      "headers": "[]",
+      "paths": [
+        "/dict/overlays/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictTypes",
+      "headers": "[]",
+      "paths": [
+        "/dict/types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "createDictType",
+      "headers": "[]",
+      "paths": [
+        "/dict/types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "batchDeleteDictTypes",
+      "headers": "[]",
+      "paths": [
+        "/dict/types/batch/delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictTypeByCode",
+      "headers": "[]",
+      "paths": [
+        "/dict/types/code/{dictCode}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getVisibleDictTypes",
+      "headers": "[]",
+      "paths": [
+        "/dict/types/current"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "overlayCandidates",
+      "headers": "[]",
+      "paths": [
+        "/dict/types/{dictTypeId}/overlay-candidates"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteDictType",
+      "headers": "[]",
+      "paths": [
+        "/dict/types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictType",
+      "headers": "[]",
+      "paths": [
+        "/dict/types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.DictController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateDictType",
+      "headers": "[]",
+      "paths": [
+        "/dict/types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController",
+      "consumes": "[]",
+      "methods": [],
+      "params": "[]",
+      "handlerMethod": "error",
+      "headers": "[]",
+      "paths": [
+        "/error"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController",
+      "consumes": "[]",
+      "methods": [],
+      "params": "[]",
+      "handlerMethod": "errorHtml",
+      "headers": "[]",
+      "paths": [
+        "/error"
+      ],
+      "produces": "[text/html]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "async",
+      "headers": "[]",
+      "paths": [
+        "/export/async"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "prepareAsync",
+      "headers": "[]",
+      "paths": [
+        "/export/prepare/async"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "prepareSync",
+      "headers": "[]",
+      "paths": [
+        "/export/prepare/sync"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "sync",
+      "headers": "[]",
+      "paths": [
+        "/export/sync"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "download",
+      "headers": "[]",
+      "paths": [
+        "/export/task/{taskId}/download"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.LoginController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "login",
+      "headers": "[]",
+      "paths": [
+        "/login"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentMetricsController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getMetrics",
+      "headers": "[]",
+      "paths": [
+        "/metrics/idempotent"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentMetricsController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getMqMetrics",
+      "headers": "[]",
+      "paths": [
+        "/metrics/idempotent/mq"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.idempotent.controller.IdempotentMetricsController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getTopKeys",
+      "headers": "[]",
+      "paths": [
+        "/metrics/idempotent/top-keys"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthenticationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authentication"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthenticationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "export",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authentication/export"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthenticationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "summary",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authentication/summary"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authorization"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "byEvent",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authorization/by-event-type"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "byUser",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authorization/by-user/{userId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "export",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authorization/export"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "purge",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authorization/purge"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformAuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "summary",
+      "headers": "[]",
+      "paths": [
+        "/platform/audit/authorization/summary"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItems",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "createDictItem",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "batchDeleteDictItems",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/batch/delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItemsByCode",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/code/{dictCode}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getLabel",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/label/{dictCode}/{value}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictMap",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/map/{dictCode}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItemsByType",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/type/{dictTypeId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteDictItem",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictItem",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateDictItem",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/items/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictTypes",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "createDictType",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "batchDeleteDictTypes",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types/batch/delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictTypeByCode",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types/code/{dictCode}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getTypeOverrideSummaries",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types/{dictTypeId}/overrides"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getTypeOverrideDetails",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types/{dictTypeId}/overrides/{tenantId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteDictType",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getDictType",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.dict.PlatformDictController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateDictType",
+      "headers": "[]",
+      "paths": [
+        "/platform/dict/types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportTaskQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformList",
+      "headers": "[]",
+      "paths": [
+        "/platform/export/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportTaskQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformRead",
+      "headers": "[]",
+      "paths": [
+        "/platform/export/tasks/{taskId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "global",
+      "headers": "[]",
+      "paths": [
+        "/platform/identities"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "global",
+      "headers": "[]",
+      "paths": [
+        "/platform/identities/{userId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "global",
+      "headers": "[]",
+      "paths": [
+        "/platform/identities/{userId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteGlobal",
+      "headers": "[]",
+      "paths": [
+        "/platform/identities/{userId}/deletion"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "globalForEdit",
+      "headers": "[]",
+      "paths": [
+        "/platform/identities/{userId}/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "passwordReset",
+      "headers": "[]",
+      "paths": [
+        "/platform/identities/{userId}/password-reset"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "passwordReset",
+      "headers": "[]",
+      "paths": [
+        "/platform/identities/{userId}/password-reset"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.PolicyPublicationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/policies/proposals"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.PolicyPublicationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "propose",
+      "headers": "[]",
+      "paths": [
+        "/platform/policies/proposals"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.PolicyPublicationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "detail",
+      "headers": "[]",
+      "paths": [
+        "/platform/policies/proposals/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.PolicyPublicationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "approve",
+      "headers": "[]",
+      "paths": [
+        "/platform/policies/proposals/{id}/approve"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-assignment-requests"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "submit",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-assignment-requests"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "precheck",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-assignment-requests/precheck"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "detail",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-assignment-requests/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "approve",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-assignment-requests/{id}/approve"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "cancel",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-assignment-requests/{id}/cancel"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "reject",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-assignment-requests/{id}/reject"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteCardinality",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/cardinality"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listCardinality",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/cardinality"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertCardinality",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/cardinality"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteHierarchy",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/hierarchy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listHierarchy",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/hierarchy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertHierarchy",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/hierarchy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteMutex",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/mutex"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listMutex",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/mutex"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertMutex",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/mutex"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deletePrerequisite",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/prerequisite"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listPrerequisite",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/prerequisite"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertPrerequisite",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/prerequisite"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.PlatformRoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listViolations",
+      "headers": "[]",
+      "paths": [
+        "/platform/role-constraints/violations"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.identityaccess.adapter.web.role.PlatformRoleLookupController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getOptions",
+      "headers": "[]",
+      "paths": [
+        "/platform/roles/options"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformList",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/audits"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformRead",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/audits/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.PlatformChainRunControlController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chain/{chainId}/run/{runId}/control"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.PlatformChainRunControlController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "pause",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chain/{chainId}/run/{runId}/control/pause"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.PlatformChainRunControlController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "resume",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chain/{chainId}/run/{runId}/control/resume"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformList",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformCreate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformList",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformCreate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformDelete",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions/{versionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformRead",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions/{versionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformUpdate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions/{versionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformArchive",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions/{versionId}/archive"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformPublish",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions/{versionId}/publish"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainViewportController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "platform",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{chainId}/versions/{versionId}/viewport"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformDelete",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformRead",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformUpdate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/chains/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingClusterController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/cluster"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingExecutorController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platform",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/executors"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformList",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/task-types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformCreate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/task-types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformDelete",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/task-types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformRead",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/task-types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformUpdate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/task-types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformList",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformCreate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformDelete",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/tasks/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformRead",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/tasks/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "platformUpdate",
+      "headers": "[]",
+      "paths": [
+        "/platform/scheduling/tasks/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantBaselineSelectionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/tenant-baselines"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantBaselineSelectionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/platform/tenant-baselines/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformTenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "join",
+      "headers": "[]",
+      "paths": [
+        "/platform/tenants/{tenantId}/memberships/join"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformTenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "remove",
+      "headers": "[]",
+      "paths": [
+        "/platform/tenants/{tenantId}/memberships/{membershipId}/remove"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformTenantUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/tenants/{tenantId}/users"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformTenantUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/platform/tenants/{tenantId}/users/{userId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "provisionPlatform",
+      "headers": "[]",
+      "paths": [
+        "/platform/user-provisions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/users"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "create",
+      "headers": "[]",
+      "paths": [
+        "/platform/users"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "batchDelete",
+      "headers": "[]",
+      "paths": [
+        "/platform/users/batch-delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "referenceOptions",
+      "headers": "[]",
+      "paths": [
+        "/platform/users/reference-options"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/platform/users/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getRoles",
+      "headers": "[]",
+      "paths": [
+        "/platform/users/{id}/roles"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "PATCH"
+      ],
+      "params": "[]",
+      "handlerMethod": "changeRoles",
+      "headers": "[]",
+      "paths": [
+        "/platform/users/{id}/roles"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "precheckRoleChange",
+      "headers": "[]",
+      "paths": [
+        "/platform/users/{id}/roles/precheck"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.PlatformUserManagementController",
+      "consumes": "[]",
+      "methods": [
+        "PATCH"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateStatus",
+      "headers": "[]",
+      "paths": [
+        "/platform/users/{id}/status"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.WorkloadSourceController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/platform/workload-sources"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.WorkloadSourceController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "propose",
+      "headers": "[]",
+      "paths": [
+        "/platform/workload-sources/proposals"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.WorkloadSourceController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "detail",
+      "headers": "[]",
+      "paths": [
+        "/platform/workload-sources/proposals/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.WorkloadSourceController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "approve",
+      "headers": "[]",
+      "paths": [
+        "/platform/workload-sources/proposals/{id}/approve"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.WorkloadSourceController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "revoke",
+      "headers": "[]",
+      "paths": [
+        "/platform/workload-sources/revoke"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.pbac.WorkloadSourceController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "workloads",
+      "headers": "[]",
+      "paths": [
+        "/platform/workload-sources/workloads"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteProcessDefinition",
+      "headers": "[]",
+      "paths": [
+        "/process/definition/{processDefinitionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getProcessDefinitionXml",
+      "headers": "[]",
+      "paths": [
+        "/process/definition/{processDefinitionId}/xml"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listProcessDefinitions",
+      "headers": "[]",
+      "paths": [
+        "/process/definitions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "deploy",
+      "headers": "[]",
+      "paths": [
+        "/process/deploy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteDeployment",
+      "headers": "[]",
+      "paths": [
+        "/process/deployment/{deploymentId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listDeployments",
+      "headers": "[]",
+      "paths": [
+        "/process/deployments"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "engineInfo",
+      "headers": "[]",
+      "paths": [
+        "/process/engine/info"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "fixBpmnValidationErrors",
+      "headers": "[]",
+      "paths": [
+        "/process/fix-validation-errors"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "healthCheck",
+      "headers": "[]",
+      "paths": [
+        "/process/health"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "historyInstances",
+      "headers": "[]",
+      "paths": [
+        "/process/history/instances"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "historyTasks",
+      "headers": "[]",
+      "paths": [
+        "/process/history/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "cancelInstance",
+      "headers": "[]",
+      "paths": [
+        "/process/instance/{instanceId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "activateInstance",
+      "headers": "[]",
+      "paths": [
+        "/process/instance/{instanceId}/activate"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "cancellationPreview",
+      "headers": "[]",
+      "paths": [
+        "/process/instance/{instanceId}/cancellation-preview"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "suspendInstance",
+      "headers": "[]",
+      "paths": [
+        "/process/instance/{instanceId}/suspend"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listInstances",
+      "headers": "[]",
+      "paths": [
+        "/process/instances"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/process/models"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "create",
+      "headers": "[]",
+      "paths": [
+        "/process/models"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listGroups",
+      "headers": "[]",
+      "paths": [
+        "/process/models/groups"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/process/models/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/process/models/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "update",
+      "headers": "[]",
+      "paths": [
+        "/process/models/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "deploy",
+      "headers": "[]",
+      "paths": [
+        "/process/models/{id}/deploy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.model.ProcessModelController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "validate",
+      "headers": "[]",
+      "paths": [
+        "/process/models/{id}/validate"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "start",
+      "headers": "[]",
+      "paths": [
+        "/process/start"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "claimTask",
+      "headers": "[]",
+      "paths": [
+        "/process/task/{taskId}/claim"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "completeTask",
+      "headers": "[]",
+      "paths": [
+        "/process/task/{taskId}/complete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tasks",
+      "headers": "[]",
+      "paths": [
+        "/process/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.oauth.workflow.ProcessController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "validateBpmnXml",
+      "headers": "[]",
+      "paths": [
+        "/process/validate"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getChainRuns",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/runs",
+        "/scheduling/chain/{chainId}/runs"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getChainRun",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.ChainRunControlController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/control"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.ChainRunControlController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "pause",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/control/pause"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.ChainRunControlController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "resume",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/control/resume"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getChainRunNode",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "pauseNode",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/pause"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "resumeNode",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/resume"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "retryNode",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/retry"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "triggerNode",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/node/{nodeId}/trigger"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getChainRunNodes",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/nodes"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "retryRun",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/retry"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "stopRun",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/run/{runId}/stop"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getChainStats",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/stats"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "triggerChain",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/chain/{chainId}/trigger"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "executionLogs",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/execution-log"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.HandlerControlController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "status",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/execution-log/{instanceId}/control"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.HandlerControlController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "command",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/execution-log/{instanceId}/control"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "executionLog",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/task-instance/{instanceId}/log",
+        "/scheduling/execution-log/{instanceId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listTaskRuns",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/task/{id}/runs"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingRuntimeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "triggerTask",
+      "headers": "[]",
+      "paths": [
+        "/scheduling/task/{id}/trigger"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.AuthorizationEventsController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "subscribe",
+      "headers": "[]",
+      "paths": [
+        "/self/authorization/events"
+      ],
+      "produces": "[text/event-stream]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "selfCredential",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/credential"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "selfPassword",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/password"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "selfProfile",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/profile"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "selfProfile",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/profile"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeTotpController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/totp"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeTotpController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "setup",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/totp/enrollments"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeTotpController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "activate",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/totp/enrollments/{enrollmentId}/activate"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeTotpController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "revoke",
+      "headers": "[]",
+      "paths": [
+        "/self/identity/totp/revoke"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.OperationVerificationController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "cancel",
+      "headers": "[]",
+      "paths": [
+        "/self/security/operation-verification"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.OperationVerificationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "challenge",
+      "headers": "[]",
+      "paths": [
+        "/self/security/operation-verification"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.OperationVerificationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "verify",
+      "headers": "[]",
+      "paths": [
+        "/self/security/operation-verification"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listSessions",
+      "headers": "[]",
+      "paths": [
+        "/self/security/sessions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "revokeOtherSessions",
+      "headers": "[]",
+      "paths": [
+        "/self/security/sessions/revoke-others"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "revokeSession",
+      "headers": "[]",
+      "paths": [
+        "/self/security/sessions/{sessionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "status",
+      "headers": "[]",
+      "paths": [
+        "/self/security/status"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "totpBindPage",
+      "headers": "[]",
+      "paths": [
+        "/self/security/totp-bind"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "totpVerifyPage",
+      "headers": "[]",
+      "paths": [
+        "/self/security/totp-verify"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "checkTotp",
+      "headers": "[]",
+      "paths": [
+        "/self/security/totp/check"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.core.oauth.controller.SecurityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "checkTotpForm",
+      "headers": "[]",
+      "paths": [
+        "/self/security/totp/check-form"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "create",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/batch/delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "detail",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "update",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "dependents",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}/dependents"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "editDetail",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "operationVerification",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}/operation-verification"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "operationVerification",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}/operation-verification"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "requirements",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}/requirements"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.ApiEndpointController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "requirements",
+      "headers": "[]",
+      "paths": [
+        "/sys/api-endpoints/{id}/requirements"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthenticationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authentication"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthenticationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "export",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authentication/export"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthenticationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "summary",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authentication/summary"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authorization"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "byEvent",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authorization/by-event-type"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "byUser",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authorization/by-user/{userId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "export",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authorization/export"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "purge",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authorization/purge"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.AuthorizationAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "summary",
+      "headers": "[]",
+      "paths": [
+        "/sys/audit/authorization/summary"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportTaskQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantList",
+      "headers": "[]",
+      "paths": [
+        "/sys/export/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.export.web.ExportTaskQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantRead",
+      "headers": "[]",
+      "paths": [
+        "/sys/export/tasks/{taskId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getMenus",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "createMenu",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "batchDeleteMenus",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/batch/delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "checkNameExists",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/check-name"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "checkUrlExists",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/check-url"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getMenusByParentId",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/parent/{parentId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getMenuTree",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/tree"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getFullMenuTree",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/tree/all"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteMenu",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "detail",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateMenu",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "dependencies",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/api-dependencies"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "dependencies",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/api-dependencies"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "editDetail",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "requirements",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/requirements"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "requirements",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/requirements"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateMenuSort",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/sort"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "usageReferences",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/usage-references"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.menu.MenuController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "usageReferences",
+      "headers": "[]",
+      "paths": [
+        "/sys/menus/{id}/usage-references"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionNavigationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/navigation/ui-actions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingBusinessFlowController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "register",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/business-flow/external-numbers"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingBusinessFlowController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "link",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/business-flow/relations"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingBusinessFlowController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "externalNumbers",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/business-flow/{aggregateType}/{aggregateId}/external-numbers"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingBusinessFlowController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "relations",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/business-flow/{aggregateType}/{aggregateId}/relations"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingGovernanceController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "deriveMissing",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/governance/derive-missing"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingGovernanceController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "quota",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/governance/quota"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingGovernanceController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "templateDiff",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/governance/template-diff"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "export",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers/export"
+      ],
+      "produces": "[text/csv]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "registerManual",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers/manual"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "sequenceStates",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers/sequence-states"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "history",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers/{allocationId}/history"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "release",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers/{allocationId}/release"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "replace",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers/{allocationId}/replace"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingOperationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "voidNumber",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/numbers/{allocationId}/void"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.RegulatoryNumberingController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "request",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/regulatory/actions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.RegulatoryNumberingController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "approve",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/regulatory/actions/{id}/approve"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.RegulatoryNumberingController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "reject",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/regulatory/actions/{id}/reject"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.RegulatoryNumberingController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "entries",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/regulatory/entries"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.RegulatoryNumberingController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "post",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/regulatory/postings"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listRules",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listAudits",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/audit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "saveDraft",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/drafts"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "saveStructuredDraft",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/structured-drafts"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listVersions",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteDraft",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "copyVersionToDraft",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "previewDetailed",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/detailed-preview"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "preview",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/preview"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "publish",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/publish"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "retire",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/retire"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "schedulePublication",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/schedule-publication"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getStructuredVersion",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/structured"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.numbering.web.NumberingRuleController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateStructuredDraft",
+      "headers": "[]",
+      "paths": [
+        "/sys/numbering/rules/{ruleCode}/versions/{version}/structured"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/org/list"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tree",
+      "headers": "[]",
+      "paths": [
+        "/sys/org/tree"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/org/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationAffiliationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "byUnit",
+      "headers": "[]",
+      "paths": [
+        "/sys/organization-affiliations/unit/{unitId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationAffiliationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "byUser",
+      "headers": "[]",
+      "paths": [
+        "/sys/organization-affiliations/user/{userId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationAffiliationController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "write",
+      "headers": "[]",
+      "paths": [
+        "/sys/organization-affiliations/user/{userId}/unit/{unitId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "create",
+      "headers": "[]",
+      "paths": [
+        "/sys/organization-commands"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/organization-commands/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/organization-commands/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.org.OrganizationController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "update",
+      "headers": "[]",
+      "paths": [
+        "/sys/organization-commands/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.accesscontrol.adapter.web.permission.PermissionManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/permissions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.accesscontrol.adapter.web.permission.PermissionLookupController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getPermissionOptions",
+      "headers": "[]",
+      "paths": [
+        "/sys/permissions/options"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.accesscontrol.adapter.web.permission.PermissionManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/sys/permissions/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.accesscontrol.adapter.web.permission.PermissionManagementController",
+      "consumes": "[]",
+      "methods": [
+        "PATCH"
+      ],
+      "params": "[]",
+      "handlerMethod": "updateEnabled",
+      "headers": "[]",
+      "paths": [
+        "/sys/permissions/{id}/enabled"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.accesscontrol.adapter.web.permission.PermissionManagementController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "roles",
+      "headers": "[]",
+      "paths": [
+        "/sys/permissions/{id}/roles"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.accesscontrol.adapter.web.permission.WorkflowAccessSnapshotController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "permission",
+      "headers": "[]",
+      "paths": [
+        "/sys/permissions/{id}/workflow-snapshot"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.audit.PlatformTokenDebugController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "decode",
+      "headers": "[]",
+      "paths": [
+        "/sys/platform/token-debug/decode"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteCardinality",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/cardinality"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listCardinality",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/cardinality"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertCardinality",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/cardinality"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteHierarchy",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/hierarchy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listHierarchy",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/hierarchy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertHierarchy",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/hierarchy"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteMutex",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/mutex"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listMutex",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/mutex"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertMutex",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/mutex"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "deletePrerequisite",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/prerequisite"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listPrerequisite",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/prerequisite"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upsertPrerequisite",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/prerequisite"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleConstraintRuleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "listViolations",
+      "headers": "[]",
+      "paths": [
+        "/sys/role-constraints/violations"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "create",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getAllRoles",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/all"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "update",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "editDetail",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleMemberController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "candidates",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/member-candidates"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleMemberController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "members",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/members"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleMemberController",
+      "consumes": "[]",
+      "methods": [
+        "PATCH"
+      ],
+      "params": "[]",
+      "handlerMethod": "change",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/members"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleNavigationGrantController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/navigation-grants"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleNavigationGrantController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "change",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/navigation-grants"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getRolePermissions",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/permissions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.RoleController",
+      "consumes": "[]",
+      "methods": [
+        "PATCH"
+      ],
+      "params": "[]",
+      "handlerMethod": "changeRolePermissions",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/permissions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.accesscontrol.adapter.web.permission.WorkflowAccessSnapshotController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "role",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{id}/workflow-snapshot"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.GrantConditionController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "writeBatch",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{roleId}/permission-grants"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.GrantConditionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{roleId}/permission-grants/{permissionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.GrantConditionController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "write",
+      "headers": "[]",
+      "paths": [
+        "/sys/roles/{roleId}/permission-grants/{permissionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantList",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/audits"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingAuditController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantRead",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/audits/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantList",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysCreate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysList",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysCreate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysDelete",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions/{versionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysRead",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions/{versionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysUpdate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions/{versionId}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysArchive",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions/{versionId}/archive"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainVersionCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysPublish",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions/{versionId}/publish"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainViewportController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenant",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{chainId}/versions/{versionId}/viewport"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysDelete",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantRead",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingChainCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysUpdate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/chains/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingExecutorController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenant",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/executors"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantList",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/task-types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysCreate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/task-types"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysDelete",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/task-types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantRead",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/task-types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskTypeCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysUpdate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/task-types/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantList",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskCommandController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysCreate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/tasks"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskCommandController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysDelete",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/tasks/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "tenantRead",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/tasks/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingTaskCommandController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "sysUpdate",
+      "headers": "[]",
+      "paths": [
+        "/sys/scheduling/tasks/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "removeMany",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/batch/remove"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "resumeMany",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/batch/resume"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "suspendMany",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/batch/suspend"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "invite",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/invitations"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "acceptInvitation",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/invitations/accept"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "join",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/join"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "remove",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/{id}/remove"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "resume",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/{id}/resume"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantMembershipController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "suspend",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenant-memberships/{id}/suspend"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "create",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantLifecycleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "deleteBatch",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/batch-delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "precheck",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/precheck"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantLifecycleController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "get",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantProfileController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "update",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantLifecycleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "decommission",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}/decommission"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantProfileController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "readForEdit",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantLifecycleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "freeze",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}/freeze"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantAuthorizationSummaryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}/permission-summary"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "diffPlatformTemplate",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}/platform-template/diff"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.tenantmanagement.adapter.web.TenantLifecycleController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "unfreeze",
+      "headers": "[]",
+      "paths": [
+        "/sys/tenants/{id}/unfreeze"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "create",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/batch/delete"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "detail",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "update",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "dependencies",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}/api-dependencies"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "dependencies",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}/api-dependencies"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "editDetail",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "requirements",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}/requirements"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.resource.UiActionController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "requirements",
+      "headers": "[]",
+      "paths": [
+        "/sys/ui-actions/{id}/requirements"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "provision",
+      "headers": "[]",
+      "paths": [
+        "/sys/user-provisions"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.TenantUserQueryController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "list",
+      "headers": "[]",
+      "paths": [
+        "/sys/users"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.UserController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getCurrentUser",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.UserController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "switchActiveScope",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/active-scope"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.UserController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "reauthenticateActiveScope",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/active-scope/reauthenticate"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeAvatarController",
+      "consumes": "[]",
+      "methods": [
+        "DELETE"
+      ],
+      "params": "[]",
+      "handlerMethod": "delete",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/avatar"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeAvatarController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "readOwn",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/avatar"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeAvatarController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "upload",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/avatar"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeAvatarController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "prepareDelete",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/avatar/delete-prepare"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeAvatarController",
+      "consumes": "[]",
+      "methods": [
+        "POST"
+      ],
+      "params": "[]",
+      "handlerMethod": "prepareUpload",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/avatar/prepare"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.UserController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getCurrentUserLoginHistory",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/current/login-history"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.UserController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "getUser",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{id}"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeAvatarController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "read",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{id}/avatar"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.UserRoleAssignmentController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "assignments",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{id}/role-assignments"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.UserRoleAssignmentController",
+      "consumes": "[]",
+      "methods": [
+        "PATCH"
+      ],
+      "params": "[]",
+      "handlerMethod": "change",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{id}/role-assignments"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.role.UserRoleAssignmentController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "candidates",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{id}/role-candidates"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "profile",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{userId}/profile"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "PUT"
+      ],
+      "params": "[]",
+      "handlerMethod": "profile",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{userId}/profile"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    },
+    {
+      "handlerClass": "com.tiny.platform.application.controller.user.NativeIdentityController",
+      "consumes": "[]",
+      "methods": [
+        "GET"
+      ],
+      "params": "[]",
+      "handlerMethod": "profileForEdit",
+      "headers": "[]",
+      "paths": [
+        "/sys/users/{userId}/profile/edit"
+      ],
+      "produces": "[]",
+      "mappingBean": "requestMappingHandlerMapping"
+    }
+  ],
+  "filters": [
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.session.DisableEncodeUrlFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.context.SecurityContextHolderFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.config.annotation.web.configurers.oauth2.server.authorization.AuthorizationServerContextFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.header.HeaderWriterFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.web.filter.CorsFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.csrf.CsrfFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.oidc.web.OidcLogoutEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.authentication.logout.LogoutFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.OAuth2AuthorizationServerMetadataEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.OAuth2AuthorizationEndpointFilter$OAuth2AuthorizationCodeRequestPreValidationFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.oidc.web.OidcProviderConfigurationEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.NimbusJwkSetEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.resource.web.OAuth2ProtectedResourceMetadataFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.OAuth2ClientAuthenticationFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.savedrequest.RequestCacheAwareFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter",
+    "authorizationServerSecurityFilterChain:com.tiny.platform.core.oauth.tenant.TenantContextFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.authentication.AnonymousAuthenticationFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.access.ExceptionTranslationFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.web.access.intercept.AuthorizationFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.OAuth2AuthorizationEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.OAuth2TokenEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.OAuth2TokenIntrospectionEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.web.OAuth2TokenRevocationEndpointFilter",
+    "authorizationServerSecurityFilterChain:org.springframework.security.oauth2.server.authorization.oidc.web.OidcUserInfoEndpointFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.session.DisableEncodeUrlFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.context.SecurityContextHolderFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.header.HeaderWriterFilter",
+    "defaultSecurityFilterChain:org.springframework.web.filter.CorsFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.csrf.CsrfFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.authentication.logout.LogoutFilter",
+    "defaultSecurityFilterChain:org.springframework.security.oauth2.server.resource.web.OAuth2ProtectedResourceMetadataFilter",
+    "defaultSecurityFilterChain:com.tiny.platform.core.oauth.security.NativeLoginScopeFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter",
+    "defaultSecurityFilterChain:org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter",
+    "defaultSecurityFilterChain:com.tiny.platform.core.oauth.tenant.TenantContextFilter",
+    "defaultSecurityFilterChain:com.tiny.platform.core.oauth.security.TrustedRiskRequestFilter",
+    "defaultSecurityFilterChain:com.tiny.platform.core.oauth.session.UserSessionActivityFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.savedrequest.RequestCacheAwareFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.authentication.AnonymousAuthenticationFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.access.ExceptionTranslationFilter",
+    "defaultSecurityFilterChain:org.springframework.security.web.access.intercept.AuthorizationFilter"
+  ],
+  "profiles": [
+    "dev"
+  ],
+  "collectedAt": "2026-12-02T03:35:08.875209Z",
+  "evidence": "IDEA DEBUG session 309, existing dev application; metadata only; probe breakpoint removed and execution resumed."
+}

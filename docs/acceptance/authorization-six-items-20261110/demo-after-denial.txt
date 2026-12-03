@@ -1,0 +1,3 @@
+demo_rows	0
+prepared_rows	27
+command_receipts	20

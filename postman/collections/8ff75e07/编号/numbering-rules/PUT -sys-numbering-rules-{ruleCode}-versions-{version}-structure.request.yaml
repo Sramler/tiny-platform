@@ -1,0 +1,75 @@
+$kind: http-request
+id: c386f1d9-fffe-50cf-beee-d6596b963c1e
+name: PUT /sys/numbering/rules/{ruleCode}/versions/{version}/structured
+description: |-
+  PUT /sys/numbering/rules/{ruleCode}/versions/{version}/structured
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  查询参数 `expectedVersionLock`（long · 必填）。
+
+  JSON 请求体必填。
+
+  路径参数
+  - `ruleCode`（必填 · Java 类型 String）
+  - `version`（必填 · Java 类型 int）
+
+  提交完整草稿，expectedVersionLock 取目标版本最新的 versionLock，不能使用示例锁值替代。 需要有相关权限的租户会话和同一会话的 CSRF token。示例业务值需替换。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingRuleController.java:92`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/structured?expectedVersionLock={{expectedVersionLock}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  - key: expectedVersionLock
+    value: "{{expectedVersionLock}}"
+    description: long · 必填
+pathVariables:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    description: 必填 · Java 类型 String
+  - key: version
+    value: "{{version}}"
+    description: 必填 · Java 类型 int
+body:
+  type: json
+  content: |-
+    {
+      "ruleCode": "SO",
+      "encodingMode": "AUTO",
+      "duplicatePolicy": "REJECT",
+      "gapPolicy": "ALLOW_WITH_AUDIT",
+      "synchronizationPolicy": "SNAPSHOT_ON_GENERATE",
+      "identifier": true,
+      "resetCycle": "DAY",
+      "timezone": "UTC",
+      "initialValue": 1,
+      "step": 1,
+      "elements": [
+        {
+          "elementId": "sequence",
+          "order": 0,
+          "type": "SEQUENCE",
+          "length": 6,
+          "paddingDirection": "LEFT",
+          "paddingChar": "0",
+          "overflowPolicy": "REJECT",
+          "includedInSequencePartition": false
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.ruleCode).to.be.a('string').and.not.empty; pm.expect(body.version).to.be.a('number').and.above(0); pm.expect(body.lockVersion).to.be.a('number'); pm.expect(body.elements).to.be.an('array').and.not.empty; pm.expect(body.compiledPattern).to.be.a('string').and.not.empty; });
+    language: text/javascript
+examples: ./.resources/PUT -sys-numbering-rules-{ruleCode}-versions-{version}-structure.resources/examples
+order: 14000

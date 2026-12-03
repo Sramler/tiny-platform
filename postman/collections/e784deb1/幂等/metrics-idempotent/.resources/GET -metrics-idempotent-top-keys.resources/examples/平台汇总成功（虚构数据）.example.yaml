@@ -1,0 +1,40 @@
+$kind: http-example
+id: 0d56bdf6-7c17-5d33-98d6-b6e3fd7d3865
+request:
+  url: "{{baseUrl}}/metrics/idempotent/top-keys?limit=5"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: limit
+      value: "5"
+      description: int · 可选，默认 10
+    - key: activeTenantId
+      value: "{{activeTenantId}}"
+      disabled: true
+      description: Long · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "OK",
+        "activeTenantId": null,
+        "windowMinutes": 60,
+        "windowStartEpochMillis": 1741431600000,
+        "windowEndEpochMillis": 1741435200000,
+        "limit": 5,
+        "topKeys": [
+          {
+            "key": "POST /sys/users",
+            "count": 1
+          }
+        ]
+      }
+order: 1000

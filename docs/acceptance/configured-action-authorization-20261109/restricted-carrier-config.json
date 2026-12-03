@@ -1,0 +1,10 @@
+{
+  "parentMenuId": 9421,
+  "pagePath": "/system/resource/ui-actions",
+  "editEntryKey": "UI_ACTION:9654",
+  "supportGrants": [
+    {"action": "access:ui-action:list", "resourceIds": ["$A_ID", "$B_ID"]},
+    {"action": "access:menu:read", "resourceIds": ["312", "318", "9421"]},
+    {"action": "access:api-endpoint:list", "resourceIds": ["21235"]}
+  ]
+}

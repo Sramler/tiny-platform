@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 241-close-numbering-business-flow-api-carriers
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              INSERT INTO permission (permission_code, permission_name, module_code, action_code,
+                permission_type, description, enabled, built_in_flag, tenant_id, created_at, updated_at)
+              SELECT spec.code, spec.title, 'numbering', spec.action, 'OTHER', spec.title,
+                     1, 1, scope.id, NOW(), NOW()
+              FROM (SELECT NULL id UNION ALL SELECT id FROM tenant) scope
+              JOIN (SELECT 'numbering:flow:read' code, '查看编号业务关系' title, 'flow:read' action
+                    UNION ALL SELECT 'numbering:flow:write', '维护编号业务关系', 'flow:write') spec
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> scope.id
+                AND p.permission_code=spec.code);
+
+              INSERT IGNORE INTO role_permission (tenant_id, role_id, permission_id, created_by, created_at)
+              SELECT r.tenant_id, r.id, p.id, NULL, NOW() FROM role r JOIN permission p
+                ON p.tenant_id <=> r.tenant_id AND p.permission_code IN ('numbering:flow:read','numbering:flow:write')
+              WHERE r.code='ROLE_TENANT_ADMIN' AND r.enabled=1;
+
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT p.tenant_id, CASE WHEN p.tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                spec.name, spec.title, spec.uri, spec.method, p.permission_code, p.id, 1, NOW(), NOW()
+              FROM permission p JOIN (
+                SELECT 'numbering-flow-external-create' name, '登记外部编号' title,
+                  '/sys/numbering/business-flow/external-numbers' uri, 'POST' method, 'numbering:flow:write' code
+                UNION ALL SELECT 'numbering-flow-relation-create','建立编号业务关系',
+                  '/sys/numbering/business-flow/relations','POST','numbering:flow:write'
+                UNION ALL SELECT 'numbering-flow-external-list','查询外部编号',
+                  '/sys/numbering/business-flow/{aggregateType}/{aggregateId}/external-numbers','GET','numbering:flow:read'
+                UNION ALL SELECT 'numbering-flow-relation-list','查询编号业务关系',
+                  '/sys/numbering/business-flow/{aggregateType}/{aggregateId}/relations','GET','numbering:flow:read'
+              ) spec ON spec.code=p.permission_code
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                AND e.method=spec.method AND e.uri=spec.uri);
+
+              INSERT IGNORE INTO api_endpoint_permission_requirement
+                (tenant_id, api_endpoint_id, requirement_group, sort_order, permission_id,
+                 negated, created_at, created_by, updated_at, updated_by)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NULL,NOW(),NULL
+              FROM api_endpoint e WHERE e.uri LIKE '/sys/numbering/business-flow/%'
+                AND e.required_permission_id IS NOT NULL;

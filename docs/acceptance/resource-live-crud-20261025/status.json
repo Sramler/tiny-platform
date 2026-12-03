@@ -1,0 +1,46 @@
+{
+  "status": "partially_verified_blocked",
+  "createdTestResources": [
+    {
+      "id": "4544",
+      "kind": "directory"
+    },
+    {
+      "id": "4545",
+      "kind": "page"
+    },
+    {
+      "id": "9860",
+      "kind": "tab"
+    },
+    {
+      "id": "9861",
+      "kind": "button"
+    }
+  ],
+  "cleanup": "All four DELETE returned 204; database prefix and exact-ID counts zero",
+  "protectedTablesIdentical": 16,
+  "policyEpoch": 13,
+  "proposalCount": 4,
+  "permissionChanges": 0,
+  "accountBusinessChanges": 0,
+  "passed": [
+    "directory/page/tab/button actual creation 200",
+    "directory/page readback using tree/all 200",
+    "tab/button actual edit 204",
+    "tab authorized list readback contained edited title",
+    "all four duplicate names rejected 409",
+    "API duplicate URI template rejected 409",
+    "undeployed API rejected 403",
+    "formal DELETE cleanup 204"
+  ],
+  "notCompleted": [
+    "directory/page edit: 403 Current menu source required; access:menu:update absent from active direct source list",
+    "tab/button detail GET:403 Current carrier source required; access:ui-action:view not present in active direct sources",
+    "dedicated API creation/edit: all deployed PLATFORM method+normalizedURI pairs already have a carrier; creating unknown routes rejected",
+    "actual UI conflict draft preservation: no usable write form reached; component test from prior round is not claimed as live UI evidence",
+    "post-conflict edited tab retry encountered transaction timeout 500; no successful full conflict/recovery scenario claimed"
+  ],
+  "testCorrection": "An initial self-key test was actually a valid rename (204), not a duplicate case; exact test tab name restored with204 before cleanup. This is not counted as409 acceptance.",
+  "credentialCleanup": "Dedicated CLI session logged out and ephemeral credential files removed separately."
+}

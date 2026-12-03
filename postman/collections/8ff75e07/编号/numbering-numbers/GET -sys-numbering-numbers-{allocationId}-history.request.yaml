@@ -1,0 +1,32 @@
+$kind: http-request
+id: f95681d9-7506-5c0b-9153-1de7615e6de3
+name: GET /sys/numbering/numbers/{allocationId}/history
+description: |-
+  GET /sys/numbering/numbers/{allocationId}/history
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `allocationId`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  allocationId 必须是正整数。请从编号台账选择当前作用域有权读取的分配。 使用具备相应编号读取权限的会话。保存的示例展示成功且没有匹配记录的情况。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingOperationController.java:36`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/numbers/:allocationId/history"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: allocationId
+    value: "{{allocationId}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号查询返回 JSON 数组', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-numbers-{allocationId}-history.resources/examples
+order: 5000

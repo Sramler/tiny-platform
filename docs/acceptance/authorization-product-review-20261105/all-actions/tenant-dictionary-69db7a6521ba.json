@@ -1,0 +1,101 @@
+{
+  "run": "69db7a6521ba",
+  "actor": "1",
+  "tenant": "1",
+  "code": "INTEGRATION_TENANT_DICT_69DB7A6521BA",
+  "typeId": "108",
+  "itemId": "99",
+  "events": [
+    {
+      "path": "/dict/types?dictCode=INTEGRATION_TENANT_DICT_69DB7A6521BA&page=0&size=5",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/types",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/dict/types/108",
+      "method": "PUT",
+      "status": 204
+    },
+    {
+      "path": "/dict/types/108",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/items",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/dict/items/99",
+      "method": "PUT",
+      "status": 204
+    },
+    {
+      "path": "/dict/items/99",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/items?dictTypeId=108&page=0&size=5",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/types/current",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/items/code/INTEGRATION_TENANT_DICT_69DB7A6521BA",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/items/99",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/items/99",
+      "method": "DELETE",
+      "status": 204
+    },
+    {
+      "path": "/dict/items/99",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/dict/types/108",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/dict/types/108",
+      "method": "DELETE",
+      "status": 204
+    },
+    {
+      "path": "/dict/types/108",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/dict/types?dictCode=INTEGRATION_TENANT_DICT_69DB7A6521BA&page=0&size=5",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "cleanupErrors": [],
+  "unresolved": [],
+  "outcome": "custom_crud_passed",
+  "overlay": "NOT_ATTEMPTED_NO_EXISTING_OVERLAY_ACTIONS",
+  "itemIdDeleted": true,
+  "typeIdDeleted": true
+}

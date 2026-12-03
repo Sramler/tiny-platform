@@ -1,0 +1,31 @@
+$kind: http-example
+id: ea86e9ac-f749-5729-888c-3b1898e3235e
+request:
+  url: "{{baseUrl}}/console/rules/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "scope": "postman.demo",
+        "scene": "demo",
+        "bizCode": "export",
+        "enabled": false,
+        "ttlSeconds": 60
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

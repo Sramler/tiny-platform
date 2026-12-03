@@ -607,9 +607,9 @@
 - 不省略 `camunda-only-bom`、二级 BOM 与 `spin-dataformat-all` 的安装
 - 不在 `CARD-C7-05B` 主路径上顺手改掉现有 Maven cache 语义，除非在实现报告中单列说明风险
 
-Cursor 执行卡：
+历史实施任务卡：
 
-- `docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_CURSOR_TASK_CARD.md`
+- `docs/history/implementation/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_TASK_CARD.md`
 
 当前进展（2026-04-16）：
 

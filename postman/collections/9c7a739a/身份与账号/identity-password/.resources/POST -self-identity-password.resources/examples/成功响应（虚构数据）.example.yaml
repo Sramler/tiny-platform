@@ -1,0 +1,37 @@
+$kind: http-example
+id: a8deb769-0413-5a8f-b9a4-f5e2215f66a3
+request:
+  url: "{{baseUrl}}/self/identity/password"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000044",
+        "expectedCredentialId": "91",
+        "expectedGeneration": "2",
+        "oldPassword": "{{oldPassword}}",
+        "newPassword": "{{newPassword}}",
+        "confirmAccountChange": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "requiresRelogin": true,
+        "affectedRealm": "GLOBAL"
+      }
+order: 1000

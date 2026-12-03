@@ -1,0 +1,7 @@
+{
+  "status": 409,
+  "result": {
+    "code": "OPERATION_VERIFICATION_CHANGED",
+    "message": "Verification configuration changed; reload while retaining your draft"
+  }
+}

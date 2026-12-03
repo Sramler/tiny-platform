@@ -1,0 +1,26 @@
+### Result
+{
+  "observedAt": "2026-10-31T02:36:04.437Z",
+  "expiredRead": 204,
+  "restoredStatus": 200,
+  "saved": {
+    "action": "platform:user:avatar:read",
+    "revision": "2",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0
+  },
+  "readback": {
+    "action": "platform:user:avatar:read",
+    "revision": "2",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": []
+  },
+  "afterRestoreRead": 204
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const action="platform:user:avatar:read",url="/sys/api-endpoints/21918/operation-verification";const before=await fetch("/sys/users/current/avatar");const current=await (await fetch(url+"?action="+encodeURIComponent(action))).json();if(current.revision!=="1"||!current.required||current.maxAgeSeconds!==60)throw Error("Configuration drift: stop restoration");const csrf=await (await fetch("/csrf")).json();const restored=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json",[csrf.headerName]:csrf.token},body:JSON.stringify({action,revision:current.revision,required:false,methods:[],maxAgeSeconds:0})});const saved=await restored.json();const readback=await (await fetch(url+"?action="+encodeURIComponent(action))).json();const after=await fetch("/sys/users/current/avatar");return {observedAt:new Date().toISOString(),expiredRead:before.status,restoredStatus:restored.status,saved,readback,afterRestoreRead:after.status};}');
+```

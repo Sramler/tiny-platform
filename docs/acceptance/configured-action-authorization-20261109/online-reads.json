@@ -1,0 +1,153 @@
+[
+  {
+    "path": "/sys/menus/184/edit",
+    "status": 403,
+    "error": {
+      "detail": "拒绝访问: Current owner menu required",
+      "instance": "/sys/menus/184/edit",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/sys/menus/184/edit",
+      "traceId": "6c2fe0e3b7454712a8dd681dbc3ca444",
+      "requestId": "4912b04215a14e5898647ceb8664c51a"
+    }
+  },
+  {
+    "path": "/sys/ui-actions/9659/edit",
+    "status": 200,
+    "keys": [
+      "id",
+      "kind",
+      "name",
+      "title",
+      "actionKey",
+      "pagePath",
+      "presentationKind",
+      "parentMenuId",
+      "sort",
+      "enabled"
+    ],
+    "id": "9659"
+  },
+  {
+    "path": "/sys/api-endpoints/21301/edit",
+    "status": 200,
+    "keys": [
+      "id",
+      "kind",
+      "name",
+      "title",
+      "uri",
+      "method",
+      "enabled",
+      "httpResource"
+    ],
+    "id": "21301"
+  },
+  {
+    "path": "/platform/identities/1481/edit",
+    "status": 403,
+    "error": {
+      "detail": "当前操作未获得授权",
+      "instance": "/platform/identities/1481/edit",
+      "status": 403,
+      "title": "权限不足",
+      "reason": "NO_COMPLETE_AUTHORIZATION"
+    }
+  },
+  {
+    "path": "/sys/tenants/1/edit",
+    "status": 200,
+    "keys": [
+      "code",
+      "enabled",
+      "id",
+      "lifecycleStatus",
+      "name",
+      "profileRevision"
+    ],
+    "id": "1"
+  },
+  {
+    "path": "/sys/ui-actions/9659/api-dependencies",
+    "status": 200,
+    "revision": "4",
+    "links": [
+      {
+        "apiEndpointId": "21301",
+        "purpose": "EXECUTE",
+        "authorizationRelation": "CURRENT_ACTION",
+        "businessAction": "access:api-endpoint:edit",
+        "dependencyUsage": "REQUIRED",
+        "managed": false,
+        "validationStatus": "VALID",
+        "actualAction": "access:api-endpoint:edit"
+      },
+      {
+        "apiEndpointId": "22260",
+        "purpose": "AUXILIARY_READ",
+        "authorizationRelation": "CURRENT_ACTION",
+        "businessAction": "access:api-endpoint:edit",
+        "dependencyUsage": "REQUIRED",
+        "managed": false,
+        "validationStatus": "VALID",
+        "actualAction": "access:api-endpoint:edit",
+        "executionPoint": "api-endpoint.edit-read"
+      }
+    ]
+  },
+  {
+    "path": "/sys/ui-actions/9752/api-dependencies",
+    "status": 200,
+    "revision": "4",
+    "links": [
+      {
+        "apiEndpointId": "20592",
+        "purpose": "AUXILIARY_READ",
+        "authorizationRelation": "INDEPENDENT_ACTION",
+        "businessAction": "platform:scheduling:log:read",
+        "dependencyUsage": "REQUIRED",
+        "managed": false,
+        "validationStatus": "VALID",
+        "actualAction": "platform:scheduling:log:read"
+      },
+      {
+        "apiEndpointId": "20598",
+        "purpose": "EXECUTE",
+        "authorizationRelation": "CURRENT_ACTION",
+        "businessAction": "platform:scheduling:execution:resume",
+        "dependencyUsage": "REQUIRED",
+        "managed": false,
+        "validationStatus": "VALID",
+        "actualAction": "platform:scheduling:execution:resume",
+        "executionPoint": "platform.scheduling.execution.resume"
+      }
+    ]
+  },
+  {
+    "path": "/sys/menus/9422/edit",
+    "status": 200,
+    "id": "9422",
+    "keys": [
+      "id",
+      "resourceLevel",
+      "name",
+      "title",
+      "url",
+      "showIcon",
+      "sort",
+      "component",
+      "redirect",
+      "hidden",
+      "keepAlive",
+      "type",
+      "parentId",
+      "enabled",
+      "leaf",
+      "children",
+      "projectionKind",
+      "presentation"
+    ]
+  }
+]

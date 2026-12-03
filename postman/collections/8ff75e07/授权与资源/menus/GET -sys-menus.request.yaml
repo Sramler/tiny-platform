@@ -1,0 +1,54 @@
+$kind: http-request
+id: 423e4872-ac4d-5ae5-9187-6587b0b64bf1
+name: GET /sys/menus
+description: |-
+  GET /sys/menus
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query：前端可传 name、title、parentId、enabled，未选择父菜单时省略 parentId。后端另支持 url、limit（1–200）、offset（0–10000）。返回菜单数组。
+
+  使用当前同源会话，示例标识为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:25`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus"
+method: GET
+queryParams:
+  - key: name
+    value: example
+    disabled: true
+    description: 可选，菜单筛选或分页
+  - key: title
+    value: 演示
+    disabled: true
+    description: 可选，菜单筛选或分页
+  - key: parentId
+    value: "31"
+    disabled: true
+    description: 可选，菜单筛选或分页
+  - key: enabled
+    value: "true"
+    disabled: true
+    description: 可选，菜单筛选或分页
+  - key: url
+    value: /system/user
+    disabled: true
+    description: 可选，菜单筛选或分页
+  - key: limit
+    value: "20"
+    disabled: true
+    description: 可选，菜单筛选或分页
+  - key: offset
+    value: "0"
+    disabled: true
+    description: 可选，菜单筛选或分页
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("导航响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus.resources/examples
+order: 1000

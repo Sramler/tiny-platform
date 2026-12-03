@@ -19,6 +19,8 @@
 
 ## 必须（Must）
 
+- ✅ PBAC 动作身份必须稳定，展示改名不得改变授权身份；语义拆分必须迁移。命名规范在本规则维护，稳定身份与迁移安全契约引用 `docs/TINY_PLATFORM_PBAC_TARGET_DESIGN.md`，不得自行把数据库递增 ID 当跨环境动作标识。
+
 - ✅ 新增权限标识默认使用三段式：`<domain>:<resource>:<action>`。
 - ✅ 只有子资源语义独立且确有授权价值时，才使用四段式：`<domain>:<resource>:<subresource>:<action>`。
 - ✅ `domain` 必须对应稳定业务域或模块边界，如 `system`、`iam`、`workflow`、`scheduling`、`tenant`、`dict`、`file`、`plugin`。
@@ -29,7 +31,7 @@
 - ✅ 新增关系类权限时，默认使用三段式动作表达，如 `system:user:assign-role`、`system:role:assign-permission`；仅当子资源需要独立授权体系时才升级到四段式。
 - ✅ 每个新增权限码都必须在后端鉴权、前端声明、初始化数据/字典、相关文档中保持一致。
 - ✅ 运行时代码、JWT authority、菜单资源、前端 `v-permission` 和对外文档只允许使用规范码。
-- ✅ 运行态功能权限真相源已统一为 `role_permission -> permission`；`resource.permission` 仅保留兼容字段、运营可读字段和历史回填输入，新增逻辑不得再把它当唯一真相源。
+- ✅ 运行态功能权限真相源已统一为 `role_permission -> permission`；`resource.permission` 仅为历史迁移术语（原表已删除），新增逻辑不得再把它当唯一真相源。
 
 ## 应该（Should）
 

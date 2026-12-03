@@ -1,0 +1,39 @@
+### Result
+117. [GET] http://localhost:5173/sys/users/current => [401] Unauthorized
+120. [GET] http://localhost:5173/csrf => [200] OK
+121. [GET] http://localhost:5173/csrf => [200] OK
+239. [GET] http://localhost:5173/sys/users/current => [200] OK
+240. [GET] http://localhost:5173/self/security/status => [200] OK
+244. [GET] http://localhost:5173/self/identity/totp => [200] OK
+245. [GET] http://localhost:5173/self/security/status => [200] OK
+246. [GET] http://localhost:5173/sys/users/current => [200] OK
+247. [GET] http://localhost:5173/self/security/status => [200] OK
+248. [GET] http://localhost:5173/sys/users/current => [200] OK
+249. [GET] http://localhost:5173/self/security/status => [200] OK
+250. [GET] http://localhost:5173/sys/menus/tree => [200] OK
+275. [GET] http://localhost:5173/metrics/idempotent => [200] OK
+276. [GET] http://localhost:5173/metrics/idempotent/top-keys?limit=5 => [200] OK
+277. [GET] http://localhost:5173/sys/users/current => [200] OK
+309. [GET] http://localhost:5173/sys/users/current/avatar => [204] No Content
+310. [GET] http://localhost:5173/sys/users/current => [200] OK
+311. [GET] http://localhost:5173/sys/users/current => [200] OK
+820. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fprocess => [200] OK
+821. [GET] http://localhost:5173/sys/users/current => [200] OK
+823. [GET] http://localhost:5173/sys/users/current => [200] OK
+824. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fprocess => [200] OK
+825. [GET] http://localhost:5173/sys/menus/tree => [304] Not Modified
+831. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fexport%2FtestData => [200] OK
+832. [GET] http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10 => [200] OK
+833. [GET] http://localhost:5173/sys/users/current => [200] OK
+834. [GET] http://localhost:5173/sys/users/current => [200] OK
+835. [GET] http://localhost:5173/sys/users/current => [200] OK
+836. [GET] http://localhost:5173/sys/users/current => [200] OK
+838. [GET] http://localhost:5173/sys/users/current => [200] OK
+839. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fexport%2FtestData => [200] OK
+840. [GET] http://localhost:5173/sys/menus/tree => [304] Not Modified
+841. [GET] http://localhost:5173/sys/users/current => [200] OK
+842. [GET] http://localhost:5173/sys/users/current => [200] OK
+843. [GET] http://localhost:5173/sys/users/current => [200] OK
+844. [GET] http://localhost:5173/sys/users/current => [200] OK
+
+Note: 808 static requests not shown, run with --static option to see them.

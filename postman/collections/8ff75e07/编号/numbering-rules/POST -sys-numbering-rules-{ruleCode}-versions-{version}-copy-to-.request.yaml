@@ -1,0 +1,41 @@
+$kind: http-request
+id: 6905d221-c508-5051-98d9-024af1492e39
+name: POST /sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft
+description: |-
+  POST /sys/numbering/rules/{ruleCode}/versions/{version}/copy-to-draft
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  路径参数
+  - `ruleCode`（必填 · Java 类型 String）
+  - `version`（必填 · Java 类型 int）
+
+  此请求模板未配置请求体。
+
+  从指定规则版本复制出新草稿。请求体省略，响应 version 是新建草稿版本。 需要有相关权限的租户会话和同一会话的 CSRF token。示例业务值需替换。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingRuleController.java:102`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/copy-to-draft"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    description: 必填 · Java 类型 String
+  - key: version
+    value: "{{version}}"
+    description: 必填 · Java 类型 int
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.ruleCode).to.be.a('string').and.not.empty; pm.expect(body.version).to.be.a('number').and.above(0); pm.expect(body.lockVersion).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/POST -sys-numbering-rules-{ruleCode}-versions-{version}-copy-to-.resources/examples
+order: 7000

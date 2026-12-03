@@ -1,0 +1,15 @@
+database=tiny_web, serverUuid=dc67ad14-9914-11f0-8286-9863279b9310, case=selected-page
+Technical production SQL/Hibernate smoke only; no endpoint/user authorization claim; SELECT only, rollback always
+snapshotCount=34, returned=1
+Current connection lock footprint; no object IDs or business field values:
+{OBJECT_NAME=platform_role_assignment_request, INDEX_NAME=null, LOCK_TYPE=TABLE, LOCK_MODE=IS, lock_count=1}
+{OBJECT_NAME=user, INDEX_NAME=null, LOCK_TYPE=TABLE, LOCK_MODE=IS, lock_count=1}
+{OBJECT_NAME=role, INDEX_NAME=null, LOCK_TYPE=TABLE, LOCK_MODE=IS, lock_count=1}
+{OBJECT_NAME=role, INDEX_NAME=PRIMARY, LOCK_TYPE=RECORD, LOCK_MODE=S,REC_NOT_GAP, lock_count=1}
+{OBJECT_NAME=platform_role_assignment_request, INDEX_NAME=PRIMARY, LOCK_TYPE=RECORD, LOCK_MODE=S,REC_NOT_GAP, lock_count=1}
+{OBJECT_NAME=user, INDEX_NAME=PRIMARY, LOCK_TYPE=RECORD, LOCK_MODE=S,REC_NOT_GAP, lock_count=1}
+EXPLAIN actual production current-read SQL (ID value omitted): SELECT STRAIGHT_JOIN req.id AS id,req.target_user_id AS targetUserId,req.role_id AS roleId,req.requested_by AS requestedBy,req.reviewed_by AS reviewedBy,req.action_type AS actionType,req.status AS status,req.reason AS reason,req.review_comment AS reviewComment,req.apply_error AS applyError,req.requested_at AS requestedAt,req.reviewed_at AS reviewedAt,req.applied_at AS appliedAt,target_user.username AS targetUsername,req.requested_end_time AS requestedEndTime,req.target_assignment_id AS targetAssignmentId,req.target_assignment_revision AS targetAssignmentRevision,pr.tenant_id AS roleTenantId,pr.role_level AS roleLevel,pr.enabled AS roleEnabled,pr.code AS roleCode,pr.name AS roleName,target_user.id AS targetUserRecordId,req.created_at AS createdAt,req.updated_at AS updatedAt FROM platform_role_assignment_request req FORCE INDEX (PRIMARY) JOIN `role` pr FORCE INDEX (PRIMARY) ON pr.id=req.role_id LEFT JOIN `user` target_user FORCE INDEX (PRIMARY) ON target_user.id=req.target_user_id WHERE req.id IN (?) AND CAST(pr.role_level AS BINARY)=CAST('PLATFORM' AS BINARY) AND (((TRUE) AND (pr.tenant_id IS NULL) AND ((TRUE) IS NOT NULL) AND ((TRUE) IS NOT NULL) AND (((((((TRUE) IS TRUE)) AND (((TRUE) IS TRUE)))))))) ORDER BY req.id ASC FOR SHARE
+{id=1, select_type=SIMPLE, table=req, partitions=null, type=const, possible_keys=PRIMARY, key=PRIMARY, key_len=8, ref=const, rows=1, filtered=100.0, Extra=null}
+{id=1, select_type=SIMPLE, table=pr, partitions=null, type=const, possible_keys=PRIMARY, key=PRIMARY, key_len=8, ref=const, rows=1, filtered=100.0, Extra=null}
+{id=1, select_type=SIMPLE, table=target_user, partitions=null, type=const, possible_keys=PRIMARY, key=PRIMARY, key_len=8, ref=const, rows=1, filtered=100.0, Extra=null}
+Selected request conflicts; another existing request locks immediately on a separate connection; both probes rollback

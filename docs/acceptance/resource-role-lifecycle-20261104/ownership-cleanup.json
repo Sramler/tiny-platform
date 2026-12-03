@@ -1,0 +1,34 @@
+{
+  "roleNavigationGrantCount": 0,
+  "deletions": [
+    {
+      "path": "/sys/ui-actions/9863",
+      "status": 204,
+      "body": ""
+    },
+    {
+      "path": "/sys/menus/9429",
+      "status": 204,
+      "body": ""
+    },
+    {
+      "path": "/sys/menus/9430",
+      "status": 204,
+      "body": ""
+    }
+  ],
+  "readback": [
+    {
+      "path": "/sys/ui-actions/9863",
+      "status": 403
+    },
+    {
+      "path": "/sys/menus/9429",
+      "status": 403
+    },
+    {
+      "path": "/sys/menus/9430",
+      "status": 403
+    }
+  ]
+}

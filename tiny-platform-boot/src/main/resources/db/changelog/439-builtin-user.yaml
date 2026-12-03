@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 439-builtin-user
+      author: codex
+      changes:
+        - addColumn:
+            tableName: user
+            columns:
+              - column:
+                  name: builtin
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: |
+              UPDATE `user` u JOIN pbac_initial_role_transition t ON t.subject_id=u.id
+              SET u.builtin=TRUE;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER user_builtin_insert_guard BEFORE INSERT ON `user` FOR EACH ROW
+              BEGIN
+                IF NEW.builtin <> FALSE THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Builtin user requires explicit initialization receipt';
+                END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER user_builtin_update_guard BEFORE UPDATE ON `user` FOR EACH ROW
+              BEGIN
+                IF OLD.builtin=TRUE AND (NEW.builtin<>TRUE OR NEW.id<>OLD.id OR NOT (BINARY OLD.username <=> BINARY NEW.username) OR NOT (BINARY OLD.user_code <=> BINARY NEW.user_code)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Builtin user identity cannot be renamed or unmarked';
+                END IF;
+                IF OLD.builtin=FALSE AND NEW.builtin<>FALSE AND (NEW.builtin<>TRUE OR NOT EXISTS(SELECT 1 FROM pbac_initial_role_transition WHERE subject_id=OLD.id)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Builtin user requires explicit initialization receipt';
+                END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER user_builtin_delete_guard BEFORE DELETE ON `user` FOR EACH ROW
+              BEGIN
+                IF OLD.builtin=TRUE THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Builtin user cannot be deleted';
+                END IF;
+              END;

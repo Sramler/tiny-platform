@@ -1,0 +1,4 @@
+$kind: collection
+id: efe8b614-43af-5f19-b61e-0bc33e56cfa6
+name: auth/logout
+order: 5000

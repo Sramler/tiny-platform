@@ -1,0 +1,46 @@
+$kind: http-request
+id: 4d59a2cc-bb1b-5138-bd0b-d66a044377b6
+name: POST /scheduling/execution-log/{instanceId}/control
+description: |-
+  POST /scheduling/execution-log/{instanceId}/control
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  路径参数
+  - `instanceId`（必填 · Java 类型 String）
+
+  前端调用契约：Path instanceId 取执行日志列表的实例 ID。普通控制 Body 只传 commandId、action、expectedVersion、reason。action 为 PAUSE、RESUME 或 TERMINATE，reason 必填且不超过 512 字符。expectedVersion 来自同一实例最新状态；202 表示命令已受理。 若 pendingResult 允许处置，另有 DISCARD_RESULT 示例。expectedAttempt 和 expectedExecutionEpoch 取 attemptNo、executionEpoch，expectedReconcileRevision 和 expectedResultDigest 取 pendingResult。快照字段以字符串提交，resultDisposition 为 DISCARD_AND_ISOLATE。处置成功返回 200。 使用获准的同源会话。提交须携带会话 CSRF。同一次操作重试复用 UUID。保存示例为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/HandlerControlController.java:20`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/execution-log/:instanceId/control"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: instanceId
+    value: "{{instanceId}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{executionControlCommandId}}",
+      "action": "PAUSE",
+      "expectedVersion": "{{executionControlVersion}}",
+      "reason": "演示暂停"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: 'pm.test("执行控制响应符合契约", () => { pm.response.to.have.status((JSON.parse(pm.request.body.raw).action === "DISCARD_RESULT" ? 200 : 202)); const body = pm.response.json(); pm.expect(body.version).to.be.a("string"); pm.expect(body.allowedActions).to.be.an("array"); pm.expect(body.capabilities).to.be.an("object"); });'
+    language: text/javascript
+examples: ./.resources/POST -scheduling-execution-log-{instanceId}-control.resources/examples
+order: 4000

@@ -1,0 +1,18 @@
+$kind: http-example
+id: 22bee383-b87c-5ca4-a04d-3085f56e8e0b
+request:
+  url: "{{baseUrl}}/dict/overlays/:id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "999999"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,27 @@
+$kind: http-request
+id: e05f3098-2f85-581c-97c5-22b67f483451
+name: GET /sys/users/{userId}/profile
+description: |-
+  使用有权访问目标用户的租户会话。路径参数 userId 必填，从当前租户用户列表取得正整数 ID。无查询参数。
+
+  读取目标用户资料。
+
+  成功返回 200。subjectId 是会话主体，userId 是目标用户。tenantId、scopeType 和 permissionsVersion 描述当前授权上下文。revision 为字符串，profile 含 displayName、email 和 phone。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java:44`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/:userId/profile"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: userId
+    value: "{{userId}}"
+    description: 必填。当前租户内目标用户的正整数十进制 ID，从用户列表取得。
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('租户用户资料响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.scopeType).to.eql('TENANT'); pm.expect(body.userId).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.profile).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-users-{userId}-profile.resources/examples
+order: 1000

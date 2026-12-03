@@ -1,0 +1,25 @@
+$kind: http-example
+id: f01da253-22e7-5efa-80dc-973c2598124a
+request:
+  url: "{{baseUrl}}/dict/items/map/:dictCode"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: dictCode
+      value: DEMO_STATUS
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "0": "禁用",
+        "1": "启用"
+      }
+order: 1000

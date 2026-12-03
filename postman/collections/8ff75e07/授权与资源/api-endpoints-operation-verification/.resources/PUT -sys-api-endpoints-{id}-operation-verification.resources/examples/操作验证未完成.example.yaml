@@ -1,0 +1,37 @@
+$kind: http-example
+id: 0e4fca71-1b50-51c5-92da-30c4e8b07004
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id/operation-verification"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "action": "example:item:update",
+        "revision": "3",
+        "required": true,
+        "methods": [
+          "TOTP"
+        ],
+        "maxAgeSeconds": 120
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "OPERATION_VERIFICATION_CHANGED",
+        "message": "配置已变更，请重新读取"
+      }
+order: 2000

@@ -1,0 +1,45 @@
+$kind: http-request
+id: 2599ae35-e0be-5695-abc8-c59802fbcad7
+name: POST /process/deploy
+description: |-
+  POST /process/deploy
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `bpmnXml`：`String`
+  - `name`：`String`
+
+  调用契约：Body 是 JSON，只提交 name 和 bpmnXml，其中 bpmnXml 为完整 XML 字符串。成功返回 deploymentId。
+
+  使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:55`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/deploy"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "演示流程",
+      "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:example\">\n  <process id=\"example_process\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><endEvent id=\"end\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n  </process>\n</definitions>"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作流响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/POST -process-deploy.resources/examples
+order: 1000

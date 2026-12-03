@@ -1,0 +1,35 @@
+$kind: http-request
+id: 4f9231c6-d30c-59be-bba2-2b0fb0245b4c
+name: POST /{issuerKey}/connect/logout
+description: |-
+  从 OpenID 配置取得 end_session_endpoint，并使用同一发行者的会话 Cookie。带 issuerKey 的路径须填写对应发行者。
+
+  使用 URL 编码表单，无查询参数。id_token_hint 建议提供本次会话由同一发行者签发的 ID Token。post_logout_redirect_uri 可选，须为客户端已登记的退出回调。state 可选，用于与回调核对。使用本地私有变量保存令牌。
+
+  GET 和 POST 均可能结束当前会话，启用 allowWrites 后可发送。退出完成且回调获准时，查看 302 Location 并核对 state。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/:issuerKey/connect/logout"
+method: POST
+pathVariables:
+  - key: issuerKey
+    value: "{{issuerKey}}"
+    description: 必填
+body:
+  type: urlencoded
+  content:
+    id_token_hint: "{{oidcIdToken}}"
+    post_logout_redirect_uri: "{{oidcLogoutRedirectUri}}"
+    state: "{{oidcLogoutState}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/POST -{issuerKey}-connect-logout.resources/examples
+order: 4000

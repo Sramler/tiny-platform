@@ -1,0 +1,94 @@
+[
+  {
+    "path": "/platform/scheduling/tasks/859",
+    "method": "GET",
+    "status": 200,
+    "result": {
+      "record": {
+        "id": "859",
+        "revision": "0",
+        "code": "e2e_sched_auth_review20261105_a_bean_sync",
+        "name": "授权验收 BEAN 同步 / A / review20261105",
+        "executor": "bean:demoBeanSync",
+        "createdBy": "1481",
+        "owner": "authorization-acceptance",
+        "concurrencyPolicy": "SINGLETON",
+        "blockStrategy": "WAIT",
+        "routeStrategy": "FIRST",
+        "scheduleType": "NONE",
+        "scheduleConfig": "",
+        "scheduleTimezone": "Asia/Shanghai",
+        "misfireStrategy": "DO_NOTHING",
+        "timeoutSec": 30,
+        "maxRetry": 0,
+        "createdAt": "2026-11-05T20:05:03",
+        "updatedAt": "2026-11-05T20:05:03",
+        "enabled": false,
+        "autoScheduleEnabled": false
+      },
+      "description": "专用加法任务；业务权限与任务对象范围验收，不访问客户业务数据",
+      "params": "{\"fail\": false, \"left\": 17, \"right\": 25, \"delayMs\": 0}"
+    }
+  },
+  {
+    "path": "/platform/scheduling/tasks/859",
+    "method": "PUT",
+    "status": 200,
+    "result": {
+      "id": "859",
+      "revision": "1"
+    }
+  },
+  {
+    "path": "/scheduling/task/859/trigger",
+    "method": "POST",
+    "status": 403,
+    "result": {
+      "detail": "当前操作未获得授权",
+      "instance": "/scheduling/task/859/trigger",
+      "status": 403,
+      "title": "权限不足",
+      "reason": "REQUIRED_ATTRIBUTE_UNKNOWN"
+    }
+  },
+  {
+    "path": "/platform/scheduling/tasks/859",
+    "method": "GET",
+    "status": 200,
+    "result": {
+      "record": {
+        "id": "859",
+        "revision": "1",
+        "code": "e2e_sched_auth_review20261105_a_bean_sync",
+        "name": "授权验收 BEAN 同步 / A / review20261105",
+        "executor": "bean:demoBeanSync",
+        "createdBy": "1481",
+        "owner": "authorization-acceptance",
+        "concurrencyPolicy": "SINGLETON",
+        "blockStrategy": "WAIT",
+        "routeStrategy": "FIRST",
+        "scheduleType": "NONE",
+        "scheduleConfig": "",
+        "scheduleTimezone": "Asia/Shanghai",
+        "misfireStrategy": "DO_NOTHING",
+        "timeoutSec": 30,
+        "maxRetry": 0,
+        "createdAt": "2026-11-05T20:05:03",
+        "updatedAt": "2026-11-05T20:14:57",
+        "enabled": true,
+        "autoScheduleEnabled": false
+      },
+      "description": "专用加法任务；业务权限与任务对象范围验收，不访问客户业务数据",
+      "params": "{\"fail\": false, \"left\": 17, \"right\": 25, \"delayMs\": 0}"
+    }
+  },
+  {
+    "path": "/platform/scheduling/tasks/859",
+    "method": "PUT",
+    "status": 200,
+    "result": {
+      "id": "859",
+      "revision": "2"
+    }
+  }
+]

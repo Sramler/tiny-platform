@@ -1,5 +1,9 @@
 # Tiny Platform 权限标识符命名规范
 
+> 文档治理状态：专题契约 / 存量接入基线；适用分支：`sb4`；校准日期：2026-09-20。
+> 本文只维护其专题职责；PBAC 决策、元数据、动态失效和一致性契约引用目标设计，不在此另建裁决规则。存量接入不等于 PBAC 已验收。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 > 状态：权限命名主线规范文档  
 > 适用范围：后端鉴权、前端权限点、菜单资源、初始化数据、权限字典  
 > 关联主线：`TINY_PLATFORM_AUTHORIZATION_MODEL.md`、`TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md`、`.agent/src/rules/92-tiny-platform-permission.rules.md`
@@ -100,6 +104,26 @@ user:manage
 - `bind`
 - `unbind`
 
+### 页面操作用语与图标（2026-10-15）
+
+界面采用统一的操作用语和 Ant Design 图标，图标不能代替文字、无障碍名称或 PBAC 检查。
+
+| 操作 | 展示 actionKey | 建议图标 |
+| --- | --- | --- |
+| 新增 | create | PlusOutlined |
+| 查询列表 / 查看详情 | list / view | SearchOutlined / EyeOutlined |
+| 修改 / 保存修改 | edit / save | EditOutlined / SaveOutlined |
+| 提交申请 | submit | SendOutlined |
+| 删除 / 批量删除 | delete / batch-delete | DeleteOutlined |
+| 撤回本人申请 | cancel | RollbackOutlined |
+| 审批通过 | approve | CheckOutlined |
+| 驳回 / 拒绝申请 | reject | CloseOutlined |
+| 导出 / 导入 | export / import | DownloadOutlined / UploadOutlined |
+
+展示 actionKey 与业务权限动作不是同一标识。保存按钮复用实际创建或修改权限，不自动新增 save 权限；撤回与审批拒绝严格区分。批量操作仍逐对象执行最终授权。一个页面包含多个对象时可使用 tenant-list、roles-edit 等短横线限定键。
+
+角色、目录与页面、平台用户分别使用 `access:role:list/view`、`access:menu:list/view`、`platform:user:list/view`。列表、树、选项和参照使用 `list`，对象详情使用 `view`。目录与页面的编辑表单读取仍使用 `access:menu:edit`。租户代管沿用 `platform:tenant:user:list/view`。未实现的导出、导入和批量删除不展示可点击占位按钮。
+
 ### 4.2 领域扩展动作
 
 `workflow`：
@@ -182,6 +206,10 @@ system:user:edit
 system:user:delete
 ```
 
+资源和角色主对象统一使用 `list`、`view`、`create`、`edit`、`delete`。访问要求与授权条件读取单对象配置，使用 `view`。角色权限、角色成员及平台用户角色读取集合，使用 `list`。统一账号详情及租户档案详情使用 `view`，修改租户档案使用 `edit`。
+
+租户用户列表和详情分别使用 `system:user:list` 和 `system:user:view`。594 已迁移原列表权限并清理两条无有效引用的停用定义。账号开通、密码重置、状态流转、授予与撤销分别使用业务动作标识。
+
 ### 5.3 关系权限
 
 默认优先三段式动作：
@@ -221,7 +249,7 @@ profile:entry:view
 | 字典平台管理 | `dict:platform:manage` | 平台级字典维护；Guard 为纯规范码。 |
 | 导出（提交/查看本人任务） | `system:export:view` | 具备本码即可使用导出；查看全部任务/下载他人结果需 `system:export:manage`。 |
 
-角色码 `ROLE_ADMIN` / 历史兼容码 `ADMIN` 仅作为角色数据、seed 与显式 `roleCodes` 语义存在，不再作为平台控制面 Guard 的快捷判断，见 [TINY_PLATFORM_LEGACY_COMPATIBILITY_INVENTORY.md](./TINY_PLATFORM_LEGACY_COMPATIBILITY_INVENTORY.md)。
+角色码 `ROLE_ADMIN` / 历史兼容码 `ADMIN` 仅作为角色数据、seed 与显式 `roles` 语义存在，不再作为平台控制面 Guard 的快捷判断，见 [TINY_PLATFORM_LEGACY_COMPATIBILITY_INVENTORY.md](./TINY_PLATFORM_LEGACY_COMPATIBILITY_INVENTORY.md)。
 
 ## 6. 现状与迁移策略
 
@@ -304,13 +332,13 @@ profile:entry:view
 
 - `role_permission -> permission`
 - 后端 `@PreAuthorize` / AccessGuard 与 `*_permission_requirement` 的消费链
-- JWT / Session 中显式 `permissions` 契约
+- JWT 与当前用户接口的 `authorities` 展示当前作用域的业务动作。认证方式与角色使用独立字段，字段语义及兼容规则见[认证矩阵](./TINY_PLATFORM_SESSION_BEARER_AUTH_MATRIX.md#85-字段与错误码摘要)。
 - 初始化 SQL / Liquibase 中的 `permission` 主数据与 carrier 绑定
 
 当前仍可能被误读为“真相源”、但实际上只剩兼容/运营语义的包括：
 
 - `menu / ui_action / api_endpoint.permission` 字符串
 - `/sys/resources` 与 `Resource` 兼容聚合 DTO
-- 显式 `roleCodes` 与少量角色码兼容承接
+- 显式 `roles` 与少量角色码兼容承接
 
 在已完成统一迁移的前提下，不应在业务模块中自行引入第二套独立 `permission` 目录或平行权限语义；若文档叙述与 `.agent/src/rules/**` 冲突，以规则源为准。

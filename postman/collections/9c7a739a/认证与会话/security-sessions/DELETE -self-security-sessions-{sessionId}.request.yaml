@@ -1,0 +1,32 @@
+$kind: http-request
+id: 4af58bc0-1d3f-5f7c-a2c7-1aade84dad6a
+name: DELETE /self/security/sessions/{sessionId}
+description: |-
+  使用有效的同源会话 Cookie及该会话的 CSRF 请求头。
+
+  从会话列表取 sessionId，选择当前作用域下自己的其他活跃会话。路径参数必填，无请求体。当前会话应走正常退出流程；尝试强制下线当前会话返回 400。目标不存在或不可下线时返回 404。
+
+  示例为平台会话，标识均为虚构。租户会话也会返回活动租户与作用域标识。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/SecurityController.java:127`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/sessions/:sessionId"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: sessionId
+    value: "{{sessionId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('会话接口返回预期结果', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.message).to.eql('会话已强制下线'); });
+    language: text/javascript
+examples: ./.resources/DELETE -self-security-sessions-{sessionId}.resources/examples
+order: 3000

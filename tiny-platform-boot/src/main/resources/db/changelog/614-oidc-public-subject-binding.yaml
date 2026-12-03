@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 614-oidc-subject-cutover
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE oidc_subject_cutover (id INTEGER NOT NULL PRIMARY KEY, existing_user_through BIGINT NOT NULL)
+  - changeSet:
+      id: 614-oidc-public-subjects
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE oidc_subject_binding (
+                issuer_key VARBINARY(2048) NOT NULL, user_id BIGINT NOT NULL, subject_key VARBINARY(255) NOT NULL,
+                source_kind VARCHAR(32) NOT NULL, evidence_ref VARCHAR(255) NOT NULL,
+                PRIMARY KEY (issuer_key, user_id), CONSTRAINT uk_oidc_public_subject UNIQUE (issuer_key, subject_key)
+              )
+  - changeSet:
+      id: 614-oidc-reviewed-new-issuers
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE oidc_subject_new_issuer (issuer_key VARBINARY(2048) NOT NULL PRIMARY KEY, evidence_ref VARCHAR(255) NOT NULL)
+  - changeSet:
+      id: 614-oidc-freeze-issued-subjects
+      author: tiny-platform
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.OidcSubjectBindingMigration

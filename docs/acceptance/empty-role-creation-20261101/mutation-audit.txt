@@ -1,0 +1,6 @@
+id	event_type	actor_user_id	role_id	scope_type	resource_permission	result	implicit_navigation
+1510236	PBAC_MUTATION	1	4188	TENANT	access:role:create	SUCCESS	0
+1510526	PBAC_MUTATION	1481	4189	PLATFORM	access:role:create	SUCCESS	0
+1511478	PBAC_MUTATION	1	4188	TENANT	access:role:delete	SUCCESS	0
+1511687	PBAC_MUTATION	1481	4189	PLATFORM	access:role:delete	SUCCESS	0
+

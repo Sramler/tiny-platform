@@ -1,0 +1,34 @@
+$kind: http-request
+id: 10bc8c44-cafa-572b-a638-ea69db64b043
+name: 4. GET /sys/menus/tree
+description: |-
+  GET /sys/menus/tree
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  请求头 `If-None-Match`（String · 可选）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：前端加载当前会话可见的导航树，无查询参数。可传上次读到的 If-None-Match。未变化时返回 304 和空响应体，前端复用同一会话及作用域下的缓存。
+
+  使用当前同源会话，示例标识为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:29`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/tree"
+method: GET
+headers:
+  - key: If-None-Match
+    value: "{{If-None-Match}}"
+    disabled: true
+    description: String · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("导航响应符合契约", () => { pm.expect(pm.response.code).to.be.oneOf([200,304]); if (pm.response.code === 304) { pm.expect(pm.response.text()).to.eql(""); } else { pm.expect(pm.response.json()).to.be.an("array"); } });
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('当前作用域的菜单树可加载', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+order: 4000

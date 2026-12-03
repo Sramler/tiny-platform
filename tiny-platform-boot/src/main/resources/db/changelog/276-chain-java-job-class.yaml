@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 276-chain-java-job-class
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - tableExists:
+            tableName: QRTZ_JOB_DETAILS
+      changes:
+        - sql:
+            sql: >-
+              UPDATE QRTZ_JOB_DETAILS
+              SET JOB_CLASS_NAME = 'com.tiny.platform.infrastructure.scheduling.job.ChainExecutionJob'
+              WHERE JOB_CLASS_NAME = 'com.tiny.platform.infrastructure.scheduling.job.DagExecutionJob';
+      rollback:
+        - sql:
+            sql: >-
+              UPDATE QRTZ_JOB_DETAILS
+              SET JOB_CLASS_NAME = 'com.tiny.platform.infrastructure.scheduling.job.DagExecutionJob'
+              WHERE JOB_CLASS_NAME = 'com.tiny.platform.infrastructure.scheduling.job.ChainExecutionJob';

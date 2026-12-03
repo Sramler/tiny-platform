@@ -1,0 +1,9 @@
+### Result
+{
+  "status": 200,
+  "exportTestDataNavigation": []
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const r=await fetch("/sys/menus/tree");const body=await r.json();const found=[];function visit(x){if(!x||typeof x!=="object")return;if(String(x.id)==="306"||x.path==="/export/testData")found.push({id:x.id,path:x.path});if(Array.isArray(x))x.forEach(visit);else Object.values(x).forEach(visit);}visit(body);return {status:r.status,exportTestDataNavigation:found};}');
+```

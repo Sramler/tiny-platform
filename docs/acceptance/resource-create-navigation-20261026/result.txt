@@ -1,0 +1,8 @@
+2026-10-26 ROLE_SUPER_ADMIN新增入口展示授权验收
+角色1040；用户确认后通过正式角色展示与业务授权界面保存。
+仅增加PLATFORM UI_ACTION:9646(menu-create)、9653(ui-action-create)、9658(api-endpoint-create)。原父链MENU:318及TAB9420/9421/9422已授权。
+正式保存时间14:48:56，created_by1481；数据库逐项回读三条均存在，本次时段该角色新增记录仅这三条。
+业务权限access:menu:create、access:ui-action:create、access:api-endpoint:create原已存在且启用，无新增业务绑定。未改租户节点、角色成员、账号或认证信息。
+实际Chrome platform_admin：三个新增按钮加载完成后可用，分别打开目录与页面、页签与按钮、API新增表单；未填入数据、未提交创建，空白表单已关闭。页签按钮列表202，API列表280正常读取。
+截图menu-form.png/action-form.png/api-form.png；pending.png为保存前确认范围。
+本轮为授权保存及入口验收，未宣称实际资源创建/删除全链路验收。

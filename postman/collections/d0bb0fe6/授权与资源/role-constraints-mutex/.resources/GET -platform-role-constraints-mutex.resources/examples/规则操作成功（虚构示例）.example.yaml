@@ -1,0 +1,21 @@
+$kind: http-example
+id: b7e688e8-a5d5-5de8-af62-c6e77340dbb0
+request:
+  url: "{{baseUrl}}/platform/role-constraints/mutex"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "leftRoleId": "7",
+          "rightRoleId": "8"
+        }
+      ]
+order: 1000

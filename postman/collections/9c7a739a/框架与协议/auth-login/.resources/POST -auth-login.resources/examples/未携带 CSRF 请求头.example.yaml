@@ -1,0 +1,40 @@
+$kind: http-example
+id: 4b7b8247-b602-510f-acf1-48bf09342d82
+request:
+  url: "{{baseUrl}}/auth/login"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: urlencoded
+    content:
+      - key: username
+        value: "{{username}}"
+        description: 必填，账号名
+      - key: password
+        value: "{{password}}"
+        description: 必填，账号密码，仅保存在私有变量
+      - key: tenantCode
+        value: "{{tenantCode}}"
+        disabled: true
+        description: 租户登录时显式启用；省略表示尝试平台登录，后端仍校验资格。
+      - key: redirect
+        value: /
+        disabled: true
+        description: 可选，站内相对路径
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "timestamp": "2026-12-02T06:32:49Z",
+        "status": 403,
+        "error": "Forbidden",
+        "message": "Forbidden",
+        "path": "/auth/login"
+      }
+order: 4000

@@ -1,0 +1,31 @@
+$kind: http-example
+id: fe9fad28-a802-543c-b223-419e3839756a
+request:
+  url: "{{baseUrl}}/sys/tenants/:id/permission-summary"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "3"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "tenantId": "3",
+        "totalRoles": "2",
+        "enabledRoles": "1",
+        "totalPermissions": "3",
+        "assignedPermissions": "2",
+        "totalCarriers": "4",
+        "boundCarriers": "3",
+        "menuCarriers": "1",
+        "uiActionCarriers": "1",
+        "apiEndpointCarriers": "2"
+      }
+order: 1000

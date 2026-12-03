@@ -1,0 +1,29 @@
+$kind: http-example
+id: 5bf5a720-7722-5a91-bffe-bb7b199d7e33
+request:
+  url: "{{baseUrl}}/sys/ui-actions/:id/requirements"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "revision": "4",
+        "values": [
+          {
+            "requiredPermissionId": "19",
+            "group": 0,
+            "negated": false
+          }
+        ]
+      }
+order: 1000

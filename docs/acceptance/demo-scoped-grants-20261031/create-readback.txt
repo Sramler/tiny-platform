@@ -1,0 +1,70 @@
+### Result
+{
+  "status": 200,
+  "body": {
+    "total": "0",
+    "rows": []
+  },
+  "prepared": {
+    "status": 200,
+    "body": {
+      "previewId": "b2cc5468-afda-45cd-8fd4-6529411a8cb2",
+      "commandId": "ef7883d0-623e-477e-844a-e04246e5101b",
+      "verb": "create",
+      "inputHash": "6dbb6ddaa63b87bf2cf74a17adda66e0247f9cc6c2f67fd2469e2e0fb6a97b5a",
+      "sourceHash": "d5de14fbe37fcc8b47cc09ba52a8c66e0f7cdecbc550d80c1992ae1d16986c68",
+      "releaseEpoch": "15",
+      "expiresAt": "2026-10-31T03:04:24.238367Z"
+    },
+    "request": {
+      "commandId": "ef7883d0-623e-477e-844a-e04246e5101b",
+      "input": {
+        "definition": {
+          "metadata": null,
+          "usageDate": "2026-10-31",
+          "productCode": "RV20261031DEMOAUTH",
+          "productName": "RV 专用授权验收",
+          "planTier": "standard",
+          "region": "",
+          "usageQty": 1,
+          "unit": "次",
+          "unitPrice": 1,
+          "amount": 1,
+          "currency": "CNY",
+          "taxRate": null,
+          "billable": true,
+          "status": "UNBILLED",
+          "description": "",
+          "priority": "MEDIUM",
+          "tags": [],
+          "usageTime": null,
+          "qualityScore": 0,
+          "discountPercentage": 0,
+          "categoryPath": "[]",
+          "departmentId": null,
+          "customerName": "",
+          "themeColor": "#1890ff",
+          "apiKey": "",
+          "searchKeyword": "",
+          "startDate": null,
+          "endDate": null,
+          "selectedFeatures": [],
+          "minValue": null,
+          "maxValue": null,
+          "startTime": null,
+          "endTime": null,
+          "paymentMethod": "ALIPAY",
+          "notes": "",
+          "attachmentInfo": []
+        }
+      },
+      "expectedActorId": "1481",
+      "expectedScopeType": "PLATFORM",
+      "expectedScopeId": null
+    }
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const r=await fetch("/demo/export-usage?page=0&size=10");return {status:r.status,body:await r.json(),prepared:window.__demoPrepareCreate??null};}');
+```

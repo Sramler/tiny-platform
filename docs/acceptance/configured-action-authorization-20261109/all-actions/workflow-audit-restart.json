@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-11-09T16:10:37.510185+08:00",
+  "previousPid": 21702,
+  "pid": 44911,
+  "profile": "dev",
+  "sameActualArguments": true,
+  "classpathSha256": "f778cd637ea27b0bfab26f67f0d2d7c33c8d0680a939c34f316da89b655934c9",
+  "log": "/private/tmp/tiny-workflow-source-audit-dev.log",
+  "purpose": "Load workflow content source rejection audit fix",
+  "startedNotYetVerified": false,
+  "startupVerified": {
+    "time": "2026-11-09T16:11:08.252+08:00",
+    "port": 9000,
+    "liquibase": "Database is up to date, no changesets to execute",
+    "totalChangeSets": 590,
+    "httpProof": "workflow-content-post-fix-live.json"
+  }
+}

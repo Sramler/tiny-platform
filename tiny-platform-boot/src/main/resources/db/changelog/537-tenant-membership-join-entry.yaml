@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 537-tenant-membership-join-entry
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,
+                sort,enabled,presentation_kind,dependency_revision,dependency_declared,requirements_revision,
+                required_permission_id,created_at,updated_at)
+              SELECT u.tenant_id,'TENANT','tenant-membership-join','添加已有账号','tenant-membership-join',
+                u.page_path,u.parent_menu_id,89,TRUE,'UI_ACTION',1,TRUE,1,a.required_permission_id,NOW(),NOW()
+              FROM ui_action u JOIN api_endpoint a ON a.tenant_id=u.tenant_id AND a.resource_level='TENANT'
+                AND a.name='tenant-membership-join' AND a.uri='/sys/tenant-memberships/join'
+                AND a.method='POST' AND a.enabled
+              WHERE u.resource_level='TENANT' AND u.name='tenant-membership-list' AND u.action_key='memberships'
+                AND u.page_path='/system/user' AND u.enabled;
+
+              INSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,
+                sort_order,permission_id,negated)
+              SELECT tenant_id,id,0,0,required_permission_id,FALSE FROM ui_action
+              WHERE resource_level='TENANT' AND name='tenant-membership-join' AND page_path='/system/user';
+
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,
+                dependency_purpose,authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'REQUIRED','EXECUTE','CURRENT_ACTION',p.permission_code,'tenant-membership.join'
+              FROM ui_action u JOIN api_endpoint a ON a.tenant_id=u.tenant_id AND a.resource_level='TENANT'
+                AND a.name='tenant-membership-join' AND a.uri='/sys/tenant-memberships/join'
+                AND a.method='POST' AND a.enabled AND a.required_permission_id=u.required_permission_id
+              JOIN permission p ON p.id=a.required_permission_id AND p.tenant_id=u.tenant_id
+              WHERE u.resource_level='TENANT' AND u.name='tenant-membership-join' AND u.page_path='/system/user';
+
+              UPDATE runtime_version_signal v
+              JOIN ui_action u ON u.tenant_id=v.tenant_id AND u.resource_level='TENANT'
+                AND u.name='tenant-membership-join' AND u.page_path='/system/user'
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),
+                v.reason='TENANT_MEMBERSHIP_JOIN_ENTRY_537',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT';

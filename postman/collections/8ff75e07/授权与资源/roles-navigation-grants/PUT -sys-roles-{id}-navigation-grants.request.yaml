@@ -1,0 +1,69 @@
+$kind: http-request
+id: 5a20cddc-8e56-5805-84e1-f0e275fcbc7c
+name: PUT /sys/roles/{id}/navigation-grants
+description: |-
+  PUT /sys/roles/{id}/navigation-grants
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `commandId`：`UUID`
+  - `expectedRevision`：`String`
+  - `catalogRevision`：`String`
+  - `addKeys`：`Set<String>`
+  - `removeKeys`：`Set<String>`
+  - `businessConditions`：`List<com.tiny.platform.identityaccess.application.dto.role.GrantConditionBatchCommand.Addition>`
+  - `removeBusinessPermissionIds`：`List<Long>`
+  - `explicitBusinessPermissionIds`：`Set<Long>`
+  - `expectedBusinessRevision`：`String`
+  - `sharedScopes`：`List<SharedScope>`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 为角色 ID。响应 revision 对应 expectedRevision，catalogRevision 对应同名字段，businessRevision 用于含业务权限修改时的 expectedBusinessRevision。nodes 和 selectedKeys 用于编辑界面。 Body 必填 commandId、expectedRevision、catalogRevision、addKeys、removeKeys，增删键须互斥，节点 key 取同次读取。修改业务权限时按需传 businessConditions、removeBusinessPermissionIds 和 expectedBusinessRevision。explicitBusinessPermissionIds 用于明确业务选项，sharedScopes 仅在编辑器显式配置共享范围时携带。 使用本次编辑的 UUID 作为 commandId，同一意图重试时复用，重新编辑时换新。提交需要当前会话的 CSRF。
+
+  示例值为虚构数据，实际请求使用同一角色的最新读取结果。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleNavigationGrantController.java:16`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id/navigation-grants"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{roleGrantCommandId}}",
+      "expectedRevision": "{{navigationRevision}}",
+      "catalogRevision": "{{navigationCatalogRevision}}",
+      "addKeys": [],
+      "removeKeys": [],
+      "expectedBusinessRevision": "{{roleBusinessRevision}}",
+      "businessConditions": [
+        {
+          "permissionId": "{{permissionId}}",
+          "expectedRevision": "{{permissionGrantRevision}}",
+          "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色授权响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-roles-{id}-navigation-grants.resources/examples
+order: 2000

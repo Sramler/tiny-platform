@@ -1,0 +1,55 @@
+$kind: http-request
+id: 67240762-a83c-5856-a9c7-99bd6b9686cc
+name: POST /platform/workload-sources/proposals
+description: |-
+  POST /platform/workload-sources/proposals
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `principalId`：`String`
+  - `expectedHeadRevision`：`long`
+  - `startsAt`：`Instant`
+  - `endsAt`：`Instant`
+  - `grants`：`List<Grant>`
+
+  前端调用契约：Body：principalId 和 expectedHeadRevision 取同一候选记录。startsAt、endsAt 为带时区的时间。grants 中的 action、resourceType 取目录，按所选目标作用域填 scopeType 和 scopeId，conditionDocument 为 JSON 文档字符串。 使用获准的平台会话。提交需同一会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/WorkloadSourceController.java:21`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/workload-sources/proposals"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "principalId": "{{workloadPrincipalId}}",
+      "expectedHeadRevision": "{{workloadExpectedHeadRevision}}",
+      "startsAt": "{{workloadStartsAt}}",
+      "endsAt": "{{workloadEndsAt}}",
+      "grants": [
+        {
+          "scopeType": "PLATFORM",
+          "scopeId": null,
+          "action": "{{workloadAction}}",
+          "resourceType": "{{workloadResourceType}}",
+          "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作负载来源响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.proposalId).to.be.a("string"); pm.expect(body.definitionSha256).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/POST -platform-workload-sources-proposals.resources/examples
+order: 1000

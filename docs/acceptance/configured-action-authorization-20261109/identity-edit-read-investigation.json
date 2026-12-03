@@ -1,0 +1,150 @@
+{
+  "actor": "1481",
+  "readOnly": true,
+  "results": [
+    {
+      "path": "/platform/identities/1481",
+      "status": 200,
+      "builtin": true,
+      "deleted": false,
+      "editPresentation": {
+        "state": "UNAVAILABLE",
+        "editableFields": []
+      }
+    },
+    {
+      "path": "/platform/identities/1481/edit",
+      "status": 403,
+      "reason": "NO_COMPLETE_AUTHORIZATION",
+      "detail": "当前操作未获得授权"
+    },
+    {
+      "path": "/platform/identities/3291",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    },
+    {
+      "path": "/platform/identities/3291/edit",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    },
+    {
+      "path": "/platform/identities/3290",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    },
+    {
+      "path": "/platform/identities/3290/edit",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    },
+    {
+      "path": "/platform/identities/3288",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    },
+    {
+      "path": "/platform/identities/3288/edit",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    },
+    {
+      "path": "/platform/identities/1301",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    },
+    {
+      "path": "/platform/identities/1301/edit",
+      "status": 200,
+      "builtin": false,
+      "deleted": false,
+      "editPresentation": {
+        "state": "AVAILABLE",
+        "editableFields": [
+          "username",
+          "credentialsNonExpired",
+          "enabled",
+          "accountNonExpired",
+          "accountNonLocked"
+        ]
+      }
+    }
+  ]
+}

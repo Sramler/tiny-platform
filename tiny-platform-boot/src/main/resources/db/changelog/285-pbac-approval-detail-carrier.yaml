@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 285-pbac-approval-detail-carrier
+      author: codex
+      comment: Detail uses the same PBAC row policy as the approval queue; carrier is not a fallback decision.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: SELECT IF(COUNT(*)=1,1,0) FROM permission WHERE tenant_id IS NULL AND permission_code='platform:role:approval:list' AND enabled=1
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM','platform-role-assignment-request-detail','平台角色赋权申请详情',
+                '/platform/role-assignment-requests/{id}','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:role:approval:list' AND p.enabled=1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL
+                  AND e.uri='/platform/role-assignment-requests/{id}' AND e.method='GET');
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:role:approval:list'
+              WHERE e.tenant_id IS NULL AND e.uri='/platform/role-assignment-requests/{id}' AND e.method='GET'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id
+                  AND r.requirement_group=0 AND r.permission_id=p.id AND r.negated=0);
+      rollback:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.tenant_id IS NULL AND e.name='platform-role-assignment-request-detail'
+                AND e.uri='/platform/role-assignment-requests/{id}' AND e.method='GET';
+              DELETE FROM api_endpoint WHERE tenant_id IS NULL AND name='platform-role-assignment-request-detail'
+                AND uri='/platform/role-assignment-requests/{id}' AND method='GET';

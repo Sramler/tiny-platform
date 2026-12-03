@@ -1,0 +1,166 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "504-tenant-execution-control-gestures",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "runInTransaction": true,
+        "comment": "Register only tenant1 existing task-page handler control gestures; each action has its own requirement and shared read/command dependencies. No grants, selections or accounts change.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "onError": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=39 AND tenant_id=1 AND resource_level='TENANT' AND path='/scheduling/task' AND type=1 AND enabled=TRUE AND parent_id =25"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=25 AND tenant_id=1 AND resource_level='TENANT' AND path='/scheduling' AND type=0 AND enabled=TRUE AND parent_id =17"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=17 AND tenant_id=1 AND resource_level='TENANT' AND path='/monitor' AND type=0 AND enabled=TRUE AND parent_id IS NULL"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=20591 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND method='GET' AND uri='/scheduling/execution-log/{instanceId}/control'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=20597 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND method='POST' AND uri='/scheduling/execution-log/{instanceId}/control'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding WHERE id=184 AND http_method='POST' AND route_template='/scheduling/execution-log/{log}/control' AND credential_admission='SCOPE_ONLY' AND tenant_execution_point='tenant.scheduling.execution.pause' AND platform_execution_point='platform.scheduling.execution.pause'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "3",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM permission WHERE id=21442 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:execution:pause'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597 AND tenant_id=1 AND permission_id=21442 AND requirement_group=0 AND negated=FALSE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM operation_execution_binding WHERE execution_point='tenant.scheduling.execution.pause' AND action='scheduling:execution:pause'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id=1 AND (name='scheduling-execution-pause' OR (page_path='/scheduling/task' AND action_key='scheduling-execution-pause'))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM permission WHERE id=21449 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:execution:resume'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597 AND tenant_id=1 AND permission_id=21449 AND requirement_group=1 AND negated=FALSE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM operation_execution_binding WHERE execution_point='tenant.scheduling.execution.resume' AND action='scheduling:execution:resume'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id=1 AND (name='scheduling-execution-resume' OR (page_path='/scheduling/task' AND action_key='scheduling-execution-resume'))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM permission WHERE id=20122 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:execution:terminate'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597 AND tenant_id=1 AND permission_id=20122 AND requirement_group=2 AND negated=FALSE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM operation_execution_binding WHERE execution_point='tenant.scheduling.execution.terminate' AND action='scheduling:execution:terminate'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id=1 AND (name='scheduling-execution-terminate' OR (page_path='/scheduling/task' AND action_key='scheduling-execution-terminate'))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20591"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20591 AND tenant_id=1 AND permission_id=21397 AND requirement_group=0 AND negated=FALSE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM permission WHERE id=21397 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:log:read'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM runtime_version_signal WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "sql": "INSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,sort,enabled,presentation_kind,dependency_revision,dependency_declared,requirements_revision,created_at,updated_at) VALUES(1,'TENANT','scheduling-execution-pause','暂停执行','scheduling-execution-pause','/scheduling/task',39,90,TRUE,'UI_ACTION',1,TRUE,1,NOW(),NOW());\nINSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT 1,id,0,0,21442,FALSE,NOW(),NOW() FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-pause';\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) SELECT id,20591,'REQUIRED' FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-pause';\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) SELECT id,20597,'REQUIRED' FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-pause';\nINSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,sort,enabled,presentation_kind,dependency_revision,dependency_declared,requirements_revision,created_at,updated_at) VALUES(1,'TENANT','scheduling-execution-resume','恢复执行','scheduling-execution-resume','/scheduling/task',39,90,TRUE,'UI_ACTION',1,TRUE,1,NOW(),NOW());\nINSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT 1,id,0,0,21449,FALSE,NOW(),NOW() FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-resume';\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) SELECT id,20591,'REQUIRED' FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-resume';\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) SELECT id,20597,'REQUIRED' FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-resume';\nINSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,sort,enabled,presentation_kind,dependency_revision,dependency_declared,requirements_revision,created_at,updated_at) VALUES(1,'TENANT','scheduling-execution-terminate','终止执行','scheduling-execution-terminate','/scheduling/task',39,90,TRUE,'UI_ACTION',1,TRUE,1,NOW(),NOW());\nINSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT 1,id,0,0,20122,FALSE,NOW(),NOW() FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-terminate';\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) SELECT id,20591,'REQUIRED' FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-terminate';\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) SELECT id,20597,'REQUIRED' FROM ui_action WHERE tenant_id=1 AND name='scheduling-execution-terminate';\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='TENANT_EXECUTION_GESTURES_504',updated_at=NOW() WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1;"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+$kind: http-example
+id: 64076984-6534-5312-8786-7823c55a7ebf
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "items": [
+          {
+            "membershipId": "71",
+            "userId": "42",
+            "tenantId": "3",
+            "status": "ACTIVE",
+            "revision": "4"
+          }
+        ],
+        "total": "1"
+      }
+order: 1000

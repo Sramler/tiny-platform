@@ -1,0 +1,78 @@
+[
+  {
+    "name": "dict",
+    "url": "http://localhost:5173/system/dict",
+    "text": "Tiny app\n工作台\n系统管理\n用户管理\n角色管理\n菜单管理\n资源管理\n字典管理\n认证审计\n组织管理\n数据范围\n授权审计\n角色约束\n编号规则\n个人页\n高级工具\nadmin\nTENANT\n工作台\n字典管理\n当前没有可用的字典页签。",
+    "requests": [
+      {
+        "url": "http://localhost:5173/sys/users/current",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/menus/tree",
+        "status": 304,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/users/current",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fsystem%2Fdict",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/users/current/avatar",
+        "status": 204,
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "name": "constraints",
+    "url": "http://localhost:5173/system/role/constraint",
+    "text": "Tiny app\n工作台\n系统管理\n用户管理\n角色管理\n菜单管理\n资源管理\n字典管理\n认证审计\n组织管理\n数据范围\n授权审计\n角色约束\n编号规则\n个人页\n高级工具\nadmin\nTENANT\n工作台\n角色约束\nPERMISSION REQUIRED\nRBAC3 约束管理需要额外授权\n\n当前页面需要有效的租户作用域，查询由服务端当前策略裁决。",
+    "requests": [
+      {
+        "url": "http://localhost:5173/sys/users/current",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/menus/tree",
+        "status": 304,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/users/current",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fsystem%2Frole%2Fconstraint",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/users/current/avatar",
+        "status": 204,
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "name": "numbering",
+    "url": "http://localhost:5173/bootstrap?redirect=/system/numbering",
+    "text": "TINY PLATFORM\n\n正在检查登录状态\n\n正在读取本地 OIDC 登录态\n\n启动批次 #1 · 目标 /system/numbering\n\n检查登录状态",
+    "requests": [
+      {
+        "url": "http://localhost:5173/sys/users/current",
+        "status": 200,
+        "method": "GET"
+      }
+    ]
+  }
+]

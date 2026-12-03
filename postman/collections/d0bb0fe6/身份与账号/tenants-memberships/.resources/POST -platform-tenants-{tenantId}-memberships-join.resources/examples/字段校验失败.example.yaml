@@ -1,0 +1,27 @@
+$kind: http-example
+id: 8fa30554-83d0-5d03-bfaa-91d6ac9fa5ff
+request:
+  url: "{{baseUrl}}/platform/tenants/:tenantId/memberships/join"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: tenantId
+      value: "3"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_platform_membership_command"
+      }
+order: 2000

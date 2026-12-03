@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: 543-standalone-role-action-catalog
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE standalone_role_action (
+                permission_id BIGINT NOT NULL,
+                execution_point VARCHAR(150) NOT NULL,
+                review_reference VARCHAR(255) NOT NULL,
+                PRIMARY KEY (permission_id),
+                CONSTRAINT fk_standalone_role_action_permission
+                  FOREIGN KEY (permission_id) REFERENCES permission(id) ON DELETE CASCADE
+              );
+  - changeSet:
+      id: 543-reviewed-standalone-role-actions
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO standalone_role_action(permission_id,execution_point,review_reference)
+              SELECT p.id,e.execution_point,'NumberingService.GenerateAndBind; authorized tenant numbering facade'
+              FROM permission p
+              JOIN operation_execution_binding e ON BINARY e.action=BINARY p.permission_code
+                AND e.execution_point='numbering.allocation.generate'
+              WHERE p.enabled AND p.tenant_id IS NOT NULL AND p.permission_code='numbering:allocation:generate';
+  - changeSet:
+      id: 543-role-condition-read-gesture
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                  authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'OPTIONAL_GESTURE','AUXILIARY_READ','INDEPENDENT_ACTION',e.action,e.execution_point
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND a.resource_level=u.resource_level
+                AND a.enabled AND a.method='GET' AND a.uri='/sys/roles/{roleId}/permission-grants/{permissionId}'
+              JOIN operation_execution_binding e ON e.execution_point='role.grant-condition.read'
+              WHERE u.enabled AND u.page_path='/system/role' AND u.action_key='permissions'
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+
+              UPDATE ui_action u
+              JOIN ui_action_api_dependency d ON d.ui_action_id=u.id AND d.execution_point='role.grant-condition.read'
+                AND d.dependency_usage='OPTIONAL_GESTURE'
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.page_path='/system/role' AND u.action_key='permissions';
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='ROLE_CONDITION_READ_GESTURE_543',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG'
+                AND EXISTS (SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                  AND d.execution_point='role.grant-condition.read' AND d.dependency_usage='OPTIONAL_GESTURE'
+                  WHERE u.tenant_id <=> v.tenant_id AND u.resource_level=v.scope_type
+                    AND u.enabled AND u.page_path='/system/role' AND u.action_key='permissions');

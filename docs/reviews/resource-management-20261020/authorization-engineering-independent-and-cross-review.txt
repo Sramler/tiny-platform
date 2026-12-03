@@ -1,0 +1,51 @@
+资源管理联合评审第一轮：权限架构师及软件架构师（2026-10-20，只读源码审查）
+证据边界：未操作页面、未写 DB、未执行真实 HTTP；本稿的运行效果均待主审实测。未发现足够依据宣称越权漏洞。
+
+权限架构师独立意见
+合理之处：
+A1 [事实] HTTP 声明负责方法/路径/正整数 ID/作用域准入，非最终对象授权。HttpOperationBindings.java:12-28,47-55,68-100（tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/）。PbacHttpBindingCatalog.java:11,99-115 唯一目录按匹配数1准入，未知/歧义拒绝。保留代码执行点契约合理，数据库新增 API 不代表生成真实控制器或任意动作重新绑定。
+A2 [事实] 资源控制面最终 PBAC 存在：tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierTransaction.java:52-65 精确主体与 PLATFORM/TENANT 一致性、当前 role 来源；67-73 真实 TOTP facts+提交前期限；94-98 PbacExecutionService。不是仅依赖按钮显隐。
+A3 [事实] 导航明确选择与业务权限分离。tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/RoleNavigationGrants.java:68-100 完整父链、增量、独立业务条件来源、修订号及审计。选中 UI 不自动授予所有业务权限；不建议统一成单一勾选含义。
+A4 [事实] API 多对多是显式依赖，非业务动作映射的全部：ApiDependencyStore.java:10-12,34-51 分 MENU/UI_ACTION 关系表、dependency_revision CAS；PbacCarrierAdministration.java:48-66 逐端点读取授权和写入审计；PbacMenuAdministration.java:57-73 同事务三类载体分别授权反向读取。注意反查名称缺失也可能当前可读范围不足，不可简单判孤儿。
+A5 [事实] requirements 支持分组与否定，非单 permission 字符串：PbacCarrierAdministration.java:102-128，逐增减原子授权且同 owner permission+注册动作校验。列表中“访问要求”不能等同当前用户实际允许；后者还依赖原始认证、grant condition、策略、对象事实。
+A6 [取舍] 业务动作是 OperationRegistry.Operation(action,resourceType,executionPoints,attributeSchema)，tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/OperationRegistry.java:14；permission/requirements 是可治理来源及要求，不应再增独立“按钮＝API＝权限”的一对一表。
+A7 [事实/边界] 数据资源并非资源管理里的第六种可建树节点。PolicyModel.java:142-145 Grant带resourceType和condition，171起 Request带scope/action/resourceType/facts；CarrierTransaction:94-110示例以具体id与可信facts裁决对象。项目有业务数据对象授权事实，不意味着已有统一 DataResource CRUD/目录；后者待验证且不建议为概念完整强建。
+
+软件架构师独立意见
+E1 [确认缺陷，P1] TAB只读类型已打通，创建写契约缺类型。ResourceForm.vue:6 静态span；37,41 form没有presentationKind；96发射不含它。CarrierCommands.java:12-14 UiAction record/JSON工厂均无该字段。CarrierRows.java:28写columns没有presentation_kind，而61,72,76仅查询输出；447-user-governance-tabs.yaml:11 DB默认UI_ACTION。因此正常创建无法产出TAB，是产品功能缺口，非显示偏好。建议显式枚举类型+前后端统一校验、允许转换边界、迁移必要性单列。验收创建TAB重读TAB且只在页面内，不生成侧栏菜单；后续角色选子补父照常。
+E2 [确认契约冲突，P1] ResourceForm.vue:78父候选不限制TAB；PbacCarrierAdministration.java:158-166允许同页同scope任意UI_ACTION祖先链；resourceHierarchy.ts:24-28却要求parentItem.presentationKind===TAB，否则异常；反查 PbacMenuAdministration.java:64,69只用TAB解析父名。实际可保存按钮下按钮而展示异常。应先领域决策：若本期仅PAGE→TAB→BUTTON，则后端拒普通按钮做父并检查TAB不可挂BUTTON/是否允许TAB套TAB；若保留复合操作父链则所有视图明确支持。勿仅前端过滤。验收保存、重读、树/列表/反查同解释；循环、跨页、跨scope拒绝。
+E3 [确认UX风险，P1或P2按运行证据] CarrierManagement.vue:195-196 授权上下文任何变更关闭编辑/要求/依赖抽屉并清当前项；源码已确认分支，真实普通权限刷新会否触发待实测。应区分主体/作用域变更、只读授权漂移、写权撤销；写权撤销阻止提交但不静默丢草稿，跨身份必须清理。验收同身份无关刷新保留草稿，撤权停写不泄旧身份数据。
+E4 [设计取舍] 动态页面≠低代码：tiny-platform-ui/src/permission/dynamicRoutes.ts:24,29-35,68-70只加载构建时glob模块，并记录missingComponents/invalidUrls。资源配置关联已交付组件/路由，不能凭录入组件串生成新功能；现有表单应提示可用范围/可选组件，不应许诺任意页面即时产生。复杂主子表不必加资源类型。
+E5 [确认保护/成本] PbacCarrierAdministration.java:84,92,118引用中的UI_ACTION拓扑/要求变化要求unreferenced；95-98删除先断API及子操作；ExplicitNavigationReferenceGuard.java:21指定拓扑字段。MenuAdministration.java:90同样导航引用保护；ApiDependencyStore:16-27接口引用阻删。安全合理，但管理员移动常用资源需先撤角色导航，产品应提供“为什么不能改/影响范围/去解除关联”，不能报统一保存失败。
+E6 [事实+待验证] 审计与失效非零：CarrierAdministration:137 finish重新授权、append审计、version.bump；menu:49-50等；RoleNavigationGrants:98-100版本及审计；依赖关系有CAS修订号。不能据此声称完整资源版本回滚/审批发布/全属性乐观并发已实现，UiAction definition无expectedRevision，需独立评估覆盖写风险，勿与依赖CAS混称。
+E7 [设计取舍] 字段page_path与parent_menu_id双存但服务:154-155强制精确同页面；有一致性保护，非无约束复用。数据库FK/唯一约束实际DDL和全部写入口覆盖待主审核查，不据局部Java证据声称所有完整性已验证。
+
+七类语义推荐
+Directory/Menu type0：导航分组，树中独立载体；独立显式导航价值，非业务数据操作。
+Page/Menu type1：可路由页面，树中可隐藏菜单；页面可访问与菜单显隐区别，API依赖独立。
+TAB/ui_action.presentation_kind TAB：页面组合入口，仅在有独立查询/操作/授权需求时建模，普通视觉页签不强制。
+Button/UI_ACTION：具体交互入口/操作展示，同页归属明确，不能等于后端API或业务许可。
+API/api_endpoint：方法+URI载体，非包含树节点，独立requirements/实际执行点约束，多对多依赖管理。
+Business action：代码拥有的稳定业务意图及最终执行点，配置策略条件，不能当作普通UI树父子。
+Data object：特定领域对象及可信属性/数据谓词，保留领域模型；非任意UI区域。
+
+场景结论
+简单管理、用户治理多TAB现有模型适合；主子表区域仅在独立授权业务意图时提取操作，无需REGION万能表；详情可为隐藏Page或已有页面内操作，是否独立看路由和数据授权，不能要求进入菜单；复合动作多API保持显式依赖与各API最终授权；复用API不复制端点。普通业务用户无需看到控制面元数据；管理员按任务显示，开发者高级区查看编码/执行点。
+
+第二轮质疑议题
+1 统一父级仅TAB会否排除已有同页复合操作链？应先全量查存量而非宣布它非法。
+2 业务动作“API反查业务操作”目前实际只反查MENU/UI_ACTION，报告/标签不要夸大成完整BusinessAction图。
+3 没有proof不能把权限刷新必丢草稿认定已复现，只能确认代码危险分支。
+4 动态配置应限定已有组件和代码动作；扩展新元模型不是当前修缺陷前置。
+
+补充关键证据 E2：RoleNavigationCatalog.java:43-46 明确拒绝UI_ACTION作为任何子项父节点，TAB必须MENU父；JdbcRoleNavigationStore.java:28-41加载当前scope所有有页面归属操作并构建此catalog。因此CRUD接受的普通按钮父链/TAB嵌套不仅影响展示，也可能导致后续角色导航读取整个catalog失败。此为源码可达路径、未提交构造数据复现；必须先只读检查存量，再将CRUD对齐现有领域约束，并测试TAB只能PAGE父、BUTTON只PAGE/TAB父、同页同scope、cycle。无需为了复合操作假想需求扩展当前父链。
+
+第二轮交叉质疑及联合取舍
+R1 当前父级约束不是个人偏好：RoleNavigationCatalog.java:43-46 已明确UI_ACTION不得含子、TAB必须MENU父；CRUD并未遵守。推荐本轮补齐已有契约：Page可含TAB或Button，TAB可含Button，Button叶子，TAB不可嵌套。不是宣称嵌套TAB永远不合理。若真实业务将来需要操作组/嵌套TAB，先单独确定它是否独立授权、导航父闭包及运行时投影语义，然后同步领域/持久化校验/编辑器/树/列表/角色配置/回归；无明确场景不增加GROUP类型。验收关注所有消费者一致，不只候选过滤。产品/IA可以保留未来需求，但不能拿未来灵活性使当前写入破坏当前角色目录。
+R2 普通业务管理员不应自由改业务permission/action code。CarrierCommands.java:8,12-20明确载体字段不含permission字符串；actionKey是前端UI操作标识，不等于PBAC business action（虽可写但ExplicitNavigationReferenceGuard.java:20-22将其列拓扑字段，有角色引用会阻断）。中文title/展示说明可按权限治理；稳定action/执行点/attributeSchema由代码OperationRegistry定义，客户定制业务分类/显示名可配置，不能让它重新绑定实际接口至弱动作。新业务动作需开发注册+策略治理，不要求业务管理员懂执行点；高级详情可只读展现。不要笼统把“资源编码可编辑”推成“业务动作任意可改”。
+R3 保护引用阻断移动符合现有显式授权意图。短期推荐先展示只读影响摘要和受影响引用数/可见列表、说明必须先撤导航再修改，跳转对应授权入口（返回保留位置）；没有可见权限时仅提示无法完整查看，不泄露角色信息。当前无受控迁移命令，不能假装一个移动按钮能安全保留授权；撤→改→重授有可见中断且需要每步当前PBAC/TOTP。若业务要求无中断，另立原子迁移命令任务：对目标资源、父链、受影响角色逐项授权、修订号、全量影响确认、审计与版本失效，同事务提交，不能自动继承新父节点权限或暗中扩大角色集合。先完成任务风险可见化，再按明确需求实现迁移，不把自动级联当最小修复。
+R4 定义CRUD无CAS：CarrierCommands.UiAction/ApiEndpoint:12-20与MenuCommands.Definition:9无expectedRevision；PbacCarrierAdministration.update:82-86持锁读取当前before，再将客户端整份definition覆盖UPDATE（WHERE只有id+tenant），MenuAdministration.update:88-93同类。这确认“缺少陈旧客户端版本检测机制”，且是静态可解释的覆盖风险：A/B基于同一旧表单，A先写title，B后写sort并附旧title，可覆盖A；锁序列化不识别B意图陈旧。未执行双会话复现，不能写已发生数据丢失。注意依赖关系已有expectedRevision CAS（ApiDependencyStore:43-49），角色导航也有修订号，勿泛称整个系统无并发控制。可定P2潜在一致性缺口（控制面敏感字段可视影响升P1），先补有意义双编辑验收，再定义version/ETag契约，不能靠加锁代替客户端CAS。
+
+第三批证据补充：真实候选为空与JSON ID契约
+E8 [实际缺陷 P1，运行主审已确认+源码闭合] 主审只读页面新建UI_ACTION选择用户治理后父候选为空，读取接口200，真实DB有2TAB+14有效Button；不是权限缺失。JacksonConfig.java:44-49 (@Primary webObjectMapper)把Long/long全局序列化字符串，CarrierView record的id long/parentMenuId Long因此为JSON字符串。carrier.ts:9-12却声明number，23-24直接返回request，无边界归一；TS Promise类型不会改变真实JSON。ResourceForm.vue:50将页面下拉id显式Number，而78用row.parentMenuId===form.parentMenuId，字符串"295"与数字295不相等，过滤掉正确候选。75-80的后代Set及当前关联比较也存在同族类型不一致风险，应沿真实值来源验证，不能声称所有分支已复现。request.ts:255-280响应直接解包data，无ID递归转换，因此没有全局隐式修复。
+建议修复契约而非仅比较改==：本期选定一致的ID边界表示，对接口数据在专用适配器归一并校验，或全链使用字符串ID；考虑后端BIGINT可超Number.MAX_SAFE_INTEGER，不宜无检查Number化。所有parent/id/Set/key/选择器/保存同口径。验收用真实Jackson字符串响应fixture和实际页面确认TAB候选、编辑已有父关系、后代排除、无效/超安全整数处理；继续保留只TAB父级领域规则。此问题阻断核心归属配置，P1，优先于列宽/术语优化；不构成已证实后端PBAC绕过。

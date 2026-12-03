@@ -1,0 +1,36 @@
+$kind: http-request
+id: 18b4aaef-b185-5bd9-b7ae-c7ac24770260
+name: GET /sys/numbering/rules
+description: |-
+  GET /sys/numbering/rules
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `offset`（int · 可选，默认 0）。
+
+  查询参数 `limit`（int · 可选，默认 50）。
+
+  此请求模板未配置请求体。
+
+  offset 为非负整数，默认 0。limit 取 1–200，默认 50。 使用具备相应编号读取权限的会话。保存的示例展示成功且没有匹配记录的情况。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingRuleController.java:49`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/rules?offset=0&limit=50"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: offset
+    value: "0"
+    description: int · 可选，默认 0
+  - key: limit
+    value: "50"
+    description: int · 可选，默认 50
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号查询返回 JSON 数组', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-rules.resources/examples
+order: 1000

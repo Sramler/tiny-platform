@@ -1,0 +1,245 @@
+[
+  {
+    "module": "tiny-access-control-web",
+    "name": "NativeIdentityDeletionHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.004"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "RoleReadResourceAttributesTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.018"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "AuthorizationAuditRetentionResourceAttributesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.009"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "HttpOperationBindingsTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.007"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "TenantMembershipDeclarationTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.006"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "HttpResourceAttributesTest",
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.036"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "RoleNavigationGrantResourceAttributesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.008"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "UserRoleResourceAttributesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.006"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "NativeHttpPathContractTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.025"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "RoleMemberResourceAttributesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.004"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "ApiDependenciesTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.042"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "AuthorizationAuditReadResourceAttributesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.009"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "ResourceAttributeCatalogCoverageTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.281"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "PbacHttpBindingCatalogTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.068"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "NativeIdentityPasswordResetHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.006"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "PolicyPublicationResourceAttributesTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.413"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "MenuResourceAttributesTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.005"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "AuthenticationAuditReadResourceAttributesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.007"
+  },
+  {
+    "module": "tiny-access-control-web",
+    "name": "NumberingRuleResourceAttributesTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.015"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "CodeOwnedCarrierHttpBindingOwnershipTest",
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.691"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "ResourceControllerRbacIntegrationTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "4.391"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "NativeTotpControllerTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "1.985"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "DictControllerApiEndpointGuardRealControllerIntegrationTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.587"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "SchedulingControllerRbacIntegrationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.981"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "PlatformDictControllerApiEndpointGuardRealControllerIntegrationTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.405"
+  },
+  {
+    "module": "tiny-platform-boot",
+    "name": "MenuControllerRbacIntegrationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "3.104"
+  },
+  {
+    "module": "tiny-tenant-management-web",
+    "name": "TenantControllerRbacIntegrationTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "3.768"
+  }
+]

@@ -1,0 +1,42 @@
+$kind: http-example
+id: ec3f6eb9-370c-5879-b34c-0ab3ecc0cd4a
+request:
+  url: "{{baseUrl}}/platform/roles/options?limit=200&targetUserId=42&actionType=REVOKE"
+  method: GET
+  queryParams:
+    - key: keyword
+      value: "{{keyword}}"
+      disabled: true
+      description: String · 可选
+    - key: limit
+      value: "200"
+      description: Integer · 可选，默认 200
+    - key: targetUserId
+      value: "42"
+      description: Long · 可选
+    - key: actionType
+      value: REVOKE
+      description: String · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "roleId": "7",
+          "code": "example-role",
+          "name": "演示角色",
+          "enabled": true,
+          "builtin": false,
+          "approvalMode": "NONE",
+          "assignmentId": "81",
+          "assignmentRevision": "4",
+          "assignmentStatus": "ACTIVE"
+        }
+      ]
+order: 2000

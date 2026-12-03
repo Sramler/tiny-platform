@@ -1,0 +1,62 @@
+databaseChangeLog:
+  - changeSet:
+      id: 578-carrier-create-delete-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled AND u.resource_level='TENANT'
+              JOIN api_endpoint old_api ON old_api.id=d.api_endpoint_id AND old_api.tenant_id=u.tenant_id
+                AND old_api.resource_level='TENANT' AND old_api.method='POST'
+              JOIN api_endpoint single_api ON single_api.tenant_id=u.tenant_id AND single_api.resource_level='TENANT'
+                AND single_api.enabled AND single_api.method='DELETE'
+              JOIN api_resource_binding b ON b.http_method='DELETE' AND BINARY b.route_template=BINARY single_api.uri
+                AND b.scope='PLATFORM_OR_TENANT'
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.tenant_execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              LEFT JOIN ui_action_api_dependency existing ON existing.ui_action_id=u.id AND existing.api_endpoint_id=single_api.id
+              SET d.api_endpoint_id=single_api.id,d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.dependency_purpose='EXECUTE' AND d.authorization_relation='CURRENT_ACTION'
+                AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND existing.ui_action_id IS NULL
+                AND ((u.page_path='/system/resource/ui-actions' AND u.action_key='ui-action-delete'
+                  AND old_api.uri='/sys/ui-actions/batch/delete' AND single_api.uri='/sys/ui-actions/{id}'
+                  AND e.execution_point='ui-action.delete')
+                  OR (u.page_path='/system/resource/api-endpoints' AND u.action_key='api-endpoint-delete'
+                  AND old_api.uri='/sys/api-endpoints/batch/delete' AND single_api.uri='/sys/api-endpoints/{id}'
+                  AND e.execution_point='api-endpoint.delete'));
+
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled
+                AND u.page_path IN ('/system/resource/ui-actions','/system/resource/api-endpoints')
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND b.scope='PLATFORM_OR_TENANT'
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND ((u.action_key IN ('ui-action-create','ui-action-delete') AND u.page_path='/system/resource/ui-actions'
+                  AND ((a.uri='/sys/ui-actions' AND e.execution_point IN ('ui-action.list','ui-action.create'))
+                    OR (u.action_key='ui-action-delete' AND a.uri='/sys/ui-actions/{id}' AND e.execution_point='ui-action.delete')
+                    OR (u.action_key='ui-action-create' AND a.uri='/sys/menus/tree/all' AND e.execution_point='menu.carrier.tree-all')))
+                  OR (u.action_key IN ('api-endpoint-create','api-endpoint-delete') AND u.page_path='/system/resource/api-endpoints'
+                  AND ((a.uri='/sys/api-endpoints' AND e.execution_point IN ('api-endpoint.list','api-endpoint.create'))
+                    OR (u.action_key='api-endpoint-delete' AND a.uri='/sys/api-endpoints/{id}' AND e.execution_point='api-endpoint.delete'))));
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.page_path IN ('/system/resource/ui-actions','/system/resource/api-endpoints')
+                AND u.action_key IN ('ui-action-create','ui-action-delete','api-endpoint-create','api-endpoint-delete')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point IN ('ui-action.create','ui-action.delete','ui-action.list','api-endpoint.create','api-endpoint.delete','api-endpoint.list','menu.carrier.tree-all'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='CARRIER_CREATE_DELETE_EXECUTION_POINTS_578',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.enabled AND u.page_path IN ('/system/resource/ui-actions','/system/resource/api-endpoints') AND u.tenant_id <=> v.tenant_id AND BINARY u.resource_level=BINARY v.scope_type
+                  AND u.action_key IN ('ui-action-create','ui-action-delete','api-endpoint-create','api-endpoint-delete')
+                  AND d.execution_point IN ('ui-action.create','ui-action.delete','ui-action.list','api-endpoint.create','api-endpoint.delete','api-endpoint.list','menu.carrier.tree-all'));

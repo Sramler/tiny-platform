@@ -1,0 +1,33 @@
+$kind: http-example
+id: 3a849ab6-193a-5e31-b5a3-f0a239adedec
+request:
+  url: "{{baseUrl}}/sys/ui-actions/:id/requirements"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "expectedRevision": "4",
+        "values": [
+          {
+            "requiredPermissionId": 19,
+            "group": 0,
+            "negated": false
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

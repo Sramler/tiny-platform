@@ -1,0 +1,56 @@
+$kind: http-request
+id: e328e519-edd9-5b71-ae22-9e27b4633613
+name: PUT /sys/api-endpoints/{id}
+description: |-
+  PUT /sys/api-endpoints/{id}
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `name`：`String`
+  - `title`：`String`
+  - `uri`：`String`
+  - `method`：`String`
+  - `enabled`：`boolean`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 取同类目录记录的 ID。Body 直接提交端点定义。name、title、uri、method、enabled 必填。uri 为站内路径模板，路径变量独占一段，例如 /example/items/{id}。method 为大写 HTTP 方法，enabled 为布尔值。 使用当前同源会话及其 CSRF。
+
+  保存例中的标识与定义为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:29`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/api-endpoints/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{carrierName}}",
+      "title": "演示读取",
+      "uri": "/example/items/{id}",
+      "method": "GET",
+      "enabled": true
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("资源目录响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-api-endpoints-{id}.resources/examples
+order: 5000

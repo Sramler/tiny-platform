@@ -1,0 +1,90 @@
+databaseChangeLog:
+  - changeSet:
+      id: 460-resource-api-carrier-closure
+      author: tiny-platform
+      comment: >-
+        Register missing live resource-dependency and tenant-user query carriers and their code-owned action definitions;
+        no account, role, assignment, policy, navigation or grant changes.
+        Evidence: MenuHttpMetadata/MenuMetadata, CarrierHttpMetadata/CarrierMetadata,
+        TenantUserHttpBindings/TenantUserDetailMetadata/TenantUserQueryMetadata,
+        WorkforceHttpBindings/OrganizationQueryMetadata/OrganizationAffiliationHttpMetadata.
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: "SELECT IF(EXISTS(SELECT 1 FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') AND EXISTS(SELECT 1 FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user'),1,0)"
+        - sqlCheck:
+            expectedResult: "0"
+            sql: |
+              SELECT COUNT(*) FROM (SELECT s.tenant_id,s.resource_level,'closure-460-menu-dependencies-read' name,'GET' method,'/sys/menus/{id}/api-dependencies' uri,'access:menu:read' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-menu-dependencies-write' name,'PUT' method,'/sys/menus/{id}/api-dependencies' uri,'access:menu:update' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-ui-action-dependencies-read' name,'GET' method,'/sys/ui-actions/{id}/api-dependencies' uri,'access:ui-action:list' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-ui-action-dependencies-write' name,'PUT' method,'/sys/ui-actions/{id}/api-dependencies' uri,'access:ui-action:edit' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-detail' name,'GET' method,'/sys/users/{id}' uri,'system:user:read' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-list' name,'GET' method,'/sys/users' uri,'access:user:list' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-org-options' name,'GET' method,'/sys/org/list' uri,'workforce:organization:list' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-affiliations' name,'GET' method,'/sys/organization-affiliations/user/{userId}' uri,'workforce:affiliation:read' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s) s WHERE (SELECT COUNT(*) FROM permission p WHERE p.tenant_id <=> s.tenant_id AND BINARY p.permission_code=BINARY s.permission_code)>1 OR EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id <=> s.tenant_id AND BINARY p.permission_code=BINARY s.permission_code AND p.enabled<>1) OR EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> s.tenant_id AND BINARY e.resource_level=BINARY s.resource_level AND BINARY e.uri=BINARY s.uri AND BINARY e.method=BINARY s.method AND e.enabled<>1)
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              CREATE TEMPORARY TABLE resource_api_closure_460 (
+                tenant_id BIGINT NULL, resource_level VARCHAR(16) NOT NULL,
+                name VARCHAR(128) NOT NULL, method VARCHAR(16) NOT NULL,
+                uri VARCHAR(512) NOT NULL, permission_code VARCHAR(128) NOT NULL
+              );
+              INSERT INTO resource_api_closure_460(tenant_id,resource_level,name,method,uri,permission_code)
+              SELECT s.tenant_id,s.resource_level,'closure-460-menu-dependencies-read' name,'GET' method,'/sys/menus/{id}/api-dependencies' uri,'access:menu:read' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-menu-dependencies-write' name,'PUT' method,'/sys/menus/{id}/api-dependencies' uri,'access:menu:update' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-ui-action-dependencies-read' name,'GET' method,'/sys/ui-actions/{id}/api-dependencies' uri,'access:ui-action:list' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-ui-action-dependencies-write' name,'PUT' method,'/sys/ui-actions/{id}/api-dependencies' uri,'access:ui-action:edit' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM menu WHERE enabled=1 AND type=1 AND BINARY path=BINARY '/system/resource') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-detail' name,'GET' method,'/sys/users/{id}' uri,'system:user:read' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-list' name,'GET' method,'/sys/users' uri,'access:user:list' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-org-options' name,'GET' method,'/sys/org/list' uri,'workforce:organization:list' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s
+              UNION ALL
+              SELECT s.tenant_id,s.resource_level,'closure-460-tenant-user-affiliations' name,'GET' method,'/sys/organization-affiliations/user/{userId}' uri,'workforce:affiliation:read' permission_code FROM (SELECT DISTINCT tenant_id,resource_level FROM ui_action WHERE enabled=1 AND BINARY resource_level=BINARY 'TENANT' AND BINARY page_path=BINARY '/system/user') s;
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT DISTINCT s.permission_code,
+                CASE s.permission_code
+                  WHEN 'access:menu:read' THEN '查看菜单资源'
+                  WHEN 'access:menu:update' THEN '修改菜单资源'
+                  WHEN 'access:ui-action:list' THEN '查看页签与按钮资源'
+                  WHEN 'access:ui-action:edit' THEN '修改页签与按钮资源'
+                  WHEN 'system:user:read' THEN '查看租户成员详情'
+                  WHEN 'access:user:list' THEN '查询租户成员'
+                  WHEN 'workforce:organization:list' THEN '查询组织目录'
+                  WHEN 'workforce:affiliation:read' THEN '查看人员组织归属'
+                END,
+                IF(s.permission_code LIKE 'workforce:%','workforce','access-control'),
+                SUBSTRING_INDEX(s.permission_code,':',-1),'BUTTON',
+                'Code-registered PBAC action definition only; no use or delegation grant',1,0,s.tenant_id,NOW(),NOW()
+              FROM resource_api_closure_460 s
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id <=> s.tenant_id AND BINARY p.permission_code=BINARY s.permission_code);
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT s.tenant_id,s.resource_level,s.name,s.permission_code,s.uri,s.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM resource_api_closure_460 s JOIN permission p ON p.tenant_id <=> s.tenant_id AND BINARY p.permission_code=BINARY s.permission_code AND p.enabled=1
+              WHERE NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> s.tenant_id AND BINARY e.resource_level=BINARY s.resource_level AND BINARY e.uri=BINARY s.uri AND BINARY e.method=BINARY s.method);
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,0,e.required_permission_id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN resource_api_closure_460 s ON e.tenant_id <=> s.tenant_id AND BINARY e.resource_level=BINARY s.resource_level AND BINARY e.name=BINARY s.name AND BINARY e.uri=BINARY s.uri AND BINARY e.method=BINARY s.method
+              WHERE NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);
+              DROP TEMPORARY TABLE resource_api_closure_460;
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='460 carrier rollback requires reviewed dependency snapshot; do not remove live referenced carriers automatically'

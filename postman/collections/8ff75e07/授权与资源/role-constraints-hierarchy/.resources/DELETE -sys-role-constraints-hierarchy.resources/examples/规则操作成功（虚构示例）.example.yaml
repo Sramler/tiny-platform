@@ -1,0 +1,25 @@
+$kind: http-example
+id: d4df24ed-73c4-54f4-a321-6e055bce2b7e
+request:
+  url: "{{baseUrl}}/sys/role-constraints/hierarchy?childRoleId=7&parentRoleId=8"
+  method: DELETE
+  headers:
+    - key: X-Idempotency-Key
+      value: "{{roleConstraintCommandKey}}"
+      description: 为一次独立提交填写幂等键，重试时复用
+  queryParams:
+    - key: childRoleId
+      value: "7"
+      description: Long · 必填
+    - key: parentRoleId
+      value: "8"
+      description: Long · 必填
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

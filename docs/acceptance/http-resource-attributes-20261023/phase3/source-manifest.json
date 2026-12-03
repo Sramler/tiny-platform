@@ -1,0 +1,14 @@
+{
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ApiResourceDeclarations.java": "3e193cb82dfcefc64e10b45d3062ca2d26a1c8569ab8455c253c5303c8787fc1",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/PbacHttpBindingCatalog.java": "422d66ce0874583f77e22617990bfda84602d44a63293591b1024399abd3e1b6",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ScopeAdmissionAuthorizationManager.java": "ca61510e7cc8ecc28b8aeed54f76bdbb4d6d17a49dd9f67aedca9ae3ae264624",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/RequestCredentialAuthorizationManager.java": "92bc01f531ac692856f7336e40eb2f0e5e7214d570d85c383a31730a6c6caf1f",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/CarrierConflictExceptionHandler.java": "1cba276145c9ef674643f196f4804cebc0f9636db1eb304178ee840b7ea0b4eb",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/CoreApiResourceDeclarations.java": "bcc0bcdad9a371d77c7813e54de4fdcc0f4525d9688ed9578e309d3762886d7f",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/HttpResourceAttributes.java": "b81510ead7bf2320c2f00c477c361542b0a733d785221cf6dee0bd7a36917df2",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/PbacAuthorizationExceptionHandler.java": "9c85a76305db6c32d1ebdbf4bb0d1e4aa2aa2440541ec83b0382844a4c792c90",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/PolicyPublicationExceptionHandler.java": "e0f31978fc2bfdbf7eac8f078aa605ac7183c423a2a5db5e1182630d8d652007",
+  "tiny-platform-boot/src/main/java/com/tiny/platform/boot/CodeOwnedCarrierHttpBindingOwnership.java": "f43f5110bc2059efe17d7d5a2ec7790b3ebb578456bfff3339fee14f62a20355",
+  "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/HttpResourceView.java": "4a2e0f6cbad82a289180974864962c638e5664203933ddcfefdf9b0a53066d22",
+  "tiny-platform-ui/packages/access-control-ui/src/pages/resource/OperationResourceAttributesPanel.vue": "cf2a07085f01a2008c6315ece864a143c33c92a879cb5a99eb6042cd8076a02a"
+}

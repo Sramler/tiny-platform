@@ -1,0 +1,160 @@
+databaseChangeLog:
+  - changeSet:
+      id: 238-numbering-saas-template-quota-schema
+      author: codex
+      comment: 编号平台模板、租户套餐订阅、规则数与月调用量配额
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            tableExists:
+              tableName: numbering_plan_quota
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              ALTER TABLE document_number_rule_version MODIFY tenant_id VARCHAR(64) NULL;
+              ALTER TABLE document_number_rule_element MODIFY tenant_id VARCHAR(64) NULL;
+              ALTER TABLE document_number_rule DROP INDEX uk_document_number_rule_tenant_code;
+              ALTER TABLE document_number_rule
+                MODIFY tenant_id VARCHAR(64) NULL,
+                ADD COLUMN normalized_tenant_id VARCHAR(64)
+                  GENERATED ALWAYS AS (COALESCE(tenant_id, '__PLATFORM_TEMPLATE__')) STORED,
+                ADD UNIQUE KEY uk_document_number_rule_scope_code (normalized_tenant_id, rule_code);
+
+              CREATE TABLE numbering_plan_quota (
+                plan_code VARCHAR(64) NOT NULL,
+                rule_limit INT NOT NULL,
+                monthly_allocation_limit BIGINT NOT NULL,
+                enabled TINYINT(1) NOT NULL DEFAULT 1,
+                created_at DATETIME(6) NOT NULL,
+                updated_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (plan_code)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+              CREATE TABLE numbering_tenant_subscription (
+                tenant_id VARCHAR(64) NOT NULL,
+                plan_code VARCHAR(64) NOT NULL,
+                rule_limit_override INT NULL,
+                monthly_allocation_limit_override BIGINT NULL,
+                enabled TINYINT(1) NOT NULL DEFAULT 1,
+                created_at DATETIME(6) NOT NULL,
+                updated_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (tenant_id),
+                KEY idx_numbering_subscription_plan (plan_code)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+              INSERT INTO numbering_plan_quota
+                (plan_code, rule_limit, monthly_allocation_limit, enabled, created_at, updated_at)
+              VALUES ('FREE', 5, 10000, 1, NOW(), NOW()),
+                     ('STANDARD', 50, 1000000, 1, NOW(), NOW()),
+                     ('ENTERPRISE', -1, -1, 1, NOW(), NOW());
+
+              INSERT INTO numbering_tenant_subscription
+                (tenant_id, plan_code, rule_limit_override, monthly_allocation_limit_override,
+                 enabled, created_at, updated_at)
+              SELECT CAST(tenant.id AS CHAR),
+                     CASE WHEN UPPER(COALESCE(tenant.plan_code, '')) IN ('FREE', 'STANDARD', 'ENTERPRISE')
+                          THEN UPPER(tenant.plan_code) ELSE 'STANDARD' END,
+                     NULL, NULL, 1, NOW(), NOW()
+              FROM tenant
+              WHERE NOT EXISTS (SELECT 1 FROM numbering_tenant_subscription subscription
+                WHERE subscription.tenant_id = CAST(tenant.id AS CHAR));
+
+  - changeSet:
+      id: 238-numbering-saas-template-quota-carriers
+      author: codex
+      comment: 编号 SaaS 治理权限、接口及按钮载体；与 DDL 分离以支持失败安全重跑
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              INSERT INTO permission (permission_code, permission_name, module_code, action_code,
+                permission_type, description, enabled, built_in_flag, tenant_id, created_at, updated_at)
+              SELECT spec.permission_code, spec.permission_name, 'numbering', spec.action_code,
+                     'OTHER', spec.permission_name, 1, 1, scope.id, NOW(), NOW()
+              FROM (SELECT NULL id UNION ALL SELECT id FROM tenant) scope
+              JOIN (
+                SELECT 'numbering:governance:read' permission_code,
+                       '查看编号模板差异和配额' permission_name, 'governance:read' action_code
+                UNION ALL SELECT 'numbering:governance:derive',
+                       '派生缺失编号模板', 'governance:derive'
+              ) spec
+              WHERE NOT EXISTS (SELECT 1 FROM permission existing
+                WHERE existing.tenant_id <=> scope.id
+                  AND existing.permission_code = spec.permission_code);
+
+              INSERT IGNORE INTO role_permission (tenant_id, role_id, permission_id, created_by, created_at)
+              SELECT role_entity.tenant_id, role_entity.id, permission_entity.id, NULL, NOW()
+              FROM role role_entity
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id <=> role_entity.tenant_id
+               AND permission_entity.permission_code IN (
+                 'numbering:governance:read', 'numbering:governance:derive')
+              WHERE role_entity.code = 'ROLE_TENANT_ADMIN' AND role_entity.enabled = 1;
+
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT permission_entity.tenant_id,
+                     CASE WHEN permission_entity.tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     spec.name, spec.title, spec.uri, spec.method,
+                     spec.permission_code, permission_entity.id, 1, NOW(), NOW()
+              FROM permission permission_entity
+              JOIN (
+                SELECT 'numbering-governance-quota' name, '查看编号配额' title,
+                       '/sys/numbering/governance/quota' uri, 'GET' method,
+                       'numbering:governance:read' permission_code
+                UNION ALL SELECT 'numbering-governance-template-diff', '查看编号模板差异',
+                       '/sys/numbering/governance/template-diff', 'GET',
+                       'numbering:governance:read'
+                UNION ALL SELECT 'numbering-governance-derive', '派生缺失编号模板',
+                       '/sys/numbering/governance/derive-missing', 'POST',
+                       'numbering:governance:derive'
+              ) spec ON spec.permission_code = permission_entity.permission_code
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint existing
+                WHERE existing.tenant_id <=> permission_entity.tenant_id
+                  AND existing.method = spec.method AND existing.uri = spec.uri);
+
+              INSERT IGNORE INTO api_endpoint_permission_requirement
+                (tenant_id, api_endpoint_id, requirement_group, sort_order, permission_id,
+                 negated, created_at, created_by, updated_at, updated_by)
+              SELECT endpoint.tenant_id, endpoint.id, 0, 1, endpoint.required_permission_id,
+                     0, NOW(), NULL, NOW(), NULL
+              FROM api_endpoint endpoint
+              WHERE endpoint.uri IN (
+                '/sys/numbering/governance/quota',
+                '/sys/numbering/governance/template-diff',
+                '/sys/numbering/governance/derive-missing')
+                AND endpoint.required_permission_id IS NOT NULL;
+
+              INSERT INTO ui_action (tenant_id, resource_level, name, title, action_key,
+                page_path, permission, required_permission_id, parent_menu_id, sort, enabled,
+                created_at, created_by, updated_at, updated_by)
+              SELECT menu_entity.tenant_id, menu_entity.resource_level,
+                     'numbering-template-derive', '派生缺失模板', 'numbering-template-derive',
+                     menu_entity.path, permission_entity.permission_code, permission_entity.id,
+                     menu_entity.id, 20, 1, NOW(), NULL, NOW(), NULL
+              FROM menu menu_entity
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id <=> menu_entity.tenant_id
+               AND permission_entity.permission_code = 'numbering:governance:derive'
+              WHERE menu_entity.path = '/system/numbering'
+                AND NOT EXISTS (SELECT 1 FROM ui_action existing
+                  WHERE existing.tenant_id <=> menu_entity.tenant_id
+                    AND CONVERT(existing.page_path USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                        = CONVERT(menu_entity.path USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                    AND CONVERT(existing.permission USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                        = CONVERT(permission_entity.permission_code USING utf8mb4) COLLATE utf8mb4_0900_ai_ci);
+
+              INSERT IGNORE INTO ui_action_permission_requirement
+                (tenant_id, ui_action_id, requirement_group, sort_order, permission_id,
+                 negated, created_at, created_by, updated_at, updated_by)
+              SELECT action_entity.tenant_id, action_entity.id, 0, 1,
+                     action_entity.required_permission_id, 0, NOW(), NULL, NOW(), NULL
+              FROM ui_action action_entity
+              WHERE action_entity.page_path = '/system/numbering'
+                AND action_entity.permission = 'numbering:governance:derive';

@@ -1,0 +1,50 @@
+Running your collection...
+postman
+
+tiny-platform · 认证与本人会话
+
+Folder 框架与协议 / .well-known/oauth-authorization-server
+Sub-folder GET /.well-known/oauth-authorization-server/{issuerKey}
+
+  GET http://localhost:9000/.well-known/oauth-authorization-server/example [200 OK, 1.78 KB, 15 ms]
+  Pass  发现端点返回元数据
+
+Folder 框架与协议 / .well-known/oauth-protected-resource
+Sub-folder GET /.well-known/oauth-protected-resource/{resourcePath}
+
+  GET http://localhost:9000/.well-known/oauth-protected-resource/example [200 OK, 768 B, 3 ms]
+  Pass  发现端点返回元数据
+
+Folder 框架与协议 / .well-known/openid-configuration
+Sub-folder GET /{issuerKey}/.well-known/openid-configuration
+
+  GET http://localhost:9000/example/.well-known/openid-configuration [200 OK, 2.02 KB, 3 ms]
+  Pass  发现端点返回元数据
+
+Folder 框架与协议 / oauth2/jwks
+Sub-folder GET /{issuerKey}/oauth2/jwks
+
+  GET http://localhost:9000/example/oauth2/jwks [200 OK, 952 B, 3 ms]
+  Pass  JWKS 返回公开签名密钥
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                 4 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                 4 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 0 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                 4 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 90 ms                                       |
+-------------------------------------------------------------------
+| total data received: 3.26 KB (approx)                           |
+-------------------------------------------------------------------
+| average response time: 6 ms [min: 3 ms, max: 15 ms, s.d.: 5 ms] |
+-------------------------------------------------------------------
+Publishing run details to postman cloud is currently supported only for collections specified via postman collection id or collections belonging to git linked APIs
+Refer: https://go.pstmn.io/postman-cli-faq

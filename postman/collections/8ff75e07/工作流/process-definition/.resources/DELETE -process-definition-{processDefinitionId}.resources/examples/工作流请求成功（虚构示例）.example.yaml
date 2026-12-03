@@ -1,0 +1,23 @@
+$kind: http-example
+id: a88830ed-a888-578e-884b-d97568faf660
+request:
+  url: "{{baseUrl}}/process/definition/:processDefinitionId"
+  method: DELETE
+  pathVariables:
+    - key: processDefinitionId
+      value: example_process:1:example
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "流程定义删除成功"
+      }
+order: 1000

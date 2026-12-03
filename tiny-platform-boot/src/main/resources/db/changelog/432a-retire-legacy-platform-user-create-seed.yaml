@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 432a-retire-legacy-platform-user-create-seed
+      author: codex
+      comment: Retire the unconditioned platform profile-create seed before the native identity action claims its code.
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - changeSetExecuted:
+                id: 432-pbac-platform-user-create-action
+                author: codex
+                changeLogFile: db/changelog/432-pbac-platform-user-create-action.yaml
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              SET @legacy_create = (
+                SELECT p.id FROM permission p
+                WHERE p.tenant_id IS NULL AND p.permission_code='platform:user:create'
+                  AND p.module_code='platform' AND p.action_code='create' AND p.built_in_flag=TRUE
+                  AND NOT EXISTS (SELECT 1 FROM pbac_policy_release pr WHERE pr.document LIKE '%platform:user:create%')
+                  AND NOT EXISTS (SELECT 1 FROM pbac_identity_command_receipt r WHERE r.operation_kind='platform:user:create')
+                  AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.required_permission_id=p.id OR e.permission=p.permission_code)
+                  AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.permission_id=p.id)
+                  AND NOT EXISTS (SELECT 1 FROM menu_permission_requirement r WHERE r.permission_id=p.id)
+                  AND NOT EXISTS (SELECT 1 FROM ui_action_permission_requirement r WHERE r.permission_id=p.id)
+                  AND NOT EXISTS (
+                    SELECT 1 FROM role_permission rp JOIN role r ON r.id=rp.role_id
+                    LEFT JOIN pbac_grant_condition c ON c.role_permission_id=rp.id
+                    WHERE rp.permission_id=p.id
+                      AND (r.code<>'ROLE_PLATFORM_ADMIN' OR r.tenant_id IS NOT NULL
+                           OR rp.tenant_id IS NOT NULL OR rp.created_by IS NOT NULL OR c.role_permission_id IS NOT NULL)
+                  )
+              );
+              DELETE FROM role_permission WHERE permission_id=@legacy_create;
+              UPDATE permission SET enabled=FALSE,updated_at=NOW() WHERE id=@legacy_create AND enabled=TRUE;
+              SET @legacy_create = NULL;

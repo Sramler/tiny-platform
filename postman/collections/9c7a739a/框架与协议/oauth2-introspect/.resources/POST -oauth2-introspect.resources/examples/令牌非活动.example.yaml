@@ -1,0 +1,28 @@
+$kind: http-example
+id: 4c2a7fd2-3d8c-52cb-b094-355e3db0317f
+request:
+  url: "{{baseUrl}}/oauth2/introspect"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: urlencoded
+    content:
+      - key: token
+        value: "{{protocolToken}}"
+      - key: token_type_hint
+        value: access_token
+        description: 可选，令牌类型提示
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "active": false
+      }
+order: 1000

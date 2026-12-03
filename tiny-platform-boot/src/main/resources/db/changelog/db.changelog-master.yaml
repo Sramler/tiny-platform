@@ -1,0 +1,2333 @@
+databaseChangeLog:
+  # 表结构创建（包含所有业务表和 Quartz 表）
+  - include:
+      file: 002-create-schema.yaml
+      relativeToChangelogFile: true
+
+  # 初始数据插入
+  - include:
+      file: 003-insert-initial-data.yaml
+      relativeToChangelogFile: true
+
+  # 调度中心示例数据（幂等；003 已执行过的库可由此补数据）
+  - include:
+      file: 011-insert-scheduling-demo.yaml
+      relativeToChangelogFile: true
+
+  # scheduling_dag 增加 cron_expression 列（Cron 持久化与重启恢复）
+  - include:
+      file: 012-add-dag-cron-expression.yaml
+      relativeToChangelogFile: true
+
+  # scheduling_task_instance 增加 concurrency_key 与索引（KEYED 并发策略）
+  - include:
+      file: 013-add-task-instance-concurrency-key.yaml
+      relativeToChangelogFile: true
+
+  # 回填 concurrency_key 历史数据（KEYED 兼容）
+  - include:
+      file: 014-backfill-task-instance-concurrency-key.yaml
+      relativeToChangelogFile: true
+
+  # scheduling_task_instance 增加 error_message（失败/超时原因，与 result 分离）
+  - include:
+      file: 015-add-task-instance-error-message.yaml
+      relativeToChangelogFile: true
+
+  # resource.enabled 默认值对齐实体（DEFAULT 1，与 Resource.enabled=true 一致）
+  - include:
+      file: 016-align-resource-enabled-default.yaml
+      relativeToChangelogFile: true
+
+  # resource 类型级约束：接口类型(type=3)必须填写 uri 与 method
+  - include:
+      file: 017-add-resource-api-uri-method-check.yaml
+      relativeToChangelogFile: true
+
+  # auth 表补充 tenant_id 与租户级唯一约束
+  - include:
+      file: 018-add-tenant-id-auth.yaml
+      relativeToChangelogFile: true
+
+  # 租户表与租户外键约束
+  - include:
+      file: 020-add-tenant-table.yaml
+      relativeToChangelogFile: true
+
+  # 扩展租户字段（域名/套餐/配额/联系人）
+  - include:
+      file: 021-extend-tenant-fields.yaml
+      relativeToChangelogFile: true
+
+  # 认证审计租户解析字段（tenant_id 可空 + reason code）
+  - include:
+      file: 022-auth-audit-tenant-resolution.yaml
+      relativeToChangelogFile: true
+
+  # 认证审计租户来源字段（token/session/login_param）
+  - include:
+      file: 023-auth-audit-tenant-source.yaml
+      relativeToChangelogFile: true
+
+  # HTTP 请求日志链路增强：客户端请求ID/租户/issuer/trace来源
+  - include:
+      file: 024-http-request-log-trace-hardening.yaml
+      relativeToChangelogFile: true
+
+  # 幂等表迁移到 Liquibase 管理，避免运行时建表
+  - include:
+      file: 025-create-idempotent-token-table.yaml
+      relativeToChangelogFile: true
+
+  # dict 核心表（fresh install 基础表，供后续字典迁移和初始化复用）
+  - include:
+      file: 025a-create-dict-core-tables.yaml
+      relativeToChangelogFile: true
+
+  # OAuth2 Authorization Server JDBC 基础表（fresh install 基础表）
+  - include:
+      file: 025b-create-oauth2-authorization-tables.yaml
+      relativeToChangelogFile: true
+
+  # dict_type.dict_code 唯一约束调整为租户作用域唯一
+  - include:
+      file: 026-scope-dict-code-by-tenant.yaml
+      relativeToChangelogFile: true
+
+  # 为默认平台租户补充幂等治理菜单与授权
+  - include:
+      file: 027-add-idempotent-ops-menu.yaml
+      relativeToChangelogFile: true
+
+  # 幂等治理控制台：规则表与黑名单表
+  - include:
+      file: 028-create-idempotent-console-tables.yaml
+      relativeToChangelogFile: true
+
+  # 幂等治理指标分钟聚合表
+  - include:
+      file: 029-create-idempotent-metric-minute-table.yaml
+      relativeToChangelogFile: true
+
+  # 幂等治理指标分钟聚合补充 tenant 维度
+  - include:
+      file: 030-add-tenant-id-to-idempotent-metric-minute.yaml
+      relativeToChangelogFile: true
+
+  # 调度实例执行快照 + task_history 补 tenant 维度
+  - include:
+      file: 031-scheduling-execution-snapshot-and-history-tenant.yaml
+      relativeToChangelogFile: true
+
+  # 调度核心表 tenant_id 非空化与租户索引补齐
+  - include:
+      file: 032-tighten-scheduling-tenant-constraints.yaml
+      relativeToChangelogFile: true
+
+  # scheduling_task.code 收紧为租户内唯一
+  - include:
+      file: 033-add-scheduling-task-tenant-code-unique.yaml
+      relativeToChangelogFile: true
+
+  # 约束单 DAG 仅允许一个 ACTIVE 版本
+  - include:
+      file: 034-enforce-single-active-dag-version.yaml
+      relativeToChangelogFile: true
+
+  # 确保 scheduling_dag_version 在 Liquibase 链路下也具备 (dag_id, version_no) 唯一约束
+  - include:
+      file: 035-enforce-dag-version-no-unique.yaml
+      relativeToChangelogFile: true
+
+  # 为 DAG 版本/节点/边补充 tenant_id 并回填收紧约束
+  - include:
+      file: 036-add-tenant-id-to-scheduling-dag-metadata.yaml
+      relativeToChangelogFile: true
+
+  # 为默认租户补充调度 RBAC authority 资源，并授予 ROLE_TENANT_ADMIN 调度全权限
+  - include:
+      file: 037-add-scheduling-rbac-authorities.yaml
+      relativeToChangelogFile: true
+
+  # 清理历史上被复制到非默认租户的平台级菜单与角色绑定
+  - include:
+      file: 038-cleanup-platform-only-menus-from-non-default-tenants.yaml
+      relativeToChangelogFile: true
+
+  # 统一历史权限标识到规范码
+  - include:
+      file: 039-normalize-permission-codes.yaml
+      relativeToChangelogFile: true
+
+  # 统一历史控制面菜单资源 URI 到当前 /sys/* 控制器路径
+  - include:
+      file: 040-normalize-control-plane-resource-uris.yaml
+      relativeToChangelogFile: true
+
+  # 新增 tenant_user membership 与 role_assignment，并回填旧 user/user_role 数据
+  - include:
+      file: 041-add-tenant-user-and-role-assignment.yaml
+      relativeToChangelogFile: true
+
+  # 校验 041 回填一致性：role_assignment 与 user_role 不得有差异
+  - include:
+      file: 042-validate-role-assignment-backfill.yaml
+      relativeToChangelogFile: true
+
+  # 将 user_role 重命名为 user_role_legacy（停止运行时使用，仅保留观察期）
+  - include:
+      file: 043-rename-user-role-legacy.yaml
+      relativeToChangelogFile: true
+
+  # user.tenant_id 可空并删除 uk_user_tenant_username，停双写，授权以 tenant_user 为准
+  - include:
+      file: 044-user-tenant-id-nullable-stop-dual-write.yaml
+      relativeToChangelogFile: true
+
+  # 全局 username 唯一（需先清理跨租户重名）
+  - include:
+      file: 045-user-username-global-unique.yaml
+      relativeToChangelogFile: true
+
+  # role/resource 增加 level、tenant_id 可空；平台模板与 default 解耦准备
+  - include:
+      file: 046-role-resource-level-platform-template.yaml
+      relativeToChangelogFile: true
+
+  # Phase 2 (RBAC3) - role governance tables
+  - include:
+      file: 051-role-hierarchy.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 052-role-mutex.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 053-role-prerequisite.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 054-role-cardinality.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 055-role-constraint-violation-log.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 056-role-constraint-violation-log-indexes.yaml
+      relativeToChangelogFile: true
+
+  # 删除 user_role_legacy 表，结束兼容观察期（运行态仅依赖 role_assignment）
+  - include:
+      file: 047-drop-user-role-legacy.yaml
+      relativeToChangelogFile: true
+
+  # 为 tenant 表增加 lifecycle_status 字段，用于冻结/下线治理（ACTIVE/FROZEN/DECOMMISSIONED）
+  - include:
+      file: 048-tenant-lifecycle-status.yaml
+      relativeToChangelogFile: true
+
+  # Phase 3 - 组织/部门树与用户归属
+  - include:
+      file: 061-organization-unit.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 062-user-unit.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 063-role-assignment-extend-org-dept-scope.yaml
+      relativeToChangelogFile: true
+
+  # Phase 4 - 数据范围（role_data_scope + role_data_scope_item）
+  - include:
+      file: 071-role-data-scope.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 072-role-data-scope-item.yaml
+      relativeToChangelogFile: true
+
+  # Phase 5 - 授权审计日志
+  - include:
+      file: 081-authorization-audit-log.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 082-user-session.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 083-seed-admin-data-scope.yaml
+      relativeToChangelogFile: true
+
+  # 遗留下线 - Legacy cleanup
+  - include:
+      file: 091-cleanup-legacy-admin-code.yaml
+      relativeToChangelogFile: true
+
+  # 平台语义统一：dict tenant_id=0 → NULL，与 role/resource 对齐
+  - include:
+      file: 101-dict-platform-tenant-null.yaml
+      relativeToChangelogFile: true
+
+  # 资源创建者字段：为资源列表 DataScope 提供 owner 维度
+  - include:
+      file: 102-resource-created-by.yaml
+      relativeToChangelogFile: true
+
+  # 回填 dict created_by/updated_by：为字典管理 DataScope 提供 owner 维度
+  - include:
+      file: 103-dict-created-by-backfill.yaml
+      relativeToChangelogFile: true
+
+  # 导出任务补 tenant_id / file_size_bytes：为配额和租户治理提供统计维度
+  - include:
+      file: 104-export-task-tenant-and-file-size.yaml
+      relativeToChangelogFile: true
+
+  # 修复默认租户租户管理员 seed（ROLE_TENANT_ADMIN）与兼容 tenant_id 残留
+  - include:
+      file: 105-repair-default-tenant-role-admin-and-legacy-tenant-id.yaml
+      relativeToChangelogFile: true
+
+  # 修复默认租户内置账号 admin/user 的基础角色赋权
+  - include:
+      file: 106-repair-default-tenant-builtins-role-assignment.yaml
+      relativeToChangelogFile: true
+
+  # 回填各租户 ROLE_TENANT_ADMIN 缺失资源绑定，保证细粒度权限可下发
+  - include:
+      file: 107-backfill-role-admin-resource-bindings.yaml
+      relativeToChangelogFile: true
+
+  # 回填各租户 ROLE_TENANT_ADMIN 的平台模板权限绑定（排除平台专属权限）
+  - include:
+      file: 108-backfill-role-admin-platform-template-bindings.yaml
+      relativeToChangelogFile: true
+
+  # 回填字典细粒度权限资源并绑定 ROLE_TENANT_ADMIN
+  - include:
+      file: 109-backfill-dict-authority-resources-and-bindings.yaml
+      relativeToChangelogFile: true
+
+  # 回填用户/角色/菜单/资源管理 READ 权限并绑定 ROLE_TENANT_ADMIN
+  - include:
+      file: 110-backfill-core-management-read-authorities.yaml
+      relativeToChangelogFile: true
+
+  # user_authentication_method：tenant_id 可空（全局认证方式）+ auth_scope_key 唯一约束 + 查询回退语义
+  - include:
+      file: 111-user-auth-method-global-tenant-fallback.yaml
+      relativeToChangelogFile: true
+
+  # 平台角色严格收口：平台模板统一 ROLE_PLATFORM_*，移除平台侧 ROLE_ADMIN/ROLE_SYSTEM_ADMIN 别名
+  - include:
+      file: 112-platform-role-strict-normalization.yaml
+      relativeToChangelogFile: true
+
+  # 租户角色严格收口：TENANT 侧管理员统一 ROLE_TENANT_ADMIN，移除 tenant 侧 ROLE_ADMIN
+  - include:
+      file: 113-tenant-admin-role-strict-normalization.yaml
+      relativeToChangelogFile: true
+
+  # PermissionRefactor Phase A：新增 permission / role_permission 表（仅结构，不切运行时链路）
+  - include:
+      file: 114-permission-refactor-phase-a-ddl.yaml
+      relativeToChangelogFile: true
+
+  # PermissionRefactor Phase B：从 resource.permission 抽取 permission 主数据（仅数据就绪，不切运行时链路）
+  - include:
+      file: 115-permission-refactor-phase-b-backfill.yaml
+      relativeToChangelogFile: true
+
+  # PermissionRefactor Phase C：回填 role_permission（仅关系数据就绪，不切运行时链路）
+  - include:
+      file: 116-permission-refactor-phase-c-role-permission-backfill.yaml
+      relativeToChangelogFile: true
+
+  # PermissionRefactor：删除遗留 role_resource 表（应用已切 role_permission 主链路）
+  - include:
+      file: 117-drop-role-resource-legacy.yaml
+      relativeToChangelogFile: true
+
+  # 资源表归一化 tenant 键（normalized_tenant_id），用于平台模板克隆的 join 口径一致性
+  - include:
+      file: 118-resource-normalized-tenant-id.yaml
+      relativeToChangelogFile: true
+
+  # 平台模板补齐：ROLE_TENANT_ADMIN 授权 system:org:list/view 所需的 permission/resource/role_permission 链路
+  - include:
+      file: 119-platform-template-org-permission-chain.yaml
+      relativeToChangelogFile: true
+
+  # 平台模板补齐：ROLE_PLATFORM_ADMIN 授权 system:tenant:list/view 所需的 permission/role_permission 链路
+  - include:
+      file: 120-platform-template-tenant-mgmt-permission-chain.yaml
+      relativeToChangelogFile: true
+
+  # 平台模板补齐：ROLE_PLATFORM_ADMIN 授权 system:tenant:create 所需的 permission/role_permission 链路
+  - include:
+      file: 121-platform-template-tenant-create-permission-chain.yaml
+      relativeToChangelogFile: true
+
+  # 平台模板补齐：ROLE_PLATFORM_ADMIN 授权 system:tenant:create 所需的 permission/role_permission 链路（兜底插入）
+  - include:
+      file: 122-platform-template-tenant-create-explicit-permission.yaml
+      relativeToChangelogFile: true
+
+  # 资源载体与权限主数据显式绑定（resource.required_permission_id）
+  - include:
+      file: 123-resource-required-permission-id.yaml
+      relativeToChangelogFile: true
+
+  # 历史资源补修：补齐缺失 permission 主数据并修复 required_permission_id 绑定
+  - include:
+      file: 124-backfill-missing-resource-permission-bindings.yaml
+      relativeToChangelogFile: true
+
+  # 拆分载体层：menu / ui_action / api_endpoint，并从 legacy resource 回填
+  - include:
+      file: 125-split-resource-carrier-tables.yaml
+      relativeToChangelogFile: true
+
+  # 载体组合权限需求表（menu/ui_action/api_endpoint）及 group=0 兼容回填
+  - include:
+      file: 126-carrier-permission-requirement-tables.yaml
+      relativeToChangelogFile: true
+
+  # 共享 ID 解耦前置：resource 兼容 locator + carrier id 自增化
+  - include:
+      file: 127-resource-carrier-locator-decoupling.yaml
+      relativeToChangelogFile: true
+
+  # 共享 ID 真解耦：在 requirement 外键不变前提下启用 carrier 主键自增
+  - include:
+      file: 128-carrier-id-autoincrement-safe-migration.yaml
+      relativeToChangelogFile: true
+
+  # user.tenant_id 正式 DROP COLUMN（外键 fk_user_tenant、索引 idx_user_tenant_id 一并清理）
+  - include:
+      file: 129-drop-user-tenant-id-column.yaml
+      relativeToChangelogFile: true
+
+  # 修复 user_authentication_method.tenant_id 仍为 NOT NULL 的漂移，对齐 111 全局认证方式语义
+  - include:
+      file: 130-repair-user-auth-method-tenant-id-nullable.yaml
+      relativeToChangelogFile: true
+
+  # 数据修复：修复资源 URL 格式
+  - include:
+      file: 004-fix-resource-url-format.yaml
+      relativeToChangelogFile: true
+
+  # 清理重复数据（在添加唯一约束之前）
+  - include:
+      file: 006-cleanup-duplicate-resources.yaml
+      relativeToChangelogFile: true
+
+  # 添加 resource 表唯一约束
+  - include:
+      file: 005-add-resource-unique-constraint.yaml
+      relativeToChangelogFile: true
+
+  # 扩展 demo_export_usage 表字段
+  - include:
+      file: 007-extend-demo-export-usage-fields.yaml
+      relativeToChangelogFile: true
+
+  # demo_export_usage tenant_code -> tenant_id
+  - include:
+      file: 019-rename-demo-export-tenant-id.yaml
+      relativeToChangelogFile: true
+
+  # 为字典表添加内置标识和锁定字段（必须在字典初始化之前执行）
+  - include:
+      file: 009-add-dict-builtin-fields.yaml
+      relativeToChangelogFile: true
+
+  # 初始化默认字典数据（幂等执行，不会重复加载）
+  - include:
+      file: 008-init-default-dicts.yaml
+      relativeToChangelogFile: true
+
+  # 存储过程创建（使用 runOnChange 自动检测 SQL 文件变化并重新执行）
+  - changeSet:
+      id: create-demo-export-usage-procedure
+      author: tiny
+      runOnChange: true
+      comment: 创建/更新 demo_export_usage 测试数据生成存储过程
+      validCheckSum:
+        - ANY
+      changes:
+        - sql:
+            dbms: mysql
+            sql: "DROP PROCEDURE IF EXISTS sp_generate_demo_export_usage"
+        - sqlFile:
+            path: 001-create-demo-export-usage-procedure.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+            stripComments: false
+
+  # 遗留下线：resource 总表已退化为兼容壳，最终物理删除
+  - include:
+      file: 131-drop-resource-legacy.yaml
+      relativeToChangelogFile: true
+
+  # 默认租户 ROLE_TENANT_ADMIN 绑定 scheduling:*（037 仅 role_resource→ROLE_ADMIN，116 未覆盖 tenant admin）
+  - include:
+      file: 132-bind-default-tenant-admin-scheduling-wildcard.yaml
+      relativeToChangelogFile: true
+
+  # 认证域物理拆层预埋：新增凭证表与作用域策略表（仅建模，不切运行时读写）
+  - include:
+      file: 133-user-auth-credential-and-scope-policy-ddl.yaml
+      relativeToChangelogFile: true
+
+  # 认证域旧表物理下线：user_authentication_method（已由新模型替代）
+  - include:
+      file: 134-drop-user-authentication-method.yaml
+      relativeToChangelogFile: true
+
+  # CARD-13A 数据收口：将 CARD-06 回填的 GLOBAL 策略复制到 TENANT:{id} 与 PLATFORM（避免读侧单 scope_key 断链）
+  - include:
+      file: 135-duplicate-global-auth-scope-policy-card-13a.yaml
+      relativeToChangelogFile: true
+
+  # CARD-13B：补全角色约束控制面 api_endpoint，避免集成测试/真实链路被统一守卫 fail-closed
+  - include:
+      file: 136-backfill-role-constraint-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # CARD-13B 收口：136 历史基线仅 tenant_id=1；本变更按 tenant 表 + 平台模板 permission 全量补登记（幂等）
+  - include:
+      file: 137-backfill-role-constraint-api-endpoints-all-scopes.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台模板中 platform_admin 可运行的幂等治理 / 审计菜单链，并回填 tenant admin 审计模板权限
+  - include:
+      file: 138-backfill-platform-admin-runtime-menus.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台运行态菜单 requirement rows，避免 fail-closed evaluator 将新菜单误判为不可见
+  - include:
+      file: 139-backfill-platform-runtime-menu-requirements.yaml
+      relativeToChangelogFile: true
+
+  # 补齐 Permission Control 与 role-permission 主契约 API 的 api_endpoint requirement，避免统一守卫 fail-closed
+  - include:
+      file: 140-backfill-permission-control-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 补齐租户控制面新增读接口 api_endpoint requirement，避免统一守卫 fail-closed
+  - include:
+      file: 141-backfill-tenant-read-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 补齐 platform dict 控制面 api_endpoint requirement，确保统一守卫可达且仅 PLATFORM scope
+  - include:
+      file: 142-backfill-platform-dict-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 平台用户档案与平台用户管理控制面主链
+  - include:
+      file: 143-platform-user-profile-and-api.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台用户控制面与 controller guard 一致的 requirement OR 组，避免统一守卫提前 403
+  - include:
+      file: 144-backfill-platform-user-api-endpoint-or-groups.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台用户治理运行态菜单，避免平台态继续落到 tenant-only 的 /system/user
+  - include:
+      file: 145-backfill-platform-user-runtime-menu.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台侧租户用户代管桥接 API，避免平台治理入口继续回落到 tenant-only 链路
+  - include:
+      file: 146-backfill-platform-tenant-user-bridge-api.yaml
+      relativeToChangelogFile: true
+
+  # 对齐租户治理菜单到 system 目录，并补齐平台模板 ROLE_TENANT_ADMIN 的治理可见链路
+  - include:
+      file: 147-backfill-tenant-governance-system-menus.yaml
+      relativeToChangelogFile: true
+
+  # 对齐系统管理核心菜单到当前 read authority 契约，消除历史旧权限码漂移
+  - include:
+      file: 148-normalize-core-system-menu-permissions.yaml
+      relativeToChangelogFile: true
+
+  # 回填租户管理员用户治理写权限，恢复用户页运行时按钮可见性
+  - include:
+      file: 149-backfill-tenant-admin-user-management-write-permissions.yaml
+      relativeToChangelogFile: true
+
+  # 补齐角色/菜单/资源页 ui_action carrier 与租户管理员按钮权限，避免运行时继续缺按钮
+  - include:
+      file: 150-backfill-tenant-admin-runtime-ui-action-permissions.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台模板 exportTestData 菜单的 permission 绑定，避免 rollout 检查继续报未绑定载体
+  - include:
+      file: 151-backfill-platform-export-test-data-menu-permission.yaml
+      relativeToChangelogFile: true
+
+  # 对齐平台 system 根菜单到 platform tenant list 权限，避免 fresh DB 保留未绑定根目录
+  - include:
+      file: 152-backfill-platform-system-root-permission.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台字典运行态菜单与权限链路，避免平台态继续落到 tenant-only 的 /system/dict
+  - include:
+      file: 153-backfill-platform-dict-runtime-menu.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台用户角色绑定接口 api_endpoint requirement，避免统一守卫 fail-closed
+  - include:
+      file: 154-backfill-platform-user-role-binding-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台角色候选 lookup 接口 api_endpoint requirement，避免 /platform/users 继续依赖 /sys/roles
+  - include:
+      file: 155-backfill-platform-role-options-api-endpoint.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台 RBAC3 控制面 API 的 api_endpoint requirement，避免统一守卫 fail-closed
+  - include:
+      file: 156-backfill-platform-role-constraints-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 平台 RBAC3 约束与违例日志按 tenant_id IS NULL 入库
+  - include:
+      file: 157-platform-role-constraints-tenant-nullable.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台 RBAC3 DELETE 控制面 endpoint requirement，避免统一守卫继续 fail-closed
+  - include:
+      file: 158-backfill-platform-role-constraints-delete-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 平台 RBAC3 null-tenant 约束记录补 normalized_tenant_id 唯一键，避免 MySQL NULL 唯一语义失效
+  - include:
+      file: 159-platform-role-constraints-normalized-tenant-unique.yaml
+      relativeToChangelogFile: true
+
+  # 补齐平台 RBAC3 运行态菜单（/platform/role-constraints）
+  - include:
+      file: 160-backfill-platform-rbac3-runtime-menu.yaml
+      relativeToChangelogFile: true
+
+  # 对齐平台角色候选 lookup 与平台 RBAC3 菜单 permission requirement
+  - include:
+      file: 161-align-platform-role-lookup-and-rbac3-menu-requirements.yaml
+      relativeToChangelogFile: true
+
+  # 平台角色治理列 + 平台角色赋权审批表
+  - include:
+      file: 162-platform-role-governance-and-assignment-request-ddl.yaml
+      relativeToChangelogFile: true
+
+  # 平台角色审批权限、ROLE_PLATFORM_ADMIN 绑定、api_endpoint requirement
+  - include:
+      file: 163-platform-role-approval-permissions-and-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 平台角色赋权审批页菜单与 menu requirement OR 组
+  - include:
+      file: 164-backfill-platform-role-assignment-requests-menu.yaml
+      relativeToChangelogFile: true
+
+  # GET /platform/role-assignment-requests 与菜单 OR 组对齐，避免仅有 submit/approve 等权限时统一守卫 403
+  - include:
+      file: 165-align-platform-role-assignment-requests-get-or-requirements.yaml
+      relativeToChangelogFile: true
+
+  # /platform/roles/options 补齐审批提交权限，避免 submit-only 用户无法读取角色候选
+  - include:
+      file: 166-align-platform-role-options-with-approval-submit.yaml
+      relativeToChangelogFile: true
+
+  # 平台角色赋权审批请求补 pending 唯一约束，避免并发重复提交
+  - include:
+      file: 164-platform-role-assignment-request-pending-unique.yaml
+      relativeToChangelogFile: true
+
+  # CARD-PR-09：ROLE_PLATFORM_ADMIN 绑定平台 RBAC3 控制面权限（菜单 /platform/role-constraints 可见）
+  - include:
+      file: 167-backfill-role-platform-admin-rbac3-permissions.yaml
+      relativeToChangelogFile: true
+
+  # 清理平台态历史 tenant-only RBAC3 菜单，避免平台误入 /system/role/constraint
+  - include:
+      file: 168-cleanup-legacy-platform-role-constraint-menu.yaml
+      relativeToChangelogFile: true
+
+  # 补齐 PLATFORM 作用域租户管理页 ui_action carrier，恢复 platform_admin 的新建等运行时按钮
+  - include:
+      file: 169-backfill-platform-tenant-runtime-ui-actions.yaml
+      relativeToChangelogFile: true
+
+  # 补齐 POST /sys/tenants/precheck 的 api_endpoint requirement，避免统一守卫 fail-closed 误拦截
+  - include:
+      file: 170-backfill-tenant-precheck-api-endpoint.yaml
+      relativeToChangelogFile: true
+
+  # 清理租户侧误复制的 /platform/** carrier，避免平台控制面污染租户副本与权限目录
+  - include:
+      file: 171-cleanup-tenant-copied-platform-carriers.yaml
+      relativeToChangelogFile: true
+
+  # 回填租户侧仍合法存在的控制面 endpoint requirement，清完 /platform/** 后补闭合统一守卫链路
+  - include:
+      file: 172-backfill-tenant-legit-api-endpoint-requirements.yaml
+      relativeToChangelogFile: true
+
+  # 修复租户审计 orphan ui_action 并补齐 tenant ui_action requirement，恢复运行时按钮载体一致性
+  - include:
+      file: 173-rebind-tenant-audit-ui-actions-and-backfill-requirements.yaml
+      relativeToChangelogFile: true
+
+  # 规范化 scheduling 运行态菜单与 legacy 调度旧码，恢复平台/租户侧调度菜单一致性
+  - include:
+      file: 174-normalize-scheduling-runtime-menus.yaml
+      relativeToChangelogFile: true
+
+  # 规范化 workflow 菜单 / role binding / /process api carrier，收口 legacy workflow 页面旧码
+  - include:
+      file: 175-normalize-workflow-runtime-menus-and-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 修复 system 根菜单误绑 system:tenant:list，统一回到 system:entry:view
+  - include:
+      file: 176-normalize-system-root-entry-permission.yaml
+      relativeToChangelogFile: true
+
+  # 恢复高级工具 monitor 根目录权限，避免 workflow / scheduling 子树因父目录权限 disabled 被整体隐藏
+  - include:
+      file: 177-enable-monitor-root-entry-permission.yaml
+      relativeToChangelogFile: true
+
+  # 将平台模板中的调度 / 工作流菜单收口到 /platform 模块页，平台侧使用原生 PLATFORM 运行态
+  - include:
+      file: 178-backfill-platform-runtime-console-menus.yaml
+      relativeToChangelogFile: true
+
+  # 平台调度运行记录使用 tenant_id IS NULL，与租户侧数据隔离
+  - include:
+      file: 179-enable-platform-native-runtime-tenant-null.yaml
+      relativeToChangelogFile: true
+
+  # 修复已执行旧平台运行态菜单回填的环境，避免平台菜单继续指向已移除的桥接组件
+  - include:
+      file: 180-fix-platform-runtime-menu-components.yaml
+      relativeToChangelogFile: true
+
+  # 运行态版本存储表，用于菜单配置版本等可校验缓存失效
+  - include:
+      file: 181-runtime-version-store.yaml
+      relativeToChangelogFile: true
+
+  # 运行态版本表更名为版本信号表，避免与应用 runtime 版本产生歧义
+  - include:
+      file: 182-rename-runtime-version-signal.yaml
+      relativeToChangelogFile: true
+
+  # 用户 token 安全状态，独立承载 tokenVersion / tokenNotBefore 等强制失效信号
+  - include:
+      file: 183-user-token-security-state.yaml
+      relativeToChangelogFile: true
+
+  # 流程设计态模型表，保存 BPMN 草稿并以 PLATFORM/TENANT scope 隔离
+  - include:
+      file: 184-process-model.yaml
+      relativeToChangelogFile: true
+
+  # 平台侧工作流模板业务资产：角色、权限码与角色权限绑定
+  - include:
+      file: 185-platform-workflow-template-business-assets.yaml
+      relativeToChangelogFile: true
+
+  # 流程业务申请单表：承载审批申请、状态流和业务回写结果
+  - include:
+      file: 186-workflow-business-request.yaml
+      relativeToChangelogFile: true
+
+  # 工作流治理资产表：承接 connector/template/config 审批后的真实业务落点
+  - include:
+      file: 187-workflow-governance-asset.yaml
+      relativeToChangelogFile: true
+
+  # BFF Session 登录后的平台租户控制面基础接口载体，保持统一守卫 fail-closed
+  - include:
+      file: 188-backfill-platform-tenant-control-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # Spring Session JDBC 共享存储表；memory/redis 模式不会写入这些表。
+  - include:
+      file: 189-spring-session-jdbc.yaml
+      relativeToChangelogFile: true
+
+  # 修复载体 required_permission_id 与默认兼容 requirement 的历史漂移
+  - include:
+      file: 190-repair-carrier-compatibility-requirements.yaml
+      relativeToChangelogFile: true
+
+  # 平台管理员租户控制权限在应用权限缓存初始化前完成绑定
+  - include:
+      file: 191-bind-platform-admin-tenant-control-permissions.yaml
+      relativeToChangelogFile: true
+
+  # 调度真实运行接口的平台模板；租户初始化按统一载体链克隆
+  - include:
+      file: 192-backfill-scheduling-runtime-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 全新库先建立 scheduling:*，再补偿注册调度 API 模板，避免 data.sql 初始化时序依赖
+  - include:
+      file: 193-seed-scheduling-permission-before-api-templates.yaml
+      relativeToChangelogFile: true
+
+  # 历史租户未走新版 bootstrap，补齐调度权限、API 模板与 requirement
+  - include:
+      file: 194-backfill-existing-tenant-scheduling-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 调度只读列表使用 console:view，写操作继续要求 scheduling:*
+  - include:
+      file: 195-align-scheduling-read-endpoint-requirements.yaml
+      relativeToChangelogFile: true
+
+  # fresh DB 不继承历史 PLATFORM 基础权限/菜单；先补模板，供 196/197 控制面载体生成消费。
+  - include:
+      file: 205a-ensure-platform-resource-management-menu.yaml
+      relativeToChangelogFile: true
+
+  # PLATFORM 角色目录仍由 /sys/roles 提供，只读访问必须有精确 endpoint 载体。
+  - include:
+      file: 196-backfill-platform-role-list-api-endpoint.yaml
+      relativeToChangelogFile: true
+
+  # PLATFORM 基础角色/菜单/资源控制面载体，避免管理页逐接口 fail-closed。
+  - include:
+      file: 197-backfill-platform-foundation-control-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 调度 DAG 历史页读取载体，避免列表/统计/运行记录被统一守卫 fail-closed。
+  - include:
+      file: 198-backfill-scheduling-history-read-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 全新库先建立 scheduling:console:view，再生成历史页读取模板与存量租户载体。
+  - include:
+      file: 199-seed-scheduling-history-read-permission-and-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # DAG 节点记录弹窗初始化读取版本节点，统一守卫要求精确 endpoint 载体。
+  - include:
+      file: 200-backfill-scheduling-dag-version-nodes-read-endpoint.yaml
+      relativeToChangelogFile: true
+
+  # 调度编排后半程更新、重试、停止、节点触发及暂停恢复操作载体。
+  - include:
+      file: 201-backfill-scheduling-orchestration-operation-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 认证审计页面列表、统计概览与导出接口的完整统一守卫载体闭包。
+  - include:
+      file: 202-backfill-authentication-audit-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 授权审计页面及历史只读查询接口的完整统一守卫载体闭包。
+  - include:
+      file: 203-backfill-authorization-audit-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # 平台资源模板控制面写权限回填，避免 ROLE_PLATFORM_ADMIN 只能查看却没有任何操作按钮。
+  - include:
+      file: 204-bind-platform-admin-resource-management-permissions.yaml
+      relativeToChangelogFile: true
+
+  # 审计 API 按 scope + method + uri 收口，补齐 purge 并修复错误权限 requirement。
+  - include:
+      file: 205-normalize-audit-api-endpoint-closure.yaml
+      relativeToChangelogFile: true
+
+  # PLATFORM 资源管理按钮与写接口按固定规范闭合，不再依赖租户载体反推平台模板。
+  - include:
+      file: 206-close-platform-resource-management-carriers.yaml
+      relativeToChangelogFile: true
+
+  # PLATFORM 资源排序写接口补偿闭包，与普通编辑共用 system:resource:edit。
+  - include:
+      file: 207-close-platform-resource-sort-api-endpoint.yaml
+      relativeToChangelogFile: true
+
+  # 审计 API 运行时等价模板去重：尾斜杠与占位符异名不得形成多个守卫候选。
+  - include:
+      file: 208-deduplicate-audit-runtime-equivalent-api-endpoints.yaml
+      relativeToChangelogFile: true
+
+  # PLATFORM 资源管理 API 运行时等价模板去重：尾斜杠与占位符异名不得形成多个守卫候选。
+  - include:
+      file: 209-deduplicate-platform-resource-runtime-equivalent-api-endpoints.yaml
+      relativeToChangelogFile: true
+  # 按 SchedulingController 细粒度权限闭合全部运行时 endpoint，不复活 scheduling:* 通配权限
+  - include:
+      file: 210-normalize-scheduling-controller-api-endpoint-closure.yaml
+      relativeToChangelogFile: true
+  # 闭合已发布管理面、幂等与导出 Controller 的细粒度 endpoint requirement
+  - include:
+      file: 211-close-guarded-controller-api-endpoint-gaps.yaml
+      relativeToChangelogFile: true
+  # scheduling:* 禁用后，以细粒度权限恢复 ROLE_TENANT_ADMIN 的既有调度管理语义
+  - include:
+      file: 212-bind-tenant-admin-scheduling-fine-grained-permissions.yaml
+      relativeToChangelogFile: true
+  # 补齐平台租户用户列表与租户 active-scope 写载体，避免 fresh DB 依赖历史 endpoint 行。
+  - include:
+      file: 213-close-fresh-db-session-control-endpoints.yaml
+      relativeToChangelogFile: true
+  # 补齐 fresh DB 的 PLATFORM 角色/菜单页面及按钮闭包，避免动态路由缺失且 ui_action 永远不加载。
+  - include:
+      file: 214-close-fresh-db-platform-role-menu-carriers.yaml
+      relativeToChangelogFile: true
+  # Vue 管理面固定为 HttpOnly Session；删除历史浏览器 OAuth 客户端，外部 Bearer 客户端独立注册。
+  - include:
+      file: 215-remove-vue-oauth-client.yaml
+      relativeToChangelogFile: true
+  # 服务间 OAuth client 不允许保留历史默认明文密钥；仅在运行时注入密钥后重新注册。
+  - include:
+      file: 216-reset-service-oauth-client-secret.yaml
+      relativeToChangelogFile: true
+  # 编号规则租户控制面：权限模板、存量租户、ROLE_TENANT_ADMIN 与 API requirement 完整闭包。
+  - include:
+      file: 217-close-numbering-rule-api-carriers.yaml
+      relativeToChangelogFile: true
+  # 结构化编号规则：策略快照与有序元素源定义。
+  - include:
+      file: 218-extend-numbering-structured-rule.yaml
+      relativeToChangelogFile: true
+  # 结构化规则草稿 Controller 与 numbering:rule:create 载体闭包。
+  - include:
+      file: 219-close-numbering-structured-draft-api-carrier.yaml
+      relativeToChangelogFile: true
+  # 结构化规则版本读取权限、租户管理员绑定与 GET 载体闭包。
+  - include:
+      file: 220-close-numbering-structured-rule-read-carrier.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 221-add-numbering-draft-version-lock.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 222-close-numbering-structured-rule-update-carrier.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 223-close-numbering-copy-draft-api-carrier.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 224-close-numbering-rule-list-api-carriers.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 225-close-numbering-detailed-preview-carrier.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 226-add-numbering-allocation-source-type.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 227-close-numbering-manual-number-carrier.yaml
+      relativeToChangelogFile: true
+  # 编号流水台账与状态历史查询载体；只暴露当前租户数据。
+  - include:
+      file: 228-close-numbering-ledger-read-carriers.yaml
+      relativeToChangelogFile: true
+  # 退号、作废、换号人工干预载体；权限只注册，不默认赋予任何角色。
+  - include:
+      file: 229-close-numbering-intervention-carriers.yaml
+      relativeToChangelogFile: true
+  # 草稿删除与已发布规则停用；高风险权限不默认赋予内置角色。
+  - include:
+      file: 230-close-numbering-rule-lifecycle-carriers.yaml
+      relativeToChangelogFile: true
+  # 数据库驱动的规则定时发布队列及受保护管理接口。
+  - include:
+      file: 231-numbering-scheduled-publication.yaml
+      relativeToChangelogFile: true
+  # 编号生成调用入口、操作主体、关联 ID 与执行节点审计字段。
+  - include:
+      file: 232-add-numbering-invocation-audit.yaml
+      relativeToChangelogFile: true
+  # 编码日志 CSV 导出 API 载体。
+  - include:
+      file: 233-close-numbering-log-export-carrier.yaml
+      relativeToChangelogFile: true
+  # 重复策略进入运行态数据库约束；非正式编号可显式允许重复。
+  - include:
+      file: 234-numbering-runtime-duplicate-policy.yaml
+      relativeToChangelogFile: true
+  # 编号规则控制面不可缺失的前后快照与调用主体审计。
+  - include:
+      file: 235-numbering-rule-administration-audit.yaml
+      relativeToChangelogFile: true
+  # 多租户预占过期扫描的数据库租约与节点故障接管状态。
+  - include:
+      file: 236-numbering-reservation-expiry-cluster-lease.yaml
+      relativeToChangelogFile: true
+  # 编号规则管理真实页面对应的菜单、按钮与权限需求闭包。
+  - include:
+      file: 237-close-numbering-rule-menu-ui-actions.yaml
+      relativeToChangelogFile: true
+  # 编号平台模板派生、差异与租户套餐配额。
+  - include:
+      file: 238-numbering-saas-template-quota.yaml
+      relativeToChangelogFile: true
+  # 月发号配额的并发安全使用量账本。
+  - include:
+      file: 239-numbering-monthly-quota-ledger.yaml
+      relativeToChangelogFile: true
+  # 推拉回写、拆合冲换关系，外部标识和可靠事件发件箱。
+  - include:
+      file: 240-numbering-business-flow-external-outbox.yaml
+      relativeToChangelogFile: true
+  # 编号业务流 Web API 的权限与真实路由载体闭包。
+  - include:
+      file: 241-close-numbering-business-flow-api-carriers.yaml
+      relativeToChangelogFile: true
+  # 监管编号过账账簿、红冲/作废双人治理和长期审计。
+  - include:
+      file: 242-numbering-regulatory-ledger-governance.yaml
+      relativeToChangelogFile: true
+  # 监管操作租户级 SHA-256 哈希链及数据库不可更新/删除保护。
+  - include:
+      file: 243-numbering-regulatory-tamper-evident-audit.yaml
+      relativeToChangelogFile: true
+  # 监管账簿读、过账、申请和独立审批权限载体。
+  - include:
+      file: 244-close-numbering-regulatory-api-carriers.yaml
+      relativeToChangelogFile: true
+  # 平台管理员仅治理平台编号模板，租户运行态编号能力保持隔离。
+  - include:
+      file: 245-numbering-platform-template-scope.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 246-user-stable-code.yaml
+      relativeToChangelogFile: true
+  # 历史 OIDC 调试菜单迁移到 identity-ui 的平台 Token 调试页。
+  - include:
+      file: 247-migrate-legacy-oidc-debug-menu.yaml
+      relativeToChangelogFile: true
+  # 推进菜单配置版本，避免已登录浏览器继续命中旧 OIDC 菜单缓存。
+  - include:
+      file: 248-bump-menu-version-after-oidc-debug-migration.yaml
+      relativeToChangelogFile: true
+  # 导出模块同时支持 PLATFORM / TENANT，使用各自权限与 API 载体。
+  - include:
+      file: 249-enable-platform-export-module.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 250-tenant-role-list-api-carrier.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 251-tenant-foundation-api-carriers.yaml
+      relativeToChangelogFile: true
+  - include:
+      # 252 retained as historical executed source; superseded to support differing DB defaults.
+      file: 253-process-model-api-carriers-collation.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 254-export-usage-tenant-pagination-index.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 255-merge-scheduling-task-execution-definition.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 256-scheduling-standalone-task-api.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 257-scheduling-task-owner.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 258-scheduling-task-block-strategy.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 259-scheduling-worker-routing.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 260-scheduling-route-collation.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 261-scheduling-task-trigger.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 262-scheduling-auto-switch.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 263-task-chain-menu-title.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 264-chain-execution-policy.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 265-chain-fixed-rate.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 266-scheduling-chain-contract.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 267-scheduling-chain-tables.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 268-remove-dag-table-views.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 269-chain-storage-model.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 270-scheduling-runtime-node.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 271-scheduling-chain-audit-types.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 272-scheduling-handler-execution.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 273-scheduling-execution-log.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 274-chain-control-nodes.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 275-chain-run-search.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 276-chain-java-job-class.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 277-chain-single-enable.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 278-chain-contract-names.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 279-pbac-policy-release.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 280-chain-run-drain.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 281-chain-menu-components.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 282-handler-control-ledger.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 283-numbering-sequence-state-carrier.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 284-demo-export-platform-scope.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 285-pbac-approval-detail-carrier.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 286-pbac-workflow-task-claim.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 287-pbac-workflow-task-complete.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 288-pbac-workflow-task-read.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 289-remove-instance-task-read-bypass.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 290-pbac-workflow-instance-state.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 291-pbac-workflow-instance-read.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 292-pbac-workflow-history-read.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 293-pbac-workflow-instance-delete.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 294-pbac-workflow-instance-start.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 295-pbac-workflow-definition-operations.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 296-pbac-workflow-definition-read.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 297-pbac-policy-consumer.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 298-pbac-policy-proposals.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 299-pbac-policy-publication-carriers.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 300-pbac-policy-publication-menu.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 301-pbac-workflow-deployment-read.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 302-pbac-workflow-deployment-delete.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 303-pbac-workflow-deployment-create.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 304-pbac-workflow-model-mutations.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 305-pbac-workflow-model-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 306-pbac-workflow-model-drafts.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 307-pbac-workflow-model-deploy.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 308-pbac-workflow-content-tools.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 309-pbac-workflow-engine-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 310-pbac-platform-role-catalog.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 311-pbac-approval-precheck-carrier.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 312-pbac-platform-user-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 313-pbac-platform-role-delta.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 314-pbac-platform-user-mutations.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 315-retire-role-resource-alias.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 316-pbac-managed-role-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 317-pbac-role-permission-delta.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 318-pbac-role-permission-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: db/changelog/319-pbac-role-definitions.yaml
+
+  - include:
+      file: 320-pbac-permission-queries.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 321-pbac-permission-status.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 322-pbac-authorization-audit-retention.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 323-pbac-audit-retention-index.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 324-pbac-authorization-audit-queries.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 325-pbac-authentication-audit-queries.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 326-pbac-role-member-deltas.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 327-pbac-self-login-history.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 328-pbac-user-role-deltas.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 329-pbac-role-constraint-violations.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 330-pbac-role-constraint-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 331-pbac-role-constraint-mutations.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 332-pbac-idempotent-metrics.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 333-retire-idempotent-metrics-alias.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 334-pbac-idempotent-console.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 335-pbac-token-inspection.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 406-carrier-permission-nullable-prerequisite.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 336-pbac-platform-dictionary.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 337-dictionary-actor-identity.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 338-dictionary-overlay-identity.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 339-pbac-tenant-dictionary.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 340-numbering-publication-authority.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 341-pbac-numbering-rules.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 342-pbac-menu-administration.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 343-retire-menu-parent-template-alias.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 344-pbac-menu-navigation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 345-pbac-leaf-carrier-administration.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 346-pbac-ui-action-navigation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 347-pbac-tenant-user-list.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: db/changelog/348-pbac-platform-tenant-user-read.yaml
+
+  - include:
+      file: db/changelog/349-pbac-tenant-directory.yaml
+
+  - include:
+      file: db/changelog/350-pbac-tenant-authorization-summary.yaml
+
+  - include:
+      file: db/changelog/351-pbac-tenant-lifecycle.yaml
+
+  - include:
+      file: db/changelog/352-pbac-tenant-profile.yaml
+
+  - include:
+      file: db/changelog/353-pbac-numbering-ledger.yaml
+
+  - include:
+      file: db/changelog/354-pbac-numbering-allocation.yaml
+
+  - include:
+      file: db/changelog/355-numbering-regulatory-authority.yaml
+
+  - include:
+      file: db/changelog/356-pbac-numbering-regulatory.yaml
+
+  - include:
+      file: db/changelog/357-numbering-business-flow-authority.yaml
+  - include:
+      file: db/changelog/358-pbac-numbering-business-flow.yaml
+
+  - include:
+      file: db/changelog/359-numbering-template-provenance.yaml
+  - include:
+      file: db/changelog/360-pbac-numbering-governance.yaml
+  - include:
+      file: db/changelog/361-tenant-membership-revision.yaml
+  - include:
+      file: db/changelog/362-pbac-tenant-membership.yaml
+  - include:
+      file: db/changelog/363-pbac-membership-batch-retire-global-user-lifecycle.yaml
+
+  - include:
+      file: db/changelog/364-run-control-authority.yaml
+  - include:
+      file: db/changelog/365-pbac-run-control.yaml
+
+  - include:
+      file: db/changelog/366-pbac-organization-query.yaml
+
+  - include:
+      file: db/changelog/367-pbac-export-task-query.yaml
+
+  - include:
+      file: db/changelog/368-pbac-scheduling-audit-query.yaml
+
+  - include:
+      file: db/changelog/369-pbac-scheduling-audit-menu.yaml
+
+  - include:
+      file: db/changelog/370-quarantine-empty-scheduling-history-duplicates.yaml
+
+  - include:
+      file: db/changelog/371-pbac-scheduling-cluster.yaml
+
+  - include:
+      file: db/changelog/372-pbac-scheduling-executor-query.yaml
+
+  - include:
+      file: db/changelog/373-pbac-scheduling-task-type-query.yaml
+
+  - include:
+      file: db/changelog/374-pbac-task-type-command-state.yaml
+
+  - include:
+      file: db/changelog/375-pbac-task-type-command-carriers.yaml
+
+  - include:
+      file: db/changelog/376-pbac-scheduling-task-query.yaml
+
+  - include:
+      file: 377-pbac-task-command-state.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 378-pbac-task-command-carriers.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 379-pbac-task-schedule-activation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 380-pbac-chain-command-state.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 381-pbac-chain-root-carriers.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 382-pbac-chain-version-command-state.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 383-pbac-chain-viewport-command-state.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 384-pbac-chain-version-carriers.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 385-retire-chain-partial-graph-carriers.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 386-pbac-durable-delegation-source-proof.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: db/changelog/387-pbac-scheduling-execution-lease.yaml
+  - include:
+      file: 388-pbac-workflow-business-delegation.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 389-pbac-workload-principal.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: db/changelog/390-pbac-chain-execution-state.yaml
+
+  - include:
+      file: 391-pbac-native-grant-condition-commands.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 392-pbac-tenant-provision-credential.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 393-pbac-workflow-native-actions-snapshots.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 394-pbac-schedule-consent.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: db/changelog/395-pbac-scheduling-explicit-consent.yaml
+
+  - include:
+      file: 398-pbac-native-tenant-baseline.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 397-pbac-administrative-organization-affiliation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 396-pbac-scheduling-native-runtime-commands.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 399-pbac-workflow-prepared-confirmation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 400-pbac-native-tenant-provision-intent.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 402-pbac-access-definition-revision.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 404-pbac-tenant-baseline-selection.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 403-pbac-scheduling-native-runtime-reads.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 401-pbac-organization-definition-commands.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 409-pbac-native-tenant-submission-and-baseline-diff.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: db/changelog/405-pbac-scheduling-native-handler-control.yaml
+
+  - include:
+      file: db/changelog/410-pbac-scheduling-independent-cover-control.yaml
+
+  - include:
+      file: 408-native-credential-realm.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 411-native-identity-totp-carriers.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 412-native-identity-ui-carriers.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 413-pbac-workflow-cancellation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 417-native-numbering-publication-authorization.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 407-pbac-native-export.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 414-native-demo-control.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 415-pbac-atomic-authority-conversion.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 416-pbac-scoped-avatar.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 418-pbac-first-policy-publication.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 420-pbac-structural-carrier-receipt.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 421-pbac-authentication-protocol-carrier-receipt.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 422-pbac-platform-member-read-dependencies.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 423-human-self-entitlement-receipt.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 424-pbac-session-cutover-receipt.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 425-workload-governance-receipt.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 426-human-policy-governance-entitlement.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 427-pbac-policy-proposal-original-proof.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 428-human-policy-governance-lifecycle.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 429-pbac-platform-role-delegation-catalog.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 430-pbac-platform-administrator-approval-baseline.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 431-pbac-platform-user-provision.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 432a-retire-legacy-platform-user-create-seed.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 432-pbac-platform-user-create-action.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 433-platform-user-create-initialization.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 434-account-totp.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 435-self-service-menu-dependencies.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 436-role-reviewer-initialization.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 437-account-password.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 438-platform-initial-role-transition.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 439-builtin-user.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 440-platform-governance-reviewer.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 441-general-governance-reviewer.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 442-resource-api-dependencies.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 443a-platform-user-presentation-bootstrap.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 443-platform-user-presentation.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 444-explicit-role-navigation.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 445-tenant-navigation-presentation.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 446-user-governance-label.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 447-user-governance-tabs.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 448-account-workbench-and-menu-residuals.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 449-account-workbench-retired-requirement.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 450-explicit-account-page-grants.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 451-platform-user-read-dependencies.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 452-platform-user-write-dependencies.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 453-user-governance-button-mapping.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 454-platform-user-batch-delete.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 455-policy-governance-recovery.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 456-platform-user-delete-initialization.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 457-api-endpoint-dependents.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 458-platform-password-reset.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 459-unified-account-soft-delete.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 460-resource-api-carrier-closure.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 461-native-demo-api-carrier-closure.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 462-resource-presentation-lineage-repair.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 463-resource-api-dependency-closure.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 464-platform-run-control-carriers.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 465-resource-presentation-catalogue.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 466-parent-direct-api-dependencies.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 467-api-resource-bindings.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 468-resource-requirements-revision.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 469-operation-verification.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 470-operation-verification-presentation.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 471-operation-verification-dedicated-presentation.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 472-reviewed-resource-display-names.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 473-unreferenced-authority-carriers.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 474-reviewed-retired-carriers.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 475-normalize-presentation-identifiers.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 476-unified-resource-identifiers.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 477-page-presentation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: db/changelog/478-route-page-tabs.json
+
+  - include:
+      file: 479-source-authorization.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 480-tenant-policy-initialization.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 481-role-hierarchy-child-lock-index.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 482-legacy-totp-resource-security.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 483-local-resource-lock-indexes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 484-grant-authority-limits.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 485-operation-data-configuration.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 486-self-login-history-baseline.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 487-demo-edit-function.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 488-cross-module-reference-contract.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 489-fixed-navigation-prerequisites.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 490-platform-resource-single-delete.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 491-platform-numbering-version-selection.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 492-platform-viewport-optional-dependency.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 493-tenant-dictionary-presentation-lineage.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 494-tenant-numbering-presentation-closure.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 495-explicit-field-authorization.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 496-create-field-authorization.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 497-retire-tenant-credential-operations.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 498-membership-entry-dependency.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 499-tenant-membership-presentation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 500-resource-field-display.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 501-handler-reconciliation-state.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 502-existing-optional-gesture-dependencies.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 503-tenant-detail-gestures.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 504-tenant-execution-control-gestures.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 505-api-dependency-semantics.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 506-reviewed-api-dependency-semantics.json
+      relativeToChangelogFile: true
+
+  - include:
+      file: 507-api-execution-selection.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 508-configured-action-authorization.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 509-api-reset-execution-requirements.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 511-handler-result-disposition.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 512-api-composite-execution-requirements.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 513-scheduling-result-discard-configuration.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 514-platform-role-assignment-request-expiry.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 515-platform-role-assignment-exact-revocation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: db/changelog/516-scheduling-dispatch-diagnostics.yaml
+
+  - include:
+      file: 517-native-demo-command-result-configuration.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: db/changelog/518-scheduling-control-cleanup-diagnostics.yaml
+
+  - include:
+      file: 519-workload-independent-source.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 520-workload-source-governance.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 521-workload-governance-configuration.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 522-workload-governance-canonical-repair.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 523-workload-governance-container.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 524-demo-generation-dispatch-diagnostics.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 525-native-demo-retry-configuration.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 526-native-demo-generation-reservation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 527-demo-generation-cleanup-diagnostics.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 528-demo-cleanup-recovery-receipt.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 529-native-export-phase-diagnostics.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 530-native-export-retention-recovery-receipt.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 531-role-approval-submit-optional-search.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 532-platform-governance-requester-identity.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 533-demo-edit-candidates.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 534-tenant-membership-join.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 535-tenant-membership-join-binding-family.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 536-tenant-membership-delegation-receipts.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 537-tenant-membership-join-entry.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 538-platform-tenant-membership.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 539-platform-tenant-membership-entry.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 540-tenant-membership-invitation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 541-tenant-membership-invitation-configuration.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 542-tenant-membership-function-entries.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 543-reviewed-standalone-role-actions.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 544-tenant-role-display-name-cleanup.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 545-grant-condition-action-dependencies.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 546-grant-condition-execution-point-backfill.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 547-chain-version-refresh-dependencies.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 548-chain-root-refresh-dependencies.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 549-numbering-grpc-standalone-actions.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 550-organization-action-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 551-export-task-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 552-tenant-dictionary-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 553-audit-page-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 554-numbering-rule-list-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 555-numbering-draft-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 556-workflow-task-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 557-workflow-instance-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 558-workflow-deployment-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 559-workflow-definition-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 560-workflow-model-groups-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 561-workflow-model-validation-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 562-scheduling-definition-list-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 563-scheduling-subchain-reference.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 564-scheduling-control-log-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 565-scheduling-run-list-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 566-tenant-role-assignment-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 567-tenant-role-constraint-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 568-tenant-workflow-instance-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 569-export-submit-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 570-numbering-ledger-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 571-numbering-governance-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 572-numbering-derive-refresh.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 574-scheduling-executor-reference-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 575-workflow-start-execution-point.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 576-numbering-rule-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 577-carrier-edit-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 578-carrier-create-delete-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 579-resource-requirement-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 580-menu-management-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 581-resource-menu-single-delete.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 582-workflow-page-list-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 583-resource-page-list-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 584-role-page-list-execution-point.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 585-tenant-scheduling-page-list-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 586-governance-page-list-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 587-organization-tree-execution-point.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 588-scheduling-viewport-execution-points.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 589-crud-permission-display-names.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 590-crud-edit-action-identities.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 591-crud-read-action-split.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 592-role-edit-form.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 593-crud-subresource-action-identities.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 594-tenant-user-list-identity.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 595-retire-unused-crud-identities.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 596-retire-platform-user-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 597-retire-legacy-management-crud.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 598-permission-catalog-crud.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 599-retire-permission-catalog-read.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 600-workflow-crud-suffixes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 601-audit-list-suffixes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 602-dictionary-edit-suffixes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 603-scheduling-edit-suffixes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 604-configuration-edit-suffixes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 605-profile-edit-suffixes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 606-demo-usage-edit-suffixes.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 607-tenant-user-profile-edit-form.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 608-managed-reviewer-approve-presentation.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 609-ui-action-function-reference.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 610-tenant-user-management-module.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 611-menu-content-page-reference.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 612-authorization-audit-summary-index.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 613-async-task-trace-links.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 614-oidc-public-subject-binding.yaml
+      relativeToChangelogFile: true

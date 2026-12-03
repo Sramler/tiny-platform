@@ -1,0 +1,1 @@
+{"scan":"all src/main/java Java sources excluding target","parser":"JDK javac syntax tree; parse only","sourceFiles":1320,"selectedTypes":373,"instanceFieldsAndRecordComponents":1647,"parseErrors":0,"includesInheritedFields":false,"resolvesJsonNames":false,"businessFieldCoverageConfirmed":false}

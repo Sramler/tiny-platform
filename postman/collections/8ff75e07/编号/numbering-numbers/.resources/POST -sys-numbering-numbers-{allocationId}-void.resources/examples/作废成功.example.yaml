@@ -1,0 +1,27 @@
+$kind: http-example
+id: baade764-56a7-5d80-8f1d-8999dc922373
+request:
+  url: "{{baseUrl}}/sys/numbering/numbers/:allocationId/void"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: allocationId
+      value: "42"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "requestId": "demo-number-void-42",
+        "reason": "演示作废编号"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

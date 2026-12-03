@@ -1,0 +1,36 @@
+{
+  "classes": [
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.HandlerResultDispositionTest",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "e17b217aaa629a6475a72ed346d2af989c3c319fe4ff327635b0e048cb58b460"
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationBoundaryTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "f3613944b7a495cb562074f87d99177c2d535938890ab5089e6c9317a0e7fe72"
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.controller.HandlerControlControllerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "107b06aafc9eeaa521653b5e698ae1a8bd0a257e25d69410d06f00b4c84257e3"
+    }
+  ],
+  "totalTests": 51,
+  "log": "/private/tmp/tiny-disposition-replay-fix-tests.log",
+  "logSha256": "9b8ee1dab2fef8bfa8d581552999118133957cd42a15a72e10af78913bb59067",
+  "success": true,
+  "sourceSha256": {
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/HandlerResultDispositionService.java": "f6162da0e7d0e854c620bc46b27f7275f9f38b49226f80d0862be6c3093e4390",
+    "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/HandlerResultDispositionTest.java": "83b784623269247c0f73582c3f22c2f78a617f884a2876e81a889fcd7c057cee"
+  }
+}

@@ -1,0 +1,9 @@
+phase	pair	execution_in_pair	index_choice	status	event_groups	event_count	elapsed_ms
+warmup	0	1	ignore_idx_aal_summary	ok	30	2028929	2886.293
+warmup	0	2	optimizer_default	ok	30	2028929	1506.338
+measured	1	1	ignore_idx_aal_summary	ok	30	2028929	2969.472
+measured	1	2	optimizer_default	ok	30	2028929	1499.000
+measured	2	1	optimizer_default	ok	30	2028929	1497.151
+measured	2	2	ignore_idx_aal_summary	ok	30	2028929	2849.077
+measured	3	1	ignore_idx_aal_summary	ok	30	2028929	2860.865
+measured	3	2	optimizer_default	ok	30	2028929	1500.715

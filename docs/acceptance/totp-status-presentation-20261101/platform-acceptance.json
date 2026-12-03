@@ -1,0 +1,9 @@
+{
+  "subject": "1481",
+  "scope": "PLATFORM",
+  "credentialState": "DISABLED",
+  "enrollmentState": "ACTIVATED",
+  "status": 200,
+  "path": "/profile/setting",
+  "card": "两步验证\n\n两步验证可以为您的账户提供额外的安全保护。\n\n绑定两步验证"
+}

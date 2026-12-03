@@ -1,0 +1,26 @@
+$kind: http-request
+id: 1ed40614-e6a1-5019-9916-91b3469656ca
+name: GET /demo/export-usage/commands/{verb:create|update}/{commandId}/result
+description: |-
+  使用当前有授权的同源会话。无查询参数。
+
+  路径 verb 为 create 或 update。commandId 为原提交 UUID。无请求体。提交结果不明确时，用同一会话查询原命令。
+
+  返回 200。status 为 APPLIED、NOT_APPLIED_FINAL 或 UNKNOWN。APPLIED 包含 mutation，UNKNOWN 时仍无法确认是否执行。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:31`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/commands/:verb/:commandId/result"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: verb
+    value: update
+    description: 必填 · Java 类型 String · 路径匹配 create|update
+  - key: commandId
+    value: "{{demoCommandId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+examples: ./.resources/GET -demo-export-usage-commands-{verb-create-update}-{commandId}.resources/examples
+order: 2000

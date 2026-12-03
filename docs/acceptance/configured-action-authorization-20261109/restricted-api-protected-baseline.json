@@ -1,0 +1,112 @@
+{
+  "capturedAt": "2026-11-09T15:13:23.166012+08:00",
+  "readOnly": true,
+  "allowedTemporaryChange": "API 11 title only; API 13 unchanged",
+  "protectedFieldsExcludeOnly": "API 11 title (API13 title remains protected)",
+  "rows": [
+    {
+      "at": "2026-11-09 15:13:23.000000",
+      "type": "capture",
+      "database": "tiny_web",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+    },
+    {
+      "id": 11,
+      "name": "permission-management-list-get",
+      "path": "/sys/permissions",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "查询权限主数据列表",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1
+    },
+    {
+      "id": 13,
+      "name": "permission-management-detail-get",
+      "path": "/sys/permissions/{id}",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "读取权限主数据详情",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1
+    },
+    {
+      "sort": 1,
+      "type": "requirement",
+      "group": 0,
+      "owner": 11,
+      "negated": 0,
+      "permission": 20383
+    },
+    {
+      "sort": 1,
+      "type": "requirement",
+      "group": 0,
+      "owner": 13,
+      "negated": 0,
+      "permission": 20383
+    },
+    {
+      "api": 11,
+      "type": "uiReference",
+      "owner": 5794,
+      "usage": "REQUIRED",
+      "executionPoint": null
+    },
+    {
+      "id": 319,
+      "path": "/sys/permissions",
+      "type": "binding",
+      "scope": "PLATFORM_OR_TENANT",
+      "usage": "",
+      "method": "GET",
+      "target": "scope",
+      "variables": "{}",
+      "tenantPoint": "permission.list",
+      "platformPoint": "permission.list"
+    },
+    {
+      "id": 321,
+      "path": "/sys/permissions/{id1}",
+      "type": "binding",
+      "scope": "PLATFORM_OR_TENANT",
+      "usage": "",
+      "method": "GET",
+      "target": "{id1}",
+      "variables": "{\"id1\":\"POSITIVE_LONG\"}",
+      "tenantPoint": "permission.detail",
+      "platformPoint": "permission.detail"
+    }
+  ],
+  "protectedRowsSha256": "85ae62ab6e07568a2f60292916383969129fca69bfa782c42ec6fd86a86c59f0",
+  "supplementaryProjectionAndRevisionRead": {
+    "capturedAt": "2026-11-09T15:16:01.362283+08:00",
+    "rows": [
+      {
+        "id": 11,
+        "uriShape": "/sys/permissions",
+        "createdAt": "2026-04-14 18:57:39.000000",
+        "createdBy": null,
+        "updatedAt": "2026-11-09 15:15:19.000000",
+        "updatedBy": 3306,
+        "permission": "access:permission:read",
+        "requiredPermissionId": 20383,
+        "requirementsRevision": 0
+      },
+      {
+        "id": 13,
+        "uriShape": "/sys/permissions/{}",
+        "createdAt": "2026-04-14 18:57:39.000000",
+        "createdBy": null,
+        "updatedAt": "2026-10-31 16:29:23.000000",
+        "updatedBy": null,
+        "permission": "access:permission:read",
+        "requiredPermissionId": 20383,
+        "requirementsRevision": 0
+      }
+    ],
+    "boundary": "Captured after primary baseline. updatedAt/updatedBy are expected audit changes; permission projection, requirement revision, URI shape and creation identity must remain unchanged."
+  }
+}

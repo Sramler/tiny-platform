@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/sys/roles",
+    "method": "POST",
+    "status": 400,
+    "errorCode": "INVALID_ROLE_DEFINITION"
+  },
+  {
+    "path": "/platform/dict/types?page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "errorCode": null
+  },
+  {
+    "path": "/platform/dict/types?dictCode=integration-no-such-dictionary-20261105&page=0&size=5",
+    "method": "GET",
+    "status": 200,
+    "errorCode": null
+  }
+]

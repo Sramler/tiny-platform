@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-workflow</artifactId>
+  <packaging>pom</packaging>
+  <name>Tiny Workflow</name>
+  <modules>
+    <module>tiny-workflow-api</module>
+    <module>tiny-workflow-core</module>
+    <module>tiny-workflow-jpa</module>
+    <module>tiny-workflow-spring</module>
+    <module>tiny-workflow-web</module>
+    <module>tiny-workflow-camunda7</module>
+    <module>tiny-workflow-spring-boot-starter</module>
+  </modules>
+</project>

@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 361-tenant-membership-revision
+      author: tiny-platform
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM tenant_user m LEFT JOIN `user` u ON u.id=m.user_id LEFT JOIN tenant t ON t.id=m.tenant_id WHERE u.id IS NULL OR t.id IS NULL
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE tenant_user ADD COLUMN revision BIGINT NOT NULL DEFAULT 0,
+                ADD CONSTRAINT ck_tenant_membership_revision CHECK (revision >= 0);

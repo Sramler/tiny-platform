@@ -1,0 +1,32 @@
+$kind: http-request
+id: ad58fee3-e045-508c-951e-09aeb31e4eed
+name: GET /platform/users/{id}
+description: |-
+  GET /platform/users/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path：id 必填，取平台用户列表的 content[].userId。无查询参数或请求体。找不到该账号时返回 404。
+
+  使用获准的平台活动作用域。写请求需要同一会话的 CSRF。示例中的账号、角色及修订号为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java:64`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/users/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("平台用户响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.have.property("userId"); pm.expect(body.platformStatus).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-users-{id}.resources/examples
+order: 3000

@@ -1,0 +1,72 @@
+[
+  {
+    "path": "/sys/users/current",
+    "status": 200,
+    "subject": "1481",
+    "scope": "PLATFORM",
+    "tenant": null
+  },
+  {
+    "path": "/self/security/status",
+    "status": 200,
+    "scope": "PLATFORM",
+    "tenant": null
+  },
+  {
+    "path": "/self/identity/profile",
+    "status": 200,
+    "subject": "1481",
+    "scope": "PLATFORM",
+    "tenant": null
+  },
+  {
+    "path": "/self/identity/credential",
+    "status": 200,
+    "subject": "1481",
+    "scope": "PLATFORM",
+    "tenant": null
+  },
+  {
+    "path": "/self/identity/totp",
+    "status": 200,
+    "subject": "1481",
+    "scope": "PLATFORM",
+    "tenant": null
+  },
+  {
+    "path": "/sys/users/current/avatar",
+    "status": 204,
+    "subject": "1481",
+    "scope": "PLATFORM:PLATFORM"
+  },
+  {
+    "path": "/self/security/sessions",
+    "status": 200,
+    "scope": "PLATFORM",
+    "tenant": null,
+    "count": 1,
+    "currentCount": 1,
+    "references": [
+      "d5bf396acb381f77497998aa8f43ff19cf3e10a835d99dd77be319b045513a1a"
+    ]
+  },
+  {
+    "path": "/sys/users/current/login-history?page=0&size=10&sort=createdAt,desc",
+    "status": 200,
+    "tenant": null,
+    "count": 10,
+    "total": "353",
+    "ids": [
+      "3737",
+      "3733",
+      "3730",
+      "3727",
+      "3725",
+      "3724",
+      "3721",
+      "3720",
+      "3719",
+      "3717"
+    ]
+  }
+]

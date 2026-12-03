@@ -1,0 +1,30 @@
+{
+  "backend": [
+    {
+      "name": "com.tiny.platform.accesscontrol.domain.navigation.RoleNavigationCatalogTest",
+      "tests": 10
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ResourceTransactionPolicyDeadlineTest",
+      "tests": 12
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.menu.pbac.ExplicitNavigationSelectionsTest",
+      "tests": 2
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuPresentationTest",
+      "tests": 2
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuSelfServiceProjectionTest",
+      "tests": 12
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationGrantsTest",
+      "tests": 10
+    }
+  ],
+  "backendTotal": 48,
+  "frontendTotal": 22
+}

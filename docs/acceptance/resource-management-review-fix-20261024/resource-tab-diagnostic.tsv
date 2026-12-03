@@ -1,0 +1,5 @@
+id	action_key	page_path	parent_menu_id	enabled	effective_navigation_roles	requirement_actions
+9419	resource-tree	/system/resource	318	1	NULL	access:menu:read
+9420	resource-menu	/system/resource	318	1	NULL	access:menu:read
+9421	resource-ui-actions	/system/resource	318	1	NULL	access:ui-action:list
+9422	resource-api-endpoints	/system/resource	318	1	NULL	access:api-endpoint:list

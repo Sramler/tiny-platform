@@ -1,0 +1,76 @@
+{
+  "url": "http://localhost:5173/system/numbering",
+  "text": "Tiny app\n工作台\n系统管理\n用户管理\n角色管理\n菜单管理\n资源管理\n字典管理\n认证审计\n组织管理\n数据范围\n授权审计\n角色约束\n编号规则\n个人页\n高级工具\nadmin\nTENANT\n工作台\n编号规则\n套餐与配额\n无法取得有效订阅或无配额读取权限\n平台模板差异\n缺失 0\n已修改 0\n租户新增 0\n来源冲突 0\n\t规则编码\t差异\t模板版本\t租户版本\n\n\n暂无数据\n\n编号规则\n刷 新\n新建规则\n无法取得有效订阅或无配额读取权限，创建、复制和派生暂不可用\n规则编码\t状态\t当前版本\t更新时间\t操作\n\n\n暂无数据",
+  "projections": [
+    {
+      "path": "/system/dict",
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T03:56:18.225Z",
+        "items": []
+      }
+    },
+    {
+      "path": "/system/role/constraint",
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T03:56:26.265Z",
+        "items": []
+      }
+    },
+    {
+      "path": "/system/numbering",
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T03:56:26.439Z",
+        "items": [
+          {
+            "id": "5655",
+            "actionKey": "numbering-rule-create",
+            "title": "新建编号规则",
+            "conditional": false
+          },
+          {
+            "id": "5654",
+            "actionKey": "numbering-rule-update",
+            "title": "编辑编号规则",
+            "conditional": false
+          },
+          {
+            "id": "5653",
+            "actionKey": "numbering-rule-preview",
+            "title": "预览编号规则",
+            "conditional": false
+          },
+          {
+            "id": "5652",
+            "actionKey": "numbering-rule-publish",
+            "title": "发布编号规则",
+            "conditional": false
+          },
+          {
+            "id": "5651",
+            "actionKey": "numbering-rule-delete",
+            "title": "删除编号草稿",
+            "conditional": false
+          },
+          {
+            "id": "5650",
+            "actionKey": "numbering-rule-retire",
+            "title": "停用编号规则",
+            "conditional": false
+          }
+        ]
+      }
+    }
+  ]
+}

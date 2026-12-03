@@ -1,0 +1,52 @@
+$kind: http-request
+id: 949be823-1ae6-5930-83fa-d8370b2cb65d
+name: GET /sys/scheduling/tasks
+description: |-
+  GET /sys/scheduling/tasks
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `typeId`（String · 可选）。
+
+  查询参数 `code`（String · 可选）。
+
+  查询参数 `name`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 10）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query 可选 typeId、code、name；page 从 0 开始，size 默认 10。返回 content 和分页字段，content[].id 用于详情。 使用获准的租户活动作用域。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingTaskController.java:9`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/scheduling/tasks?page=0&size=10"
+method: GET
+queryParams:
+  - key: typeId
+    value: "{{typeId}}"
+    disabled: true
+    description: String · 可选
+  - key: code
+    value: "{{code}}"
+    disabled: true
+    description: String · 可选
+  - key: name
+    value: "{{name}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "10"
+    description: int · 可选，默认 10
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度任务响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); pm.expect(body.totalElements).to.match(/^\d+$/); });
+    language: text/javascript
+examples: ./.resources/GET -sys-scheduling-tasks.resources/examples
+order: 1000

@@ -1,0 +1,15 @@
+package com.tiny.platform.infrastructure.export.demo;
+import java.time.*;import java.util.*;import javax.sql.DataSource;
+import org.junit.jupiter.api.*;import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.transaction.PlatformTransactionManager;
+import static org.mockito.Mockito.*;import static org.junit.jupiter.api.Assertions.*;
+class NativeDemoReservationExpiryTest {
+ final JdbcTemplate jdbc=mock(JdbcTemplate.class);
+ final List<NativeDemoReservationExpiry.Expired> audits=new ArrayList<>();
+ NativeDemoReservationExpiry expiry;
+ @BeforeEach void setup()throws Exception{expiry=new NativeDemoReservationExpiry(mock(DataSource.class),mock(PlatformTransactionManager.class),Clock.fixed(Instant.parse("2026-11-17T11:00:00Z"),ZoneOffset.UTC),ZoneOffset.UTC,audits::add);var field=expiry.getClass().getDeclaredField("jdbc");field.setAccessible(true);field.set(expiry,jdbc);}
+ Map<String,Object> row(){return Map.of("id",UUID.randomUUID().toString(),"subject_id",7L,"scope_type","TENANT","scope_id",1L,"input_hash","a".repeat(64),"reservation_expires_at",LocalDateTime.parse("2026-11-17T10:00:00"),"revision",3L);}
+ @Test void onlyExpiredUnsubmittedReservationsAreSelectedAndCommitted(){when(jdbc.queryForList(anyString(),any(Object[].class))).thenAnswer(call->{String sql=call.getArgument(0);assertTrue(sql.contains(NativeDemoReservationExpiry.ELIGIBLE));assertTrue(sql.contains("LIMIT 32 FOR UPDATE SKIP LOCKED"));return List.of(row());});when(jdbc.queryForObject(anyString(),eq(Long.class),any(Object[].class))).thenReturn(0L);when(jdbc.update(anyString(),any(Object[].class))).thenAnswer(call->{String sql=call.getArgument(0);assertTrue(sql.contains("revision=? AND "+NativeDemoReservationExpiry.ELIGIBLE));assertFalse(sql.contains("DELETE"));return 1;});expiry.expireHeld();assertEquals(1,audits.size());}
+ @Test void commitOrManualCancelWinningCasDoesNotProduceExpiryAudit(){when(jdbc.queryForList(anyString(),any(Object[].class))).thenReturn(List.of(row()));when(jdbc.queryForObject(anyString(),eq(Long.class),any(Object[].class))).thenReturn(0L);when(jdbc.update(anyString(),any(Object[].class))).thenReturn(0);expiry.expireHeld();assertTrue(audits.isEmpty());}
+ @Test void physicalRowsAreNeverDeletedOrTerminalized(){when(jdbc.queryForList(anyString(),any(Object[].class))).thenReturn(List.of(row()));when(jdbc.queryForObject(anyString(),eq(Long.class),any(Object[].class))).thenReturn(1L);expiry.expireHeld();verify(jdbc,never()).update(anyString(),any(Object[].class));assertTrue(audits.isEmpty());}
+ @Test void submittedCancelledHistoricalAndUnexpiredRowsAreExcluded(){String sql=NativeDemoReservationExpiry.ELIGIBLE;assertTrue(sql.contains("status='PREPARING'"));assertTrue(sql.contains("reservation_expires_at IS NOT NULL AND reservation_expires_at<=?"));assertTrue(sql.contains("delegation_id IS NULL"));assertTrue(sql.contains("lease_token=0"));assertTrue(sql.contains("authority_until IS NULL"));when(jdbc.queryForList(anyString(),any(Object[].class))).thenReturn(List.of());expiry.expireHeld();verify(jdbc,never()).update(anyString(),any(Object[].class));}
+}

@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "f905a0d0-76e0-5ba1-90cd-0f8e0c08f642",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"ledgerEntryId\": \"7\",\n  \"actionType\": \"VOID\",\n  \"reason\": \"演示作废申请\",\n  \"requestId\": \"demo-void-request\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "a7dc93b0-5fbe-55ef-bd84-01a0709738a1",
+        "type": "incoming",
+        "content": "{\n  \"id\": \"12\",\n  \"ledgerEntryId\": \"7\",\n  \"actionType\": \"VOID\",\n  \"status\": \"PENDING\",\n  \"reason\": \"演示作废申请\",\n  \"requestedBy\": \"requester-demo\",\n  \"requestedAt\": \"2026-12-02T05:00:00Z\"\n}"
+      }
+    ]
+  }
+}

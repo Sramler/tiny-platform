@@ -1,0 +1,50 @@
+$kind: http-request
+id: 394a7bce-5e71-5243-b13a-ff7bed647e6a
+name: POST /sys/numbering/numbers/manual
+description: |-
+  POST /sys/numbering/numbers/manual
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `ruleCode`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}, {"name": "Size", "args": {"max": 64}}]`
+  - `requestId`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}, {"name": "Size", "args": {"max": 128}}]`
+  - `businessType`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}, {"name": "Size", "args": {"max": 64}}]`
+  - `businessId`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}, {"name": "Size", "args": {"max": 128}}]`
+  - `number`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}, {"name": "Size", "args": {"max": 128}}]`
+  - `reason`：`String`，校验声明 `[{"name": "NotBlank", "args": {}}, {"name": "Size", "args": {"max": 500}}]`
+
+  使用允许手工登记的规则。number 支持 1–128 个英文字母、数字或 . _ / -，reason 必填。 需要有相关权限的租户会话和同一会话的 CSRF token。示例业务值需替换。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingOperationController.java:62`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/numbers/manual"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ruleCode": "{{ruleCode}}",
+      "requestId": "{{requestId}}",
+      "businessType": "{{businessType}}",
+      "businessId": "{{businessId}}",
+      "number": "{{number}}",
+      "reason": "{{reason}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.value).to.eql(JSON.parse(pm.variables.replaceIn(pm.request.body.raw)).number); });
+    language: text/javascript
+examples: ./.resources/POST -sys-numbering-numbers-manual.resources/examples
+order: 3000

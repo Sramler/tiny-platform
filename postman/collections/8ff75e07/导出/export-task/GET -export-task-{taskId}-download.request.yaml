@@ -1,0 +1,27 @@
+$kind: http-request
+id: 12ce2a6f-95ba-5c0d-b7dc-1ae485f8ad43
+name: GET /export/task/{taskId}/download
+description: |-
+  使用获准的同源会话 Cookie。
+
+  taskId 必填，取已完成、未过期且仍有权下载的任务 UUID。无查询参数或请求体。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。
+
+  示例标识为虚构，执行前替换。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:42`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/export/task/:taskId/download"
+method: GET
+headers:
+  Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+pathVariables:
+  - key: taskId
+    value: "{{taskId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回 XLSX 附件', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'); });
+    language: text/javascript
+examples: ./.resources/GET -export-task-{taskId}-download.resources/examples
+order: 1000

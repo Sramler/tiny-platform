@@ -1,0 +1,14 @@
+$kind: http-example
+id: 7ffe9d5a-8518-5468-b66e-a3b4e373e9e7
+request:
+  url: "{{baseUrl}}/actuator/threaddump"
+  method: GET
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    WWW-Authenticate: Bearer resource_metadata="http://localhost:9000/.well-known/oauth-protected-resource"
+  body:
+    type: text
+    content: ""
+order: 1000

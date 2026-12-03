@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 369-pbac-scheduling-audit-menu
+      author: tiny-platform
+      comment: Replace audit presentation requirements in their existing groups; never grant roles.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE menu_permission_requirement r
+              JOIN menu m ON m.id=r.menu_id AND m.tenant_id <=> r.tenant_id
+              JOIN permission old_permission ON old_permission.id=r.permission_id AND old_permission.tenant_id <=> r.tenant_id
+              JOIN permission new_permission ON new_permission.tenant_id <=> r.tenant_id
+                AND new_permission.permission_code=IF(r.tenant_id IS NULL,'platform:scheduling:audit:list','scheduling:audit:list')
+              SET r.permission_id=new_permission.id,r.updated_at=NOW()
+              WHERE old_permission.permission_code='scheduling:audit:view';
+              UPDATE menu m
+              JOIN permission old_permission ON old_permission.id=m.required_permission_id AND old_permission.tenant_id <=> m.tenant_id
+              JOIN permission new_permission ON new_permission.tenant_id <=> m.tenant_id
+                AND new_permission.permission_code=IF(m.tenant_id IS NULL,'platform:scheduling:audit:list','scheduling:audit:list')
+              SET m.required_permission_id=new_permission.id,m.permission=new_permission.permission_code,m.updated_at=NOW()
+              WHERE old_permission.permission_code='scheduling:audit:view';
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',t.id,IF(t.id IS NULL,'PLATFORM','TENANT'),t.id,UUID(),1,'pbac-scheduling-audit-menu',NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='pbac-scheduling-audit-menu',updated_at=NOW();

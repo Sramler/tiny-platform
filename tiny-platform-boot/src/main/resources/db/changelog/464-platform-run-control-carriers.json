@@ -1,0 +1,36 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "464-platform-run-control-carriers",
+        "author": "tiny-platform",
+        "comment": "ChainRunControlMetadata/HttpMetadata PLATFORM routes. No source or role grants; preserve disabled TENANT-only workflow carriers.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM permission WHERE tenant_id IS NULL AND permission_code IN ('platform:scheduling:run-control:read','platform:scheduling:run-control:pause','platform:scheduling:run-control:resume') AND enabled=0"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM api_endpoint WHERE tenant_id IS NULL AND BINARY resource_level=BINARY 'PLATFORM' AND uri LIKE '/platform/scheduling/chain/%/run/%/control%' AND enabled=0"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "sql": "CREATE TEMPORARY TABLE resource_run_control_464 AS SELECT 'GET' method,'/platform/scheduling/chain/{chainId}/run/{runId}/control' uri,'read' verb UNION ALL SELECT 'POST' method,'/platform/scheduling/chain/{chainId}/run/{runId}/control/pause' uri,'pause' verb UNION ALL SELECT 'POST' method,'/platform/scheduling/chain/{chainId}/run/{runId}/control/resume' uri,'resume' verb;\nINSERT INTO permission(tenant_id,permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,created_at,updated_at)\nSELECT NULL,CONCAT('platform:scheduling:run-control:',d.verb),CONCAT('平台运行控制：',CASE d.verb WHEN 'read' THEN '查看' WHEN 'pause' THEN '暂停' ELSE '恢复' END),'scheduling-run-control',d.verb,'BUTTON','Existing code-owned PLATFORM run-control action; definition only, no grant',1,0,NOW(),NOW() FROM resource_run_control_464 d WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND BINARY p.permission_code=BINARY CONCAT('platform:scheduling:run-control:',d.verb));\nINSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)\nSELECT NULL,'PLATFORM',CONCAT('platform-run-control-',d.verb),p.permission_name,d.uri,d.method,p.permission_code,p.id,1,NOW(),NOW() FROM resource_run_control_464 d JOIN permission p ON p.tenant_id IS NULL AND BINARY p.permission_code=BINARY CONCAT('platform:scheduling:run-control:',d.verb) AND p.enabled=1\nWHERE NOT EXISTS(SELECT 1 FROM api_endpoint a WHERE a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND BINARY a.uri=BINARY d.uri AND a.method=d.method);\nINSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT NULL,a.id,0,0,p.id,0,NOW(),NOW() FROM api_endpoint a JOIN resource_run_control_464 d ON BINARY a.uri=BINARY d.uri AND a.method=d.method JOIN permission p ON p.tenant_id IS NULL AND BINARY p.permission_code=BINARY CONCAT('platform:scheduling:run-control:',d.verb) AND p.enabled=1\nWHERE a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=a.id);\nDROP TEMPORARY TABLE resource_run_control_464;"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

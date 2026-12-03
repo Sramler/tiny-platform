@@ -1,0 +1,52 @@
+$kind: http-request
+id: ddf4a57b-3bcf-59b8-9447-c1f9378459d1
+name: PUT /sys/organization-commands/{id}
+description: |-
+  PUT /sys/organization-commands/{id}
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 取编辑对象。Body 提交命令 UUID、读取所得 expectedRevision 和完整 definition，保留父组织 ID 字符串。 使用当前获准的租户会话。提交需要会话 CSRF，重试同一意图复用命令 UUID。示例数据为虚构。
+
+  实现来源：`tiny-workforce/tiny-workforce-web/src/main/java/com/tiny/platform/application/controller/org/OrganizationController.java:14`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/organization-commands/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{organizationCommandId}}",
+      "expectedRevision": "{{organizationRevision}}",
+      "definition": {
+        "unitType": "DEPT",
+        "code": "EXAMPLE",
+        "name": "演示部门",
+        "parentId": "30",
+        "sortOrder": 10,
+        "status": "ACTIVE"
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("组织响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-organization-commands-{id}.resources/examples
+order: 4000

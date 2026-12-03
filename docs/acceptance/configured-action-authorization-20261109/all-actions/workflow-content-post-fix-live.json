@@ -1,0 +1,144 @@
+{
+  "capturedAt": "2026-11-09T16:12:40.177159+08:00",
+  "target": "http://localhost:9000",
+  "backendPid": 44911,
+  "scope": "PLATFORM",
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:acceptance:workflow-content-20261109\">\n  <process id=\"RV20261109_CONTENT_ONLY\" name=\"专用内存内容验收\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/><endEvent id=\"end\"/>\n  </process>\n</definitions>",
+  "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+  "contentType": "application/xml; charset=UTF-8",
+  "businessPersistence": "NONE: no model save, deployment or process start requested",
+  "baseline": "docs/acceptance/configured-action-authorization-20261109/all-actions/workflow-content-post-fix-baseline.json",
+  "baselineSha256": "3f5ae4e2d614ad4c6a7e637135bc62578c436cac348f602d7e6f8835a3829e2e",
+  "events": [
+    {
+      "at": "2026-11-09T16:13:09.740038+08:00",
+      "actorId": 1481,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 1481
+      },
+      "method": "POST",
+      "path": "/process/validate",
+      "executionPoint": "workflow-content.validate",
+      "action": "workflow:content:validate",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 200,
+      "response": {
+        "success": true,
+        "valid": true,
+        "message": "BPMN XML 验证通过",
+        "warnings": [
+          "流程 'RV20261109_CONTENT_ONLY' 缺少 historyTimeToLive 设置"
+        ]
+      },
+      "responseCorrelation": {
+        "requestId": "1333f4eccbab45aab931b6ebe59497bd",
+        "traceId": "3750922c8c57e463875368be10244fe1"
+      },
+      "expectedStatus": 200,
+      "statusAssertionPassed": true
+    },
+    {
+      "at": "2026-11-09T16:13:09.938046+08:00",
+      "actorId": 1481,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 1481
+      },
+      "method": "POST",
+      "path": "/process/fix-validation-errors",
+      "executionPoint": "workflow-content.normalize",
+      "action": "workflow:content:normalize",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 200,
+      "response": {
+        "success": true,
+        "valid": true,
+        "message": "BPMN XML 验证通过",
+        "warnings": [],
+        "fixedBpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:camunda=\"http://camunda.org/schema/1.0/bpmn\" expressionLanguage=\"http://www.w3.org/1999/XPath\" targetNamespace=\"urn:tiny:acceptance:workflow-content-20261109\" typeLanguage=\"http://www.w3.org/2001/XMLSchema\">\n    \n  <process camunda:historyTimeToLive=\"30\" id=\"RV20261109_CONTENT_ONLY\" isClosed=\"false\" isExecutable=\"true\" name=\"专用内存内容验收\" processType=\"None\">\n        \n    <startEvent id=\"start\" isInterrupting=\"true\" parallelMultiple=\"false\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n    <endEvent id=\"end\"/>\n      \n  </process>\n  \n</definitions>\n"
+      },
+      "responseCorrelation": {
+        "requestId": "5265ad347018450f9b41bff4ab28c21d",
+        "traceId": "a0497edb92a40207c6ebb077be08998b"
+      },
+      "expectedStatus": 200,
+      "statusAssertionPassed": true
+    },
+    {
+      "at": "2026-11-09T16:13:38.170817+08:00",
+      "actorId": 3289,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 3289
+      },
+      "method": "POST",
+      "path": "/process/validate",
+      "executionPoint": "workflow-content.validate",
+      "action": "workflow:content:validate",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 403,
+      "response": {
+        "detail": "拒绝访问: Content operation requires a current authority source",
+        "instance": "/process/validate",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/process/validate",
+        "traceId": "a2f2ddea06160772e08291bea472a86d",
+        "requestId": "c1a87a2e9c0f4d8ab17b0989bd45f4b1"
+      },
+      "responseCorrelation": {
+        "requestId": "c1a87a2e9c0f4d8ab17b0989bd45f4b1",
+        "traceId": "a2f2ddea06160772e08291bea472a86d"
+      },
+      "expectedStatus": 403,
+      "statusAssertionPassed": true
+    },
+    {
+      "at": "2026-11-09T16:13:38.240999+08:00",
+      "actorId": 3289,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 3289
+      },
+      "method": "POST",
+      "path": "/process/fix-validation-errors",
+      "executionPoint": "workflow-content.normalize",
+      "action": "workflow:content:normalize",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 403,
+      "response": {
+        "detail": "拒绝访问: Content operation requires a current authority source",
+        "instance": "/process/fix-validation-errors",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/process/fix-validation-errors",
+        "traceId": "a1a0e04283960fa17b105cf732ee7948",
+        "requestId": "509323614f78446aa68b0f6a0cc8f8b7"
+      },
+      "responseCorrelation": {
+        "requestId": "509323614f78446aa68b0f6a0cc8f8b7",
+        "traceId": "a1a0e04283960fa17b105cf732ee7948"
+      },
+      "expectedStatus": 403,
+      "statusAssertionPassed": true
+    }
+  ],
+  "evidenceBoundary": "Pure-content authorization allows/denies only. Does not establish deployment, process execution, data scope or revoke behavior.",
+  "allFourExpectedStatuses": true,
+  "validPayloadAcceptedByBothOperations": true
+}

@@ -1,0 +1,17 @@
+{
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/publication/PolicyProposalOriginalEvidence.java": "267d11022be50abc5be385882424b7f55cf7eaa8d2ce925e345f3107bb93d5ee",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/publication/PolicyPublicationConfiguration.java": "812951297cccb2a0160309079f8f305f0a0be8cf3ec91ae19911d1faee7628b8",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/publication/JdbcPolicyPublicationService.java": "d89b75ef0325361d778a2ffa4d2340c625d154a1bc55cc9c2fa342916a648ff6",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/publication/PolicyRecoveryPublicationFence.java": "b7507d1d63069a06665da680160ef65184f97d3e8589ac76f658d880b11c460a",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/accesscontrol/spring/publication/PolicyPublicationDecisionAudit.java": "8b828ea48a29d50f826860f7a96515f4d4ab447a5d88454f7d1c7a87320c6048",
+  "tiny-identity-access/src/main/java/com/tiny/platform/identityaccess/application/port/OriginalAuthenticationProof.java": "66bc4284086d4ac69b5b52210a88cbbe8c8836c15a033f1ec4746475b7c76e53",
+  "tiny-identity-access-spring/src/main/java/com/tiny/platform/core/oauth/security/NativeOriginalAuthenticationProof.java": "dbb4e99587257b3b49340df4a342d1c4a2ea87c6f9d6bc0cd3818d4a6814f655",
+  "tiny-identity-access-spring/src/main/java/com/tiny/platform/core/oauth/security/AuthenticationResponseContext.java": "df23ecf870b598f5f45198be71f2725126721f373b0ce68b0dbb18d45919dbfe",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/core/oauth/security/DefaultAuthenticationResponseContext.java": "8a6a923f22e52e0a2559e0dde6b81e27700781bff439fc7ac827b3f945d17e5c",
+  "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/api/PolicyPublicationUseCase.java": "5163ebdb4dadd25ad40641d179acdecf54d35e5bc2f227fb8451b09e18c3102e",
+  "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/api/RoleNavigationGrantUseCase.java": "a822b41f9bc753c1ce6fe3339cebfd910b561ff89d823d95e95a3abd64b1a46b",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/runtime/MenuRuntimeTreeService.java": "54de1e357133b68d59775bbec86f39ef0991e91246d82f33056915ebb22ca898",
+  "tiny-access-control-web/pom.xml": "f4154fddc1d68091fe844bbbf65f8cfbc3684f5ea278b0a619c44220b5a1d173",
+  "tiny-identity-access-management/pom.xml": "deb5a5af103f0d9635559383142c3e1a17aad5d872841e98fd298e5c8cd58e1e",
+  "scripts/verify-ddd-module-boundaries.sh": "6bc9f7059c07a49bb3cbd8bdebdd271913263992b6735d128809375d2a2fa044"
+}

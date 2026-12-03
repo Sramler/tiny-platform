@@ -1,0 +1,23 @@
+$kind: http-request
+id: e0e2c941-8cb9-5f6b-ab4e-d73da87e9523
+name: GET /self/identity/profile
+description: |-
+  使用本人同源会话 Cookie。
+
+  无输入参数。profile 包含显示名称 displayName、电子邮件 email 和电话 phone。修改前读取 revision 并保留原始字符串。
+
+  返回 subjectId、scopeType、permissionsVersion 和可用的 tenantId，供前端确认响应仍属于当前授权上下文。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java:52`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/identity/profile"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('本人账号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.subjectId).to.be.a('string'); pm.expect(body.revision).to.be.a('string').and.match(/^[1-9][0-9]*$/); pm.expect(body.profile).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/GET -self-identity-profile.resources/examples
+order: 1000

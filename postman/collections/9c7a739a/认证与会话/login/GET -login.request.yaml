@@ -1,0 +1,32 @@
+$kind: http-request
+id: d316db4b-9fd5-57eb-9626-d08953a873c2
+name: GET /login
+description: |-
+  打开登录页面。无路径参数和请求体。查询参数 redirect 可选，传入同源站内路径，默认 /。error 和 message 是可选的页面提示字符串。登录凭据通过 POST /auth/login 提交。
+
+  开发配置返回 302，Location 指向配置的 Vite 页面并携带处理后的查询参数。生产配置转发到 SPA，返回 200 和 HTML。页面操作继续通过浏览器完成。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/LoginController.java:32`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/login?redirect=%2F"
+method: GET
+headers:
+  Accept: text/html
+queryParams:
+  - key: redirect
+    value: "%2F"
+  - key: error
+    value: "true"
+    disabled: true
+  - key: message
+    value: "{{loginPageMessage}}"
+    disabled: true
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回页面或开发跳转', () => { pm.expect(pm.response.code).to.be.oneOf([200,302]); if (pm.response.code === 302) pm.expect(pm.response.headers.get('Location')).to.include('/login'); else pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); });
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/GET -login.resources/examples
+order: 1000

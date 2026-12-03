@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "sql": "SELECT COUNT(*) FROM menu WHERE id=39 AND tenant_id=1 AND resource_level='TENANT' AND path='/scheduling/task' AND type=1 AND enabled=TRUE AND parent_id =25",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM menu WHERE id=25 AND tenant_id=1 AND resource_level='TENANT' AND path='/scheduling' AND type=0 AND enabled=TRUE AND parent_id =17",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM menu WHERE id=17 AND tenant_id=1 AND resource_level='TENANT' AND path='/monitor' AND type=0 AND enabled=TRUE AND parent_id IS NULL",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=20591 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND method='GET' AND uri='/scheduling/execution-log/{instanceId}/control'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=20597 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND method='POST' AND uri='/scheduling/execution-log/{instanceId}/control'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_resource_binding WHERE id=184 AND http_method='POST' AND route_template='/scheduling/execution-log/{log}/control' AND credential_admission='SCOPE_ONLY' AND tenant_execution_point='tenant.scheduling.execution.pause' AND platform_execution_point='platform.scheduling.execution.pause'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597",
+      "expected": "3",
+      "actual": "3",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM permission WHERE id=21442 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:execution:pause'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597 AND tenant_id=1 AND permission_id=21442 AND requirement_group=0 AND negated=FALSE",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM operation_execution_binding WHERE execution_point='tenant.scheduling.execution.pause' AND action='scheduling:execution:pause'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id=1 AND (name='scheduling-execution-pause' OR (page_path='/scheduling/task' AND action_key='scheduling-execution-pause'))",
+      "expected": "0",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM permission WHERE id=21449 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:execution:resume'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597 AND tenant_id=1 AND permission_id=21449 AND requirement_group=1 AND negated=FALSE",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM operation_execution_binding WHERE execution_point='tenant.scheduling.execution.resume' AND action='scheduling:execution:resume'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id=1 AND (name='scheduling-execution-resume' OR (page_path='/scheduling/task' AND action_key='scheduling-execution-resume'))",
+      "expected": "0",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM permission WHERE id=20122 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:execution:terminate'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20597 AND tenant_id=1 AND permission_id=20122 AND requirement_group=2 AND negated=FALSE",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM operation_execution_binding WHERE execution_point='tenant.scheduling.execution.terminate' AND action='scheduling:execution:terminate'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id=1 AND (name='scheduling-execution-terminate' OR (page_path='/scheduling/task' AND action_key='scheduling-execution-terminate'))",
+      "expected": "0",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20591",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20591 AND tenant_id=1 AND permission_id=21397 AND requirement_group=0 AND negated=FALSE",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM permission WHERE id=21397 AND tenant_id=1 AND enabled=TRUE AND permission_code='scheduling:log:read'",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM runtime_version_signal WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+$kind: http-example
+id: 7332424f-fd1c-5120-974e-471eae4be2b6
+request:
+  url: "{{baseUrl}}/export/prepare/sync"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000048",
+        "expectedActorId": "42",
+        "expectedScopeType": "TENANT",
+        "expectedScopeId": "3",
+        "request": {
+          "fileName": "owned",
+          "pageSize": 16,
+          "sheets": [
+            {
+              "name": "users",
+              "dataset": "user",
+              "filters": {},
+              "columns": [
+                {
+                  "title": "Username",
+                  "field": "username",
+                  "children": [],
+                  "metadata": {}
+                }
+              ],
+              "aggregate": null,
+              "options": {}
+            }
+          ]
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000048",
+        "previewId": "00000000-0000-4000-8000-000000000049",
+        "mode": "SYNC",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "releaseEpoch": "7",
+        "expiresAt": "2026-12-02T05:10:00Z"
+      }
+order: 1000

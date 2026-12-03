@@ -1,0 +1,39 @@
+$kind: http-request
+id: 650134af-9e9f-53f7-a72e-fae2e77f0971
+name: POST /process/models/{id}/validate
+description: |-
+  POST /process/models/{id}/validate
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取已保存模型，无请求体。使用 valid、validationStatus 和 warnings 展示校验结果。
+
+  使用获准的同源会话。提交须携带本会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/model/ProcessModelController.java:67`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/models/:id/validate"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("流程模型响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().valid).to.be.a("boolean"); });
+    language: text/javascript
+examples: ./.resources/POST -process-models-{id}-validate.resources/examples
+order: 8000

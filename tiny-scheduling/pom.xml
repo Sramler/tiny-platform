@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-scheduling</artifactId>
+  <packaging>pom</packaging>
+  <name>Tiny Scheduling</name>
+  <modules>
+    <module>tiny-scheduling-api</module>
+    <module>tiny-scheduling-executors</module>
+    <module>tiny-scheduling-core</module>
+    <module>tiny-scheduling-jpa</module>
+    <module>tiny-scheduling-quartz</module>
+    <module>tiny-scheduling-web</module>
+    <module>tiny-scheduling-spring-boot-starter</module>
+    <module>tiny-scheduling-runtime</module>
+  </modules>
+</project>

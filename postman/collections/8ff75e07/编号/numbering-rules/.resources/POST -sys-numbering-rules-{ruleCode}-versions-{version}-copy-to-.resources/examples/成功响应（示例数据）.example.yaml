@@ -1,0 +1,29 @@
+$kind: http-example
+id: 87d0df95-9809-5b7e-b543-86c15672f07b
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/copy-to-draft"
+  method: POST
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: ruleCode
+      value: SO
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "ruleCode": "SO",
+        "version": 2,
+        "lockVersion": 0
+      }
+order: 1000

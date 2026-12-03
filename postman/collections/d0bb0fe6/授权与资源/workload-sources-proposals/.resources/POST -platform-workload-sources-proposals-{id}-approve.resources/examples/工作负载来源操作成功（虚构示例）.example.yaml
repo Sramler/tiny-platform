@@ -1,0 +1,36 @@
+$kind: http-example
+id: f2c5fb8e-4420-5da5-b05f-12cc35d56d04
+request:
+  url: "{{baseUrl}}/platform/workload-sources/proposals/:id/approve"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 00000000-0000-4000-8000-000000000126
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "definitionSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expectedHeadRevision": "4"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "receiptId": "00000000-0000-4000-8000-000000000127",
+        "sourceId": "00000000-0000-4000-8000-000000000125",
+        "principalId": "example-workload",
+        "generation": "2",
+        "definitionSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recordedAt": "2026-12-02T12:15:00Z"
+      }
+order: 1000

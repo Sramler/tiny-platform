@@ -1,0 +1,52 @@
+{
+  "pid": 32805,
+  "profile": "dev",
+  "classpathSha256": "6cfa5ed59060fac99e09c530b1529993ec8f5006befdaac2ada8ecc676630d4e",
+  "startupLines": [
+    "20:57:10.186 [main] INFO  liquibase.ui.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Running Changeset: db/changelog/517-native-demo-command-result-configuration.yaml::517-native-demo-command-result-configuration::tiny-platform",
+    "20:57:10.619 [main] INFO  liquibase.changelog.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - ChangeSet db/changelog/517-native-demo-command-result-configuration.yaml::517-native-demo-command-result-configuration::tiny-platform ran successfully in 431ms",
+    "20:57:10.627 [main] INFO  liquibase.ui.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Running Changeset: db/changelog/518-scheduling-control-cleanup-diagnostics.yaml::518-scheduling-control-cleanup-diagnostics::tiny-platform",
+    "20:57:10.683 [main] INFO  liquibase.changelog.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - ChangeSet db/changelog/518-scheduling-control-cleanup-diagnostics.yaml::518-scheduling-control-cleanup-diagnostics::tiny-platform ran successfully in 56ms",
+    "20:57:31.598 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Tomcat started on port 9000 (http) with context path '/'",
+    "20:57:31.623 [main] INFO  c.tiny.platform.boot.TinyPlatformBootApplication.logStarted:60 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Started TinyPlatformBootApplication in 31.05 seconds (process running for 31.402)"
+  ],
+  "database": [
+    {
+      "kind": "target",
+      "uuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+      "database": "tiny_web"
+    },
+    {
+      "at": "2026-11-10 20:57:10.000000",
+      "id": "517-native-demo-command-result-configuration",
+      "kind": "migration",
+      "checksum": "9:ce520340f57ea4edb773828c56c4e4cd",
+      "execution": "EXECUTED"
+    },
+    {
+      "at": "2026-11-10 20:57:10.000000",
+      "id": "518-scheduling-control-cleanup-diagnostics",
+      "kind": "migration",
+      "checksum": "9:6575a20e4efaeecfc2692db6bc1770ad",
+      "execution": "EXECUTED"
+    },
+    {
+      "kind": "column",
+      "name": "control_state_revision",
+      "type": "bigint",
+      "default": "0",
+      "nullable": "NO"
+    },
+    {
+      "kind": "trigger",
+      "name": "scheduling_run_control_state_revision_bu",
+      "event": "UPDATE",
+      "timing": "BEFORE",
+      "statement": "SET NEW.control_state_revision = CASE\n  WHEN NOT (OLD.status <=> NEW.status) THEN OLD.control_state_revision + 1\n  ELSE OLD.control_state_revision\nEND"
+    },
+    {
+      "kind": "cleanupTable",
+      "count": 0
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+$kind: http-request
+id: 57603d32-8c31-58dc-ac82-0bbd32b3f5de
+name: DELETE /self/security/operation-verification
+description: |-
+  DELETE /self/security/operation-verification
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  查询参数 `nonce`（String · 必填）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query nonce 取同一会话中希望取消的挑战。无请求体，成功返回 204。 使用同源会话。 请求需要该会话的 CSRF。 示例仅使用虚构数据和占位符。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/OperationVerificationController.java:22`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/operation-verification?nonce={{operationVerificationNonce}}"
+method: DELETE
+queryParams:
+  - key: nonce
+    value: "{{operationVerificationNonce}}"
+    description: String · 必填
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("操作验证响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/DELETE -self-security-operation-verification.resources/examples
+order: 1000

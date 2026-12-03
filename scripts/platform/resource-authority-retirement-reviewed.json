@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "name": "system-menu-list-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "",
+      "retiredPermission": "system:menu:list",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "resource-menu"
+      ]
+    },
+    {
+      "name": "system-menu-list-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system",
+      "retiredPermission": "system:menu:list",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "resource-menu"
+      ]
+    },
+    {
+      "name": "system-resource-list-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "",
+      "retiredPermission": "system:resource:list",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "resource-tree"
+      ]
+    },
+    {
+      "name": "system-resource-list-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system",
+      "retiredPermission": "system:resource:list",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "resource-tree"
+      ]
+    },
+    {
+      "name": "menu-create-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:create",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "create"
+      ]
+    },
+    {
+      "name": "menu-create-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:create",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "create"
+      ]
+    },
+    {
+      "name": "menu-edit-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:edit",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "edit"
+      ]
+    },
+    {
+      "name": "menu-edit-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:edit",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "edit"
+      ]
+    },
+    {
+      "name": "menu-delete-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:delete",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "delete"
+      ]
+    },
+    {
+      "name": "menu-delete-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:delete",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "delete"
+      ]
+    },
+    {
+      "name": "menu-batch-delete-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:batch-delete",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "delete"
+      ]
+    },
+    {
+      "name": "menu-batch-delete-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/menu",
+      "retiredPermission": "system:menu:batch-delete",
+      "successorPath": "/system/menu",
+      "successorKeys": [
+        "delete"
+      ]
+    },
+    {
+      "name": "resource-create-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:create",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-create",
+        "ui-action-create",
+        "api-endpoint-create"
+      ]
+    },
+    {
+      "name": "resource-create-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:create",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-create",
+        "ui-action-create",
+        "api-endpoint-create"
+      ]
+    },
+    {
+      "name": "resource-edit-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:edit",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-edit",
+        "ui-action-edit",
+        "api-endpoint-edit"
+      ]
+    },
+    {
+      "name": "resource-edit-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:edit",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-edit",
+        "ui-action-edit",
+        "api-endpoint-edit"
+      ]
+    },
+    {
+      "name": "resource-delete-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:delete",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-delete",
+        "ui-action-delete",
+        "api-endpoint-delete"
+      ]
+    },
+    {
+      "name": "resource-delete-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:delete",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-delete",
+        "ui-action-delete",
+        "api-endpoint-delete"
+      ]
+    },
+    {
+      "name": "resource-batch-delete-authority",
+      "level": "PLATFORM",
+      "tenantId": null,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:batch-delete",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-delete",
+        "ui-action-delete",
+        "api-endpoint-delete"
+      ]
+    },
+    {
+      "name": "resource-batch-delete-authority",
+      "level": "TENANT",
+      "tenantId": 1,
+      "path": "/system/resource",
+      "retiredPermission": "system:resource:batch-delete",
+      "successorPath": "/system/resource",
+      "successorKeys": [
+        "menu-delete",
+        "ui-action-delete",
+        "api-endpoint-delete"
+      ]
+    }
+  ]
+}

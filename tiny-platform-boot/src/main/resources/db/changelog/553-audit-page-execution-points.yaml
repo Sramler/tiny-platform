@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 553-audit-page-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE menu_api_dependency d
+              JOIN menu u ON u.id=d.menu_id AND u.enabled AND u.path IN ('/system/audit/authentication','/system/audit/authorization')
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND BINARY b.scope=BINARY u.resource_level
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND SUBSTRING_INDEX(a.uri,'/audit/',-1) IN ('authentication','authentication/summary','authorization','authorization/summary')
+                AND (e.execution_point LIKE '%-audit.%' OR e.execution_point='authorization-audit.purge');
+
+              UPDATE menu u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.path IN ('/system/audit/authentication','/system/audit/authorization') AND EXISTS (
+                SELECT 1 FROM menu_api_dependency d WHERE d.menu_id=u.id AND d.execution_point LIKE '%-audit.%');
+
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled AND u.page_path IN ('/system/audit/authentication','/system/audit/authorization') AND u.action_key IN ('audit-authentication-export','audit-authorization-export','audit-authorization-purge')
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND BINARY b.scope=BINARY u.resource_level
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND SUBSTRING_INDEX(a.uri,'/audit/',-1) IN ('authentication/export','authorization/export','authorization/purge','authorization','authorization/summary')
+                AND (e.execution_point LIKE '%-audit.%' OR e.execution_point='authorization-audit.purge');
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.page_path IN ('/system/audit/authentication','/system/audit/authorization') AND u.action_key IN ('audit-authentication-export','audit-authorization-export','audit-authorization-purge') AND EXISTS (
+                SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.execution_point LIKE '%-audit.%');
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='AUDIT_PAGE_EXECUTION_POINTS_553',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM menu m JOIN menu_api_dependency d ON d.menu_id=m.id
+                WHERE m.enabled AND m.path IN ('/system/audit/authentication','/system/audit/authorization')
+                  AND m.tenant_id <=> v.tenant_id AND BINARY m.resource_level=BINARY v.scope_type
+                  AND d.execution_point LIKE '%-audit.%');

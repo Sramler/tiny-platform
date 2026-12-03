@@ -1,0 +1,59 @@
+$kind: http-example
+id: f7cb081a-b95b-50b6-967b-b77b0efb4357
+request:
+  url: "{{baseUrl}}/platform/identities/:userId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000046",
+        "expectedRevision": "3",
+        "definition": {
+          "username": "postman.demo",
+          "userCode": "postman-demo",
+          "enabled": true,
+          "accountNonExpired": true,
+          "accountNonLocked": true,
+          "credentialsNonExpired": true
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "11",
+        "scopeType": "PLATFORM",
+        "tenantId": null,
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "revision": "4",
+        "definition": {
+          "username": "postman.demo",
+          "userCode": "postman-demo",
+          "enabled": true,
+          "accountNonExpired": true,
+          "accountNonLocked": true,
+          "credentialsNonExpired": true
+        },
+        "builtin": false,
+        "deleted": false,
+        "editPresentation": {
+          "state": "UNAVAILABLE",
+          "editableFields": []
+        }
+      }
+order: 1000

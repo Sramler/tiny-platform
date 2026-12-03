@@ -1,0 +1,23 @@
+$kind: http-request
+id: b7a0a195-a42e-5ec3-8edc-1b5d844935e0
+name: GET /demo/export-usage/reserve/generate/{commandId}
+description: |-
+  使用有权限的同源会话。无查询参数。
+
+  路径 commandId 必填，为原预留请求的小写 UUID。无请求体。预留响应丢失时用原 UUID 查询。
+
+  成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:24`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/reserve/generate/:commandId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: commandId
+    value: "{{demoCommandId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+examples: ./.resources/GET -demo-export-usage-reserve-generate-{commandId}.resources/examples
+order: 10000

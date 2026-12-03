@@ -1,0 +1,2674 @@
+{
+  "matrixPath": "docs/acceptance/authorization-product-review-20261105/all-actions/matrix.json",
+  "matrixCapturedAt": "2026-11-05 15:51:14 +08:00",
+  "matrixSha256": "88f7f961ee55d2f9a8fd595169afe0f59c25026feca497ab3478c7f1bf61636e",
+  "reviewMethod": "全仓生产TS/Vue搜索HTTP路径、导出函数消费者、路由/模块装载；排除tests/spec和e2e。无运行期抓包，不把字符串未命中证明为不存在外部消费者。",
+  "summary": {
+    "COMPOSITE_AUXILIARY_UNLINKED": 4,
+    "MISSING_ENTRY_ASSOCIATION": 6,
+    "NO_ACTIVE_FRONTEND": 34,
+    "PUBLIC_FOUNDATION": 2,
+    "RETIRED_UI_IMPLEMENTATION": 10,
+    "ACCOUNT_SELF_SERVICE": 4
+  },
+  "items": [
+    {
+      "action": "access:permission:roles:read",
+      "resource": "permission-role",
+      "executionPoints": [
+        "permission.roles.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/permissions/{}/roles",
+          "permission.roles.read"
+        ],
+        [
+          "TENANT",
+          "GET",
+          "/sys/permissions/{}/roles",
+          "permission.roles.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "COMPOSITE_AUXILIARY_UNLINKED",
+      "reason": "查看绑定角色同时读取权限详情与绑定角色，并非独立通用角色列表权。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/routes.ts",
+          "line": 14,
+          "note": "平台权限主数据路由"
+        },
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/pages/platform/permissions/PermissionControl.vue",
+          "line": 127,
+          "note": "Promise.all详情+绑定角色"
+        },
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/pages/platform/permissions/PermissionControl.vue",
+          "line": 212,
+          "note": "查看绑定角色按钮"
+        },
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/api/permission.ts",
+          "line": 53,
+          "note": "HTTP调用"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/platform/permissions",
+        "gesture": "查看绑定角色",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "核对该手势真实载体，将详情及绑定角色作为完整依赖；不要关联到所有角色编辑入口。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "access:permission:status:update",
+      "resource": "permission",
+      "executionPoints": [
+        "permission.status.update"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PATCH",
+          "/sys/permissions/{}/enabled",
+          "permission.status.update"
+        ],
+        [
+          "TENANT",
+          "PATCH",
+          "/sys/permissions/{}/enabled",
+          "permission.status.update"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "MISSING_ENTRY_ASSOCIATION",
+      "reason": "真实开关直接调用状态写接口，页面未按该手势投影控制；矩阵无启用载体。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/pages/platform/permissions/PermissionControl.vue",
+          "line": 208,
+          "note": "启用开关"
+        },
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/pages/platform/permissions/PermissionControl.vue",
+          "line": 113,
+          "note": "状态提交"
+        },
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/api/permission.ts",
+          "line": 57,
+          "note": "PATCH enabled"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/platform/permissions",
+        "gesture": "权限主数据启用开关",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "按主数据启停语义核对专属手势与当前有效目录，补已有关系并接投影；不由普通权限读取/编辑角色权推导状态写权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "identity:membership:list",
+      "resource": "tenant-membership",
+      "executionPoints": [
+        "tenant-membership.list"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/tenant-memberships",
+          "tenant-membership.list"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "MISSING_ENTRY_ASSOCIATION",
+      "reason": "存在实际静态路由和可达页面调用，当前页面以runtimeAuthorities判断，无独立展示投影；矩阵无启用入口关联。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 37,
+          "note": "租户成员真实路由"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 40,
+          "note": "can按identity:membership动作判断"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 58,
+          "note": "列表/单条与批量命令真实调用"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/api/tenantMembership.ts",
+          "line": 32,
+          "note": "实际HTTP路径"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/tenant/memberships",
+        "component": "TenantMemberships.vue",
+        "gesture": "成员列表/刷新",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "先查正式载体目录中此路由及具体手势ID/作用域；仅修复已存在匹配载体的关联，若节点不存在单列产品缺口。不要借此新增业务授权；单条与批量API均纳入同一手势定义。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "identity:membership:read",
+      "resource": "tenant-membership",
+      "executionPoints": [
+        "tenant-membership.read"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/tenant-memberships/{}",
+          "tenant-membership.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "存在API包装，但全仓非测试前端未发现readTenantMembership消费者；当前页命令使用列表返回修订号。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/api/tenantMembership.ts",
+          "line": 18,
+          "note": "详情包装，无页面消费者"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "identity:membership:remove",
+      "resource": "tenant-membership",
+      "executionPoints": [
+        "tenant-membership.remove"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/tenant-memberships/{}/remove",
+          "tenant-membership.remove"
+        ],
+        [
+          "TENANT",
+          "POST",
+          "/sys/tenant-memberships/batch/remove",
+          "tenant-membership.remove"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "MISSING_ENTRY_ASSOCIATION",
+      "reason": "存在实际静态路由和可达页面调用，当前页面以runtimeAuthorities判断，无独立展示投影；矩阵无启用入口关联。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 37,
+          "note": "租户成员真实路由"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 40,
+          "note": "can按identity:membership动作判断"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 76,
+          "note": "列表/单条与批量命令真实调用"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/api/tenantMembership.ts",
+          "line": 26,
+          "note": "实际HTTP路径"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/tenant/memberships",
+        "component": "TenantMemberships.vue",
+        "gesture": "退出租户及批量退出",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "先查正式载体目录中此路由及具体手势ID/作用域；仅修复已存在匹配载体的关联，若节点不存在单列产品缺口。不要借此新增业务授权；单条与批量API均纳入同一手势定义。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "identity:membership:resume",
+      "resource": "tenant-membership",
+      "executionPoints": [
+        "tenant-membership.resume"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/tenant-memberships/{}/resume",
+          "tenant-membership.resume"
+        ],
+        [
+          "TENANT",
+          "POST",
+          "/sys/tenant-memberships/batch/resume",
+          "tenant-membership.resume"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "MISSING_ENTRY_ASSOCIATION",
+      "reason": "存在实际静态路由和可达页面调用，当前页面以runtimeAuthorities判断，无独立展示投影；矩阵无启用入口关联。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 37,
+          "note": "租户成员真实路由"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 40,
+          "note": "can按identity:membership动作判断"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 76,
+          "note": "列表/单条与批量命令真实调用"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/api/tenantMembership.ts",
+          "line": 26,
+          "note": "实际HTTP路径"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/tenant/memberships",
+        "component": "TenantMemberships.vue",
+        "gesture": "恢复资格及批量恢复",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "先查正式载体目录中此路由及具体手势ID/作用域；仅修复已存在匹配载体的关联，若节点不存在单列产品缺口。不要借此新增业务授权；单条与批量API均纳入同一手势定义。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "identity:membership:suspend",
+      "resource": "tenant-membership",
+      "executionPoints": [
+        "tenant-membership.suspend"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/tenant-memberships/{}/suspend",
+          "tenant-membership.suspend"
+        ],
+        [
+          "TENANT",
+          "POST",
+          "/sys/tenant-memberships/batch/suspend",
+          "tenant-membership.suspend"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "MISSING_ENTRY_ASSOCIATION",
+      "reason": "存在实际静态路由和可达页面调用，当前页面以runtimeAuthorities判断，无独立展示投影；矩阵无启用入口关联。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 37,
+          "note": "租户成员真实路由"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 40,
+          "note": "can按identity:membership动作判断"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/user/TenantMemberships.vue",
+          "line": 76,
+          "note": "列表/单条与批量命令真实调用"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/api/tenantMembership.ts",
+          "line": 26,
+          "note": "实际HTTP路径"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/tenant/memberships",
+        "component": "TenantMemberships.vue",
+        "gesture": "暂停资格及批量暂停",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "先查正式载体目录中此路由及具体手势ID/作用域；仅修复已存在匹配载体的关联，若节点不存在单列产品缺口。不要借此新增业务授权；单条与批量API均纳入同一手势定义。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "navigation:menu:read",
+      "resource": "menu-navigation",
+      "executionPoints": [
+        "menu.navigation.structural",
+        "menu.navigation.tree"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/menus/tree",
+          "menu.navigation.tree"
+        ],
+        [
+          "TENANT",
+          "GET",
+          "/sys/menus/tree",
+          "menu.navigation.tree"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "PUBLIC_FOUNDATION",
+      "reason": "当前身份的导航/操作投影基础查询，不是客户独立勾选的业务功能。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/api/menu.ts",
+          "line": 104,
+          "note": "当前导航树请求"
+        },
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/api/navigation.ts",
+          "line": 10,
+          "note": "按页面读取操作投影"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保持基础准入及对象策略，不制造每个页面的递归授权依赖。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "navigation:ui-action:read",
+      "resource": "ui-action-navigation",
+      "executionPoints": [
+        "ui-action.navigation.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/navigation/ui-actions",
+          "ui-action.navigation.read"
+        ],
+        [
+          "TENANT",
+          "GET",
+          "/sys/navigation/ui-actions",
+          "ui-action.navigation.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "PUBLIC_FOUNDATION",
+      "reason": "当前身份的导航/操作投影基础查询，不是客户独立勾选的业务功能。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/api/menu.ts",
+          "line": 104,
+          "note": "当前导航树请求"
+        },
+        {
+          "file": "tiny-platform-ui/packages/access-control-ui/src/api/navigation.ts",
+          "line": 10,
+          "note": "按页面读取操作投影"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保持基础准入及对象策略，不制造每个页面的递归授权依赖。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:allocation:history:read",
+      "resource": "numbering-allocation-history",
+      "executionPoints": [
+        "numbering.ledger.history"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/numbering/numbers/{}/history",
+          "numbering.ledger.history"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:allocation:manual",
+      "resource": "numbering-allocation-command",
+      "executionPoints": [
+        "numbering.allocation.manual"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/numbers/manual",
+          "numbering.allocation.manual"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:allocation:release",
+      "resource": "numbering-allocation-command",
+      "executionPoints": [
+        "numbering.allocation.release"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/numbers/{}/release",
+          "numbering.allocation.release"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:allocation:replace",
+      "resource": "numbering-allocation-command",
+      "executionPoints": [
+        "numbering.allocation.replace"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/numbers/{}/replace",
+          "numbering.allocation.replace"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:allocation:void",
+      "resource": "numbering-allocation-command",
+      "executionPoints": [
+        "numbering.allocation.void"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/numbers/{}/void",
+          "numbering.allocation.void"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:flow:external:list",
+      "resource": "numbering-business-flow",
+      "executionPoints": [
+        "numbering.flow.external.list"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/numbering/business-flow/{}/{}/external-numbers",
+          "numbering.flow.external.list"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:flow:external:register",
+      "resource": "numbering-business-flow",
+      "executionPoints": [
+        "numbering.flow.external.register"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/business-flow/external-numbers",
+          "numbering.flow.external.register"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:flow:relation:link",
+      "resource": "numbering-business-flow",
+      "executionPoints": [
+        "numbering.flow.relation.link"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/business-flow/relations",
+          "numbering.flow.relation.link"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:flow:relation:list",
+      "resource": "numbering-business-flow",
+      "executionPoints": [
+        "numbering.flow.relation.list"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/numbering/business-flow/{}/{}/relations",
+          "numbering.flow.relation.list"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:regulatory:approve",
+      "resource": "numbering-regulatory",
+      "executionPoints": [
+        "numbering.regulatory.approve"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/regulatory/actions/{}/approve",
+          "numbering.regulatory.approve"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:regulatory:list",
+      "resource": "numbering-regulatory",
+      "executionPoints": [
+        "numbering.regulatory.list"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/numbering/regulatory/entries",
+          "numbering.regulatory.list"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:regulatory:post",
+      "resource": "numbering-regulatory",
+      "executionPoints": [
+        "numbering.regulatory.post"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/regulatory/postings",
+          "numbering.regulatory.post"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:regulatory:reject",
+      "resource": "numbering-regulatory",
+      "executionPoints": [
+        "numbering.regulatory.reject"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/regulatory/actions/{}/reject",
+          "numbering.regulatory.reject"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "numbering:regulatory:request",
+      "resource": "numbering-regulatory",
+      "executionPoints": [
+        "numbering.regulatory.request"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/numbering/regulatory/actions",
+          "numbering.regulatory.request"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "编号UI API仅规则、序列状态、编号列表/导出及治理模板；未发现这些号码生命周期/业务流/监管接口的前端请求或消费者。",
+      "evidence": [
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 209,
+          "note": "序列状态"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 224,
+          "note": "当前号码列表"
+        },
+        {
+          "file": "tiny-numbering/tiny-numbering-ui/src/api/numbering.ts",
+          "line": 227,
+          "note": "当前导出"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:blacklist:create",
+      "resource": "idempotent-blacklist",
+      "executionPoints": [
+        "idempotent-console.blacklist.create"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/console/blacklist",
+          "idempotent-console.blacklist.create"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:blacklist:delete",
+      "resource": "idempotent-blacklist",
+      "executionPoints": [
+        "idempotent-console.blacklist.delete"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "DELETE",
+          "/console/blacklist/{}",
+          "idempotent-console.blacklist.delete"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:blacklist:read",
+      "resource": "idempotent-blacklist",
+      "executionPoints": [
+        "idempotent-console.blacklist.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/console/blacklist",
+          "idempotent-console.blacklist.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:record:read",
+      "resource": "idempotent-record",
+      "executionPoints": [
+        "idempotent-console.record.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/console/records",
+          "idempotent-console.record.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:record:retry",
+      "resource": "idempotent-record",
+      "executionPoints": [
+        "idempotent-console.record.retry"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/console/records/retry",
+          "idempotent-console.record.retry"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:rule:create",
+      "resource": "idempotent-rule",
+      "executionPoints": [
+        "idempotent-console.rule.create"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/console/rules",
+          "idempotent-console.rule.create"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:rule:delete",
+      "resource": "idempotent-rule",
+      "executionPoints": [
+        "idempotent-console.rule.delete"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "DELETE",
+          "/console/rules/{}",
+          "idempotent-console.rule.delete"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:rule:read",
+      "resource": "idempotent-rule",
+      "executionPoints": [
+        "idempotent-console.rule.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/console/rules",
+          "idempotent-console.rule.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:rule:status",
+      "resource": "idempotent-rule",
+      "executionPoints": [
+        "idempotent-console.rule.status"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/console/rules/enable",
+          "idempotent-console.rule.status"
+        ],
+        [
+          "PLATFORM",
+          "POST",
+          "/console/rules/disable",
+          "idempotent-console.rule.status"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:idempotent:rule:update",
+      "resource": "idempotent-rule",
+      "executionPoints": [
+        "idempotent-console.rule.update"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PUT",
+          "/console/rules/{}",
+          "idempotent-console.rule.update"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "幂等前端仅Overview指标；未发现/console规则、记录、黑名单管理请求。不能把指标总览当作这些写能力入口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/api/idempotent.ts",
+          "line": 39,
+          "note": "指标API"
+        },
+        {
+          "file": "tiny-platform-ui/packages/idempotent-ui/src/pages/idempotent/Overview.vue",
+          "line": 1,
+          "note": "总览页"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:identity:create",
+      "resource": "native-identity",
+      "executionPoints": [
+        "identity.global.create"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/platform/identities",
+          "identity.global.create"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "createGlobalIdentity只有API导出，未发现非测试页面消费者；不能据名称关联普通平台资格创建。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+          "line": 117,
+          "note": "统一身份创建包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:scheduling:stats:read",
+      "resource": "scheduling-runtime",
+      "executionPoints": [
+        "platform.scheduling.stats.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/scheduling/chain/{}/stats",
+          "platform.scheduling.stats.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "getChainStats仅API声明，全仓非测试Vue/TS无实际调用者。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts",
+          "line": 522,
+          "note": "仅统计API包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:scheduling:task-type:create",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "platform.scheduling.task-type.create"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/platform/scheduling/task-types",
+          "platform.scheduling.task-type.create"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:scheduling:task-type:delete",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "platform.scheduling.task-type.delete"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "DELETE",
+          "/platform/scheduling/task-types/{}",
+          "platform.scheduling.task-type.delete"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:scheduling:task-type:list",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "platform.scheduling.task-type.list"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/platform/scheduling/task-types",
+          "platform.scheduling.task-type.list"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:scheduling:task-type:read",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "platform.scheduling.task-type.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/platform/scheduling/task-types/{}",
+          "platform.scheduling.task-type.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:scheduling:task-type:update",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "platform.scheduling.task-type.update"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PUT",
+          "/platform/scheduling/task-types/{}",
+          "platform.scheduling.task-type.update"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:self:totp:activate",
+      "resource": "native-identity",
+      "executionPoints": [
+        "identity.platform.self.totp.activate"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/self/identity/totp/enrollments/{}/activate",
+          "identity.platform.self.totp.activate"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "ACCOUNT_SELF_SERVICE",
+      "reason": "绑定流程内申请材料/激活真实验证码；账号自服务基线与登录安全专页，不由角色入口许可推导。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 162,
+          "note": "setupSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 198,
+          "note": "activateSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 10,
+          "note": "独立安全路由 requiresPermission:false"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保持本人/凭据协议与显式安全配置；不把自服务补成角色权限。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:self:totp:setup",
+      "resource": "native-identity",
+      "executionPoints": [
+        "identity.platform.self.totp.setup"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/self/identity/totp/enrollments",
+          "identity.platform.self.totp.setup"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "ACCOUNT_SELF_SERVICE",
+      "reason": "绑定流程内申请材料/激活真实验证码；账号自服务基线与登录安全专页，不由角色入口许可推导。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 162,
+          "note": "setupSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 198,
+          "note": "activateSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 10,
+          "note": "独立安全路由 requiresPermission:false"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保持本人/凭据协议与显式安全配置；不把自服务补成角色权限。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:tenant:authorization:summary",
+      "resource": "tenant-authorization-summary",
+      "executionPoints": [
+        "platform-tenant.authorization.summary"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/tenants/{}/permission-summary",
+          "platform-tenant.authorization.summary"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "COMPOSITE_AUXILIARY_UNLINKED",
+      "reason": "租户详情真实条件加载两个独立治理信息区，各有动作判断。不是所有查看租户者默认获得的普通详情。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/pages/platform/tenants/TenantDetail.vue",
+          "line": 143,
+          "note": "两项独立动作判断"
+        },
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/pages/platform/tenants/TenantDetail.vue",
+          "line": 242,
+          "note": "详情页条件请求"
+        },
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts",
+          "line": 121,
+          "note": "实际请求"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/platform/tenants/:id",
+        "component": "TenantDetail.vue",
+        "gesture": "权限摘要",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "核对对应详情区/按钮资源，作为可选功能建关联；不能追加到所有租户详情必需API闭包。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:tenant:baseline-diff",
+      "resource": "tenant-native-baseline",
+      "executionPoints": [
+        "tenant.baseline.diff"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/tenants/{}/platform-template/diff",
+          "tenant.baseline.diff"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "COMPOSITE_AUXILIARY_UNLINKED",
+      "reason": "租户详情真实条件加载两个独立治理信息区，各有动作判断。不是所有查看租户者默认获得的普通详情。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/pages/platform/tenants/TenantDetail.vue",
+          "line": 143,
+          "note": "两项独立动作判断"
+        },
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/pages/platform/tenants/TenantDetail.vue",
+          "line": 242,
+          "note": "详情页条件请求"
+        },
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts",
+          "line": 125,
+          "note": "实际请求"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/platform/tenants/:id",
+        "component": "TenantDetail.vue",
+        "gesture": "模板差异",
+        "carrierId": "UNCONFIRMED"
+      },
+      "nextStep": "核对对应详情区/按钮资源，作为可选功能建关联；不能追加到所有租户详情必需API闭包。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "platform:user:profile:create",
+      "resource": "platform-user",
+      "executionPoints": [
+        "platform-user.profile.create"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/platform/users",
+          "platform-user.profile.create"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "createPlatformUser只有API导出，未发现非测试页面消费者；身份创建与平台资格创建不能混同。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+          "line": 85,
+          "note": "平台用户创建包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:chain-viewport:update",
+      "resource": "scheduling-chain-viewport",
+      "executionPoints": [
+        "tenant.scheduling.chain-viewport.update"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "PUT",
+          "/sys/scheduling/chains/{}/versions/{}/viewport",
+          "tenant.scheduling.chain-viewport.update"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "COMPOSITE_AUXILIARY_UNLINKED",
+      "reason": "编排画布viewport事件自动持久化本人视角，有独立当前动作检查；不等于保存整个编排图。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/components/ChainEditor.vue",
+          "line": 17,
+          "note": "viewport事件"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/components/ChainEditor.vue",
+          "line": 109,
+          "note": "canStore独立动作检查"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/components/ChainEditor.vue",
+          "line": 118,
+          "note": "当前版本视角CAS保存"
+        }
+      ],
+      "proposedTarget": {
+        "component": "ChainEditor.vue",
+        "gesture": "个人视角保存",
+        "carrierId": "UNCONFIRMED_TENANT"
+      },
+      "nextStep": "按个人视角辅助能力核对关联，保留本人归属及版本修订；不把图编辑范围自动传播为通用视角许可。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:execution:pause",
+      "resource": "scheduling-handler-control",
+      "executionPoints": [
+        "tenant.scheduling.execution.pause"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/scheduling/execution-log/{}/control",
+          "tenant.scheduling.execution.pause"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "MISSING_ENTRY_ASSOCIATION",
+      "reason": "真实ExecutionLog挂载执行控制，按当前作用域动作判断并POST control；平台已有对应关联不证明租户侧已有。共用POST路径需保留payload动作执行裁决。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/ExecutionLog.vue",
+          "line": 32,
+          "note": "挂载执行控制"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/components/ExecutionControlPanel.vue",
+          "line": 43,
+          "note": "作用域动作过滤"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/components/ExecutionControlPanel.vue",
+          "line": 73,
+          "note": "实际控制命令"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts",
+          "line": 49,
+          "note": "POST control"
+        }
+      ],
+      "proposedTarget": {
+        "route": "/scheduling/log",
+        "gesture": "执行控制/暂停",
+        "carrierId": "UNCONFIRMED_TENANT"
+      },
+      "nextStep": "核对租户暂停手势与API节点作用域；不可按同一路径把恢复/终止扩大为暂停权限。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:stats:read",
+      "resource": "scheduling-runtime",
+      "executionPoints": [
+        "tenant.scheduling.stats.read"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/scheduling/chain/{}/stats",
+          "tenant.scheduling.stats.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "getChainStats仅API声明，全仓非测试Vue/TS无实际调用者。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts",
+          "line": 522,
+          "note": "仅统计API包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:task-type:create",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "tenant.scheduling.task-type.create"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/sys/scheduling/task-types",
+          "tenant.scheduling.task-type.create"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:task-type:delete",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "tenant.scheduling.task-type.delete"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "DELETE",
+          "/sys/scheduling/task-types/{}",
+          "tenant.scheduling.task-type.delete"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:task-type:list",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "tenant.scheduling.task-type.list"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/scheduling/task-types",
+          "tenant.scheduling.task-type.list"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:task-type:read",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "tenant.scheduling.task-type.read"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/scheduling/task-types/{}",
+          "tenant.scheduling.task-type.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "scheduling:task-type:update",
+      "resource": "scheduling-task-type",
+      "executionPoints": [
+        "tenant.scheduling.task-type.update"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "PUT",
+          "/sys/scheduling/task-types/{}",
+          "tenant.scheduling.task-type.update"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "RETIRED_UI_IMPLEMENTATION",
+      "reason": "TaskType.vue残留真实调用代码，但模块装载TaskType键已指向LegacyTaskManagement，静态路由重定向任务管理；不是当前可达页面漏关系。",
+      "evidence": [
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/module.ts",
+          "line": 13,
+          "note": "旧页键加载LegacyTaskManagement"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/routes.ts",
+          "line": 25,
+          "note": "旧路由重定向"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 306,
+          "note": "未挂载旧页的详情读取"
+        },
+        {
+          "file": "tiny-scheduling/tiny-scheduling-ui/src/pages/TaskType.vue",
+          "line": 375,
+          "note": "未挂载旧页保存"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端独立能力，核查外部消费者后决定退休旧前端文件；禁止给旧TaskType页补入口复活。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "system:self:totp:activate",
+      "resource": "native-identity",
+      "executionPoints": [
+        "identity.self.totp.activate"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/self/identity/totp/enrollments/{}/activate",
+          "identity.self.totp.activate"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "ACCOUNT_SELF_SERVICE",
+      "reason": "绑定流程内申请材料/激活真实验证码；账号自服务基线与登录安全专页，不由角色入口许可推导。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 162,
+          "note": "setupSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 198,
+          "note": "activateSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 10,
+          "note": "独立安全路由 requiresPermission:false"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保持本人/凭据协议与显式安全配置；不把自服务补成角色权限。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "system:self:totp:setup",
+      "resource": "native-identity",
+      "executionPoints": [
+        "identity.self.totp.setup"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/self/identity/totp/enrollments",
+          "identity.self.totp.setup"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "ACCOUNT_SELF_SERVICE",
+      "reason": "绑定流程内申请材料/激活真实验证码；账号自服务基线与登录安全专页，不由角色入口许可推导。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 162,
+          "note": "setupSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/pages/security/TotpBind.vue",
+          "line": 198,
+          "note": "activateSelfTotp"
+        },
+        {
+          "file": "tiny-platform-ui/packages/identity-ui/src/routes.ts",
+          "line": 10,
+          "note": "独立安全路由 requiresPermission:false"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保持本人/凭据协议与显式安全配置；不把自服务补成角色权限。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "workflow:content:normalize",
+      "resource": "workflow-content",
+      "executionPoints": [
+        "workflow-content.normalize"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/process/fix-validation-errors",
+          "workflow-content.normalize"
+        ],
+        [
+          "TENANT",
+          "POST",
+          "/process/fix-validation-errors",
+          "workflow-content.normalize"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "内容校验、引擎信息、历史任务仅API导出无页面消费者；normalize路径甚至无前端包装。当前模型校验走model专属接口，不能按“校验”文字推导相同关系。",
+      "evidence": [
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 292,
+          "note": "实际模型校验独立入口"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 349,
+          "note": "未使用通用内容校验包装"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 503,
+          "note": "未使用历史任务/引擎包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "workflow:content:validate",
+      "resource": "workflow-content",
+      "executionPoints": [
+        "workflow-content.validate"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/process/validate",
+          "workflow-content.validate"
+        ],
+        [
+          "TENANT",
+          "POST",
+          "/process/validate",
+          "workflow-content.validate"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "内容校验、引擎信息、历史任务仅API导出无页面消费者；normalize路径甚至无前端包装。当前模型校验走model专属接口，不能按“校验”文字推导相同关系。",
+      "evidence": [
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 292,
+          "note": "实际模型校验独立入口"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 349,
+          "note": "未使用通用内容校验包装"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 503,
+          "note": "未使用历史任务/引擎包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "workflow:engine:read",
+      "resource": "workflow-engine",
+      "executionPoints": [
+        "workflow-engine.read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/process/engine/info",
+          "workflow-engine.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "内容校验、引擎信息、历史任务仅API导出无页面消费者；normalize路径甚至无前端包装。当前模型校验走model专属接口，不能按“校验”文字推导相同关系。",
+      "evidence": [
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 292,
+          "note": "实际模型校验独立入口"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 349,
+          "note": "未使用通用内容校验包装"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 503,
+          "note": "未使用历史任务/引擎包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "workflow:history-task:read",
+      "resource": "workflow-history-task",
+      "executionPoints": [
+        "workflow-history-task.list"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "GET",
+          "/process/history/tasks",
+          "workflow-history-task.list"
+        ],
+        [
+          "TENANT",
+          "GET",
+          "/process/history/tasks",
+          "workflow-history-task.list"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "内容校验、引擎信息、历史任务仅API导出无页面消费者；normalize路径甚至无前端包装。当前模型校验走model专属接口，不能按“校验”文字推导相同关系。",
+      "evidence": [
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 292,
+          "note": "实际模型校验独立入口"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 349,
+          "note": "未使用通用内容校验包装"
+        },
+        {
+          "file": "tiny-workflow/tiny-workflow-ui/src/api/process.ts",
+          "line": 503,
+          "note": "未使用历史任务/引擎包装"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    },
+    {
+      "action": "workforce:organization:read",
+      "resource": "organization-unit",
+      "executionPoints": [
+        "workforce.organization.read"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "GET",
+          "/sys/org/{}",
+          "workforce.organization.read"
+        ]
+      ],
+      "linkedEnabledEntries": [],
+      "fieldCapabilities": null,
+      "classification": "HTTP_WITHOUT_LINKED_ENTRY",
+      "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "negativeAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+      "reviewCategory": "NO_ACTIVE_FRONTEND",
+      "reason": "getOrgById存在包装，无非测试页面消费者；树/列表使用不同接口。",
+      "evidence": [
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/api/org.ts",
+          "line": 39,
+          "note": "组织详情包装"
+        },
+        {
+          "file": "tiny-platform-ui/packages/tenant-ui/src/api/org.ts",
+          "line": 32,
+          "note": "组织树单独接口"
+        }
+      ],
+      "proposedTarget": null,
+      "nextStep": "保留后端能力及现有鉴权；不能仅为清零未关联统计而增加菜单或授权。",
+      "evidenceLevel": "STATIC_CALL_CHAIN_ONLY",
+      "authorizationChange": "NONE"
+    }
+  ]
+}

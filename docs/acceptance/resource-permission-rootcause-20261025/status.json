@@ -1,0 +1,21 @@
+{
+  "status": "root_cause_confirmed_no_safe_alias_fix",
+  "codeChanged": false,
+  "permissionIdentifiersConsistent": true,
+  "missingCurrentSources": [
+    "access:menu:update",
+    "access:ui-action:view",
+    "access:api-endpoint:view"
+  ],
+  "missingWritePresentation": "Current explicit role navigation selection does not expose resource create/edit entries",
+  "notDone": "Live UI name-conflict draft preservation remains blocked by absent explicit entry; no grant/role mutation performed",
+  "resourceResiduals": 0,
+  "protectedTablesUnchanged": 16,
+  "boundaryTests": "passed",
+  "sourceEvidence": [
+    "source-comparison.txt",
+    "permission-catalog.txt",
+    "http-binding-comparison.txt",
+    "current-entrypoints.png"
+  ]
+}

@@ -1,0 +1,32 @@
+$kind: http-request
+id: c77b62bc-f25d-566b-99cb-01b1ef3967ec
+name: GET /sys/tenants/{id}
+description: |-
+  GET /sys/tenants/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取平台租户列表中选中记录的 id。读取可见租户详情。无查询参数或请求体。查不到时返回 404。
+
+  使用获准的同源会话。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantController.java:30`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户目录响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-tenants-{id}.resources/examples
+order: 4000

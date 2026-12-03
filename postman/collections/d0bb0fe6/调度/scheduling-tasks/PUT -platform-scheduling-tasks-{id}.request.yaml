@@ -1,0 +1,67 @@
+$kind: http-request
+id: b312f73e-cd5c-530c-b789-8cf65cea9c21
+name: PUT /platform/scheduling/tasks/{id}
+description: |-
+  PUT /platform/scheduling/tasks/{id}
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  前端调用契约：Path id 取任务定义列表中的 ID。Body 提交本次操作的 commandId（UUID），重试时复用。expectedRevision 取详情 record.revision，保留字符串。definition 是完整任务定义。executor 取同作用域执行器选项 id。params、paramSchema、retryPolicy 按示例传 JSON 对象字符串或契约允许的 null。timeoutSec 为 0–86400，maxRetry 为 0–100。NONE 模式下关闭自动调度，scheduleConfig 为空字符串，executionAuthorityUntil 为 null；开启自动调度时必须给出 UTC 截止时间。 使用获准的平台活动作用域。提交需同一会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingTaskCommandController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/tasks/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{taskCommandId}}",
+      "expectedRevision": "{{taskRevision}}",
+      "definition": {
+        "code": "{{taskCode}}",
+        "name": "{{taskName}}",
+        "description": null,
+        "executor": "{{taskExecutorId}}",
+        "owner": null,
+        "params": "{}",
+        "paramSchema": null,
+        "timeoutSec": 60,
+        "maxRetry": 0,
+        "retryPolicy": null,
+        "blockStrategy": "WAIT",
+        "routeStrategy": "FIRST",
+        "enabled": true,
+        "scheduleType": "NONE",
+        "autoScheduleEnabled": false,
+        "scheduleConfig": "",
+        "scheduleTimezone": "UTC",
+        "misfireStrategy": "DO_NOTHING",
+        "executionAuthorityUntil": null
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("调度任务响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); const record = body.record || body; pm.expect(record.id).to.be.a("string"); pm.expect(record.revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/PUT -platform-scheduling-tasks-{id}.resources/examples
+order: 5000

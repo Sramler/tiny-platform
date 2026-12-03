@@ -1,0 +1,21 @@
+EXPLAIN SELECT role_id FROM role_assignment FORCE INDEX(idx_role_assignment_scope_subject) WHERE tenant_id=1 AND principal_type='USER' AND principal_id=1299 AND scope_type='TENANT' AND scope_id=1 ORDER BY role_id,id LIMIT 10001 FOR SHARE
+EXPLAIN
+-> Limit: 10001 row(s)  (cost=0.455 rows=2)\n    -> Covering index lookup on role_assignment using idx_role_assignment_scope_subject (tenant_id = 1, principal_type = 'USER', principal_id = 1299, scope_type = 'TENANT', scope_id = 1)  (cost=0.455 rows=2)\n
+EXPLAIN SELECT id FROM menu FORCE INDEX(idx_menu_owner_name) WHERE tenant_id IS NULL AND name='rv-lock-20261031' AND resource_level='PLATFORM' ORDER BY id FOR UPDATE
+EXPLAIN
+-> Filter: (menu.resource_level = 'PLATFORM')  (cost=0.26 rows=0.1)\n    -> Index lookup on menu using idx_menu_owner_name (tenant_id = NULL, name = 'rv-lock-20261031'), with index condition: (menu.tenant_id is null)  (cost=0.26 rows=1)\n
+EXPLAIN SELECT id FROM api_endpoint FORCE INDEX(idx_api_endpoint_owner_method_shape) WHERE tenant_id IS NULL AND method='GET' AND uri_shape='/sys/api-endpoints/{}' AND resource_level='PLATFORM' ORDER BY id FOR UPDATE
+EXPLAIN
+-> Filter: (api_endpoint.resource_level = 'PLATFORM')  (cost=0.26 rows=0.1)\n    -> Index lookup on api_endpoint using idx_api_endpoint_owner_method_shape (tenant_id = NULL, method = 'GET', uri_shape = '/sys/api-endpoints/{}'), with index condition: (api_endpoint.tenant_id is null)  (cost=0.26 rows=1)\n
+EXPLAIN SELECT id FROM ui_action FORCE INDEX(idx_ui_action_owner_page_action) WHERE tenant_id IS NULL AND page_path='/system/resource' AND action_key='rv-lock-test' ORDER BY id FOR UPDATE
+EXPLAIN
+-> Filter: (ui_action.tenant_id is null)  (cost=0.35 rows=1)\n    -> Covering index lookup on ui_action using idx_ui_action_owner_page_action (tenant_id = NULL, page_path = '/system/resource', action_key = 'rv-lock-test')  (cost=0.35 rows=1)\n
+EXPLAIN SELECT id FROM menu FORCE INDEX(idx_menu_tenant_parent_sort) WHERE tenant_id IS NULL AND parent_id=308 ORDER BY sort,id LIMIT 1001 FOR UPDATE
+EXPLAIN
+-> Limit: 1001 row(s)  (cost=0.552 rows=3)\n    -> Filter: (menu.tenant_id is null)  (cost=0.552 rows=3)\n        -> Covering index lookup on menu using idx_menu_tenant_parent_sort (tenant_id = NULL, parent_id = 308)  (cost=0.552 rows=3)\n
+SELECT id,exectype,dateexecuted FROM databasechangelog WHERE id='483-local-resource-lock-indexes'
+id	exectype	dateexecuted
+483-local-resource-lock-indexes	EXECUTED	2026-10-31 16:29:23
+SELECT COUNT(*) AS uri_shape_drift FROM api_endpoint WHERE uri_shape<>REGEXP_REPLACE(uri,'[{][^}]+[}]','{}')
+uri_shape_drift
+0

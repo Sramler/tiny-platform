@@ -1,0 +1,48 @@
+$kind: http-request
+id: f441d7a2-b4e5-5708-b8bc-09505e7fdddb
+name: POST /scheduling/chain/{chainId}/trigger
+description: |-
+  POST /scheduling/chain/{chainId}/trigger
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  路径参数
+  - `chainId`（必填 · Java 类型 long）
+
+  前端调用契约：Path chainId 取链详情。Body 的 expectedRootRevision 取链详情 revision，versionId 和 expectedPublishedBodyRevision 取唯一已发布激活版本的 id、publishedBodyRevision。响应 id 为链运行 ID。 Body 还需 commandId（新操作 UUID），字段均为字符串。相同命令重试复用 UUID。使用同一会话 CSRF。 示例标识与修订号为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingRuntimeCommandController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/chain/:chainId/trigger"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{triggerCommandId}}",
+      "expectedRootRevision": "{{triggerExpectedRootRevision}}",
+      "versionId": "{{triggerVersionId}}",
+      "expectedPublishedBodyRevision": "{{triggerExpectedPublishedBodyRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("调度触发响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.match(/^[1-9][0-9]*$/); pm.expect(body.revision).to.be.a("string"); pm.expect(body.kind).to.eql("chain-run"); });
+    language: text/javascript
+examples: ./.resources/POST -scheduling-chain-{chainId}-trigger.resources/examples
+order: 16000

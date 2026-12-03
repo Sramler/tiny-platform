@@ -1,0 +1,417 @@
+{
+  "suites": 51,
+  "tests": 215,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest.xml",
+      "name": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.application.controller.resource.ResourceControllerRbacIntegrationTest.xml",
+      "name": "com.tiny.platform.application.controller.resource.ResourceControllerRbacIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.application.controller.dict.DictControllerApiEndpointGuardRealControllerIntegrationTest.xml",
+      "name": "com.tiny.platform.application.controller.dict.DictControllerApiEndpointGuardRealControllerIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.controller.SchedulingControllerRbacIntegrationTest.xml",
+      "name": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingControllerRbacIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.application.controller.dict.PlatformDictControllerApiEndpointGuardRealControllerIntegrationTest.xml",
+      "name": "com.tiny.platform.application.controller.dict.PlatformDictControllerApiEndpointGuardRealControllerIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.application.controller.menu.MenuControllerRbacIntegrationTest.xml",
+      "name": "com.tiny.platform.application.controller.menu.MenuControllerRbacIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-identity-access-management/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.role.pbac.PolicyPublicationRecentTotpTest.xml",
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.PolicyPublicationRecentTotpTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.WorkflowAndTenantUserBindingContractTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.WorkflowAndTenantUserBindingContractTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceOperationLinkageTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceOperationLinkageTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityDeletionHttpTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityDeletionHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.RoleReadResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleReadResourceAttributesTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.AuthorizationAuditRetentionResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.AuthorizationAuditRetentionResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.MenuCommandsTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.MenuCommandsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.TenantMembershipDeclarationTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.TenantMembershipDeclarationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantErrorsTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantErrorsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.CoreResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.CoreResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceAttributesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.ModuleBindingOwnershipTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ModuleBindingOwnershipTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.UserRoleResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.UserRoleResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.NativeHttpPathContractTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeHttpPathContractTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.RoleMemberResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleMemberResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.ApiDependenciesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ApiDependenciesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.NativeDemoUsageAdmissionContractTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeDemoUsageAdmissionContractTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.AuthorizationAuditReadResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.AuthorizationAuditReadResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierCommandsTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierCommandsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeCatalogCoverageTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeCatalogCoverageTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.PbacHttpBindingCatalogTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PbacHttpBindingCatalogTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.ScopeAdmissionAuthorizationManagerTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ScopeAdmissionAuthorizationManagerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.PlatformGovernanceBindingContractTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PlatformGovernanceBindingContractTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationRecentTotpHttpTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationRecentTotpHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierConflictExceptionHandlerTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierConflictExceptionHandlerTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityPasswordResetHttpTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityPasswordResetHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationResourceAttributesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.MenuResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.MenuResourceAttributesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.AuthenticationAuditReadResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.AuthenticationAuditReadResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.NumberingRuleResourceAttributesTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.NumberingRuleResourceAttributesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control-web/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeBoundaryRegressionTest.xml",
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeBoundaryRegressionTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.GrantConditionContainmentTest.xml",
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.GrantConditionContainmentTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.PolicyBatchDecisionTest.xml",
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.PolicyBatchDecisionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.AttributeSchemaTest.xml",
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.AttributeSchemaTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.IntegerPolicyTest.xml",
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.IntegerPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest.xml",
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.PolicyBundleTest.xml",
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.PolicyBundleTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest.xml",
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.PolicyDecisionPointTest.xml",
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.PolicyDecisionPointTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.application.pbac.AccountSelfServiceBaselineTest.xml",
+      "name": "com.tiny.platform.accesscontrol.application.pbac.AccountSelfServiceBaselineTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.application.pbac.CodeOwnedMetadataCatalogTest.xml",
+      "name": "com.tiny.platform.accesscontrol.application.pbac.CodeOwnedMetadataCatalogTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.application.pbac.GrantAdministrationPolicyTest.xml",
+      "name": "com.tiny.platform.accesscontrol.application.pbac.GrantAdministrationPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.application.pbac.ResourceAttributeExecutionBoundaryTest.xml",
+      "name": "com.tiny.platform.accesscontrol.application.pbac.ResourceAttributeExecutionBoundaryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tiny-tenant-management-web/target/surefire-reports/TEST-com.tiny.platform.tenantmanagement.adapter.web.TenantControllerRbacIntegrationTest.xml",
+      "name": "com.tiny.platform.tenantmanagement.adapter.web.TenantControllerRbacIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

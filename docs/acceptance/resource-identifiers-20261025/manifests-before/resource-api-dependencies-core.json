@@ -1,0 +1,1794 @@
+{
+  "schemaVersion": 1,
+  "owners": [
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/users"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/PlatformUsers.vue"
+      ],
+      "apis": [],
+      "noApiReason": "Redirect/tab container; actual calls belong to the selected TAB owner"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/token-debug"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/token-debug/TokenDebug.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/tokenDebug.ts"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/platform/token-debug/decode"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/role"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/menu"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/menu.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/parent/{parentId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/resource"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceHierarchy.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependents.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/apiDependencies.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/api/carrier.ts"
+      ],
+      "apis": [],
+      "noApiReason": "Presentation container; registered child nodes own business requests"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/tenant"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/role-constraints"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/routes.ts"
+      ],
+      "apis": [],
+      "noApiReason": "Redirect only; selected constraint subroute owns its data calls"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/role-assignment-requests"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-assignment-requests/PlatformRoleApprovals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platform-role-approval.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/policies"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/policies/PolicyProposals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/policy-publication.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/policies/proposals"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/role"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/menu"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/menu.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/parent/{parentId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/resource"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceHierarchy.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependents.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/apiDependencies.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/api/carrier.ts"
+      ],
+      "apis": [],
+      "noApiReason": "Presentation container; registered child nodes own business requests"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/system/user"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/org"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/tree"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/datascope"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/datascope/DataScope.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts"
+      ],
+      "apis": [],
+      "noApiReason": "Presentation container; registered child nodes own business requests"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/role/constraint"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/roles/all"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/tenant",
+        "actionKey": "tenant-edit-authority"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/tenants/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/tenants/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/tenant",
+        "actionKey": "tenant-delete-authority"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/tenants/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/tenants/batch-delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/tenant",
+        "actionKey": "tenant-freeze-authority"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/tenants/{id}/freeze"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/tenant",
+        "actionKey": "tenant-unfreeze-authority"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/tenants/{id}/unfreeze"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/tenant",
+        "actionKey": "tenant-decommission-authority"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/tenants/{id}/decommission"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/user-provisions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/user/{userId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "TAB",
+        "pagePath": "/platform/users",
+        "actionKey": "list"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "view"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users/{id}/roles",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/user-provisions"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "PATCH",
+          "uri": "/platform/users/{id}/status"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "roles-view"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/users/{id}/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "roles-edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/users/{id}/roles"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/users/{id}/roles/precheck"
+        },
+        {
+          "method": "PATCH",
+          "uri": "/platform/users/{id}/roles"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "submit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [],
+      "noApiReason": "Navigation to independently authorized approval page; no direct API request"
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "approval-list"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "TAB",
+        "pagePath": "/platform/users",
+        "actionKey": "tenant-list"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/tenants/{tenantId}/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "tenant-view"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/tenants/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/tenants/{tenantId}/users/{userId}"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "tenant-directory-view"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/tenants/{id}"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "identity-view"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/identities/{userId}"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "identity-edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/identities/{userId}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/platform/identities/{userId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/roles"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/roles/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "permissions"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/permissions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{id}/permissions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{roleId}/permission-grants/{permissionId}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{roleId}/permission-grants"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{id}/navigation-grants"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{id}/navigation-grants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "list-query"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "tenant-list-query"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/tenants/{tenantId}/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "batch-delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/users/batch-delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "identity-password-reset"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/identities/{userId}/password-reset"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/identities/{userId}/password-reset"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "kind": "UI_ACTION",
+        "pagePath": "/platform/users",
+        "actionKey": "identity-delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/platform-user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/identities/{userId}"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/identities/{userId}/deletion"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/user-provisions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/user/{userId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/roles"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "delete"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/roles/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "permissions"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/permissions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{id}/permissions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{roleId}/permission-grants/{permissionId}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{roleId}/permission-grants"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{id}/navigation-grants"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{id}/navigation-grants"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/role",
+        "actionKey": "members"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{id}/members"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{id}/member-candidates"
+        },
+        {
+          "method": "PATCH",
+          "uri": "/sys/roles/{id}/members"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "view"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/user/{userId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "roles"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}/role-assignments"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}/role-candidates"
+        },
+        {
+          "method": "PATCH",
+          "uri": "/sys/users/{id}/role-assignments"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "memberships"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [],
+      "noApiReason": "Router link to independently authorized tenant memberships page; no direct API"
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "export"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/sync"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/sync"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "export-async"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/async"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/async"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 3,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/user-provisions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 3,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/user/{userId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 5,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/user-provisions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 5,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/user/{userId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 6,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/user-provisions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 6,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/user/{userId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 7,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "create"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/user-provisions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 7,
+        "kind": "UI_ACTION",
+        "pagePath": "/system/user",
+        "actionKey": "edit"
+      },
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/User.vue",
+        "tiny-platform-ui/packages/identity-ui/src/api/user.ts",
+        "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts",
+        "tiny-platform-ui/packages/identity-ui/src/pages/user/UserForm.vue"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/users/{userId}/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/list",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/user/{userId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users"
+        }
+      ],
+      "noApiReason": null
+    }
+  ]
+}

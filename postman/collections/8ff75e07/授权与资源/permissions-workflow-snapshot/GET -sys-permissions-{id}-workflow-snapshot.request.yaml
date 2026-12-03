@@ -1,0 +1,32 @@
+$kind: http-request
+id: 19633fae-0980-5480-8512-c76f77ab32ef
+name: GET /sys/permissions/{id}/workflow-snapshot
+description: |-
+  GET /sys/permissions/{id}/workflow-snapshot
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为正十进制字符串，取待申请变更的平台权限标识。无 Query 或 Body。使用获准的平台会话。读取响应后，前端将标识、expectedRevision 和定义字段带入该业务申请。
+
+  示例数据为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/WorkflowAccessSnapshotController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/permissions/:id/workflow-snapshot"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流授权快照符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.permissionId).to.match(/^[1-9][0-9]*$/); pm.expect(body.expectedRevision).to.be.a("string"); pm.expect(body.permissionDefinition).to.be.an("object"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-permissions-{id}-workflow-snapshot.resources/examples
+order: 1000

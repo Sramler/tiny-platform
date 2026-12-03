@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-11-17T02:56:05.923325+00:00",
+  "remainingRows": [],
+  "receipts": [
+    [
+      "5e4bdfed-ad89-4bf2-be0c-c20bf71fd3a1",
+      "create",
+      "1",
+      "[\"18\"]"
+    ],
+    [
+      "3694d8bc-aeca-49fc-96d4-82dfc836ebaf",
+      "update",
+      "2",
+      "[\"18\"]"
+    ]
+  ]
+}

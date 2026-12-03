@@ -1,0 +1,124 @@
+{
+  "status": 200,
+  "nodes": [
+    {
+      "key": "UI_ACTION:9647",
+      "parentKey": "MENU:9420",
+      "title": "修改目录或页面",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/menus",
+      "actionKey": "menu-edit",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "20636",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "20638",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "64827e9361cc73929bf44ef8dd58437c2b55fbdde07fc028822261ffd4310b75",
+      "ownPermissionIds": [
+        "20636"
+      ],
+      "independentPermissionIds": [
+        "20638"
+      ]
+    },
+    {
+      "key": "UI_ACTION:9654",
+      "parentKey": "MENU:9421",
+      "title": "编辑页签或按钮",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/ui-actions",
+      "actionKey": "ui-action-edit",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "20638",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "20673",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "20691",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "4ef4f5f12cc0917d8ca4fbb292136fd286d7b0efb737ef9be0615f231148192e",
+      "ownPermissionIds": [
+        "20691"
+      ],
+      "independentPermissionIds": [
+        "20638",
+        "20673"
+      ]
+    },
+    {
+      "key": "UI_ACTION:9659",
+      "parentKey": "MENU:9422",
+      "title": "编辑后端接口",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-edit",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "20733",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "b19fddbf92d7b04d1809abfcd81483d609f6d9775a71bbb86f37e12063788d8a",
+      "ownPermissionIds": [
+        "20733"
+      ],
+      "independentPermissionIds": []
+    },
+    {
+      "key": "UI_ACTION:9752",
+      "parentKey": "UI_ACTION:9489",
+      "title": "恢复执行",
+      "kind": "UI_ACTION",
+      "path": "/platform/scheduling",
+      "actionKey": "scheduling-execution-resume",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "21404",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "21460",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "bd89359742b282069bf4895cf5787a4408bfabc16abf18a5c099755878bdb7f2",
+      "ownPermissionIds": [
+        "21460"
+      ],
+      "independentPermissionIds": [
+        "21404"
+      ]
+    }
+  ]
+}

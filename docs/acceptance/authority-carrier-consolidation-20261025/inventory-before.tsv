@@ -1,0 +1,125 @@
+id	tenant_id	resource_level	name	action_key	page_path	parent_menu_id	parent_ui_action_id	presentation_kind	enabled	grants_count	children	requirements	apis
+635	1	TENANT	audit-auth-export-authority	audit-auth-export-authority	/system/audit/authorization	569	NULL	UI_ACTION	0	0	0	1	0
+634	1	TENANT	audit-auth-purge-authority	audit-auth-purge-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+633	1	TENANT	audit-auth-view-authority	audit-auth-view-authority	/system/audit/authorization	569	NULL	UI_ACTION	0	0	0	1	0
+636	1	TENANT	audit-authentication-export-authority	audit-authentication-export-authority	/system/audit/authentication	566	NULL	UI_ACTION	0	0	0	1	0
+632	1	TENANT	datascope-edit-authority	datascope-edit-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+631	1	TENANT	datascope-view-authority	datascope-view-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+68	1	TENANT	dict-item-create-authority	dict-item-create-authority	/system	2	NULL	UI_ACTION	0	1	0	1	0
+334	NULL	PLATFORM	dict-item-create-authority	dict-item-create-authority	/platform/dicts	323	NULL	UI_ACTION	1	0	0	1	2
+5818	1	TENANT	dict-item-create-authority.lineage462	dict-item-create-authority	/system/dict	43	NULL	UI_ACTION	1	0	0	1	2
+70	1	TENANT	dict-item-delete-authority	dict-item-delete-authority	/system	2	NULL	UI_ACTION	0	1	0	1	0
+336	NULL	PLATFORM	dict-item-delete-authority	dict-item-delete-authority	/platform/dicts	323	NULL	UI_ACTION	1	0	0	1	2
+5819	1	TENANT	dict-item-delete-authority.lineage462	dict-item-delete-authority	/system/dict	43	NULL	UI_ACTION	1	0	0	1	2
+69	1	TENANT	dict-item-edit-authority	dict-item-edit-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+335	NULL	PLATFORM	dict-item-edit-authority	dict-item-edit-authority		312	NULL	UI_ACTION	0	0	0	1	0
+67	1	TENANT	dict-item-list-authority	dict-item-list-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+333	NULL	PLATFORM	dict-item-list-authority	dict-item-list-authority		312	NULL	UI_ACTION	0	0	0	1	0
+64	1	TENANT	dict-type-create-authority	dict-type-create-authority	/system	2	NULL	UI_ACTION	0	1	0	1	0
+330	NULL	PLATFORM	dict-type-create-authority	dict-type-create-authority	/platform/dicts	323	NULL	UI_ACTION	1	0	0	1	2
+5820	1	TENANT	dict-type-create-authority.lineage462	dict-type-create-authority	/system/dict	43	NULL	UI_ACTION	1	0	0	1	2
+66	1	TENANT	dict-type-delete-authority	dict-type-delete-authority	/system	2	NULL	UI_ACTION	0	1	0	1	0
+332	NULL	PLATFORM	dict-type-delete-authority	dict-type-delete-authority	/platform/dicts	323	NULL	UI_ACTION	1	0	0	1	2
+5821	1	TENANT	dict-type-delete-authority.lineage462	dict-type-delete-authority	/system/dict	43	NULL	UI_ACTION	1	0	0	1	2
+65	1	TENANT	dict-type-edit-authority	dict-type-edit-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+331	NULL	PLATFORM	dict-type-edit-authority	dict-type-edit-authority		312	NULL	UI_ACTION	0	0	0	1	0
+63	1	TENANT	dict-type-list-authority	dict-type-list-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+329	NULL	PLATFORM	dict-type-list-authority	dict-type-list-authority		312	NULL	UI_ACTION	0	0	0	1	0
+638	1	TENANT	export-manage-authority	export-manage-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+637	1	TENANT	export-view-authority	export-view-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+595	1	TENANT	menu-batch-delete-authority	menu-batch-delete-authority	/system/menu	6	NULL	UI_ACTION	0	0	0	1	0
+656	NULL	PLATFORM	menu-batch-delete-authority	menu-batch-delete-authority	/system/menu	313	NULL	UI_ACTION	0	0	0	1	0
+592	1	TENANT	menu-create-authority	menu-create-authority	/system/menu	6	NULL	UI_ACTION	0	0	0	1	0
+653	NULL	PLATFORM	menu-create-authority	menu-create-authority	/system/menu	313	NULL	UI_ACTION	0	0	0	1	0
+594	1	TENANT	menu-delete-authority	menu-delete-authority	/system/menu	6	NULL	UI_ACTION	0	0	0	1	0
+655	NULL	PLATFORM	menu-delete-authority	menu-delete-authority	/system/menu	313	NULL	UI_ACTION	0	0	0	1	0
+593	1	TENANT	menu-edit-authority	menu-edit-authority	/system/menu	6	NULL	UI_ACTION	0	0	0	1	0
+654	NULL	PLATFORM	menu-edit-authority	menu-edit-authority	/system/menu	313	NULL	UI_ACTION	0	0	0	1	0
+626	1	TENANT	org-create-authority	org-create-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+628	1	TENANT	org-delete-authority	org-delete-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+627	1	TENANT	org-edit-authority	org-edit-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+624	1	TENANT	org-list-authority	org-list-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+643	NULL	PLATFORM	org-list-authority	org-list-authority		307	NULL	UI_ACTION	0	0	0	1	0
+629	1	TENANT	org-user-assign-authority	org-user-assign-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+630	1	TENANT	org-user-remove-authority	org-user-remove-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+625	1	TENANT	org-view-authority	org-view-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+644	NULL	PLATFORM	org-view-authority	org-view-authority		307	NULL	UI_ACTION	0	0	0	1	0
+599	1	TENANT	resource-batch-delete-authority	resource-batch-delete-authority	/system/resource	7	NULL	UI_ACTION	0	0	0	1	0
+660	NULL	PLATFORM	resource-batch-delete-authority	resource-batch-delete-authority	/system/resource	318	NULL	UI_ACTION	0	0	0	1	0
+596	1	TENANT	resource-create-authority	resource-create-authority	/system/resource	7	NULL	UI_ACTION	0	0	0	1	0
+657	NULL	PLATFORM	resource-create-authority	resource-create-authority	/system/resource	318	NULL	UI_ACTION	0	0	0	1	0
+598	1	TENANT	resource-delete-authority	resource-delete-authority	/system/resource	7	NULL	UI_ACTION	0	0	0	1	0
+659	NULL	PLATFORM	resource-delete-authority	resource-delete-authority	/system/resource	318	NULL	UI_ACTION	0	0	0	1	0
+597	1	TENANT	resource-edit-authority	resource-edit-authority	/system/resource	7	NULL	UI_ACTION	0	0	0	1	0
+658	NULL	PLATFORM	resource-edit-authority	resource-edit-authority	/system/resource	318	NULL	UI_ACTION	0	0	0	1	0
+590	1	TENANT	role-batch-delete-authority	role-batch-delete-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+651	NULL	PLATFORM	role-batch-delete-authority	role-batch-delete-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+560	1	TENANT	role-constraint-edit-authority	role-constraint-edit-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+646	NULL	PLATFORM	role-constraint-edit-authority	role-constraint-edit-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+559	1	TENANT	role-constraint-view-authority	role-constraint-view-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+645	NULL	PLATFORM	role-constraint-view-authority	role-constraint-view-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+561	1	TENANT	role-constraint-violation-view-authority	role-constraint-violation-view-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+647	NULL	PLATFORM	role-constraint-violation-view-authority	role-constraint-violation-view-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+587	1	TENANT	role-create-authority	role-create-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+648	NULL	PLATFORM	role-create-authority	role-create-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+589	1	TENANT	role-delete-authority	role-delete-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+650	NULL	PLATFORM	role-delete-authority	role-delete-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+588	1	TENANT	role-edit-authority	role-edit-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+649	NULL	PLATFORM	role-edit-authority	role-edit-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+591	1	TENANT	role-permission-assign-authority	role-permission-assign-authority	/system/role	5	NULL	UI_ACTION	0	0	0	1	0
+652	NULL	PLATFORM	role-permission-assign-authority	role-permission-assign-authority	/system/role	308	NULL	UI_ACTION	0	0	0	1	0
+46	1	TENANT	scheduling-authority-manage-config	scheduling-authority-manage-config	/scheduling	25	NULL	UI_ACTION	0	0	0	1	0
+338	NULL	PLATFORM	scheduling-authority-manage-config	scheduling-authority-manage-config		320	NULL	UI_ACTION	0	0	0	1	0
+47	1	TENANT	scheduling-authority-operate-run	scheduling-authority-operate-run	/scheduling	25	NULL	UI_ACTION	0	0	0	1	0
+339	NULL	PLATFORM	scheduling-authority-operate-run	scheduling-authority-operate-run		320	NULL	UI_ACTION	0	0	0	1	0
+45	1	TENANT	scheduling-authority-read	scheduling-authority-read	/scheduling	25	NULL	UI_ACTION	0	0	0	1	0
+337	NULL	PLATFORM	scheduling-authority-read	scheduling-authority-read		320	NULL	UI_ACTION	0	0	0	1	0
+48	1	TENANT	scheduling-authority-view-audit	scheduling-authority-view-audit	/scheduling	25	NULL	UI_ACTION	0	0	0	1	0
+340	NULL	PLATFORM	scheduling-authority-view-audit	scheduling-authority-view-audit		320	NULL	UI_ACTION	0	0	0	1	0
+49	1	TENANT	scheduling-authority-view-cluster-status	scheduling-authority-view-cluster-status	/scheduling	25	NULL	UI_ACTION	0	0	0	1	0
+341	NULL	PLATFORM	scheduling-authority-view-cluster-status	scheduling-authority-view-cluster-status		320	NULL	UI_ACTION	0	0	0	1	0
+50	1	TENANT	scheduling-authority-wildcard	scheduling-authority-wildcard	/scheduling	25	NULL	UI_ACTION	0	0	0	1	0
+342	NULL	PLATFORM	scheduling-authority-wildcard	scheduling-authority-wildcard		320	NULL	UI_ACTION	0	0	0	1	0
+619	1	TENANT	scheduling-cluster-authority	scheduling-cluster-authority		320	NULL	UI_ACTION	0	0	0	1	0
+617	1	TENANT	scheduling-config-authority	scheduling-config-authority		320	NULL	UI_ACTION	0	0	0	1	0
+618	1	TENANT	scheduling-run-authority	scheduling-run-authority		320	NULL	UI_ACTION	0	0	0	1	0
+80	1	TENANT	system-menu-list-authority	system-menu-list-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+346	NULL	PLATFORM	system-menu-list-authority	system-menu-list-authority		312	NULL	UI_ACTION	0	0	0	1	0
+81	1	TENANT	system-resource-list-authority	system-resource-list-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+347	NULL	PLATFORM	system-resource-list-authority	system-resource-list-authority		312	NULL	UI_ACTION	0	0	0	1	0
+79	1	TENANT	system-role-list-authority	system-role-list-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+345	NULL	PLATFORM	system-role-list-authority	system-role-list-authority		312	NULL	UI_ACTION	0	0	0	1	0
+78	1	TENANT	system-user-list-authority	system-user-list-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+344	NULL	PLATFORM	system-user-list-authority	system-user-list-authority		312	NULL	UI_ACTION	0	0	0	1	0
+601	1	TENANT	tenant-create-authority	tenant-create-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+677	NULL	PLATFORM	tenant-create-authority	tenant-create-authority	/system/tenant	646	NULL	UI_ACTION	0	0	0	1	0
+607	1	TENANT	tenant-decommission-authority	tenant-decommission-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+683	NULL	PLATFORM	tenant-decommission-authority	tenant-decommission-authority	/system/tenant	646	NULL	UI_ACTION	1	2	0	1	2
+604	1	TENANT	tenant-delete-authority	tenant-delete-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+680	NULL	PLATFORM	tenant-delete-authority	tenant-delete-authority	/system/tenant	646	NULL	UI_ACTION	1	2	0	1	3
+602	1	TENANT	tenant-edit-authority	tenant-edit-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+678	NULL	PLATFORM	tenant-edit-authority	tenant-edit-authority	/system/tenant	646	NULL	UI_ACTION	1	2	0	1	3
+605	1	TENANT	tenant-freeze-authority	tenant-freeze-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+681	NULL	PLATFORM	tenant-freeze-authority	tenant-freeze-authority	/system/tenant	646	NULL	UI_ACTION	1	2	0	1	2
+603	1	TENANT	tenant-template-initialize-authority	tenant-template-initialize-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+679	NULL	PLATFORM	tenant-template-initialize-authority	tenant-template-initialize-authority	/system/tenant	646	NULL	UI_ACTION	0	0	0	1	0
+606	1	TENANT	tenant-unfreeze-authority	tenant-unfreeze-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+682	NULL	PLATFORM	tenant-unfreeze-authority	tenant-unfreeze-authority	/system/tenant	646	NULL	UI_ACTION	1	2	0	1	2
+600	1	TENANT	tenant-view-authority	tenant-view-authority	/system/tenant	564	NULL	UI_ACTION	0	0	0	1	0
+676	NULL	PLATFORM	tenant-view-authority	tenant-view-authority	/system/tenant	646	NULL	UI_ACTION	0	0	0	1	0
+581	1	TENANT	user-batch-delete-authority	user-batch-delete-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+585	1	TENANT	user-batch-disable-authority	user-batch-disable-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+583	1	TENANT	user-batch-enable-authority	user-batch-enable-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+578	1	TENANT	user-create-authority	user-create-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+580	1	TENANT	user-delete-authority	user-delete-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+584	1	TENANT	user-disable-authority	user-disable-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+579	1	TENANT	user-edit-authority	user-edit-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+582	1	TENANT	user-enable-authority	user-enable-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+586	1	TENANT	user-role-assign-authority	user-role-assign-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+577	1	TENANT	user-view-authority	user-view-authority	/system/user	8	NULL	UI_ACTION	0	0	0	1	0
+621	1	TENANT	workflow-config-authority	workflow-config-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+622	1	TENANT	workflow-instance-authority	workflow-instance-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+623	1	TENANT	workflow-tenant-authority	workflow-tenant-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+620	1	TENANT	workflow-view-authority	workflow-view-authority	/system	2	NULL	UI_ACTION	0	0	0	1	0
+
+

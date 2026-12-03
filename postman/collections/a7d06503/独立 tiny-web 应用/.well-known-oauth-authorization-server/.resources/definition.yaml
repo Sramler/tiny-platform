@@ -1,0 +1,4 @@
+$kind: collection
+id: 997f9be8-2310-5260-b2cd-bba8684da1e6
+name: .well-known/oauth-authorization-server
+order: 1000

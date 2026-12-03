@@ -1,0 +1,43 @@
+$kind: http-example
+id: a3d5b3cb-4c48-5955-bff7-e39fc7114fbe
+request:
+  url: "{{baseUrl}}/sys/roles/:id/navigation-grants"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000081",
+        "expectedRevision": "0",
+        "catalogRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "addKeys": [],
+        "removeKeys": [],
+        "expectedBusinessRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "businessConditions": [
+          {
+            "permissionId": "19",
+            "expectedRevision": "3",
+            "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+          }
+        ]
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "status": 409,
+        "code": "ROLE_AUTHORIZATION_VERSION_CONFLICT"
+      }
+order: 2000

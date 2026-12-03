@@ -1,0 +1,66 @@
+{
+  "beforeRestore": {
+    "action": "platform:demo:usage:generate",
+    "revision": "2",
+    "required": true,
+    "methods": [
+      "TOTP"
+    ],
+    "maxAgeSeconds": 30,
+    "mandatoryChecks": []
+  },
+  "restored": {
+    "status": 200,
+    "body": {
+      "action": "platform:demo:usage:generate",
+      "revision": "3",
+      "required": false,
+      "methods": [],
+      "maxAgeSeconds": 0
+    }
+  },
+  "readback": {
+    "status": 200,
+    "body": {
+      "action": "platform:demo:usage:generate",
+      "revision": "3",
+      "required": false,
+      "methods": [],
+      "maxAgeSeconds": 0,
+      "mandatoryChecks": []
+    }
+  },
+  "cleanupPolicy": {
+    "status": 200,
+    "body": {
+      "action": "platform:demo:usage:generate",
+      "revision": "4",
+      "required": true,
+      "methods": [
+        "PASSWORD"
+      ],
+      "maxAgeSeconds": 30
+    }
+  },
+  "finalRestored": {
+    "status": 200,
+    "body": {
+      "action": "platform:demo:usage:generate",
+      "revision": "5",
+      "required": false,
+      "methods": [],
+      "maxAgeSeconds": 0
+    }
+  },
+  "finalReadback": {
+    "status": 200,
+    "body": {
+      "action": "platform:demo:usage:generate",
+      "revision": "5",
+      "required": false,
+      "methods": [],
+      "maxAgeSeconds": 0,
+      "mandatoryChecks": []
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "capturedAt": "2026-11-09T08:42:56.898Z",
+  "page": "http://localhost:5173/system/audit/authorization",
+  "filters": {
+    "actorUserId": 3289,
+    "detailReason": "SOURCE_PRECONDITION_REJECTED"
+  },
+  "list": {
+    "url": "http://localhost:5173/platform/audit/authorization?page=0&size=10&actorUserId=3289&detailReason=SOURCE_PRECONDITION_REJECTED",
+    "status": 200,
+    "body": {
+      "content": [
+        {
+          "id": "1782896",
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "actorUserId": "3289",
+          "scopeType": "PLATFORM",
+          "module": "workflow-content",
+          "resourcePermission": "workflow:content:normalize",
+          "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"workflow:content:normalize\", \"occurredAt\": \"2026-11-09T08:13:38.237474Z\", \"policyEpoch\": \"17\", \"sourceReason\": \"No current platform authority source\", \"objectDecisionStarted\": false}",
+          "result": "NOT_APPLICABLE",
+          "resultReason": "SOURCE_PRECONDITION_REJECTED",
+          "ipAddress": "0:0:0:0:0:0:0:1",
+          "createdAt": "2026-11-09T16:13:38"
+        },
+        {
+          "id": "1782895",
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "actorUserId": "3289",
+          "scopeType": "PLATFORM",
+          "module": "workflow-content",
+          "resourcePermission": "workflow:content:validate",
+          "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"workflow:content:validate\", \"occurredAt\": \"2026-11-09T08:13:38.157841Z\", \"policyEpoch\": \"17\", \"sourceReason\": \"No current platform authority source\", \"objectDecisionStarted\": false}",
+          "result": "NOT_APPLICABLE",
+          "resultReason": "SOURCE_PRECONDITION_REJECTED",
+          "ipAddress": "0:0:0:0:0:0:0:1",
+          "createdAt": "2026-11-09T16:13:38"
+        },
+        {
+          "id": "1769701",
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "actorUserId": "3289",
+          "scopeType": "PLATFORM",
+          "module": "leaf-carrier",
+          "resourcePermission": "access:api-endpoint:edit",
+          "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"access:api-endpoint:edit\", \"occurredAt\": \"2026-11-09T06:07:31.122764Z\", \"policyEpoch\": \"17\"}",
+          "result": "NOT_APPLICABLE",
+          "resultReason": "SOURCE_PRECONDITION_REJECTED",
+          "ipAddress": "0:0:0:0:0:0:0:1",
+          "createdAt": "2026-11-09T14:07:31"
+        },
+        {
+          "id": "1769328",
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "actorUserId": "3289",
+          "scopeType": "PLATFORM",
+          "module": "leaf-carrier",
+          "resourcePermission": "access:api-endpoint:edit",
+          "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"access:api-endpoint:edit\", \"occurredAt\": \"2026-11-09T06:06:10.703016Z\", \"policyEpoch\": \"17\"}",
+          "result": "NOT_APPLICABLE",
+          "resultReason": "SOURCE_PRECONDITION_REJECTED",
+          "ipAddress": "0:0:0:0:0:0:0:1",
+          "createdAt": "2026-11-09T14:06:11"
+        },
+        {
+          "id": "1769327",
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "actorUserId": "3289",
+          "scopeType": "PLATFORM",
+          "module": "leaf-carrier",
+          "resourcePermission": "access:ui-action:edit",
+          "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"access:ui-action:edit\", \"occurredAt\": \"2026-11-09T06:06:10.585121Z\", \"policyEpoch\": \"17\"}",
+          "result": "NOT_APPLICABLE",
+          "resultReason": "SOURCE_PRECONDITION_REJECTED",
+          "ipAddress": "0:0:0:0:0:0:0:1",
+          "createdAt": "2026-11-09T14:06:11"
+        },
+        {
+          "id": "1769326",
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "actorUserId": "3289",
+          "scopeType": "PLATFORM",
+          "module": "leaf-carrier",
+          "resourcePermission": "access:api-endpoint:edit",
+          "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"access:api-endpoint:edit\", \"occurredAt\": \"2026-11-09T06:06:10.528594Z\", \"policyEpoch\": \"17\"}",
+          "result": "NOT_APPLICABLE",
+          "resultReason": "SOURCE_PRECONDITION_REJECTED",
+          "ipAddress": "0:0:0:0:0:0:0:1",
+          "createdAt": "2026-11-09T14:06:11"
+        },
+        {
+          "id": "1769325",
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "actorUserId": "3289",
+          "scopeType": "PLATFORM",
+          "module": "leaf-carrier",
+          "resourcePermission": "access:api-endpoint:view",
+          "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"access:api-endpoint:view\", \"occurredAt\": \"2026-11-09T06:06:10.469098Z\", \"policyEpoch\": \"17\"}",
+          "result": "NOT_APPLICABLE",
+          "resultReason": "SOURCE_PRECONDITION_REJECTED",
+          "ipAddress": "0:0:0:0:0:0:0:1",
+          "createdAt": "2026-11-09T14:06:10"
+        }
+      ],
+      "empty": false,
+      "first": true,
+      "last": true,
+      "number": 0,
+      "numberOfElements": 7,
+      "pageable": {
+        "offset": "0",
+        "pageNumber": 0,
+        "pageSize": 10,
+        "paged": true,
+        "sort": {
+          "empty": false,
+          "sorted": true,
+          "unsorted": false
+        },
+        "unpaged": false
+      },
+      "size": 10,
+      "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+      },
+      "totalElements": "7",
+      "totalPages": 1
+    }
+  },
+  "summary": {
+    "url": "http://localhost:5173/platform/audit/authorization/summary?actorUserId=3289&detailReason=SOURCE_PRECONDITION_REJECTED",
+    "status": 200,
+    "body": {
+      "totalCount": "7",
+      "successCount": "0",
+      "deniedCount": "0",
+      "eventTypeCounts": [
+        {
+          "eventType": "PBAC_SOURCE_PRECONDITION",
+          "count": "7"
+        }
+      ]
+    }
+  },
+  "visibleRows": [
+    "ID事件类型操作用户目标用户角色ID模块权限结果IP地址时间",
+    "1782896PBAC_SOURCE_PRECONDITION3289workflow-contentworkflow:content:normalizeNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 16:13:38",
+    "1782895PBAC_SOURCE_PRECONDITION3289workflow-contentworkflow:content:validateNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 16:13:38",
+    "1769701PBAC_SOURCE_PRECONDITION3289leaf-carrieraccess:api-endpoint:editNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 14:07:31",
+    "1769328PBAC_SOURCE_PRECONDITION3289leaf-carrieraccess:api-endpoint:editNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 14:06:11",
+    "1769327PBAC_SOURCE_PRECONDITION3289leaf-carrieraccess:ui-action:editNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 14:06:11",
+    "1769326PBAC_SOURCE_PRECONDITION3289leaf-carrieraccess:api-endpoint:editNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 14:06:11",
+    "1769325PBAC_SOURCE_PRECONDITION3289leaf-carrieraccess:api-endpoint:viewNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 14:06:10"
+  ],
+  "backendPid": 49641,
+  "checks": {
+    "list200": true,
+    "summary200": true,
+    "formalReasonsOnly": true,
+    "actorOnly": true,
+    "workflowSourceAuditIdsPresent": true,
+    "summaryTotalMatchesList": true
+  },
+  "boundary": "Real existing admin UI read. Includes five pre-existing carrier events and two workflow events. No extra access granted. Source event NOT_APPLICABLE remains unchanged; summary deniedCount legacy classification is a separate recorded gap."
+}

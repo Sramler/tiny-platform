@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-operation-verification-change",
+      "title": "配置业务操作二次验证",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/OperationVerificationEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/carrier.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/operation-verification"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}/operation-verification"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-operation-verification-change",
+      "title": "配置业务操作二次验证",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/OperationVerificationEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/carrier.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/operation-verification"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}/operation-verification"
+        }
+      ]
+    }
+  ]
+}

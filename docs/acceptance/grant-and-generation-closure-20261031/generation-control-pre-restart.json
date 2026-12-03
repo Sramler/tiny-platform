@@ -1,0 +1,33 @@
+{
+  "revokeProposal": {
+    "status": 200,
+    "body": [
+      {
+        "id": "12",
+        "targetUserId": "3297",
+        "roleId": "4186",
+        "roleCode": "RV20261031_GRANTOR",
+        "roleName": "受限授予专用验收",
+        "actionType": "REVOKE",
+        "status": "PENDING",
+        "requestedBy": "1481",
+        "requestedAt": "2026-10-31T19:51:23",
+        "reason": "RV20261031GRANT 验收完成后清理专用测试角色分配",
+        "allowedActions": []
+      }
+    ]
+  },
+  "originalVerification": {
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: Only an exact code-owned business HTTP binding in the current scope is mutable",
+      "instance": "/sys/api-endpoints/22177/operation-verification",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/sys/api-endpoints/22177/operation-verification",
+      "traceId": "80770a68d4314db0c3b05aab46086821",
+      "requestId": "fe7acaebeee542c79c62b013b80cc094"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+$kind: http-example
+id: 28135082-a0a0-5cb6-9115-2f045ce2eccf
+request:
+  url: "{{baseUrl}}/sys/menus/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "definition": {
+          "name": "example_menu",
+          "title": "演示菜单",
+          "url": "/example-menu",
+          "icon": "",
+          "showIcon": false,
+          "sort": 10,
+          "component": "",
+          "redirect": "",
+          "hidden": false,
+          "keepAlive": false,
+          "type": 0,
+          "parentId": null,
+          "enabled": true,
+          "presentation": "PAGE"
+        }
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

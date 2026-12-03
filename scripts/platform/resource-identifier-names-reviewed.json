@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": 64,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system",
+      "oldName": "dict-type-create-authority",
+      "oldActionKey": "dict-type-create-authority",
+      "newName": "retired-dict-type-create",
+      "newActionKey": "retired-dict-type-create",
+      "enabled": 0
+    },
+    {
+      "id": 66,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system",
+      "oldName": "dict-type-delete-authority",
+      "oldActionKey": "dict-type-delete-authority",
+      "newName": "retired-dict-type-delete",
+      "newActionKey": "retired-dict-type-delete",
+      "enabled": 0
+    },
+    {
+      "id": 68,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system",
+      "oldName": "dict-item-create-authority",
+      "oldActionKey": "dict-item-create-authority",
+      "newName": "retired-dict-item-create",
+      "newActionKey": "retired-dict-item-create",
+      "enabled": 0
+    },
+    {
+      "id": 70,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system",
+      "oldName": "dict-item-delete-authority",
+      "oldActionKey": "dict-item-delete-authority",
+      "newName": "retired-dict-item-delete",
+      "newActionKey": "retired-dict-item-delete",
+      "enabled": 0
+    },
+    {
+      "id": 330,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/platform/dicts",
+      "oldName": "dict-type-create-authority",
+      "oldActionKey": "dict-type-create-authority",
+      "newName": "dict-type-create",
+      "newActionKey": "dict-type-create",
+      "enabled": 1
+    },
+    {
+      "id": 332,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/platform/dicts",
+      "oldName": "dict-type-delete-authority",
+      "oldActionKey": "dict-type-delete-authority",
+      "newName": "dict-type-delete",
+      "newActionKey": "dict-type-delete",
+      "enabled": 1
+    },
+    {
+      "id": 334,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/platform/dicts",
+      "oldName": "dict-item-create-authority",
+      "oldActionKey": "dict-item-create-authority",
+      "newName": "dict-item-create",
+      "newActionKey": "dict-item-create",
+      "enabled": 1
+    },
+    {
+      "id": 336,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/platform/dicts",
+      "oldName": "dict-item-delete-authority",
+      "oldActionKey": "dict-item-delete-authority",
+      "newName": "dict-item-delete",
+      "newActionKey": "dict-item-delete",
+      "enabled": 1
+    },
+    {
+      "id": 678,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/system/tenant",
+      "oldName": "tenant-edit-authority",
+      "oldActionKey": "tenant-edit-authority",
+      "newName": "tenant-edit",
+      "newActionKey": "tenant-edit",
+      "enabled": 1
+    },
+    {
+      "id": 680,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/system/tenant",
+      "oldName": "tenant-delete-authority",
+      "oldActionKey": "tenant-delete-authority",
+      "newName": "tenant-delete",
+      "newActionKey": "tenant-delete",
+      "enabled": 1
+    },
+    {
+      "id": 681,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/system/tenant",
+      "oldName": "tenant-freeze-authority",
+      "oldActionKey": "tenant-freeze-authority",
+      "newName": "tenant-freeze",
+      "newActionKey": "tenant-freeze",
+      "enabled": 1
+    },
+    {
+      "id": 682,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/system/tenant",
+      "oldName": "tenant-unfreeze-authority",
+      "oldActionKey": "tenant-unfreeze-authority",
+      "newName": "tenant-unfreeze",
+      "newActionKey": "tenant-unfreeze",
+      "enabled": 1
+    },
+    {
+      "id": 683,
+      "tenantId": null,
+      "level": "PLATFORM",
+      "pagePath": "/system/tenant",
+      "oldName": "tenant-decommission-authority",
+      "oldActionKey": "tenant-decommission-authority",
+      "newName": "tenant-decommission",
+      "newActionKey": "tenant-decommission",
+      "enabled": 1
+    },
+    {
+      "id": 5818,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system/dict",
+      "oldName": "dict-item-create-authority.lineage462",
+      "oldActionKey": "dict-item-create-authority",
+      "newName": "dict-item-create",
+      "newActionKey": "dict-item-create",
+      "enabled": 1
+    },
+    {
+      "id": 5819,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system/dict",
+      "oldName": "dict-item-delete-authority.lineage462",
+      "oldActionKey": "dict-item-delete-authority",
+      "newName": "dict-item-delete",
+      "newActionKey": "dict-item-delete",
+      "enabled": 1
+    },
+    {
+      "id": 5820,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system/dict",
+      "oldName": "dict-type-create-authority.lineage462",
+      "oldActionKey": "dict-type-create-authority",
+      "newName": "dict-type-create",
+      "newActionKey": "dict-type-create",
+      "enabled": 1
+    },
+    {
+      "id": 5821,
+      "tenantId": 1,
+      "level": "TENANT",
+      "pagePath": "/system/dict",
+      "oldName": "dict-type-delete-authority.lineage462",
+      "oldActionKey": "dict-type-delete-authority",
+      "newName": "dict-type-delete",
+      "newActionKey": "dict-type-delete",
+      "enabled": 1
+    }
+  ]
+}

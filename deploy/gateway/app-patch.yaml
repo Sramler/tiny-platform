@@ -1,0 +1,16 @@
+# 只有经 NetworkPolicy 限制的网关 Pod 可以访问应用；不信任任意代理。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tiny-platform
+  namespace: tiny-platform
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          env:
+            - name: SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES
+              value: '10\.244\.[0-9]{1,3}\.[0-9]{1,3}'
+            - name: SERVER_TOMCAT_REMOTEIP_PORT_HEADER
+              value: X-Forwarded-Port

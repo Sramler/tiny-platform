@@ -1,0 +1,7 @@
+[
+  [
+    "4091",
+    "platform:role:approval:approve",
+    "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"all\",\"conditions\":[{\"kind\":\"not\",\"condition\":{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"requestedBy\"}}},{\"kind\":\"not\",\"condition\":{\"kind\":\"same\",\"left\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"right\":{\"namespace\":\"RESOURCE\",\"name\":\"targetUserId\"}}}]},{\"kind\":\"any\",\"conditions\":[{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"assignmentAction\"},\"expected\":{\"kind\":\"text\",\"value\":\"GRANT\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"targetEnabled\"},\"expected\":{\"kind\":\"flag\",\"value\":true}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"roleEnabled\"},\"expected\":{\"kind\":\"flag\",\"value\":true}}]},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"assignmentAction\"},\"expected\":{\"kind\":\"text\",\"value\":\"REVOKE\"}}]}]}"
+  ]
+]

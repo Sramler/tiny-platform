@@ -1,0 +1,12 @@
+{
+  "verb": "generate",
+  "jobId": "6b5c4039-97aa-4dc0-a859-6d7f9323c1c0",
+  "commandId": "763d7c08-a6f8-463a-875f-1e2becc4d279",
+  "inputHash": "1095e5c4456bdf9c5f3acde8ea1d8f52b2e3c4705c521966b449f2d534821bcd",
+  "lastRowId": "14",
+  "firstRowId": "13",
+  "previewId": "80b6fd26-5f67-43c5-bb26-9ea85d6da868",
+  "expiresAt": "2026-11-16T17:05:51.527894Z",
+  "origin": "READ_ONLY_DATABASE_OF_FORMAL_PREPARE",
+  "productCode": "RV20261031DEMOAUTH"
+}

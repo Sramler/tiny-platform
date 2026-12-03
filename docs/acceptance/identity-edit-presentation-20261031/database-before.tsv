@@ -1,0 +1,27 @@
+id	username	identity_revision	builtin	enabled	account_non_expired	account_non_locked	credentials_non_expired	deleted_at
+1	admin	1	0	1	1	1	1	NULL
+1298	user	1	0	1	1	1	1	NULL
+1299	k6bench	1	0	1	1	1	1	NULL
+1301	e2e_admin	1	0	1	1	1	1	NULL
+1302	e2e_bind_user	1	0	1	1	1	1	NULL
+1304	e2e_admin_b	1	0	1	1	1	1	NULL
+1481	platform_admin	1	1	1	1	1	1	NULL
+1495	e2e_platform_admin	1	0	1	1	1	1	NULL
+1784	e2e_scheduling_readonly	1	0	1	1	1	1	NULL
+3287	totp	1	0	1	1	1	1	NULL
+3288	dongkang	1	0	1	1	1	1	NULL
+3289	platform_governance_reviewer	1	0	1	1	1	1	NULL
+3290	e2e_platform_user_viewer	1	0	1	1	1	1	NULL
+3291	e2e_platform_tenant_user_viewer	1	0	1	1	1	1	NULL
+3294	identity_accept_user_1021224842_7a17d8_edit	3	0	0	1	1	1	NULL
+3295	identity_accept_user_delete_1021_2a5499	2	0	0	0	0	0	2026-10-21 15:47:27.718483
+3296	rbac3_dryrun_user_rv	3	0	0	0	0	0	2026-10-30 17:38:07.574593
+epoch
+15
+grants
+940
+sources
+875
+identity_receipts
+52
+

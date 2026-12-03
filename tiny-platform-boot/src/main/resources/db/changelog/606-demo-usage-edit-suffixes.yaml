@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 606-demo-usage-edit-suffixes
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.DemoUsageEditSuffixMigration

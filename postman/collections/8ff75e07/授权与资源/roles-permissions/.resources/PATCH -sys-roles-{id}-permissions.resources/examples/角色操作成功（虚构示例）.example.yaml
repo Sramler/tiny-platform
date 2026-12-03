@@ -1,0 +1,31 @@
+$kind: http-example
+id: b1e4fea1-b8b2-5f3b-8952-9c2550c51074
+request:
+  url: "{{baseUrl}}/sys/roles/:id/permissions"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "addPermissionIds": [
+          20
+        ],
+        "removePermissionIds": [
+          19
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

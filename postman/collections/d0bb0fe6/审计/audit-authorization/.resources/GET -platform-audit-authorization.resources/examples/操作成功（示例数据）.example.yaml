@@ -1,0 +1,101 @@
+$kind: http-example
+id: a6ab81ac-8a4b-5d67-b25f-b97f0ac972e2
+request:
+  url: "{{baseUrl}}/platform/audit/authorization?page=0&size=20"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: tenantId
+      value: "{{tenantId}}"
+      disabled: true
+      description: Long
+    - key: eventType
+      value: "{{eventType}}"
+      disabled: true
+      description: String
+    - key: actorUserId
+      value: "{{actorUserId}}"
+      disabled: true
+      description: Long
+    - key: targetUserId
+      value: "{{targetUserId}}"
+      disabled: true
+      description: Long
+    - key: result
+      value: "{{result}}"
+      disabled: true
+      description: String
+    - key: resourcePermission
+      value: "{{resourcePermission}}"
+      disabled: true
+      description: String
+    - key: detailReason
+      value: "{{detailReason}}"
+      disabled: true
+      description: String
+    - key: carrierType
+      value: "{{carrierType}}"
+      disabled: true
+      description: String
+    - key: requirementGroup
+      value: "{{requirementGroup}}"
+      disabled: true
+      description: Integer
+    - key: decision
+      value: "{{decision}}"
+      disabled: true
+      description: String
+    - key: startTime
+      value: "{{startTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: endTime
+      value: "{{endTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: page
+      value: "0"
+    - key: size
+      value: "20"
+    - key: sort
+      value: createdAt,desc
+      disabled: true
+      description: 可选，审计排序字段只接受倒序
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "content": [],
+        "number": 0,
+        "size": 20,
+        "totalElements": 0,
+        "totalPages": 0,
+        "first": true,
+        "last": true,
+        "empty": true,
+        "numberOfElements": 0,
+        "sort": {
+          "empty": false,
+          "sorted": true,
+          "unsorted": false
+        },
+        "pageable": {
+          "pageNumber": 0,
+          "pageSize": 20,
+          "offset": 0,
+          "paged": true,
+          "unpaged": false,
+          "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+          }
+        }
+      }
+order: 1000

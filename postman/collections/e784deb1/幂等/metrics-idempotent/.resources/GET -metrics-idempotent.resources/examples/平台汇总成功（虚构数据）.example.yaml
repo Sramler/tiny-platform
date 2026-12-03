@@ -1,0 +1,40 @@
+$kind: http-example
+id: 75c37b97-18a2-5819-9cc5-964ed8b40bb8
+request:
+  url: "{{baseUrl}}/metrics/idempotent"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: activeTenantId
+      value: "{{activeTenantId}}"
+      disabled: true
+      description: Long · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "OK",
+        "activeTenantId": null,
+        "windowMinutes": 60,
+        "windowStartEpochMillis": 1741431600000,
+        "windowEndEpochMillis": 1741435200000,
+        "passCount": 12,
+        "hitCount": 1,
+        "successCount": 11,
+        "failureCount": 1,
+        "storeErrorCount": 0,
+        "validationRejectCount": 0,
+        "rejectCount": 0,
+        "totalCheckCount": 13,
+        "conflictRate": 0.07692307692307693,
+        "storageErrorRate": 0
+      }
+order: 1000

@@ -1,0 +1,63 @@
+{
+  "roles": [
+    {
+      "id": 4186,
+      "revoke": {
+        "status": 200,
+        "body": {
+          "grants": [],
+          "removedPermissionIds": [
+            "20334",
+            "20335",
+            "20336",
+            "21332",
+            "21722",
+            "22025",
+            "22029",
+            "22033"
+          ]
+        }
+      },
+      "disableStatus": 204
+    },
+    {
+      "id": 4187,
+      "revoke": {
+        "status": 204
+      },
+      "disableStatus": 204
+    }
+  ],
+  "platformRemoval": {
+    "status": 204,
+    "body": ""
+  },
+  "accountDeletion": {
+    "status": 200,
+    "body": {
+      "subjectId": "1481",
+      "scopeType": "PLATFORM",
+      "permissionsVersion": "414303df767cfdae5df506c261451caec28ea6cb9e6a77eb8f911fef06a5a0a0",
+      "userId": "3297",
+      "revision": "2",
+      "definition": {
+        "username": "rbac3_enforce_user_grant_20261031",
+        "userCode": "RV20261031GRANT",
+        "enabled": false,
+        "accountNonExpired": false,
+        "accountNonLocked": false,
+        "credentialsNonExpired": false
+      },
+      "builtin": false,
+      "deleted": true,
+      "editPresentation": {
+        "state": "UNAVAILABLE",
+        "editableFields": []
+      }
+    }
+  },
+  "emptyTargetRoleDeletion": {
+    "status": 204,
+    "body": ""
+  }
+}

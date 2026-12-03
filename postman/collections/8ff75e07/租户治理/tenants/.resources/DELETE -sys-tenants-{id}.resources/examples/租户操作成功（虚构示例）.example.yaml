@@ -1,0 +1,18 @@
+$kind: http-example
+id: e31490a0-f63f-5103-a022-2f81307c6a91
+request:
+  url: "{{baseUrl}}/sys/tenants/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "3"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,28 @@
+$kind: http-example
+id: 382cc507-0b49-5726-a676-2fc4728928c9
+request:
+  url: "{{baseUrl}}/sys/users/:id/avatar"
+  method: GET
+  headers:
+    - key: If-None-Match
+      value: "{{avatarEtag}}"
+      disabled: true
+      description: 可选，使用上次读取同一对象时收到的 ETag
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store, private
+    Vary: Cookie, Authorization
+    X-Avatar-Revision: "1"
+    X-Avatar-User-Id: "42"
+    X-Avatar-Profile-Revision: "3"
+    X-Avatar-Scope: TENANT:3
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "value": {
+    "id": "9863",
+    "kind": "UI_ACTION",
+    "name": "rv-ownership-20261104-button",
+    "title": "迁入验收专用按钮",
+    "actionKey": "rv-ownership-20261104-button",
+    "pagePath": "/rv/ownership-a",
+    "presentationKind": "UI_ACTION",
+    "parentMenuId": "9429",
+    "sort": 9999,
+    "enabled": true,
+    "createdBy": "1481"
+  }
+}

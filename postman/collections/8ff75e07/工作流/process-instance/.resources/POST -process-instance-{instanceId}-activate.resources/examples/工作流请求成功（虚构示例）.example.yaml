@@ -1,0 +1,23 @@
+$kind: http-example
+id: c53bc4cd-4b52-57ab-8f23-596437907532
+request:
+  url: "{{baseUrl}}/process/instance/:instanceId/activate"
+  method: POST
+  pathVariables:
+    - key: instanceId
+      value: example-instance
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "流程实例已激活"
+      }
+order: 1000

@@ -1,0 +1,47 @@
+$kind: http-request
+id: 21a0df61-38be-50ce-aee7-4bbfd00a0a07
+name: PUT /sys/users/{userId}/profile
+description: |-
+  使用有权访问目标用户的租户会话。路径参数 userId 必填，从当前租户用户列表取得正整数 ID。无查询参数。
+
+  发送前先读取同一用户的 GET /sys/users/{userId}/profile/edit，将响应 revision 放入 profileRevision 本地变量。启用 allowWrites 后，前置脚本会读取当前会话的 CSRF token。
+
+  Body 必填。commandId 是本次命令的小写 UUID，模板每次发送时生成；重试同一命令时请保留原 UUID。expectedRevision 是必填的正整数十进制字符串。profile 是必填对象，提交完整资料。displayName、email、phone 为字符串，最多分别 100、254、50 字符，不能包含控制字符。
+
+  成功返回 200。subjectId 是会话主体，userId 是目标用户。tenantId、scopeType 和 permissionsVersion 描述当前授权上下文。revision 为字符串，profile 含 displayName、email 和 phone。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java:50`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/:userId/profile"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: userId
+    value: "{{userId}}"
+    description: 必填。当前租户内目标用户的正整数十进制 ID，从用户列表取得。
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{$guid}}",
+      "expectedRevision": "{{profileRevision}}",
+      "profile": {
+        "displayName": "演示用户",
+        "email": "demo@example.invalid",
+        "phone": "5550100"
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('租户用户资料响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.scopeType).to.eql('TENANT'); pm.expect(body.userId).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.profile).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-users-{userId}-profile.resources/examples
+order: 2000

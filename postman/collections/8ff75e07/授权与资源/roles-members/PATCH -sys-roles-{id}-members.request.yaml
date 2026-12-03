@@ -1,0 +1,55 @@
+$kind: http-request
+id: 4e6d573d-3852-575f-8e03-06f1db856397
+name: PATCH /sys/roles/{id}/members
+description: |-
+  PATCH /sys/roles/{id}/members
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `addUserIds`：`List<?>`
+  - `removeAssignmentIds`：`List<?>`
+  - `activationReviewDigest`：`String`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 为角色 ID。Body addUserIds 和 removeAssignmentIds 均必填，每侧最多 100 个整数，未变更的一侧传空数组。分别取候选的 userId 和现有成员的 assignmentId。需要激活审查时传 activationReviewDigest。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleMemberController.java:27`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id/members"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "addUserIds": [
+        {{memberUserId}}
+      ],
+      "removeAssignmentIds": [
+        {{memberAssignmentId}}
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PATCH -sys-roles-{id}-members.resources/examples
+order: 2000

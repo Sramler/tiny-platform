@@ -1,0 +1,419 @@
+{
+  "capture": [
+    {
+      "type": "capture",
+      "database": "tiny_web",
+      "capturedAt": "2026-11-09 13:56:39.000000",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+    }
+  ],
+  "independentCounts": {
+    "actions": 409,
+    "points": 523,
+    "actionsWithHttp": 328,
+    "actionsWithoutHttp": 81,
+    "commandBindings": 1,
+    "commandBranches": 3
+  },
+  "scopedActions": {
+    "access:api-endpoint:edit": {
+      "executionPoints": [
+        "api-endpoint.edit",
+        "api-endpoint.edit-read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/api-endpoints/{}",
+          "api-endpoint.edit"
+        ],
+        [
+          "TENANT",
+          "PUT",
+          "/sys/api-endpoints/{}",
+          "api-endpoint.edit"
+        ],
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/api-endpoints/{}/edit",
+          "api-endpoint.edit-read"
+        ],
+        [
+          "TENANT",
+          "GET",
+          "/sys/api-endpoints/{}/edit",
+          "api-endpoint.edit-read"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9659:编辑后端接口",
+        "UI_ACTION:9679:编辑后端接口"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "access:menu:update": {
+      "executionPoints": [
+        "menu.carrier.edit-read",
+        "menu.carrier.sort",
+        "menu.carrier.update"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/menus/{}",
+          "menu.carrier.update"
+        ],
+        [
+          "TENANT",
+          "PUT",
+          "/sys/menus/{}",
+          "menu.carrier.update"
+        ],
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/menus/{}/sort",
+          "menu.carrier.sort"
+        ],
+        [
+          "TENANT",
+          "PUT",
+          "/sys/menus/{}/sort",
+          "menu.carrier.sort"
+        ],
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/menus/{}/api-dependencies",
+          "menu.carrier.update"
+        ],
+        [
+          "TENANT",
+          "PUT",
+          "/sys/menus/{}/api-dependencies",
+          "menu.carrier.update"
+        ],
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/menus/{}/usage-references",
+          "menu.carrier.update"
+        ],
+        [
+          "TENANT",
+          "PUT",
+          "/sys/menus/{}/usage-references",
+          "menu.carrier.update"
+        ],
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/menus/{}/edit",
+          "menu.carrier.edit-read"
+        ],
+        [
+          "TENANT",
+          "GET",
+          "/sys/menus/{}/edit",
+          "menu.carrier.edit-read"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9441:修改目录或页面",
+        "UI_ACTION:9446:修改目录或页面",
+        "UI_ACTION:9647:修改目录或页面",
+        "UI_ACTION:9652:保存页面接口关联",
+        "UI_ACTION:9667:修改目录或页面",
+        "UI_ACTION:9672:保存页面接口关联"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "access:ui-action:edit": {
+      "executionPoints": [
+        "ui-action.edit",
+        "ui-action.edit-read"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/ui-actions/{}",
+          "ui-action.edit"
+        ],
+        [
+          "TENANT",
+          "PUT",
+          "/sys/ui-actions/{}",
+          "ui-action.edit"
+        ],
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/ui-actions/{}/api-dependencies",
+          "ui-action.edit"
+        ],
+        [
+          "TENANT",
+          "PUT",
+          "/sys/ui-actions/{}/api-dependencies",
+          "ui-action.edit"
+        ],
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/ui-actions/{}/edit",
+          "ui-action.edit-read"
+        ],
+        [
+          "TENANT",
+          "GET",
+          "/sys/ui-actions/{}/edit",
+          "ui-action.edit-read"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9654:编辑页签或按钮",
+        "UI_ACTION:9664:保存按钮接口关联",
+        "UI_ACTION:9674:编辑页签或按钮",
+        "UI_ACTION:9684:保存按钮接口关联"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "platform:identity:update": {
+      "executionPoints": [
+        "identity.global.edit-read",
+        "identity.global.update"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PUT",
+          "/platform/identities/{}",
+          "identity.global.update"
+        ],
+        [
+          "PLATFORM",
+          "GET",
+          "/platform/identities/{}/edit",
+          "identity.global.edit-read"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:5764:修改账号"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "platform:scheduling:execution:pause": {
+      "executionPoints": [
+        "platform.scheduling.execution.pause"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/scheduling/execution-log/{}/control",
+          "platform.scheduling.execution.pause"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9751:暂停执行"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "platform:scheduling:execution:resume": {
+      "executionPoints": [
+        "platform.scheduling.execution.resume"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/scheduling/execution-log/{}/control",
+          "platform.scheduling.execution.resume"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9752:恢复执行"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "platform:scheduling:execution:terminate": {
+      "executionPoints": [
+        "platform.scheduling.execution.terminate"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "POST",
+          "/scheduling/execution-log/{}/control",
+          "platform.scheduling.execution.terminate"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9753:终止执行"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "platform:tenant:profile:update": {
+      "executionPoints": [
+        "platform-tenant.profile.edit-read",
+        "platform-tenant.profile.update"
+      ],
+      "httpBindings": [
+        [
+          "PLATFORM",
+          "PUT",
+          "/sys/tenants/{}",
+          "platform-tenant.profile.update"
+        ],
+        [
+          "PLATFORM",
+          "GET",
+          "/sys/tenants/{}/edit",
+          "platform-tenant.profile.edit-read"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:678:租户编辑"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "scheduling:execution:pause": {
+      "executionPoints": [
+        "tenant.scheduling.execution.pause"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/scheduling/execution-log/{}/control",
+          "tenant.scheduling.execution.pause"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9887:暂停执行"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "scheduling:execution:resume": {
+      "executionPoints": [
+        "tenant.scheduling.execution.resume"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/scheduling/execution-log/{}/control",
+          "tenant.scheduling.execution.resume"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9888:恢复执行"
+      ],
+      "classification": "UI_LINKED"
+    },
+    "scheduling:execution:terminate": {
+      "executionPoints": [
+        "tenant.scheduling.execution.terminate"
+      ],
+      "httpBindings": [
+        [
+          "TENANT",
+          "POST",
+          "/scheduling/execution-log/{}/control",
+          "tenant.scheduling.execution.terminate"
+        ]
+      ],
+      "linkedEnabledEntries": [
+        "UI_ACTION:9889:终止执行"
+      ],
+      "classification": "UI_LINKED"
+    }
+  },
+  "editEntryRequirements": {
+    "9647": [
+      "access:menu:update"
+    ],
+    "9654": [
+      "access:ui-action:edit"
+    ],
+    "9659": [
+      "access:api-endpoint:edit"
+    ],
+    "5764": [
+      "platform:identity:update"
+    ],
+    "678": [
+      "platform:tenant:profile:update"
+    ],
+    "9667": [
+      "access:menu:update"
+    ],
+    "9674": [
+      "access:ui-action:edit"
+    ],
+    "9679": [
+      "access:api-endpoint:edit"
+    ]
+  },
+  "selectedCommandRelations": [
+    {
+      "owner": 9751,
+      "name": "presentation-catalogue-ab79f103e97ff8caf683207b",
+      "api": 20598,
+      "scope": "PLATFORM",
+      "selectedPoint": "platform.scheduling.execution.pause",
+      "action": "platform:scheduling:execution:pause"
+    },
+    {
+      "owner": 9752,
+      "name": "presentation-catalogue-bf4e1dc13194c71e62f46893",
+      "api": 20598,
+      "scope": "PLATFORM",
+      "selectedPoint": "platform.scheduling.execution.resume",
+      "action": "platform:scheduling:execution:resume"
+    },
+    {
+      "owner": 9753,
+      "name": "presentation-catalogue-4fd57528aed2dad6d323d4ac",
+      "api": 20598,
+      "scope": "PLATFORM",
+      "selectedPoint": "platform.scheduling.execution.terminate",
+      "action": "platform:scheduling:execution:terminate"
+    },
+    {
+      "owner": 9887,
+      "name": "scheduling-execution-pause",
+      "api": 20597,
+      "scope": "TENANT",
+      "selectedPoint": "tenant.scheduling.execution.pause",
+      "action": "scheduling:execution:pause"
+    },
+    {
+      "owner": 9888,
+      "name": "scheduling-execution-resume",
+      "api": 20597,
+      "scope": "TENANT",
+      "selectedPoint": "tenant.scheduling.execution.resume",
+      "action": "scheduling:execution:resume"
+    },
+    {
+      "owner": 9889,
+      "name": "scheduling-execution-terminate",
+      "api": 20597,
+      "scope": "TENANT",
+      "selectedPoint": "tenant.scheduling.execution.terminate",
+      "action": "scheduling:execution:terminate"
+    }
+  ],
+  "actionsRemovedSinceHistoricalSnapshot": [
+    "system:user:credential:read",
+    "system:user:credential:replace"
+  ],
+  "actionsAddedSinceHistoricalSnapshot": [],
+  "structuralOnly": true,
+  "liveAcceptance": "NOT_ESTABLISHED_BY_THIS_AUDIT"
+}

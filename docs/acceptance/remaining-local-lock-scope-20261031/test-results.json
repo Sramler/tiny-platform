@@ -1,0 +1,169 @@
+{
+  "buildSuccess": true,
+  "totalTests": 54,
+  "failures": 0,
+  "errors": 0,
+  "classes": [
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.RoleGraphLockReadOnlyMySqlIT"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.LockedRoleGrantLifetimeTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.TenantSourceLockScopeTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.PlatformSourceLockScopeTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ExplicitNavigationReferenceGuardTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierParentRulesTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierIdentifierConflictTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDependencyQueryTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDetailLockScopeTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierRowsPresentationTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierPageLockScopeTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierTransactionFreshnessTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ParentMenuExplicitDenyTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuGraphLockScopeTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.ExplicitNavigationSelectionsTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuScopeSelectionTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuDefinitionReferencesTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuIdentifierConflictTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.ExplicitNavigationSourceLockScopeTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuDependencyQueryTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuPresentationTest"
+    },
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuTransactionFreshnessTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDetailLockReadOnlyMySqlIT"
+    }
+  ]
+}

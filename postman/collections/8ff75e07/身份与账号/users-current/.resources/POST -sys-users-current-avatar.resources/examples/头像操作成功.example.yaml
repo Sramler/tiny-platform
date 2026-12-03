@@ -1,0 +1,37 @@
+$kind: http-example
+id: 1a53d7e6-185b-5c5e-a629-92b2fa0a22fb
+request:
+  url: "{{baseUrl}}/sys/users/current/avatar"
+  method: POST
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: commandId
+        value: 00000000-0000-4000-8000-000000000045
+      - type: text
+        key: previewId
+        value: 00000000-0000-4000-8000-000000000046
+      - type: file
+        key: file
+        src: []
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: private, no-store
+    Vary: Cookie, Authorization
+  body:
+    type: text
+    content: |-
+      {
+        "userId": "42",
+        "scopeType": "TENANT",
+        "scopeId": "3",
+        "profileRevision": "3",
+        "success": true,
+        "present": true,
+        "revision": "2"
+      }
+order: 1000

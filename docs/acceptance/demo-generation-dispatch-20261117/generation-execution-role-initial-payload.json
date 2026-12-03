@@ -1,0 +1,17 @@
+{
+  "commandId": "7c94b0ec-e5e3-4ebb-8f30-83b3fb12fcc4",
+  "additions": [
+    {
+      "permissionId": "22033",
+      "expectedRevision": "ABSENT",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}},{\"kind\":\"compare\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"selectedCount\"},\"operator\":\"LTE\",\"expected\":{\"kind\":\"integer\",\"value\":\"2\"}}]}"
+    },
+    {
+      "permissionId": "22025",
+      "expectedRevision": "ABSENT",
+      "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}},{\"kind\":\"compare\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"selectedCount\"},\"operator\":\"LTE\",\"expected\":{\"kind\":\"integer\",\"value\":\"2\"}}]}",
+      "fieldRulesDocument": "{\"readable\":[],\"writable\":[\"amount\",\"apiKey\",\"attachmentInfo\",\"billable\",\"categoryPath\",\"currency\",\"customerName\",\"departmentId\",\"description\",\"discountPercentage\",\"endDate\",\"endTime\",\"maxValue\",\"metadata\",\"minValue\",\"notes\",\"paymentMethod\",\"planTier\",\"priority\",\"productCode\",\"productName\",\"qualityScore\",\"region\",\"searchKeyword\",\"selectedFeatures\",\"startDate\",\"startTime\",\"status\",\"tags\",\"taxRate\",\"themeColor\",\"unit\",\"unitPrice\",\"usageDate\",\"usageQty\",\"usageTime\"]}"
+    }
+  ],
+  "removePermissionIds": []
+}

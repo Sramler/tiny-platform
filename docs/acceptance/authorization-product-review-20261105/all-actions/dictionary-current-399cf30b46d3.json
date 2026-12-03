@@ -1,0 +1,53 @@
+{
+  "run": "399cf30b46d3",
+  "code": "INTEGRATION_DICT_399CF30B46D3",
+  "typeId": "106",
+  "itemId": null,
+  "events": [
+    {
+      "path": "/platform/dict/types?dictCode=INTEGRATION_DICT_399CF30B46D3&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 86
+    },
+    {
+      "path": "/platform/dict/types",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 108
+    },
+    {
+      "path": "/platform/dict/items",
+      "method": "POST",
+      "status": 400,
+      "durationMs": 35
+    },
+    {
+      "path": "/platform/dict/types/106",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 86
+    },
+    {
+      "path": "/platform/dict/types/106",
+      "method": "DELETE",
+      "status": 204,
+      "durationMs": 75
+    },
+    {
+      "path": "/platform/dict/types/106",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 62
+    },
+    {
+      "path": "/platform/dict/types?dictCode=INTEGRATION_DICT_399CF30B46D3&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 61
+    }
+  ],
+  "cleanupErrors": [],
+  "unresolved": [],
+  "typeDeleted": true
+}

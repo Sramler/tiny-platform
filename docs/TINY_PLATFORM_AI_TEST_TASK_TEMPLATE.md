@@ -1,6 +1,6 @@
 # tiny-platform AI Test Task Template
 
-> 用途：给 Cursor / Continue / Copilot / Codex 下“补测试”任务时直接复用。  
+> 用途：给 Codex 下“补测试”任务时直接复用。
 > 配套文档：[TINY_PLATFORM_TESTING_PLAYBOOK.md](./TINY_PLATFORM_TESTING_PLAYBOOK.md)
 
 ## 1. 最小模板
@@ -23,17 +23,20 @@
 - 单元 / 组件 / 集成 / E2E
 
 限制：
+- 本地业务验收固定 IDEA DEBUG(dev) + npm run dev + 实际 tiny_web；不得默认创建临时库或启动替代应用。
+- 写入前登记本轮数据与原值；事务内回滚，HTTP/UI/异步已提交写入经业务接口补偿后查询确认；保留必要审计和正式迁移。
+- 不把建删库/create-drop/故障注入测试改接 tiny_web；独立破坏性测试需先说明确认，不能代替 dev 业务验收。
 - 不要为了 coverage 使用用户不可达路径
 - 不要新增纯 getter/setter 测试
 - 如果是 real-link E2E，不要 mock first-party 业务 API
-- **不要**对同一 Maven 模块（如 `tiny-oauth-server`）**并发**执行 `compile` 与 `test`（共享 `target/` 会产生噪声）；顺序跑或用 `tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh`；见 `TINY_PLATFORM_TESTING_PLAYBOOK.md` §1.3
+- **不要**对同一 Maven 模块（如 `tiny-oauth-server`）**并发**执行 `compile` 与 `test`（共享 `target/` 会产生噪声）；顺序跑或用 `scripts/platform/mvn-platform-boot-gate-sequential.sh`；见 `TINY_PLATFORM_TESTING_PLAYBOOK.md` §1.3
 - 如需本机数据库密码、启动命令或路径，只能读取 **白名单环境变量**；`DB_*` 为主变量，`E2E_DB_*` 可作为兼容别名；不要 `cat ~/.zprofile` / `~/.zshrc` / `~/.bashrc`
 - tiny-platform 本地认证 / 租户 / dev-stack 验证默认先用：
-  - `tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh`
+  - `scripts/platform/verify-platform-local-dev-stack.sh`
   只有在明确不需要前端联动时，才降级为：
-  - `tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh`
+  - `scripts/platform/verify-platform-dev-bootstrap.sh`
   仅纯 Maven 编译/定向测试门禁时再用：
-  - `tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh`
+  - `scripts/platform/mvn-platform-boot-gate-sequential.sh`
   `exit 2` 记为环境未满足，不得写成代码失败
 
 输出要求：

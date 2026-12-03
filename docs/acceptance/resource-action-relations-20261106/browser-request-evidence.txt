@@ -1,0 +1,21 @@
+原始控制台：.playwright-cli/console-2026-11-05T18-33-51-003Z.log
+日志 SHA-256：8f6518e3f9187fd8f4b87231a57f03534baf8282595f53cc2aaf509938e8deb7
+只摘录专用页面9434的关联/业务权限请求；不包含Cookie、口令、会话材料。
+
+[  111367ms] [LOG] 发送请求: /sys/menus/9434/api-dependencies get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  111607ms] [LOG] 收到响应: /sys/menus/9434/api-dependencies 200 {requestId: 480a6ec1f25f480f99fec234136bee15, traceId: bb12918f85d4795482d10a9dafa23f8f} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  189540ms] [LOG] 发送请求: /sys/menus/9434/api-dependencies put @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  189755ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:5173/sys/menus/9434/api-dependencies:0
+[  244643ms] [LOG] 发送请求: /sys/menus/9434/api-dependencies put @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  244852ms] [LOG] 收到响应: /sys/menus/9434/api-dependencies 204 {requestId: 23ad0bd41e464e5cbe7b4651b7817307, traceId: c48c6903ad5b9abd39d6f6146d39ddc5} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  244863ms] [LOG] 发送请求: /sys/menus/9434/api-dependencies get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  245024ms] [LOG] 收到响应: /sys/menus/9434/api-dependencies 200 {requestId: f017522a39b4457e9951997b08b7142d, traceId: 51106e49106d91d3fed4bf617325e4df} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  260279ms] [LOG] 发送请求: /sys/menus/9434/requirements get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  260380ms] [LOG] 收到响应: /sys/menus/9434/requirements 200 {requestId: 3c17b5e8c7a74eeba6fc06d82171e0de, traceId: 7f807b97a08b287144f38a9af9ad19a5} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  305553ms] [LOG] 发送请求: /sys/menus/9434/requirements put @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  305688ms] [LOG] 收到响应: /sys/menus/9434/requirements 204 {requestId: b1cec603c5f34981b2d153d5f59ba5ed, traceId: c0c3984d1fbe7f80cf3d8fc35d753900} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[  305690ms] [LOG] 发送请求: /sys/menus/9434/requirements get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[  305941ms] [LOG] 收到响应: /sys/menus/9434/requirements 200 {requestId: 32e782b70dd64015b1ca4f67c9f02273, traceId: 819a15d9cee702b0c7364c6af4df9c4d} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+
+菜单配置变更期间的中间冲突：.playwright-cli/console-2026-11-05T18-21-29-838Z.log
+[  461165ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/sys/menus/tree:0

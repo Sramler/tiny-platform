@@ -1,0 +1,92 @@
+[
+  {
+    "sql": "SELECT COUNT(*) FROM menu WHERE id=312 AND tenant_id IS NULL AND resource_level='PLATFORM' AND path='/system' AND type=0 AND enabled=TRUE AND parent_id IS NULL",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM menu WHERE id=646 AND tenant_id IS NULL AND resource_level='PLATFORM' AND path='/system/tenant' AND type=1 AND enabled=TRUE AND parent_id=312",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM permission WHERE id=20820 AND tenant_id IS NULL AND enabled=TRUE AND permission_code='platform:tenant:authorization:summary'",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=20 AND tenant_id IS NULL AND resource_level='PLATFORM' AND enabled=TRUE AND method='GET' AND uri='/sys/tenants/{id}/permission-summary'",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20 AND tenant_id IS NULL AND permission_id=20820 AND negated=FALSE AND requirement_group=0",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id IS NULL AND (name='tenant-permission-summary' OR (page_path='/system/tenant' AND action_key='tenant-permission-summary'))",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM permission WHERE id=21441 AND tenant_id IS NULL AND enabled=TRUE AND permission_code='platform:tenant:baseline-diff'",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=24 AND tenant_id IS NULL AND resource_level='PLATFORM' AND enabled=TRUE AND method='GET' AND uri='/sys/tenants/{id}/platform-template/diff'",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=24 AND tenant_id IS NULL AND permission_id=21441 AND negated=FALSE AND requirement_group=0",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id IS NULL AND (name='tenant-template-diff' OR (page_path='/system/tenant' AND action_key='tenant-template-diff'))",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM runtime_version_signal WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=20",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_resource_binding b JOIN operation_execution_binding e ON e.execution_point=b.platform_execution_point WHERE b.http_method='GET' AND b.route_template='/sys/tenants/{id}/permission-summary' AND e.execution_point='platform-tenant.authorization.summary' AND e.action='platform:tenant:authorization:summary'",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=24",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "sql": "SELECT COUNT(*) FROM api_resource_binding b JOIN operation_execution_binding e ON e.execution_point=b.platform_execution_point WHERE b.http_method='GET' AND b.route_template='/sys/tenants/{id}/platform-template/diff' AND e.execution_point='tenant.baseline.diff' AND e.action='platform:tenant:baseline-diff'",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  }
+]

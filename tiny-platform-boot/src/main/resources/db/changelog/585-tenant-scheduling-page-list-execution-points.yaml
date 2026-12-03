@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 585-tenant-scheduling-page-list-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE menu_api_dependency d
+              JOIN menu m ON m.id=d.menu_id AND m.enabled AND m.resource_level='TENANT'
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id=m.tenant_id AND a.resource_level='TENANT' AND a.method='GET'
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND b.scope IN ('TENANT','PLATFORM_OR_TENANT')
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.tenant_execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.execution_point=e.execution_point,
+                  m.dependency_revision=m.dependency_revision+1,m.updated_at=NOW()
+              WHERE d.execution_point IS NULL AND BINARY d.business_action=BINARY e.action
+                AND d.dependency_purpose='EXECUTE' AND d.authorization_relation='CURRENT_ACTION'
+                AND ((m.path='/scheduling/task' AND a.uri='/sys/scheduling/tasks' AND e.execution_point='tenant.scheduling.task.list')
+                  OR (m.path='/scheduling/chain' AND a.uri='/sys/scheduling/chains' AND e.execution_point='tenant.scheduling.chain.list')
+                  OR (m.path='/scheduling/chain/history' AND a.uri='/scheduling/chain/runs' AND e.execution_point='tenant.scheduling.run.list')
+                  OR (m.path='/scheduling/audit' AND a.uri='/sys/scheduling/audits' AND e.execution_point='tenant.scheduling.audit.list'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='TENANT_SCHEDULING_PAGE_LIST_POINTS_585',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT' AND EXISTS (
+                SELECT 1 FROM menu m JOIN menu_api_dependency d ON d.menu_id=m.id
+                WHERE m.enabled AND m.resource_level='TENANT' AND m.tenant_id=v.tenant_id
+                  AND ((m.path='/scheduling/task' AND d.execution_point='tenant.scheduling.task.list')
+                    OR (m.path='/scheduling/chain' AND d.execution_point='tenant.scheduling.chain.list')
+                    OR (m.path='/scheduling/chain/history' AND d.execution_point='tenant.scheduling.run.list')
+                    OR (m.path='/scheduling/audit' AND d.execution_point='tenant.scheduling.audit.list')));

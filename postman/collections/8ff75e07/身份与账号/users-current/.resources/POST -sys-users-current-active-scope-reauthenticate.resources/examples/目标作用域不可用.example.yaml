@@ -1,0 +1,29 @@
+$kind: http-example
+id: bd56b4c9-7bae-513e-a96f-794eca2183bb
+request:
+  url: "{{baseUrl}}/sys/users/current/active-scope/reauthenticate"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "scopeType": "TENANT",
+        "scopeId": "3",
+        "password": "{{targetScopePassword}}"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "TARGET_SCOPE_UNAVAILABLE"
+      }
+order: 2000

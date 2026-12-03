@@ -1,0 +1,5 @@
+deployment	tiny_web	dc67ad14-9914-11f0-8286-9863279b9310
+demo_rows	0
+approved_code_rows	0
+prepared_rows	27
+command_receipts	20

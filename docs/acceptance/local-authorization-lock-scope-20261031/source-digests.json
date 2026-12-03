@@ -1,0 +1,6 @@
+{
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacCarrierAdministration.java": "eda11c81ec38f9a249fcbf11cd7421cf06e48cb5d1b665093bdc42a985fa559a",
+  "tiny-identity-access-jpa/src/main/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcPlatformRoleGrantFence.java": "1b7a712923c5ea5de4cac4ae90584b3ee3e23186276ca7baca57fe274ec5b209",
+  "tiny-platform-boot/src/main/resources/db/changelog/481-role-hierarchy-child-lock-index.yaml": "27ec9505e6a15f813c9b5998a813023d8d61e0a299857cd62ba0ee5c5d3179ff",
+  "tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml": "0bca1a86d2a02b3b18331cfa73e61094629e69d88d873284e3b279084a6773f5"
+}

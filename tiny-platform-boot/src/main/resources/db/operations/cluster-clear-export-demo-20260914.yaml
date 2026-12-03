@@ -1,0 +1,18 @@
+# 用户批准的集群测试数据清理；不得加入全局 master 或用于宿主数据库。
+# TRUNCATE 不可事务回滚，会重置自增计数；保留结构和索引。
+databaseChangeLog:
+  - changeSet:
+      id: approved-cluster-clear-export-demo-20260914
+      author: codex
+      preConditions:
+        - onFail: HALT
+        - dbms:
+            type: mysql
+        - tableExists:
+            tableName: demo_export_usage
+        - sqlCheck:
+            expectedResult: '0'
+            sql: SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE WHERE REFERENCED_TABLE_SCHEMA=DATABASE() AND REFERENCED_TABLE_NAME='demo_export_usage'
+      changes:
+        - sql:
+            sql: TRUNCATE TABLE demo_export_usage;

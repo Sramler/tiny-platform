@@ -1,0 +1,25 @@
+$kind: http-example
+id: 4c031710-592e-522c-bbca-9f6e33ee906d
+request:
+  url: "{{baseUrl}}/platform/role-constraints/cardinality?roleId=7&scopeType=PLATFORM"
+  method: DELETE
+  headers:
+    - key: X-Idempotency-Key
+      value: "{{roleConstraintCommandKey}}"
+      description: 为一次独立提交填写幂等键，重试时复用
+  queryParams:
+    - key: roleId
+      value: "7"
+      description: Long · 必填
+    - key: scopeType
+      value: PLATFORM
+      description: String · 必填
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

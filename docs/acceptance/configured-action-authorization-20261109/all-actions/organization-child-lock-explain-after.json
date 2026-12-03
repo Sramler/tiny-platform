@@ -1,0 +1,14 @@
+{
+  "database": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "mode": "EXPLAIN only; read-only transaction rolled back",
+  "query": "SELECT id FROM organization_unit FORCE INDEX (idx_org_unit_parent) WHERE tenant_id=1 AND parent_id=1 ORDER BY id FOR UPDATE",
+  "plan": [
+    [
+      "-> Covering index lookup on organization_unit using idx_org_unit_parent (tenant_id = 1, parent_id = 1)  (cost=0.35 rows=1)"
+    ]
+  ],
+  "limitation": "Plan confirmation does not prove concurrent transaction behavior."
+}

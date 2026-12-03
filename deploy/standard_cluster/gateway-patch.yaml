@@ -1,0 +1,8 @@
+# externalTrafficPolicy=Local：入口随 A 的 vmnet DHCP 地址变化；Envoy 固定在 A。
+spec:
+  provider:
+    kubernetes:
+      envoyDeployment:
+        pod:
+          nodeSelector:
+            kubernetes.io/hostname: tiny-aio

@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 275-chain-run-search
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT e.tenant_id,e.resource_level,'scheduling-chain-runs','查询任务链运行历史','/scheduling/chain/runs','GET',e.permission,e.required_permission_id,e.enabled,NOW(),NOW()
+              FROM api_endpoint e WHERE e.uri='/scheduling/chain/{dagId}/runs' AND e.method='GET'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint n WHERE n.tenant_id <=> e.tenant_id AND n.uri='/scheduling/chain/runs' AND n.method='GET');
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT n.tenant_id,n.id,r.requirement_group,r.sort_order,r.permission_id,r.negated,NOW(),NOW()
+              FROM api_endpoint n JOIN api_endpoint e ON e.tenant_id <=> n.tenant_id AND e.uri='/scheduling/chain/{dagId}/runs' AND e.method='GET'
+              JOIN api_endpoint_permission_requirement r ON r.api_endpoint_id=e.id
+              WHERE n.uri='/scheduling/chain/runs' AND n.method='GET';

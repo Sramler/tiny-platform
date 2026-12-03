@@ -1,0 +1,25 @@
+$kind: http-request
+id: bb0f1e39-ac3e-5292-8f3d-53f281542abf
+name: GET /platform/scheduling/cluster
+description: |-
+  GET /platform/scheduling/cluster
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  此请求模板未配置请求体。
+
+  前端调用契约：使用获准的平台活动作用域和同源会话。无 Path、Query 或 Body。 observedAt 为采样时间，schedulerNodes、workerNodes、runtimeNodes 为节点列表。platformBacklog 表示平台任务积压，failureAlerts 和 blockedAlerts 用于仪表盘告警。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingClusterController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/cluster"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度查询响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.observedAt).to.be.a("string"); for (const field of ["schedulerNodes","workerNodes","runtimeNodes","failureAlerts","blockedAlerts"]) pm.expect(body[field],field).to.be.an("array"); pm.expect(body.platformBacklog).to.be.an("object"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-cluster.resources/examples
+order: 1000

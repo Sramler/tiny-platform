@@ -1,0 +1,3690 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-tree",
+      "title": "资源层级",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceHierarchy.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions",
+          "conditional": true,
+          "condition": "Requires UI action list capability"
+        }
+      ],
+      "uiKey": "TREE"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-menu",
+      "title": "目录与页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        }
+      ],
+      "uiKey": "MENU"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-ui-actions",
+      "title": "页签与按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions"
+        }
+      ],
+      "uiKey": "UI_ACTION"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-api-endpoints",
+      "title": "后端 API 接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints"
+        }
+      ],
+      "uiKey": "API_ENDPOINT"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-create",
+      "title": "新增目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-edit",
+      "title": "修改目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-delete",
+      "title": "删除目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-requirements-read",
+      "title": "读取页面访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-requirements-change",
+      "title": "保存页面访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:menu:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-api-dependencies-read",
+      "title": "读取页面接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-api-dependencies-change",
+      "title": "保存页面接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:menu:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/api-dependencies"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints",
+          "conditional": true,
+          "condition": "Requires API endpoint list capability"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-create",
+      "title": "新增页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceForm.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:create",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/ui-actions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "conditional": true,
+          "condition": "Parent page options when menu read is available"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-edit",
+      "title": "编辑页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceForm.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:edit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "conditional": true,
+          "condition": "Parent page options when menu read is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions",
+          "conditional": true,
+          "condition": "Selected parent page TAB options when UI action list is available"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-delete",
+      "title": "删除页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/ui-actions/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-requirements-read",
+      "title": "读取访问要求页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:requirements:view",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-requirements-change",
+      "title": "保存访问要求页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:requirements:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-create",
+      "title": "新增API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:create",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/api-endpoints"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-edit",
+      "title": "编辑API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:edit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-delete",
+      "title": "删除API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/api-endpoints/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-requirements-read",
+      "title": "读取访问要求API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:requirements:view",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-requirements-change",
+      "title": "保存访问要求API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:requirements:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-api-dependencies-read",
+      "title": "读取按钮接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-api-dependencies-change",
+      "title": "保存按钮接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:edit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/api-dependencies"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints",
+          "conditional": true,
+          "condition": "Requires API endpoint list capability"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-dependents",
+      "title": "查看接口关联资源",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependents.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/dependents"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-tree",
+      "title": "资源层级",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceHierarchy.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions",
+          "conditional": true,
+          "condition": "Requires UI action list capability"
+        }
+      ],
+      "uiKey": "TREE"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-menu",
+      "title": "目录与页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        }
+      ],
+      "uiKey": "MENU"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-ui-actions",
+      "title": "页签与按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions"
+        }
+      ],
+      "uiKey": "UI_ACTION"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/resource",
+      "parentActionKey": null,
+      "actionKey": "resource-api-endpoints",
+      "title": "后端 API 接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints"
+        }
+      ],
+      "uiKey": "API_ENDPOINT"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-create",
+      "title": "新增目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-edit",
+      "title": "修改目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-delete",
+      "title": "删除目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus/batch/delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-requirements-read",
+      "title": "读取页面访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-requirements-change",
+      "title": "保存页面访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:menu:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-api-dependencies-read",
+      "title": "读取页面接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-menu",
+      "actionKey": "menu-api-dependencies-change",
+      "title": "保存页面接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:menu:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/api-dependencies"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints",
+          "conditional": true,
+          "condition": "Requires API endpoint list capability"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-create",
+      "title": "新增页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceForm.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:create",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/ui-actions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "conditional": true,
+          "condition": "Parent page options when menu read is available"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-edit",
+      "title": "编辑页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceForm.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:edit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "conditional": true,
+          "condition": "Parent page options when menu read is available"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions",
+          "conditional": true,
+          "condition": "Selected parent page TAB options when UI action list is available"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-delete",
+      "title": "删除页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/ui-actions/batch/delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-requirements-read",
+      "title": "读取访问要求页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:requirements:view",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-requirements-change",
+      "title": "保存访问要求页签或按钮",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:requirements:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-create",
+      "title": "新增API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:create",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/api-endpoints"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-edit",
+      "title": "编辑API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:edit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-delete",
+      "title": "删除API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/api-endpoints/batch/delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-requirements-read",
+      "title": "读取访问要求API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:requirements:view",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-requirements-change",
+      "title": "保存访问要求API接口",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:requirements:view",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:api-endpoint:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-api-dependencies-read",
+      "title": "读取按钮接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-ui-actions",
+      "actionKey": "ui-action-api-dependencies-change",
+      "title": "保存按钮接口关联",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:ui-action:list",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:ui-action:edit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/api-dependencies"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints",
+          "conditional": true,
+          "condition": "Requires API endpoint list capability"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/api-dependencies"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/resource",
+      "parentActionKey": "resource-api-endpoints",
+      "actionKey": "api-endpoint-dependents",
+      "title": "查看接口关联资源",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependents.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:api-endpoint:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/dependents"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/policies",
+      "parentActionKey": null,
+      "actionKey": "propose",
+      "title": "提交策略提案",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/policies/PolicyProposals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/policy-publication.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:policy:propose",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/policies/proposals"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/policies/proposals"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/policies",
+      "parentActionKey": null,
+      "actionKey": "view",
+      "title": "审阅策略提案",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/policies/PolicyProposals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/policy-publication.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:policy:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/policies/proposals/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/policies",
+      "parentActionKey": null,
+      "actionKey": "approve",
+      "title": "批准并发布策略",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/policies/PolicyProposals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/policy-publication.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:policy:approve",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/policies/proposals/{id}/approve"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/policies/proposals"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-assignment-requests",
+      "parentActionKey": null,
+      "actionKey": "submit",
+      "title": "发起角色赋权申请",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-assignment-requests/PlatformRoleApprovals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platform-role-approval.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:role:approval:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/users"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/precheck"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-assignment-requests",
+      "parentActionKey": null,
+      "actionKey": "view",
+      "title": "查看赋权申请详情",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-assignment-requests/PlatformRoleApprovals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platform-role-approval.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:role:approval:list",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-assignment-requests",
+      "parentActionKey": null,
+      "actionKey": "approve",
+      "title": "批准角色赋权申请",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-assignment-requests/PlatformRoleApprovals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platform-role-approval.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:role:approval:approve",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/{id}/approve"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-assignment-requests",
+      "parentActionKey": null,
+      "actionKey": "reject",
+      "title": "拒绝角色赋权申请",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-assignment-requests/PlatformRoleApprovals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platform-role-approval.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:role:approval:reject",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/{id}/reject"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-assignment-requests",
+      "parentActionKey": null,
+      "actionKey": "cancel",
+      "title": "撤销本人赋权申请",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-assignment-requests/PlatformRoleApprovals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platform-role-approval.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:role:approval:cancel",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/{id}/cancel"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/dicts",
+      "parentActionKey": null,
+      "actionKey": "type",
+      "title": "字典类型",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:dict:type:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/dicts",
+      "parentActionKey": "type",
+      "actionKey": "dict-type-update",
+      "title": "编辑字典类型",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts",
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictType.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:dict:type:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/platform/dict/types/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/dicts",
+      "parentActionKey": null,
+      "actionKey": "item",
+      "title": "字典项",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:dict:item:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/dict/items"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types",
+          "conditional": true,
+          "condition": "Type lookup only when type read is available"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/dicts",
+      "parentActionKey": "item",
+      "actionKey": "dict-item-update",
+      "title": "编辑字典项",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts",
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:dict:item:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/platform/dict/items/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/items"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/dicts",
+      "parentActionKey": null,
+      "actionKey": "overrides",
+      "title": "租户覆盖关系",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:dict:override:summary",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types/{dictTypeId}/overrides"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types",
+          "conditional": true,
+          "condition": "Only type read available"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/dicts",
+      "parentActionKey": "overrides",
+      "actionKey": "override-detail",
+      "title": "查看租户覆盖差异",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:dict:override:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types/{dictTypeId}/overrides/{tenantId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/dict",
+      "parentActionKey": null,
+      "actionKey": "type",
+      "title": "字典类型",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "dict:type:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/dict/types"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/dict",
+      "parentActionKey": "type",
+      "actionKey": "dict-type-update",
+      "title": "编辑字典类型",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts",
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictType.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "dict:type:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/dict/types/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/types"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/dict",
+      "parentActionKey": null,
+      "actionKey": "item",
+      "title": "字典项",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "dict:item:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/dict/items"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/types/current",
+          "conditional": true,
+          "condition": "Type lookup only when type read is available"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/dict",
+      "parentActionKey": "item",
+      "actionKey": "dict-item-update",
+      "title": "编辑字典项",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/index.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts",
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "dict:item:update",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "dict:overlay:update",
+          "group": 1,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/dict/items/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/items"
+        },
+        {
+          "method": "PUT",
+          "uri": "/dict/overlays/{id}",
+          "conditional": true,
+          "condition": "Only overlay rows"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "create",
+      "title": "新增目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options",
+          "conditional": true,
+          "condition": "Optional requirements editor"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "edit",
+      "title": "修改目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "delete",
+      "title": "删除目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus/batch/delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "requirements-read",
+      "title": "读取访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "requirements-change",
+      "title": "保存访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:menu:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "create",
+      "title": "新增目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options",
+          "conditional": true,
+          "condition": "Optional requirements editor"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "edit",
+      "title": "修改目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "delete",
+      "title": "删除目录或页面",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/menus/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus/batch/delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "requirements-read",
+      "title": "读取访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/menu",
+      "parentActionKey": null,
+      "actionKey": "requirements-change",
+      "title": "保存访问要求",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:menu:requirements:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:menu:requirements:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/org",
+      "parentActionKey": null,
+      "actionKey": "create",
+      "title": "新增组织",
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/OrgForm.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workforce:organization:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/organization-commands"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/tree"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/org",
+      "parentActionKey": null,
+      "actionKey": "edit",
+      "title": "修改组织",
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/OrgForm.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workforce:organization-definition:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workforce:organization:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/organization-commands/{id}"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/organization-commands/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/tree"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/org",
+      "parentActionKey": null,
+      "actionKey": "delete",
+      "title": "删除组织",
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/OrgForm.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workforce:organization-definition:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "workforce:organization:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/organization-commands/{id}"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/organization-commands/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/org/tree"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/org",
+      "parentActionKey": null,
+      "actionKey": "members-read",
+      "title": "读取组织成员关系",
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/OrgForm.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workforce:affiliation:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/unit/{unitId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/org",
+      "parentActionKey": null,
+      "actionKey": "member-add",
+      "title": "添加组织成员关系",
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/OrgForm.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workforce:affiliation:write",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/organization-affiliations/user/{userId}/unit/{unitId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/unit/{unitId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/org",
+      "parentActionKey": null,
+      "actionKey": "member-remove",
+      "title": "移除组织成员关系",
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/OrgForm.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workforce:affiliation:write",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/organization-affiliations/user/{userId}/unit/{unitId}"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/unit/{unitId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/datascope",
+      "parentActionKey": null,
+      "actionKey": "condition-read",
+      "title": "读取原生授权条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/datascope/DataScope.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:grant-condition:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{roleId}/permission-grants/{permissionId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/datascope",
+      "parentActionKey": null,
+      "actionKey": "condition-save",
+      "title": "保存原生授权条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/datascope/DataScope.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:grant-condition:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "access:grant-condition:write",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{roleId}/permission-grants"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{roleId}/permission-grants/{permissionId}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": null,
+      "actionKey": "hierarchy",
+      "title": "角色继承",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/hierarchy"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "hierarchy",
+      "actionKey": "hierarchy-create",
+      "title": "新增角色继承",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/role-constraints/hierarchy"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/hierarchy"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "hierarchy",
+      "actionKey": "hierarchy-delete",
+      "title": "删除角色继承",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/role-constraints/hierarchy"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/hierarchy"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": null,
+      "actionKey": "mutex",
+      "title": "互斥约束",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/mutex"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "mutex",
+      "actionKey": "mutex-create",
+      "title": "新增互斥约束",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/role-constraints/mutex"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/mutex"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "mutex",
+      "actionKey": "mutex-delete",
+      "title": "删除互斥约束",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/role-constraints/mutex"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/mutex"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": null,
+      "actionKey": "prerequisite",
+      "title": "先决条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/prerequisite"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "prerequisite",
+      "actionKey": "prerequisite-create",
+      "title": "新增先决条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/role-constraints/prerequisite"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/prerequisite"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "prerequisite",
+      "actionKey": "prerequisite-delete",
+      "title": "删除先决条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/role-constraints/prerequisite"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/prerequisite"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": null,
+      "actionKey": "cardinality",
+      "title": "基数限制",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/cardinality"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "cardinality",
+      "actionKey": "cardinality-create",
+      "title": "新增基数限制",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/platform/role-constraints/cardinality"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/cardinality"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": "cardinality",
+      "actionKey": "cardinality-delete",
+      "title": "删除基数限制",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/role-constraints/cardinality"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/cardinality"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/platform/role-constraints",
+      "parentActionKey": null,
+      "actionKey": "violations",
+      "title": "违规记录",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-constraints/PlatformRoleConstraints.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platformRoleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:violations:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-constraints/violations"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": null,
+      "actionKey": "hierarchy",
+      "title": "角色继承",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/hierarchy"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/all",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "hierarchy",
+      "actionKey": "hierarchy-create",
+      "title": "新增角色继承",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/hierarchy"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/hierarchy"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "hierarchy",
+      "actionKey": "hierarchy-delete",
+      "title": "删除角色继承",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/hierarchy"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/hierarchy"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": null,
+      "actionKey": "mutex",
+      "title": "互斥约束",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/mutex"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/all",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "mutex",
+      "actionKey": "mutex-create",
+      "title": "新增互斥约束",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/mutex"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/mutex"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "mutex",
+      "actionKey": "mutex-delete",
+      "title": "删除互斥约束",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/mutex"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/mutex"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": null,
+      "actionKey": "prerequisite",
+      "title": "先决条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/prerequisite"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/all",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "prerequisite",
+      "actionKey": "prerequisite-create",
+      "title": "新增先决条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/prerequisite"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/prerequisite"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "prerequisite",
+      "actionKey": "prerequisite-delete",
+      "title": "删除先决条件",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/prerequisite"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/prerequisite"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": null,
+      "actionKey": "cardinality",
+      "title": "基数限制",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/cardinality"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/all",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "cardinality",
+      "actionKey": "cardinality-create",
+      "title": "新增基数限制",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/cardinality"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/cardinality"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": "cardinality",
+      "actionKey": "cardinality-delete",
+      "title": "删除基数限制",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/cardinality"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/cardinality"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/system/role/constraint",
+      "parentActionKey": null,
+      "actionKey": "violations",
+      "title": "违规记录",
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "access:role-constraint:violations:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/violations"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/roles/all",
+          "conditional": true,
+          "condition": "Optional role labels or options when separately authorized"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/tenant",
+      "parentActionKey": null,
+      "actionKey": "create",
+      "title": "发起租户开通申请",
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/TenantCreateWizard.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "workflow:platform:tenant-onboarding:start",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/definitions"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/tenant-baselines"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/tenant-baselines/{id}"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/tenants/precheck"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/tenants"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/dict",
+      "parentActionKey": "item",
+      "actionKey": "dict-overlay-create",
+      "title": "新增基线字典项覆盖",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "dict:overlay:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/dict/types/{dictTypeId}/overlay-candidates"
+        },
+        {
+          "method": "POST",
+          "uri": "/dict/overlays"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/items"
+        }
+      ],
+      "condition": "Same visible control executes the native overlay action only for selected baseline/overlay objects"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/dict",
+      "parentActionKey": "item",
+      "actionKey": "dict-overlay-delete",
+      "title": "删除基线字典项覆盖",
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/dict/dictItem.vue",
+        "tiny-platform-ui/packages/dict-ui/src/api/dict.ts"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "dict:overlay:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/dict/overlays/{id}"
+        },
+        {
+          "method": "GET",
+          "uri": "/dict/items"
+        }
+      ],
+      "condition": "Same visible control executes the native overlay action only for selected baseline/overlay objects"
+    }
+  ]
+}

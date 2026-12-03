@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 468-resource-requirements-revision
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: menu
+            columns:
+              - column:
+                  name: requirements_revision
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: ui_action
+            columns:
+              - column:
+                  name: requirements_revision
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: api_endpoint
+            columns:
+              - column:
+                  name: requirements_revision
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false

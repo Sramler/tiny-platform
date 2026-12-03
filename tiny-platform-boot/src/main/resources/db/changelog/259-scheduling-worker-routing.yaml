@@ -1,0 +1,47 @@
+databaseChangeLog:
+  - changeSet:
+      id: 259-scheduling-worker-routing
+      author: codex
+      changes:
+        - addColumn:
+            tableName: scheduling_task
+            columns:
+              - column:
+                  name: route_strategy
+                  type: varchar(32)
+                  defaultValue: FIRST
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: scheduling_task_instance
+            columns:
+              - column:
+                  name: routed_worker_id
+                  type: varchar(128)
+        - sql:
+            sql: |
+              CREATE TABLE scheduling_worker_node (
+                worker_id VARCHAR(128) NOT NULL PRIMARY KEY,
+                node_name VARCHAR(128) NOT NULL,
+                capabilities JSON NOT NULL,
+                heartbeat_at DATETIME(6) NOT NULL,
+                INDEX idx_worker_heartbeat(heartbeat_at)
+              );
+              CREATE TABLE scheduling_route_stat (
+                task_id BIGINT NOT NULL,
+                worker_id VARCHAR(128) NOT NULL,
+                tenant_id BIGINT NULL,
+                dispatch_count BIGINT NOT NULL DEFAULT 0,
+                last_dispatch_at DATETIME(6) NULL,
+                PRIMARY KEY(task_id, worker_id),
+                CONSTRAINT fk_route_stat_task FOREIGN KEY(task_id) REFERENCES scheduling_task(id) ON DELETE CASCADE
+              );
+      rollback:
+        - sql:
+            sql: DROP TABLE scheduling_route_stat; DROP TABLE scheduling_worker_node;
+        - dropColumn:
+            tableName: scheduling_task_instance
+            columnName: routed_worker_id
+        - dropColumn:
+            tableName: scheduling_task
+            columnName: route_strategy

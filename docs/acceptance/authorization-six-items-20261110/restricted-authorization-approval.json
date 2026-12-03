@@ -1,0 +1,19 @@
+{
+  "approvalQuestionId": "call_d0332b909762433797271985e1ba38cd",
+  "answer": "允许上述专用测试并清理",
+  "status": "APPROVED_PREPARATION_ONLY_WINDOW_NOT_STARTED",
+  "maximumWindowMinutes": 30,
+  "actors": {"requester": "1481", "independentReviewer": "3289"},
+  "newFixtures": {"users": 1, "roles": 2, "businessRows": 1},
+  "productCode": "RV20261031DEMOAUTH",
+  "businessScope": "本轮唯一虚构记录；创建前限精确产品码，创建后立即撤创建权并按实际记录ID与产品码收窄",
+  "businessActions": ["platform:demo:usage:list", "platform:demo:usage:create", "platform:demo:usage:read", "platform:demo:usage:update"],
+  "fieldAndLifecyclePlan": ["fields-plan.md", "lifecycle-plan.md"],
+  "presentation": "仅专用测试角色的示例数据必要页面父链、创建/查看/编辑入口；不增加管理员或审批人的审批页面入口",
+  "authentication": "真实账号正常密码登录及既有登录策略；不伪造认证事实、不修改管理员和审批人",
+  "approvalExecution": "使用当前已有正式Session和独立审批接口；与实际页面操作证据分别记录",
+  "cleanup": "精确撤销本轮分配、清空本轮角色来源和导航、停用有审批历史角色、软删除新测试账号、删除唯一测试业务行；保留必要不可变回执与审计",
+  "prohibited": ["恢复旧测试账号或来源", "修改已有账号和常态授权", "增加审批页面展示授权", "恢复过期后台身份", "直接写数据库授权或清理", "重算或延长窗口"],
+  "startTime": null,
+  "deadline": null
+}

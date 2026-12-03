@@ -1,0 +1,36 @@
+$kind: http-request
+id: 9bc2d571-0f5b-5131-8ac8-d79b58f4f52e
+name: GET /sys/roles/{roleId}/permission-grants/{permissionId}
+description: |-
+  GET /sys/roles/{roleId}/permission-grants/{permissionId}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `roleId`（必填 · Java 类型 long）
+  - `permissionId`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path roleId 为角色 ID。单条路径的 permissionId 取权限目录。读取响应 revision 用于下一次提交，ABSENT 表示尚无授权记录。attributes 和读写字段信息用于构建编辑器。
+
+  示例值为虚构数据，实际请求使用同一角色的最新读取结果。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/GrantConditionController.java:25`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:roleId/permission-grants/:permissionId"
+method: GET
+pathVariables:
+  - key: roleId
+    value: "{{roleId}}"
+    description: 必填 · Java 类型 long
+  - key: permissionId
+    value: "{{permissionId}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("角色授权响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); pm.expect(body.permissionId).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-{roleId}-permission-grants-{permissionId}.resources/examples
+order: 2000

@@ -1,0 +1,28 @@
+$kind: http-example
+id: 57f17008-a70f-5845-bd78-7b3175d5070a
+request:
+  url: "{{baseUrl}}/sys/users/current/active-scope"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "scopeType": "TENANT",
+        "scopeId": "3"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "TARGET_SCOPE_UNAVAILABLE"
+      }
+order: 2000

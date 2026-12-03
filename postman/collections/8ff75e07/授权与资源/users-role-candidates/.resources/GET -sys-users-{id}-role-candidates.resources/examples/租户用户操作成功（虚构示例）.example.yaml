@@ -1,0 +1,33 @@
+$kind: http-example
+id: b22d02e9-81ae-5daf-a186-1c5601e58747
+request:
+  url: "{{baseUrl}}/sys/users/:id/role-candidates?limit=100"
+  method: GET
+  queryParams:
+    - key: roleCode
+      value: "{{roleCode}}"
+      disabled: true
+      description: String · 可选
+    - key: limit
+      value: "100"
+      description: int · 可选，默认 100
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "roleId": "9",
+          "roleName": "候选角色"
+        }
+      ]
+order: 1000

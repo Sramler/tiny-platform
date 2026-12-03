@@ -1,0 +1,13 @@
+accounts	revisions	deleted_accounts
+16	19	1
+proposals
+4
+releases	epoch
+13	13
+action	revision	verification_required	accepted_methods	max_age_seconds
+access:api-endpoint:list	10	0		0
+access:api-endpoint:requirements:change	4	0		0
+platform:identity:update	2	0		0
+platform:policy:propose	5	0		0
+
+

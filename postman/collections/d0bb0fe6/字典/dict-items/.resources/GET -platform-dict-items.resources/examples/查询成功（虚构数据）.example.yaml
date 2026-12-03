@@ -1,0 +1,55 @@
+$kind: http-example
+id: f477ee67-9611-56eb-9687-ccc2b8676c6b
+request:
+  url: "{{baseUrl}}/platform/dict/items?page=0&size=10"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "0"
+    - key: size
+      value: "10"
+    - key: dictTypeId
+      value: "{{dictTypeId}}"
+      disabled: true
+      description: 可选，字典类型 ID（整数）
+    - key: value
+      value: "{{value}}"
+      disabled: true
+      description: 可选，字典项值（字符串）
+    - key: label
+      value: "{{label}}"
+      disabled: true
+      description: 可选，标签（字符串）
+    - key: enabled
+      value: "{{enabled}}"
+      disabled: true
+      description: 可选，启用状态（布尔值）
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": 71,
+            "dictTypeId": 42,
+            "dictCode": "DEMO_STATUS",
+            "value": "1",
+            "label": "启用",
+            "enabled": true,
+            "sortOrder": 0
+          }
+        ],
+        "totalElements": 1,
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

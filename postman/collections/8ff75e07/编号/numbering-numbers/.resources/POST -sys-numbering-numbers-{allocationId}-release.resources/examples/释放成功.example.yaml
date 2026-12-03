@@ -1,0 +1,27 @@
+$kind: http-example
+id: 823d04c0-1d13-59e5-9862-5a9f033550d8
+request:
+  url: "{{baseUrl}}/sys/numbering/numbers/:allocationId/release"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: allocationId
+      value: "42"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "requestId": "demo-number-release-42",
+        "reason": "演示释放编号"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

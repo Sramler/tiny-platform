@@ -1,0 +1,42 @@
+Running your collection...
+postman
+
+tiny-platform unauthenticated read proof
+
+Root GET /sys/users/current
+
+  GET http://localhost:9000/sys/users/current [errored]
+     ESOCKETTIMEDOUT
+  2. Unauthenticated current-user request is rejected
+
+-------------------------------------------------
+|                         | executed |   failed |
+--------------------------+----------+-----------
+|              iterations |        1 |        0 |
+--------------------------+----------+-----------
+|                requests |        1 |        1 |
+--------------------------+----------+-----------
+|            test-scripts |        1 |        0 |
+--------------------------+----------+-----------
+|      prerequest-scripts |        0 |        0 |
+--------------------------+----------+-----------
+|              assertions |        1 |        1 |
+-------------------------------------------------
+| total run duration: 10 s                      |
+-------------------------------------------------
+| total data received: 0 B (approx)             |
+-------------------------------------------------
+
+  #  failure         detail                                                   
+                                                                              
+ 1.  Error                                                                    
+                     ESOCKETTIMEDOUT                                          
+                     at request                                               
+                     inside "GET /sys/users/current"                          
+                                                                              
+ 2.  AssertionError  Unauthenticated current-user request is rejected         
+                     expected PostmanResponse{ …(5) } to have property 'code' 
+                     at assertion:0 in test-script                            
+                     inside "GET /sys/users/current"                          
+Publishing run details to postman cloud is currently supported only for collections specified via postman collection id or collections belonging to git linked APIs
+Refer: https://go.pstmn.io/postman-cli-faq

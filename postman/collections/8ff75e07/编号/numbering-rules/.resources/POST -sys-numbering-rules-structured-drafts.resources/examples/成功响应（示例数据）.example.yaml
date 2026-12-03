@@ -1,0 +1,50 @@
+$kind: http-example
+id: d43d77a9-d37e-53df-9aba-cb78d2116953
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/structured-drafts"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ruleCode": "SO",
+        "encodingMode": "AUTO",
+        "duplicatePolicy": "REJECT",
+        "gapPolicy": "ALLOW_WITH_AUDIT",
+        "synchronizationPolicy": "SNAPSHOT_ON_GENERATE",
+        "identifier": true,
+        "resetCycle": "DAY",
+        "timezone": "UTC",
+        "initialValue": 1,
+        "step": 1,
+        "elements": [
+          {
+            "elementId": "sequence",
+            "order": 0,
+            "type": "SEQUENCE",
+            "length": 6,
+            "paddingDirection": "LEFT",
+            "paddingChar": "0",
+            "overflowPolicy": "REJECT",
+            "includedInSequencePartition": false
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "ruleCode": "SO",
+        "version": 1,
+        "lockVersion": 0
+      }
+order: 1000

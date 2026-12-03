@@ -1,0 +1,28 @@
+{
+  "command": "python3 -m unittest discover -s docs/acceptance/configured-action-authorization-20261109/all-actions -p test_current_evidence.py -v",
+  "exitCode": 0,
+  "testsRun": 12,
+  "failures": 0,
+  "errors": 0,
+  "mode": "OFFLINE_ONLY",
+  "repeatedIndependentCheck": "Root previously independently ran these 12 tests. This post-fix rerun also passed all 12; offline only, no live requests repeated.",
+  "coverage": [
+    "Explicit request command required on shared multi-command bindings",
+    "Same action across PLATFORM and TENANT remains ambiguous without scope evidence",
+    "Conflicting request and reviewed scope rejected",
+    "Response command cannot supply request selector",
+    "Static route specificity and positive numeric path variables",
+    "Missing HTTP method never inferred",
+    "Response payload and status-only worker poll excluded from HTTP request enumeration",
+    "Current 409-action/523-point matrix alignment",
+    "Two exact PLATFORM scenarios retained without blanket action acceptance",
+    "TENANT and unexercised API dependency mutations remain unproven",
+    "Source file deduplication",
+    "Post-fix workflow run replaces current observations; pre-fix requests stay historical; audit proof does not inflate HTTP counts"
+  ],
+  "executedAt": "2026-11-09T16:25:23.087400+08:00",
+  "durationSeconds": 0.228,
+  "generatorSha256": "9c2ea98e9a30f0a3da7290dc7a45899d2328f9c2ccdecc194fca358e3f44de22",
+  "testsSha256": "565a800481b59e745d913b28f4f9f29d797f2b0247252ed68336de2975d1e239",
+  "indexSha256": "71561d1a793115bbc76da270b1ccf43e274bb8b2c136f949590bb1c8f38d5a47"
+}

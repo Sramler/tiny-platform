@@ -1,0 +1,35 @@
+$kind: http-example
+id: f552ccb8-0bae-5010-a8b1-7e2a175d9efa
+request:
+  url: "{{baseUrl}}/sys/users/current/active-scope/reauthenticate"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "scopeType": "TENANT",
+        "scopeId": "3",
+        "password": "{{targetScopePassword}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "activeScopeType": "TENANT",
+        "newActiveScopeType": "TENANT",
+        "activeScopeId": "3",
+        "newActiveScopeId": "3",
+        "activeTenantId": "3",
+        "bearerAuthorizationRequired": false
+      }
+order: 1000

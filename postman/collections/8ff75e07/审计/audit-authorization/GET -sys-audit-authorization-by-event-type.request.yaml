@@ -1,0 +1,33 @@
+$kind: http-request
+id: 0d250768-16d9-5487-bf51-7a6ee1f9bff6
+name: GET /sys/audit/authorization/by-event-type
+description: |-
+  使用与接口匹配的租户活动作用域和获授权的同源会话。
+
+  page 从 0 开始，默认 0；size 取 1–200，默认 20，page × size 不超过 100000。响应 content 为当前页，number 为当前页码，totalElements 为匹配条数。 eventType 必填，使用系统实际审计事件类型。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthorizationAuditQueryController.java:40`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/audit/authorization/by-event-type?eventType={{eventType}}&page=0&size=20"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: eventType
+    value: "{{eventType}}"
+    description: String · 必填
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('审计接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an('array'); pm.expect(body.totalElements).to.be.a('number').and.at.least(body.content.length); });
+    language: text/javascript
+examples: ./.resources/GET -sys-audit-authorization-by-event-type.resources/examples
+order: 2000

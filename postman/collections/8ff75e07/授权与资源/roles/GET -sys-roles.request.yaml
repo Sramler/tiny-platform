@@ -1,0 +1,38 @@
+$kind: http-request
+id: dc28957d-7782-572b-871f-db035704c8ce
+name: GET /sys/roles
+description: |-
+  GET /sys/roles
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query：page 从 0 开始，size 为页大小。name、code 可选，来自页面筛选框。响应 content[].id 用于详情及后续操作。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleController.java:21`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles?page=0&size=10"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+  - key: size
+    value: "10"
+  - key: name
+    value: 演示
+    disabled: true
+    description: 可选，角色筛选条件
+  - key: code
+    value: example_role
+    disabled: true
+    description: 可选，角色筛选条件
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles.resources/examples
+order: 1000

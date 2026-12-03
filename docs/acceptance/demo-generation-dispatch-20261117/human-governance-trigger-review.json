@@ -1,0 +1,131 @@
+{
+  "origin": "READ_ONLY_SCHEMA",
+  "database": "tiny_web",
+  "rows": [
+    [
+      "pbac_rev_pbac_grant_condition_delete",
+      "pbac_grant_condition",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('CONDITION',OLD.role_permission_id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_pbac_grant_condition_insert",
+      "pbac_grant_condition",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('CONDITION',NEW.role_permission_id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_pbac_grant_condition_update",
+      "pbac_grant_condition",
+      "BEGIN   IF NOT (NEW.role_permission_id <=> OLD.role_permission_id) OR NOT (NEW.condition_document <=> OLD.condition_document) OR NOT (NEW.revision <=> OLD.revision) THEN     INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)     VALUES('CONDITION',NEW.role_permission_id,1)     ON DUPLICATE KEY UPDATE generation=generation+1   ;   END IF; END"
+    ],
+    [
+      "trg_grant_limit_receipt_no_delete",
+      "pbac_grant_limit_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Grant limit receipts are immutable'"
+    ],
+    [
+      "trg_grant_limit_receipt_no_update",
+      "pbac_grant_limit_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Grant limit receipts are immutable'"
+    ],
+    [
+      "policy_governance_lifecycle_no_delete",
+      "pbac_human_policy_governance_lifecycle_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanent governance revocation tombstone'"
+    ],
+    [
+      "policy_governance_lifecycle_no_update",
+      "pbac_human_policy_governance_lifecycle_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable governance lifecycle receipt'"
+    ],
+    [
+      "pbac_human_policy_governance_no_delete",
+      "pbac_human_policy_governance_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Retain policy governance entitlement UUID tombstone'"
+    ],
+    [
+      "pbac_human_policy_governance_no_update",
+      "pbac_human_policy_governance_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable policy governance entitlement receipt'"
+    ],
+    [
+      "pbac_source_authorization_receipt_no_delete",
+      "pbac_source_authorization_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization receipt is immutable'"
+    ],
+    [
+      "pbac_source_authorization_receipt_no_update",
+      "pbac_source_authorization_receipt",
+      "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization receipt is immutable'"
+    ],
+    [
+      "pbac_rev_role_delete",
+      "role",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('ROLE',OLD.id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_role_insert",
+      "role",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('ROLE',NEW.id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_role_update",
+      "role",
+      "BEGIN   IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.role_level <=> OLD.role_level) OR NOT (NEW.enabled <=> OLD.enabled) THEN     INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)     VALUES('ROLE',NEW.id,1)     ON DUPLICATE KEY UPDATE generation=generation+1   ;   END IF; END"
+    ],
+    [
+      "pbac_role_definition_revision",
+      "role",
+      "BEGIN   IF NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.role_level <=> OLD.role_level)     OR NOT (NEW.code <=> OLD.code) OR NOT (NEW.name <=> OLD.name)     OR NOT (NEW.description <=> OLD.description) OR NOT (NEW.enabled <=> OLD.enabled)     OR NOT (NEW.builtin <=> OLD.builtin) OR NOT (NEW.risk_level <=> OLD.risk_level)     OR NOT (NEW.approval_mode <=> OLD.approval_mode) THEN     SET NEW.definition_revision = OLD.definition_revision + 1;   ELSE     SET NEW.definition_revision = OLD.definition_revision;   END IF; END"
+    ],
+    [
+      "policy_governance_role_no_recreate",
+      "role",
+      "BEGIN   IF EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND (role_id=NEW.id OR BINARY role_code=BINARY NEW.code)) THEN     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Retired governance role identity cannot be recreated';   END IF; END"
+    ],
+    [
+      "policy_governance_role_no_reenable",
+      "role",
+      "BEGIN   IF NEW.enabled=TRUE AND EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.id) THEN     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance role';   END IF; END"
+    ],
+    [
+      "pbac_rev_role_assignment_delete",
+      "role_assignment",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('ASSIGNMENT',OLD.id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_role_assignment_insert",
+      "role_assignment",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('ASSIGNMENT',NEW.id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_role_assignment_update",
+      "role_assignment",
+      "BEGIN   IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.principal_type <=> OLD.principal_type) OR NOT (NEW.principal_id <=> OLD.principal_id) OR NOT (NEW.role_id <=> OLD.role_id) OR NOT (NEW.scope_type <=> OLD.scope_type) OR NOT (NEW.scope_id <=> OLD.scope_id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.status <=> OLD.status) OR NOT (NEW.start_time <=> OLD.start_time) OR NOT (NEW.end_time <=> OLD.end_time) THEN     INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)     VALUES('ASSIGNMENT',NEW.id,1)     ON DUPLICATE KEY UPDATE generation=generation+1   ;   END IF; END"
+    ],
+    [
+      "policy_governance_assignment_no_reactivate",
+      "role_assignment",
+      "BEGIN   IF NEW.status='ACTIVE' AND EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.role_id) THEN     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance assignment';   END IF; END"
+    ],
+    [
+      "policy_governance_assignment_no_regrant",
+      "role_assignment",
+      "BEGIN   IF EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.role_id) THEN     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance role cannot be assigned';   END IF; END"
+    ],
+    [
+      "pbac_rev_role_permission_delete",
+      "role_permission",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('ROLE_PERMISSION',OLD.id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_role_permission_insert",
+      "role_permission",
+      "INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)   VALUES('ROLE_PERMISSION',NEW.id,1)   ON DUPLICATE KEY UPDATE generation=generation+1"
+    ],
+    [
+      "pbac_rev_role_permission_update",
+      "role_permission",
+      "BEGIN   IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.role_id <=> OLD.role_id) OR NOT (NEW.permission_id <=> OLD.permission_id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) THEN     INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)     VALUES('ROLE_PERMISSION',NEW.id,1)     ON DUPLICATE KEY UPDATE generation=generation+1   ;   END IF; END"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+$kind: http-example
+id: bfa4c068-80f7-5a95-a84c-d02ddee61a79
+request:
+  url: "{{baseUrl}}/sys/roles/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "code": "example_role",
+        "name": "演示角色",
+        "description": "Postman 示例",
+        "enabled": true,
+        "builtin": false,
+        "riskLevel": "NORMAL",
+        "approvalMode": "NONE"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

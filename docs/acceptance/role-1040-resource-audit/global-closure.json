@@ -1,0 +1,16 @@
+{
+  "mapped": 530,
+  "unmapped": 0,
+  "errors": 0,
+  "invalid": 0,
+  "excluded": 20,
+  "extraEdges": 0,
+  "missingEdges": 0,
+  "optionalGestureEdges": [
+    [
+      9736,
+      21680
+    ]
+  ],
+  "storedEdges": 915
+}

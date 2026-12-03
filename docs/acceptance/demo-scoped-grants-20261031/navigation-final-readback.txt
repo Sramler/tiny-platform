@@ -1,0 +1,52 @@
+### Result
+{
+  "projectionStatus": 200,
+  "actorId": "1481",
+  "policyEpoch": "15",
+  "items": [
+    {
+      "id": "9572",
+      "actionKey": "demo-usage-create",
+      "title": "新增示例数据",
+      "conditional": true
+    },
+    {
+      "id": "9573",
+      "actionKey": "demo-usage-update",
+      "title": "编辑示例数据",
+      "conditional": true
+    },
+    {
+      "id": "9574",
+      "actionKey": "demo-usage-delete",
+      "title": "删除示例数据",
+      "conditional": true
+    },
+    {
+      "id": "9577",
+      "actionKey": "demo-usage-view",
+      "title": "查看示例数据",
+      "conditional": true
+    }
+  ],
+  "navigationStatus": 200,
+  "revision": "25",
+  "selectedTestKeys": [
+    "UI_ACTION:9577",
+    "UI_ACTION:9574",
+    "UI_ACTION:9573",
+    "UI_ACTION:9572",
+    "MENU:322",
+    "MENU:306"
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const r=await fetch("/sys/navigation/ui-actions?pagePath="+encodeURIComponent("/export/testData"));const j=await r.json();const n=await fetch("/sys/roles/1040/navigation-grants");const nav=await n.json();return {projectionStatus:r.status,actorId:j.actorId,policyEpoch:j.policyEpoch,items:j.items,navigationStatus:n.status,revision:nav.revision,selectedTestKeys:nav.selectedKeys.filter(k=>["MENU:306","MENU:322","UI_ACTION:9572","UI_ACTION:9573","UI_ACTION:9574","UI_ACTION:9575","UI_ACTION:9576","UI_ACTION:9577","UI_ACTION:9578","UI_ACTION:9579"].includes(k))};}');
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-53-40-168Z.log#L943-L964

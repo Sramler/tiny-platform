@@ -1,0 +1,24 @@
+{
+  "fixture": 9890,
+  "save": {
+    "method": "PUT",
+    "status": 204,
+    "beforeGroup": 0,
+    "afterGroup": 1
+  },
+  "readback": {
+    "status": 200,
+    "revision": "2",
+    "permissionId": "22027",
+    "group": 1
+  },
+  "reject": {
+    "status": 409,
+    "detail": "业务权限变更将破坏现有同动作接口关联，请先调整关联",
+    "serverRevisionUnchanged": "2",
+    "serverPermissionUnchanged": "22027",
+    "draftPreserved": true
+  },
+  "accountChanges": false,
+  "otherRoleGrants": false
+}

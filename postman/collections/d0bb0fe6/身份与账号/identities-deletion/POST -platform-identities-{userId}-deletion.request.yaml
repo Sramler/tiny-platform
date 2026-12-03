@@ -1,0 +1,40 @@
+$kind: http-request
+id: 54913233-a386-5410-a1db-b98b5ac7ba35
+name: POST /platform/identities/{userId}/deletion
+description: |-
+  使用有删除权限的平台会话。路径 userId 必填，为待删除测试账号的正整数 ID。先读取同一目标的 GET /platform/identities/{userId}，确认 userId 匹配、builtin 和 deleted 均为 false。目标不能是当前操作者。无查询参数。
+
+  JSON 只包含必填的 commandId（小写 UUID）和 expectedRevision（读取响应中的正整数十进制字符串）。填入本地 deleteIdentityRevision。启用 allowWrites 后前置脚本取得当前会话的 CSRF。按服务端要求完成二次验证，再确认目标。
+
+  成功返回 200，deleted 为 true，revision 为删除后的新修订号，定义中的四个账号状态标志均为 false。操作会回收目标账号的会话。提交结果不明时重新读取目标。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java:77`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/identities/:userId/deletion"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: userId
+    value: "{{deleteIdentityUserId}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{$guid}}",
+      "expectedRevision": "{{deleteIdentityRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('删除响应确认目标账号状态', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.userId).to.eql(pm.variables.get('deleteIdentityUserId')); pm.expect(body.deleted).to.eql(true); pm.expect(body.definition.enabled).to.eql(false); });
+    language: text/javascript
+examples: ./.resources/POST -platform-identities-{userId}-deletion.resources/examples
+order: 1000

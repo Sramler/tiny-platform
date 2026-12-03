@@ -1,5 +1,7 @@
 # tiny-platform GitHub Actions real-link E2E 指南
 
+CI 的 Java 初始化步骤会生成本次运行专用的 Boot JWT 密钥。新克隆在本机启动 Boot 前，可从仓库根目录执行 `bash scripts/platform/bootstrap/prepare-local-jwt-keys.sh`。部署环境通过挂载提供自己的密钥。
+
 > 适用范围：`tiny-oauth-server` 前后端联动 real-link E2E  
 > 当前目标：解释为什么选择 GitHub Actions，并记录这次从引入到打通 `Verify webapp real-link E2E` 的完整排障思路，供后续维护、学习和排错复用。
 
@@ -190,7 +192,7 @@ fresh DB 下，CI secrets 里的第二租户是后创建的；但 OAuth2 issuer 
   - `IssuerDelegatingOAuth2AuthorizationService`
   - `IssuerDelegatingOAuth2AuthorizationConsentService`
 - 补回归测试：
-  - [IssuerDelegatingOAuth2ServicesTest.java](../tiny-oauth-server/src/test/java/com/tiny/platform/core/oauth/multitenancy/IssuerDelegatingOAuth2ServicesTest.java)
+  - [IssuerDelegatingOAuth2ServicesTest.java](../tiny-platform-boot/src/test/java/com/tiny/platform/core/oauth/multitenancy/IssuerDelegatingOAuth2ServicesTest.java)
 
 思路：
 
@@ -278,7 +280,7 @@ GH_TOKEN="$token" gh run view <run-id> --repo Sramler/tiny-platform --log-failed
 ### 本地重放核心回归
 
 ```bash
-cd /Users/bliu/code/tiny-platform/tiny-oauth-server/src/main/webapp
+cd /Users/bliu/code/tiny-platform/tiny-platform-ui
 npm run test:unit -- src/e2e/realGlobalSetup.test.ts
 npm run test:e2e:real -- --reporter=line
 ```

@@ -1,0 +1,33 @@
+$kind: http-example
+id: 329c1cd4-690a-5db5-87dc-0f64a395c519
+request:
+  url: "{{baseUrl}}/platform/identities/:userId/password-reset"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "11",
+        "scopeType": "PLATFORM",
+        "tenantId": null,
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "credentialId": "91",
+        "generation": "2",
+        "realmKey": "GLOBAL",
+        "state": "ACTIVE",
+        "sharedAcrossScopes": true
+      }
+order: 1000

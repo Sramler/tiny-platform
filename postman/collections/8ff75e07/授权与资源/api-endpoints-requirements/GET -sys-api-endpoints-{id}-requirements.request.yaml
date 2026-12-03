@@ -1,0 +1,32 @@
+$kind: http-request
+id: 20f87433-29f8-5d2b-9ac2-6c7f43860bef
+name: GET /sys/api-endpoints/{id}/requirements
+description: |-
+  GET /sys/api-endpoints/{id}/requirements
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取同类目录记录的 ID。读取权限要求及其 revision，保存时使用同一记录的修订号。
+
+  保存例中的标识与定义为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:32`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/api-endpoints/:id/requirements"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("资源目录响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().values).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-api-endpoints-{id}-requirements.resources/examples
+order: 1000

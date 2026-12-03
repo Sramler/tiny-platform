@@ -1,0 +1,72 @@
+$kind: http-request
+id: 38d4927b-5ebd-5a5c-8eb6-39db224c228e
+name: GET /sys/audit/authorization/summary
+description: |-
+  使用与接口匹配的租户活动作用域和获授权的同源会话。
+
+  提交可选过滤条件，返回匹配记录的总数、各结果类别计数及按 eventType 汇总的列表。 支持按时间范围和业务字段过滤。startTime、endTime 使用 ISO 本地日期时间。 可按操作人、目标用户、事件、结果、资源权限、决策原因和载体条件过滤。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthorizationAuditQueryController.java:36`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/audit/authorization/summary"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: tenantId
+    value: "{{tenantId}}"
+    disabled: true
+    description: Long
+  - key: eventType
+    value: "{{eventType}}"
+    disabled: true
+    description: String
+  - key: actorUserId
+    value: "{{actorUserId}}"
+    disabled: true
+    description: Long
+  - key: targetUserId
+    value: "{{targetUserId}}"
+    disabled: true
+    description: Long
+  - key: result
+    value: "{{result}}"
+    disabled: true
+    description: String
+  - key: resourcePermission
+    value: "{{resourcePermission}}"
+    disabled: true
+    description: String
+  - key: detailReason
+    value: "{{detailReason}}"
+    disabled: true
+    description: String
+  - key: carrierType
+    value: "{{carrierType}}"
+    disabled: true
+    description: String
+  - key: requirementGroup
+    value: "{{requirementGroup}}"
+    disabled: true
+    description: Integer
+  - key: decision
+    value: "{{decision}}"
+    disabled: true
+    description: String
+  - key: startTime
+    value: "{{startTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: endTime
+    value: "{{endTime}}"
+    disabled: true
+    description: LocalDateTime
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('审计接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.totalCount).to.be.a('number').and.at.least(0); pm.expect(body.eventTypeCounts).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-audit-authorization-summary.resources/examples
+order: 6000

@@ -1,0 +1,52 @@
+$kind: http-example
+id: c0a9bb0a-59cd-5707-bf39-547d8ebd0847
+request:
+  url: "{{baseUrl}}/platform/users?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: keyword
+      value: "{{keyword}}"
+      disabled: true
+      description: String · 可选
+    - key: enabled
+      value: "{{enabled}}"
+      disabled: true
+      description: Boolean · 可选
+    - key: status
+      value: "{{status}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+    - key: size
+      value: "10"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "userId": "42",
+            "username": "example-user",
+            "nickname": "演示",
+            "displayName": "演示账号",
+            "userEnabled": true,
+            "builtin": false,
+            "platformStatus": "ACTIVE",
+            "hasPlatformRoleAssignment": false,
+            "updatedAt": "2026-12-02T12:00:00",
+            "revision": "example-revision"
+          }
+        ],
+        "totalElements": "1",
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

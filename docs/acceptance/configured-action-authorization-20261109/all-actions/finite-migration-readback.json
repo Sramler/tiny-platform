@@ -1,0 +1,70 @@
+{
+  "pid": 5335,
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "rows": [
+    {
+      "id": "513-scheduling-result-discard-configuration",
+      "kind": "changeset",
+      "execType": "EXECUTED",
+      "executedAt": "2026-11-10 00:38:44.000000"
+    },
+    {
+      "id": "514-platform-role-assignment-request-expiry",
+      "kind": "changeset",
+      "execType": "EXECUTED",
+      "executedAt": "2026-11-10 00:38:44.000000"
+    },
+    {
+      "kind": "configuration",
+      "digest": "72165a302e917ec45bc0ca1d8ccde681835f45e3adb8cdf130f266e84da38181",
+      "revision": 6
+    },
+    {
+      "kind": "migrationReceipt",
+      "sha256": "4b40209a4aea971ce602d198cd0669ad0bbaa58730c4a6230c1d35b1842dbbdf",
+      "migrationId": "513-scheduling-result-discard-configuration",
+      "newGestures": [
+        {
+          "id": 9895,
+          "plan": {
+            "page": 320,
+            "path": "/platform/scheduling",
+            "parent": 9489,
+            "readApi": 20592,
+            "endpoint": {
+              "id": 20598,
+              "pause": 21459,
+              "resume": 21460,
+              "tenant": null,
+              "terminate": 21461
+            },
+            "existing": 9753
+          },
+          "permissionId": 22194
+        },
+        {
+          "id": 9896,
+          "plan": {
+            "page": 39,
+            "path": "/scheduling/task",
+            "parent": null,
+            "readApi": 20591,
+            "endpoint": {
+              "id": 20597,
+              "pause": 21442,
+              "resume": 21449,
+              "tenant": 1,
+              "terminate": 20122
+            },
+            "existing": 9889
+          },
+          "permissionId": 22193
+        }
+      ],
+      "carrierCount": 6
+    }
+  ],
+  "startupLog": "/private/tmp/tiny-finite-disposition-dev.log",
+  "startupLogSha256AtCapture": "835fd3a48ebabebde96a94814f9d25b55a3d8d8a04914d561f8e5146f313fafd"
+}

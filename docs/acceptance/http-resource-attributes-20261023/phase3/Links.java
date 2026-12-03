@@ -1,0 +1,4 @@
+import com.tiny.platform.accesscontrol.adapter.web.pbac.*;
+import com.tiny.platform.accesscontrol.application.pbac.*;
+import java.util.*;
+public class Links { public static void main(String[] args) {var registry=CodeOwnedMetadataCatalog.declarations();var missing=new TreeMap<String,List<String>>();int scopes=0,known=0;for(var r:ApiResourceDeclarations.routes()){for(var s:List.of("TENANT","PLATFORM")){if(!r.scope().name().equals("PLATFORM_OR_TENANT")&&!r.scope().name().equals(s))continue;scopes++;String point=s.equals("TENANT")?r.tenantExecutionPoint():r.platformExecutionPoint();try{registry.requireExecutionPoint(point);known++;}catch(IllegalArgumentException e){missing.computeIfAbsent(point,k->new ArrayList<>()).add(s+" "+r.method()+" "+r.template());}}}System.out.println("scopes="+scopes+" known="+known+" missing="+(scopes-known)+" distinctMissing="+missing.size());missing.forEach((k,v)->System.out.println(k+" => "+v));}}

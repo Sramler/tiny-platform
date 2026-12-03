@@ -1,0 +1,9 @@
+{
+  "tiny-identity-access/src/main/java/com/tiny/platform/identityaccess/application/port/NativeIdentityCommands.java": "908a4a58df28c4ab63bc6bc3491a62e82254cf82c40d92243d0875fc685ca2db",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeIdentityAuthority.java": "2aea7695f13697d8ef24f98c1296752e982a3dfd03dd910e0a18fe1904107f24",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/JdbcNativeGlobalIdentities.java": "ee21b3a15bfdb5d7510b159c6531489b170ae35b1a4e2ecdf3cdf784d45d7fa2",
+  "tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java": "e3039aa8354f0cc2aacd9ba9f286b59d1c108597941a347fdd507255b6da7e96",
+  "tiny-platform-ui/packages/identity-ui/src/api/nativeIdentity.ts": "0e8bbebc403664a1b7ec91610a88ab1d538abe12ccea7dedb1e90df633483281",
+  "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/GlobalIdentityEditor.vue": "df0340ac08fc55caef0c760376a48ce9c54da9233b20ed2b1350a231adbc4666",
+  "tiny-platform-ui/packages/identity-ui/src/pages/platform/users/components/PlatformUserGovernanceTab.vue": "4fb5ad650198200e333fdff59b4fc0bc3f0319d11b7a91996118dbd702acd036"
+}

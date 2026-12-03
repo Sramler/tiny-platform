@@ -1,0 +1,125 @@
+databaseChangeLog:
+  - changeSet:
+      id: 237-close-numbering-rule-menu-ui-actions
+      author: codex
+      comment: 编号规则真实页面、菜单、按钮及租户管理员授权闭包
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - dbms:
+            type: mysql
+        - tableExists:
+            tableName: menu
+        - tableExists:
+            tableName: ui_action
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              INSERT INTO `menu` (
+                `tenant_id`, `resource_level`, `name`, `title`, `path`, `icon`, `show_icon`,
+                `sort`, `component`, `redirect`, `hidden`, `keep_alive`, `permission`,
+                `required_permission_id`, `type`, `parent_id`, `enabled`,
+                `created_at`, `created_by`, `updated_at`, `updated_by`
+              )
+              SELECT root.`tenant_id`,
+                     CASE WHEN root.`tenant_id` IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     'numbering-rule', '编号规则', '/system/numbering', 'FieldNumberOutlined', 1,
+                     80, '/views/numbering/NumberingRuleManagement.vue', '', 0, 0,
+                     permission_entity.`permission_code`, permission_entity.`id`, 1, root.`id`, 1,
+                     NOW(), NULL, NOW(), NULL
+              FROM `menu` root
+              JOIN `permission` permission_entity
+                ON permission_entity.`tenant_id` <=> root.`tenant_id`
+               AND permission_entity.`permission_code` = 'numbering:rule:read'
+               AND permission_entity.`enabled` = 1
+              WHERE root.`path` = '/system'
+                AND NOT EXISTS (
+                  SELECT 1 FROM `menu` existing
+                  WHERE existing.`tenant_id` <=> root.`tenant_id`
+                    AND existing.`path` = '/system/numbering'
+                );
+
+              UPDATE `menu` numbering_menu
+              JOIN `permission` permission_entity
+                ON permission_entity.`tenant_id` <=> numbering_menu.`tenant_id`
+               AND permission_entity.`permission_code` = 'numbering:rule:read'
+              SET numbering_menu.`permission` = permission_entity.`permission_code`,
+                  numbering_menu.`required_permission_id` = permission_entity.`id`,
+                  numbering_menu.`component` = '/views/numbering/NumberingRuleManagement.vue',
+                  numbering_menu.`enabled` = 1,
+                  numbering_menu.`updated_at` = NOW()
+              WHERE numbering_menu.`path` = '/system/numbering';
+
+              INSERT IGNORE INTO `menu_permission_requirement` (
+                `tenant_id`, `menu_id`, `requirement_group`, `sort_order`, `permission_id`,
+                `negated`, `created_at`, `created_by`, `updated_at`, `updated_by`
+              )
+              SELECT numbering_menu.`tenant_id`, numbering_menu.`id`, 0, 1,
+                     numbering_menu.`required_permission_id`, 0, NOW(), NULL, NOW(), NULL
+              FROM `menu` numbering_menu
+              WHERE numbering_menu.`path` = '/system/numbering'
+                AND numbering_menu.`required_permission_id` IS NOT NULL;
+
+              INSERT INTO `ui_action` (
+                `tenant_id`, `resource_level`, `name`, `title`, `action_key`, `page_path`,
+                `permission`, `required_permission_id`, `parent_menu_id`, `sort`, `enabled`,
+                `created_at`, `created_by`, `updated_at`, `updated_by`
+              )
+              SELECT numbering_menu.`tenant_id`, numbering_menu.`resource_level`,
+                     spec.`action_key`, spec.`title`, spec.`action_key`, numbering_menu.`path`,
+                     spec.`permission_code`, permission_entity.`id`, numbering_menu.`id`,
+                     spec.`sort_order`, 1, NOW(), NULL, NOW(), NULL
+              FROM `menu` numbering_menu
+              JOIN (
+                SELECT 'numbering-rule-create' action_key, '新建编号规则' title,
+                       'numbering:rule:create' permission_code, 1 sort_order
+                UNION ALL SELECT 'numbering-rule-update', '编辑编号规则', 'numbering:rule:update', 2
+                UNION ALL SELECT 'numbering-rule-preview', '预览编号规则', 'numbering:rule:preview', 3
+                UNION ALL SELECT 'numbering-rule-publish', '发布编号规则', 'numbering:rule:publish', 4
+                UNION ALL SELECT 'numbering-rule-delete', '删除编号草稿', 'numbering:rule:delete', 5
+                UNION ALL SELECT 'numbering-rule-retire', '停用编号规则', 'numbering:rule:retire', 6
+              ) spec
+              JOIN `permission` permission_entity
+                ON permission_entity.`tenant_id` <=> numbering_menu.`tenant_id`
+               AND CONVERT(permission_entity.`permission_code` USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                   = CONVERT(spec.`permission_code` USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+               AND permission_entity.`enabled` = 1
+              WHERE numbering_menu.`path` = '/system/numbering'
+                AND NOT EXISTS (
+                  SELECT 1 FROM `ui_action` existing
+                  WHERE existing.`tenant_id` <=> numbering_menu.`tenant_id`
+                    AND CONVERT(existing.`page_path` USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                        = CONVERT(numbering_menu.`path` USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                    AND CONVERT(existing.`permission` USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                        = CONVERT(spec.`permission_code` USING utf8mb4) COLLATE utf8mb4_0900_ai_ci
+                );
+
+              INSERT IGNORE INTO `ui_action_permission_requirement` (
+                `tenant_id`, `ui_action_id`, `requirement_group`, `sort_order`, `permission_id`,
+                `negated`, `created_at`, `created_by`, `updated_at`, `updated_by`
+              )
+              SELECT action_entity.`tenant_id`, action_entity.`id`, 0, 1,
+                     action_entity.`required_permission_id`, 0, NOW(), NULL, NOW(), NULL
+              FROM `ui_action` action_entity
+              WHERE action_entity.`page_path` = '/system/numbering'
+                AND action_entity.`required_permission_id` IS NOT NULL;
+
+              -- 编号中心属于租户业务控制面；模板和存量租户管理员获得完整规则治理能力。
+              INSERT IGNORE INTO `role_permission` (
+                `tenant_id`, `role_id`, `permission_id`, `created_by`, `created_at`
+              )
+              SELECT role_entity.`tenant_id`, role_entity.`id`, permission_entity.`id`, NULL, NOW()
+              FROM `role` role_entity
+              JOIN `permission` permission_entity
+                ON permission_entity.`tenant_id` <=> role_entity.`tenant_id`
+               AND permission_entity.`permission_code` IN (
+                 'numbering:rule:read', 'numbering:rule:create', 'numbering:rule:update',
+                 'numbering:rule:preview', 'numbering:rule:publish',
+                 'numbering:rule:delete', 'numbering:rule:retire'
+               )
+               AND permission_entity.`enabled` = 1
+              WHERE role_entity.`code` = 'ROLE_TENANT_ADMIN'
+                AND role_entity.`enabled` = 1;

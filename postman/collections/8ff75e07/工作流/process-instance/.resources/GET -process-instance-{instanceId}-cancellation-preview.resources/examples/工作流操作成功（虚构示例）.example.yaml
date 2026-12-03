@@ -1,0 +1,31 @@
+$kind: http-example
+id: 4d01e22e-41af-58ad-9636-be3269be9869
+request:
+  url: "{{baseUrl}}/process/instance/:instanceId/cancellation-preview"
+  method: GET
+  pathVariables:
+    - key: instanceId
+      value: example-instance
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "instanceId": "example-instance",
+        "definitionId": "example_process:1:example",
+        "engineRevision": "4",
+        "requestRevision": null,
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "scopeId": "3",
+        "authorityStamp": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "authorityUntil": "2026-12-02T12:02:00Z",
+        "businessStatus": null
+      }
+order: 1000

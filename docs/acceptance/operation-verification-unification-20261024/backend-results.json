@@ -1,0 +1,114 @@
+[
+  {
+    "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityPasswordResetBoundaryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityDeletionBoundaryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.application.controller.user.NativeIdentityControllerTest",
+    "tests": "15",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.user.pbac.PlatformUserBatchDeleteExecutionTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.user.pbac.NativeIdentityVerificationBindingTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityDeletionHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityPasswordResetHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationUseCaseHttpTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.application.pbac.OperationVerificationExecutionTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest",
+    "tests": "12",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.OperationVerificationAliasAuthorizationTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerificationTest",
+    "tests": "9",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyProposalOperationVerificationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationVerificationStoreTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.core.oauth.interceptor.OperationVerificationAuditRedactionTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

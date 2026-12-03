@@ -1,0 +1,53 @@
+$kind: http-request
+id: f16c8e9e-d349-56bf-a143-5a12b67b8eae
+name: PATCH /platform/users/{id}/roles
+description: |-
+  PATCH /platform/users/{id}/roles
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `addRoleIds`：`List<Long>`
+  - `removeRoleIds`：`List<Long>`
+  - `activationReviewDigest`：`String`
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  前端调用契约：Path：id 取平台用户列表。Body：提交与预检一致的 addRoleIds、removeRoleIds。activationReviewDigest 为适用的激活审查摘要，有审查要求时使用前端取得的值。成功后重新查询角色。
+
+  使用获准的平台活动作用域。写请求需要同一会话的 CSRF。示例中的账号、角色及修订号为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java:103`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/users/:id/roles"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+body:
+  type: json
+  content: |-
+    {
+      "addRoleIds": [
+        {{platformRoleId}}
+      ],
+      "removeRoleIds": []
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("平台用户响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PATCH -platform-users-{id}-roles.resources/examples
+order: 2000

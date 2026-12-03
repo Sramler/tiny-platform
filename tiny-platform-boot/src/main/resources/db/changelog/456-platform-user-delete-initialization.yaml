@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 456-platform-user-delete-initialization
+      author: tiny-platform
+      comment: Immutable one-time explicit source and navigation installation; does not seed privileges.
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              CREATE TABLE pbac_platform_delete_initialization (
+                initialization_key VARCHAR(100) NOT NULL PRIMARY KEY,
+                command_id CHAR(36) NOT NULL UNIQUE,
+                operator_identity VARCHAR(100) NOT NULL,
+                ticket VARCHAR(200) NOT NULL,
+                plan_sha256 CHAR(64) NOT NULL,
+                server_uuid VARCHAR(64) NOT NULL,
+                subject_id BIGINT NOT NULL,
+                role_id BIGINT NOT NULL,
+                permission_id BIGINT NOT NULL,
+                ui_action_id BIGINT NOT NULL,
+                role_permission_id BIGINT NOT NULL,
+                policy_epoch BIGINT NOT NULL,
+                policy_digest CHAR(64) NOT NULL,
+                result_navigation_revision BIGINT NOT NULL,
+                result_menu_version BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+              );
+        - sql:
+            dbms: mysql
+            splitStatements: false
+            sql: "CREATE TRIGGER pbac_platform_delete_init_no_update BEFORE UPDATE ON pbac_platform_delete_initialization FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable platform delete initialization receipt'"
+        - sql:
+            dbms: mysql
+            splitStatements: false
+            sql: "CREATE TRIGGER pbac_platform_delete_init_no_delete BEFORE DELETE ON pbac_platform_delete_initialization FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Platform delete initialization cannot reopen'"

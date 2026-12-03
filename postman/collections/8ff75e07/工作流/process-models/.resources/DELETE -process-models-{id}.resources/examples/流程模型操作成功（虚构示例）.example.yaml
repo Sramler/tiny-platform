@@ -1,0 +1,18 @@
+$kind: http-example
+id: d6e62025-5a20-5aac-b7ad-85b453e215e9
+request:
+  url: "{{baseUrl}}/process/models/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "51"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

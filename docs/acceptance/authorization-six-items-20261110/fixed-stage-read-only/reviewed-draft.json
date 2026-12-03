@@ -1,0 +1,34 @@
+{
+  "roleId": "4203",
+  "command": {
+    "commandId": "b0d9ba0e-df39-4ae5-a13d-207f2e2a91ce",
+    "expectedRevision": "2",
+    "catalogRevision": "3d2fcbf4d886cd99320941e83a21e4e5923ce401e4f23c7d4d6e9c41d350d607",
+    "expectedBusinessRevision": "3636c80450f8b89173272c850d2fe3dc6fc09eac9b522a1406db35f1c5615a6b",
+    "addKeys": [],
+    "removeKeys": [
+      "UI_ACTION:9573"
+    ],
+    "businessConditions": [
+      {
+        "permissionId": "21721",
+        "expectedRevision": "1",
+        "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"dataset\"}}"
+      },
+      {
+        "permissionId": "21722",
+        "expectedRevision": "1",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"3307\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"12\"}}]}",
+        "fieldRulesDocument": "{\"readable\":[\"productCode\",\"productName\",\"description\"],\"writable\":[]}"
+      }
+    ],
+    "removeBusinessPermissionIds": [
+      "22027"
+    ],
+    "explicitBusinessPermissionIds": [
+      "21721",
+      "21722"
+    ],
+    "sharedScopes": []
+  }
+}

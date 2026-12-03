@@ -1,0 +1,12 @@
+{
+  "profiles": "dev",
+  "pid": 89404,
+  "policyEpoch": 14,
+  "database": {
+    "name": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "debugEnabled": true,
+  "observedAt": "2026-10-30T15:48:05.907344Z",
+  "evidence": "ACTUAL_APPLICATION_REGISTRY_ONLY_NOT_BUSINESS_ACCEPTANCE"
+}

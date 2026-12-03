@@ -1,0 +1,32 @@
+$kind: http-request
+id: fee213f9-9fb2-514c-a81c-28890f1de3dd
+name: GET /sys/users/{id}/role-assignments
+description: |-
+  GET /sys/users/{id}/role-assignments
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path：id 取用户列表的 content[].id。无查询参数。响应中的 assignmentId 是分配关系 ID，用于移除。roleId 用于展示和关联角色。
+
+  使用获准的租户活动作用域，示例标识为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/UserRoleAssignmentController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/:id/role-assignments"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户用户响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-users-{id}-role-assignments.resources/examples
+order: 1000

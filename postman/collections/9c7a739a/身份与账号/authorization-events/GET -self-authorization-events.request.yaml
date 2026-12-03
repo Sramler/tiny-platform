@@ -1,0 +1,19 @@
+$kind: http-request
+id: 8a0011b9-77ff-5f89-b079-2cfd91e46ec1
+name: GET /self/authorization/events
+description: |-
+  使用已登录的平台或租户会话 Cookie。无路径参数、查询参数和请求体。服务端按当前会话确定作用域。
+
+  点击 Send 后查看持续返回的 SSE 数据，收到 recheck 后即可断开。连接建立时发送 recheck，相关配置变化后也会发送 recheck。空闲时可收到 heartbeat。两种事件的 data 均为 {}。前端收到 recheck 后重新读取授权投影。
+
+  成功建立连接返回 200 和 text/event-stream。连接约 60 秒后关闭，浏览器 EventSource 会重新连接。控制器按登录状态、活动作用域和连接限额分别返回 401、403 或 429。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/AuthorizationEventsController.java:34`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/authorization/events"
+method: GET
+headers:
+  Accept: text/event-stream
+auth:
+  type: noauth
+examples: ./.resources/GET -self-authorization-events.resources/examples
+order: 1000

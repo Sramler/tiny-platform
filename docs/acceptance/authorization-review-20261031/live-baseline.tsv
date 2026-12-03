@@ -1,0 +1,13 @@
+database_name	server_uuid	epoch	source_proofs	unactivated_sources	legacy_totp_proofs
+tiny_web	dc67ad14-9914-11f0-8286-9863279b9310	15	870	65	0
+scope_owner_id	action	verification_required	accepted_methods	max_age_seconds
+0	access:api-endpoint:list	0		0
+0	access:api-endpoint:requirements:change	0		0
+0	platform:identity:update	0		0
+0	platform:policy:propose	0		0
+id	enabled	builtin	identity_revision	deleted
+1481	1	1	1	0
+3289	1	0	1	0
+3296	0	0	3	1
+
+

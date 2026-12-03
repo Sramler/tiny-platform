@@ -1,0 +1,30 @@
+$kind: http-example
+id: 184da136-6116-5dee-bf5d-6233d8aeb124
+request:
+  url: "{{baseUrl}}/sys/users/current/active-scope"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "scopeType": "TENANT",
+        "scopeId": "3"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "TARGET_REAUTHENTICATION_REQUIRED",
+        "scopeType": "TENANT",
+        "scopeId": "3"
+      }
+order: 3000

@@ -1,0 +1,30 @@
+$kind: http-example
+id: 58216a9d-c175-59cb-9223-97134bbdeaf6
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/invitations/accept"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "invitationId": "00000000-0000-4000-8000-000000000071"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "membershipId": "71",
+        "userId": "42",
+        "tenantId": "3",
+        "status": "ACTIVE",
+        "revision": "0"
+      }
+order: 1000

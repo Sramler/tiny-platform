@@ -1,0 +1,52 @@
+$kind: http-request
+id: b4d7211c-5636-5000-bcea-7732c428feba
+name: DELETE /process/instance/{instanceId}
+description: |-
+  DELETE /process/instance/{instanceId}
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  路径参数
+  - `instanceId`（必填 · Java 类型 String）
+
+  前端调用契约：Path 使用预览时的 instanceId。Body 带 commandId（新操作 UUID）、reason（非空，最多 512 字符）、expectedDefinitionId、expectedEngineRevision、expectedAuthorityStamp。后三项分别取预览的 definitionId、engineRevision、authorityStamp。有业务请求修订号时原样传 expectedRequestRevision，否则传 null 或省略。重试同一次操作沿用 commandId。
+
+  使用同源会话。提交需同一会话的 CSRF。示例使用虚构数据。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:186`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/instance/:instanceId"
+method: DELETE
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: instanceId
+    value: "{{instanceId}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{workflowCancelCommandId}}",
+      "expectedDefinitionId": "{{cancelDefinitionId}}",
+      "expectedEngineRevision": "{{cancelEngineRevision}}",
+      "expectedRequestRevision": null,
+      "expectedAuthorityStamp": "{{cancelAuthorityStamp}}",
+      "reason": "演示取消"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作流操作响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.instanceId).to.be.a("string"); pm.expect(body.definitionId).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/DELETE -process-instance-{instanceId}.resources/examples
+order: 1000

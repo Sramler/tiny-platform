@@ -1,0 +1,7 @@
+2026-11-17 Local preparation only; no HTTP/DB writes or new grants.
+python3 -m unittest discover -s scripts/platform/pbac/workloads -p test_generation_run_plan.py
+13 tests passed. Unknown writes retain original command; no automatic replay. GET403 and switched source head do not prove cleanup/revocation. Exact terminal generation privateRowsRemaining='0' is read-only cleanup proof; missing field/403/nonzero reject.
+Targeted frontend testData.test.ts: 34 tests passed (12:34:36 run, 14.17s).
+Read-only cleanup display covers numeric0, canonical string0, nonzero and unknown. No new cleanup UI mutation.
+External manifest import requires reviewed exact run/reservation/provision/entry/source digests. Manifest must come from independent real receipt verification; constructing JSON is not authorization proof.
+Actual finite authorization and real server acceptance remain separate, not performed by this worker.

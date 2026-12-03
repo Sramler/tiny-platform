@@ -1,5 +1,9 @@
 # Liquibase 117：`role_resource` 表下线运行手册
 
+> 文档治理状态：历史 / 阶段记录（就地归档）；适用分支：`sb4`；校准日期：2026-09-20。
+> 正文中的“当前”“最终”“已完成”“下一步”仅属于原记录窗口，不是最新运行态或新增设计依据；旧操作命令执行前必须重新核验当前版本前置条件。保留原路径供历史引用。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 > 对应变更：`117-drop-role-resource-legacy.yaml`（`DROP TABLE role_resource`）  
 > 前置：应用代码已不读写 `role_resource`；`role_permission` 已为运行态主关系（116 等已回填）。
 
@@ -8,7 +12,7 @@
 1. 在**目标库**执行（需 MySQL 客户端，`MYSQL_PWD` 或 `-p`）：
 
    ```bash
-   mysql ... tiny_web < tiny-oauth-server/scripts/verify-pre-liquibase-117-role-resource-readiness.sql
+   mysql ... tiny_web < scripts/platform/verify-pre-liquibase-117-role-resource-readiness.sql
    ```
 
 2. 关注输出：
@@ -19,7 +23,7 @@
 3. 跑应用侧门禁（可选但推荐）：
 
    ```bash
-   bash tiny-oauth-server/scripts/verify-role-resource-legacy-removal-proof-pack.sh
+   bash scripts/platform/verify-role-resource-legacy-removal-proof-pack.sh
    ```
 
 ## 2. 执行迁移
@@ -30,7 +34,7 @@
 ## 3. 迁移后验证
 
 ```bash
-mysql ... tiny_web < tiny-oauth-server/scripts/verify-post-liquibase-117-canonical-health.sql
+mysql ... tiny_web < scripts/platform/verify-post-liquibase-117-canonical-health.sql
 ```
 
 期望：
@@ -41,7 +45,7 @@ mysql ... tiny_web < tiny-oauth-server/scripts/verify-post-liquibase-117-canonic
 再跑：
 
 ```bash
-bash tiny-oauth-server/scripts/run-permission-dev-smoke-10m.sh
+bash scripts/platform/run-permission-dev-smoke-10m.sh
 ```
 
 应出现日志：`role_resource absent: skip legacy reconcile`。

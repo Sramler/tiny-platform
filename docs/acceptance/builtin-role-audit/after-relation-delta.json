@@ -1,0 +1,48 @@
+{
+  "addedRole21": [
+    [
+      "UI_ACTION",
+      5818
+    ],
+    [
+      "UI_ACTION",
+      5819
+    ],
+    [
+      "UI_ACTION",
+      5820
+    ],
+    [
+      "UI_ACTION",
+      5821
+    ],
+    [
+      "UI_ACTION",
+      9438
+    ],
+    [
+      "UI_ACTION",
+      9439
+    ]
+  ],
+  "removedRole21": [
+    [
+      "UI_ACTION",
+      64
+    ],
+    [
+      "UI_ACTION",
+      66
+    ],
+    [
+      "UI_ACTION",
+      68
+    ],
+    [
+      "UI_ACTION",
+      70
+    ]
+  ],
+  "unchangedOther25": true,
+  "businessBindingsUnchanged": true
+}

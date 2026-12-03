@@ -1,0 +1,38 @@
+$kind: http-request
+id: c8af7cf9-ac80-5361-962f-e92eda21a9b8
+name: GET /platform/tenant-baselines/{id}
+description: |-
+  GET /platform/tenant-baselines/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `version`（String · 必填）。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取列表的 templateAssetId，Query version 取同条记录的 templateVersion。向导比较响应 publication 的 ID、版本及 SHA-256 再继续。payload 的结构由所选基线决定。
+
+  在获准的会话中调用。租户向导使用平台活动作用域。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantBaselineSelectionController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/tenant-baselines/:id?version={{tenantBaselineVersion}}"
+method: GET
+queryParams:
+  - key: version
+    value: "{{tenantBaselineVersion}}"
+    description: String · 必填
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("开通流程响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.publication.templateSha256).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/GET -platform-tenant-baselines-{id}.resources/examples
+order: 2000

@@ -1,0 +1,836 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "kind": "UI_ACTION",
+      "ownerId": 5793,
+      "apiEndpointId": 21697,
+      "usage": "REQUIRED",
+      "ownerScope": "TENANT",
+      "tenantId": 1,
+      "ownerIdentifier": "explicit-role-permissions",
+      "endpointIdentifier": "pbac-tenant-grant-condition-batch",
+      "ownerDependencyRevision": 2,
+      "pagePath": "/system/role",
+      "actionKey": "permissions",
+      "ownerPresentationKind": "UI_ACTION",
+      "method": "PUT",
+      "uri": "/sys/roles/{roleId}/permission-grants",
+      "oldPurpose": "LEGACY",
+      "oldAuthorizationRelation": "INDEPENDENT_ACTION",
+      "oldBusinessAction": "access:grant-condition:write",
+      "oldFieldsEvidence": "505_AND_SNAPSHOT_REQUIRES_LIVE_DRIFT_PRECHECK",
+      "purpose": "LEGACY",
+      "authorizationRelation": "INDEPENDENT_ACTION",
+      "action": "access:grant-condition:write",
+      "executionPoint": "role.grant-condition.write",
+      "mandatoryOwnerActions": [
+        "access:role:permissions:change",
+        "access:role:permissions:read"
+      ],
+      "ownerRequirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 0,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 5793,
+          "negated": 0,
+          "permission": 20350
+        },
+        {
+          "kind": "UI_ACTION",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 5793,
+          "negated": 0,
+          "permission": 20321
+        }
+      ],
+      "endpointRequirements": [
+        {
+          "kind": "API",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 21697,
+          "negated": 0,
+          "permission": 21333
+        }
+      ],
+      "classificationStatus": "OBSOLETE_HTTP_DEPENDENCY",
+      "sourceDeclaration": "scripts/platform/resource-api-dependencies-core.json",
+      "sourceEvidence": [
+        {
+          "path": "scripts/platform/resource-api-dependencies-core.json",
+          "line": 1,
+          "text": "{",
+          "sha256": "8b3d8cc3f11dcf3bfcb7a5dd1c4f51234e884da0b38970c5b5a5dc0b545d28e9"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "346c0e44d3f765498f8620ef2260c48e89ec5a591865c66d0e1609f20db5143e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+          "line": 1,
+          "text": "import request from '@tiny-platform/ui-infrastructure/utils/request'",
+          "sha256": "f73d5fd74b3c69e56b14fbb1b09925fdaababf4f4b01cd36485d29b271dbe592"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "1958b26b64c55d45ad631a296c45a3c6dd289eff7166e4e7348168c98b27059a"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+          "line": 639,
+          "text": "      await createRole(formData)",
+          "sha256": "346c0e44d3f765498f8620ef2260c48e89ec5a591865c66d0e1609f20db5143e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 552,
+          "text": "    const result = await writeRoleNavigationGrants(props.roleId, { ...body, commandId: intent.commandId })",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 174,
+          "text": "    const view = await getGrantCondition(props.roleId, id)",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+          "line": 812,
+          "text": "    await changeRoleMembers(role, { ...payload, activationReviewDigest: assignmentReview.digestFor([role, payload, context, generation]) })",
+          "sha256": "346c0e44d3f765498f8620ef2260c48e89ec5a591865c66d0e1609f20db5143e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue",
+          "line": 12,
+          "text": "    <NavigationGrantEditor v-if=\"open\" ref=\"editor\" :role-id=\"roleId\" :writable=\"writable\" :section=\"section\" :toolbar-target=\"toolbar\" @section=\"section = $event\" />",
+          "sha256": "1958b26b64c55d45ad631a296c45a3c6dd289eff7166e4e7348168c98b27059a"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 131,
+          "text": "import { getRoleNavigationGrants, writeRoleNavigationGrants, getRolePermissions, getGrantCondition, type NavigationGrantSnapshot } from '../../api/role'",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        }
+      ],
+      "reason": "ResourceTransfer mounts NavigationGrantEditor; its sole write is writeRoleNavigationGrants. Internal grant-condition authorization still executes inside that command.",
+      "limitations": [],
+      "authorizationInvariant": "Classification does not mutate owner/API requirements, role grants, policies, fixed conditions or final object PEP. CURRENT is permitted only by the positive intersection of every owner alternative group.",
+      "archiveConfirmed": true,
+      "archiveReason": "ResourceTransfer renders NavigationGrantEditor. Child editors only read attributes and emit local staged values; PolicyConditionNode is a recursive local condition editor. NavigationGrantEditor.save submits all staged businessConditions via writeRoleNavigationGrants. The old writeGrantConditions function remains used by the separate DataScope page, not this role-editor gesture. The composed backend command still calls writeBatchInTransaction and per-item writeInternal/current grant-condition PEP.",
+      "replacement": {
+        "kind": "UI_ACTION",
+        "ownerId": 5793,
+        "apiEndpointId": 21989,
+        "ownerScope": "TENANT",
+        "tenantId": 1,
+        "method": "PUT",
+        "uri": "/sys/roles/{id}/navigation-grants",
+        "action": "access:role:permissions:change"
+      },
+      "archiveSourceEvidence": [
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue",
+          "line": 12,
+          "text": "    <NavigationGrantEditor v-if=\"open\" ref=\"editor\" :role-id=\"roleId\" :writable=\"writable\" :section=\"section\" :toolbar-target=\"toolbar\" @section=\"section = $event\" />",
+          "sha256": "1958b26b64c55d45ad631a296c45a3c6dd289eff7166e4e7348168c98b27059a"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 552,
+          "text": "    const result = await writeRoleNavigationGrants(props.roleId, { ...body, commandId: intent.commandId })",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationBusinessLinks.vue",
+          "line": 54,
+          "text": "    if (!view.conditionDocument) emit('stage', { permissionId: String(permissionId), expectedRevision: view.revision, conditionDocument })",
+          "sha256": "8a4213903c0cad996b29e609bf122ecbbdfb70d5a05fe23204213f074700b6b0"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/GrantAuthorityLimitsEditor.vue",
+          "line": 58,
+          "text": "  emit('update:value', published)",
+          "sha256": "9b5e03702cabc3675366f8eec99b869e8fd83dcbfec5b7938f1b1f4e91934b08"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/PolicyConditionEditor.vue",
+          "line": 33,
+          "text": "    if(error.value){lastEmitted='';emit('update:modelValue','')}",
+          "sha256": "aa1bd8260d445d02cf3b8e9c8982d9383d7b3c0828695d5f247a33467e951077"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/GrantAuthorityLimitsEditor.vue",
+          "line": 72,
+          "text": "    const view = await getGrantCondition(props.roleId, permission.id)",
+          "sha256": "9b5e03702cabc3675366f8eec99b869e8fd83dcbfec5b7938f1b1f4e91934b08"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+          "line": 129,
+          "text": "  return roleGrantWrite(() => request.put<NavigationGrantSnapshot>(`/sys/roles/${grantIdentifier(roleId)}/navigation-grants`, { commandId, expectedRevision, catalogRevision, addKeys, removeKeys, ...(sharedScopes?.length ? { sharedScopes } : {}), ...(expectedBusinessRevision ? { expectedBusinessRevision } : {}), ...(explicitBusinessPermissionIds ? { explicitBusinessPermissionIds } : {}), ...(businessConditions?.length ? { businessConditions } : {}), ...(removeBusinessPermissionIds?.length ? { removeBusinessPermissionIds } : {}) }, { navigationGrantWriteForbiddenLocally: true }))",
+          "sha256": "f73d5fd74b3c69e56b14fbb1b09925fdaababf4f4b01cd36485d29b271dbe592"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/RoleNavigationGrants.java",
+          "line": 89,
+          "text": "                conditions.writeBatchInTransaction(roleId,new com.tiny.platform.identityaccess.application.dto.role.GrantConditionBatchCommand(childId,command.businessConditions(),command.removeBusinessPermissionIds()));",
+          "sha256": "4a05c7db9872fe106a1c704fa10ca264ec24632f2ce36358e2351c4366d924d2"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java",
+          "line": 165,
+          "text": "            throw new IllegalStateException(\"Writable repeatable-read composition required\");",
+          "sha256": "435bb3d00e860ead65af7df5933153dafc54258198a4d72b644dabef12df39b7"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java",
+          "line": 190,
+          "text": "                results.add(writeInternal(context,role,addition.permissionId(),child,proposed,document));",
+          "sha256": "435bb3d00e860ead65af7df5933153dafc54258198a4d72b644dabef12df39b7"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java",
+          "line": 97,
+          "text": "    private View writeInternal(Context context,long role,long permission,GrantConditionCommand command,PolicyModel.Condition proposed,String document) {",
+          "sha256": "435bb3d00e860ead65af7df5933153dafc54258198a4d72b644dabef12df39b7"
+        }
+      ],
+      "projectionImpact": {
+        "requirementAtomsRemoved": [
+          {
+            "permissionId": 21333,
+            "action": "access:grant-condition:write"
+          }
+        ],
+        "selectedByRoles": [
+          21
+        ],
+        "currentSelectedRolesHaveRemovedAtoms": {
+          "21": true
+        },
+        "equivalent": false,
+        "finalBusinessAuthorizationChanged": false,
+        "meaning": "Removes an obsolete HTTP presentation prerequisite only. Existing grants, owner/API requirements and actual command PEPs are unchanged. Does not claim the display predicate is unchanged."
+      }
+    },
+    {
+      "kind": "UI_ACTION",
+      "ownerId": 5794,
+      "apiEndpointId": 21704,
+      "usage": "REQUIRED",
+      "ownerScope": "PLATFORM",
+      "tenantId": null,
+      "ownerIdentifier": "explicit-role-permissions",
+      "endpointIdentifier": "pbac-platform-grant-condition-batch",
+      "ownerDependencyRevision": 2,
+      "pagePath": "/system/role",
+      "actionKey": "permissions",
+      "ownerPresentationKind": "UI_ACTION",
+      "method": "PUT",
+      "uri": "/sys/roles/{roleId}/permission-grants",
+      "oldPurpose": "LEGACY",
+      "oldAuthorizationRelation": "INDEPENDENT_ACTION",
+      "oldBusinessAction": "access:grant-condition:write",
+      "oldFieldsEvidence": "505_AND_SNAPSHOT_REQUIRES_LIVE_DRIFT_PRECHECK",
+      "purpose": "LEGACY",
+      "authorizationRelation": "INDEPENDENT_ACTION",
+      "action": "access:grant-condition:write",
+      "executionPoint": "role.grant-condition.write",
+      "mandatoryOwnerActions": [
+        "access:role:permissions:change",
+        "access:role:permissions:read"
+      ],
+      "ownerRequirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 0,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 5794,
+          "negated": 0,
+          "permission": 20355
+        },
+        {
+          "kind": "UI_ACTION",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 5794,
+          "negated": 0,
+          "permission": 20336
+        }
+      ],
+      "endpointRequirements": [
+        {
+          "kind": "API",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 21704,
+          "negated": 0,
+          "permission": 21340
+        }
+      ],
+      "classificationStatus": "OBSOLETE_HTTP_DEPENDENCY",
+      "sourceDeclaration": "scripts/platform/resource-api-dependencies-core.json",
+      "sourceEvidence": [
+        {
+          "path": "scripts/platform/resource-api-dependencies-core.json",
+          "line": 1,
+          "text": "{",
+          "sha256": "8b3d8cc3f11dcf3bfcb7a5dd1c4f51234e884da0b38970c5b5a5dc0b545d28e9"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "346c0e44d3f765498f8620ef2260c48e89ec5a591865c66d0e1609f20db5143e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+          "line": 1,
+          "text": "import request from '@tiny-platform/ui-infrastructure/utils/request'",
+          "sha256": "f73d5fd74b3c69e56b14fbb1b09925fdaababf4f4b01cd36485d29b271dbe592"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "1958b26b64c55d45ad631a296c45a3c6dd289eff7166e4e7348168c98b27059a"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+          "line": 639,
+          "text": "      await createRole(formData)",
+          "sha256": "346c0e44d3f765498f8620ef2260c48e89ec5a591865c66d0e1609f20db5143e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 552,
+          "text": "    const result = await writeRoleNavigationGrants(props.roleId, { ...body, commandId: intent.commandId })",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 174,
+          "text": "    const view = await getGrantCondition(props.roleId, id)",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue",
+          "line": 812,
+          "text": "    await changeRoleMembers(role, { ...payload, activationReviewDigest: assignmentReview.digestFor([role, payload, context, generation]) })",
+          "sha256": "346c0e44d3f765498f8620ef2260c48e89ec5a591865c66d0e1609f20db5143e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue",
+          "line": 12,
+          "text": "    <NavigationGrantEditor v-if=\"open\" ref=\"editor\" :role-id=\"roleId\" :writable=\"writable\" :section=\"section\" :toolbar-target=\"toolbar\" @section=\"section = $event\" />",
+          "sha256": "1958b26b64c55d45ad631a296c45a3c6dd289eff7166e4e7348168c98b27059a"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 131,
+          "text": "import { getRoleNavigationGrants, writeRoleNavigationGrants, getRolePermissions, getGrantCondition, type NavigationGrantSnapshot } from '../../api/role'",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        }
+      ],
+      "reason": "ResourceTransfer mounts NavigationGrantEditor; its sole write is writeRoleNavigationGrants. Internal grant-condition authorization still executes inside that command.",
+      "limitations": [],
+      "authorizationInvariant": "Classification does not mutate owner/API requirements, role grants, policies, fixed conditions or final object PEP. CURRENT is permitted only by the positive intersection of every owner alternative group.",
+      "archiveConfirmed": true,
+      "archiveReason": "ResourceTransfer renders NavigationGrantEditor. Child editors only read attributes and emit local staged values; PolicyConditionNode is a recursive local condition editor. NavigationGrantEditor.save submits all staged businessConditions via writeRoleNavigationGrants. The old writeGrantConditions function remains used by the separate DataScope page, not this role-editor gesture. The composed backend command still calls writeBatchInTransaction and per-item writeInternal/current grant-condition PEP.",
+      "replacement": {
+        "kind": "UI_ACTION",
+        "ownerId": 5794,
+        "apiEndpointId": 21994,
+        "ownerScope": "PLATFORM",
+        "tenantId": null,
+        "method": "PUT",
+        "uri": "/sys/roles/{id}/navigation-grants",
+        "action": "access:role:permissions:change"
+      },
+      "archiveSourceEvidence": [
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue",
+          "line": 12,
+          "text": "    <NavigationGrantEditor v-if=\"open\" ref=\"editor\" :role-id=\"roleId\" :writable=\"writable\" :section=\"section\" :toolbar-target=\"toolbar\" @section=\"section = $event\" />",
+          "sha256": "1958b26b64c55d45ad631a296c45a3c6dd289eff7166e4e7348168c98b27059a"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+          "line": 552,
+          "text": "    const result = await writeRoleNavigationGrants(props.roleId, { ...body, commandId: intent.commandId })",
+          "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationBusinessLinks.vue",
+          "line": 54,
+          "text": "    if (!view.conditionDocument) emit('stage', { permissionId: String(permissionId), expectedRevision: view.revision, conditionDocument })",
+          "sha256": "8a4213903c0cad996b29e609bf122ecbbdfb70d5a05fe23204213f074700b6b0"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/GrantAuthorityLimitsEditor.vue",
+          "line": 58,
+          "text": "  emit('update:value', published)",
+          "sha256": "9b5e03702cabc3675366f8eec99b869e8fd83dcbfec5b7938f1b1f4e91934b08"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/PolicyConditionEditor.vue",
+          "line": 33,
+          "text": "    if(error.value){lastEmitted='';emit('update:modelValue','')}",
+          "sha256": "aa1bd8260d445d02cf3b8e9c8982d9383d7b3c0828695d5f247a33467e951077"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/GrantAuthorityLimitsEditor.vue",
+          "line": 72,
+          "text": "    const view = await getGrantCondition(props.roleId, permission.id)",
+          "sha256": "9b5e03702cabc3675366f8eec99b869e8fd83dcbfec5b7938f1b1f4e91934b08"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/api/role.ts",
+          "line": 129,
+          "text": "  return roleGrantWrite(() => request.put<NavigationGrantSnapshot>(`/sys/roles/${grantIdentifier(roleId)}/navigation-grants`, { commandId, expectedRevision, catalogRevision, addKeys, removeKeys, ...(sharedScopes?.length ? { sharedScopes } : {}), ...(expectedBusinessRevision ? { expectedBusinessRevision } : {}), ...(explicitBusinessPermissionIds ? { explicitBusinessPermissionIds } : {}), ...(businessConditions?.length ? { businessConditions } : {}), ...(removeBusinessPermissionIds?.length ? { removeBusinessPermissionIds } : {}) }, { navigationGrantWriteForbiddenLocally: true }))",
+          "sha256": "f73d5fd74b3c69e56b14fbb1b09925fdaababf4f4b01cd36485d29b271dbe592"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/RoleNavigationGrants.java",
+          "line": 89,
+          "text": "                conditions.writeBatchInTransaction(roleId,new com.tiny.platform.identityaccess.application.dto.role.GrantConditionBatchCommand(childId,command.businessConditions(),command.removeBusinessPermissionIds()));",
+          "sha256": "4a05c7db9872fe106a1c704fa10ca264ec24632f2ce36358e2351c4366d924d2"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java",
+          "line": 165,
+          "text": "            throw new IllegalStateException(\"Writable repeatable-read composition required\");",
+          "sha256": "435bb3d00e860ead65af7df5933153dafc54258198a4d72b644dabef12df39b7"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java",
+          "line": 190,
+          "text": "                results.add(writeInternal(context,role,addition.permissionId(),child,proposed,document));",
+          "sha256": "435bb3d00e860ead65af7df5933153dafc54258198a4d72b644dabef12df39b7"
+        },
+        {
+          "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java",
+          "line": 97,
+          "text": "    private View writeInternal(Context context,long role,long permission,GrantConditionCommand command,PolicyModel.Condition proposed,String document) {",
+          "sha256": "435bb3d00e860ead65af7df5933153dafc54258198a4d72b644dabef12df39b7"
+        }
+      ],
+      "projectionImpact": {
+        "requirementAtomsRemoved": [
+          {
+            "permissionId": 21340,
+            "action": "access:grant-condition:write"
+          }
+        ],
+        "selectedByRoles": [
+          1040,
+          1050,
+          1396
+        ],
+        "currentSelectedRolesHaveRemovedAtoms": {
+          "1040": true,
+          "1050": true,
+          "1396": true
+        },
+        "equivalent": false,
+        "finalBusinessAuthorizationChanged": false,
+        "meaning": "Removes an obsolete HTTP presentation prerequisite only. Existing grants, owner/API requirements and actual command PEPs are unchanged. Does not claim the display predicate is unchanged."
+      }
+    },
+    {
+      "kind": "UI_ACTION",
+      "ownerId": 9440,
+      "apiEndpointId": 1055,
+      "usage": "REQUIRED",
+      "ownerScope": "PLATFORM",
+      "tenantId": null,
+      "ownerIdentifier": "presentation-catalogue-cec1ab7a880294d61a8941a3",
+      "endpointIdentifier": "controller-closure-permission-options",
+      "ownerDependencyRevision": 2,
+      "pagePath": "/system/menu",
+      "actionKey": "create",
+      "ownerPresentationKind": "UI_ACTION",
+      "method": "GET",
+      "uri": "/sys/permissions/options",
+      "oldPurpose": "LEGACY",
+      "oldAuthorizationRelation": "INDEPENDENT_ACTION",
+      "oldBusinessAction": "access:permission:read",
+      "oldFieldsEvidence": "505_AND_SNAPSHOT_REQUIRES_LIVE_DRIFT_PRECHECK",
+      "purpose": "LEGACY",
+      "authorizationRelation": "INDEPENDENT_ACTION",
+      "action": "access:permission:read",
+      "executionPoint": "permission.options",
+      "mandatoryOwnerActions": [
+        "access:menu:create"
+      ],
+      "ownerRequirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 0,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 9440,
+          "negated": 0,
+          "permission": 20637
+        }
+      ],
+      "endpointRequirements": [
+        {
+          "kind": "API",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 1055,
+          "negated": 0,
+          "permission": 20383
+        }
+      ],
+      "classificationStatus": "OBSOLETE_HTTP_DEPENDENCY",
+      "sourceDeclaration": "scripts/platform/resource-api-dependencies-presentation.json",
+      "sourceEvidence": [
+        {
+          "path": "scripts/platform/resource-api-dependencies-presentation.json",
+          "line": 1,
+          "text": "{",
+          "sha256": "4560e93d049db397eefc3e42cff19a9cd3530b8b74ec237b5bc1c6b66d7be080"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "e64a57b2b827ffef6507f759bae20405a0dc1bc424c0efc8fecd06dd8569e495"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "4500b9c598a0775c6df6c99567220291da41290a2023df5e08098c835bc8d4a3"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 934,
+          "text": "      await createMenu(submitData)",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 940,
+          "text": "    await loadData() // 等待数据加载完成",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+          "line": 223,
+          "text": "    const data = await menuTreeAll()",
+          "sha256": "e64a57b2b827ffef6507f759bae20405a0dc1bc424c0efc8fecd06dd8569e495"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceBusinessPermissions.vue",
+          "line": 58,
+          "text": "    if (kind === 'MENU') await replaceMenuRequirements(id, command)",
+          "sha256": "b93428e76f2562f433111fb4057a06addcf3fcf5a0eb66ff81c5861bf307d7d7"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 170,
+          "text": "\t\t      <MenuForm ref=\"menuForm\" v-if=\"drawerVisible\" :mode=\"drawerMode\" :readonly=\"readonlyMode\" :menu-data=\"currentMenu\" :parent-menu=\"parentMenu\" :read-ready=\"draftReadReady\"",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 919,
+          "text": "    const submitData = { definition: formData.definition }",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        }
+      ],
+      "reason": "Menu creation now mounts MenuForm with definition-only submit; permission selection exists only in the separately opened business-permission editor.",
+      "limitations": [],
+      "authorizationInvariant": "Classification does not mutate owner/API requirements, role grants, policies, fixed conditions or final object PEP. CURRENT is permitted only by the positive intersection of every owner alternative group.",
+      "archiveConfirmed": true,
+      "archiveReason": "Create opens only MenuForm; MenuForm imports menuTreeAll and emits a definition-only submit. Icon/field helpers are local presentation. useMenuAuthorization/resourcePresentation only load navigation projection. MenuRequirementsEditor is mounted only through the separately opened requirements/relations drawers. Permission lookup belongs to the explicit requirements-change owner.",
+      "replacement": {
+        "kind": "UI_ACTION",
+        "ownerId": 9444,
+        "apiEndpointId": 1055,
+        "ownerScope": "PLATFORM",
+        "tenantId": null,
+        "method": "GET",
+        "uri": "/sys/permissions/options",
+        "action": "access:permission:read"
+      },
+      "archiveSourceEvidence": [
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+          "line": 117,
+          "text": "import { menuTreeAll, type MenuItem } from '@tiny-platform/access-control-ui/api/menu'",
+          "sha256": "e64a57b2b827ffef6507f759bae20405a0dc1bc424c0efc8fecd06dd8569e495"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 170,
+          "text": "\t\t      <MenuForm ref=\"menuForm\" v-if=\"drawerVisible\" :mode=\"drawerMode\" :readonly=\"readonlyMode\" :menu-data=\"currentMenu\" :parent-menu=\"parentMenu\" :read-ready=\"draftReadReady\"",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 919,
+          "text": "    const submitData = { definition: formData.definition }",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 181,
+          "text": "      <PageRelations ref=\"relationsView\" v-if=\"relationsPage\" :page-id=\"relationsPage.id\" :page-path=\"relationsPage.path\" :page-info=\"relationsPage\" />",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+          "line": 36,
+          "text": "    <a-tab-pane key=\"business\" tab=\"业务权限\"><ResourceBusinessPermissions ref=\"businessEditor\" kind=\"MENU\" :resource-id=\"pageId\" hide-footer /></a-tab-pane>",
+          "sha256": "af5701b3ec42784d92b246ab45bf5afb681763cf90eab6eb660e756e30fb6e6e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceBusinessPermissions.vue",
+          "line": 12,
+          "text": "      <MenuRequirementsEditor v-if=\"kind === 'MENU'\" ref=\"menuEditor\" :menu-id=\"resourceId\" embedded :readonly=\"!canEdit || saving\" />",
+          "sha256": "b93428e76f2562f433111fb4057a06addcf3fcf5a0eb66ff81c5861bf307d7d7"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue",
+          "line": 108,
+          "text": "    const result = await getPermissionOptions(keyword)",
+          "sha256": "4500b9c598a0775c6df6c99567220291da41290a2023df5e08098c835bc8d4a3"
+        }
+      ],
+      "projectionImpact": {
+        "requirementAtomsRemoved": [
+          {
+            "permissionId": 20383,
+            "action": "access:permission:read"
+          }
+        ],
+        "selectedByRoles": [],
+        "currentSelectedRolesHaveRemovedAtoms": {},
+        "equivalent": false,
+        "finalBusinessAuthorizationChanged": false,
+        "meaning": "Removes an obsolete HTTP presentation prerequisite only. Existing grants, owner/API requirements and actual command PEPs are unchanged. Does not claim the display predicate is unchanged."
+      }
+    },
+    {
+      "kind": "UI_ACTION",
+      "ownerId": 9445,
+      "apiEndpointId": 1054,
+      "usage": "REQUIRED",
+      "ownerScope": "TENANT",
+      "tenantId": 1,
+      "ownerIdentifier": "presentation-catalogue-f996160622932e6bec9b9ba7",
+      "endpointIdentifier": "controller-closure-permission-options",
+      "ownerDependencyRevision": 2,
+      "pagePath": "/system/menu",
+      "actionKey": "create",
+      "ownerPresentationKind": "UI_ACTION",
+      "method": "GET",
+      "uri": "/sys/permissions/options",
+      "oldPurpose": "LEGACY",
+      "oldAuthorizationRelation": "INDEPENDENT_ACTION",
+      "oldBusinessAction": "access:permission:read",
+      "oldFieldsEvidence": "505_AND_SNAPSHOT_REQUIRES_LIVE_DRIFT_PRECHECK",
+      "purpose": "LEGACY",
+      "authorizationRelation": "INDEPENDENT_ACTION",
+      "action": "access:permission:read",
+      "executionPoint": "permission.options",
+      "mandatoryOwnerActions": [
+        "access:menu:create"
+      ],
+      "ownerRequirements": [
+        {
+          "kind": "UI_ACTION",
+          "sort": 0,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 9445,
+          "negated": 0,
+          "permission": 20607
+        }
+      ],
+      "endpointRequirements": [
+        {
+          "kind": "API",
+          "sort": 1,
+          "type": "req",
+          "fixed": null,
+          "group": 0,
+          "owner": 1054,
+          "negated": 0,
+          "permission": 20378
+        }
+      ],
+      "classificationStatus": "OBSOLETE_HTTP_DEPENDENCY",
+      "sourceDeclaration": "scripts/platform/resource-api-dependencies-presentation.json",
+      "sourceEvidence": [
+        {
+          "path": "scripts/platform/resource-api-dependencies-presentation.json",
+          "line": 1,
+          "text": "{",
+          "sha256": "4560e93d049db397eefc3e42cff19a9cd3530b8b74ec237b5bc1c6b66d7be080"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "e64a57b2b827ffef6507f759bae20405a0dc1bc424c0efc8fecd06dd8569e495"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue",
+          "line": 1,
+          "text": "<template>",
+          "sha256": "4500b9c598a0775c6df6c99567220291da41290a2023df5e08098c835bc8d4a3"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 934,
+          "text": "      await createMenu(submitData)",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 940,
+          "text": "    await loadData() // 等待数据加载完成",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+          "line": 223,
+          "text": "    const data = await menuTreeAll()",
+          "sha256": "e64a57b2b827ffef6507f759bae20405a0dc1bc424c0efc8fecd06dd8569e495"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceBusinessPermissions.vue",
+          "line": 58,
+          "text": "    if (kind === 'MENU') await replaceMenuRequirements(id, command)",
+          "sha256": "b93428e76f2562f433111fb4057a06addcf3fcf5a0eb66ff81c5861bf307d7d7"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 170,
+          "text": "\t\t      <MenuForm ref=\"menuForm\" v-if=\"drawerVisible\" :mode=\"drawerMode\" :readonly=\"readonlyMode\" :menu-data=\"currentMenu\" :parent-menu=\"parentMenu\" :read-ready=\"draftReadReady\"",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 919,
+          "text": "    const submitData = { definition: formData.definition }",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        }
+      ],
+      "reason": "Menu creation now mounts MenuForm with definition-only submit; permission selection exists only in the separately opened business-permission editor.",
+      "limitations": [],
+      "authorizationInvariant": "Classification does not mutate owner/API requirements, role grants, policies, fixed conditions or final object PEP. CURRENT is permitted only by the positive intersection of every owner alternative group.",
+      "archiveConfirmed": true,
+      "archiveReason": "Create opens only MenuForm; MenuForm imports menuTreeAll and emits a definition-only submit. Icon/field helpers are local presentation. useMenuAuthorization/resourcePresentation only load navigation projection. MenuRequirementsEditor is mounted only through the separately opened requirements/relations drawers. Permission lookup belongs to the explicit requirements-change owner.",
+      "replacement": {
+        "kind": "UI_ACTION",
+        "ownerId": 9449,
+        "apiEndpointId": 1054,
+        "ownerScope": "TENANT",
+        "tenantId": 1,
+        "method": "GET",
+        "uri": "/sys/permissions/options",
+        "action": "access:permission:read"
+      },
+      "archiveSourceEvidence": [
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+          "line": 117,
+          "text": "import { menuTreeAll, type MenuItem } from '@tiny-platform/access-control-ui/api/menu'",
+          "sha256": "e64a57b2b827ffef6507f759bae20405a0dc1bc424c0efc8fecd06dd8569e495"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 170,
+          "text": "\t\t      <MenuForm ref=\"menuForm\" v-if=\"drawerVisible\" :mode=\"drawerMode\" :readonly=\"readonlyMode\" :menu-data=\"currentMenu\" :parent-menu=\"parentMenu\" :read-ready=\"draftReadReady\"",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 919,
+          "text": "    const submitData = { definition: formData.definition }",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+          "line": 181,
+          "text": "      <PageRelations ref=\"relationsView\" v-if=\"relationsPage\" :page-id=\"relationsPage.id\" :page-path=\"relationsPage.path\" :page-info=\"relationsPage\" />",
+          "sha256": "7e1ce5e530b30e19f3d40bf9f3237bc301c0c97a6da5a9298dc32c2436476f66"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+          "line": 36,
+          "text": "    <a-tab-pane key=\"business\" tab=\"业务权限\"><ResourceBusinessPermissions ref=\"businessEditor\" kind=\"MENU\" :resource-id=\"pageId\" hide-footer /></a-tab-pane>",
+          "sha256": "af5701b3ec42784d92b246ab45bf5afb681763cf90eab6eb660e756e30fb6e6e"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceBusinessPermissions.vue",
+          "line": 12,
+          "text": "      <MenuRequirementsEditor v-if=\"kind === 'MENU'\" ref=\"menuEditor\" :menu-id=\"resourceId\" embedded :readonly=\"!canEdit || saving\" />",
+          "sha256": "b93428e76f2562f433111fb4057a06addcf3fcf5a0eb66ff81c5861bf307d7d7"
+        },
+        {
+          "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuRequirementsEditor.vue",
+          "line": 108,
+          "text": "    const result = await getPermissionOptions(keyword)",
+          "sha256": "4500b9c598a0775c6df6c99567220291da41290a2023df5e08098c835bc8d4a3"
+        }
+      ],
+      "projectionImpact": {
+        "requirementAtomsRemoved": [
+          {
+            "permissionId": 20378,
+            "action": "access:permission:read"
+          }
+        ],
+        "selectedByRoles": [],
+        "currentSelectedRolesHaveRemovedAtoms": {},
+        "equivalent": false,
+        "finalBusinessAuthorizationChanged": false,
+        "meaning": "Removes an obsolete HTTP presentation prerequisite only. Existing grants, owner/API requirements and actual command PEPs are unchanged. Does not claim the display predicate is unchanged."
+      }
+    }
+  ],
+  "archiveAuthorization": "Review evidence only; no database mutation performed by this script. Root task explicitly requested review for receipt-backed archival."
+}

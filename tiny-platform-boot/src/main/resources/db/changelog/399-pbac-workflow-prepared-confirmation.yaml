@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 399-pbac-workflow-prepared-confirmation
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE workflow_business_request DROP CHECK chk_workflow_business_request_status;
+              ALTER TABLE workflow_business_request ADD CONSTRAINT chk_workflow_business_request_status
+                CHECK(status IN ('PREPARED','SUBMITTED','START_FAILED','APPROVED_IN_STEP','REJECTED','APPLYING','APPLIED','COMPLETED','FAILED'));

@@ -1,0 +1,78 @@
+### Result
+{
+  "results": [
+    {
+      "verb": "create",
+      "status": 403,
+      "body": {
+        "detail": "当前操作未获得授权",
+        "instance": "/demo/export-usage/prepare/create",
+        "status": 403,
+        "title": "权限不足",
+        "reason": "NO_COMPLETE_AUTHORIZATION"
+      }
+    },
+    {
+      "verb": "update",
+      "status": 403,
+      "body": {
+        "detail": "当前操作未获得授权",
+        "instance": "/demo/export-usage/prepare/update",
+        "status": 403,
+        "title": "权限不足",
+        "reason": "NO_COMPLETE_AUTHORIZATION"
+      }
+    },
+    {
+      "verb": "generate",
+      "status": 403,
+      "body": {
+        "detail": "拒绝访问: Current native demo authorization source required",
+        "instance": "/demo/export-usage/prepare/generate",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/demo/export-usage/prepare/generate",
+        "traceId": "d0cda8a32e3a07c697e3d4b28c0ae1a7",
+        "requestId": "1b77a318033c44079de4611e4283699d"
+      }
+    },
+    {
+      "verb": "clear",
+      "status": 403,
+      "body": {
+        "detail": "拒绝访问: Current native demo authorization source required",
+        "instance": "/demo/export-usage/prepare/clear",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/demo/export-usage/prepare/clear",
+        "traceId": "ee41205f2dcbca61a4a4155253e7af22",
+        "requestId": "2b1f92ace6f2446aaa918e2f25d8a9b4"
+      }
+    }
+  ],
+  "replayStatus": 200,
+  "replay": {
+    "mutation": {
+      "commandId": "90c78f5f-5f9b-4e24-a35d-6d5dc86c185c",
+      "resultRevision": "2",
+      "affectedIds": [
+        "2"
+      ]
+    }
+  },
+  "beforeRevision": "2",
+  "afterRevision": "2",
+  "afterProductCode": "RV20261031DEMOAUTH"
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const read=await fetch("/demo/export-usage/2"),before=await read.json();const evidence=window.__demoAcceptanceUpdate;if(!evidence||before.revision!=="2")throw Error("Confirmed update required");const definition={...evidence[0].request.input.definition,productCode:"RV20261031OUTSIDE"};const csrf=await (await fetch("/csrf")).json();const headers={"Content-Type":"application/json",[csrf.headerName]:csrf.token};const cases=[{verb:"create",input:{definition}},{verb:"update",input:{id:"2",expectedRevision:"2",definition}},{verb:"generate",input:{}},{verb:"clear",input:{targets:[{id:"2",revision:"2"}]}}];const results=[];for(const c of cases){const r=await fetch("/demo/export-usage/prepare/"+c.verb,{method:"POST",headers,body:JSON.stringify({commandId:crypto.randomUUID(),input:c.input,expectedActorId:"1481",expectedScopeType:"PLATFORM",expectedScopeId:null})});results.push({verb:c.verb,status:r.status,body:await r.json()});}const replay=await fetch("/demo/export-usage/commit/update",{method:"POST",headers,body:JSON.stringify(evidence[1].request)});const after=await (await fetch("/demo/export-usage/2")).json();return {results,replayStatus:replay.status,replay:await replay.json(),beforeRevision:before.revision,afterRevision:after.revision,afterProductCode:after.definition.productCode};}');
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 4 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-53-40-168Z.log#L720-L749

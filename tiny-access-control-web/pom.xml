@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-access-control-web</artifactId>
+  <name>tiny-access-control-web</name>
+  <description>HTTP adapters for Access Control.</description>
+  <dependencies>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-core</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-spring</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-web-api</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-spring</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-runtime-version</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-tenant-management</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-idempotent-core</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-web-api</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-test</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins><plugin>
+    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId>
+    <executions><execution><id>remove-retired-http-authorization-classes</id><phase>generate-sources</phase><goals><goal>clean</goal></goals>
+      <configuration><excludeDefaultDirectories>true</excludeDefaultDirectories><filesets>
+        <fileset><directory>${project.build.outputDirectory}/com/tiny/platform/accesscontrol/adapter/web/pbac</directory><includes>
+          <include>PbacAuthorizationManager*.class</include><include>PbacHttpBindingCatalog*.class</include><include>HttpResourceAttributes*.class</include><include>HttpResourceAdmission*.class</include>
+        </includes></fileset>
+        <fileset><directory>${project.build.testOutputDirectory}/com/tiny/platform/accesscontrol/adapter/web/pbac</directory><includes>
+          <include>PbacAuthorizationManagerTest*.class</include><include>PbacHttpBindingCatalogTest*.class</include><include>PersistentHttpBindingCatalogTest*.class</include><include>*ResourceAttributesTest*.class</include><include>HttpResourceAdmissionTest*.class</include>
+        </includes></fileset>
+      </filesets></configuration>
+    </execution></executions>
+  </plugin></plugins></build>
+</project>

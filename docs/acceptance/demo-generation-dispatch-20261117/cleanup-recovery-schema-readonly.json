@@ -1,0 +1,164 @@
+{
+  "tables": [
+    [
+      "authorization_audit_log",
+      "InnoDB"
+    ],
+    [
+      "demo_export_usage",
+      "InnoDB"
+    ],
+    [
+      "native_demo_usage_generation",
+      "InnoDB"
+    ],
+    [
+      "pbac_delegation",
+      "InnoDB"
+    ],
+    [
+      "pbac_policy_head",
+      "InnoDB"
+    ],
+    [
+      "pbac_workload_source",
+      "InnoDB"
+    ],
+    [
+      "pbac_workload_source_approval_receipt",
+      "InnoDB"
+    ],
+    [
+      "pbac_workload_source_grant",
+      "InnoDB"
+    ],
+    [
+      "pbac_workload_source_head",
+      "InnoDB"
+    ],
+    [
+      "operation_configuration_head",
+      "InnoDB"
+    ],
+    [
+      "operation_definition",
+      "InnoDB"
+    ],
+    [
+      "operation_execution_binding",
+      "InnoDB"
+    ],
+    [
+      "pbac_export_dataset_watermark",
+      "InnoDB"
+    ],
+    [
+      "pbac_export_row_revision",
+      "InnoDB"
+    ]
+  ],
+  "triggers": [
+    {
+      "body": "BEGIN\n  DECLARE own_scope BIGINT;\n  DECLARE first_id BIGINT;\n  DECLARE last_id BIGINT;\n  DECLARE own_epoch BIGINT;\n  DECLARE own_state VARCHAR(16);\n  IF NEW.generation_id IS NOT NULL THEN\n    SELECT scope_id,first_row_id,last_row_id,lease_token,status INTO own_scope,first_id,last_id,own_epoch,own_state\n      FROM native_demo_usage_generation WHERE id=NEW.generation_id FOR SHARE;\n    IF own_state IS NULL OR own_state<>'RUNNING' OR own_epoch<=0 OR NEW.generation_lease_token<>own_epoch\n      OR NOT (NEW.tenant_id<=>own_scope) OR NEW.id<first_id OR NEW.id>last_id OR NEW.pbac_revision<>1 THEN\n      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Exact private generation plan and current physical epoch required';\n    END IF;\n  END IF;\nEND",
+      "name": "tr_native_demo_stage_insert",
+      "table": "demo_export_usage"
+    },
+    {
+      "body": "BEGIN\n  INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage','PLATFORM',NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;\n  IF NEW.tenant_id IS NOT NULL THEN\n    INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage',CONCAT('TENANT:',NEW.tenant_id),NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;\n  END IF;\n  INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='demo_export_usage' AND row_id=NEW.id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;\nEND",
+      "name": "trg_native_export_usage_insert",
+      "table": "demo_export_usage"
+    },
+    {
+      "body": "BEGIN\n  DECLARE own_state VARCHAR(16);\n  IF NOT (NEW.id<=>OLD.id) OR NOT (NEW.tenant_id<=>OLD.tenant_id)\n    OR NOT(NEW.pbac_generation_hash<=>OLD.pbac_generation_hash) OR NOT (NEW.generation_id<=>OLD.generation_id) OR NOT (NEW.generation_lease_token<=>OLD.generation_lease_token)\n    OR NEW.pbac_revision<>OLD.pbac_revision+1 THEN\n      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native demo identity scope and physical epoch are immutable; revision CAS required';\n  END IF;\n  IF OLD.generation_id IS NOT NULL THEN\n    SELECT status INTO own_state FROM native_demo_usage_generation WHERE id=OLD.generation_id FOR SHARE;\n    IF own_state IS NULL OR own_state<>'PUBLISHED' THEN\n      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Unpublished generated definitions cannot mutate';\n    END IF;\n  END IF;\nEND",
+      "name": "tr_native_demo_stage_update",
+      "table": "demo_export_usage"
+    },
+    {
+      "body": "BEGIN\n  IF OLD.id<>NEW.id THEN\n    UPDATE pbac_export_row_revision SET revision=revision+1,present=FALSE WHERE dataset='demo_export_usage' AND scope_key='PLATFORM' AND row_id=OLD.id;\n  END IF;\n  INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage','PLATFORM',NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;\n  IF OLD.tenant_id IS NOT NULL THEN\n    INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage',CONCAT('TENANT:',OLD.tenant_id),OLD.id,1,FALSE) ON DUPLICATE KEY UPDATE revision=revision+1,present=FALSE;\n  END IF;\n  IF NEW.tenant_id IS NOT NULL THEN\n    INSERT INTO pbac_export_row_revision(dataset,scope_key,row_id,revision,present) VALUES('demo_export_usage',CONCAT('TENANT:',NEW.tenant_id),NEW.id,1,TRUE) ON DUPLICATE KEY UPDATE revision=revision+1,present=TRUE;\n  END IF;\n  INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='demo_export_usage' AND row_id IN (OLD.id,NEW.id) GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;\nEND",
+      "name": "trg_native_export_usage_update",
+      "table": "demo_export_usage"
+    },
+    {
+      "body": "BEGIN\n  DECLARE own_state VARCHAR(16);\n  DECLARE own_epoch BIGINT;\n  IF OLD.generation_id IS NOT NULL THEN\n    SELECT status,lease_token INTO own_state,own_epoch FROM native_demo_usage_generation WHERE id=OLD.generation_id FOR SHARE;\n    IF own_state IS NULL OR NOT (own_state IN('PUBLISHED','FAILED','EXPIRED') OR (own_state='RUNNING' AND own_epoch>OLD.generation_lease_token)) THEN\n      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Independent terminal cleanup or obsolete physical epoch required';\n    END IF;\n  END IF;\nEND",
+      "name": "tr_native_demo_stage_delete",
+      "table": "demo_export_usage"
+    },
+    {
+      "body": "BEGIN\n  UPDATE pbac_export_row_revision SET revision=revision+1,present=FALSE WHERE dataset='demo_export_usage' AND row_id=OLD.id;\n  INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) SELECT dataset,scope_key,1 FROM pbac_export_row_revision WHERE dataset='demo_export_usage' AND row_id=OLD.id GROUP BY dataset,scope_key ORDER BY dataset,scope_key ON DUPLICATE KEY UPDATE revision=revision+1;\nEND",
+      "name": "trg_native_export_usage_delete",
+      "table": "demo_export_usage"
+    },
+    {
+      "body": "BEGIN\n  IF NOT (OLD.id<=>NEW.id) OR NOT (OLD.command_id<=>NEW.command_id) OR NOT (OLD.subject_id<=>NEW.subject_id)\n    OR NOT (OLD.scope_type<=>NEW.scope_type) OR NOT (OLD.scope_id<=>NEW.scope_id) OR NOT (OLD.scope_key<=>NEW.scope_key)\n    OR NOT (OLD.input_hash<=>NEW.input_hash) OR NOT (OLD.input_document<=>NEW.input_document) OR NOT (OLD.definition_hash<=>NEW.definition_hash)\n    OR NOT (OLD.expected_rows<=>NEW.expected_rows) OR NOT (OLD.first_row_id<=>NEW.first_row_id) OR NOT (OLD.last_row_id<=>NEW.last_row_id)\n    OR (OLD.delegation_id IS NOT NULL AND NOT(OLD.delegation_id<=>NEW.delegation_id))\n    OR (OLD.authority_until IS NOT NULL AND NOT(OLD.authority_until<=>NEW.authority_until)) THEN\n      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Native generation original plan and proof are immutable';\n  END IF;\n  IF OLD.status IN('PUBLISHED','FAILED','EXPIRED') AND OLD.status<>NEW.status THEN\n      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Terminal generation cannot revive';\n  END IF;\n  IF NEW.status='PUBLISHED' AND (OLD.status<>'RUNNING' OR NEW.staged_rows<>NEW.expected_rows OR OLD.lease_token<=0 OR OLD.lease_token<>NEW.lease_token) THEN\n      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Complete same-lease generation required for publication';\n  END IF;\nEND",
+      "name": "tr_native_demo_generation_guard",
+      "table": "native_demo_usage_generation"
+    },
+    {
+      "body": "BEGIN\n  IF NOT(OLD.reservation_expires_at<=>NEW.reservation_expires_at)\n    OR NOT(OLD.reservation_source_hash<=>NEW.reservation_source_hash)\n    OR NOT(OLD.reservation_release_epoch<=>NEW.reservation_release_epoch) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Generation reservation cannot be extended or rebound';\n  END IF;\n  IF OLD.status='CANCELLED' AND NEW.status<>'CANCELLED' THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Cancelled reservation cannot revive';\n  END IF;\n  IF NEW.status='CANCELLED' AND OLD.status<>'CANCELLED' AND\n    (OLD.status<>'PREPARING' OR NEW.staged_rows<>0 OR NEW.delegation_id IS NOT NULL OR NEW.lease_token<>0 OR NEW.lease_owner IS NOT NULL) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Only a non-executable reservation can be cancelled';\n  END IF;\nEND",
+      "name": "tr_native_demo_reservation_guard",
+      "table": "native_demo_usage_generation"
+    },
+    {
+      "body": "BEGIN\n  IF NEW.status='PUBLISHED' AND OLD.status<>'PUBLISHED' THEN\n    INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) VALUES('demo_export_usage',NEW.scope_key,1)\n      ON DUPLICATE KEY UPDATE revision=revision+1;\n    IF NEW.scope_key<>'PLATFORM' THEN\n      INSERT INTO pbac_export_dataset_watermark(dataset,scope_key,revision) VALUES('demo_export_usage','PLATFORM',1)\n        ON DUPLICATE KEY UPDATE revision=revision+1;\n    END IF;\n  END IF;\nEND",
+      "name": "tr_native_demo_generation_visibility",
+      "table": "native_demo_usage_generation"
+    },
+    {
+      "body": "BEGIN\n  IF NOT (OLD.status='ACTIVE' AND NEW.status='REVOKED' AND NEW.revision=OLD.revision+1 AND NEW.revoked_at IS NOT NULL\n    AND NEW.source_id=OLD.source_id AND NEW.principal_id=OLD.principal_id AND NEW.generation=OLD.generation\n    AND NEW.credential_digest=OLD.credential_digest AND NEW.starts_at=OLD.starts_at AND NEW.ends_at=OLD.ends_at\n    AND NEW.approval_receipt_id=OLD.approval_receipt_id AND NEW.definition_sha256=OLD.definition_sha256 AND NEW.created_at=OLD.created_at) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload source permits permanent revocation only';\n  END IF;\nEND",
+      "name": "trg_workload_source_update",
+      "table": "pbac_workload_source"
+    },
+    {
+      "body": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload source history is immutable'",
+      "name": "trg_workload_source_delete",
+      "table": "pbac_workload_source"
+    },
+    {
+      "body": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload approval receipt is immutable'",
+      "name": "pbac_workload_approval_no_update",
+      "table": "pbac_workload_source_approval_receipt"
+    },
+    {
+      "body": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload approval receipt is immutable'",
+      "name": "pbac_workload_approval_no_delete",
+      "table": "pbac_workload_source_approval_receipt"
+    },
+    {
+      "body": "BEGIN\n  IF EXISTS (SELECT 1 FROM pbac_workload_source_head h JOIN pbac_workload_source s ON s.principal_id=h.principal_id WHERE s.source_id=NEW.source_id AND h.current_generation>=s.generation)\n    OR EXISTS (SELECT 1 FROM pbac_workload_source WHERE source_id=NEW.source_id AND status<>'ACTIVE') THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Published workload grant set is immutable';\n  END IF;\nEND",
+      "name": "trg_workload_source_grant_insert",
+      "table": "pbac_workload_source_grant"
+    },
+    {
+      "body": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload source grants are immutable'",
+      "name": "trg_workload_source_grant_update",
+      "table": "pbac_workload_source_grant"
+    },
+    {
+      "body": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload source grants are immutable'",
+      "name": "trg_workload_source_grant_delete",
+      "table": "pbac_workload_source_grant"
+    },
+    {
+      "body": "BEGIN\n  IF NEW.current_generation<>1 OR NEW.revision<>1\n    OR NOT EXISTS (SELECT 1 FROM pbac_workload_source WHERE source_id=NEW.current_source_id AND status='ACTIVE')\n    OR NOT EXISTS (SELECT 1 FROM pbac_workload_source_grant WHERE source_id=NEW.current_source_id) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='First workload head requires approved nonempty generation one';\n  END IF;\nEND",
+      "name": "trg_workload_source_head_insert",
+      "table": "pbac_workload_source_head"
+    },
+    {
+      "body": "BEGIN\n  IF NEW.principal_id<>OLD.principal_id OR NEW.current_source_id=OLD.current_source_id\n    OR NEW.current_generation<>OLD.current_generation+1 OR NEW.revision<>OLD.revision+1\n    OR NOT EXISTS (SELECT 1 FROM pbac_workload_source WHERE source_id=NEW.current_source_id AND status='ACTIVE')\n    OR NOT EXISTS (SELECT 1 FROM pbac_workload_source_grant WHERE source_id=NEW.current_source_id)\n    OR EXISTS (SELECT 1 FROM pbac_workload_source WHERE source_id=OLD.current_source_id AND status='ACTIVE' AND ends_at>CURRENT_TIMESTAMP(6)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload head requires a new generation after old source closure';\n  END IF;\nEND",
+      "name": "trg_workload_source_head_update",
+      "table": "pbac_workload_source_head"
+    },
+    {
+      "body": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workload head cannot be reset'",
+      "name": "trg_workload_source_head_delete",
+      "table": "pbac_workload_source_head"
+    }
+  ],
+  "missing": [
+    "native_demo_cleanup_recovery_receipt"
+  ],
+  "triggerWriteTargets": [
+    "pbac_export_dataset_watermark",
+    "pbac_export_row_revision"
+  ]
+}

@@ -1,0 +1,10 @@
+EXPLAIN
+-> Limit: 10001 row(s)  (cost=0.35 rows=1)\n    -> Filter: (role_hierarchy.tenant_id is null)  (cost=0.35 rows=1)\n        -> Covering index lookup on role_hierarchy using idx_role_hierarchy_tenant_child (tenant_id = NULL, child_role_id = 1040)  (cost=0.35 rows=1)\n
+EXPLAIN
+-> Limit: 10001 row(s)  (cost=4.51 rows=40)\n    -> Covering index lookup on role_permission using uk_role_permission_tenant (normalized_tenant_id = 0, role_id = 1040)  (cost=4.51 rows=40)\n
+database_name	server_uuid	assignments	bindings	activations	accounts
+tiny_web	dc67ad14-9914-11f0-8286-9863279b9310	43	934	869	17
+id	author	exectype	dateexecuted
+481-role-hierarchy-child-lock-index	tiny-platform	EXECUTED	2026-10-31 00:32:18
+
+

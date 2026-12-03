@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 379-pbac-task-schedule-activation
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'scheduling:task:activate','激活任务自动调度','scheduling','task:activate','BUTTON','PBAC independent automatic scheduling activation; Worker delegation remains required',1,0,t.id,NOW(),NOW() FROM tenant t
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='scheduling:task:activate');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:scheduling:task:activate','激活平台任务自动调度','scheduling','task:activate','BUTTON','PBAC independent automatic scheduling activation; Worker delegation remains required',1,0,NULL,NOW(),NOW()
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:scheduling:task:activate');

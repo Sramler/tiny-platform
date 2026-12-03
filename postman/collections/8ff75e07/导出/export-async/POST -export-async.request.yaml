@@ -1,0 +1,36 @@
+$kind: http-request
+id: 94598075-ba84-5a64-8dce-7b578cfba683
+name: POST /export/async
+description: |-
+  使用获准的同源会话 Cookie及同一会话的 CSRF。
+
+  仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。
+
+  示例标识为虚构，执行前替换。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:35`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/export/async"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{exportCommandId}}",
+      "previewId": "{{exportPreviewId}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('导出接口返回预期结构', () => { pm.response.to.have.status(202); const body = pm.response.json(); pm.expect(body.taskId).to.be.a('string').and.not.empty; pm.expect(pm.response.headers.get('Location')).to.include(body.taskId); });
+    language: text/javascript
+examples: ./.resources/POST -export-async.resources/examples
+order: 1000

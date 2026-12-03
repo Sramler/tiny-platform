@@ -12,6 +12,10 @@
 	<name>tiny-web</name>
 	<description>Case for Spring Boot single web project</description>
 	<dependencies>
+		<dependency>
+			<groupId>com.tiny</groupId>
+			<artifactId>tiny-web-spring-boot-starter</artifactId>
+		</dependency>
 		<!-- 用于业务系统 ORM -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -28,11 +32,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security-oauth2-authorization-server</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework.security</groupId>
-			<artifactId>spring-security-cas</artifactId>
 		</dependency>
 
 		<dependency>
@@ -69,14 +68,9 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- problem-spring-web 异常处理（版本由父 POM 统一管理） -->
-		<dependency>
-			<groupId>org.zalando</groupId>
-			<artifactId>problem-spring-web-starter</artifactId>
-		</dependency>
 		<!-- Jackson -->
 		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
+			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
 		</dependency>
 

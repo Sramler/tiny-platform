@@ -1,0 +1,4996 @@
+{
+  "evidence": "CURRENT_DB_BINDINGS_COMPARED_WITH_ACTUAL_RESTARTED_APPLICATION_REGISTRY",
+  "runtimePid": 89404,
+  "routeCount": 408,
+  "operationCount": 411,
+  "applicableReferenceCount": 554,
+  "missingReferences": [],
+  "references": [
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions",
+      "scope": "TENANT",
+      "point": "ui-action.list",
+      "registered": true,
+      "action": "access:ui-action:list"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions",
+      "scope": "PLATFORM",
+      "point": "ui-action.list",
+      "registered": true,
+      "action": "access:ui-action:list"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/ui-actions",
+      "scope": "TENANT",
+      "point": "ui-action.create",
+      "registered": true,
+      "action": "access:ui-action:create"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/ui-actions",
+      "scope": "PLATFORM",
+      "point": "ui-action.create",
+      "registered": true,
+      "action": "access:ui-action:create"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/ui-actions/batch/delete",
+      "scope": "TENANT",
+      "point": "ui-action.batch-delete",
+      "registered": true,
+      "action": "access:ui-action:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/ui-actions/batch/delete",
+      "scope": "PLATFORM",
+      "point": "ui-action.batch-delete",
+      "registered": true,
+      "action": "access:ui-action:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions/{id}",
+      "scope": "TENANT",
+      "point": "ui-action.view",
+      "registered": true,
+      "action": "access:ui-action:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions/{id}",
+      "scope": "PLATFORM",
+      "point": "ui-action.view",
+      "registered": true,
+      "action": "access:ui-action:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/ui-actions/{id}",
+      "scope": "TENANT",
+      "point": "ui-action.edit",
+      "registered": true,
+      "action": "access:ui-action:edit"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/ui-actions/{id}",
+      "scope": "PLATFORM",
+      "point": "ui-action.edit",
+      "registered": true,
+      "action": "access:ui-action:edit"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "DELETE",
+      "route": "/sys/ui-actions/{id}",
+      "scope": "TENANT",
+      "point": "ui-action.delete",
+      "registered": true,
+      "action": "access:ui-action:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "DELETE",
+      "route": "/sys/ui-actions/{id}",
+      "scope": "PLATFORM",
+      "point": "ui-action.delete",
+      "registered": true,
+      "action": "access:ui-action:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions/{id}/requirements",
+      "scope": "TENANT",
+      "point": "ui-action.requirements.view",
+      "registered": true,
+      "action": "access:ui-action:requirements:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions/{id}/requirements",
+      "scope": "PLATFORM",
+      "point": "ui-action.requirements.view",
+      "registered": true,
+      "action": "access:ui-action:requirements:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/ui-actions/{id}/requirements",
+      "scope": "TENANT",
+      "point": "ui-action.requirements.change",
+      "registered": true,
+      "action": "access:ui-action:requirements:change"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/ui-actions/{id}/requirements",
+      "scope": "PLATFORM",
+      "point": "ui-action.requirements.change",
+      "registered": true,
+      "action": "access:ui-action:requirements:change"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions/{id}/api-dependencies",
+      "scope": "TENANT",
+      "point": "ui-action.list",
+      "registered": true,
+      "action": "access:ui-action:list"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/ui-actions/{id}/api-dependencies",
+      "scope": "PLATFORM",
+      "point": "ui-action.list",
+      "registered": true,
+      "action": "access:ui-action:list"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/ui-actions/{id}/api-dependencies",
+      "scope": "TENANT",
+      "point": "ui-action.edit",
+      "registered": true,
+      "action": "access:ui-action:edit"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/ui-actions/{id}/api-dependencies",
+      "scope": "PLATFORM",
+      "point": "ui-action.edit",
+      "registered": true,
+      "action": "access:ui-action:edit"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints",
+      "scope": "TENANT",
+      "point": "api-endpoint.list",
+      "registered": true,
+      "action": "access:api-endpoint:list"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.list",
+      "registered": true,
+      "action": "access:api-endpoint:list"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/api-endpoints",
+      "scope": "TENANT",
+      "point": "api-endpoint.create",
+      "registered": true,
+      "action": "access:api-endpoint:create"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/api-endpoints",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.create",
+      "registered": true,
+      "action": "access:api-endpoint:create"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/api-endpoints/batch/delete",
+      "scope": "TENANT",
+      "point": "api-endpoint.batch-delete",
+      "registered": true,
+      "action": "access:api-endpoint:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "POST",
+      "route": "/sys/api-endpoints/batch/delete",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.batch-delete",
+      "registered": true,
+      "action": "access:api-endpoint:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}",
+      "scope": "TENANT",
+      "point": "api-endpoint.view",
+      "registered": true,
+      "action": "access:api-endpoint:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.view",
+      "registered": true,
+      "action": "access:api-endpoint:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/api-endpoints/{id}",
+      "scope": "TENANT",
+      "point": "api-endpoint.edit",
+      "registered": true,
+      "action": "access:api-endpoint:edit"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/api-endpoints/{id}",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.edit",
+      "registered": true,
+      "action": "access:api-endpoint:edit"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "DELETE",
+      "route": "/sys/api-endpoints/{id}",
+      "scope": "TENANT",
+      "point": "api-endpoint.delete",
+      "registered": true,
+      "action": "access:api-endpoint:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "DELETE",
+      "route": "/sys/api-endpoints/{id}",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.delete",
+      "registered": true,
+      "action": "access:api-endpoint:delete"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}/requirements",
+      "scope": "TENANT",
+      "point": "api-endpoint.requirements.view",
+      "registered": true,
+      "action": "access:api-endpoint:requirements:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}/requirements",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.requirements.view",
+      "registered": true,
+      "action": "access:api-endpoint:requirements:view"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/api-endpoints/{id}/requirements",
+      "scope": "TENANT",
+      "point": "api-endpoint.requirements.change",
+      "registered": true,
+      "action": "access:api-endpoint:requirements:change"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "PUT",
+      "route": "/sys/api-endpoints/{id}/requirements",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.requirements.change",
+      "registered": true,
+      "action": "access:api-endpoint:requirements:change"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}/dependents",
+      "scope": "TENANT",
+      "point": "api-endpoint.list",
+      "registered": true,
+      "action": "access:api-endpoint:list"
+    },
+    {
+      "bindingId": "Carrier",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}/dependents",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.list",
+      "registered": true,
+      "action": "access:api-endpoint:list"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus",
+      "scope": "TENANT",
+      "point": "menu.carrier.list",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.list",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "POST",
+      "route": "/sys/menus",
+      "scope": "TENANT",
+      "point": "menu.carrier.create",
+      "registered": true,
+      "action": "access:menu:create"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "POST",
+      "route": "/sys/menus",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.create",
+      "registered": true,
+      "action": "access:menu:create"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/tree",
+      "scope": "TENANT",
+      "point": "menu.navigation.tree",
+      "registered": true,
+      "action": "navigation:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/tree",
+      "scope": "PLATFORM",
+      "point": "menu.navigation.tree",
+      "registered": true,
+      "action": "navigation:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/tree/all",
+      "scope": "TENANT",
+      "point": "menu.carrier.tree-all",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/tree/all",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.tree-all",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/check-name",
+      "scope": "TENANT",
+      "point": "menu.carrier.check-name",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/check-name",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.check-name",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/check-url",
+      "scope": "TENANT",
+      "point": "menu.carrier.check-url",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/check-url",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.check-url",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "POST",
+      "route": "/sys/menus/batch/delete",
+      "scope": "TENANT",
+      "point": "menu.carrier.batch-delete",
+      "registered": true,
+      "action": "access:menu:delete"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "POST",
+      "route": "/sys/menus/batch/delete",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.batch-delete",
+      "registered": true,
+      "action": "access:menu:delete"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/parent/{id}",
+      "scope": "TENANT",
+      "point": "menu.carrier.parent",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/parent/{id}",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.parent",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}",
+      "scope": "TENANT",
+      "point": "menu.carrier.update",
+      "registered": true,
+      "action": "access:menu:update"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.update",
+      "registered": true,
+      "action": "access:menu:update"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "DELETE",
+      "route": "/sys/menus/{id}",
+      "scope": "TENANT",
+      "point": "menu.carrier.delete",
+      "registered": true,
+      "action": "access:menu:delete"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "DELETE",
+      "route": "/sys/menus/{id}",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.delete",
+      "registered": true,
+      "action": "access:menu:delete"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}/sort",
+      "scope": "TENANT",
+      "point": "menu.carrier.sort",
+      "registered": true,
+      "action": "access:menu:update"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}/sort",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.sort",
+      "registered": true,
+      "action": "access:menu:update"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/{id}/api-dependencies",
+      "scope": "TENANT",
+      "point": "menu.carrier.list",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/{id}/api-dependencies",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.list",
+      "registered": true,
+      "action": "access:menu:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}/api-dependencies",
+      "scope": "TENANT",
+      "point": "menu.carrier.update",
+      "registered": true,
+      "action": "access:menu:update"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}/api-dependencies",
+      "scope": "PLATFORM",
+      "point": "menu.carrier.update",
+      "registered": true,
+      "action": "access:menu:update"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/{id}/requirements",
+      "scope": "TENANT",
+      "point": "menu.requirement.read",
+      "registered": true,
+      "action": "access:menu:requirements:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "GET",
+      "route": "/sys/menus/{id}/requirements",
+      "scope": "PLATFORM",
+      "point": "menu.requirement.read",
+      "registered": true,
+      "action": "access:menu:requirements:read"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}/requirements",
+      "scope": "TENANT",
+      "point": "menu.requirement.change",
+      "registered": true,
+      "action": "access:menu:requirements:change"
+    },
+    {
+      "bindingId": "Menu",
+      "method": "PUT",
+      "route": "/sys/menus/{id}/requirements",
+      "scope": "PLATFORM",
+      "point": "menu.requirement.change",
+      "registered": true,
+      "action": "access:menu:requirements:change"
+    },
+    {
+      "bindingId": "TenantBaselineSelection",
+      "method": "GET",
+      "route": "/platform/tenant-baselines",
+      "scope": "PLATFORM",
+      "point": "tenant.baseline.list",
+      "registered": true,
+      "action": "platform:tenant:baseline-list"
+    },
+    {
+      "bindingId": "TenantBaselineSelection",
+      "method": "GET",
+      "route": "/platform/tenant-baselines/{id}",
+      "scope": "PLATFORM",
+      "point": "tenant.baseline.read",
+      "registered": true,
+      "action": "platform:tenant:baseline-read"
+    },
+    {
+      "bindingId": "TokenInspection",
+      "method": "POST",
+      "route": "/sys/platform/token-debug/decode",
+      "scope": "PLATFORM",
+      "point": "platform-token.inspect",
+      "registered": true,
+      "action": "platform:token:inspect"
+    },
+    {
+      "bindingId": "UiActionNavigation",
+      "method": "GET",
+      "route": "/sys/navigation/ui-actions",
+      "scope": "TENANT",
+      "point": "ui-action.navigation.read",
+      "registered": true,
+      "action": "navigation:ui-action:read"
+    },
+    {
+      "bindingId": "UiActionNavigation",
+      "method": "GET",
+      "route": "/sys/navigation/ui-actions",
+      "scope": "PLATFORM",
+      "point": "ui-action.navigation.read",
+      "registered": true,
+      "action": "navigation:ui-action:read"
+    },
+    {
+      "bindingId": "TenantNativeEntry",
+      "method": "GET",
+      "route": "/sys/tenants/{id}/platform-template/diff",
+      "scope": "PLATFORM",
+      "point": "tenant.baseline.diff",
+      "registered": true,
+      "action": "platform:tenant:baseline-diff"
+    },
+    {
+      "bindingId": "TenantNativeEntry",
+      "method": "POST",
+      "route": "/sys/tenants",
+      "scope": "PLATFORM",
+      "point": "workflow-business.platform_tenant_onboarding.start",
+      "registered": true,
+      "action": "workflow:platform:tenant-onboarding:start"
+    },
+    {
+      "bindingId": "TenantNativeEntry",
+      "method": "POST",
+      "route": "/sys/tenants/precheck",
+      "scope": "PLATFORM",
+      "point": "workflow-business.platform_tenant_onboarding.start",
+      "registered": true,
+      "action": "workflow:platform:tenant-onboarding:start"
+    },
+    {
+      "bindingId": "IdempotentMetrics",
+      "method": "GET",
+      "route": "/metrics/idempotent",
+      "scope": "PLATFORM",
+      "point": "idempotent-metrics.summary",
+      "registered": true,
+      "action": "platform:idempotent:metrics:read"
+    },
+    {
+      "bindingId": "IdempotentMetrics",
+      "method": "GET",
+      "route": "/metrics/idempotent/top-keys",
+      "scope": "PLATFORM",
+      "point": "idempotent-metrics.top-scopes",
+      "registered": true,
+      "action": "platform:idempotent:metrics:read"
+    },
+    {
+      "bindingId": "IdempotentMetrics",
+      "method": "GET",
+      "route": "/metrics/idempotent/mq",
+      "scope": "PLATFORM",
+      "point": "idempotent-metrics.mq",
+      "registered": true,
+      "action": "platform:idempotent:metrics:read"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "GET",
+      "route": "/console/rules",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.rule.read",
+      "registered": true,
+      "action": "platform:idempotent:rule:read"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "POST",
+      "route": "/console/rules",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.rule.create",
+      "registered": true,
+      "action": "platform:idempotent:rule:create"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "POST",
+      "route": "/console/rules/enable",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.rule.status",
+      "registered": true,
+      "action": "platform:idempotent:rule:status"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "POST",
+      "route": "/console/rules/disable",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.rule.status",
+      "registered": true,
+      "action": "platform:idempotent:rule:status"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "GET",
+      "route": "/console/records",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.record.read",
+      "registered": true,
+      "action": "platform:idempotent:record:read"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "POST",
+      "route": "/console/records/retry",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.record.retry",
+      "registered": true,
+      "action": "platform:idempotent:record:retry"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "GET",
+      "route": "/console/blacklist",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.blacklist.read",
+      "registered": true,
+      "action": "platform:idempotent:blacklist:read"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "POST",
+      "route": "/console/blacklist",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.blacklist.create",
+      "registered": true,
+      "action": "platform:idempotent:blacklist:create"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "PUT",
+      "route": "/console/rules/{id}",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.rule.update",
+      "registered": true,
+      "action": "platform:idempotent:rule:update"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "DELETE",
+      "route": "/console/rules/{id}",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.rule.delete",
+      "registered": true,
+      "action": "platform:idempotent:rule:delete"
+    },
+    {
+      "bindingId": "IdempotentConsole",
+      "method": "DELETE",
+      "route": "/console/blacklist/{id}",
+      "scope": "PLATFORM",
+      "point": "idempotent-console.blacklist.delete",
+      "registered": true,
+      "action": "platform:idempotent:blacklist:delete"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/platform/user-provisions",
+      "scope": "PLATFORM",
+      "point": "identity.platform.provision",
+      "registered": true,
+      "action": "platform:user:create"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/sys/user-provisions",
+      "scope": "TENANT",
+      "point": "identity.tenant.provision",
+      "registered": true,
+      "action": "system:user:provision"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/sys/users/{id}/profile",
+      "scope": "TENANT",
+      "point": "identity.tenant.profile.read",
+      "registered": true,
+      "action": "system:user:profile:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "PUT",
+      "route": "/sys/users/{id}/profile",
+      "scope": "TENANT",
+      "point": "identity.tenant.profile.update",
+      "registered": true,
+      "action": "system:user:profile:update"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/platform/identities/{id}/password-reset",
+      "scope": "PLATFORM",
+      "point": "identity.global.password.read",
+      "registered": true,
+      "action": "platform:identity:password:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/platform/identities/{id}/password-reset",
+      "scope": "PLATFORM",
+      "point": "identity.global.password.reset",
+      "registered": true,
+      "action": "platform:identity:password:reset"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/platform/identities",
+      "scope": "PLATFORM",
+      "point": "identity.global.create",
+      "registered": true,
+      "action": "platform:identity:create"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/platform/identities/{id}",
+      "scope": "PLATFORM",
+      "point": "identity.global.read",
+      "registered": true,
+      "action": "platform:identity:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/platform/identities/{id}/deletion",
+      "scope": "PLATFORM",
+      "point": "identity.global.delete",
+      "registered": true,
+      "action": "platform:identity:delete"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "PUT",
+      "route": "/platform/identities/{id}",
+      "scope": "PLATFORM",
+      "point": "identity.global.update",
+      "registered": true,
+      "action": "platform:identity:update"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/self/identity/profile",
+      "scope": "TENANT",
+      "point": "identity.self.profile.read",
+      "registered": true,
+      "action": "system:self:profile:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/self/identity/profile",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.profile.read",
+      "registered": true,
+      "action": "platform:self:profile:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "PUT",
+      "route": "/self/identity/profile",
+      "scope": "TENANT",
+      "point": "identity.self.profile.update",
+      "registered": true,
+      "action": "system:self:profile:update"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "PUT",
+      "route": "/self/identity/profile",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.profile.update",
+      "registered": true,
+      "action": "platform:self:profile:update"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/self/identity/credential",
+      "scope": "TENANT",
+      "point": "identity.self.password.read",
+      "registered": true,
+      "action": "system:self:credential:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/self/identity/credential",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.password.read",
+      "registered": true,
+      "action": "platform:self:credential:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/password",
+      "scope": "TENANT",
+      "point": "identity.self.password.change",
+      "registered": true,
+      "action": "system:self:credential:change"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/password",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.password.change",
+      "registered": true,
+      "action": "platform:self:credential:change"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/self/identity/totp",
+      "scope": "TENANT",
+      "point": "identity.self.totp.read",
+      "registered": true,
+      "action": "system:self:totp:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "GET",
+      "route": "/self/identity/totp",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.totp.read",
+      "registered": true,
+      "action": "platform:self:totp:read"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/totp/enrollments",
+      "scope": "TENANT",
+      "point": "identity.self.totp.setup",
+      "registered": true,
+      "action": "system:self:totp:setup"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/totp/enrollments",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.totp.setup",
+      "registered": true,
+      "action": "platform:self:totp:setup"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/totp/enrollments/{enrollment}/activate",
+      "scope": "TENANT",
+      "point": "identity.self.totp.activate",
+      "registered": true,
+      "action": "system:self:totp:activate"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/totp/enrollments/{enrollment}/activate",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.totp.activate",
+      "registered": true,
+      "action": "platform:self:totp:activate"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/totp/revoke",
+      "scope": "TENANT",
+      "point": "identity.self.totp.revoke",
+      "registered": true,
+      "action": "system:self:totp:revoke"
+    },
+    {
+      "bindingId": "NativeIdentity",
+      "method": "POST",
+      "route": "/self/identity/totp/revoke",
+      "scope": "PLATFORM",
+      "point": "identity.platform.self.totp.revoke",
+      "registered": true,
+      "action": "platform:self:totp:revoke"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "GET",
+      "route": "/sys/users/current/avatar",
+      "scope": "TENANT",
+      "point": "avatar.read",
+      "registered": true,
+      "action": "system:user:avatar:read"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "GET",
+      "route": "/sys/users/current/avatar",
+      "scope": "PLATFORM",
+      "point": "platform-avatar.read",
+      "registered": true,
+      "action": "platform:user:avatar:read"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "POST",
+      "route": "/sys/users/current/avatar",
+      "scope": "TENANT",
+      "point": "avatar.write",
+      "registered": true,
+      "action": "system:self:avatar:write"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "POST",
+      "route": "/sys/users/current/avatar",
+      "scope": "PLATFORM",
+      "point": "platform-avatar.write",
+      "registered": true,
+      "action": "platform:self:avatar:write"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "DELETE",
+      "route": "/sys/users/current/avatar",
+      "scope": "TENANT",
+      "point": "avatar.delete",
+      "registered": true,
+      "action": "system:self:avatar:delete"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "DELETE",
+      "route": "/sys/users/current/avatar",
+      "scope": "PLATFORM",
+      "point": "platform-avatar.delete",
+      "registered": true,
+      "action": "platform:self:avatar:delete"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "POST",
+      "route": "/sys/users/current/avatar/prepare",
+      "scope": "TENANT",
+      "point": "avatar.write",
+      "registered": true,
+      "action": "system:self:avatar:write"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "POST",
+      "route": "/sys/users/current/avatar/prepare",
+      "scope": "PLATFORM",
+      "point": "platform-avatar.write",
+      "registered": true,
+      "action": "platform:self:avatar:write"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "POST",
+      "route": "/sys/users/current/avatar/delete-prepare",
+      "scope": "TENANT",
+      "point": "avatar.delete",
+      "registered": true,
+      "action": "system:self:avatar:delete"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "POST",
+      "route": "/sys/users/current/avatar/delete-prepare",
+      "scope": "PLATFORM",
+      "point": "platform-avatar.delete",
+      "registered": true,
+      "action": "platform:self:avatar:delete"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "GET",
+      "route": "/sys/users/{id}/avatar",
+      "scope": "TENANT",
+      "point": "avatar.read",
+      "registered": true,
+      "action": "system:user:avatar:read"
+    },
+    {
+      "bindingId": "NativeAvatar",
+      "method": "GET",
+      "route": "/sys/users/{id}/avatar",
+      "scope": "PLATFORM",
+      "point": "platform-avatar.read",
+      "registered": true,
+      "action": "platform:user:avatar:read"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/sync",
+      "scope": "TENANT",
+      "point": "export.native.tenant.submit.commit",
+      "registered": true,
+      "action": "tenant:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/sync",
+      "scope": "PLATFORM",
+      "point": "export.native.platform.submit.commit",
+      "registered": true,
+      "action": "platform:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/prepare/sync",
+      "scope": "TENANT",
+      "point": "export.native.tenant.submit.prepare",
+      "registered": true,
+      "action": "tenant:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/prepare/sync",
+      "scope": "PLATFORM",
+      "point": "export.native.platform.submit.prepare",
+      "registered": true,
+      "action": "platform:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/async",
+      "scope": "TENANT",
+      "point": "export.native.tenant.submit.commit",
+      "registered": true,
+      "action": "tenant:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/async",
+      "scope": "PLATFORM",
+      "point": "export.native.platform.submit.commit",
+      "registered": true,
+      "action": "platform:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/prepare/async",
+      "scope": "TENANT",
+      "point": "export.native.tenant.submit.prepare",
+      "registered": true,
+      "action": "tenant:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "POST",
+      "route": "/export/prepare/async",
+      "scope": "PLATFORM",
+      "point": "export.native.platform.submit.prepare",
+      "registered": true,
+      "action": "platform:export:submit"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "GET",
+      "route": "/export/task/{task}/download",
+      "scope": "TENANT",
+      "point": "export.native.tenant.download",
+      "registered": true,
+      "action": "tenant:export:download"
+    },
+    {
+      "bindingId": "NativeExport",
+      "method": "GET",
+      "route": "/export/task/{task}/download",
+      "scope": "PLATFORM",
+      "point": "export.native.platform.download",
+      "registered": true,
+      "action": "platform:export:download"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "GET",
+      "route": "/demo/export-usage",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.list",
+      "registered": true,
+      "action": "tenant:demo:usage:list"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "GET",
+      "route": "/demo/export-usage",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.list",
+      "registered": true,
+      "action": "platform:demo:usage:list"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "GET",
+      "route": "/demo/export-usage/{id}",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.read",
+      "registered": true,
+      "action": "tenant:demo:usage:read"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "GET",
+      "route": "/demo/export-usage/{id}",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.read",
+      "registered": true,
+      "action": "platform:demo:usage:read"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "GET",
+      "route": "/demo/export-usage/generate/{job}",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.generate.status",
+      "registered": true,
+      "action": "tenant:demo:usage:generate"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "GET",
+      "route": "/demo/export-usage/generate/{job}",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.generate.status",
+      "registered": true,
+      "action": "platform:demo:usage:generate"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/create",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.create.prepare",
+      "registered": true,
+      "action": "tenant:demo:usage:create"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/create",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.create.prepare",
+      "registered": true,
+      "action": "platform:demo:usage:create"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/update",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.update.prepare",
+      "registered": true,
+      "action": "tenant:demo:usage:update"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/update",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.update.prepare",
+      "registered": true,
+      "action": "platform:demo:usage:update"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/delete",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.delete.prepare",
+      "registered": true,
+      "action": "tenant:demo:usage:delete"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/delete",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.delete.prepare",
+      "registered": true,
+      "action": "platform:demo:usage:delete"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/clear",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.clear.prepare",
+      "registered": true,
+      "action": "tenant:demo:usage:clear"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/clear",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.clear.prepare",
+      "registered": true,
+      "action": "platform:demo:usage:clear"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/generate",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.generate.prepare",
+      "registered": true,
+      "action": "tenant:demo:usage:generate"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/prepare/generate",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.generate.prepare",
+      "registered": true,
+      "action": "platform:demo:usage:generate"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/create",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.create.commit",
+      "registered": true,
+      "action": "tenant:demo:usage:create"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/create",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.create.commit",
+      "registered": true,
+      "action": "platform:demo:usage:create"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/update",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.update.commit",
+      "registered": true,
+      "action": "tenant:demo:usage:update"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/update",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.update.commit",
+      "registered": true,
+      "action": "platform:demo:usage:update"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/delete",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.delete.commit",
+      "registered": true,
+      "action": "tenant:demo:usage:delete"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/delete",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.delete.commit",
+      "registered": true,
+      "action": "platform:demo:usage:delete"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/clear",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.clear.commit",
+      "registered": true,
+      "action": "tenant:demo:usage:clear"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/clear",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.clear.commit",
+      "registered": true,
+      "action": "platform:demo:usage:clear"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/generate",
+      "scope": "TENANT",
+      "point": "demo.usage.native.tenant.generate.commit",
+      "registered": true,
+      "action": "tenant:demo:usage:generate"
+    },
+    {
+      "bindingId": "NativeDemoUsage",
+      "method": "POST",
+      "route": "/demo/export-usage/commit/generate",
+      "scope": "PLATFORM",
+      "point": "demo.usage.native.platform.generate.commit",
+      "registered": true,
+      "action": "platform:demo:usage:generate"
+    },
+    {
+      "bindingId": "NumberingGovernance",
+      "method": "GET",
+      "route": "/sys/numbering/governance/quota",
+      "scope": "TENANT",
+      "point": "numbering.governance.quota.read",
+      "registered": true,
+      "action": "numbering:governance:quota:read"
+    },
+    {
+      "bindingId": "NumberingGovernance",
+      "method": "GET",
+      "route": "/sys/numbering/governance/template-diff",
+      "scope": "TENANT",
+      "point": "numbering.governance.template.diff",
+      "registered": true,
+      "action": "numbering:governance:template:diff"
+    },
+    {
+      "bindingId": "NumberingGovernance",
+      "method": "POST",
+      "route": "/sys/numbering/governance/derive-missing",
+      "scope": "TENANT",
+      "point": "numbering.governance.template.derive",
+      "registered": true,
+      "action": "numbering:governance:template:derive"
+    },
+    {
+      "bindingId": "NumberingAllocation",
+      "method": "POST",
+      "route": "/sys/numbering/numbers/manual",
+      "scope": "TENANT",
+      "point": "numbering.allocation.manual",
+      "registered": true,
+      "action": "numbering:allocation:manual"
+    },
+    {
+      "bindingId": "NumberingAllocation",
+      "method": "POST",
+      "route": "/sys/numbering/numbers/{id}/release",
+      "scope": "TENANT",
+      "point": "numbering.allocation.release",
+      "registered": true,
+      "action": "numbering:allocation:release"
+    },
+    {
+      "bindingId": "NumberingAllocation",
+      "method": "POST",
+      "route": "/sys/numbering/numbers/{id}/void",
+      "scope": "TENANT",
+      "point": "numbering.allocation.void",
+      "registered": true,
+      "action": "numbering:allocation:void"
+    },
+    {
+      "bindingId": "NumberingAllocation",
+      "method": "POST",
+      "route": "/sys/numbering/numbers/{id}/replace",
+      "scope": "TENANT",
+      "point": "numbering.allocation.replace",
+      "registered": true,
+      "action": "numbering:allocation:replace"
+    },
+    {
+      "bindingId": "NumberingLedger",
+      "method": "GET",
+      "route": "/sys/numbering/numbers",
+      "scope": "TENANT",
+      "point": "numbering.ledger.list",
+      "registered": true,
+      "action": "numbering:allocation:list"
+    },
+    {
+      "bindingId": "NumberingLedger",
+      "method": "GET",
+      "route": "/sys/numbering/numbers/export",
+      "scope": "TENANT",
+      "point": "numbering.ledger.export",
+      "registered": true,
+      "action": "numbering:allocation:export"
+    },
+    {
+      "bindingId": "NumberingLedger",
+      "method": "GET",
+      "route": "/sys/numbering/numbers/sequence-states",
+      "scope": "TENANT",
+      "point": "numbering.ledger.sequences",
+      "registered": true,
+      "action": "numbering:sequence:read"
+    },
+    {
+      "bindingId": "NumberingLedger",
+      "method": "GET",
+      "route": "/sys/numbering/numbers/{id}/history",
+      "scope": "TENANT",
+      "point": "numbering.ledger.history",
+      "registered": true,
+      "action": "numbering:allocation:history:read"
+    },
+    {
+      "bindingId": "NumberingRegulatory",
+      "method": "GET",
+      "route": "/sys/numbering/regulatory/entries",
+      "scope": "TENANT",
+      "point": "numbering.regulatory.list",
+      "registered": true,
+      "action": "numbering:regulatory:list"
+    },
+    {
+      "bindingId": "NumberingRegulatory",
+      "method": "POST",
+      "route": "/sys/numbering/regulatory/postings",
+      "scope": "TENANT",
+      "point": "numbering.regulatory.post",
+      "registered": true,
+      "action": "numbering:regulatory:post"
+    },
+    {
+      "bindingId": "NumberingRegulatory",
+      "method": "POST",
+      "route": "/sys/numbering/regulatory/actions",
+      "scope": "TENANT",
+      "point": "numbering.regulatory.request",
+      "registered": true,
+      "action": "numbering:regulatory:request"
+    },
+    {
+      "bindingId": "NumberingRegulatory",
+      "method": "POST",
+      "route": "/sys/numbering/regulatory/actions/{id}/approve",
+      "scope": "TENANT",
+      "point": "numbering.regulatory.approve",
+      "registered": true,
+      "action": "numbering:regulatory:approve"
+    },
+    {
+      "bindingId": "NumberingRegulatory",
+      "method": "POST",
+      "route": "/sys/numbering/regulatory/actions/{id}/reject",
+      "scope": "TENANT",
+      "point": "numbering.regulatory.reject",
+      "registered": true,
+      "action": "numbering:regulatory:reject"
+    },
+    {
+      "bindingId": "NumberingBusinessFlow",
+      "method": "POST",
+      "route": "/sys/numbering/business-flow/external-numbers",
+      "scope": "TENANT",
+      "point": "numbering.flow.external.register",
+      "registered": true,
+      "action": "numbering:flow:external:register"
+    },
+    {
+      "bindingId": "NumberingBusinessFlow",
+      "method": "GET",
+      "route": "/sys/numbering/business-flow/{type}/{key}/external-numbers",
+      "scope": "TENANT",
+      "point": "numbering.flow.external.list",
+      "registered": true,
+      "action": "numbering:flow:external:list"
+    },
+    {
+      "bindingId": "NumberingBusinessFlow",
+      "method": "POST",
+      "route": "/sys/numbering/business-flow/relations",
+      "scope": "TENANT",
+      "point": "numbering.flow.relation.link",
+      "registered": true,
+      "action": "numbering:flow:relation:link"
+    },
+    {
+      "bindingId": "NumberingBusinessFlow",
+      "method": "GET",
+      "route": "/sys/numbering/business-flow/{type}/{key}/relations",
+      "scope": "TENANT",
+      "point": "numbering.flow.relation.list",
+      "registered": true,
+      "action": "numbering:flow:relation:list"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules",
+      "scope": "TENANT",
+      "point": "numbering.rule.list",
+      "registered": true,
+      "action": "numbering:rule:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.list",
+      "registered": true,
+      "action": "numbering:rule:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules/audit",
+      "scope": "TENANT",
+      "point": "numbering.audit.list",
+      "registered": true,
+      "action": "numbering:rule:audit:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules/audit",
+      "scope": "PLATFORM",
+      "point": "numbering.audit.list",
+      "registered": true,
+      "action": "numbering:rule:audit:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/drafts",
+      "scope": "TENANT",
+      "point": "numbering.rule.save",
+      "registered": true,
+      "action": "numbering:rule:create"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/drafts",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.save",
+      "registered": true,
+      "action": "numbering:rule:create"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/structured-drafts",
+      "scope": "TENANT",
+      "point": "numbering.rule.save-structured",
+      "registered": true,
+      "action": "numbering:rule:create"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/structured-drafts",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.save-structured",
+      "registered": true,
+      "action": "numbering:rule:create"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules/{rule}/versions",
+      "scope": "TENANT",
+      "point": "numbering.rule.versions",
+      "registered": true,
+      "action": "numbering:rule:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules/{rule}/versions",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.versions",
+      "registered": true,
+      "action": "numbering:rule:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "DELETE",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}",
+      "scope": "TENANT",
+      "point": "numbering.rule.delete",
+      "registered": true,
+      "action": "numbering:rule:delete"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "DELETE",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.delete",
+      "registered": true,
+      "action": "numbering:rule:delete"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/structured",
+      "scope": "TENANT",
+      "point": "numbering.rule.structured",
+      "registered": true,
+      "action": "numbering:rule:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "GET",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/structured",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.structured",
+      "registered": true,
+      "action": "numbering:rule:read"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "PUT",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/structured",
+      "scope": "TENANT",
+      "point": "numbering.rule.update-structured",
+      "registered": true,
+      "action": "numbering:rule:update"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "PUT",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/structured",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.update-structured",
+      "registered": true,
+      "action": "numbering:rule:update"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/copy-to-draft",
+      "scope": "TENANT",
+      "point": "numbering.rule.copy",
+      "registered": true,
+      "action": "numbering:rule:create"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/copy-to-draft",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.copy",
+      "registered": true,
+      "action": "numbering:rule:create"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/preview",
+      "scope": "TENANT",
+      "point": "numbering.rule.preview",
+      "registered": true,
+      "action": "numbering:rule:preview"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/preview",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.preview",
+      "registered": true,
+      "action": "numbering:rule:preview"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/detailed-preview",
+      "scope": "TENANT",
+      "point": "numbering.rule.detailed-preview",
+      "registered": true,
+      "action": "numbering:rule:preview"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/detailed-preview",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.detailed-preview",
+      "registered": true,
+      "action": "numbering:rule:preview"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/publish",
+      "scope": "TENANT",
+      "point": "numbering.rule.publish",
+      "registered": true,
+      "action": "numbering:rule:publish"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/publish",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.publish",
+      "registered": true,
+      "action": "numbering:rule:publish"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/retire",
+      "scope": "TENANT",
+      "point": "numbering.rule.retire",
+      "registered": true,
+      "action": "numbering:rule:retire"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/retire",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.retire",
+      "registered": true,
+      "action": "numbering:rule:retire"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/schedule-publication",
+      "scope": "TENANT",
+      "point": "numbering.rule.schedule",
+      "registered": true,
+      "action": "numbering:rule:publish"
+    },
+    {
+      "bindingId": "NumberingRule",
+      "method": "POST",
+      "route": "/sys/numbering/rules/{rule}/versions/{version}/schedule-publication",
+      "scope": "PLATFORM",
+      "point": "numbering.rule.schedule",
+      "registered": true,
+      "action": "numbering:rule:publish"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "GET",
+      "route": "/sys/tenant-memberships",
+      "scope": "TENANT",
+      "point": "tenant-membership.list",
+      "registered": true,
+      "action": "identity:membership:list"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "GET",
+      "route": "/sys/tenant-memberships/{id}",
+      "scope": "TENANT",
+      "point": "tenant-membership.read",
+      "registered": true,
+      "action": "identity:membership:read"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "POST",
+      "route": "/sys/tenant-memberships/{id}/suspend",
+      "scope": "TENANT",
+      "point": "tenant-membership.suspend",
+      "registered": true,
+      "action": "identity:membership:suspend"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "POST",
+      "route": "/sys/tenant-memberships/batch/suspend",
+      "scope": "TENANT",
+      "point": "tenant-membership.suspend",
+      "registered": true,
+      "action": "identity:membership:suspend"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "POST",
+      "route": "/sys/tenant-memberships/{id}/resume",
+      "scope": "TENANT",
+      "point": "tenant-membership.resume",
+      "registered": true,
+      "action": "identity:membership:resume"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "POST",
+      "route": "/sys/tenant-memberships/batch/resume",
+      "scope": "TENANT",
+      "point": "tenant-membership.resume",
+      "registered": true,
+      "action": "identity:membership:resume"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "POST",
+      "route": "/sys/tenant-memberships/{id}/remove",
+      "scope": "TENANT",
+      "point": "tenant-membership.remove",
+      "registered": true,
+      "action": "identity:membership:remove"
+    },
+    {
+      "bindingId": "TenantMembership",
+      "method": "POST",
+      "route": "/sys/tenant-memberships/batch/remove",
+      "scope": "TENANT",
+      "point": "tenant-membership.remove",
+      "registered": true,
+      "action": "identity:membership:remove"
+    },
+    {
+      "bindingId": "OrganizationAffiliation",
+      "method": "GET",
+      "route": "/sys/organization-affiliations/user/{id}",
+      "scope": "TENANT",
+      "point": "workforce.affiliation.read",
+      "registered": true,
+      "action": "workforce:affiliation:read"
+    },
+    {
+      "bindingId": "OrganizationAffiliation",
+      "method": "GET",
+      "route": "/sys/organization-affiliations/unit/{id}",
+      "scope": "TENANT",
+      "point": "workforce.affiliation.read",
+      "registered": true,
+      "action": "workforce:affiliation:read"
+    },
+    {
+      "bindingId": "OrganizationAffiliation",
+      "method": "PUT",
+      "route": "/sys/organization-affiliations/user/{user}/unit/{unit}",
+      "scope": "TENANT",
+      "point": "workforce.affiliation.write",
+      "registered": true,
+      "action": "workforce:affiliation:write"
+    },
+    {
+      "bindingId": "PolicyPublication",
+      "method": "GET",
+      "route": "/platform/policies/proposals",
+      "scope": "PLATFORM",
+      "point": "policy-release.read",
+      "registered": true,
+      "action": "platform:policy:read"
+    },
+    {
+      "bindingId": "PolicyPublication",
+      "method": "POST",
+      "route": "/platform/policies/proposals",
+      "scope": "PLATFORM",
+      "point": "policy-release.propose",
+      "registered": true,
+      "action": "platform:policy:propose"
+    },
+    {
+      "bindingId": "PolicyPublication",
+      "method": "GET",
+      "route": "/platform/policies/proposals/{proposal}",
+      "scope": "PLATFORM",
+      "point": "policy-release.read",
+      "registered": true,
+      "action": "platform:policy:read"
+    },
+    {
+      "bindingId": "PolicyPublication",
+      "method": "POST",
+      "route": "/platform/policies/proposals/{proposal}/approve",
+      "scope": "PLATFORM",
+      "point": "policy-release.approve",
+      "registered": true,
+      "action": "platform:policy:approve"
+    },
+    {
+      "bindingId": "ExportTaskQuery",
+      "method": "GET",
+      "route": "/sys/export/tasks",
+      "scope": "TENANT",
+      "point": "tenant.export.task.list",
+      "registered": true,
+      "action": "export:task:list"
+    },
+    {
+      "bindingId": "ExportTaskQuery",
+      "method": "GET",
+      "route": "/sys/export/tasks/{task}",
+      "scope": "TENANT",
+      "point": "tenant.export.task.read",
+      "registered": true,
+      "action": "export:task:read"
+    },
+    {
+      "bindingId": "ChainRunControl",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/run/{run}/control",
+      "scope": "TENANT",
+      "point": "scheduling.run-control.read",
+      "registered": true,
+      "action": "scheduling:run-control:read"
+    },
+    {
+      "bindingId": "ChainRunControl",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/control/pause",
+      "scope": "TENANT",
+      "point": "scheduling.run-control.pause",
+      "registered": true,
+      "action": "scheduling:run-control:pause"
+    },
+    {
+      "bindingId": "ChainRunControl",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/control/resume",
+      "scope": "TENANT",
+      "point": "scheduling.run-control.resume",
+      "registered": true,
+      "action": "scheduling:run-control:resume"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "GET",
+      "route": "/sys/scheduling/chains/{chain}/versions",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-version.list",
+      "registered": true,
+      "action": "scheduling:chain-version:list"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "POST",
+      "route": "/sys/scheduling/chains/{chain}/versions",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-version.create",
+      "registered": true,
+      "action": "scheduling:chain-version:create"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "GET",
+      "route": "/sys/scheduling/chains/{chain}/versions/{version}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-version.read",
+      "registered": true,
+      "action": "scheduling:chain-version:read"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "PUT",
+      "route": "/sys/scheduling/chains/{chain}/versions/{version}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-version.update",
+      "registered": true,
+      "action": "scheduling:chain-version:update"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "DELETE",
+      "route": "/sys/scheduling/chains/{chain}/versions/{version}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-version.delete",
+      "registered": true,
+      "action": "scheduling:chain-version:delete"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "POST",
+      "route": "/sys/scheduling/chains/{chain}/versions/{version}/publish",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-version.publish",
+      "registered": true,
+      "action": "scheduling:chain-version:publish"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "POST",
+      "route": "/sys/scheduling/chains/{chain}/versions/{version}/archive",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-version.archive",
+      "registered": true,
+      "action": "scheduling:chain-version:archive"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "PUT",
+      "route": "/sys/scheduling/chains/{chain}/versions/{version}/viewport",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain-viewport.update",
+      "registered": true,
+      "action": "scheduling:chain-viewport:update"
+    },
+    {
+      "bindingId": "ExportTaskQuery",
+      "method": "GET",
+      "route": "/platform/export/tasks",
+      "scope": "PLATFORM",
+      "point": "platform.export.task.list",
+      "registered": true,
+      "action": "platform:export:task:list"
+    },
+    {
+      "bindingId": "ExportTaskQuery",
+      "method": "GET",
+      "route": "/platform/export/tasks/{task}",
+      "scope": "PLATFORM",
+      "point": "platform.export.task.read",
+      "registered": true,
+      "action": "platform:export:task:read"
+    },
+    {
+      "bindingId": "ChainRunControl",
+      "method": "GET",
+      "route": "/platform/scheduling/chain/{chain}/run/{run}/control",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.run-control.read",
+      "registered": true,
+      "action": "platform:scheduling:run-control:read"
+    },
+    {
+      "bindingId": "ChainRunControl",
+      "method": "POST",
+      "route": "/platform/scheduling/chain/{chain}/run/{run}/control/pause",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.run-control.pause",
+      "registered": true,
+      "action": "platform:scheduling:run-control:pause"
+    },
+    {
+      "bindingId": "ChainRunControl",
+      "method": "POST",
+      "route": "/platform/scheduling/chain/{chain}/run/{run}/control/resume",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.run-control.resume",
+      "registered": true,
+      "action": "platform:scheduling:run-control:resume"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "GET",
+      "route": "/platform/scheduling/chains/{chain}/versions",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-version.list",
+      "registered": true,
+      "action": "platform:scheduling:chain-version:list"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "POST",
+      "route": "/platform/scheduling/chains/{chain}/versions",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-version.create",
+      "registered": true,
+      "action": "platform:scheduling:chain-version:create"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "GET",
+      "route": "/platform/scheduling/chains/{chain}/versions/{version}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-version.read",
+      "registered": true,
+      "action": "platform:scheduling:chain-version:read"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "PUT",
+      "route": "/platform/scheduling/chains/{chain}/versions/{version}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-version.update",
+      "registered": true,
+      "action": "platform:scheduling:chain-version:update"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "DELETE",
+      "route": "/platform/scheduling/chains/{chain}/versions/{version}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-version.delete",
+      "registered": true,
+      "action": "platform:scheduling:chain-version:delete"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "POST",
+      "route": "/platform/scheduling/chains/{chain}/versions/{version}/publish",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-version.publish",
+      "registered": true,
+      "action": "platform:scheduling:chain-version:publish"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "POST",
+      "route": "/platform/scheduling/chains/{chain}/versions/{version}/archive",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-version.archive",
+      "registered": true,
+      "action": "platform:scheduling:chain-version:archive"
+    },
+    {
+      "bindingId": "SchedulingChainVersion",
+      "method": "PUT",
+      "route": "/platform/scheduling/chains/{chain}/versions/{version}/viewport",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain-viewport.update",
+      "registered": true,
+      "action": "platform:scheduling:chain-viewport:update"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/task/{task}/runs",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.instance.list",
+      "registered": true,
+      "action": "scheduling:instance:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/task/{task}/runs",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.instance.list",
+      "registered": true,
+      "action": "platform:scheduling:instance:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/runs",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.run.list",
+      "registered": true,
+      "action": "scheduling:run:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/runs",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.run.list",
+      "registered": true,
+      "action": "platform:scheduling:run:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/runs",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.run.list",
+      "registered": true,
+      "action": "scheduling:run:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/runs",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.run.list",
+      "registered": true,
+      "action": "platform:scheduling:run:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/run/{run}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.run.read",
+      "registered": true,
+      "action": "scheduling:run:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/run/{run}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.run.read",
+      "registered": true,
+      "action": "platform:scheduling:run:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/run/{run}/nodes",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.instance.list",
+      "registered": true,
+      "action": "scheduling:instance:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/run/{run}/nodes",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.instance.list",
+      "registered": true,
+      "action": "platform:scheduling:instance:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.instance.read",
+      "registered": true,
+      "action": "scheduling:instance:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.instance.read",
+      "registered": true,
+      "action": "platform:scheduling:instance:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/stats",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.stats.read",
+      "registered": true,
+      "action": "scheduling:stats:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/chain/{chain}/stats",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.stats.read",
+      "registered": true,
+      "action": "platform:scheduling:stats:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/execution-log",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.instance.list",
+      "registered": true,
+      "action": "scheduling:instance:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/execution-log",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.instance.list",
+      "registered": true,
+      "action": "platform:scheduling:instance:list"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/execution-log/{log}/control",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.log.read",
+      "registered": true,
+      "action": "scheduling:log:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/execution-log/{log}/control",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.log.read",
+      "registered": true,
+      "action": "platform:scheduling:log:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/execution-log/{log}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.log.read",
+      "registered": true,
+      "action": "scheduling:log:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/execution-log/{log}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.log.read",
+      "registered": true,
+      "action": "platform:scheduling:log:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/task-instance/{instance}/log",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.log.read",
+      "registered": true,
+      "action": "scheduling:log:read"
+    },
+    {
+      "bindingId": "SchedulingRuntime",
+      "method": "GET",
+      "route": "/scheduling/task-instance/{instance}/log",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.log.read",
+      "registered": true,
+      "action": "platform:scheduling:log:read"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/execution-log/{log}/control",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.execution.pause",
+      "registered": true,
+      "action": "scheduling:execution:pause"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/execution-log/{log}/control",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.execution.pause",
+      "registered": true,
+      "action": "platform:scheduling:execution:pause"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/task/{task}/trigger",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task.execute",
+      "registered": true,
+      "action": "scheduling:task:execute"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/task/{task}/trigger",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task.execute",
+      "registered": true,
+      "action": "platform:scheduling:task:execute"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/trigger",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.execute",
+      "registered": true,
+      "action": "scheduling:chain:execute"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/trigger",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.execute",
+      "registered": true,
+      "action": "platform:scheduling:chain:execute"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/stop",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.stop",
+      "registered": true,
+      "action": "scheduling:chain:stop"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/stop",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.stop",
+      "registered": true,
+      "action": "platform:scheduling:chain:stop"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/retry",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.retry",
+      "registered": true,
+      "action": "scheduling:chain:retry"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/retry",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.retry",
+      "registered": true,
+      "action": "platform:scheduling:chain:retry"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/trigger",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.node.trigger",
+      "registered": true,
+      "action": "scheduling:node:trigger"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/trigger",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.node.trigger",
+      "registered": true,
+      "action": "platform:scheduling:node:trigger"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/retry",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.node.retry",
+      "registered": true,
+      "action": "scheduling:node:retry"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/retry",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.node.retry",
+      "registered": true,
+      "action": "platform:scheduling:node:retry"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/pause",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.node.pause",
+      "registered": true,
+      "action": "scheduling:node:pause"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/pause",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.node.pause",
+      "registered": true,
+      "action": "platform:scheduling:node:pause"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/resume",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.node.resume",
+      "registered": true,
+      "action": "scheduling:node:resume"
+    },
+    {
+      "bindingId": "SchedulingDispatch",
+      "method": "POST",
+      "route": "/scheduling/chain/{chain}/run/{run}/node/{node}/resume",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.node.resume",
+      "registered": true,
+      "action": "platform:scheduling:node:resume"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/types",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.list",
+      "registered": true,
+      "action": "dict:type:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "POST",
+      "route": "/dict/types",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.create",
+      "registered": true,
+      "action": "dict:type:create"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/types/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.detail",
+      "registered": true,
+      "action": "dict:type:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "PUT",
+      "route": "/dict/types/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.update",
+      "registered": true,
+      "action": "dict:type:update"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "DELETE",
+      "route": "/dict/types/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.delete",
+      "registered": true,
+      "action": "dict:type:delete"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "POST",
+      "route": "/dict/types/batch/delete",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.batch-delete",
+      "registered": true,
+      "action": "dict:type:delete"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/types/code/{code}",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.code",
+      "registered": true,
+      "action": "dict:type:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/types/current",
+      "scope": "TENANT",
+      "point": "tenant-dict.type.current",
+      "registered": true,
+      "action": "dict:type:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/types/{id}/overlay-candidates",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.overlay-candidates",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/items",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.list",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "POST",
+      "route": "/dict/items",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.create",
+      "registered": true,
+      "action": "dict:item:create"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/items/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.detail",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "PUT",
+      "route": "/dict/items/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.update",
+      "registered": true,
+      "action": "dict:item:update"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "DELETE",
+      "route": "/dict/items/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.delete",
+      "registered": true,
+      "action": "dict:item:delete"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "POST",
+      "route": "/dict/items/batch/delete",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.batch-delete",
+      "registered": true,
+      "action": "dict:item:delete"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/items/code/{code}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.code",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/items/type/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.type",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/items/map/{code}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.map",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/items/label/{code}/{value}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.label",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "POST",
+      "route": "/dict/overlays",
+      "scope": "TENANT",
+      "point": "tenant-dict.overlay.create",
+      "registered": true,
+      "action": "dict:overlay:create"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "GET",
+      "route": "/dict/overlays/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.item.overlay-detail",
+      "registered": true,
+      "action": "dict:item:read"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "PUT",
+      "route": "/dict/overlays/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.overlay.update",
+      "registered": true,
+      "action": "dict:overlay:update"
+    },
+    {
+      "bindingId": "TenantDictionary",
+      "method": "DELETE",
+      "route": "/dict/overlays/{id}",
+      "scope": "TENANT",
+      "point": "tenant-dict.overlay.delete",
+      "registered": true,
+      "action": "dict:overlay:delete"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/types",
+      "scope": "PLATFORM",
+      "point": "platform-dict.type.list",
+      "registered": true,
+      "action": "platform:dict:type:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "POST",
+      "route": "/platform/dict/types",
+      "scope": "PLATFORM",
+      "point": "platform-dict.type.create",
+      "registered": true,
+      "action": "platform:dict:type:create"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/types/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.type.detail",
+      "registered": true,
+      "action": "platform:dict:type:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "PUT",
+      "route": "/platform/dict/types/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.type.update",
+      "registered": true,
+      "action": "platform:dict:type:update"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "DELETE",
+      "route": "/platform/dict/types/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.type.delete",
+      "registered": true,
+      "action": "platform:dict:type:delete"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "POST",
+      "route": "/platform/dict/types/batch/delete",
+      "scope": "PLATFORM",
+      "point": "platform-dict.type.batch-delete",
+      "registered": true,
+      "action": "platform:dict:type:delete"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/types/code/{code}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.type.code",
+      "registered": true,
+      "action": "platform:dict:type:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/types/{id}/overrides",
+      "scope": "PLATFORM",
+      "point": "platform-dict.override.summary",
+      "registered": true,
+      "action": "platform:dict:override:summary"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/types/{id}/overrides/{tenant}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.override.read",
+      "registered": true,
+      "action": "platform:dict:override:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/items",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.list",
+      "registered": true,
+      "action": "platform:dict:item:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "POST",
+      "route": "/platform/dict/items",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.create",
+      "registered": true,
+      "action": "platform:dict:item:create"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/items/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.detail",
+      "registered": true,
+      "action": "platform:dict:item:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "PUT",
+      "route": "/platform/dict/items/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.update",
+      "registered": true,
+      "action": "platform:dict:item:update"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "DELETE",
+      "route": "/platform/dict/items/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.delete",
+      "registered": true,
+      "action": "platform:dict:item:delete"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "POST",
+      "route": "/platform/dict/items/batch/delete",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.batch-delete",
+      "registered": true,
+      "action": "platform:dict:item:delete"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/items/code/{code}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.code",
+      "registered": true,
+      "action": "platform:dict:item:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/items/type/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.type",
+      "registered": true,
+      "action": "platform:dict:item:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/items/map/{code}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.map",
+      "registered": true,
+      "action": "platform:dict:item:read"
+    },
+    {
+      "bindingId": "PlatformDictionary",
+      "method": "GET",
+      "route": "/platform/dict/items/label/{code}/{value}",
+      "scope": "PLATFORM",
+      "point": "platform-dict.item.label",
+      "registered": true,
+      "action": "platform:dict:item:read"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "GET",
+      "route": "/platform/roles/options",
+      "scope": "PLATFORM",
+      "point": "platform-role-catalog.read",
+      "registered": true,
+      "action": "platform:role:catalog:read"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "GET",
+      "route": "/platform/role-assignment-requests",
+      "scope": "PLATFORM",
+      "point": "role-approval.list",
+      "registered": true,
+      "action": "platform:role:approval:list"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "POST",
+      "route": "/platform/role-assignment-requests/precheck",
+      "scope": "PLATFORM",
+      "point": "role-approval.precheck",
+      "registered": true,
+      "action": "platform:role:approval:submit"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "POST",
+      "route": "/platform/role-assignment-requests",
+      "scope": "PLATFORM",
+      "point": "role-approval.submit",
+      "registered": true,
+      "action": "platform:role:approval:submit"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "GET",
+      "route": "/platform/role-assignment-requests/{id}",
+      "scope": "PLATFORM",
+      "point": "role-approval.detail",
+      "registered": true,
+      "action": "platform:role:approval:list"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "POST",
+      "route": "/platform/role-assignment-requests/{id}/approve",
+      "scope": "PLATFORM",
+      "point": "role-approval.approve",
+      "registered": true,
+      "action": "platform:role:approval:approve"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "POST",
+      "route": "/platform/role-assignment-requests/{id}/reject",
+      "scope": "PLATFORM",
+      "point": "role-approval.reject",
+      "registered": true,
+      "action": "platform:role:approval:reject"
+    },
+    {
+      "bindingId": "RoleApproval",
+      "method": "POST",
+      "route": "/platform/role-assignment-requests/{id}/cancel",
+      "scope": "PLATFORM",
+      "point": "role-approval.cancel",
+      "registered": true,
+      "action": "platform:role:approval:cancel"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "PUT",
+      "route": "/sys/tenants/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.profile.update",
+      "registered": true,
+      "action": "platform:tenant:profile:update"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "GET",
+      "route": "/sys/tenants",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.list",
+      "registered": true,
+      "action": "platform:tenant:list"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "GET",
+      "route": "/sys/tenants/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.detail",
+      "registered": true,
+      "action": "platform:tenant:view"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "GET",
+      "route": "/sys/tenants/{id}/permission-summary",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.authorization.summary",
+      "registered": true,
+      "action": "platform:tenant:authorization:summary"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "DELETE",
+      "route": "/sys/tenants/{id}",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.lifecycle.delete",
+      "registered": true,
+      "action": "platform:tenant:delete"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "POST",
+      "route": "/sys/tenants/batch-delete",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.lifecycle.delete",
+      "registered": true,
+      "action": "platform:tenant:delete"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "GET",
+      "route": "/platform/tenants/{tenant}/users",
+      "scope": "PLATFORM",
+      "point": "platform-tenant-user.list",
+      "registered": true,
+      "action": "platform:tenant:user:list"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "GET",
+      "route": "/platform/tenants/{tenant}/users/{user}",
+      "scope": "PLATFORM",
+      "point": "platform-tenant-user.detail",
+      "registered": true,
+      "action": "platform:tenant:user:view"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "POST",
+      "route": "/sys/tenants/{id}/freeze",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.lifecycle.freeze",
+      "registered": true,
+      "action": "platform:tenant:freeze"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "POST",
+      "route": "/sys/tenants/{id}/unfreeze",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.lifecycle.unfreeze",
+      "registered": true,
+      "action": "platform:tenant:unfreeze"
+    },
+    {
+      "bindingId": "TenantGovernance",
+      "method": "POST",
+      "route": "/sys/tenants/{id}/decommission",
+      "scope": "PLATFORM",
+      "point": "platform-tenant.lifecycle.decommission",
+      "registered": true,
+      "action": "platform:tenant:decommission"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/models",
+      "scope": "TENANT",
+      "point": "workflow-model.create",
+      "registered": true,
+      "action": "workflow:model:create"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/models",
+      "scope": "PLATFORM",
+      "point": "workflow-model.create",
+      "registered": true,
+      "action": "workflow:model:create"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/models/{id}",
+      "scope": "TENANT",
+      "point": "workflow-model.read-content",
+      "registered": true,
+      "action": "workflow:model:read-content"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/models/{id}",
+      "scope": "PLATFORM",
+      "point": "workflow-model.read-content",
+      "registered": true,
+      "action": "workflow:model:read-content"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/models/{id}/validate",
+      "scope": "TENANT",
+      "point": "workflow-model.validate",
+      "registered": true,
+      "action": "workflow:model:validate"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/models/{id}/validate",
+      "scope": "PLATFORM",
+      "point": "workflow-model.validate",
+      "registered": true,
+      "action": "workflow:model:validate"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "PUT",
+      "route": "/process/models/{id}",
+      "scope": "TENANT",
+      "point": "workflow-model.update",
+      "registered": true,
+      "action": "workflow:model:update"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "PUT",
+      "route": "/process/models/{id}",
+      "scope": "PLATFORM",
+      "point": "workflow-model.update",
+      "registered": true,
+      "action": "workflow:model:update"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "DELETE",
+      "route": "/process/models/{id}",
+      "scope": "TENANT",
+      "point": "workflow-model.delete",
+      "registered": true,
+      "action": "workflow:model:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "DELETE",
+      "route": "/process/models/{id}",
+      "scope": "PLATFORM",
+      "point": "workflow-model.delete",
+      "registered": true,
+      "action": "workflow:model:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/models/{id}/deploy",
+      "scope": "TENANT",
+      "point": "workflow-model.deploy",
+      "registered": true,
+      "action": "workflow:model:deploy"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/models/{id}/deploy",
+      "scope": "PLATFORM",
+      "point": "workflow-model.deploy",
+      "registered": true,
+      "action": "workflow:model:deploy"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "DELETE",
+      "route": "/process/deployment/{id}",
+      "scope": "TENANT",
+      "point": "workflow-deployment.delete",
+      "registered": true,
+      "action": "workflow:deployment:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/definition/{id}/xml",
+      "scope": "TENANT",
+      "point": "workflow-definition.read-xml",
+      "registered": true,
+      "action": "workflow:definition:read-xml"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/definition/{id}/xml",
+      "scope": "PLATFORM",
+      "point": "workflow-definition.read-xml",
+      "registered": true,
+      "action": "workflow:definition:read-xml"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "DELETE",
+      "route": "/process/definition/{id}",
+      "scope": "TENANT",
+      "point": "workflow-definition.delete",
+      "registered": true,
+      "action": "workflow:definition:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/instance/{id}/cancellation-preview",
+      "scope": "TENANT",
+      "point": "workflow-instance.delete",
+      "registered": true,
+      "action": "workflow:instance:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/instance/{id}/cancellation-preview",
+      "scope": "PLATFORM",
+      "point": "workflow-instance.delete",
+      "registered": true,
+      "action": "workflow:instance:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/engine/info",
+      "scope": "PLATFORM",
+      "point": "workflow-engine.read",
+      "registered": true,
+      "action": "workflow:engine:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/models",
+      "scope": "TENANT",
+      "point": "workflow-model.list",
+      "registered": true,
+      "action": "workflow:model:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/models",
+      "scope": "PLATFORM",
+      "point": "workflow-model.list",
+      "registered": true,
+      "action": "workflow:model:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/models/groups",
+      "scope": "TENANT",
+      "point": "workflow-model.groups",
+      "registered": true,
+      "action": "workflow:model:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/models/groups",
+      "scope": "PLATFORM",
+      "point": "workflow-model.groups",
+      "registered": true,
+      "action": "workflow:model:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/deployments",
+      "scope": "TENANT",
+      "point": "workflow-deployment.list",
+      "registered": true,
+      "action": "workflow:deployment:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/definitions",
+      "scope": "TENANT",
+      "point": "workflow-definition.list",
+      "registered": true,
+      "action": "workflow:definition:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/definitions",
+      "scope": "PLATFORM",
+      "point": "workflow-definition.list",
+      "registered": true,
+      "action": "workflow:definition:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/history/instances",
+      "scope": "TENANT",
+      "point": "workflow-history-instance.list",
+      "registered": true,
+      "action": "workflow:history-instance:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/history/instances",
+      "scope": "PLATFORM",
+      "point": "workflow-history-instance.list",
+      "registered": true,
+      "action": "workflow:history-instance:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/history/tasks",
+      "scope": "TENANT",
+      "point": "workflow-history-task.list",
+      "registered": true,
+      "action": "workflow:history-task:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/history/tasks",
+      "scope": "PLATFORM",
+      "point": "workflow-history-task.list",
+      "registered": true,
+      "action": "workflow:history-task:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/instances",
+      "scope": "TENANT",
+      "point": "workflow-instance.list",
+      "registered": true,
+      "action": "workflow:instance:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/instances",
+      "scope": "PLATFORM",
+      "point": "workflow-instance.list",
+      "registered": true,
+      "action": "workflow:instance:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/tasks",
+      "scope": "TENANT",
+      "point": "workflow-task.list",
+      "registered": true,
+      "action": "workflow:task:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "GET",
+      "route": "/process/tasks",
+      "scope": "PLATFORM",
+      "point": "workflow-task.list",
+      "registered": true,
+      "action": "workflow:task:read"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "DELETE",
+      "route": "/process/instance/{id}",
+      "scope": "TENANT",
+      "point": "workflow-instance.delete",
+      "registered": true,
+      "action": "workflow:instance:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "DELETE",
+      "route": "/process/instance/{id}",
+      "scope": "PLATFORM",
+      "point": "workflow-instance.delete",
+      "registered": true,
+      "action": "workflow:instance:delete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/validate",
+      "scope": "TENANT",
+      "point": "workflow-content.validate",
+      "registered": true,
+      "action": "workflow:content:validate"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/validate",
+      "scope": "PLATFORM",
+      "point": "workflow-content.validate",
+      "registered": true,
+      "action": "workflow:content:validate"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/fix-validation-errors",
+      "scope": "TENANT",
+      "point": "workflow-content.normalize",
+      "registered": true,
+      "action": "workflow:content:normalize"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/fix-validation-errors",
+      "scope": "PLATFORM",
+      "point": "workflow-content.normalize",
+      "registered": true,
+      "action": "workflow:content:normalize"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/deploy",
+      "scope": "TENANT",
+      "point": "workflow-deployment.create",
+      "registered": true,
+      "action": "workflow:deployment:create"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/deploy",
+      "scope": "PLATFORM",
+      "point": "workflow-deployment.create",
+      "registered": true,
+      "action": "workflow:deployment:create"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/start",
+      "scope": "TENANT",
+      "point": "workflow-definition.start",
+      "registered": true,
+      "action": "workflow:instance:start"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/start",
+      "scope": "PLATFORM",
+      "point": "workflow-definition.start",
+      "registered": true,
+      "action": "workflow:instance:start"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/instance/{id}/suspend",
+      "scope": "TENANT",
+      "point": "workflow-instance.suspend",
+      "registered": true,
+      "action": "workflow:instance:suspend"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/instance/{id}/suspend",
+      "scope": "PLATFORM",
+      "point": "workflow-instance.suspend",
+      "registered": true,
+      "action": "workflow:instance:suspend"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/instance/{id}/activate",
+      "scope": "TENANT",
+      "point": "workflow-instance.activate",
+      "registered": true,
+      "action": "workflow:instance:activate"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/instance/{id}/activate",
+      "scope": "PLATFORM",
+      "point": "workflow-instance.activate",
+      "registered": true,
+      "action": "workflow:instance:activate"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/task/{id}/claim",
+      "scope": "TENANT",
+      "point": "workflow-task.claim",
+      "registered": true,
+      "action": "workflow:task:claim"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/task/{id}/claim",
+      "scope": "PLATFORM",
+      "point": "workflow-task.claim",
+      "registered": true,
+      "action": "workflow:task:claim"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/task/{id}/complete",
+      "scope": "TENANT",
+      "point": "workflow-task.complete",
+      "registered": true,
+      "action": "workflow:task:complete"
+    },
+    {
+      "bindingId": "Workflow",
+      "method": "POST",
+      "route": "/process/task/{id}/complete",
+      "scope": "PLATFORM",
+      "point": "workflow-task.complete",
+      "registered": true,
+      "action": "workflow:task:complete"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/platform/role-constraints/hierarchy",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.hierarchy",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/platform/role-constraints/hierarchy",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.hierarchy.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/platform/role-constraints/hierarchy",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.hierarchy.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/sys/role-constraints/hierarchy",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.hierarchy",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/sys/role-constraints/hierarchy",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.hierarchy.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/sys/role-constraints/hierarchy",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.hierarchy.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/platform/role-constraints/mutex",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.mutex",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/platform/role-constraints/mutex",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.mutex.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/platform/role-constraints/mutex",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.mutex.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/sys/role-constraints/mutex",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.mutex",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/sys/role-constraints/mutex",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.mutex.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/sys/role-constraints/mutex",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.mutex.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/platform/role-constraints/prerequisite",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.prerequisite",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/platform/role-constraints/prerequisite",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.prerequisite.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/platform/role-constraints/prerequisite",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.prerequisite.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/sys/role-constraints/prerequisite",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.prerequisite",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/sys/role-constraints/prerequisite",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.prerequisite.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/sys/role-constraints/prerequisite",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.prerequisite.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/platform/role-constraints/cardinality",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.cardinality",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/platform/role-constraints/cardinality",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.cardinality.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/platform/role-constraints/cardinality",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.cardinality.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintRead",
+      "method": "GET",
+      "route": "/sys/role-constraints/cardinality",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.cardinality",
+      "registered": true,
+      "action": "access:role-constraint:read"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "POST",
+      "route": "/sys/role-constraints/cardinality",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.cardinality.upsert",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintMutation",
+      "method": "DELETE",
+      "route": "/sys/role-constraints/cardinality",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.cardinality.delete",
+      "registered": true,
+      "action": "access:role-constraint:update"
+    },
+    {
+      "bindingId": "RoleConstraintViolation",
+      "method": "GET",
+      "route": "/platform/role-constraints/violations",
+      "scope": "PLATFORM",
+      "point": "platform-role-constraint.violations",
+      "registered": true,
+      "action": "access:role-constraint:violations:read"
+    },
+    {
+      "bindingId": "RoleConstraintViolation",
+      "method": "GET",
+      "route": "/sys/role-constraints/violations",
+      "scope": "TENANT",
+      "point": "tenant-role-constraint.violations",
+      "registered": true,
+      "action": "access:role-constraint:violations:read"
+    },
+    {
+      "bindingId": "GrantCondition",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}/permission-grants",
+      "scope": "TENANT",
+      "point": "role.grant-condition.write",
+      "registered": true,
+      "action": "access:grant-condition:write"
+    },
+    {
+      "bindingId": "GrantCondition",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}/permission-grants",
+      "scope": "PLATFORM",
+      "point": "role.grant-condition.write",
+      "registered": true,
+      "action": "access:grant-condition:write"
+    },
+    {
+      "bindingId": "GrantCondition",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/permission-grants/{id2}",
+      "scope": "TENANT",
+      "point": "role.grant-condition.read",
+      "registered": true,
+      "action": "access:grant-condition:read"
+    },
+    {
+      "bindingId": "GrantCondition",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/permission-grants/{id2}",
+      "scope": "PLATFORM",
+      "point": "role.grant-condition.read",
+      "registered": true,
+      "action": "access:grant-condition:read"
+    },
+    {
+      "bindingId": "GrantCondition",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}/permission-grants/{id2}",
+      "scope": "TENANT",
+      "point": "role.grant-condition.write",
+      "registered": true,
+      "action": "access:grant-condition:write"
+    },
+    {
+      "bindingId": "GrantCondition",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}/permission-grants/{id2}",
+      "scope": "PLATFORM",
+      "point": "role.grant-condition.write",
+      "registered": true,
+      "action": "access:grant-condition:write"
+    },
+    {
+      "bindingId": "RolePermissionRead",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/permissions",
+      "scope": "TENANT",
+      "point": "role.permissions.read",
+      "registered": true,
+      "action": "access:role:permissions:read"
+    },
+    {
+      "bindingId": "RolePermissionRead",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/permissions",
+      "scope": "PLATFORM",
+      "point": "role.permissions.read",
+      "registered": true,
+      "action": "access:role:permissions:read"
+    },
+    {
+      "bindingId": "RolePermissionRead",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/navigation-grants",
+      "scope": "TENANT",
+      "point": "role.permissions.read",
+      "registered": true,
+      "action": "access:role:permissions:read"
+    },
+    {
+      "bindingId": "RolePermissionRead",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/navigation-grants",
+      "scope": "PLATFORM",
+      "point": "role.permissions.read",
+      "registered": true,
+      "action": "access:role:permissions:read"
+    },
+    {
+      "bindingId": "RoleDefinition",
+      "method": "POST",
+      "route": "/sys/roles",
+      "scope": "TENANT",
+      "point": "role.create",
+      "registered": true,
+      "action": "access:role:create"
+    },
+    {
+      "bindingId": "RoleDefinition",
+      "method": "POST",
+      "route": "/sys/roles",
+      "scope": "PLATFORM",
+      "point": "role.create",
+      "registered": true,
+      "action": "access:role:create"
+    },
+    {
+      "bindingId": "RoleDefinition",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}",
+      "scope": "TENANT",
+      "point": "role.update",
+      "registered": true,
+      "action": "access:role:update"
+    },
+    {
+      "bindingId": "RoleDefinition",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}",
+      "scope": "PLATFORM",
+      "point": "role.update",
+      "registered": true,
+      "action": "access:role:update"
+    },
+    {
+      "bindingId": "RoleDefinition",
+      "method": "DELETE",
+      "route": "/sys/roles/{id1}",
+      "scope": "TENANT",
+      "point": "role.delete",
+      "registered": true,
+      "action": "access:role:delete"
+    },
+    {
+      "bindingId": "RoleDefinition",
+      "method": "DELETE",
+      "route": "/sys/roles/{id1}",
+      "scope": "PLATFORM",
+      "point": "role.delete",
+      "registered": true,
+      "action": "access:role:delete"
+    },
+    {
+      "bindingId": "RolePermissionChange",
+      "method": "PATCH",
+      "route": "/sys/roles/{id1}/permissions",
+      "scope": "TENANT",
+      "point": "role.permissions.change",
+      "registered": true,
+      "action": "access:role:permissions:change"
+    },
+    {
+      "bindingId": "RolePermissionChange",
+      "method": "PATCH",
+      "route": "/sys/roles/{id1}/permissions",
+      "scope": "PLATFORM",
+      "point": "role.permissions.change",
+      "registered": true,
+      "action": "access:role:permissions:change"
+    },
+    {
+      "bindingId": "RolePermissionChange",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}/navigation-grants",
+      "scope": "TENANT",
+      "point": "role.permissions.change",
+      "registered": true,
+      "action": "access:role:permissions:change"
+    },
+    {
+      "bindingId": "RolePermissionChange",
+      "method": "PUT",
+      "route": "/sys/roles/{id1}/navigation-grants",
+      "scope": "PLATFORM",
+      "point": "role.permissions.change",
+      "registered": true,
+      "action": "access:role:permissions:change"
+    },
+    {
+      "bindingId": "PermissionStatus",
+      "method": "PATCH",
+      "route": "/sys/permissions/{id1}/enabled",
+      "scope": "TENANT",
+      "point": "permission.status.update",
+      "registered": true,
+      "action": "access:permission:status:update"
+    },
+    {
+      "bindingId": "PermissionStatus",
+      "method": "PATCH",
+      "route": "/sys/permissions/{id1}/enabled",
+      "scope": "PLATFORM",
+      "point": "permission.status.update",
+      "registered": true,
+      "action": "access:permission:status:update"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions",
+      "scope": "TENANT",
+      "point": "permission.list",
+      "registered": true,
+      "action": "access:permission:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions",
+      "scope": "PLATFORM",
+      "point": "permission.list",
+      "registered": true,
+      "action": "access:permission:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions/options",
+      "scope": "TENANT",
+      "point": "permission.options",
+      "registered": true,
+      "action": "access:permission:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions/options",
+      "scope": "PLATFORM",
+      "point": "permission.options",
+      "registered": true,
+      "action": "access:permission:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions/{id1}",
+      "scope": "TENANT",
+      "point": "permission.detail",
+      "registered": true,
+      "action": "access:permission:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions/{id1}",
+      "scope": "PLATFORM",
+      "point": "permission.detail",
+      "registered": true,
+      "action": "access:permission:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions/{id1}/roles",
+      "scope": "TENANT",
+      "point": "permission.roles.read",
+      "registered": true,
+      "action": "access:permission:roles:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions/{id1}/roles",
+      "scope": "PLATFORM",
+      "point": "permission.roles.read",
+      "registered": true,
+      "action": "access:permission:roles:read"
+    },
+    {
+      "bindingId": "PermissionRead",
+      "method": "GET",
+      "route": "/sys/permissions/{id1}/workflow-snapshot",
+      "scope": "PLATFORM",
+      "point": "permission.detail",
+      "registered": true,
+      "action": "access:permission:read"
+    },
+    {
+      "bindingId": "RoleMember",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/member-candidates",
+      "scope": "TENANT",
+      "point": "role.members.candidates",
+      "registered": true,
+      "action": "access:role:members:grant"
+    },
+    {
+      "bindingId": "RoleMember",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/members",
+      "scope": "TENANT",
+      "point": "role.members.read",
+      "registered": true,
+      "action": "access:role:members:read"
+    },
+    {
+      "bindingId": "RoleMember",
+      "method": "PATCH",
+      "route": "/sys/roles/{id1}/members",
+      "scope": "TENANT",
+      "point": "role.members.change",
+      "registered": true,
+      "action": "access:role:members:change"
+    },
+    {
+      "bindingId": "UserRole",
+      "method": "GET",
+      "route": "/sys/users/{id1}/role-candidates",
+      "scope": "TENANT",
+      "point": "user.roles.candidates",
+      "registered": true,
+      "action": "access:role:members:grant"
+    },
+    {
+      "bindingId": "UserRole",
+      "method": "GET",
+      "route": "/sys/users/{id1}/role-assignments",
+      "scope": "TENANT",
+      "point": "user.roles.read",
+      "registered": true,
+      "action": "access:role:members:read"
+    },
+    {
+      "bindingId": "UserRole",
+      "method": "PATCH",
+      "route": "/sys/users/{id1}/role-assignments",
+      "scope": "TENANT",
+      "point": "user.roles.change",
+      "registered": true,
+      "action": "access:user:roles:change"
+    },
+    {
+      "bindingId": "RoleRead",
+      "method": "GET",
+      "route": "/sys/roles",
+      "scope": "TENANT",
+      "point": "role.list",
+      "registered": true,
+      "action": "access:role:read"
+    },
+    {
+      "bindingId": "RoleRead",
+      "method": "GET",
+      "route": "/sys/roles",
+      "scope": "PLATFORM",
+      "point": "role.list",
+      "registered": true,
+      "action": "access:role:read"
+    },
+    {
+      "bindingId": "RoleRead",
+      "method": "GET",
+      "route": "/sys/roles/all",
+      "scope": "TENANT",
+      "point": "role.options",
+      "registered": true,
+      "action": "access:role:read"
+    },
+    {
+      "bindingId": "RoleRead",
+      "method": "GET",
+      "route": "/sys/roles/all",
+      "scope": "PLATFORM",
+      "point": "role.options",
+      "registered": true,
+      "action": "access:role:read"
+    },
+    {
+      "bindingId": "RoleRead",
+      "method": "GET",
+      "route": "/sys/roles/{id1}",
+      "scope": "TENANT",
+      "point": "role.detail",
+      "registered": true,
+      "action": "access:role:read"
+    },
+    {
+      "bindingId": "RoleRead",
+      "method": "GET",
+      "route": "/sys/roles/{id1}",
+      "scope": "PLATFORM",
+      "point": "role.detail",
+      "registered": true,
+      "action": "access:role:read"
+    },
+    {
+      "bindingId": "RoleRead",
+      "method": "GET",
+      "route": "/sys/roles/{id1}/workflow-snapshot",
+      "scope": "PLATFORM",
+      "point": "role.detail",
+      "registered": true,
+      "action": "access:role:read"
+    },
+    {
+      "bindingId": "OrganizationQuery",
+      "method": "GET",
+      "route": "/sys/org/tree",
+      "scope": "TENANT",
+      "point": "workforce.organization.list",
+      "registered": true,
+      "action": "workforce:organization:list"
+    },
+    {
+      "bindingId": "OrganizationQuery",
+      "method": "GET",
+      "route": "/sys/org/list",
+      "scope": "TENANT",
+      "point": "workforce.organization.list",
+      "registered": true,
+      "action": "workforce:organization:list"
+    },
+    {
+      "bindingId": "OrganizationQuery",
+      "method": "GET",
+      "route": "/sys/org/{id1}",
+      "scope": "TENANT",
+      "point": "workforce.organization.read",
+      "registered": true,
+      "action": "workforce:organization:read"
+    },
+    {
+      "bindingId": "OrganizationCommand",
+      "method": "POST",
+      "route": "/sys/organization-commands",
+      "scope": "TENANT",
+      "point": "workforce.organization.command.create",
+      "registered": true,
+      "action": "workforce:organization:create"
+    },
+    {
+      "bindingId": "OrganizationCommand",
+      "method": "GET",
+      "route": "/sys/organization-commands/{id1}",
+      "scope": "TENANT",
+      "point": "workforce.organization.command.read",
+      "registered": true,
+      "action": "workforce:organization-definition:read"
+    },
+    {
+      "bindingId": "OrganizationCommand",
+      "method": "PUT",
+      "route": "/sys/organization-commands/{id1}",
+      "scope": "TENANT",
+      "point": "workforce.organization.command.update",
+      "registered": true,
+      "action": "workforce:organization:update"
+    },
+    {
+      "bindingId": "OrganizationCommand",
+      "method": "DELETE",
+      "route": "/sys/organization-commands/{id1}",
+      "scope": "TENANT",
+      "point": "workforce.organization.command.delete",
+      "registered": true,
+      "action": "workforce:organization:delete"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "GET",
+      "route": "/platform/scheduling/tasks",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task.list",
+      "registered": true,
+      "action": "platform:scheduling:task:list"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "POST",
+      "route": "/platform/scheduling/tasks",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task.create",
+      "registered": true,
+      "action": "platform:scheduling:task:create"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "GET",
+      "route": "/platform/scheduling/tasks/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task.read",
+      "registered": true,
+      "action": "platform:scheduling:task:read"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "PUT",
+      "route": "/platform/scheduling/tasks/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task.update",
+      "registered": true,
+      "action": "platform:scheduling:task:update"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "DELETE",
+      "route": "/platform/scheduling/tasks/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task.delete",
+      "registered": true,
+      "action": "platform:scheduling:task:delete"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "GET",
+      "route": "/sys/scheduling/tasks",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task.list",
+      "registered": true,
+      "action": "scheduling:task:list"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "POST",
+      "route": "/sys/scheduling/tasks",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task.create",
+      "registered": true,
+      "action": "scheduling:task:create"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "GET",
+      "route": "/sys/scheduling/tasks/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task.read",
+      "registered": true,
+      "action": "scheduling:task:read"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "PUT",
+      "route": "/sys/scheduling/tasks/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task.update",
+      "registered": true,
+      "action": "scheduling:task:update"
+    },
+    {
+      "bindingId": "SchedulingTask",
+      "method": "DELETE",
+      "route": "/sys/scheduling/tasks/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task.delete",
+      "registered": true,
+      "action": "scheduling:task:delete"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "GET",
+      "route": "/platform/scheduling/task-types",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task-type.list",
+      "registered": true,
+      "action": "platform:scheduling:task-type:list"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "POST",
+      "route": "/platform/scheduling/task-types",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task-type.create",
+      "registered": true,
+      "action": "platform:scheduling:task-type:create"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "GET",
+      "route": "/platform/scheduling/task-types/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task-type.read",
+      "registered": true,
+      "action": "platform:scheduling:task-type:read"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "PUT",
+      "route": "/platform/scheduling/task-types/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task-type.update",
+      "registered": true,
+      "action": "platform:scheduling:task-type:update"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "DELETE",
+      "route": "/platform/scheduling/task-types/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.task-type.delete",
+      "registered": true,
+      "action": "platform:scheduling:task-type:delete"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "GET",
+      "route": "/sys/scheduling/task-types",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task-type.list",
+      "registered": true,
+      "action": "scheduling:task-type:list"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "POST",
+      "route": "/sys/scheduling/task-types",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task-type.create",
+      "registered": true,
+      "action": "scheduling:task-type:create"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "GET",
+      "route": "/sys/scheduling/task-types/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task-type.read",
+      "registered": true,
+      "action": "scheduling:task-type:read"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "PUT",
+      "route": "/sys/scheduling/task-types/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task-type.update",
+      "registered": true,
+      "action": "scheduling:task-type:update"
+    },
+    {
+      "bindingId": "SchedulingTaskType",
+      "method": "DELETE",
+      "route": "/sys/scheduling/task-types/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.task-type.delete",
+      "registered": true,
+      "action": "scheduling:task-type:delete"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "GET",
+      "route": "/platform/scheduling/chains",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.list",
+      "registered": true,
+      "action": "platform:scheduling:chain:list"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "POST",
+      "route": "/platform/scheduling/chains",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.create",
+      "registered": true,
+      "action": "platform:scheduling:chain:create"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "GET",
+      "route": "/platform/scheduling/chains/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.read",
+      "registered": true,
+      "action": "platform:scheduling:chain:read"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "PUT",
+      "route": "/platform/scheduling/chains/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.update",
+      "registered": true,
+      "action": "platform:scheduling:chain:update"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "DELETE",
+      "route": "/platform/scheduling/chains/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.chain.delete",
+      "registered": true,
+      "action": "platform:scheduling:chain:delete"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "GET",
+      "route": "/sys/scheduling/chains",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.list",
+      "registered": true,
+      "action": "scheduling:chain:list"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "POST",
+      "route": "/sys/scheduling/chains",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.create",
+      "registered": true,
+      "action": "scheduling:chain:create"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "GET",
+      "route": "/sys/scheduling/chains/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.read",
+      "registered": true,
+      "action": "scheduling:chain:read"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "PUT",
+      "route": "/sys/scheduling/chains/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.update",
+      "registered": true,
+      "action": "scheduling:chain:update"
+    },
+    {
+      "bindingId": "SchedulingChain",
+      "method": "DELETE",
+      "route": "/sys/scheduling/chains/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.chain.delete",
+      "registered": true,
+      "action": "scheduling:chain:delete"
+    },
+    {
+      "bindingId": "SchedulingExecutor",
+      "method": "GET",
+      "route": "/platform/scheduling/executors",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.executor.list",
+      "registered": true,
+      "action": "platform:scheduling:executor:list"
+    },
+    {
+      "bindingId": "SchedulingExecutor",
+      "method": "GET",
+      "route": "/sys/scheduling/executors",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.executor.list",
+      "registered": true,
+      "action": "scheduling:executor:list"
+    },
+    {
+      "bindingId": "SchedulingCluster",
+      "method": "GET",
+      "route": "/platform/scheduling/cluster",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.cluster.read",
+      "registered": true,
+      "action": "platform:scheduling:cluster:read"
+    },
+    {
+      "bindingId": "SchedulingAudit",
+      "method": "GET",
+      "route": "/platform/scheduling/audits",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.audit.list",
+      "registered": true,
+      "action": "platform:scheduling:audit:list"
+    },
+    {
+      "bindingId": "SchedulingAudit",
+      "method": "GET",
+      "route": "/platform/scheduling/audits/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform.scheduling.audit.read",
+      "registered": true,
+      "action": "platform:scheduling:audit:read"
+    },
+    {
+      "bindingId": "SchedulingAudit",
+      "method": "GET",
+      "route": "/sys/scheduling/audits",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.audit.list",
+      "registered": true,
+      "action": "scheduling:audit:list"
+    },
+    {
+      "bindingId": "SchedulingAudit",
+      "method": "GET",
+      "route": "/sys/scheduling/audits/{id1}",
+      "scope": "TENANT",
+      "point": "tenant.scheduling.audit.read",
+      "registered": true,
+      "action": "scheduling:audit:read"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "POST",
+      "route": "/platform/users/batch-delete",
+      "scope": "PLATFORM",
+      "point": "platform-user.profile.delete",
+      "registered": true,
+      "action": "platform:user:delete"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "POST",
+      "route": "/platform/users",
+      "scope": "PLATFORM",
+      "point": "platform-user.profile.create",
+      "registered": true,
+      "action": "platform:user:profile:create"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "PATCH",
+      "route": "/platform/users/{id1}/status",
+      "scope": "PLATFORM",
+      "point": "platform-user.profile.status",
+      "registered": true,
+      "action": "platform:user:profile:status"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "PATCH",
+      "route": "/platform/users/{id1}/roles",
+      "scope": "PLATFORM",
+      "point": "platform-user.roles.change",
+      "registered": true,
+      "action": "platform:user:roles:change"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "POST",
+      "route": "/platform/users/{id1}/roles/precheck",
+      "scope": "PLATFORM",
+      "point": "platform-user.roles.precheck",
+      "registered": true,
+      "action": "platform:user:roles:change"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "GET",
+      "route": "/platform/users",
+      "scope": "PLATFORM",
+      "point": "platform-user.list",
+      "registered": true,
+      "action": "platform:user:read"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "GET",
+      "route": "/platform/users/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform-user.detail",
+      "registered": true,
+      "action": "platform:user:read"
+    },
+    {
+      "bindingId": "PlatformUser",
+      "method": "GET",
+      "route": "/platform/users/{id1}/roles",
+      "scope": "PLATFORM",
+      "point": "platform-user.roles",
+      "registered": true,
+      "action": "platform:user:roles:read"
+    },
+    {
+      "bindingId": "TenantUser",
+      "method": "GET",
+      "route": "/sys/users",
+      "scope": "TENANT",
+      "point": "tenant-user.list",
+      "registered": true,
+      "action": "access:user:list"
+    },
+    {
+      "bindingId": "TenantUser",
+      "method": "GET",
+      "route": "/sys/users/{id1}",
+      "scope": "TENANT",
+      "point": "tenant-user.detail",
+      "registered": true,
+      "action": "system:user:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authorization",
+      "scope": "PLATFORM",
+      "point": "platform-authorization-audit.list",
+      "registered": true,
+      "action": "platform:audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authorization/summary",
+      "scope": "PLATFORM",
+      "point": "platform-authorization-audit.summary",
+      "registered": true,
+      "action": "platform:audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authorization/export",
+      "scope": "PLATFORM",
+      "point": "platform-authorization-audit.export",
+      "registered": true,
+      "action": "platform:audit:authorization:export"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authorization/by-event-type",
+      "scope": "PLATFORM",
+      "point": "platform-authorization-audit.by-event",
+      "registered": true,
+      "action": "platform:audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authorization/by-user/{id1}",
+      "scope": "PLATFORM",
+      "point": "platform-authorization-audit.by-user",
+      "registered": true,
+      "action": "platform:audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authorization",
+      "scope": "TENANT",
+      "point": "tenant-authorization-audit.list",
+      "registered": true,
+      "action": "audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authorization/summary",
+      "scope": "TENANT",
+      "point": "tenant-authorization-audit.summary",
+      "registered": true,
+      "action": "audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authorization/export",
+      "scope": "TENANT",
+      "point": "tenant-authorization-audit.export",
+      "registered": true,
+      "action": "audit:authorization:export"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authorization/by-event-type",
+      "scope": "TENANT",
+      "point": "tenant-authorization-audit.by-event",
+      "registered": true,
+      "action": "audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthorizationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authorization/by-user/{id1}",
+      "scope": "TENANT",
+      "point": "tenant-authorization-audit.by-user",
+      "registered": true,
+      "action": "audit:authorization:read"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/sys/users/current/login-history",
+      "scope": "TENANT",
+      "point": "self-authentication-audit.list",
+      "registered": true,
+      "action": "account:login-history:read"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/sys/users/current/login-history",
+      "scope": "PLATFORM",
+      "point": "self-authentication-audit.list",
+      "registered": true,
+      "action": "account:login-history:read"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authentication",
+      "scope": "PLATFORM",
+      "point": "platform-authentication-audit.list",
+      "registered": true,
+      "action": "platform:audit:authentication:read"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authentication/summary",
+      "scope": "PLATFORM",
+      "point": "platform-authentication-audit.summary",
+      "registered": true,
+      "action": "platform:audit:authentication:read"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/platform/audit/authentication/export",
+      "scope": "PLATFORM",
+      "point": "platform-authentication-audit.export",
+      "registered": true,
+      "action": "platform:audit:authentication:export"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authentication",
+      "scope": "TENANT",
+      "point": "tenant-authentication-audit.list",
+      "registered": true,
+      "action": "audit:authentication:read"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authentication/summary",
+      "scope": "TENANT",
+      "point": "tenant-authentication-audit.summary",
+      "registered": true,
+      "action": "audit:authentication:read"
+    },
+    {
+      "bindingId": "AuthenticationAuditRead",
+      "method": "GET",
+      "route": "/sys/audit/authentication/export",
+      "scope": "TENANT",
+      "point": "tenant-authentication-audit.export",
+      "registered": true,
+      "action": "audit:authentication:export"
+    },
+    {
+      "bindingId": "AuthorizationAuditRetention",
+      "method": "DELETE",
+      "route": "/platform/audit/authorization/purge",
+      "scope": "PLATFORM",
+      "point": "authorization-audit.purge",
+      "registered": true,
+      "action": "audit:authorization:purge"
+    },
+    {
+      "bindingId": "AuthorizationAuditRetention",
+      "method": "DELETE",
+      "route": "/sys/audit/authorization/purge",
+      "scope": "TENANT",
+      "point": "authorization-audit.purge",
+      "registered": true,
+      "action": "audit:authorization:purge"
+    },
+    {
+      "bindingId": "OperationVerificationConfiguration",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}/operation-verification",
+      "scope": "TENANT",
+      "point": "api-endpoint.list",
+      "registered": true,
+      "action": "access:api-endpoint:list"
+    },
+    {
+      "bindingId": "OperationVerificationConfiguration",
+      "method": "GET",
+      "route": "/sys/api-endpoints/{id}/operation-verification",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.list",
+      "registered": true,
+      "action": "access:api-endpoint:list"
+    },
+    {
+      "bindingId": "OperationVerificationConfiguration",
+      "method": "PUT",
+      "route": "/sys/api-endpoints/{id}/operation-verification",
+      "scope": "TENANT",
+      "point": "api-endpoint.requirements.change",
+      "registered": true,
+      "action": "access:api-endpoint:requirements:change"
+    },
+    {
+      "bindingId": "OperationVerificationConfiguration",
+      "method": "PUT",
+      "route": "/sys/api-endpoints/{id}/operation-verification",
+      "scope": "PLATFORM",
+      "point": "api-endpoint.requirements.change",
+      "registered": true,
+      "action": "access:api-endpoint:requirements:change"
+    }
+  ]
+}

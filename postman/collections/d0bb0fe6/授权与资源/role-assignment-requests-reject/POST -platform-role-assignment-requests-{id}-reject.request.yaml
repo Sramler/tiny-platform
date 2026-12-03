@@ -1,0 +1,49 @@
+$kind: http-request
+id: e651b075-bff0-53d2-8063-659e32768032
+name: POST /platform/role-assignment-requests/{id}/reject
+description: |-
+  POST /platform/role-assignment-requests/{id}/reject
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体可省略。
+
+  JSON 字段（Java 类型及源码声明）
+  - `comment`：`String`
+  - `activationReviewDigest`：`String`
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  前端调用契约：Path：id 取申请记录。Body：只需 comment，可为 null。返回拒绝后的申请。
+
+  使用获准的平台活动作用域。POST 需要同一会话的 CSRF。示例 ID、审查意见和修订号为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleAssignmentRequestController.java:75`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/role-assignment-requests/:id/reject"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+body:
+  type: json
+  content: |-
+    {
+      "comment": null
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色审批响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a("string").and.not.empty; pm.expect(body.allowedActions).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/POST -platform-role-assignment-requests-{id}-reject.resources/examples
+order: 1000

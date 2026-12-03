@@ -1,0 +1,37 @@
+$kind: http-request
+id: b34400b7-e9e5-5807-a705-5eb5df9fc1e0
+name: POST /sys/tenants/{id}/decommission
+description: |-
+  POST /sys/tenants/{id}/decommission
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取平台租户列表中选中记录的 id。对选中租户发起退役，无请求体。完成后重新读取生命周期状态。
+
+  使用获准的同源会话。提交需要同一会话的 CSRF。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantLifecycleController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants/:id/decommission"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("租户目录响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/POST -sys-tenants-{id}-decommission.resources/examples
+order: 1000

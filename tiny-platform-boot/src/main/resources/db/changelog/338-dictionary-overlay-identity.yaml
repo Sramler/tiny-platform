@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 338-dictionary-overlay-identity
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: dict_item
+            columns:
+              - column:
+                  name: baseline_item_id
+                  type: BIGINT
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE dict_item o JOIN dict_type t ON t.id=o.dict_type_id AND t.tenant_id IS NULL
+              JOIN dict_item b ON b.dict_type_id=t.id AND b.tenant_id IS NULL AND BINARY b.value=BINARY o.value
+              SET o.baseline_item_id=b.id WHERE o.tenant_id IS NOT NULL;
+              DROP INDEX uk_dict_type_value_tenant ON dict_item;
+              CREATE UNIQUE INDEX uk_dict_type_value_tenant ON dict_item
+              (dict_type_id,(CASE WHEN baseline_item_id IS NULL THEN COALESCE(tenant_id,0) ELSE NULL END),value);
+              CREATE UNIQUE INDEX uk_dict_overlay_tenant_baseline ON dict_item(tenant_id,baseline_item_id);
+              ALTER TABLE dict_item ADD CONSTRAINT fk_dict_item_baseline FOREIGN KEY(baseline_item_id) REFERENCES dict_item(id) ON DELETE RESTRICT ON UPDATE RESTRICT;
+              ALTER TABLE dict_item ADD CONSTRAINT ck_dict_baseline_owner CHECK(tenant_id IS NOT NULL OR baseline_item_id IS NULL);
+      # One-time exact relationship conversion. Unmatched historical overlays remain orphaned;
+      # runtime never resolves them by value or activates them when a new baseline appears.
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching authorized snapshot and PBAC artifact'

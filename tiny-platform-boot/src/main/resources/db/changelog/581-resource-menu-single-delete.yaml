@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 581-resource-menu-single-delete
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action u
+              JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.tenant_id=u.tenant_id
+              JOIN ui_action_api_dependency single_edge ON single_edge.ui_action_id=u.id
+              JOIN api_endpoint single_api ON single_api.id=single_edge.api_endpoint_id AND single_api.tenant_id=u.tenant_id
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/resource/menus'
+                AND u.action_key='menu-delete' AND a.resource_level='TENANT'
+                AND a.method='POST' AND a.uri='/sys/menus/batch/delete' AND d.dependency_purpose='EXECUTE'
+                AND single_api.enabled AND single_api.resource_level='TENANT' AND single_api.method='DELETE'
+                AND single_api.uri='/sys/menus/{id}' AND single_edge.execution_point='menu.carrier.delete'
+                AND single_edge.authorization_relation='CURRENT_ACTION' AND single_edge.dependency_purpose='EXECUTE';
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='RESOURCE_MENU_SINGLE_DELETE_581',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.tenant_id=u.tenant_id
+                JOIN ui_action_api_dependency single_edge ON single_edge.ui_action_id=u.id
+                JOIN api_endpoint single_api ON single_api.id=single_edge.api_endpoint_id AND single_api.tenant_id=u.tenant_id
+                WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/resource/menus'
+                  AND u.tenant_id=v.tenant_id AND u.action_key='menu-delete' AND a.resource_level='TENANT'
+                  AND a.method='POST' AND a.uri='/sys/menus/batch/delete' AND d.dependency_purpose='EXECUTE'
+                  AND single_api.enabled AND single_api.resource_level='TENANT' AND single_api.method='DELETE'
+                  AND single_api.uri='/sys/menus/{id}' AND single_edge.execution_point='menu.carrier.delete'
+                  AND single_edge.authorization_relation='CURRENT_ACTION' AND single_edge.dependency_purpose='EXECUTE');
+
+              DELETE d FROM ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.tenant_id=u.tenant_id
+              JOIN ui_action_api_dependency single_edge ON single_edge.ui_action_id=u.id
+              JOIN api_endpoint single_api ON single_api.id=single_edge.api_endpoint_id AND single_api.tenant_id=u.tenant_id
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/resource/menus'
+                AND u.action_key='menu-delete' AND a.resource_level='TENANT'
+                AND a.method='POST' AND a.uri='/sys/menus/batch/delete' AND d.dependency_purpose='EXECUTE'
+                AND single_api.enabled AND single_api.resource_level='TENANT' AND single_api.method='DELETE'
+                AND single_api.uri='/sys/menus/{id}' AND single_edge.execution_point='menu.carrier.delete'
+                AND single_edge.authorization_relation='CURRENT_ACTION' AND single_edge.dependency_purpose='EXECUTE';

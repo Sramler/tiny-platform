@@ -1,0 +1,25 @@
+$kind: http-request
+id: b0d098ab-7678-5b88-956a-35ed21384213
+name: GET /sys/numbering/governance/quota
+description: |-
+  GET /sys/numbering/governance/quota
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  读取当前租户的编号额度和当月用量。示例额度为虚构值。 需要有相关权限的租户会话。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingGovernanceController.java:25`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/governance/quota"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.tenantId).to.be.a('string'); pm.expect(body.monthlyAllocationUsage).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-governance-quota.resources/examples
+order: 2000

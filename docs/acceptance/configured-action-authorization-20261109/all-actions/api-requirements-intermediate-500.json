@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-09T10:45:17.021Z",
+  "url": "http://localhost:5173/system/resource/api-endpoints",
+  "alerts": [
+    "Request failed with status code 500"
+  ],
+  "draft": "选择\t业务权限\t条件组\t取反\n\t\n21928\n\t\n\t\n\n\t\n21927\n\t\n\t\n\n\t\naccess:api-endpoint:edit (access:api-endpoint:edit)\n\t\n\t",
+  "rowCount": 3,
+  "readback": {
+    "status": 200,
+    "body": {
+      "revision": "1",
+      "values": [
+        {
+          "requiredPermissionId": "21928",
+          "group": 0,
+          "negated": false,
+          "permissionCode": "platform:identity:password:reset",
+          "permissionName": "重置他人账号密码"
+        },
+        {
+          "requiredPermissionId": "21927",
+          "group": 0,
+          "negated": false,
+          "permissionCode": "platform:identity:password:read",
+          "permissionName": "读取账号密码重置状态"
+        }
+      ]
+    }
+  },
+  "intermediateDefect": {
+    "status": 500,
+    "traceId": "116570a9c677a3d08be00b20d64d1973",
+    "meaning": "Configuration guard rejected before persistence, but exception mapping caused 500 navigation; pending correction"
+  }
+}

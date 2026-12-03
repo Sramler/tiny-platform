@@ -1,0 +1,26 @@
+$kind: http-example
+id: 04ae26e5-e8a5-5585-929d-c4ac7fb70c51
+request:
+  url: "{{baseUrl}}/process/models/:id/deploy"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "51"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "51",
+        "deploymentId": "example-deployment",
+        "processDefinitionKey": "example_process",
+        "status": "DEPLOYED",
+        "message": "部署成功"
+      }
+order: 1000

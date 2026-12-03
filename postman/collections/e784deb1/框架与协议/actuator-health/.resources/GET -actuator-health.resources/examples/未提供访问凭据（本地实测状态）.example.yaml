@@ -1,0 +1,14 @@
+$kind: http-example
+id: 07ab6b87-2ad9-53e6-868d-641a5b592284
+request:
+  url: "{{baseUrl}}/actuator/health"
+  method: GET
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    WWW-Authenticate: Bearer resource_metadata="http://localhost:9000/.well-known/oauth-protected-resource"
+  body:
+    type: text
+    content: ""
+order: 1000

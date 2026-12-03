@@ -1,0 +1,18 @@
+{
+  "oldPid": 57607,
+  "pid": 61546,
+  "profile": "dev",
+  "classpathHash": "f778cd637ea27b0bfab26f67f0d2d7c33c8d0680a939c34f316da89b655934c9",
+  "log": "/private/tmp/tiny-authorization-continuation-final-dev.log",
+  "startedBy": "same verified CLI dev command",
+  "startedAt": "2026-11-09T18:56:17.895001+08:00",
+  "observedStartup": {
+    "applicationStartedAt": "2026-11-09T18:56:48.468+08:00",
+    "httpPort": 9000,
+    "liquibaseStatus": "Database is up to date, no changesets to execute",
+    "liquibasePreviouslyRun": 591,
+    "liquibaseTotalChangeSets": 591,
+    "sourceLogLines": [31, 35, 38, 172, 174],
+    "listenerPid": 61546
+  }
+}

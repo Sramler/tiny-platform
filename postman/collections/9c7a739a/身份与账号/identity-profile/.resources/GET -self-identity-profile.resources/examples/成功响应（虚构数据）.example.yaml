@@ -1,0 +1,30 @@
+$kind: http-example
+id: f6f3ceea-2b68-5bb0-b09a-3ba0a3bdf759
+request:
+  url: "{{baseUrl}}/self/identity/profile"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "revision": "3",
+        "profile": {
+          "displayName": "演示用户",
+          "email": "demo@example.invalid",
+          "phone": "5550100"
+        }
+      }
+order: 1000

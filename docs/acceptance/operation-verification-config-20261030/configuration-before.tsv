@@ -1,0 +1,7 @@
+db	port
+tiny_web	3306
+scope_owner_id	action	revision	verification_required	accepted_methods	max_age_seconds	updated_by
+0	access:api-endpoint:list	10	0		0	1481
+0	access:api-endpoint:requirements:change	4	0		0	1481
+0	platform:identity:update	2	0		0	1481
+0	platform:policy:propose	5	0		0	1481

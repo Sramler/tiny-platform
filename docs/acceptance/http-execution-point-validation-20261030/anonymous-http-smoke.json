@@ -1,0 +1,17 @@
+[
+  {
+    "method": "GET",
+    "path": "/sys/roles",
+    "anonymousStatus": 401
+  },
+  {
+    "method": "GET",
+    "path": "/sys/api-endpoints",
+    "anonymousStatus": 401
+  },
+  {
+    "method": "GET",
+    "path": "/sys/users/current",
+    "anonymousStatus": 401
+  }
+]

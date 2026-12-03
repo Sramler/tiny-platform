@@ -1,0 +1,27 @@
+$kind: http-example
+id: 49804ea6-2df2-507e-b3af-53c91d62e70d
+request:
+  url: "{{baseUrl}}/scheduling/chain/:chainId/stats"
+  method: GET
+  pathVariables:
+    - key: chainId
+      value: "81"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "total": "0",
+        "success": "0",
+        "failed": "0",
+        "avgDurationMs": null,
+        "p95DurationMs": null,
+        "p99DurationMs": null
+      }
+order: 1000

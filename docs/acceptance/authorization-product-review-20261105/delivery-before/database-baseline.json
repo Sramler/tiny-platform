@@ -1,0 +1,9 @@
+{
+  "users": 20,
+  "policy": 17,
+  "server": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "database": "tiny_web",
+  "sourceCount": 875,
+  "roleBindings": 940,
+  "operationRevision": 1
+}

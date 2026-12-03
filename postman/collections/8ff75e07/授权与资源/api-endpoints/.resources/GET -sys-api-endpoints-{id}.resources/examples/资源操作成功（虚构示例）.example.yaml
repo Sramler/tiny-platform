@@ -1,0 +1,29 @@
+$kind: http-example
+id: bb712184-1bec-520b-a627-e3a029fe840c
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "name": "example_read",
+        "title": "演示读取",
+        "uri": "/example/items/{id}",
+        "method": "GET",
+        "enabled": true,
+        "id": "71",
+        "tenantId": "3",
+        "kind": "API_ENDPOINT"
+      }
+order: 1000

@@ -1,0 +1,36 @@
+$kind: http-request
+id: b8d4d973-be55-51e9-9a77-3c63e5073ae5
+name: GET /platform/tenant-baselines
+description: |-
+  GET /platform/tenant-baselines
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query page 默认 0，size 默认 20。选择 items 中的 templateAssetId 和 templateVersion 读取基线原文。保存所选基线的 templateSha256。
+
+  在获准的会话中调用。租户向导使用平台活动作用域。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantBaselineSelectionController.java:10`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/tenant-baselines?page=0&size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("开通流程响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.items).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-tenant-baselines.resources/examples
+order: 1000

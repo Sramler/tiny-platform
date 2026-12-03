@@ -1,0 +1,36 @@
+$kind: http-request
+id: 813ad6dd-d8cc-55ee-9abb-d1ba60b8853f
+name: GET /scheduling/chain/{chainId}/run/{runId}
+description: |-
+  GET /scheduling/chain/{chainId}/run/{runId}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  路径参数
+  - `chainId`（必填 · Java 类型 String）
+  - `runId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path chainId、runId 取所选运行。revision 用于运行命令，chainVersionId 用于读取此运行固定的链定义版本。 使用获准的同源会话，查询由当前活动作用域决定。保存示例中的标识为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/chain/:chainId/run/:runId"
+method: GET
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 String
+  - key: runId
+    value: "{{runId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度运行查询响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a("string"); pm.expect(body.revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -scheduling-chain-{chainId}-run-{runId}.resources/examples
+order: 2000

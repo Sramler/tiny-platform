@@ -1,0 +1,28 @@
+$kind: http-example
+id: a7103e02-022d-5bca-8595-15fceadfadc3
+request:
+  url: "{{baseUrl}}/platform/users/batch-delete"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000051",
+        "targets": [
+          {
+            "userId": 42,
+            "expectedRevision": "example-revision"
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

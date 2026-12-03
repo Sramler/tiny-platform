@@ -1,0 +1,182 @@
+{
+  "phase": "post",
+  "passed": true,
+  "checks": [
+    {
+      "check": "roles-unchanged",
+      "passed": true,
+      "actual": 26,
+      "expected": 26
+    },
+    {
+      "check": "assignments-unchanged",
+      "passed": true,
+      "actual": 17,
+      "expected": 17
+    },
+    {
+      "check": "inheritance-unchanged",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "bindings-unchanged",
+      "passed": true,
+      "actual": 830,
+      "expected": 830
+    },
+    {
+      "check": "exact-navigation-removals",
+      "passed": true,
+      "actual": [
+        [
+          21,
+          "UI_ACTION",
+          64
+        ],
+        [
+          21,
+          "UI_ACTION",
+          66
+        ],
+        [
+          21,
+          "UI_ACTION",
+          68
+        ],
+        [
+          21,
+          "UI_ACTION",
+          70
+        ]
+      ],
+      "expected": [
+        [
+          21,
+          "UI_ACTION",
+          64
+        ],
+        [
+          21,
+          "UI_ACTION",
+          66
+        ],
+        [
+          21,
+          "UI_ACTION",
+          68
+        ],
+        [
+          21,
+          "UI_ACTION",
+          70
+        ]
+      ]
+    },
+    {
+      "check": "exact-navigation-additions",
+      "passed": true,
+      "actual": [
+        [
+          21,
+          "UI_ACTION",
+          5818
+        ],
+        [
+          21,
+          "UI_ACTION",
+          5819
+        ],
+        [
+          21,
+          "UI_ACTION",
+          5820
+        ],
+        [
+          21,
+          "UI_ACTION",
+          5821
+        ],
+        [
+          21,
+          "UI_ACTION",
+          9438
+        ],
+        [
+          21,
+          "UI_ACTION",
+          9439
+        ]
+      ],
+      "expected": [
+        [
+          21,
+          "UI_ACTION",
+          5818
+        ],
+        [
+          21,
+          "UI_ACTION",
+          5819
+        ],
+        [
+          21,
+          "UI_ACTION",
+          5820
+        ],
+        [
+          21,
+          "UI_ACTION",
+          5821
+        ],
+        [
+          21,
+          "UI_ACTION",
+          9438
+        ],
+        [
+          21,
+          "UI_ACTION",
+          9439
+        ]
+      ]
+    },
+    {
+      "check": "other-25-role-navigation-unchanged",
+      "passed": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "role21-revision",
+      "passed": true,
+      "actual": "16",
+      "expected": "16"
+    },
+    {
+      "check": "retired-still-disabled",
+      "passed": true,
+      "actual": "4",
+      "expected": "4"
+    },
+    {
+      "check": "receipt-before-snapshot",
+      "passed": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "check": "real-liquibase",
+      "passed": true,
+      "actual": "2",
+      "expected": "2"
+    },
+    {
+      "check": "scope-version",
+      "passed": true,
+      "actual": "1",
+      "expected": "1"
+    }
+  ]
+}

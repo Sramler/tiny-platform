@@ -1,0 +1,11 @@
+{
+  "roles": 63,
+  "users": 20,
+  "points": 518,
+  "policy": 17,
+  "server": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "sources": 875,
+  "bindings": 940,
+  "database": "tiny_web",
+  "operations": 409
+}

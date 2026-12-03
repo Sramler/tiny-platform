@@ -1,0 +1,54 @@
+$kind: http-request
+id: 83ea9a5c-ad7a-5ee4-80a0-e3e9417b35b7
+name: GET /sys/tenants
+description: |-
+  GET /sys/tenants
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query 可传 code、name、domain、enabled、lifecycleStatus、includeDeleted。page 从 0 开始，size 为每页条数。工作负载租户选项使用 enabled=true、lifecycleStatus=ACTIVE、size=20；响应 content 中的 id 用于读取所选租户。
+
+  使用获准的同源会话。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantController.java:25`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants?page=0&size=10"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+  - key: size
+    value: "10"
+  - key: code
+    value: example
+    disabled: true
+    description: 可选的租户筛选项
+  - key: name
+    value: 演示
+    disabled: true
+    description: 可选的租户筛选项
+  - key: domain
+    value: example.invalid
+    disabled: true
+    description: 可选的租户筛选项
+  - key: enabled
+    value: "true"
+    disabled: true
+    description: 可选的租户筛选项
+  - key: lifecycleStatus
+    value: ACTIVE
+    disabled: true
+    description: 可选的租户筛选项
+  - key: includeDeleted
+    value: "false"
+    disabled: true
+    description: 可选的租户筛选项
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户目录响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-tenants.resources/examples
+order: 1000

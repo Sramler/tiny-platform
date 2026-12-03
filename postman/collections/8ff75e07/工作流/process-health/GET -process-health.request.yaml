@@ -1,0 +1,28 @@
+$kind: http-request
+id: 11963e49-a390-5a01-8417-fec0fbac75db
+name: GET /process/health
+description: |2-
+   健康检查
+
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  此请求模板未配置请求体。
+
+  前端调用契约：无路径或查询参数，无请求体。工作流控制器可用时返回 status、message 和 Unix 毫秒时间戳 timestamp。
+
+  使用同源会话。示例使用虚构数据。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:318`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/health"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流操作响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.instanceId).to.be.a("string"); pm.expect(body.definitionId).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -process-health.resources/examples
+order: 1000

@@ -1,0 +1,60 @@
+$kind: http-request
+id: ba20112d-0622-53c0-9296-0790e0d680ea
+name: GET /platform/audit/authentication/export
+description: |-
+  使用与接口匹配的平台活动作用域和获授权的同源会话。
+
+  下载匹配记录的 UTF-8 CSV 附件。带上本次导出的实际理由 reason 和工单 ticketId，服务端会审计并执行导出权限和限额检查。响应不是 JSON。 支持按时间范围和业务字段过滤。startTime、endTime 使用 ISO 本地日期时间。 可按用户 ID、用户名、事件类型和成功状态过滤。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthenticationAuditQueryController.java:40`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/audit/authentication/export"
+method: GET
+headers:
+  Accept: text/csv
+queryParams:
+  - key: tenantId
+    value: "{{tenantId}}"
+    disabled: true
+    description: Long
+  - key: userId
+    value: "{{userId}}"
+    disabled: true
+    description: Long
+  - key: username
+    value: "{{username}}"
+    disabled: true
+    description: String
+  - key: eventType
+    value: "{{eventType}}"
+    disabled: true
+    description: String
+  - key: success
+    value: "{{success}}"
+    disabled: true
+    description: Boolean
+  - key: startTime
+    value: "{{startTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: endTime
+    value: "{{endTime}}"
+    disabled: true
+    description: LocalDateTime
+  - key: reason
+    value: "{{reason}}"
+    disabled: true
+    description: String · 可选
+  - key: ticketId
+    value: "{{ticketId}}"
+    disabled: true
+    description: String · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回审计 CSV 附件', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'); pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'); });
+    language: text/javascript
+examples: ./.resources/GET -platform-audit-authentication-export.resources/examples
+order: 2000

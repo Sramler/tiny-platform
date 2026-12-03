@@ -1,0 +1,23 @@
+$kind: http-example
+id: 2bf17bc7-04f5-57b6-a90a-7236985f9086
+request:
+  url: "{{baseUrl}}/sys/users/current"
+  method: GET
+  headers:
+    Accept: application/json
+    Authorization: Bearer example-access-token
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+    WWW-Authenticate: Bearer error="invalid_token"
+  body:
+    type: text
+    content: |-
+      {
+        "error": "token_revoked",
+        "error_description": "authenticated strong token state is no longer valid"
+      }
+order: 2000

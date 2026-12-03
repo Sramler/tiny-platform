@@ -1,0 +1,32 @@
+package com.tiny.platform.authorization.contracts;
+
+import com.tiny.platform.accesscontrol.domain.pbac.*;
+import java.util.*;
+
+/** Module-owned executable points and trusted fact types; customer authorization comes from persistence. */
+public final class IdempotentOperationContracts implements ExecutionContractProvider {
+    @Override public Collection<ExecutionContract.Module> modules() {
+        var schema1 = new AttributeSchema(Map.ofEntries(Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"totpRecency"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedAuthenticationState"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedCredentialRealm"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedOriginalVerificationEpochSecond"),AttributeSchema.Type.INTEGER),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedTotpRecency"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"bizCode"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"enabled"),AttributeSchema.Type.FLAG),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"exists"),AttributeSchema.Type.FLAG),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"id"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"keyPattern"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedBizCode"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedEnabled"),AttributeSchema.Type.FLAG),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedExists"),AttributeSchema.Type.FLAG),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedKeyPattern"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedReason"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedScene"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedScope"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedState"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"proposedTtlSeconds"),AttributeSchema.Type.INTEGER),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"reason"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"scene"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"scope"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"state"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"ttlSeconds"),AttributeSchema.Type.INTEGER),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id"),AttributeSchema.Type.TEXT)));
+        var schema2 = new AttributeSchema(Map.ofEntries(Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"totpRecency"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedAuthenticationState"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedCredentialRealm"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedOriginalVerificationEpochSecond"),AttributeSchema.Type.INTEGER),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"trustedTotpRecency"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"globalAggregate"),AttributeSchema.Type.FLAG),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"ownerLifecycle"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"ownerTenantId"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"view"),AttributeSchema.Type.TEXT),Map.entry(new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id"),AttributeSchema.Type.TEXT)));
+        // Console commands and metric views each check one current caller action. A retry
+        // removes only a FAILED idempotency record; it does not execute its original business
+        // operation. List queries retain their same-action SQL policy and object predicates.
+        var result = new ArrayList<ExecutionContract.Module>();
+        result.add(new ExecutionContract.Module("idempotent-console", List.of(
+                new ExecutionContract("idempotent-blacklist", Set.of("idempotent-console.blacklist.create"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-blacklist", Set.of("idempotent-console.blacklist.delete"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-blacklist", Set.of("idempotent-console.blacklist.read"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-record", Set.of("idempotent-console.record.read"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-record", Set.of("idempotent-console.record.retry"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-rule", Set.of("idempotent-console.rule.create"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-rule", Set.of("idempotent-console.rule.delete"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-rule", Set.of("idempotent-console.rule.read"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-rule", Set.of("idempotent-console.rule.status"), schema1).withPrimaryChecks(),
+                new ExecutionContract("idempotent-rule", Set.of("idempotent-console.rule.update"), schema1).withPrimaryChecks()
+            )));
+        result.add(new ExecutionContract.Module("idempotent-metrics", List.of(
+                new ExecutionContract("idempotent-metrics-selection", Set.of("idempotent-metrics.mq","idempotent-metrics.summary","idempotent-metrics.top-scopes"), schema2).withPrimaryChecks()
+            )));
+        return List.copyOf(result);
+    }
+}

@@ -1,0 +1,241 @@
+{
+  "capturedAt": "2026-11-10T01:07:59.405782+08:00",
+  "mode": "read-only",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "executions": [
+    {
+      "id": 916,
+      "epoch": 1,
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 860,
+      "attempt": 1,
+      "consumed": 0,
+      "logCount": 1,
+      "nextRetry": null,
+      "inputDigest": "707206a621878f932e8a17310fe2e792b6d9634a2398752e6f135df57731b0e9",
+      "leaseDigest": "c7dfdbdf11e4d7836a778db77bfb0f7168e2ba4498fdeefbe868472d06b69b6e",
+      "localExited": 1,
+      "controlCount": 1,
+      "receiptCount": 1,
+      "resultDigest": "de48dda6da82287eef686f19e0cf56c7a20b9a90e9527adb2f4f99b6652ed434",
+      "callbackDigest": "1b60c6cb91608ded4a80efbf6579058a424cb9d66120c8c62ed3208eb945aff3",
+      "reconcileState": "BLOCKED",
+      "executionActive": 1,
+      "reconcileReason": "RESULT_DISCARDED_OCCUPANCY_RETAINED",
+      "reconcileAttempts": 755,
+      "reconcileRevision": 760
+    },
+    {
+      "id": 920,
+      "epoch": 1,
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 864,
+      "attempt": 1,
+      "consumed": 0,
+      "logCount": 1,
+      "nextRetry": null,
+      "inputDigest": "707206a621878f932e8a17310fe2e792b6d9634a2398752e6f135df57731b0e9",
+      "leaseDigest": "68f0d385a17a41d94dcfec21ea291a9f8f2a5c9f5d68a3c2dd83e581a22ac157",
+      "localExited": 1,
+      "controlCount": 1,
+      "receiptCount": 1,
+      "resultDigest": "2b5c08207b857a9db4d63d56293f726123b9713f0bac628102eecf251fbd1da6",
+      "callbackDigest": "787312f2057d9c90404a85c15bfe3893a7c5283bd6eeaa898497e4f163bb12cc",
+      "reconcileState": "BLOCKED",
+      "executionActive": 1,
+      "reconcileReason": "RESULT_DISCARDED_OCCUPANCY_RETAINED",
+      "reconcileAttempts": 758,
+      "reconcileRevision": 763
+    }
+  ],
+  "heads": [
+    {
+      "policyEpoch": 17,
+      "configurationDigest": "72165a302e917ec45bc0ca1d8ccde681835f45e3adb8cdf130f266e84da38181",
+      "configurationRevision": 6
+    }
+  ],
+  "roles": [
+    {
+      "id": 4201,
+      "enabled": 0,
+      "pending": 0,
+      "sources": 0,
+      "bindings": 0,
+      "navigation": 0,
+      "assignments": 0
+    },
+    {
+      "id": 4202,
+      "enabled": 0,
+      "pending": 0,
+      "sources": 0,
+      "bindings": 0,
+      "navigation": 0,
+      "assignments": 0
+    }
+  ],
+  "approvals": [
+    {
+      "id": 31,
+      "role": 4201,
+      "action": "GRANT",
+      "status": "APPLIED",
+      "target": 1481,
+      "deadline": "2026-11-10 01:19:39.000000",
+      "reviewer": 3289,
+      "requester": 1481
+    },
+    {
+      "id": 32,
+      "role": 4201,
+      "action": "REVOKE",
+      "status": "APPLIED",
+      "target": 1481,
+      "deadline": null,
+      "reviewer": 3289,
+      "requester": 1481
+    },
+    {
+      "id": 33,
+      "role": 4202,
+      "action": "GRANT",
+      "status": "APPLIED",
+      "target": 1481,
+      "deadline": "2026-11-10 01:19:39.000000",
+      "reviewer": 3289,
+      "requester": 1481
+    },
+    {
+      "id": 34,
+      "role": 4202,
+      "action": "REVOKE",
+      "status": "APPLIED",
+      "target": 1481,
+      "deadline": null,
+      "reviewer": 3289,
+      "requester": 1481
+    }
+  ],
+  "receipts": [
+    {
+      "epoch": 1,
+      "sha256": "0bf46688ea6600e9a031e984c3a78cafc70b93b779a97e77bb8937c694596133",
+      "attempt": 1,
+      "control": 3,
+      "instance": 916,
+      "digestValid": true
+    },
+    {
+      "epoch": 1,
+      "sha256": "c612a79835812243f2b80646f0566fde6da0a63db988a0229671129eb263d79e",
+      "attempt": 1,
+      "control": 4,
+      "instance": 920,
+      "digestValid": true
+    }
+  ],
+  "retainedTasks": [
+    {
+      "id": 858,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 859,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 860,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 861,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 862,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 863,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 864,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 865,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 866,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 867,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 868,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 869,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 870,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 871,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 872,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 873,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    }
+  ],
+  "cancelledInstance": [
+    {
+      "id": 924,
+      "active": 0,
+      "status": "CANCELLED"
+    }
+  ],
+  "checks": {
+    "originalExecutionAndOccupancyPreserved": true,
+    "reconciliationRemainsBlockedWithoutRetry": true,
+    "uniqueValidReceipts": true,
+    "bothFiniteSourcesFullyRemoved": true,
+    "independentFormalGrantAndRevoke": true,
+    "fixedOriginalDeadlineNotRenewed": true,
+    "policyAndConfigurationUnchanged": true,
+    "dedicatedTasksRemainDisabled": true,
+    "cancelledInstanceUnchanged": true
+  }
+}

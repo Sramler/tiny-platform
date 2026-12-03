@@ -1,0 +1,24 @@
+$kind: http-example
+id: a949dc2b-d2b2-5dc2-817b-c0e594e9a27a
+request:
+  url: "{{baseUrl}}/:issuerKey/connect/logout"
+  method: POST
+  pathVariables:
+    - key: issuerKey
+      value: "{{issuerKey}}"
+      description: 必填
+  body:
+    type: urlencoded
+    content:
+      id_token_hint: "{{oidcIdToken}}"
+      post_logout_redirect_uri: "{{oidcLogoutRedirectUri}}"
+      state: "{{oidcLogoutState}}"
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/signed-out?state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

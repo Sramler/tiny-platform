@@ -1,0 +1,33 @@
+$kind: http-example
+id: 8ff34646-b054-563a-8480-1cb19ff89fec
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id/operation-verification?action=example:item:update"
+  method: GET
+  queryParams:
+    - key: action
+      value: example:item:update
+      description: String · 必填
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "action": "example:item:update",
+        "revision": "4",
+        "required": true,
+        "methods": [
+          "TOTP"
+        ],
+        "maxAgeSeconds": 120,
+        "mandatoryChecks": []
+      }
+order: 1000

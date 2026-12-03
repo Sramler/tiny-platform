@@ -1,0 +1,11 @@
+新增/编辑入口核查（2026-10-25）
+目录/页面：POST /sys/menus、PUT /sys/menus/{id} -> MenuCommands.Mutation.Definition -> ResourceIdentifier.require -> PbacMenuAdministration.create/update -> scope lock + validateUnique。
+页签/按钮：POST /sys/ui-actions、PUT /sys/ui-actions/{id} -> CarrierCommands.UiAction -> name/actionKey统一格式校验 -> PbacCarrierAdministration.create/update -> scope lock + parent validation + validateUnique。
+API：POST /sys/api-endpoints、PUT /sys/api-endpoints/{id} -> CarrierCommands.ApiEndpoint -> ResourceIdentifier.require -> 同一create/update服务 -> scope lock + deployment binding + validateUnique。
+资源层级编辑与目录/页面编辑使用MenuForm；页签/按钮/API新增及编辑使用ResourceForm；无新增旁路或自动改写用户输入。
+命名唯一性：同载体命名空间+tenant_id+resource_level内name唯一，目录和页面共享menu空间，页签和按钮共享ui_action空间。编辑排除自身ID；停用载体继续占用标识。不同载体可同名，不同租户/作用域不跨域判重。
+额外冲突：同一页面page_path内action_key唯一（页签和按钮共享）；API同method+URI模板唯一，{id}/{recordId}视为同一模板，不同HTTP方法允许同一路径。
+权限与父链、原始凭据、部署执行绑定、引用保护、MENU_CONFIG失效、审计和事务末尾新鲜度重验均保留。
+并发边界：现有RR事务内FOR UPDATE锁定所属载体集合并检查冲突；未新增DB唯一索引或DDL。本轮未对真实业务库注入并发写入或绕过正式入口。
+错误：格式不合法由请求DTO拒绝400；重名/同页操作标识/API模板冲突返回409并保留明确原因。前端统一409说明，保留草稿、不重放请求、不强制重载草稿。
+验证范围：真实Controller MockMvc发出14个POST/PUT非法输入请求均400且业务service零调用；应用服务实际查重函数的SQL作用域、自身排除及冲突规则定向测试；页面表单及草稿冲突测试。没有授予缺失的新增/编辑展示权限来进行实库写入。

@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OIDC 用户信息",
+    "version": "1.0.0",
+    "description": "使用发现文档中公布的 userinfo_endpoint。每个发行方以固定的 sub 表示同一账号。客户端核对 UserInfo 和同次授权 ID Token 的 sub。"
+  },
+  "servers": [{
+    "url": "{issuer}",
+    "variables": {"issuer": {"default": "https://login.example.test/platform", "description": "发现文档中的完整发行方地址，可以包含发行方路径段。"}}
+  }],
+  "paths": {
+    "/userinfo": {
+      "get": {
+        "operationId": "getOidcUserInfo",
+        "security": [{"accessToken": []}],
+        "responses": {
+          "200": {"$ref": "#/components/responses/UserInfo"},
+          "401": {"description": "访问令牌无效或已撤销"},
+          "403": {"description": "令牌范围不足"}
+        }
+      },
+      "post": {
+        "operationId": "postOidcUserInfo",
+        "security": [{"accessToken": []}],
+        "responses": {
+          "200": {"$ref": "#/components/responses/UserInfo"},
+          "401": {"description": "访问令牌无效或已撤销"},
+          "403": {"description": "令牌范围不足"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "accessToken": {"type": "http", "scheme": "bearer", "description": "通过 openid 授权流程取得的用户访问令牌。"}
+    },
+    "responses": {
+      "UserInfo": {
+        "description": "同一发行方内，账号改名后仍返回原主体标识。其他声明取决于授权范围。",
+        "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["sub"],
+          "properties": {"sub": {"type": "string", "minLength": 1, "maxLength": 255, "example": "example-subject"}}
+        }}}
+      }
+    }
+  }
+}

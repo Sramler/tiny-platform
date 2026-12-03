@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 314-pbac-platform-user-mutations
+      author: codex
+      comment: Profile creation and proposed status transitions use final PBAC; no grants copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.tenant_id IS NOT NULL AND ((e.method='POST' AND e.uri='/platform/users') OR (e.method='PATCH' AND e.uri='/platform/users/{id}/status'));
+              DELETE FROM api_endpoint WHERE tenant_id IS NOT NULL AND ((method='POST' AND uri='/platform/users') OR (method='PATCH' AND uri='/platform/users/{id}/status'));
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT x.code,x.name,'platform','write','BUTTON','PBAC current and proposed platform profile state',1,0,NULL,NOW(),NOW()
+              FROM (SELECT 'platform:user:profile:create' code,'创建平台用户档案' name UNION ALL SELECT 'platform:user:profile:status','变更平台用户状态') x
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code=x.code);
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM',x.name,x.title,x.uri,x.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT 'platform-user-profile-create' name,'平台用户档案创建' title,'/platform/users' uri,'POST' method,'platform:user:profile:create' code
+                UNION ALL SELECT 'platform-user-profile-status','平台用户状态变更','/platform/users/{id}/status','PATCH','platform:user:profile:status') x
+              JOIN permission p ON p.tenant_id IS NULL AND p.permission_code=x.code
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.method=x.method AND e.uri=x.uri);
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code=IF(e.uri='/platform/users','platform:user:profile:create','platform:user:profile:status')
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.tenant_id IS NULL AND ((e.method='POST' AND e.uri='/platform/users') OR (e.method='PATCH' AND e.uri='/platform/users/{id}/status'));
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.tenant_id IS NULL AND ((e.method='POST' AND e.uri='/platform/users') OR (e.method='PATCH' AND e.uri='/platform/users/{id}/status'));
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.tenant_id IS NULL AND ((e.method='POST' AND e.uri='/platform/users') OR (e.method='PATCH' AND e.uri='/platform/users/{id}/status'));
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching backup and PBAC artifact; no implicit legacy authority restoration'

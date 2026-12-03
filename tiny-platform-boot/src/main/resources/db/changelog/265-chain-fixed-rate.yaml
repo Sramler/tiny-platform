@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 265-chain-fixed-rate
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: scheduling_dag
+            columns:
+              - column:
+                  name: fixed_rate_seconds
+                  type: int

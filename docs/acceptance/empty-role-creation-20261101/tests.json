@@ -1,0 +1,45 @@
+{
+  "backend": [
+    {
+      "name": "com.tiny.platform.accesscontrol.domain.navigation.RoleNavigationCatalogTest",
+      "tests": 10
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleAuthorizationStructureTest",
+      "tests": 3
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.EmptyRoleCreationTest",
+      "tests": 6
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleAssignmentEffectsTest",
+      "tests": 5
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationGrantsTest",
+      "tests": 10
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationCompositionTest",
+      "tests": 2
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleRevocationApprovalTest",
+      "tests": 6
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantErrorsTest",
+      "tests": 3
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantHttpBindingTest",
+      "tests": 2
+    }
+  ],
+  "backendTotal": 47,
+  "frontendTotal": 24,
+  "typecheck": "vue-tsc --noEmit -p tsconfig.app.json passed",
+  "ruleValidation": "generated cursor rules match source",
+  "unchangedFingerprints": 12
+}

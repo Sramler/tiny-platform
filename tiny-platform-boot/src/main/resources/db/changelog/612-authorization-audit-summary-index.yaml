@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 612-authorization-audit-summary-index
+      author: tiny-platform
+      dbms: mysql
+      comment: Cover the full-history decision summary, including tenant ownership and source rejection counts.
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE authorization_audit_log
+                ADD INDEX idx_aal_summary (event_type, result, tenant_id, result_reason),
+                ALGORITHM=INPLACE, LOCK=NONE;
+      rollback:
+        - sql:
+            sql: |
+              ALTER TABLE authorization_audit_log
+                DROP INDEX idx_aal_summary,
+                ALGORITHM=INPLACE, LOCK=NONE;

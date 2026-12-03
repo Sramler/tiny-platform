@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "4f04c68d-9056-573c-ba3e-0e121e9987ee",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"aggregateType\": \"invoice\",\n  \"aggregateId\": \"invoice-42\",\n  \"externalSystem\": \"demo-erp\",\n  \"externalType\": \"bill\",\n  \"externalNumber\": \"DEMO-BILL-42\",\n  \"requestId\": \"demo-external-42\",\n  \"metadata\": {}\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "3cad4db7-9640-5f32-b9b3-f33144a97ed8",
+        "type": "incoming",
+        "content": "{\n  \"aggregateType\": \"invoice\",\n  \"aggregateId\": \"invoice-42\",\n  \"externalSystem\": \"demo-erp\",\n  \"externalType\": \"bill\",\n  \"externalNumber\": \"DEMO-BILL-42\",\n  \"requestId\": \"demo-external-42\",\n  \"id\": \"ext-42\",\n  \"metadataJson\": \"{}\",\n  \"createdAt\": \"2026-12-02T05:00:00Z\"\n}"
+      }
+    ]
+  }
+}

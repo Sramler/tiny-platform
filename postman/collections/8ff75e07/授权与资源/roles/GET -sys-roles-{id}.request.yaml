@@ -1,0 +1,32 @@
+$kind: http-request
+id: 71a78b17-309b-5d10-b170-a7147a561992
+name: GET /sys/roles/{id}
+description: |-
+  GET /sys/roles/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取列表的 content[].id。查不到可读角色时返回 404。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleController.java:26`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().name).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-{id}.resources/examples
+order: 4000

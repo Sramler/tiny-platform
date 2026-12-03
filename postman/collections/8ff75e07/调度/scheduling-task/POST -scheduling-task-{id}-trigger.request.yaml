@@ -1,0 +1,46 @@
+$kind: http-request
+id: f7c0612f-f7fb-555d-af22-d612fadcd18b
+name: POST /scheduling/task/{id}/trigger
+description: |-
+  POST /scheduling/task/{id}/trigger
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 取任务详情。Body 的 expectedTaskRevision 取详情 revision。响应 id 为任务实例 ID。 Body 还需 commandId（新操作 UUID），字段均为字符串。相同命令重试复用 UUID。使用同一会话 CSRF。 示例标识与修订号为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingRuntimeCommandController.java:14`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/task/:id/trigger"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{triggerCommandId}}",
+      "expectedTaskRevision": "{{triggerExpectedTaskRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("调度触发响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.match(/^[1-9][0-9]*$/); pm.expect(body.revision).to.be.a("string"); pm.expect(body.kind).to.eql("task-instance"); });
+    language: text/javascript
+examples: ./.resources/POST -scheduling-task-{id}-trigger.resources/examples
+order: 2000

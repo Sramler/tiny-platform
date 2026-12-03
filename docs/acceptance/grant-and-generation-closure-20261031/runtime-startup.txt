@@ -1,0 +1,4 @@
+2026-10-31 20:02:43.474 [main] INFO  liquibase.ui traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Database is up to date, no changesets to execute
+2026-10-31 20:02:43.474 [main] INFO  liquibase.ui traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Database is up to date, no changesets to execute
+2026-10-31 20:03:03.521 [main] INFO  com.tiny.platform.boot.TinyPlatformBootApplication traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Started TinyPlatformBootApplication in 30.034 seconds (process running for 31.942)
+2026-10-31 20:03:03.521 [main] INFO  com.tiny.platform.boot.TinyPlatformBootApplication traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Started TinyPlatformBootApplication in 30.034 seconds (process running for 31.942)

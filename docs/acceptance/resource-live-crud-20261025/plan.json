@@ -1,0 +1,78 @@
+{
+  "prefix": "verify-resource-20261025-1455",
+  "resources": [
+    {
+      "kind": "MENU",
+      "id": "4544",
+      "definition": {
+        "definition": {
+          "name": "verify-resource-20261025-1455-directory",
+          "title": "验收临时目录",
+          "url": "/verify-resource-20261025-1455",
+          "icon": "",
+          "showIcon": false,
+          "sort": 9999,
+          "component": "",
+          "redirect": "",
+          "hidden": true,
+          "keepAlive": false,
+          "type": 0,
+          "parentId": null,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "kind": "MENU",
+      "id": 4545,
+      "definition": {
+        "definition": {
+          "name": "verify-resource-20261025-1455-page",
+          "title": "验收临时页面",
+          "url": "/verify-resource-20261025-1455/page",
+          "icon": "",
+          "showIcon": false,
+          "sort": 9999,
+          "component": "",
+          "redirect": "",
+          "hidden": true,
+          "keepAlive": false,
+          "type": 1,
+          "parentId": 4544,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "kind": "TAB",
+      "id": 9860,
+      "definition": {
+        "name": "verify-resource-20261025-1455-tab",
+        "title": "验收临时页签",
+        "actionKey": "verify-tab",
+        "pagePath": "/verify-resource-20261025-1455/page",
+        "presentationKind": "TAB",
+        "parentMenuId": 4545,
+        "parentUiActionId": null,
+        "sort": 9999,
+        "enabled": true
+      }
+    },
+    {
+      "kind": "UI_ACTION",
+      "id": 9861,
+      "definition": {
+        "name": "verify-resource-20261025-1455-button",
+        "title": "验收临时按钮",
+        "actionKey": "verify-button",
+        "pagePath": "/verify-resource-20261025-1455/page",
+        "presentationKind": "UI_ACTION",
+        "parentMenuId": 4545,
+        "parentUiActionId": null,
+        "sort": 9999,
+        "enabled": true
+      }
+    }
+  ],
+  "cleanup": "DELETE only exact IDs created by this run, child before parent; no requirements/dependencies/navigation grants added."
+}

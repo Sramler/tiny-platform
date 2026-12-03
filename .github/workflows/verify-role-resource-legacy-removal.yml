@@ -4,15 +4,21 @@ on:
   push:
     branches: [sb4]
     paths:
-      - 'tiny-oauth-server/**'
-      - 'tiny-web/**'
+      - 'tiny-*/**'
+      - '!tiny-platform-ui/**'
+      - '!tiny-ui-contracts/**'
+      - 'scripts/platform/**'
+      - '.github/actions/**'
       - '.github/workflows/verify-role-resource-legacy-removal.yml'
       - 'pom.xml'
   pull_request:
     branches: [sb4]
     paths:
-      - 'tiny-oauth-server/**'
-      - 'tiny-web/**'
+      - 'tiny-*/**'
+      - '!tiny-platform-ui/**'
+      - '!tiny-ui-contracts/**'
+      - 'scripts/platform/**'
+      - '.github/actions/**'
       - '.github/workflows/verify-role-resource-legacy-removal.yml'
       - 'pom.xml'
   workflow_dispatch:
@@ -40,4 +46,4 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ripgrep
 
       - name: Run legacy removal proof pack
-        run: bash tiny-oauth-server/scripts/verify-role-resource-legacy-removal-proof-pack.sh
+        run: bash scripts/platform/verify-role-resource-legacy-removal-proof-pack.sh

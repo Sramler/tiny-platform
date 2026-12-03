@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "normalizedRecords": 17,
+  "remainingAuthorityIdentifiers": 0,
+  "preservedIdsAndRelations": true,
+  "preservedEnabledStates": {
+    "enabled": 13,
+    "disabled": 4
+  },
+  "realSpringLiquibase": {
+    "id": "475-normalize-presentation-identifiers",
+    "executedAt": "2026-10-25 13:19:18",
+    "checksum": "9:3be9b7a3bfacfd0ec41547f03d7d439f",
+    "debugPid": 77722
+  },
+  "tests": 58,
+  "realApiClosure": {
+    "mapped": 530,
+    "unmapped": 0,
+    "errors": 0
+  },
+  "policyEpoch": 13,
+  "accountsAndPermissionsUnchanged": true,
+  "screenshots": [
+    "identifiers-after.png",
+    "api-dependencies-after.png"
+  ]
+}

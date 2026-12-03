@@ -1,0 +1,54 @@
+{
+  "capturedAt": "2026-11-09T18:26:51.956269+08:00",
+  "endpoint": [
+    {
+      "id": 22004,
+      "uri": "/platform/identities/{userId}/password-reset",
+      "name": "platform-identity-password-reset",
+      "method": "POST",
+      "enabled": 1,
+      "requiredPermissionId": 21928,
+      "requirementsRevision": 1
+    }
+  ],
+  "requirements": [
+    {
+      "id": 35002,
+      "group": 0,
+      "negated": 0,
+      "endpointId": 22004,
+      "permission": "platform:identity:password:reset",
+      "permissionId": 21928
+    },
+    {
+      "id": 35263,
+      "group": 0,
+      "negated": 0,
+      "endpointId": 22004,
+      "permission": "platform:identity:password:read",
+      "permissionId": 21927
+    }
+  ],
+  "receipt": [
+    {
+      "sha256": "6ff149a0c2ae4776f06176bc70bc791e15ffa6a023f08c69691dbd135b60005a",
+      "migration": "509-api-reset-execution-requirements",
+      "digestValid": true
+    }
+  ],
+  "liquibase": [
+    {
+      "id": "509-api-reset-execution-requirements",
+      "file": "db/changelog/509-api-reset-execution-requirements.yaml",
+      "type": "EXECUTED",
+      "executedAt": "2026-11-09 18:25:44.000000"
+    }
+  ],
+  "head": [
+    {
+      "policyEpoch": 17,
+      "configurationDigest": "81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886",
+      "configurationRevision": 5
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+$kind: http-example
+id: 3c78ed5d-9e04-5cc0-a236-908a0d7ef4fa
+request:
+  url: "{{baseUrl}}/process/definition/:processDefinitionId/xml"
+  method: GET
+  pathVariables:
+    - key: processDefinitionId
+      value: example_process:1:example
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:example\">\n  <process id=\"example_process\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><endEvent id=\"end\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n  </process>\n</definitions>"
+      }
+order: 1000

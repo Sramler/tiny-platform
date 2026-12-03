@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 435-self-service-menu-dependencies
+      author: tiny-platform
+      comment: Account pages require their mandatory owner reads; optional avatar access remains separately authorized.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: '0'
+            sql: |
+              SELECT COUNT(*) FROM menu m
+              WHERE m.type=1 AND m.path IN('/profile/center','/profile/setting')
+                AND (SELECT COUNT(*) FROM permission p WHERE p.tenant_id <=> m.tenant_id AND p.enabled=TRUE AND p.permission_code=IF(m.resource_level='PLATFORM','platform:self:profile:read','system:self:profile:read'))<>1
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              UPDATE menu_permission_requirement r
+              JOIN menu m ON m.id=r.menu_id AND m.tenant_id <=> r.tenant_id
+              JOIN permission oldp ON oldp.id=r.permission_id AND oldp.tenant_id <=> m.tenant_id
+              JOIN permission newp ON newp.tenant_id <=> m.tenant_id AND newp.enabled=TRUE AND newp.permission_code=IF(m.resource_level='PLATFORM','platform:self:profile:read','system:self:profile:read')
+              SET r.permission_id=newp.id,r.updated_at=NOW()
+              WHERE m.type=1 AND m.path='/profile/center' AND r.requirement_group=1 AND r.negated=FALSE
+                AND oldp.permission_code=IF(m.resource_level='PLATFORM','platform:user:avatar:read','system:user:avatar:read');
+              DELETE r FROM menu_permission_requirement r
+              JOIN menu m ON m.id=r.menu_id AND m.tenant_id <=> r.tenant_id
+              JOIN permission p ON p.id=r.permission_id AND p.tenant_id <=> m.tenant_id
+              WHERE m.type=1 AND m.path='/profile/setting' AND r.requirement_group=1 AND r.negated=FALSE
+                AND p.permission_code=IF(m.resource_level='PLATFORM','platform:user:avatar:read','system:user:avatar:read')
+                AND EXISTS(SELECT 1 FROM permission ownp WHERE ownp.tenant_id <=> m.tenant_id AND ownp.enabled=TRUE AND ownp.permission_code=IF(m.resource_level='PLATFORM','platform:self:profile:read','system:self:profile:read'));
+              UPDATE menu m JOIN permission p ON p.tenant_id <=> m.tenant_id AND p.enabled=TRUE AND p.permission_code=IF(m.resource_level='PLATFORM','platform:self:profile:read','system:self:profile:read')
+              SET m.required_permission_id=p.id,m.permission=p.permission_code,m.updated_at=NOW()
+              WHERE m.type=1 AND m.path='/profile/center';
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',m.tenant_id,IF(m.tenant_id IS NULL,'PLATFORM','TENANT'),m.tenant_id,UUID(),1,'self-service-menu-dependencies',NOW(),NOW()
+              FROM (SELECT DISTINCT tenant_id FROM menu WHERE type=1 AND path IN('/profile/center','/profile/setting')) m
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='self-service-menu-dependencies',updated_at=NOW();

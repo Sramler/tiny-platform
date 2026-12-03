@@ -1,0 +1,32 @@
+$kind: http-request
+id: fc0502fa-d20c-5040-82a7-cd04c62647c7
+name: DELETE /platform/audit/authorization/purge
+description: |-
+  使用与接口匹配的平台活动作用域和获授权的同源会话。写请求需同一会话的 CSRF。
+
+  仅允许 retentionDays 查询参数，整数 1–3650，默认 90。清理范围由服务端根据当前作用域决定。该操作删除超过保留期限的记录，调用前确认授权和保留策略。无请求体。deleted 表示删除条数。
+
+  示例使用虚构条件或空结果。
+
+  实现来源：`tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/PlatformAuthorizationAuditController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/audit/authorization/purge?retentionDays=90"
+method: DELETE
+headers:
+  Accept: application/json
+queryParams:
+  - key: retentionDays
+    value: "90"
+    description: int · 可选，默认 90
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('审计接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.deleted).to.be.a('number').and.at.least(0); pm.expect(body.retentionDays).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/DELETE -platform-audit-authorization-purge.resources/examples
+order: 5000

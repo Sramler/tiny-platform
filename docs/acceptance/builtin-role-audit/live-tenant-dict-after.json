@@ -1,0 +1,98 @@
+{
+  "url": "http://localhost:5173/system/dict",
+  "projection": {
+    "status": 200,
+    "body": {
+      "actorId": "1",
+      "tenantId": "1",
+      "policyEpoch": "17",
+      "validUntil": "2026-11-04T04:12:15.274Z",
+      "items": [
+        {
+          "id": "9438",
+          "actionKey": "type",
+          "title": "字典类型",
+          "conditional": false
+        },
+        {
+          "id": "9439",
+          "actionKey": "item",
+          "title": "字典项",
+          "conditional": false
+        },
+        {
+          "id": "5820",
+          "actionKey": "dict-type-create",
+          "title": "字典类型新增",
+          "conditional": false
+        },
+        {
+          "id": "5821",
+          "actionKey": "dict-type-delete",
+          "title": "字典类型删除",
+          "conditional": false
+        },
+        {
+          "id": "5818",
+          "actionKey": "dict-item-create",
+          "title": "字典项新增",
+          "conditional": false
+        },
+        {
+          "id": "5819",
+          "actionKey": "dict-item-delete",
+          "title": "字典项删除",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  "buttons": [
+    "搜 索",
+    "重 置",
+    "新建",
+    "ENABLE_STATUS",
+    "删除",
+    "查看",
+    "查看字典项",
+    "YES_NO",
+    "删除",
+    "查看",
+    "查看字典项",
+    "BOOLEAN_FLAG",
+    "删除",
+    "查看",
+    "查看字典项",
+    "DELETE_FLAG",
+    "删除",
+    "查看",
+    "查看字典项",
+    "DATA_STATUS",
+    "删除",
+    "查看",
+    "查看字典项",
+    "AUDIT_STATUS",
+    "删除",
+    "查看",
+    "查看字典项",
+    "USER_STATUS",
+    "删除",
+    "查看",
+    "查看字典项",
+    "ACCOUNT_STATUS",
+    "删除",
+    "查看",
+    "查看字典项",
+    "USER_TYPE",
+    "删除",
+    "查看",
+    "查看字典项",
+    "ROLE_TYPE",
+    "删除",
+    "查看",
+    "查看字典项",
+    "",
+    ""
+  ],
+  "editButtons": 0
+}

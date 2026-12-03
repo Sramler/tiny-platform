@@ -1,0 +1,873 @@
+[
+  {
+    "id": 914,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "914",
+        "revision": "16",
+        "createdBy": "3303",
+        "taskId": "858",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "routedWorkerId": "worker-5c524673",
+        "status": "SUCCESS",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51",
+        "name": "授权验收 BEAN 异步 / A / review20261105",
+        "executor": "bean:demoBeanAsync",
+        "createdAt": "2026-11-05T21:51",
+        "updatedAt": "2026-11-05T21:51:05",
+        "commandRevision": "16",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "SUCCESS"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "SUCCESS",
+          "startTime": "2026-11-05T21:51:01",
+          "endTime": "2026-11-05T21:51:05",
+          "durationMs": "4217",
+          "worker": "worker-5c524673",
+          "result": "{\"sum\": 42, \"mode\": \"BEAN\", \"attempt\": 1, \"transport\": \"java\"}",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "914:1"
+      },
+      "events": [
+        {
+          "id": "233",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "7169d4388386676c46148ce6b5c2c624",
+          "time": "2026-11-05T21:51:00.720448"
+        },
+        {
+          "id": "234",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；Handler ID：bean:demoBeanAsync",
+          "traceId": "7169d4388386676c46148ce6b5c2c624",
+          "time": "2026-11-05T21:51:00.764382"
+        },
+        {
+          "id": "235",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；Handler ID：bean:demoBeanAsync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "7169d4388386676c46148ce6b5c2c624",
+          "time": "2026-11-05T21:51:00.892175"
+        },
+        {
+          "id": "236",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=BEAN，结果方式=CALLBACK",
+          "traceId": "7169d4388386676c46148ce6b5c2c624",
+          "time": "2026-11-05T21:51:00.922126"
+        },
+        {
+          "id": "237",
+          "attempt": 1,
+          "event": "ACCEPTED",
+          "message": "ACCEPTED",
+          "traceId": "7169d4388386676c46148ce6b5c2c624",
+          "time": "2026-11-05T21:51:00.974928"
+        },
+        {
+          "id": "238",
+          "attempt": 1,
+          "event": "POLL_RESULT",
+          "message": "RUNNING",
+          "traceId": "699c044aef5e6b8d93d88a7c026c57c2",
+          "time": "2026-11-05T21:51:01.934161"
+        },
+        {
+          "id": "239",
+          "attempt": 1,
+          "event": "RUNNING",
+          "message": "RUNNING",
+          "traceId": "699c044aef5e6b8d93d88a7c026c57c2",
+          "time": "2026-11-05T21:51:01.949667"
+        },
+        {
+          "id": "240",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"java\",\"sum\":42,\"mode\":\"BEAN\",\"attempt\":1}",
+          "time": "2026-11-05T21:51:04.992618"
+        },
+        {
+          "id": "241",
+          "attempt": 1,
+          "event": "CALLBACK",
+          "message": "SUCCESS",
+          "time": "2026-11-05T21:51:05.015533"
+        },
+        {
+          "id": "242",
+          "attempt": 1,
+          "event": "COMPLETED",
+          "message": "业务成功，结束确认完成",
+          "traceId": "a876a9584ee019052ddc3dd6c7998ac3",
+          "time": "2026-11-05T21:51:05.235332"
+        }
+      ],
+      "nextCursor": "242",
+      "hasMore": false
+    }
+  },
+  {
+    "id": 915,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "915",
+        "revision": "9",
+        "createdBy": "3303",
+        "taskId": "859",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "routedWorkerId": "worker-5c524673",
+        "status": "SUCCESS",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51:05",
+        "name": "授权验收 BEAN 同步 / A / review20261105",
+        "executor": "bean:demoBeanSync",
+        "createdAt": "2026-11-05T21:51:05",
+        "updatedAt": "2026-11-05T21:51:06",
+        "commandRevision": "9",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "SUCCESS"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "SUCCESS",
+          "startTime": "2026-11-05T21:51:06",
+          "endTime": "2026-11-05T21:51:06",
+          "durationMs": "394",
+          "worker": "worker-5c524673",
+          "result": "{\"sum\": 42, \"mode\": \"BEAN\", \"attempt\": 1, \"transport\": \"java\"}",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "915:1"
+      },
+      "events": [
+        {
+          "id": "243",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "65f82de50e0e709912f12995e44eb1e3",
+          "time": "2026-11-05T21:51:05.540212"
+        },
+        {
+          "id": "244",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；Handler ID：bean:demoBeanSync",
+          "traceId": "65f82de50e0e709912f12995e44eb1e3",
+          "time": "2026-11-05T21:51:05.555620"
+        },
+        {
+          "id": "245",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；Handler ID：bean:demoBeanSync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "65f82de50e0e709912f12995e44eb1e3",
+          "time": "2026-11-05T21:51:05.596342"
+        },
+        {
+          "id": "246",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=BEAN，结果方式=SYNC",
+          "traceId": "65f82de50e0e709912f12995e44eb1e3",
+          "time": "2026-11-05T21:51:05.608740"
+        },
+        {
+          "id": "247",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"java\",\"sum\":42,\"mode\":\"BEAN\",\"attempt\":1}",
+          "traceId": "65f82de50e0e709912f12995e44eb1e3",
+          "time": "2026-11-05T21:51:05.621927"
+        },
+        {
+          "id": "248",
+          "attempt": 1,
+          "event": "COMPLETED",
+          "message": "业务成功，结束确认完成",
+          "traceId": "d03b6d69c0ff979853d52e39cc4b3d7d",
+          "time": "2026-11-05T21:51:06.414381"
+        }
+      ],
+      "nextCursor": "248",
+      "hasMore": false
+    }
+  },
+  {
+    "id": 916,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "916",
+        "revision": "16",
+        "createdBy": "3303",
+        "taskId": "860",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "worker": "worker-5c524673",
+        "routedWorkerId": "worker-5c524673",
+        "status": "RUNNING",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51:07",
+        "name": "授权验收 GRPC 异步 / A / review20261105",
+        "executor": "grpc:demoGrpcAsync",
+        "createdAt": "2026-11-05T21:51:07",
+        "updatedAt": "2026-11-05T21:51:11",
+        "commandRevision": "16",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "RUNNING"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RUNNING",
+          "startTime": "2026-11-05T21:51:07",
+          "worker": "worker-5c524673",
+          "result": "",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "WAITING_RESULT: SUCCESS",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "916:1"
+      },
+      "events": [
+        {
+          "id": "249",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "e49601b51e3bcf198bce3a40e1eddc2b",
+          "time": "2026-11-05T21:51:06.970491"
+        },
+        {
+          "id": "250",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；运行模式：GRPC；目标配置 ID：demoGrpcAsync",
+          "traceId": "e49601b51e3bcf198bce3a40e1eddc2b",
+          "time": "2026-11-05T21:51:06.987674"
+        },
+        {
+          "id": "251",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；运行模式：GRPC；目标配置 ID：demoGrpcAsync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "e49601b51e3bcf198bce3a40e1eddc2b",
+          "time": "2026-11-05T21:51:07.034291"
+        },
+        {
+          "id": "252",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=GRPC，结果方式=CALLBACK",
+          "traceId": "e49601b51e3bcf198bce3a40e1eddc2b",
+          "time": "2026-11-05T21:51:07.045650"
+        },
+        {
+          "id": "253",
+          "attempt": 1,
+          "event": "ACCEPTED",
+          "message": "ACCEPTED",
+          "traceId": "e49601b51e3bcf198bce3a40e1eddc2b",
+          "time": "2026-11-05T21:51:07.316596"
+        },
+        {
+          "id": "254",
+          "attempt": 1,
+          "event": "POLL_RESULT",
+          "message": "RUNNING",
+          "traceId": "197031313954e81314d62fac36353a08",
+          "time": "2026-11-05T21:51:07.623510"
+        },
+        {
+          "id": "255",
+          "attempt": 1,
+          "event": "RUNNING",
+          "message": "RUNNING",
+          "traceId": "197031313954e81314d62fac36353a08",
+          "time": "2026-11-05T21:51:07.650050"
+        },
+        {
+          "id": "256",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"grpc-protobuf-loopback\",\"sum\":42,\"mode\":\"GRPC\",\"attempt\":1}",
+          "time": "2026-11-05T21:51:11.313689"
+        },
+        {
+          "id": "257",
+          "attempt": 1,
+          "event": "CALLBACK",
+          "message": "SUCCESS",
+          "time": "2026-11-05T21:51:11.330973"
+        }
+      ],
+      "nextCursor": "257",
+      "hasMore": false
+    }
+  },
+  {
+    "id": 917,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "917",
+        "revision": "9",
+        "createdBy": "3303",
+        "taskId": "861",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "routedWorkerId": "worker-5c524673",
+        "status": "SUCCESS",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51:12",
+        "name": "授权验收 GRPC 同步 / A / review20261105",
+        "executor": "grpc:demoGrpcSync",
+        "createdAt": "2026-11-05T21:51:12",
+        "updatedAt": "2026-11-05T21:51:12",
+        "commandRevision": "9",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "SUCCESS"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "SUCCESS",
+          "startTime": "2026-11-05T21:51:12",
+          "endTime": "2026-11-05T21:51:12",
+          "durationMs": "398",
+          "worker": "worker-5c524673",
+          "result": "{\"sum\": 42, \"mode\": \"GRPC\", \"attempt\": 1, \"transport\": \"grpc-protobuf-loopback\"}",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "917:1"
+      },
+      "events": [
+        {
+          "id": "258",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "66f7cb8b76694f21cb53313cc353fe8b",
+          "time": "2026-11-05T21:51:11.722475"
+        },
+        {
+          "id": "259",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；运行模式：GRPC；目标配置 ID：demoGrpcSync",
+          "traceId": "66f7cb8b76694f21cb53313cc353fe8b",
+          "time": "2026-11-05T21:51:11.736050"
+        },
+        {
+          "id": "260",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；运行模式：GRPC；目标配置 ID：demoGrpcSync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "66f7cb8b76694f21cb53313cc353fe8b",
+          "time": "2026-11-05T21:51:11.775935"
+        },
+        {
+          "id": "261",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=GRPC，结果方式=SYNC",
+          "traceId": "66f7cb8b76694f21cb53313cc353fe8b",
+          "time": "2026-11-05T21:51:11.787421"
+        },
+        {
+          "id": "262",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"grpc-protobuf-loopback\",\"sum\":42,\"mode\":\"GRPC\",\"attempt\":1}",
+          "traceId": "66f7cb8b76694f21cb53313cc353fe8b",
+          "time": "2026-11-05T21:51:11.802493"
+        },
+        {
+          "id": "263",
+          "attempt": 1,
+          "event": "COMPLETED",
+          "message": "业务成功，结束确认完成",
+          "traceId": "76cc78dd5d3871719a36627ab9857903",
+          "time": "2026-11-05T21:51:12.426689"
+        }
+      ],
+      "nextCursor": "263",
+      "hasMore": false
+    }
+  },
+  {
+    "id": 918,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "918",
+        "revision": "18",
+        "createdBy": "3303",
+        "taskId": "862",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "routedWorkerId": "worker-5c524673",
+        "status": "SUCCESS",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51:13",
+        "name": "授权验收 HTTP 异步 / A / review20261105",
+        "executor": "http:demoHttpAsync",
+        "createdAt": "2026-11-05T21:51:13",
+        "updatedAt": "2026-11-05T21:51:17",
+        "commandRevision": "18",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "SUCCESS"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "SUCCESS",
+          "startTime": "2026-11-05T21:51:13",
+          "endTime": "2026-11-05T21:51:17",
+          "durationMs": "4337",
+          "worker": "worker-5c524673",
+          "result": "{\"sum\": 42, \"mode\": \"HTTP\", \"attempt\": 1, \"transport\": \"http-loopback\"}",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "918:1"
+      },
+      "events": [
+        {
+          "id": "264",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "310230161539f8601f60733e9428d836",
+          "time": "2026-11-05T21:51:13.167299"
+        },
+        {
+          "id": "265",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；运行模式：HTTP；目标配置 ID：demoHttpAsync",
+          "traceId": "310230161539f8601f60733e9428d836",
+          "time": "2026-11-05T21:51:13.183610"
+        },
+        {
+          "id": "266",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；运行模式：HTTP；目标配置 ID：demoHttpAsync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "310230161539f8601f60733e9428d836",
+          "time": "2026-11-05T21:51:13.225122"
+        },
+        {
+          "id": "267",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=HTTP，结果方式=CALLBACK",
+          "traceId": "310230161539f8601f60733e9428d836",
+          "time": "2026-11-05T21:51:13.236111"
+        },
+        {
+          "id": "268",
+          "attempt": 1,
+          "event": "ACCEPTED",
+          "message": "ACCEPTED",
+          "traceId": "310230161539f8601f60733e9428d836",
+          "time": "2026-11-05T21:51:13.296913"
+        },
+        {
+          "id": "269",
+          "attempt": 1,
+          "event": "POLL_RESULT",
+          "message": "RUNNING",
+          "traceId": "cb2198809df46244c77385d491a73ed6",
+          "time": "2026-11-05T21:51:13.656105"
+        },
+        {
+          "id": "270",
+          "attempt": 1,
+          "event": "RUNNING",
+          "message": "RUNNING",
+          "traceId": "cb2198809df46244c77385d491a73ed6",
+          "time": "2026-11-05T21:51:13.677827"
+        },
+        {
+          "id": "271",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"http-loopback\",\"sum\":42,\"mode\":\"HTTP\",\"attempt\":1}",
+          "time": "2026-11-05T21:51:17.316964"
+        },
+        {
+          "id": "272",
+          "attempt": 1,
+          "event": "COMPLETED",
+          "message": "业务成功，结束确认完成",
+          "traceId": "19c5551384147fa466d15a4bb78c5821",
+          "time": "2026-11-05T21:51:17.354458"
+        }
+      ],
+      "nextCursor": "272",
+      "hasMore": false
+    }
+  },
+  {
+    "id": 919,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "919",
+        "revision": "9",
+        "createdBy": "3303",
+        "taskId": "863",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "routedWorkerId": "worker-5c524673",
+        "status": "SUCCESS",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51:18",
+        "name": "授权验收 HTTP 同步 / A / review20261105",
+        "executor": "http:demoHttpSync",
+        "createdAt": "2026-11-05T21:51:18",
+        "updatedAt": "2026-11-05T21:51:19",
+        "commandRevision": "9",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "SUCCESS"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "SUCCESS",
+          "startTime": "2026-11-05T21:51:18",
+          "endTime": "2026-11-05T21:51:19",
+          "durationMs": "586",
+          "worker": "worker-5c524673",
+          "result": "{\"sum\": 42, \"mode\": \"HTTP\", \"attempt\": 1, \"transport\": \"http-loopback\"}",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "919:1"
+      },
+      "events": [
+        {
+          "id": "273",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "91d71a996c99edf435925c51d5d14d32",
+          "time": "2026-11-05T21:51:17.891360"
+        },
+        {
+          "id": "274",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；运行模式：HTTP；目标配置 ID：demoHttpSync",
+          "traceId": "91d71a996c99edf435925c51d5d14d32",
+          "time": "2026-11-05T21:51:17.908315"
+        },
+        {
+          "id": "275",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；运行模式：HTTP；目标配置 ID：demoHttpSync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "91d71a996c99edf435925c51d5d14d32",
+          "time": "2026-11-05T21:51:17.943145"
+        },
+        {
+          "id": "276",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=HTTP，结果方式=SYNC",
+          "traceId": "91d71a996c99edf435925c51d5d14d32",
+          "time": "2026-11-05T21:51:17.954427"
+        },
+        {
+          "id": "277",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"http-loopback\",\"sum\":42,\"mode\":\"HTTP\",\"attempt\":1}",
+          "traceId": "91d71a996c99edf435925c51d5d14d32",
+          "time": "2026-11-05T21:51:17.968432"
+        },
+        {
+          "id": "278",
+          "attempt": 1,
+          "event": "COMPLETED",
+          "message": "业务成功，结束确认完成",
+          "traceId": "862372f11af7763e24d50b1255131896",
+          "time": "2026-11-05T21:51:18.608244"
+        }
+      ],
+      "nextCursor": "278",
+      "hasMore": false
+    }
+  },
+  {
+    "id": 920,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "920",
+        "revision": "16",
+        "createdBy": "3303",
+        "taskId": "864",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "worker": "worker-5c524673",
+        "routedWorkerId": "worker-5c524673",
+        "status": "RUNNING",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51:19",
+        "name": "授权验收 SHELL 异步 / A / review20261105",
+        "executor": "shell:demoShellAsync",
+        "createdAt": "2026-11-05T21:51:19",
+        "updatedAt": "2026-11-05T21:51:23",
+        "commandRevision": "16",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "RUNNING"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RUNNING",
+          "startTime": "2026-11-05T21:51:19",
+          "worker": "worker-5c524673",
+          "result": "",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "WAITING_RESULT: SUCCESS",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "920:1"
+      },
+      "events": [
+        {
+          "id": "279",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "6d97983ce06dc2c1ab8f309311ebfbc5",
+          "time": "2026-11-05T21:51:19.347188"
+        },
+        {
+          "id": "280",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；运行模式：SHELL；传输：SSH 远端介质；目标配置 ID：demoShellAsync",
+          "traceId": "6d97983ce06dc2c1ab8f309311ebfbc5",
+          "time": "2026-11-05T21:51:19.361537"
+        },
+        {
+          "id": "281",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；运行模式：SHELL；传输：SSH 远端介质；目标配置 ID：demoShellAsync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "6d97983ce06dc2c1ab8f309311ebfbc5",
+          "time": "2026-11-05T21:51:19.410524"
+        },
+        {
+          "id": "282",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=SHELL，结果方式=CALLBACK",
+          "traceId": "6d97983ce06dc2c1ab8f309311ebfbc5",
+          "time": "2026-11-05T21:51:19.422118"
+        },
+        {
+          "id": "283",
+          "attempt": 1,
+          "event": "ACCEPTED",
+          "message": "ACCEPTED",
+          "traceId": "6d97983ce06dc2c1ab8f309311ebfbc5",
+          "time": "2026-11-05T21:51:19.433536"
+        },
+        {
+          "id": "284",
+          "attempt": 1,
+          "event": "POLL_RESULT",
+          "message": "RUNNING",
+          "traceId": "36283dc88f05282d81d0e5a102e34716",
+          "time": "2026-11-05T21:51:19.850379"
+        },
+        {
+          "id": "285",
+          "attempt": 1,
+          "event": "RUNNING",
+          "message": "RUNNING",
+          "traceId": "36283dc88f05282d81d0e5a102e34716",
+          "time": "2026-11-05T21:51:19.886341"
+        },
+        {
+          "id": "286",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"whitelist-process\",\"sum\":42,\"mode\":\"SHELL\",\"attempt\":1}",
+          "time": "2026-11-05T21:51:23.533561"
+        },
+        {
+          "id": "287",
+          "attempt": 1,
+          "event": "CALLBACK",
+          "message": "SUCCESS",
+          "time": "2026-11-05T21:51:23.563590"
+        }
+      ],
+      "nextCursor": "287",
+      "hasMore": false
+    }
+  },
+  {
+    "id": 921,
+    "status": 200,
+    "result": {
+      "instance": {
+        "id": "921",
+        "revision": "9",
+        "createdBy": "3303",
+        "taskId": "865",
+        "nodeType": "TASK",
+        "attemptNo": 1,
+        "routedWorkerId": "worker-5c524673",
+        "status": "SUCCESS",
+        "triggerType": "MANUAL",
+        "scheduledAt": "2026-11-05T21:51:24",
+        "name": "授权验收 SHELL 同步 / A / review20261105",
+        "executor": "shell:demoShellSync",
+        "createdAt": "2026-11-05T21:51:24",
+        "updatedAt": "2026-11-05T21:51:25",
+        "commandRevision": "9",
+        "attempt": 1,
+        "source": "MANUAL",
+        "dispatchStatus": "SUCCESS"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "SUCCESS",
+          "startTime": "2026-11-05T21:51:24",
+          "endTime": "2026-11-05T21:51:25",
+          "durationMs": "561",
+          "worker": "worker-5c524673",
+          "result": "{\"sum\": 42, \"mode\": \"SHELL\", \"attempt\": 1, \"transport\": \"whitelist-process\"}",
+          "error": ""
+        }
+      ],
+      "selectedAttempt": 1,
+      "diagnostic": "",
+      "handler": {
+        "phase": "SUCCESS",
+        "errorCode": "",
+        "remoteId": "921:1"
+      },
+      "events": [
+        {
+          "id": "288",
+          "attempt": 1,
+          "event": "DISPATCHED",
+          "message": "Worker: worker-5c524673",
+          "traceId": "6510386f492bc6add6c966ea6e6e20d2",
+          "time": "2026-11-05T21:51:24.109070"
+        },
+        {
+          "id": "289",
+          "attempt": 1,
+          "event": "EXECUTION_STARTED",
+          "message": "Worker 开始处理；运行模式：SHELL；传输：SSH 远端介质；目标配置 ID：demoShellSync",
+          "traceId": "6510386f492bc6add6c966ea6e6e20d2",
+          "time": "2026-11-05T21:51:24.121961"
+        },
+        {
+          "id": "290",
+          "attempt": 1,
+          "event": "SUBMITTING",
+          "message": "本地校验通过，准备向执行端提交；运行模式：SHELL；传输：SSH 远端介质；目标配置 ID：demoShellSync；此阶段尚不能判定远端已接受或业务成功",
+          "traceId": "6510386f492bc6add6c966ea6e6e20d2",
+          "time": "2026-11-05T21:51:24.156073"
+        },
+        {
+          "id": "291",
+          "attempt": 1,
+          "event": "OUTPUT",
+          "message": "示例业务开始，运行模式=SHELL，结果方式=SYNC",
+          "traceId": "6510386f492bc6add6c966ea6e6e20d2",
+          "time": "2026-11-05T21:51:24.167470"
+        },
+        {
+          "id": "292",
+          "attempt": 1,
+          "event": "SUCCESS",
+          "message": "{\"transport\":\"whitelist-process\",\"sum\":42,\"mode\":\"SHELL\",\"attempt\":1}",
+          "traceId": "6510386f492bc6add6c966ea6e6e20d2",
+          "time": "2026-11-05T21:51:24.189491"
+        },
+        {
+          "id": "293",
+          "attempt": 1,
+          "event": "COMPLETED",
+          "message": "业务成功，结束确认完成",
+          "traceId": "c369638920fdf652adc8b6d1da41e66c",
+          "time": "2026-11-05T21:51:24.594112"
+        }
+      ],
+      "nextCursor": "293",
+      "hasMore": false
+    }
+  }
+]

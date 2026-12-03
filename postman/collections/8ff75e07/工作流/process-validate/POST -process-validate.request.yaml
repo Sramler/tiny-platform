@@ -1,0 +1,44 @@
+$kind: http-request
+id: bdd6d31c-8714-5947-897e-7ed467808ab9
+name: POST /process/validate
+description: |-
+  POST /process/validate
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  调用契约：Body 为原始 BPMN XML，Content-Type 为 application/xml，与前端校验调用一致。通过 valid 判断是否通过，warnings 提供附加信息。
+
+  使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:355`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/validate"
+method: POST
+headers:
+  Content-Type: application/xml
+body:
+  type: xml
+  content: |-
+    <?xml version="1.0" encoding="UTF-8"?>
+    <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" targetNamespace="urn:tiny:example">
+      <process id="example_process" isExecutable="true">
+        <startEvent id="start"/><endEvent id="end"/>
+        <sequenceFlow id="flow" sourceRef="start" targetRef="end"/>
+      </process>
+    </definitions>
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作流响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.valid).to.be.a("boolean"); pm.expect(body.warnings).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/POST -process-validate.resources/examples
+order: 1000

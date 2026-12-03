@@ -1,0 +1,41 @@
+$kind: http-request
+id: 06bf0f06-32e1-53d2-b377-8b207ae58dcc
+name: GET /sys/scheduling/chains/{chainId}/versions
+description: |-
+  GET /sys/scheduling/chains/{chainId}/versions
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 10）。
+
+  路径参数
+  - `chainId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path chainId 取所选链。Query page 从 0 开始，size 默认 10，前端选择已发布版本时传 200。content 包含版本 id、revision、status、activatedAt、publishedBodyRevision；只有唯一 ACTIVE 且有 activatedAt 的版本可用于触发。 示例标识与修订号为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingChainVersionController.java:10`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/scheduling/chains/:chainId/versions?page=0&size=200"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "200"
+    description: int · 可选，默认 10
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度触发响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); pm.expect(body.totalElements).to.match(/^\d+$/); });
+    language: text/javascript
+examples: ./.resources/GET -sys-scheduling-chains-{chainId}-versions.resources/examples
+order: 3000

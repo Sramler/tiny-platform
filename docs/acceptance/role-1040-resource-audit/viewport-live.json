@@ -1,0 +1,723 @@
+{
+  "forward": {
+    "status": 200,
+    "data": {
+      "revision": "2",
+      "declared": true,
+      "endpoints": [
+        {
+          "id": "21551",
+          "kind": "API_ENDPOINT",
+          "name": "pbac-platform-scheduling-task-list",
+          "title": "平台查询任务列表",
+          "uri": "/platform/scheduling/tasks",
+          "method": "GET",
+          "enabled": true,
+          "httpResource": {
+            "status": "REGISTERED",
+            "bindingId": "SchedulingTask",
+            "scope": "PLATFORM",
+            "tenantExecutionPoint": "platform.scheduling.task.list",
+            "platformExecutionPoint": "platform.scheduling.task.list",
+            "resourceExpression": "query",
+            "credentialAdmission": "SCOPE_ONLY",
+            "attributesAvailable": true,
+            "variants": [
+              {
+                "bindingId": "SchedulingTask",
+                "method": "GET",
+                "template": "/platform/scheduling/tasks",
+                "scope": "PLATFORM",
+                "tenantExecutionPoint": "platform.scheduling.task.list",
+                "platformExecutionPoint": "platform.scheduling.task.list",
+                "resourceExpression": "query",
+                "credentialAdmission": "SCOPE_ONLY",
+                "tenantOperation": {
+                  "status": "NOT_APPLICABLE",
+                  "executionPoint": "platform.scheduling.task.list",
+                  "attributes": [],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.task.list",
+                  "action": "platform:scheduling:task:list",
+                  "resourceType": "scheduling-task",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "autoScheduleEnabled",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "code",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "enabled",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executor",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "owner",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "scheduleType",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "typeId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "21592",
+          "kind": "API_ENDPOINT",
+          "name": "pbac-platform-scheduling-chain-read",
+          "title": "平台读取任务链详情",
+          "uri": "/platform/scheduling/chains/{id}",
+          "method": "GET",
+          "enabled": true,
+          "httpResource": {
+            "status": "REGISTERED",
+            "bindingId": "SchedulingChain",
+            "scope": "PLATFORM",
+            "tenantExecutionPoint": "platform.scheduling.chain.read",
+            "platformExecutionPoint": "platform.scheduling.chain.read",
+            "resourceExpression": "{id1}",
+            "credentialAdmission": "SCOPE_ONLY",
+            "attributesAvailable": true,
+            "variants": [
+              {
+                "bindingId": "SchedulingChain",
+                "method": "GET",
+                "template": "/platform/scheduling/chains/{id1}",
+                "scope": "PLATFORM",
+                "tenantExecutionPoint": "platform.scheduling.chain.read",
+                "platformExecutionPoint": "platform.scheduling.chain.read",
+                "resourceExpression": "{id1}",
+                "credentialAdmission": "SCOPE_ONLY",
+                "tenantOperation": {
+                  "status": "NOT_APPLICABLE",
+                  "executionPoint": "platform.scheduling.chain.read",
+                  "attributes": [],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.chain.read",
+                  "action": "platform:scheduling:chain:read",
+                  "resourceType": "scheduling-chain",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "code",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "enabled",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "executionStrategy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "failureScheduleStrategy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "parameterStrategy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "21673",
+          "kind": "API_ENDPOINT",
+          "name": "pbac-platform-chain-version-list",
+          "title": "平台查询任务链版本列表",
+          "uri": "/platform/scheduling/chains/{chainId}/versions",
+          "method": "GET",
+          "enabled": true,
+          "httpResource": {
+            "status": "REGISTERED",
+            "bindingId": "SchedulingChainVersion",
+            "scope": "PLATFORM",
+            "tenantExecutionPoint": "platform.scheduling.chain-version.list",
+            "platformExecutionPoint": "platform.scheduling.chain-version.list",
+            "resourceExpression": "{chain}/query",
+            "credentialAdmission": "SCOPE_ONLY",
+            "attributesAvailable": true,
+            "variants": [
+              {
+                "bindingId": "SchedulingChainVersion",
+                "method": "GET",
+                "template": "/platform/scheduling/chains/{chain}/versions",
+                "scope": "PLATFORM",
+                "tenantExecutionPoint": "platform.scheduling.chain-version.list",
+                "platformExecutionPoint": "platform.scheduling.chain-version.list",
+                "resourceExpression": "{chain}/query",
+                "credentialAdmission": "SCOPE_ONLY",
+                "tenantOperation": {
+                  "status": "NOT_APPLICABLE",
+                  "executionPoint": "platform.scheduling.chain-version.list",
+                  "attributes": [],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.chain-version.list",
+                  "action": "platform:scheduling:chain-version:list",
+                  "resourceType": "scheduling-chain-version",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainEnabled",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainRevision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "code",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "status",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionCreatedBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "21674",
+          "kind": "API_ENDPOINT",
+          "name": "pbac-platform-chain-version-read",
+          "title": "平台读取任务链版本详情",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}",
+          "method": "GET",
+          "enabled": true,
+          "httpResource": {
+            "status": "REGISTERED",
+            "bindingId": "SchedulingChainVersion",
+            "scope": "PLATFORM",
+            "tenantExecutionPoint": "platform.scheduling.chain-version.read",
+            "platformExecutionPoint": "platform.scheduling.chain-version.read",
+            "resourceExpression": "{version}",
+            "credentialAdmission": "SCOPE_ONLY",
+            "attributesAvailable": true,
+            "variants": [
+              {
+                "bindingId": "SchedulingChainVersion",
+                "method": "GET",
+                "template": "/platform/scheduling/chains/{chain}/versions/{version}",
+                "scope": "PLATFORM",
+                "tenantExecutionPoint": "platform.scheduling.chain-version.read",
+                "platformExecutionPoint": "platform.scheduling.chain-version.read",
+                "resourceExpression": "{version}",
+                "credentialAdmission": "SCOPE_ONLY",
+                "tenantOperation": {
+                  "status": "NOT_APPLICABLE",
+                  "executionPoint": "platform.scheduling.chain-version.read",
+                  "attributes": [],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.chain-version.read",
+                  "action": "platform:scheduling:chain-version:read",
+                  "resourceType": "scheduling-chain-version",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainEnabled",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainRevision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "code",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "createdBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "status",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionCreatedBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionNo",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "21680",
+          "kind": "API_ENDPOINT",
+          "name": "pbac-platform-chain-viewport-update",
+          "title": "平台更新任务链个人视口",
+          "uri": "/platform/scheduling/chains/{chainId}/versions/{versionId}/viewport",
+          "method": "PUT",
+          "enabled": true,
+          "httpResource": {
+            "status": "REGISTERED",
+            "bindingId": "SchedulingChainVersion",
+            "scope": "PLATFORM",
+            "tenantExecutionPoint": "platform.scheduling.chain-viewport.update",
+            "platformExecutionPoint": "platform.scheduling.chain-viewport.update",
+            "resourceExpression": "{version}",
+            "credentialAdmission": "SCOPE_ONLY",
+            "attributesAvailable": true,
+            "variants": [
+              {
+                "bindingId": "SchedulingChainVersion",
+                "method": "PUT",
+                "template": "/platform/scheduling/chains/{chain}/versions/{version}/viewport",
+                "scope": "PLATFORM",
+                "tenantExecutionPoint": "platform.scheduling.chain-viewport.update",
+                "platformExecutionPoint": "platform.scheduling.chain-viewport.update",
+                "resourceExpression": "{version}",
+                "credentialAdmission": "SCOPE_ONLY",
+                "tenantOperation": {
+                  "status": "NOT_APPLICABLE",
+                  "executionPoint": "platform.scheduling.chain-viewport.update",
+                  "attributes": [],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                },
+                "platformOperation": {
+                  "status": "REGISTERED",
+                  "executionPoint": "platform.scheduling.chain-viewport.update",
+                  "action": "platform:scheduling:chain-viewport:update",
+                  "resourceType": "scheduling-chain-viewport",
+                  "attributes": [
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "recentTotp",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedAuthenticationState",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedCredentialRealm",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedOriginalVerificationEpochSecond",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "namespace": "ENVIRONMENT",
+                      "name": "trustedTotpRecency",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "chainRevision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentExists",
+                      "type": "FLAG"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentOwnerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentRevision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "currentViewportHash",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "id",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedExists",
+                      "type": "FLAG"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedOwnerId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedRevision",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "proposedViewportHash",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "tenantId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionCreatedBy",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "RESOURCE",
+                      "name": "versionId",
+                      "type": "TEXT"
+                    },
+                    {
+                      "namespace": "SUBJECT",
+                      "name": "id",
+                      "type": "TEXT"
+                    }
+                  ],
+                  "coverage": "DIRECT_ENTRY_ONLY"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "optionalGestureEndpointIds": [
+        "21680"
+      ]
+    }
+  },
+  "reverse": {
+    "status": 200,
+    "data": {
+      "owners": [
+        {
+          "kind": "UI_ACTION",
+          "id": "9736",
+          "title": "节点编排",
+          "name": "presentation-catalogue-a0b6f4f2dc40db171b873cf8",
+          "presentationKind": "UI_ACTION",
+          "parentMenuId": "320",
+          "parentUiActionId": "9487",
+          "pageTitle": "平台调度管理",
+          "tabTitle": "任务链管理",
+          "enabled": true,
+          "dependencyUsage": "OPTIONAL_GESTURE"
+        }
+      ],
+      "restricted": false
+    }
+  },
+  "navigation": {
+    "status": 200,
+    "selected": false,
+    "node": {
+      "key": "UI_ACTION:9736",
+      "parentKey": "UI_ACTION:9487",
+      "title": "节点编排",
+      "kind": "UI_ACTION",
+      "path": "/platform/scheduling",
+      "actionKey": "scheduling-chain-editor",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "21131",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "21180",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "21311",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "21312",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "05277d460bf3f6b34d26a84ce657649a532f898bf6440be30cb3e7c7ac1e1296"
+    }
+  }
+}

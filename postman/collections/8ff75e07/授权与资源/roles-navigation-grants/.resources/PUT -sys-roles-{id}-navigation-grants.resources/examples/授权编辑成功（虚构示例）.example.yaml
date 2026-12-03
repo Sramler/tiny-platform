@@ -1,0 +1,52 @@
+$kind: http-example
+id: 33af0c19-2551-5511-99c3-758216036ff6
+request:
+  url: "{{baseUrl}}/sys/roles/:id/navigation-grants"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000081",
+        "expectedRevision": "3",
+        "catalogRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "addKeys": [],
+        "removeKeys": [],
+        "expectedBusinessRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "businessConditions": [
+          {
+            "permissionId": "19",
+            "expectedRevision": "3",
+            "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "revision": "5",
+        "catalogRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nodes": [],
+        "selectedKeys": [],
+        "businessPermissionIds": [
+          "19"
+        ],
+        "businessRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "standalonePermissionIds": [
+          "19"
+        ]
+      }
+order: 1000

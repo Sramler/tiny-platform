@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 451-platform-user-read-dependencies
+      author: tiny-platform
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)
+              SELECT u.id,a.id FROM ui_action u JOIN api_endpoint a
+                ON a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND a.method='GET'
+                AND BINARY a.uri=BINARY CASE u.action_key WHEN 'view' THEN '/platform/users/{id}' WHEN 'roles-view' THEN '/platform/users/{id}/roles' ELSE '/platform/users' END
+              WHERE u.tenant_id IS NULL AND BINARY u.resource_level=BINARY 'PLATFORM'
+                AND u.page_path='/platform/users' AND u.action_key IN ('list','list-query','view','roles-view')
+                AND u.dependency_declared=0 AND u.enabled=1 AND a.enabled=1
+                AND NOT EXISTS(SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+              UPDATE ui_action u SET u.dependency_declared=1,u.dependency_revision=u.dependency_revision+1
+              WHERE u.tenant_id IS NULL AND BINARY u.resource_level=BINARY 'PLATFORM'
+                AND u.page_path='/platform/users' AND u.action_key IN ('list','list-query','view','roles-view')
+                AND u.dependency_declared=0 AND u.enabled=1
+                AND EXISTS(SELECT 1 FROM ui_action_api_dependency d JOIN api_endpoint a ON a.id=d.api_endpoint_id
+                  WHERE d.ui_action_id=u.id AND a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND a.method='GET'
+                    AND BINARY a.uri=BINARY CASE u.action_key WHEN 'view' THEN '/platform/users/{id}' WHEN 'roles-view' THEN '/platform/users/{id}/roles' ELSE '/platform/users' END);

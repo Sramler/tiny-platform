@@ -1,0 +1,56 @@
+{
+  "role": {
+    "beforeRows": 122,
+    "afterRows": 122,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "role_permission": {
+    "beforeRows": 941,
+    "afterRows": 941,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "role_navigation_grant": {
+    "beforeRows": 418,
+    "afterRows": 418,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "pbac_grant_condition": {
+    "beforeRows": 941,
+    "afterRows": 941,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "pbac_source_authorization": {
+    "beforeRows": 876,
+    "afterRows": 876,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "pbac_source_authorization_receipt": {
+    "beforeRows": 950,
+    "afterRows": 950,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "permission": {
+    "beforeRows": 1597,
+    "afterRows": 1597,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "role_assignment": {
+    "beforeRows": 43,
+    "afterRows": 43,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  },
+  "user": {
+    "beforeRows": 27,
+    "afterRows": 27,
+    "changedOrMissingPreexistingRows": 0,
+    "newRows": 0
+  }
+}

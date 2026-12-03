@@ -1,0 +1,32 @@
+$kind: http-request
+id: a1ddc427-8d3f-5bd1-b1b5-7183cdb05795
+name: GET /sys/users/current/login-history
+description: |-
+  查询当前账号在当前活动作用域的登录历史。使用同源 Session Cookie，无路径参数或请求体。
+
+  page 从 0 开始，默认 0。size 默认 20，最大 100，起始偏移 page × size 不得超过 100000。sort 可省略，只接受 createdAt,desc。接口不接受其他过滤参数。
+
+  200 返回 content（本页记录）、totalElements（总条数）、totalPages（总页数）、number（页码）和 size（页大小）。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/UserController.java:293`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/current/login-history?page=0&size=20"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "0"
+  - key: size
+    value: "20"
+  - key: sort
+    value: createdAt,desc
+    disabled: true
+    description: 可选，仅接受 createdAt,desc
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回当前账号的登录历史分页', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.content).to.be.an('array'); for (const field of ['totalElements','totalPages','number','size']) pm.expect(body[field], field).to.be.a('number').and.at.least(0); pm.expect(body.content.length).to.be.at.most(body.size); });
+    language: text/javascript
+examples: ./.resources/GET -sys-users-current-login-history.resources/examples
+order: 9000

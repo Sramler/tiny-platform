@@ -1,0 +1,54 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "488-cross-module-reference-contract",
+        "author": "tiny-platform",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding WHERE http_method='GET' AND route_template='/platform/users'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "2",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding WHERE http_method IN('GET','PUT') AND route_template='/sys/menus/{id}/api-dependencies'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding WHERE route_template IN('/platform/users/reference-options','/sys/menus/{id}/usage-references')"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "2",
+              "sql": "SELECT COUNT(*) FROM menu WHERE path IN('/system/role','/platform/role-assignment-requests') AND resource_level='PLATFORM' AND tenant_id IS NULL AND type=1 AND enabled=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE path='/platform/users/governance' AND resource_level='PLATFORM' AND tenant_id IS NULL AND type=1 AND enabled=TRUE"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": true,
+              "sql": "ALTER TABLE menu ADD COLUMN usage_reference_revision BIGINT NOT NULL DEFAULT 0;\nALTER TABLE api_resource_binding ADD COLUMN usage_contract VARCHAR(32) NOT NULL DEFAULT '', ADD COLUMN usage_target_path VARCHAR(255) NOT NULL DEFAULT '';\nCREATE TABLE menu_usage_reference (\n source_menu_id BIGINT NOT NULL,\n target_menu_id BIGINT NOT NULL,\n api_endpoint_id BIGINT NOT NULL,\n usage_kind VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n tenant_id BIGINT NULL,\n created_by BIGINT NULL,\n created_at DATETIME(6) NOT NULL,\n PRIMARY KEY(source_menu_id,target_menu_id,api_endpoint_id,usage_kind),\n KEY idx_menu_usage_target(target_menu_id,source_menu_id),\n KEY idx_menu_usage_api(api_endpoint_id,source_menu_id),\n CONSTRAINT fk_menu_usage_source FOREIGN KEY(source_menu_id) REFERENCES menu(id),\n CONSTRAINT fk_menu_usage_target FOREIGN KEY(target_menu_id) REFERENCES menu(id),\n CONSTRAINT fk_menu_usage_api FOREIGN KEY(api_endpoint_id) REFERENCES api_endpoint(id),\n CONSTRAINT ck_menu_usage_distinct CHECK(source_menu_id<>target_menu_id),\n CONSTRAINT ck_menu_usage_kind CHECK(usage_kind='REFERENCE_PICKER')\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nINSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission,usage_contract,usage_target_path)\nSELECT (SELECT COALESCE(MAX(b.id),0)+1 FROM api_resource_binding b),binding_id,http_method,'/sys/menus/{id}/usage-references',variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission,'',''\nFROM api_resource_binding WHERE http_method='GET' AND route_template='/sys/menus/{id}/api-dependencies';\nINSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission,usage_contract,usage_target_path)\nSELECT (SELECT COALESCE(MAX(b.id),0)+1 FROM api_resource_binding b),binding_id,http_method,'/sys/menus/{id}/usage-references',variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission,'',''\nFROM api_resource_binding WHERE http_method='PUT' AND route_template='/sys/menus/{id}/api-dependencies';\nINSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission,usage_contract,usage_target_path)\nSELECT (SELECT COALESCE(MAX(b.id),0)+1 FROM api_resource_binding b),binding_id,http_method,'/platform/users/reference-options',variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission,'REFERENCE_PICKER','/platform/users/governance'\nFROM api_resource_binding WHERE http_method='GET' AND route_template='/platform/users';\nINSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)\nSELECT a.tenant_id,a.resource_level,CONCAT('menu-usage-references-',LOWER(a.method)),IF(a.method='GET','读取跨模块使用登记','保存跨模块使用登记'),'/sys/menus/{id}/usage-references',a.method,a.permission,a.required_permission_id,TRUE,NOW(),NOW()\nFROM api_endpoint a WHERE a.uri='/sys/menus/{id}/api-dependencies' AND a.method IN('GET','PUT') AND a.enabled=TRUE;\nINSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT r.tenant_id,n.id,r.requirement_group,r.sort_order,r.permission_id,r.negated,NOW(),NOW()\nFROM api_endpoint o JOIN api_endpoint n ON n.tenant_id <=> o.tenant_id AND n.resource_level=o.resource_level AND n.method=o.method AND n.uri='/sys/menus/{id}/usage-references'\nJOIN api_endpoint_permission_requirement r ON r.api_endpoint_id=o.id\nWHERE o.uri='/sys/menus/{id}/api-dependencies' AND o.method IN('GET','PUT') AND o.enabled=TRUE;\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)\nSELECT u.id,a.id FROM ui_action u JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND a.resource_level=u.resource_level AND a.uri='/sys/menus/{id}/usage-references'\nWHERE u.enabled=TRUE AND ((u.action_key='menu-api-dependencies-read' AND a.method='GET') OR (u.action_key='menu-api-dependencies-change' AND a.method='PUT'));\nUPDATE ui_action SET dependency_revision=dependency_revision+1,updated_at=NOW() WHERE enabled=TRUE AND action_key IN('menu-api-dependencies-read','menu-api-dependencies-change');\nINSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)\nSELECT tenant_id,resource_level,'platform-users-reference-options-get','选择平台账号参照','/platform/users/reference-options','GET',permission,required_permission_id,TRUE,NOW(),NOW()\nFROM api_endpoint WHERE method='GET' AND uri='/platform/users' AND resource_level='PLATFORM' AND tenant_id IS NULL AND enabled=TRUE;\nINSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT r.tenant_id,n.id,r.requirement_group,r.sort_order,r.permission_id,r.negated,NOW(),NOW()\nFROM api_endpoint o JOIN api_endpoint n ON n.tenant_id <=> o.tenant_id AND n.resource_level=o.resource_level AND n.uri='/platform/users/reference-options' AND n.method='GET'\nJOIN api_endpoint_permission_requirement r ON r.api_endpoint_id=o.id\nWHERE o.uri='/platform/users' AND o.method='GET' AND o.resource_level='PLATFORM' AND o.tenant_id IS NULL AND o.enabled=TRUE;\nINSERT INTO menu_usage_reference(source_menu_id,target_menu_id,api_endpoint_id,usage_kind,tenant_id,created_by,created_at)\nSELECT source.id,target.id,a.id,'REFERENCE_PICKER',NULL,NULL,NOW(6)\nFROM menu source JOIN menu target ON target.path='/platform/users/governance' AND target.resource_level='PLATFORM' AND target.tenant_id IS NULL AND target.enabled=TRUE AND target.type=1\nJOIN api_endpoint a ON a.uri='/platform/users/reference-options' AND a.method='GET' AND a.resource_level='PLATFORM' AND a.tenant_id IS NULL AND a.enabled=TRUE\nWHERE source.path IN('/system/role','/platform/role-assignment-requests') AND source.resource_level='PLATFORM' AND source.tenant_id IS NULL AND source.type=1 AND source.enabled=TRUE;\nUPDATE menu source SET source.usage_reference_revision=source.usage_reference_revision+1 WHERE EXISTS(SELECT 1 FROM menu_usage_reference r WHERE r.source_menu_id=source.id);\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='CROSS_MODULE_REFERENCE_488',updated_at=NOW() WHERE version_domain='MENU_CONFIG' AND (\n scope_type='PLATFORM' OR EXISTS(SELECT 1 FROM ui_action u WHERE u.enabled=TRUE AND u.action_key IN('menu-api-dependencies-read','menu-api-dependencies-change') AND u.resource_level=scope_type AND u.tenant_id <=> scope_id)\n);\n"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

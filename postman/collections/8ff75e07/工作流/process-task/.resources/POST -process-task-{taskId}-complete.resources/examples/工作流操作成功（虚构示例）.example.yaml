@@ -1,0 +1,32 @@
+$kind: http-example
+id: 947f2b02-2cec-54cc-ae10-835c2c83df67
+request:
+  url: "{{baseUrl}}/process/task/:taskId/complete"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Idempotency-Key
+      value: "{{workflowTaskCommandKey}}"
+      description: 同一次提交重试沿用该键
+  pathVariables:
+    - key: taskId
+      value: example-task
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "任务完成"
+      }
+order: 1000

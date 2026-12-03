@@ -1,0 +1,23 @@
+$kind: http-example
+id: 432b302a-3ead-571b-9497-4ec129559ced
+request:
+  url: "{{baseUrl}}/console/records/retry"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "key": "postman:demo:failed"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

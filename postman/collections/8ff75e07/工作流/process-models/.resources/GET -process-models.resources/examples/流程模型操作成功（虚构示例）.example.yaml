@@ -1,0 +1,51 @@
+$kind: http-example
+id: 1fda7662-93d4-5619-9695-57ef30ac238c
+request:
+  url: "{{baseUrl}}/process/models?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String · 可选
+    - key: modelKey
+      value: "{{modelKey}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "51",
+            "modelKey": "example_process",
+            "name": "演示流程模型",
+            "description": "演示",
+            "scopeType": "TENANT",
+            "recordTenantId": "3",
+            "status": "DRAFT",
+            "runtimeState": "NOT_DEPLOYED",
+            "version": 1,
+            "validationStatus": "NOT_VALIDATED",
+            "lockVersion": "0",
+            "allowedActions": []
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 20
+      }
+order: 1000

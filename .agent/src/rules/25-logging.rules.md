@@ -7,7 +7,7 @@
 
 ## 总体策略
 
-1. **统一追踪标识**：全链路统一 `traceId` / `requestId` / `userId` / `ip`。
+1. **分离标识语义**：标准 `traceId/spanId` 由 Micrometer Tracing 管理；`correlationId` 是独立的会话/业务关联 ID，`requestId` 标识服务端单次请求。
 2. **可追溯可定位**：关键链路日志可快速按用户或请求定位。
 
 ---
@@ -31,8 +31,12 @@
 ### 1) 追踪与上下文
 
 - ✅ 所有 HTTP 请求必须包含 `traceId` 与 `requestId`。
-- ✅ 前端统一注入 `X-Trace-Id` / `X-Request-Id` 请求头。
-- ✅ 后端将 `traceId`、`requestId`、`userId`、`clientIp` 设置到 MDC。
+- ✅ 前端统一注入 `X-Correlation-Id` / `X-Request-Id`；不得发送会话级 `X-Trace-Id` 或用随机会话 ID 拼造 `traceparent`。
+- ✅ 跨服务追踪只使用官方 W3C `traceparent/tracestate` 传播；不兼容旧 `X-Trace-Id` / B3 / `trace_id` query 输入。
+- ✅ `traceId/spanId` 的生成、解析、MDC 生命周期交给官方 Tracer；业务代码只读当前 Span，响应 `X-Trace-Id` 与审计、异常中的实际 traceId 一致。
+- ✅ 后端维护业务 MDC：`requestId`、`correlationId`、`userId`、`activeTenantId`、`clientIp`；这些日志字段不得成为认证或租户授权依据。
+- ✅ 会话 correlationId 不得用作请求失败时 traceId 的兜底；前端只显示服务端返回的实际 traceId。
+- ✅ 迁移说明、导出开关与验证入口见 `docs/TINY_PLATFORM_TRACING.md`；未经配置不得默认向外部 Collector 导出。
 
 ### 2) 统一日志体系
 

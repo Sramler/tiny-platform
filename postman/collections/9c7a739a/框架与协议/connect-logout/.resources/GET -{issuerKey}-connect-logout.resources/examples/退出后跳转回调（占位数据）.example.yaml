@@ -1,0 +1,22 @@
+$kind: http-example
+id: a81a19ae-96be-5dcf-8801-5e99da57343c
+request:
+  url: "{{baseUrl}}/:issuerKey/connect/logout?id_token_hint={{oidcIdToken}}&post_logout_redirect_uri={{oidcLogoutRedirectUri}}&state={{oidcLogoutState}}"
+  method: GET
+  queryParams:
+    id_token_hint: "{{oidcIdToken}}"
+    post_logout_redirect_uri: "{{oidcLogoutRedirectUri}}"
+    state: "{{oidcLogoutState}}"
+  pathVariables:
+    - key: issuerKey
+      value: "{{issuerKey}}"
+      description: 必填
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/signed-out?state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,3 @@
+02:20:37.636 [main] INFO  liquibase.ui.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Running Changeset: db/changelog/505-api-dependency-semantics.json::505-api-dependency-semantics-migrate::tiny-platform
+02:20:38.948 [main] INFO  liquibase.changelog.log:37 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - ChangeSet db/changelog/505-api-dependency-semantics.json::505-api-dependency-semantics-migrate::tiny-platform ran successfully in 1310ms
+02:21:03.029 [main] INFO  c.tiny.platform.boot.TinyPlatformBootApplication.logStarted:60 traceId= spanId= correlationId= requestId= activeTenantId= userId= ip= - Started TinyPlatformBootApplication in 35.572 seconds (process running for 35.909)

@@ -1,0 +1,13 @@
+[
+  {
+    "action": "platform:policy:propose",
+    "status": 200,
+    "configuration": {
+      "action": "platform:policy:propose",
+      "revision": "5",
+      "required": false,
+      "methods": [],
+      "maxAgeSeconds": 0
+    }
+  }
+]

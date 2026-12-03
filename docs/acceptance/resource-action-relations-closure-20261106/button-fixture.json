@@ -1,0 +1,268 @@
+{
+  "id": 9890,
+  "name": "rv20261106-button-permissions",
+  "definition": {
+    "name": "rv20261106-button-permissions",
+    "title": "RV20261106 按钮权限验收",
+    "actionKey": "rv20261106-button-permissions",
+    "pagePath": "/export/testData",
+    "presentationKind": "UI_ACTION",
+    "parentMenuId": 306,
+    "parentUiActionId": null,
+    "sort": 9999,
+    "enabled": true
+  },
+  "cleaned": true,
+  "requirements": {
+    "revision": "1",
+    "values": [
+      {
+        "requiredPermissionId": "22027",
+        "group": 0,
+        "negated": false,
+        "permissionCode": "platform:demo:usage:update",
+        "permissionName": "示例数据：update"
+      }
+    ]
+  },
+  "dependencies": {
+    "revision": "1",
+    "declared": true,
+    "endpoints": [
+      {
+        "id": "22167",
+        "kind": "API_ENDPOINT",
+        "name": "native-demo-update-commit",
+        "title": "提交更新导出演示数据",
+        "uri": "/demo/export-usage/commit/update",
+        "method": "POST",
+        "enabled": true,
+        "httpResource": {
+          "status": "REGISTERED",
+          "bindingId": "NativeDemoUsage",
+          "scope": "PLATFORM_OR_TENANT",
+          "tenantExecutionPoint": "demo.usage.native.tenant.update.commit",
+          "platformExecutionPoint": "demo.usage.native.platform.update.commit",
+          "resourceExpression": "native-command",
+          "credentialAdmission": "HTTP_AND_FINAL_PEP",
+          "attributesAvailable": true,
+          "variants": [
+            {
+              "bindingId": "NativeDemoUsage",
+              "method": "POST",
+              "template": "/demo/export-usage/commit/update",
+              "scope": "PLATFORM_OR_TENANT",
+              "tenantExecutionPoint": "demo.usage.native.tenant.update.commit",
+              "platformExecutionPoint": "demo.usage.native.platform.update.commit",
+              "resourceExpression": "native-command",
+              "credentialAdmission": "HTTP_AND_FINAL_PEP",
+              "tenantOperation": {
+                "status": "REGISTERED",
+                "executionPoint": "demo.usage.native.tenant.update.commit",
+                "action": "tenant:demo:usage:update",
+                "resourceType": "native-demo-usage-row",
+                "attributes": [
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "recentTotp",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedAuthenticationState",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedCredentialRealm",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedOriginalVerificationEpochSecond",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedTotpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "afterHash",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "beforeHash",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "billable",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "departmentId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "id",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "productCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedRevision",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "revision",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "selectedCount",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "status",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "tenantId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "SUBJECT",
+                    "name": "id",
+                    "type": "TEXT"
+                  }
+                ],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              },
+              "platformOperation": {
+                "status": "REGISTERED",
+                "executionPoint": "demo.usage.native.platform.update.commit",
+                "action": "platform:demo:usage:update",
+                "resourceType": "native-demo-usage-row",
+                "attributes": [
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "recentTotp",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedAuthenticationState",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedCredentialRealm",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedOriginalVerificationEpochSecond",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedTotpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "afterHash",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "beforeHash",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "billable",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "departmentId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "id",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "productCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedRevision",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "revision",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "selectedCount",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "status",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "tenantId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "SUBJECT",
+                    "name": "id",
+                    "type": "TEXT"
+                  }
+                ],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "optionalGestureEndpointIds": [],
+    "scope": "PLATFORM",
+    "links": [
+      {
+        "apiEndpointId": "22167",
+        "purpose": "EXECUTE",
+        "authorizationRelation": "CURRENT_ACTION",
+        "businessAction": "platform:demo:usage:update",
+        "dependencyUsage": "REQUIRED",
+        "managed": false,
+        "validationStatus": "VALID",
+        "actualAction": "platform:demo:usage:update",
+        "executionPoint": "demo.usage.native.platform.update.commit"
+      }
+    ]
+  }
+}

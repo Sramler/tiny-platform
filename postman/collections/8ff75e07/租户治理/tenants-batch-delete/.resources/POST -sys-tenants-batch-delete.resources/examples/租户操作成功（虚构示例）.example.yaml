@@ -1,0 +1,24 @@
+$kind: http-example
+id: 7aaac274-afd1-5499-9b02-96699da1b8d8
+request:
+  url: "{{baseUrl}}/sys/tenants/batch-delete"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ids": [
+          "3"
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

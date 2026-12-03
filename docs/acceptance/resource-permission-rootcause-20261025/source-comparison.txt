@@ -1,0 +1,15 @@
+permission_code	enabled	role1040_bindings
+access:api-endpoint:list	1	1
+access:api-endpoint:view	1	0
+access:menu:create	1	1
+access:menu:read	1	1
+access:menu:update	1	0
+access:ui-action:edit	1	1
+access:ui-action:list	1	1
+access:ui-action:view	1	0
+test_menus
+0
+test_buttons
+0
+
+

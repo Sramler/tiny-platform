@@ -1,0 +1,18 @@
+$kind: http-example
+id: 1683d8d7-e099-54f3-9239-218e76ea0ab4
+request:
+  url: "{{baseUrl}}/sys/tenants/:id/unfreeze"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "3"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

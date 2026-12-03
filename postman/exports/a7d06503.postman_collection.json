@@ -1,0 +1,1634 @@
+{
+  "info": {
+    "_postman_id": "a7d06503-631c-5eb1-bc1f-67b79e1b4e7d",
+    "name": "tiny-platform · 独立应用",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "由当前 Java 源码与真实 dev 路由清单生成。按业务域/资源归档；来源见 postman/inventory/all-http-routes.json。写请求默认跳过，单次明确执行前设置 allowWrites=true 并准备清理措施。路由登记核验不代表所有业务操作已执行。"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9000"
+    },
+    {
+      "key": "tinyWebBaseUrl",
+      "value": ""
+    },
+    {
+      "key": "allowWrites",
+      "value": "false"
+    }
+  ],
+  "item": [
+    {
+      "id": "c510a4e0-4dbb-578c-845c-0f64c7d45590",
+      "name": "独立 tiny-web 应用",
+      "item": [
+        {
+          "id": "997f9be8-2310-5260-b2cd-bba8684da1e6",
+          "name": ".well-known/oauth-authorization-server",
+          "item": [
+            {
+              "id": "729d46ae-cc66-5d53-a006-ae5a15e6076d",
+              "name": "GET /.well-known/oauth-authorization-server",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/.well-known/oauth-authorization-server",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    ".well-known",
+                    "oauth-authorization-server"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。issuer 标识发行者。authorization_endpoint、token_endpoint 和 jwks_uri 指向当前环境的协议端点。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "e129adb0-57b9-5c4e-a010-18e0a7482a2f",
+                  "name": "独立应用发现响应（主要字段）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/.well-known/oauth-authorization-server",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        ".well-known",
+                        "oauth-authorization-server"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。issuer 标识发行者。authorization_endpoint、token_endpoint 和 jwks_uri 指向当前环境的协议端点。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"issuer\": \"http://localhost:8080\",\n  \"authorization_endpoint\": \"http://localhost:8080/oauth2/authorize\",\n  \"token_endpoint\": \"http://localhost:8080/oauth2/token\",\n  \"jwks_uri\": \"http://localhost:8080/oauth2/jwks\",\n  \"code_challenge_methods_supported\": [\n    \"S256\"\n  ],\n  \"response_types_supported\": [\n    \"code\"\n  ]\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().issuer).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1a44cd2b-14b7-50c5-b2e6-dafd3c995cb1",
+          "name": ".well-known/oauth-protected-resource",
+          "item": [
+            {
+              "id": "e693b2db-ddaf-5e11-8656-19688f109d9e",
+              "name": "GET /.well-known/oauth-protected-resource",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/.well-known/oauth-protected-resource",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    ".well-known",
+                    "oauth-protected-resource"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "1fc21be3-e3d8-5c22-a227-495dbcddf66c",
+                  "name": "独立应用发现响应（主要字段）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/.well-known/oauth-protected-resource",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        ".well-known",
+                        "oauth-protected-resource"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"resource\": \"http://localhost:8080\",\n  \"bearer_methods_supported\": [\n    \"header\"\n  ],\n  \"tls_client_certificate_bound_access_tokens\": true\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().resource).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4c2fb2c4-3aea-5231-aeee-7b1703cbd569",
+          "name": "asset-sync/usage-location",
+          "item": [
+            {
+              "id": "247fe8f4-5170-5ca7-9d6d-471dd7ab5714",
+              "name": "POST /asset-sync/usage-location",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"dryRun\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/asset-sync/usage-location",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "asset-sync",
+                    "usage-location"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "先设置 tinyWebBaseUrl，并使用独立应用的已认证会话与该会话的 CSRF 请求头。无路径和查询参数。启用 allowWrites 后可发送。\n\nJSON 可选。dataDate 是 YYYY-MM-DD 格式的日期，不得晚于当前日期，省略时使用服务端昨天日期。dryRun 为可选布尔值，后端默认 false。模板设置为 true，预览不更新资产，但仍会产出失败日志。\n\n200 响应的 data 包含同步批次 ID syncRunId、处理日期、预览标记，以及源记录、匹配、缺失、待更新、已更新和日志行数。发现同一天存在重复资产编码时返回 400，先清理源数据。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/asset/controller/AssetSyncController.java:27`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "b54e47e0-4f32-5787-8c4e-bc13cdc8b99b",
+                  "name": "同步预览成功（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"dataDate\": \"2026-12-01\",\n  \"dryRun\": true\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/asset-sync/usage-location",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "asset-sync",
+                        "usage-location"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "先设置 tinyWebBaseUrl，并使用独立应用的已认证会话与该会话的 CSRF 请求头。无路径和查询参数。启用 allowWrites 后可发送。\n\nJSON 可选。dataDate 是 YYYY-MM-DD 格式的日期，不得晚于当前日期，省略时使用服务端昨天日期。dryRun 为可选布尔值，后端默认 false。模板设置为 true，预览不更新资产，但仍会产出失败日志。\n\n200 响应的 data 包含同步批次 ID syncRunId、处理日期、预览标记，以及源记录、匹配、缺失、待更新、已更新和日志行数。发现同一天存在重复资产编码时返回 400，先清理源数据。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"code\": 200,\n  \"message\": \"操作成功\",\n  \"data\": {\n    \"syncRunId\": \"00000000-0000-4000-8000-000000000055\",\n    \"dataDate\": \"2026-12-01\",\n    \"dryRun\": true,\n    \"sourceRows\": 2,\n    \"sourceDistinctAssets\": 2,\n    \"matchedRows\": 1,\n    \"targetNotFoundRows\": 1,\n    \"targetDetailNotFoundRows\": 0,\n    \"changedRows\": 1,\n    \"updatedRows\": 0,\n    \"loggedRows\": 1\n  }\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('资产同步返回批次统计', () => { pm.response.to.have.status(200); const {code,data} = pm.response.json(); pm.expect(code).to.eql(200); pm.expect(data.syncRunId).to.be.a('string'); if (data.dryRun) pm.expect(data.updatedRows).to.eql(0); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4f7d2fe4-1245-54d7-b166-84504a5028eb",
+          "name": "authentication/login",
+          "item": [
+            {
+              "id": "342c7efb-7176-5875-8517-66c3f0e10fc9",
+              "name": "POST /authentication/login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userName\": \"{{tinyWebUsername}}\",\n  \"password\": \"{{tinyWebPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/authentication/login",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "authentication",
+                    "login"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "独立 tiny-web 的 JSON 登录控制器。设置 tinyWebBaseUrl，并按应用安全链准备当前会话与 CSRF 后发送。无路径或查询参数。启用 allowWrites 后可发送。\n\nJSON 传入非空字符串 userName 和 password，注意 userName 的大小写。凭据使用本地私有变量。若变量含 JSON 特殊字符，发送前确保正确转义。\n\n控制器认证成功时返回 200。data.sessionId 是敏感的会话标识，示例使用占位值。当前实现的 data.accessToken 和 data.refreshToken 均为空字符串。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/sys/controller/AuthenticationController.java:31`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "33a999f7-291d-5370-8937-09757c54beaf",
+                  "name": "控制器认证成功（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"userName\": \"{{tinyWebUsername}}\",\n  \"password\": \"{{tinyWebPassword}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/authentication/login",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "authentication",
+                        "login"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "独立 tiny-web 的 JSON 登录控制器。设置 tinyWebBaseUrl，并按应用安全链准备当前会话与 CSRF 后发送。无路径或查询参数。启用 allowWrites 后可发送。\n\nJSON 传入非空字符串 userName 和 password，注意 userName 的大小写。凭据使用本地私有变量。若变量含 JSON 特殊字符，发送前确保正确转义。\n\n控制器认证成功时返回 200。data.sessionId 是敏感的会话标识，示例使用占位值。当前实现的 data.accessToken 和 data.refreshToken 均为空字符串。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"code\": 200,\n  \"message\": \"操作成功\",\n  \"data\": {\n    \"accessToken\": \"\",\n    \"refreshToken\": \"\",\n    \"sessionId\": \"example-session-id\"\n  }\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('独立应用登录返回控制器响应', () => { pm.response.to.have.status(200); const {code,data} = pm.response.json(); pm.expect(code).to.eql(200); pm.expect(data.sessionId).to.be.a('string'); pm.expect(data.accessToken).to.eql(''); pm.expect(data.refreshToken).to.eql(''); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5b922a04-370c-52d9-8022-c2a414f6ec0f",
+          "name": "login",
+          "item": [
+            {
+              "id": "df101e89-906e-5222-9ffa-66e523241be3",
+              "name": "GET /login",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "text/html"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/login",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n打开默认登录表单。无必填查询参数或请求体。成功返回 200 HTML。从表单隐藏字段读取当前会话的 _csrf。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/config/SecurityConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "fadb8d0f-4806-5366-b801-e7329d8b54c9",
+                  "name": "登录表单（简化 HTML）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "text/html"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/login",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "login"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n打开默认登录表单。无必填查询参数或请求体。成功返回 200 HTML。从表单隐藏字段读取当前会话的 _csrf。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "text/html"
+                    }
+                  ],
+                  "body": "<form method=\"post\" action=\"/login\"><input name=\"username\"><input name=\"password\" type=\"password\"><input type=\"hidden\" name=\"_csrf\" value=\"example-csrf\"></form>"
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": false
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('独立应用返回表单', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); pm.expect(pm.response.text()).to.include('_csrf'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "13494cfc-0810-5329-87b7-142245e512f8",
+              "name": "POST /login",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "username",
+                      "value": "{{tinyWebUsername}}"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{tinyWebPassword}}"
+                    },
+                    {
+                      "key": "_csrf",
+                      "value": "{{tinyWebCsrf}}"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/login",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n无查询参数。用同一 Cookie jar 先打开 GET /login，再以 URL 编码表单提交 _csrf。用户名 username 和密码 password 均必填，使用本地私有变量。临时启用 allowWrites 后发送。成功返回 302，Location 指向 /。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/config/SecurityConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "0ea0d8b9-5f5e-5a3d-959c-b1cbbe4a60a6",
+                  "name": "表单登录成功",
+                  "code": 302,
+                  "status": "Found",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "username",
+                          "value": "{{tinyWebUsername}}"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{tinyWebPassword}}"
+                        },
+                        {
+                          "key": "_csrf",
+                          "value": "{{tinyWebCsrf}}"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/login",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "login"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n无查询参数。用同一 Cookie jar 先打开 GET /login，再以 URL 编码表单提交 _csrf。用户名 username 和密码 password 均必填，使用本地私有变量。临时启用 allowWrites 后发送。成功返回 302，Location 指向 /。"
+                  },
+                  "header": [
+                    {
+                      "key": "Location",
+                      "value": "http://localhost:8080/"
+                    }
+                  ],
+                  "body": ""
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('独立应用返回会话跳转', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.match(/\\/$/); });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "86d9bb5a-521f-56cc-9d63-3f9de0f0422f",
+          "name": "logout",
+          "item": [
+            {
+              "id": "61c1174c-df48-54e4-aea8-53882c48ed74",
+              "name": "GET /logout",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "text/html"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/logout",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "logout"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n使用已登录会话打开退出确认页。无查询参数或请求体。成功返回 200 HTML。从表单隐藏字段读取当前会话的 _csrf。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/config/SecurityConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "51c06cc5-6fa6-5557-ade2-300b4a1966eb",
+                  "name": "退出表单（简化 HTML）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "text/html"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/logout",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "logout"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n使用已登录会话打开退出确认页。无查询参数或请求体。成功返回 200 HTML。从表单隐藏字段读取当前会话的 _csrf。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "text/html"
+                    }
+                  ],
+                  "body": "<form method=\"post\" action=\"/logout\"><input type=\"hidden\" name=\"_csrf\" value=\"example-csrf\"></form>"
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": false
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('独立应用返回表单', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); pm.expect(pm.response.text()).to.include('_csrf'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f6a43ac2-1b4b-504a-8bc2-18092708eda7",
+              "name": "POST /logout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/logout",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "logout"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n无查询参数。用同一 Cookie jar 先打开 GET /logout，再以 URL 编码表单提交 _csrf。退出当前会话。临时启用 allowWrites 后发送。成功返回 302，Location 指向 /login?logout。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/config/SecurityConfig.java:1`。路由登记状态：separate-application。",
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "_csrf",
+                      "value": "{{tinyWebCsrf}}"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "id": "12a0228e-067a-595b-82dd-89aed5195a2d",
+                  "name": "表单退出成功",
+                  "code": 302,
+                  "status": "Found",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/logout",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "logout"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。\n\n无查询参数。用同一 Cookie jar 先打开 GET /logout，再以 URL 编码表单提交 _csrf。退出当前会话。临时启用 allowWrites 后发送。成功返回 302，Location 指向 /login?logout。",
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "_csrf",
+                          "value": "{{tinyWebCsrf}}"
+                        }
+                      ]
+                    }
+                  },
+                  "header": [
+                    {
+                      "key": "Location",
+                      "value": "http://localhost:8080/login?logout"
+                    }
+                  ],
+                  "body": ""
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('独立应用返回会话跳转', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.match(/\\/login\\?logout$/); });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "bd4023a9-c915-5174-a3db-8002facfa33a",
+          "name": "oauth2/authorize",
+          "item": [
+            {
+              "id": "413bdb17-7974-598a-9cc6-cded03ac9b7c",
+              "name": "GET /oauth2/authorize",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "oauth2",
+                    "authorize"
+                  ],
+                  "query": [
+                    {
+                      "key": "response_type",
+                      "value": "code"
+                    },
+                    {
+                      "key": "client_id",
+                      "value": "{{clientId}}"
+                    },
+                    {
+                      "key": "redirect_uri",
+                      "value": "{{redirectUri}}"
+                    },
+                    {
+                      "key": "scope",
+                      "value": "openid"
+                    },
+                    {
+                      "key": "state",
+                      "value": "{{oauthState}}"
+                    },
+                    {
+                      "key": "code_challenge",
+                      "value": "{{oauthCodeChallenge}}"
+                    },
+                    {
+                      "key": "code_challenge_method",
+                      "value": "S256"
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "浏览器授权端点，使用同一发行者的会话。带 issuerKey 的路径须填写发现文档对应的发行者。\n\n客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。\n\n无请求体。查询参数 response_type 使用 code，client_id 为已登记客户端，redirect_uri 为其回调。scope 是空格分隔的范围，OIDC 请求包含 openid。state 使用本次请求的随机值。模板按 S256 提供 code_challenge，保存原始 verifier 供令牌交换。\n\n授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "03c5d2be-1ca9-50cc-9b55-5818943468b5",
+                  "name": "授权完成后跳转回调（占位数据）",
+                  "code": 302,
+                  "status": "Found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "oauth2",
+                        "authorize"
+                      ],
+                      "query": [
+                        {
+                          "key": "response_type",
+                          "value": "code"
+                        },
+                        {
+                          "key": "client_id",
+                          "value": "{{clientId}}"
+                        },
+                        {
+                          "key": "redirect_uri",
+                          "value": "{{redirectUri}}"
+                        },
+                        {
+                          "key": "scope",
+                          "value": "openid"
+                        },
+                        {
+                          "key": "state",
+                          "value": "{{oauthState}}"
+                        },
+                        {
+                          "key": "code_challenge",
+                          "value": "{{oauthCodeChallenge}}"
+                        },
+                        {
+                          "key": "code_challenge_method",
+                          "value": "S256"
+                        }
+                      ],
+                      "variable": []
+                    },
+                    "description": "浏览器授权端点，使用同一发行者的会话。带 issuerKey 的路径须填写发现文档对应的发行者。\n\n客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。\n\n无请求体。查询参数 response_type 使用 code，client_id 为已登记客户端，redirect_uri 为其回调。scope 是空格分隔的范围，OIDC 请求包含 openid。state 使用本次请求的随机值。模板按 S256 提供 code_challenge，保存原始 verifier 供令牌交换。\n\n授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。"
+                  },
+                  "header": [
+                    {
+                      "key": "Location",
+                      "value": "https://client.example.invalid/callback?code=example-code&state=example-state"
+                    }
+                  ],
+                  "body": ""
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": false
+              }
+            },
+            {
+              "id": "cf9f91b7-c2f7-568a-9514-f4d6a786bf23",
+              "name": "POST /oauth2/authorize",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/oauth2/authorize",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "oauth2",
+                    "authorize"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "浏览器授权端点，使用同一发行者的会话。带 issuerKey 的路径须填写发现文档对应的发行者。\n\n客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。\n\n无查询参数。仅在发行者返回同意页时提交，按实际表单发送 client_id、同意页生成的 state 和获准的 scope 表单值。使用同一浏览器会话。\n\n授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。",
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "client_id",
+                      "value": "{{clientId}}"
+                    },
+                    {
+                      "key": "state",
+                      "value": "{{oauthConsentState}}"
+                    },
+                    {
+                      "key": "scope",
+                      "value": "openid"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "id": "c41b96ca-9dd3-581e-b3e6-258d567d7873",
+                  "name": "授权完成后跳转回调（占位数据）",
+                  "code": 302,
+                  "status": "Found",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/oauth2/authorize",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "oauth2",
+                        "authorize"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "浏览器授权端点，使用同一发行者的会话。带 issuerKey 的路径须填写发现文档对应的发行者。\n\n客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。\n\n无查询参数。仅在发行者返回同意页时提交，按实际表单发送 client_id、同意页生成的 state 和获准的 scope 表单值。使用同一浏览器会话。\n\n授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。",
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "client_id",
+                          "value": "{{clientId}}"
+                        },
+                        {
+                          "key": "state",
+                          "value": "{{oauthConsentState}}"
+                        },
+                        {
+                          "key": "scope",
+                          "value": "openid"
+                        }
+                      ]
+                    }
+                  },
+                  "header": [
+                    {
+                      "key": "Location",
+                      "value": "https://client.example.invalid/callback?code=example-code&state=example-state"
+                    }
+                  ],
+                  "body": ""
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "0aab7962-4fe8-57b2-b19d-a151f4c3f05b",
+          "name": "oauth2/introspect",
+          "item": [
+            {
+              "id": "f88a2079-434e-53ef-9c37-c32680a49a19",
+              "name": "POST /oauth2/introspect",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "{{clientId}}"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{clientSecret}}"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "token",
+                      "value": "{{protocolToken}}"
+                    },
+                    {
+                      "key": "token_type_hint",
+                      "value": "access_token",
+                      "description": "可选，令牌类型提示"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/oauth2/introspect",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "oauth2",
+                    "introspect"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "使用该发行者已登记的客户端认证方式。模板使用 HTTP Basic，通过本地私有变量 clientId 和 clientSecret 提供凭据。无查询参数。\n\nURL 编码表单中 token 必填，填入本地 protocolToken。token_type_hint 可省略，常用 access_token 或 refresh_token。启用 allowWrites 后发送。\n\n成功返回 200，active 为布尔值。令牌无效时可返回 active=false。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "283ac0c6-1091-53e1-8dad-4aabf44f902c",
+                  "name": "令牌非活动",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{clientId}}"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{clientSecret}}"
+                        }
+                      ]
+                    },
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "token",
+                          "value": "{{protocolToken}}"
+                        },
+                        {
+                          "key": "token_type_hint",
+                          "value": "access_token",
+                          "description": "可选，令牌类型提示"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/oauth2/introspect",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "oauth2",
+                        "introspect"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用该发行者已登记的客户端认证方式。模板使用 HTTP Basic，通过本地私有变量 clientId 和 clientSecret 提供凭据。无查询参数。\n\nURL 编码表单中 token 必填，填入本地 protocolToken。token_type_hint 可省略，常用 access_token 或 refresh_token。启用 allowWrites 后发送。\n\n成功返回 200，active 为布尔值。令牌无效时可返回 active=false。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"active\": false\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('令牌管理响应符合协议', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().active).to.be.a('boolean'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fe936150-fc69-58e2-8e62-e52a7254a028",
+          "name": "oauth2/jwks",
+          "item": [
+            {
+              "id": "1b11ba38-ddf8-59b1-8934-c89b4008e47e",
+              "name": "GET /oauth2/jwks",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/oauth2/jwks",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "oauth2",
+                    "jwks"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "公开的签名公钥集合，无查询参数和请求体。从发现响应的 jwks_uri 取得当前环境的端点。\n\n成功返回 200 和 keys 数组。RSA 公钥的 kty 为 RSA，kid 为密钥标识，n 和 e 分别是 Base64URL 编码的模数和指数。按实际令牌头的 kid 选择公钥。示例中的 n 是格式占位符。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "c8d36719-90a7-501e-a730-c85703d4852d",
+                  "name": "RSA 公钥集合（格式示例）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/oauth2/jwks",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "oauth2",
+                        "jwks"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "公开的签名公钥集合，无查询参数和请求体。从发现响应的 jwks_uri 取得当前环境的端点。\n\n成功返回 200 和 keys 数组。RSA 公钥的 kty 为 RSA，kid 为密钥标识，n 和 e 分别是 Base64URL 编码的模数和指数。按实际令牌头的 kid 选择公钥。示例中的 n 是格式占位符。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"keys\": [\n    {\n      \"kty\": \"RSA\",\n      \"kid\": \"example-key\",\n      \"n\": \"exampleModulus\",\n      \"e\": \"AQAB\"\n    }\n  ]\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('JWKS 返回公开签名密钥', () => { pm.response.to.have.status(200); const keys = pm.response.json().keys; pm.expect(keys).to.be.an('array'); for (const key of keys) { pm.expect(key.kty).to.be.a('string'); pm.expect(key).not.to.have.property('d'); } });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9d9c9682-bb59-5e08-b62b-6e77d530c21f",
+          "name": "oauth2/revoke",
+          "item": [
+            {
+              "id": "7d037961-9803-538a-a016-4e5bb2656611",
+              "name": "POST /oauth2/revoke",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "{{clientId}}"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{clientSecret}}"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "token",
+                      "value": "{{protocolToken}}"
+                    },
+                    {
+                      "key": "token_type_hint",
+                      "value": "access_token",
+                      "description": "可选，令牌类型提示"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/oauth2/revoke",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "oauth2",
+                    "revoke"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "使用该发行者已登记的客户端认证方式。模板使用 HTTP Basic，通过本地私有变量 clientId 和 clientSecret 提供凭据。无查询参数。\n\nURL 编码表单中 token 必填，填入本地 protocolToken。token_type_hint 可省略，常用 access_token 或 refresh_token。启用 allowWrites 后发送。\n\n成功返回 200 和空响应体。无效令牌也可返回 200。请使用专门签发的测试令牌，以免撤销正在使用的凭据。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "807cc8fe-3944-50ac-8bea-f2577a8415ca",
+                  "name": "撤销响应",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{clientId}}"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{clientSecret}}"
+                        }
+                      ]
+                    },
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "token",
+                          "value": "{{protocolToken}}"
+                        },
+                        {
+                          "key": "token_type_hint",
+                          "value": "access_token",
+                          "description": "可选，令牌类型提示"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/oauth2/revoke",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "oauth2",
+                        "revoke"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用该发行者已登记的客户端认证方式。模板使用 HTTP Basic，通过本地私有变量 clientId 和 clientSecret 提供凭据。无查询参数。\n\nURL 编码表单中 token 必填，填入本地 protocolToken。token_type_hint 可省略，常用 access_token 或 refresh_token。启用 allowWrites 后发送。\n\n成功返回 200 和空响应体。无效令牌也可返回 200。请使用专门签发的测试令牌，以免撤销正在使用的凭据。"
+                  },
+                  "header": [
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": ""
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('令牌管理响应符合协议', () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.eql(''); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b1f23af1-3909-572b-96df-6161c073be67",
+          "name": "oauth2/token",
+          "item": [
+            {
+              "id": "3258a9fb-23b1-57a5-a621-71030fcea6d2",
+              "name": "POST /oauth2/token",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "{{clientId}}"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{clientSecret}}"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "grant_type",
+                      "value": "authorization_code"
+                    },
+                    {
+                      "key": "code",
+                      "value": "{{authorizationCode}}"
+                    },
+                    {
+                      "key": "redirect_uri",
+                      "value": "{{redirectUri}}"
+                    },
+                    {
+                      "key": "code_verifier",
+                      "value": "{{codeVerifier}}"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{tinyWebBaseUrl}}/oauth2/token",
+                  "host": [
+                    "{{tinyWebBaseUrl}}"
+                  ],
+                  "path": [
+                    "oauth2",
+                    "token"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "从发行者发现文档获取 token_endpoint。无查询参数。\n\n模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。\n\n模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。\n\n成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。\n\nID Token 向客户端证明登录身份。业务 API 使用访问令牌。项目新签发的用户访问令牌以 authorities 表达业务权限、roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+              },
+              "response": [
+                {
+                  "id": "b646e068-bd30-56d0-97f2-0267e74e8315",
+                  "name": "授权码交换成功（占位令牌）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{clientId}}"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{clientSecret}}"
+                        }
+                      ]
+                    },
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "grant_type",
+                          "value": "authorization_code"
+                        },
+                        {
+                          "key": "code",
+                          "value": "{{authorizationCode}}"
+                        },
+                        {
+                          "key": "redirect_uri",
+                          "value": "{{redirectUri}}"
+                        },
+                        {
+                          "key": "code_verifier",
+                          "value": "{{codeVerifier}}"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{tinyWebBaseUrl}}/oauth2/token",
+                      "host": [
+                        "{{tinyWebBaseUrl}}"
+                      ],
+                      "path": [
+                        "oauth2",
+                        "token"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "从发行者发现文档获取 token_endpoint。无查询参数。\n\n模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。\n\n模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。\n\n成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。\n\nID Token 向客户端证明登录身份。业务 API 使用访问令牌。项目新签发的用户访问令牌以 authorities 表达业务权限、roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    },
+                    {
+                      "key": "Pragma",
+                      "value": "no-cache"
+                    }
+                  ],
+                  "body": "{\n  \"access_token\": \"example-access-token\",\n  \"token_type\": \"Bearer\",\n  \"expires_in\": 300\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
+                      "else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('授权码交换返回令牌响应', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.access_token).to.be.a('string').and.not.be.empty; pm.expect(body.token_type).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

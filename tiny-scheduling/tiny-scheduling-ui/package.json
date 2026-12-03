@@ -1,0 +1,41 @@
+{
+  "name": "@tiny-platform/scheduling-ui",
+  "version": "1.0.0",
+  "description": "Embeddable Vue 3 scheduling console for Tiny Platform",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+    "npm": ">=10"
+  },
+  "sideEffects": ["**/*.vue", "**/*.css"],
+  "exports": {
+    ".": { "types": "./src/index.ts", "import": "./src/index.ts" },
+    "./host": { "types": "./src/host.ts", "import": "./src/host.ts" },
+    "./api": { "types": "./src/api/scheduling.ts", "import": "./src/api/scheduling.ts" },
+    "./module": { "types": "./src/module.ts", "import": "./src/module.ts" },
+    "./pages/*": "./src/pages/*",
+    "./components/*": "./src/components/*"
+  },
+  "files": ["src", "README.md"],
+  "scripts": {
+    "type-check": "vue-tsc --noEmit -p tsconfig.json",
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "diagram-js": "^15.27.1",
+    "@tiny-platform/ui-contracts": "^0.1.0",
+    "@ant-design/icons-vue": "^7.0.1",
+    "ajv": "^8.20.0",
+    "ant-design-vue": "^4.2.6",
+    "vue": "^3.5.43",
+    "vue-router": ">=4.0.0 <6.0.0"
+  },
+  "devDependencies": {
+    "@tiny-platform/ui-contracts": "file:../../tiny-ui-contracts",
+    "@vitejs/plugin-vue": "^6.0.9",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.1",
+    "vue-tsc": "^3.3.11"
+  }
+}

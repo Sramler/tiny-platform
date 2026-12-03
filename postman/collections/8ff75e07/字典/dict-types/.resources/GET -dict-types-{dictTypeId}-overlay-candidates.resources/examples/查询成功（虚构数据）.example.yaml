@@ -1,0 +1,21 @@
+$kind: http-example
+id: 69bcfb08-ab42-57a7-a914-9dc0821d1b24
+request:
+  url: "{{baseUrl}}/dict/types/:dictTypeId/overlay-candidates"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: dictTypeId
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: "[]"
+order: 1000

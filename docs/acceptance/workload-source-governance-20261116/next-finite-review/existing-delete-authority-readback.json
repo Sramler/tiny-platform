@@ -1,0 +1,87 @@
+{
+  "capturedAt": "2026-11-16T17:28:49.168798+00:00",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "origin": "READ_ONLY_DATABASE",
+  "httpReadReportedByRoot": {
+    "permissionOptionsStatus": 200,
+    "permissionId": "22029",
+    "roleConditionReadStatus": 200,
+    "revision": "0"
+  },
+  "sourceColumns": [
+    "receiptId",
+    "bindingId",
+    "scopeKind",
+    "scopeId",
+    "action",
+    "resourceType",
+    "epoch",
+    "provenanceKind",
+    "provenanceId",
+    "conditionRevisionMatches",
+    "bindingGenerationMatches",
+    "conditionGenerationMatches",
+    "conditionHashMatches",
+    "authorizationHashMatches",
+    "receiptHashMatches",
+    "receiptDocumentMatches",
+    "conditionDocument"
+  ],
+  "sourceRows": [
+    [
+      "grant:d3c2e4ad-0e4c-3d1e-9ce2-0549b820127f",
+      "52161",
+      "PLATFORM",
+      "platform",
+      "platform:demo:usage:delete",
+      "native-demo-usage-row",
+      "15",
+      "GRANT_COMMAND",
+      "d3c2e4ad-0e4c-3d1e-9ce2-0549b820127f",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}}]}"
+    ]
+  ],
+  "assignmentColumns": [
+    "id",
+    "principalType",
+    "principalId",
+    "roleId",
+    "status",
+    "scopeType",
+    "scopeId",
+    "startTime",
+    "endTime",
+    "started",
+    "notExpired"
+  ],
+  "assignments": [
+    [
+      "4212",
+      "USER",
+      "1481",
+      "1040",
+      "ACTIVE",
+      "PLATFORM",
+      "NULL",
+      "2026-10-14 22:35:04",
+      "NULL",
+      "1",
+      "1"
+    ]
+  ],
+  "role": [
+    [
+      "1040",
+      "1"
+    ]
+  ],
+  "limitation": "Existing source and assignment evidence; final delete still requires current object revision and final PEP. No new grant."
+}

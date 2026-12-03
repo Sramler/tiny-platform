@@ -1,0 +1,32 @@
+$kind: http-request
+id: 68528ede-4725-5f8e-8630-8dfb3a2d21be
+name: GET /platform/users/{id}/roles
+description: |-
+  GET /platform/users/{id}/roles
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path：id 必填，取平台用户列表的 content[].userId。响应为平台角色数组，roleId 可用于角色差量请求。
+
+  使用获准的平台活动作用域。写请求需要同一会话的 CSRF。示例中的账号、角色及修订号为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java:71`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/users/:id/roles"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("平台用户响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-users-{id}-roles.resources/examples
+order: 1000

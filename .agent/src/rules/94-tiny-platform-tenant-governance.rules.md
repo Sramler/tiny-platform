@@ -1,10 +1,10 @@
-# 94 tiny-platform 租户治理修复基线（平台特定）
+# 94 tiny-platform 租户治理规范（平台特定）
 
 ## 适用范围
 
 - 适用于：租户生命周期、租户治理审计、租户配额、租户控制面前端入口
-- 典型文件：`**/tenant/**`、`**/auth/audit/**`、`**/oauth/session/**`、`**/export/**`、`**/webapp/src/views/tenant/**`、`**/webapp/src/views/audit/**`
-- 配套文档：`docs/TINY_PLATFORM_TENANT_GOVERNANCE.md`、`docs/TINY_PLATFORM_TENANT_GOVERNANCE_CURSOR_FIX_PROMPT.md`
+- 典型文件：`**/tenant/**`、`**/auth/audit/**`、`**/oauth/session/**`、`**/export/**`、`tiny-platform-ui/packages/tenant-ui/**`
+- 配套文档：`docs/TINY_PLATFORM_TENANT_GOVERNANCE.md`（租户治理当前基线）
 
 ## 禁止（Must Not）
 
@@ -13,7 +13,7 @@
 - ❌ 不得继续手拼租户治理审计 `eventDetail` 的 JSON 字符串。
 - ❌ 不得为了满足配额需求虚构新的“通用文件中心”“统一导入中心”或不存在的上传链路。
 - ❌ 不得把平台作用域治理例外扩散成租户作用域白名单。
-- ❌ 本轮不得顺手扩大到 `@DataScope` 扩面、PBAC、全量审计中心重构。
+- ❌ 不得接回已退役的 `@DataScope`，数据范围使用规则 93 的来源谓词及最终对象鉴权。
 - ❌ 不得把 `POST /sys/tenants/platform-template/initialize` 当作“新建租户向导”的单租户初始化步骤或最终提交入口复用。
 - ❌ 不得在“新建租户”步骤里直接暴露完整角色树 / 菜单树 / 权限树做手工授权，导致向导退化成 RBAC 控制台。
 - ❌ 不得在步骤切换时偷偷创建租户、偷偷创建管理员或提前落平台模板副本，形成半初始化脏数据。
@@ -26,7 +26,7 @@
 - ✅ 生命周期例外必须落实为代码中的可执行策略，不得只停留在文档说明。
 - ✅ 生命周期例外采用“默认拒绝 + 显式白名单”模型，不得通过散落在各 Controller 的隐式 if/else 形成第二套策略。
 - ✅ `tenant scope` 在 `FROZEN` / `DECOMMISSIONED` 下不得保留任何治理例外；例外只允许存在于 `activeScopeType=PLATFORM`。
-- ✅ `FROZEN` 允许的最小平台白名单仅限：
+- ✅ `FROZEN` 的平台只读治理例外限定在以下类别。具体端点须已登记并通过当前对象授权和审计；待实现能力见租户治理基线：
   - 租户基础详情查看
   - 授权审计 / 认证审计查看
   - 审计 CSV 导出
@@ -37,7 +37,7 @@
   - 任何新导出任务
   - 调度执行 / 重试 / 暂停 / 恢复
   - 普通业务数据查询 API 白名单化
-- ✅ `DECOMMISSIONED` 允许的最小平台白名单仅限：
+- ✅ `DECOMMISSIONED` 的平台只读治理例外限定在以下类别，同样须核对现行端点与授权：
   - 租户基础详情查看
   - 授权审计 / 认证审计查看
   - 审计 CSV 导出
@@ -55,10 +55,10 @@
 - ✅ 生命周期非法流转、已下线后禁止修改、禁止直接修改 `lifecycleStatus` 等状态问题，必须使用稳定错误码表达，不得让前端依赖 message 文案猜测。
 - ✅ 租户治理审计 detail 必须使用结构化 JSON 序列化，至少包含：`action`、`tenant`、`operator`、`before`、`after`、`diff`；存在业务原因时同时包含 `reason`。
 - ✅ 授权审计列表、summary、CSV 导出在租户治理 detail 上必须保持字段口径一致。
-- ✅ 本轮租户治理审计查询至少支持：`actorUserId`、`result`、`resourcePermission`、`detailReason`。
-- ✅ `maxUsers` 必须在真实用户写路径生效，至少覆盖：租户创建时初始管理员创建、`UserServiceImpl.create(...)`、`UserServiceImpl.createFromDto(...)`。
-- ✅ `maxUsers = null` 视为无限制；若新建租户时 `maxUsers < 1`，必须判定为非法参数。
-- ✅ `maxStorageGb` 本轮只允许落到仓库里真实存在的存储写链路，至少覆盖头像上传和导出文件落盘。
+- ✅ 租户治理审计查询至少支持：`actorUserId`、`result`、`resourcePermission`、`detailReason`。
+- ✅ `maxUsers` 必须在租户开通初始管理员、原生租户身份创建和成员恢复等增加有效成员的正式写路径生效，复用 `TenantUserQuota`，保留用量锁和增量复核。
+- ✅ `maxUsers = null` 表示人数不限。设定上限时，新建至少为 1，编辑允许 0（阻断新增），负数非法。其他领域配额不沿用此语义。
+- ✅ `maxStorageGb` 只适用于仓库里真实存在的存储写链路，至少覆盖头像上传和导出文件落盘。
 - ✅ 配额统计服务应可复用；总存储量至少包含头像与导出文件已落盘大小，不得仅存字段不执行。
 - ✅ 租户前端治理入口至少补齐 `includeDeleted` 查询开关和租户详情只读视图，并与现有后端 API 对齐。
 - ✅ 当“新建租户”链路同时涉及租户创建、平台模板派生、初始管理员创建和默认角色/菜单注入时，前端应采用受控 `Steps` 向导，而不是继续停留在单表单弹窗。
@@ -86,10 +86,9 @@
 
 ## 例外与裁决
 
-- `@DataScope` 扩面由 `docs/TINY_PLATFORM_DATASCOPE_EXPANSION_GUIDE.md` 与授权模型主线控制，本规范不处理。
 - 租户命名、平台租户语义和模板术语由 `docs/TINY_PLATFORM_TENANT_NAMING_GUIDELINES.md` 与 `docs/TINY_PLATFORM_TENANT_GOVERNANCE.md` 约束。
 - 认证链路、JWT / Session / MFA 的基础约束由 `91-tiny-platform-auth.rules.md` 约束。
-- 授权模型与作用域主线仍以 `93-tiny-platform-authorization-model.rules.md` 为准；本规范只约束租户治理剩余修复基线。
+- 授权模型与作用域主线仍以 `93-tiny-platform-authorization-model.rules.md` 为准；本规范维护租户治理约束。
 
 ## 示例
 

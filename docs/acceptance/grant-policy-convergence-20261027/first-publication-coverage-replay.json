@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "policyCount": 405,
+  "targetCount": 663,
+  "dispositions": {
+    "noActors": 250,
+    "included": 405,
+    "mixedExcluded": 1,
+    "semanticExcluded": 7
+  },
+  "candidateSha256": "3a5716d0d59b1d48b72769eec82d6c3984adda8fe80a5c72ff8d26a7ab008d8c",
+  "coverageSha256": "6533946f261b376f2b0b7324140be0bf49d27fed02e7a67599b9d2b8315afa28"
+}

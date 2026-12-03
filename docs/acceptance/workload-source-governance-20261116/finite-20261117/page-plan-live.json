@@ -1,0 +1,19 @@
+{
+  "pid": 1942,
+  "profile": "dev",
+  "startedAt": "2026-11-17T01:28:50+08:00",
+  "page": "/export/testData",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "rows": 0,
+  "view": {
+    "status": 200,
+    "traceId": "f0228b27ddf66ea133e63833f8bc2880"
+  },
+  "edit": {
+    "status": 200,
+    "traceId": "059c6d99c9d09ea2bec907f47dc8fa74"
+  },
+  "screenshot": "page-plan-live-empty.jpg",
+  "limits": "Empty page smoke only; no generation or nonempty row-lock proof"
+}

@@ -1,0 +1,76 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "462-resource-lineage-repair-receipt",
+        "author": "tiny-platform",
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "sql": "CREATE TABLE resource_lineage_repair_receipt (\n  carrier_type VARCHAR(16) NOT NULL, carrier_id BIGINT NOT NULL, tenant_id BIGINT NULL, resource_level VARCHAR(16) NOT NULL, original_document JSON NOT NULL,\n  reason VARCHAR(160) NOT NULL, created_at DATETIME(6) NOT NULL,\n  PRIMARY KEY(carrier_type,carrier_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "462-resource-presentation-lineage-repair",
+        "author": "tiny-platform",
+        "comment": "Repair explicitly scoped presentation lineage without adding or copying any role/navigation grant. Preserve selected old nodes disabled with original receipt.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action u JOIN role_navigation_grant g ON g.carrier_type='UI_ACTION' AND g.carrier_id=u.id WHERE u.enabled=1 AND ((u.resource_level='PLATFORM' AND u.tenant_id IS NULL AND ((u.page_path='' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority')) OR (u.page_path='' AND u.action_key IN('system:tenant:freeze','system:tenant:unfreeze','system:tenant:decommission')))) OR (u.resource_level='TENANT' AND u.tenant_id=1 AND u.page_path='/system' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority')) OR (u.resource_level='TENANT' AND (u.tenant_id IS NULL OR u.tenant_id IN(3,5,6,7)) AND u.page_path='/system/user' AND u.parent_menu_id IS NULL AND u.name IN('identity.tenant.user.create','identity.tenant.user.edit'))) AND NOT(u.resource_level='TENANT' AND u.tenant_id=1 AND u.page_path='/system' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority'))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE tenant_id=1 AND resource_level='TENANT' AND path='/system/user' AND name='user' AND enabled=1"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND path='/platform/dicts' AND enabled=1"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE tenant_id=1 AND resource_level='TENANT' AND path='/system/dict' AND enabled=1"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "5",
+              "sql": "SELECT COUNT(*) FROM permission WHERE permission_code='access:user:list' AND enabled=1 AND (tenant_id IS NULL OR tenant_id IN(3,5,6,7))"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "sql": "INSERT INTO resource_lineage_repair_receipt(carrier_type,carrier_id,tenant_id,resource_level,original_document,reason,created_at)\nSELECT 'UI_ACTION',u.id,u.tenant_id,u.resource_level,JSON_OBJECT('definition',JSON_OBJECT('id',u.id,'tenant_id',u.tenant_id,'resource_level',u.resource_level,'name',u.name,'title',u.title,'action_key',u.action_key,'page_path',u.page_path,'permission',u.permission,'required_permission_id',u.required_permission_id,'parent_menu_id',u.parent_menu_id,'sort',u.sort,'enabled',u.enabled,'created_at',u.created_at,'created_by',u.created_by,'updated_at',u.updated_at,'updated_by',u.updated_by,'dependency_revision',u.dependency_revision,'dependency_declared',u.dependency_declared,'parent_ui_action_id',u.parent_ui_action_id,'presentation_kind',u.presentation_kind),\n 'requirements',COALESCE((SELECT JSON_ARRAYAGG(JSON_OBJECT('tenantId',r.tenant_id,'permissionId',r.permission_id,'group',r.requirement_group,'sortOrder',r.sort_order,'negated',r.negated,'createdAt',r.created_at,'updatedAt',r.updated_at)) FROM ui_action_permission_requirement r WHERE r.ui_action_id=u.id),JSON_ARRAY()),\n 'apiDependencies',COALESCE((SELECT JSON_ARRAYAGG(d.api_endpoint_id) FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id),JSON_ARRAY())),\n 'explicit-presentation-lineage-repair-462',NOW(6)\nFROM ui_action u WHERE u.enabled=1 AND ((u.resource_level='PLATFORM' AND u.tenant_id IS NULL AND ((u.page_path='' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority')) OR (u.page_path='' AND u.action_key IN('system:tenant:freeze','system:tenant:unfreeze','system:tenant:decommission')))) OR (u.resource_level='TENANT' AND u.tenant_id=1 AND u.page_path='/system' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority')) OR (u.resource_level='TENANT' AND (u.tenant_id IS NULL OR u.tenant_id IN(3,5,6,7)) AND u.page_path='/system/user' AND u.parent_menu_id IS NULL AND u.name IN('identity.tenant.user.create','identity.tenant.user.edit')));\n\n-- Preserve selected tenant dictionary nodes at their original parent and stop projecting the broken nodes.\nINSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,permission,required_permission_id,parent_menu_id,parent_ui_action_id,sort,enabled,presentation_kind,dependency_revision,dependency_declared,created_at,updated_at)\nSELECT u.tenant_id,u.resource_level,CONCAT(u.name,'.lineage462'),u.title,u.action_key,m.path,u.permission,u.required_permission_id,m.id,NULL,u.sort,TRUE,u.presentation_kind,0,FALSE,NOW(),NOW()\nFROM ui_action u JOIN menu m ON m.tenant_id=u.tenant_id AND m.resource_level='TENANT' AND m.path='/system/dict' AND m.enabled=1\nWHERE u.tenant_id=1 AND u.resource_level='TENANT' AND u.page_path='/system' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority') AND u.enabled=1\nAND NOT EXISTS(SELECT 1 FROM ui_action n WHERE n.tenant_id=u.tenant_id AND n.resource_level=u.resource_level AND n.name=CONCAT(u.name,'.lineage462'));\nINSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT r.tenant_id,n.id,r.requirement_group,r.sort_order,r.permission_id,r.negated,NOW(),NOW()\nFROM ui_action u JOIN ui_action n ON n.tenant_id=u.tenant_id AND n.resource_level=u.resource_level AND n.name=CONCAT(u.name,'.lineage462')\nJOIN ui_action_permission_requirement r ON r.ui_action_id=u.id\nWHERE u.tenant_id=1 AND u.resource_level='TENANT' AND u.page_path='/system' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority')\nAND NOT EXISTS(SELECT 1 FROM ui_action_permission_requirement q WHERE q.ui_action_id=n.id AND q.permission_id=r.permission_id AND q.requirement_group=r.requirement_group AND q.sort_order=r.sort_order AND q.negated=r.negated);\nUPDATE ui_action SET enabled=FALSE,updated_at=NOW() WHERE tenant_id=1 AND resource_level='TENANT' AND page_path='/system' AND action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority') AND enabled=1;\n\n-- Unselected platform dictionary nodes can retain their identity and receive the correct page parent.\nUPDATE ui_action u JOIN menu m ON m.tenant_id IS NULL AND m.resource_level='PLATFORM' AND m.path='/platform/dicts' AND m.enabled=1\nSET u.page_path=m.path,u.parent_menu_id=m.id,u.parent_ui_action_id=NULL,u.updated_at=NOW()\nWHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='' AND u.action_key IN('dict-type-create-authority','dict-type-delete-authority','dict-item-create-authority','dict-item-delete-authority') AND u.enabled=1\nAND NOT EXISTS(SELECT 1 FROM role_navigation_grant g WHERE g.carrier_type='UI_ACTION' AND g.carrier_id=u.id);\n-- Retain obsolete unselected lifecycle duplicates; replacements already have the correct page.\nUPDATE ui_action u SET u.enabled=FALSE,u.updated_at=NOW()\nWHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='' AND u.action_key IN('system:tenant:freeze','system:tenant:unfreeze','system:tenant:decommission') AND u.enabled=1\nAND EXISTS(SELECT 1 FROM (SELECT id,tenant_id,resource_level,page_path,action_key,enabled FROM ui_action) n WHERE n.tenant_id IS NULL AND n.resource_level='PLATFORM' AND n.page_path='/system/tenant' AND n.action_key=CASE u.action_key WHEN 'system:tenant:freeze' THEN 'tenant-freeze-authority' WHEN 'system:tenant:unfreeze' THEN 'tenant-unfreeze-authority' ELSE 'tenant-decommission-authority' END AND n.enabled=1)\nAND NOT EXISTS(SELECT 1 FROM role_navigation_grant g WHERE g.carrier_type='UI_ACTION' AND g.carrier_id=u.id);\n\nINSERT INTO menu(component,hidden,icon,keep_alive,name,parent_id,path,permission,redirect,show_icon,sort,title,tenant_id,resource_level,required_permission_id,type,enabled,created_at,updated_at)\nSELECT d.component,d.hidden,d.icon,d.keep_alive,d.name,NULL,d.path,d.permission,d.redirect,d.show_icon,d.sort,d.title,s.tenant_id,'TENANT',NULL,0,TRUE,NOW(),NOW()\nFROM (SELECT DISTINCT tenant_id FROM ui_action WHERE resource_level='TENANT' AND (tenant_id IS NULL OR tenant_id IN(3,5,6,7)) AND page_path='/system/user' AND name IN('identity.tenant.user.create','identity.tenant.user.edit') AND parent_menu_id IS NULL AND enabled=1) s JOIN menu d ON d.tenant_id=1 AND d.resource_level='TENANT' AND d.name='system' AND d.path='/system' AND d.type=0 AND d.enabled=1\nWHERE NOT EXISTS(SELECT 1 FROM menu m WHERE m.tenant_id <=> s.tenant_id AND m.resource_level='TENANT' AND m.path='/system');\nINSERT INTO menu(component,hidden,icon,keep_alive,name,parent_id,path,permission,redirect,show_icon,sort,title,tenant_id,resource_level,required_permission_id,type,enabled,created_at,updated_at)\nSELECT d.component,d.hidden,d.icon,d.keep_alive,d.name,parent.id,d.path,NULL,d.redirect,d.show_icon,d.sort,d.title,s.tenant_id,'TENANT',NULL,1,TRUE,NOW(),NOW()\nFROM (SELECT DISTINCT tenant_id FROM ui_action WHERE resource_level='TENANT' AND (tenant_id IS NULL OR tenant_id IN(3,5,6,7)) AND page_path='/system/user' AND name IN('identity.tenant.user.create','identity.tenant.user.edit') AND parent_menu_id IS NULL AND enabled=1) s JOIN menu d ON d.tenant_id=1 AND d.resource_level='TENANT' AND d.name='user' AND d.path='/system/user' AND d.enabled=1\nJOIN menu parent ON parent.tenant_id <=> s.tenant_id AND parent.resource_level='TENANT' AND parent.path='/system' AND parent.enabled=1 AND parent.type=0\nWHERE NOT EXISTS(SELECT 1 FROM menu m WHERE m.tenant_id <=> s.tenant_id AND m.resource_level='TENANT' AND m.path='/system/user');\nINSERT INTO menu_permission_requirement(tenant_id,menu_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT m.tenant_id,m.id,r.requirement_group,r.sort_order,p.id,r.negated,NOW(),NOW()\nFROM menu m JOIN menu source ON source.tenant_id=1 AND source.resource_level='TENANT' AND source.path='/system/user' AND source.enabled=1\nJOIN menu_permission_requirement r ON r.menu_id=source.id JOIN permission original ON original.id=r.permission_id\nJOIN permission p ON p.tenant_id <=> m.tenant_id AND p.permission_code=original.permission_code AND p.enabled=1\nWHERE m.resource_level='TENANT' AND (m.tenant_id IS NULL OR m.tenant_id IN(3,5,6,7)) AND m.path='/system/user' AND m.enabled=1\nAND NOT EXISTS(SELECT 1 FROM menu_permission_requirement q WHERE q.menu_id=m.id AND q.permission_id=p.id AND q.requirement_group=r.requirement_group AND q.sort_order=r.sort_order AND q.negated=r.negated);\nUPDATE ui_action u JOIN menu m ON m.tenant_id <=> u.tenant_id AND m.resource_level='TENANT' AND m.path='/system/user' AND m.enabled=1 AND m.type=1\nSET u.parent_menu_id=m.id,u.parent_ui_action_id=NULL,u.updated_at=NOW()\nWHERE u.resource_level='TENANT' AND (u.tenant_id IS NULL OR u.tenant_id IN(3,5,6,7)) AND u.page_path='/system/user' AND u.name IN('identity.tenant.user.create','identity.tenant.user.edit') AND u.parent_menu_id IS NULL AND u.enabled=1\nAND NOT EXISTS(SELECT 1 FROM role_navigation_grant g WHERE g.carrier_type='UI_ACTION' AND g.carrier_id=u.id);\nINSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)\nSELECT 'MENU_CONFIG',s.tenant_id,IF(s.resource_level='PLATFORM','PLATFORM','TENANT'),s.tenant_id,UUID(),1,'resource-presentation-lineage-repair-462',NOW(),NOW()\nFROM (SELECT NULL tenant_id,'PLATFORM' resource_level UNION ALL SELECT 1,'TENANT' UNION ALL SELECT 3,'TENANT' UNION ALL SELECT 5,'TENANT' UNION ALL SELECT 6,'TENANT' UNION ALL SELECT 7,'TENANT') s\nON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='resource-presentation-lineage-repair-462',updated_at=NOW();"
+            }
+          }
+        ],
+        "rollback": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "sql": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Review preserved lineage receipt and later explicit navigation selections before rollback'"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

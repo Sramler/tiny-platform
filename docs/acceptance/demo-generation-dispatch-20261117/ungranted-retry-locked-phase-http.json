@@ -1,0 +1,62 @@
+{
+  "capturedAt": "2026-11-17T03:05:43.199533+00:00",
+  "identity": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "actor": "1481",
+  "status": 403,
+  "response": {
+    "detail": "拒绝访问: Current native demo authorization source required",
+    "instance": "/demo/export-usage/generate/ef26f7e7-b2ce-4f5d-9c9d-b8f7f99f819e/retry",
+    "status": 403,
+    "title": "拒绝访问",
+    "code": 40301,
+    "path": "/demo/export-usage/generate/ef26f7e7-b2ce-4f5d-9c9d-b8f7f99f819e/retry",
+    "traceId": "fa7f4760b831638629d9ea7846d48bfb",
+    "requestId": "f1becaf93a6e4da5a34744dda2f59267"
+  },
+  "before": {
+    "job": [
+      [
+        "ef26f7e7-b2ce-4f5d-9c9d-b8f7f99f819e",
+        "PREPARING",
+        "1",
+        "NULL",
+        "NULL",
+        "0",
+        "READY",
+        "0",
+        "0"
+      ]
+    ],
+    "receipts": [
+      [
+        "0"
+      ]
+    ],
+    "grants": []
+  },
+  "after": {
+    "job": [
+      [
+        "ef26f7e7-b2ce-4f5d-9c9d-b8f7f99f819e",
+        "PREPARING",
+        "1",
+        "NULL",
+        "NULL",
+        "0",
+        "READY",
+        "0",
+        "0"
+      ]
+    ],
+    "receipts": [
+      [
+        "0"
+      ]
+    ],
+    "grants": []
+  },
+  "unchanged": true
+}

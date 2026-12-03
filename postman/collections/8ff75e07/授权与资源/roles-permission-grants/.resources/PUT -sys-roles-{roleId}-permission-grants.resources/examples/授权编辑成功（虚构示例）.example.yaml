@@ -1,0 +1,54 @@
+$kind: http-example
+id: e237e35d-8042-5ec4-a492-20b3f10d0455
+request:
+  url: "{{baseUrl}}/sys/roles/:roleId/permission-grants"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: roleId
+      value: "7"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000081",
+        "additions": [
+          {
+            "permissionId": "19",
+            "expectedRevision": "3",
+            "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+          }
+        ],
+        "removePermissionIds": []
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "grants": [
+          {
+            "roleId": "7",
+            "permissionId": "19",
+            "revision": "4",
+            "conditionDocument": "{\"kind\":\"constant\",\"value\":false}",
+            "attributes": [],
+            "grantLimitsDocument": null,
+            "resourceType": null,
+            "fieldRulesDocument": null,
+            "readableFields": [],
+            "writableFields": [],
+            "fieldLabels": {},
+            "grantLimitsRequired": false
+          }
+        ],
+        "removedPermissionIds": []
+      }
+order: 1000

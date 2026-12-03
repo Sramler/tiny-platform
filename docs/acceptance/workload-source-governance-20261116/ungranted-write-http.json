@@ -1,0 +1,59 @@
+{
+  "before": [
+    "proposals\t0",
+    "sources\t0",
+    "approvals\t0",
+    "revocations\t0"
+  ],
+  "after": [
+    "proposals\t0",
+    "sources\t0",
+    "approvals\t0",
+    "revocations\t0"
+  ],
+  "unchanged": true,
+  "results": [
+    {
+      "path": "/platform/workload-sources/proposals",
+      "status": 403,
+      "response": {
+        "detail": "拒绝访问: Original proposer source required",
+        "instance": "/platform/workload-sources/proposals",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/platform/workload-sources/proposals",
+        "traceId": "ad63aa4d49feb3ea149138e0c2f4849a",
+        "requestId": "43a732e81aa448fc970da15eafe4b02c"
+      }
+    },
+    {
+      "path": "/platform/workload-sources/proposals/00000000-0000-0000-0000-000000000000/approve",
+      "status": 403,
+      "response": {
+        "detail": "拒绝访问: Original proposer source required",
+        "instance": "/platform/workload-sources/proposals/00000000-0000-0000-0000-000000000000/approve",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/platform/workload-sources/proposals/00000000-0000-0000-0000-000000000000/approve",
+        "traceId": "bdfb58671a8dc010ed0dfda40bc08294",
+        "requestId": "c345f309fd8747f3a94e542ce6543844"
+      }
+    },
+    {
+      "path": "/platform/workload-sources/revoke",
+      "status": 403,
+      "response": {
+        "detail": "拒绝访问: Original proposer source required",
+        "instance": "/platform/workload-sources/revoke",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/platform/workload-sources/revoke",
+        "traceId": "43e440239d6c376a9519d7f68bdbc8ca",
+        "requestId": "110929a2b92947ad8074408fe2581d8d"
+      }
+    }
+  ]
+}

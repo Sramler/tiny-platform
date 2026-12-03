@@ -1,0 +1,20 @@
+$kind: http-example
+id: 633743ca-3509-599d-9e11-56fa205dd029
+request:
+  url: "{{baseUrl}}/process/health"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "status": "UP",
+        "message": "流程引擎运行正常",
+        "timestamp": 1796169600000
+      }
+order: 1000

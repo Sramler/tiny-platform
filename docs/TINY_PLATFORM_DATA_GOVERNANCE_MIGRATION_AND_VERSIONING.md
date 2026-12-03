@@ -584,7 +584,7 @@ tiny-platform 不建议把所有表都做逐行全历史版本。应按类型区
 tiny-platform 本地 AI 验证默认入口应优先使用：
 
 ```bash
-bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh
+bash scripts/platform/verify-platform-local-dev-stack.sh
 ```
 
 适用场景：
@@ -604,7 +604,7 @@ bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh
 若明确不需要前端联动，可降级使用：
 
 ```bash
-DB_PASSWORD='…' bash tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh
+DB_PASSWORD='…' bash scripts/platform/verify-platform-dev-bootstrap.sh
 ```
 
 适用场景：
@@ -615,20 +615,20 @@ DB_PASSWORD='…' bash tiny-oauth-server/scripts/verify-platform-dev-bootstrap.s
 注意：
 
 - `exit 2` 表示环境前置未满足，不得记为代码回归失败
-- 平台租户 code 需遵循当前显式配置口径，不能依赖隐式 `default`
+- 后端自举须通过 `PLATFORM_TENANT_CODE` 或 `E2E_PLATFORM_TENANT_CODE` 显式指定平台租户代码。脚本不再隐式回退到 `default`。
 
 ### 13.3 纯 Maven 顺序门禁
 
 若只是纯编译或定向测试门禁，可使用：
 
 ```bash
-bash tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh
+bash scripts/platform/mvn-platform-boot-gate-sequential.sh
 ```
 
 如需先清理再执行：
 
 ```bash
-GATE_CLEAN_FIRST=1 bash tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh
+GATE_CLEAN_FIRST=1 bash scripts/platform/mvn-platform-boot-gate-sequential.sh
 ```
 
 注意：
@@ -647,8 +647,8 @@ GATE_CLEAN_FIRST=1 bash tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-seq
 
 则完成条件必须包含至少一次真实 `SpringLiquibase` 执行路径验证。推荐顺序：
 
-1. `bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh`
-2. 若明确不需要前端联动：`DB_PASSWORD='…' bash tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh`
+1. `bash scripts/platform/verify-platform-local-dev-stack.sh`
+2. 若明确不需要前端联动：`DB_PASSWORD='…' bash scripts/platform/verify-platform-dev-bootstrap.sh`
 3. 若脚本不适用，可直接启动 `OauthServerApplication` 或等价入口，让 `SpringLiquibase` 真正跑过
 
 交付时应明确写清：
@@ -859,7 +859,7 @@ GATE_CLEAN_FIRST=1 bash tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-seq
 | 能力 | 状态 | 当前依据 | 备注 |
 | --- | --- | --- | --- |
 | Liquibase 结构版本管理 | 当前已落地 | `db/changelog/**`、`db.changelog-master.yaml` | 涉及 migration 的任务仍需真实 `SpringLiquibase` / 启动验证 |
-| 本地默认验证入口 | 当前已落地 | `verify-platform-local-dev-stack.sh`、`verify-platform-dev-bootstrap.sh`、`mvn-tiny-oauth-server-gate-sequential.sh` | 需按 exit code 区分代码失败与环境前置缺失 |
+| 本地默认验证入口 | 当前已落地 | `verify-platform-local-dev-stack.sh`、`verify-platform-dev-bootstrap.sh`、`mvn-platform-boot-gate-sequential.sh` | 需按 exit code 区分代码失败与环境前置缺失 |
 | 菜单运行时配置版本 | 部分落地 | `runtime_version_signal.MENU_CONFIG`、`/sys/menus/tree` ETag 口径 | 需要随菜单控制面变更持续补齐验证 |
 | 授权快照版本 | 部分落地 | `permissionsVersion` 与授权主链文档口径 | 必须避免只刷新版本而不刷新权威快照 |
 | token/session 安全失效 | 部分落地 | `tokenSecurityVersion` / `tokenNotBefore` 口径 | 用户禁用、删除、密码和 MFA 变化不得复用 `permissionsVersion` 表达 |
@@ -1335,11 +1335,11 @@ P0 后端建议按以下顺序实现：
 
 | 类型 | 建议路径 | 职责 |
 | --- | --- | --- |
-| API | `tiny-oauth-server/src/main/webapp/src/api/data-governance.ts` | 封装 P0 / P1 REST API |
-| 页面 | `tiny-oauth-server/src/main/webapp/src/views/platform/data-governance/DataGovernance.vue` | 工作台容器 |
-| 组件 | `tiny-oauth-server/src/main/webapp/src/views/platform/data-governance/components/*` | 摘要卡、任务表、规则结果、报告详情 |
-| 测试 | `tiny-oauth-server/src/main/webapp/src/views/platform/data-governance/DataGovernance.test.ts` | 页面权限、加载、错误态 |
-| 权限常量 | `tiny-oauth-server/src/main/webapp/src/constants/permission.ts` | 新增数据治理权限码常量 |
+| API | `tiny-platform-ui/src/api/data-governance.ts` | 封装 P0 / P1 REST API |
+| 页面 | `tiny-platform-ui/src/views/platform/data-governance/DataGovernance.vue` | 工作台容器 |
+| 组件 | `tiny-platform-ui/src/views/platform/data-governance/components/*` | 摘要卡、任务表、规则结果、报告详情 |
+| 测试 | `tiny-platform-ui/src/views/platform/data-governance/DataGovernance.test.ts` | 页面权限、加载、错误态 |
+| 权限常量 | `tiny-platform-ui/src/constants/permission.ts` | 新增数据治理权限码常量 |
 
 ### 32.2 P0 页面结构
 
@@ -1434,19 +1434,19 @@ P0 可能需要的迁移包括：
 若 P0 实现触及上述迁移内容，完成时必须至少跑一条真实 `SpringLiquibase` 执行路径：
 
 ```bash
-bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh
+bash scripts/platform/verify-platform-local-dev-stack.sh
 ```
 
 若明确不需要前端联动，可降级：
 
 ```bash
-DB_PASSWORD='…' bash tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh
+DB_PASSWORD='…' bash scripts/platform/verify-platform-dev-bootstrap.sh
 ```
 
 若只做 Maven 定向门禁，可补充：
 
 ```bash
-bash tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh
+bash scripts/platform/mvn-platform-boot-gate-sequential.sh
 ```
 
 交付必须写清 fresh DB / existing DB 路径、exit code、是否被环境前置阻塞。
@@ -1653,13 +1653,13 @@ P0 前端至少补：
 实现阶段交付建议至少包含：
 
 ```bash
-bash tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh
+bash scripts/platform/mvn-platform-boot-gate-sequential.sh
 ```
 
 前端变更需补：
 
 ```bash
-cd tiny-oauth-server/src/main/webapp && npm run test:unit
+cd tiny-platform-ui && npm run test:unit
 ```
 
 若触及 Liquibase / seed / 菜单 / endpoint requirement，必须再补真实启动验证，见第 34.3 节。

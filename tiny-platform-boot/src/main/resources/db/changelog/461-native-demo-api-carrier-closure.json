@@ -1,0 +1,43 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "461-native-demo-api-carrier-closure",
+        "author": "tiny-platform",
+        "comment": "Register finite existing NativeDemoUsageMetadata prepare/commit/status routes. No roles, policies or assignments.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM permission WHERE permission_code REGEXP '^(platform|tenant):demo:usage:(create|update|delete|clear|generate)$' AND enabled=0"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT IF(EXISTS(SELECT 1 FROM api_endpoint WHERE enabled=1 AND method='GET' AND BINARY uri=BINARY '/demo/export-usage'),1,0)"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM api_endpoint a WHERE a.enabled=0 AND ((a.method='POST' AND a.uri REGEXP '^/demo/export-usage/(prepare|commit)/(create|update|delete|clear|generate)$') OR (a.method='GET' AND BINARY a.uri=BINARY '/demo/export-usage/generate/{jobId}'))"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "splitStatements": true,
+              "sql": "CREATE TEMPORARY TABLE resource_demo_scope AS SELECT DISTINCT tenant_id,resource_level FROM api_endpoint WHERE enabled=1 AND method='GET' AND BINARY uri=BINARY '/demo/export-usage';\nCREATE TEMPORARY TABLE resource_demo_api AS SELECT 'POST' method,'/demo/export-usage/prepare/create' uri,'create' verb,'示例数据create prepare' title UNION ALL SELECT 'POST' method,'/demo/export-usage/commit/create' uri,'create' verb,'示例数据create commit' title UNION ALL SELECT 'POST' method,'/demo/export-usage/prepare/update' uri,'update' verb,'示例数据update prepare' title UNION ALL SELECT 'POST' method,'/demo/export-usage/commit/update' uri,'update' verb,'示例数据update commit' title UNION ALL SELECT 'POST' method,'/demo/export-usage/prepare/delete' uri,'delete' verb,'示例数据delete prepare' title UNION ALL SELECT 'POST' method,'/demo/export-usage/commit/delete' uri,'delete' verb,'示例数据delete commit' title UNION ALL SELECT 'POST' method,'/demo/export-usage/prepare/clear' uri,'clear' verb,'示例数据clear prepare' title UNION ALL SELECT 'POST' method,'/demo/export-usage/commit/clear' uri,'clear' verb,'示例数据clear commit' title UNION ALL SELECT 'POST' method,'/demo/export-usage/prepare/generate' uri,'generate' verb,'示例数据generate prepare' title UNION ALL SELECT 'POST' method,'/demo/export-usage/commit/generate' uri,'generate' verb,'示例数据generate commit' title UNION ALL SELECT 'GET' method,'/demo/export-usage/generate/{jobId}' uri,'generate' verb,'查询示例生成进度' title;\nINSERT INTO permission(tenant_id,permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,created_at,updated_at)\nSELECT s.tenant_id,CONCAT(IF(s.resource_level='PLATFORM','platform','tenant'),':demo:usage:',d.verb),CONCAT('示例数据：',d.verb),'native-demo-usage',d.verb,'BUTTON','Existing code-owned action definition only; no permission grant',1,0,NOW(),NOW()\nFROM resource_demo_scope s CROSS JOIN (SELECT DISTINCT verb FROM resource_demo_api) d\nWHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id <=> s.tenant_id AND BINARY p.permission_code=BINARY CONCAT(IF(s.resource_level='PLATFORM','platform','tenant'),':demo:usage:',d.verb));\nINSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)\nSELECT s.tenant_id,s.resource_level,CONCAT('native-demo-',IF(d.method='GET','status',CONCAT(d.verb,'-',IF(d.uri LIKE '%/prepare/%','prepare','commit')))),d.title,d.uri,d.method,p.permission_code,p.id,1,NOW(),NOW()\nFROM resource_demo_scope s CROSS JOIN resource_demo_api d JOIN permission p ON p.tenant_id <=> s.tenant_id AND BINARY p.permission_code=BINARY CONCAT(IF(s.resource_level='PLATFORM','platform','tenant'),':demo:usage:',d.verb) AND p.enabled=1\nWHERE NOT EXISTS(SELECT 1 FROM api_endpoint a WHERE a.tenant_id <=> s.tenant_id AND BINARY a.resource_level=BINARY s.resource_level AND a.method=d.method AND BINARY a.uri=BINARY d.uri);\nINSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT a.tenant_id,a.id,0,0,p.id,0,NOW(),NOW() FROM resource_demo_scope s JOIN api_endpoint a ON a.tenant_id <=> s.tenant_id AND BINARY a.resource_level=BINARY s.resource_level JOIN resource_demo_api d ON a.method=d.method AND BINARY a.uri=BINARY d.uri JOIN permission p ON p.tenant_id <=> s.tenant_id AND BINARY p.permission_code=BINARY CONCAT(IF(s.resource_level='PLATFORM','platform','tenant'),':demo:usage:',d.verb) AND p.enabled=1\nWHERE NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement q WHERE q.api_endpoint_id=a.id);\nDROP TEMPORARY TABLE resource_demo_api;\nDROP TEMPORARY TABLE resource_demo_scope;"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

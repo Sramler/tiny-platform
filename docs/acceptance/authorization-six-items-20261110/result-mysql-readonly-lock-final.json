@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "capturedAt": "2026-11-10T13:42:16.490698+00:00",
+  "run": "20261110130107_eb92",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "mode": "SELECT_ONLY_WITH_ROLLBACK",
+  "scope": "Three retained preparation rows, their existing receipts and D12 absence",
+  "journalSha256": "9ad5785e99f420018c1acac656282cc41b432644ca1a462a0d787f4a82e4366f",
+  "scriptSha256": "83eece7d7dccd752517e7445bab695958b38d56c2658aa9069f3b064fe6e7f8d",
+  "preparedRows": 3,
+  "existingReceiptRows": 2,
+  "beforeAfterIdentical": true,
+  "snapshot": [
+    {
+      "prepared": {
+        "id": "553b2d46-70c0-4d93-86d9-54e7cf33cb71",
+        "verb": "update",
+        "status": "READY",
+        "target": "12",
+        "actorId": "1481",
+        "scopeId": null,
+        "revision": "1",
+        "scopeKey": "PLATFORM",
+        "commandId": "12272d84-b248-46f9-b9a3-d03df8d7cf5f",
+        "scopeType": "PLATFORM",
+        "fingerprint": "7419290a8ff14fd3eb22c23a63f28683f9623fce62c219cdd57c96d82fc08be8"
+      },
+      "receipt": null
+    },
+    {
+      "prepared": {
+        "id": "cb0fbb3a-3a70-497a-9036-642c0ec8d213",
+        "verb": "delete",
+        "status": "CONSUMED",
+        "target": "12",
+        "actorId": "1481",
+        "scopeId": null,
+        "revision": "2",
+        "scopeKey": "PLATFORM",
+        "commandId": "c408f95c-49ae-4461-b275-a3afeb9e38cd",
+        "scopeType": "PLATFORM",
+        "fingerprint": "c7ad91e34dc99915c87b682fc852a6ee1ae01daa7b8fa4976efe8fcf1f730329"
+      },
+      "receipt": {
+        "ids": [
+          "12"
+        ],
+        "verb": "delete",
+        "actorId": "1481",
+        "commandId": "c408f95c-49ae-4461-b275-a3afeb9e38cd",
+        "fingerprint": "51687e817e4c448931197e0891ff3addf2c84326c3055dc04ce946659749b709"
+      }
+    },
+    {
+      "prepared": {
+        "id": "43cc507c-bf13-41b7-8adb-a43752594aff",
+        "verb": "create",
+        "status": "CONSUMED",
+        "target": "12",
+        "actorId": "3307",
+        "scopeId": null,
+        "revision": "2",
+        "scopeKey": "PLATFORM",
+        "commandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+        "scopeType": "PLATFORM",
+        "fingerprint": "a9385fafb51f789e18bc5affbc6eb51a474e3298b8f8913e1ac4daaf810df3cb"
+      },
+      "receipt": {
+        "ids": [
+          "12"
+        ],
+        "verb": "create",
+        "actorId": "3307",
+        "commandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+        "fingerprint": "f3a55842e8c4f3e6d980c9c09084c6a022c02828c94ec0b6969576657a7e1265"
+      }
+    }
+  ],
+  "lockProofs": [
+    {
+      "commandId": "12272d84-b248-46f9-b9a3-d03df8d7cf5f",
+      "holderLookup": "primary-id",
+      "contenderLookup": "owner-command-unique-key",
+      "mysqlErrorCode": 3572,
+      "unrelatedCommandId": "c408f95c-49ae-4461-b275-a3afeb9e38cd",
+      "unrelatedCommandLocksImmediately": true,
+      "availableAfterRollback": true
+    },
+    {
+      "commandId": "12272d84-b248-46f9-b9a3-d03df8d7cf5f",
+      "holderLookup": "owner-command-unique-key",
+      "contenderLookup": "primary-id",
+      "mysqlErrorCode": 3572,
+      "unrelatedCommandId": "c408f95c-49ae-4461-b275-a3afeb9e38cd",
+      "unrelatedCommandLocksImmediately": true,
+      "availableAfterRollback": true
+    },
+    {
+      "commandId": "c408f95c-49ae-4461-b275-a3afeb9e38cd",
+      "holderLookup": "primary-id",
+      "contenderLookup": "owner-command-unique-key",
+      "mysqlErrorCode": 3572,
+      "unrelatedCommandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+      "unrelatedCommandLocksImmediately": true,
+      "availableAfterRollback": true
+    },
+    {
+      "commandId": "c408f95c-49ae-4461-b275-a3afeb9e38cd",
+      "holderLookup": "owner-command-unique-key",
+      "contenderLookup": "primary-id",
+      "mysqlErrorCode": 3572,
+      "unrelatedCommandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+      "unrelatedCommandLocksImmediately": true,
+      "availableAfterRollback": true
+    },
+    {
+      "commandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+      "holderLookup": "primary-id",
+      "contenderLookup": "owner-command-unique-key",
+      "mysqlErrorCode": 3572,
+      "unrelatedCommandId": "12272d84-b248-46f9-b9a3-d03df8d7cf5f",
+      "unrelatedCommandLocksImmediately": true,
+      "availableAfterRollback": true
+    },
+    {
+      "commandId": "b3f14c78-12d7-4750-b492-501296d27d92",
+      "holderLookup": "owner-command-unique-key",
+      "contenderLookup": "primary-id",
+      "mysqlErrorCode": 3572,
+      "unrelatedCommandId": "12272d84-b248-46f9-b9a3-d03df8d7cf5f",
+      "unrelatedCommandLocksImmediately": true,
+      "availableAfterRollback": true
+    }
+  ],
+  "boundary": "SELECT-only current locking reads on retained records; no HTTP, original credential, current PEP, business mutation, commit/expiry interleaving or browser refresh was exercised. A successful receipt proves database row-lock exclusion only; it does not prove the complete commit/result protocol."
+}

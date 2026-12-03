@@ -1,0 +1,5 @@
+action	revision	verification_required	accepted_methods	max_age_seconds
+access:api-endpoint:list	10	0		0
+access:api-endpoint:requirements:change	3	1	PASSWORD	60
+
+

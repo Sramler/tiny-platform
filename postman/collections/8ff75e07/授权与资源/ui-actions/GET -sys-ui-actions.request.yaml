@@ -1,0 +1,71 @@
+$kind: http-request
+id: 32543a37-e100-5530-9563-d4c1c08b7c64
+name: GET /sys/ui-actions
+description: |-
+  GET /sys/ui-actions
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `paged`（boolean · 可选，默认 false）。
+
+  查询参数 `identifier`（String · 可选）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query paged=true 返回分页对象。limit 默认 50，范围 1–200，offset 默认 0，范围 0–10000。name、enabled 可选。按钮可按 identifier 筛选，并使用 referenceSourceId 或 referenceTargetId 查询引用，二者不能同时使用。
+
+  保存例中的标识与定义为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionController.java:19`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/ui-actions?limit=50&offset=0&paged=true"
+method: GET
+queryParams:
+  - key: name
+    value: "{{name}}"
+    disabled: true
+    description: String
+  - key: enabled
+    value: "{{enabled}}"
+    disabled: true
+    description: Boolean
+  - key: limit
+    value: "50"
+    description: Integer
+  - key: offset
+    value: "0"
+    description: Integer
+  - key: parentMenuId
+    value: "{{parentMenuId}}"
+    disabled: true
+    description: Long
+  - key: keyword
+    value: "{{keyword}}"
+    disabled: true
+    description: String
+  - key: method
+    value: "{{method}}"
+    disabled: true
+    description: String
+  - key: referenceSourceId
+    value: "{{referenceSourceId}}"
+    disabled: true
+    description: Long
+  - key: referenceTargetId
+    value: "{{referenceTargetId}}"
+    disabled: true
+    description: Long
+  - key: paged
+    value: "true"
+    description: boolean · 可选，默认 false
+  - key: identifier
+    value: "{{identifier}}"
+    disabled: true
+    description: String · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: 'pm.test("资源目录响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(Array.isArray(body) ? body : body.content).to.be.an("array"); });'
+    language: text/javascript
+examples: ./.resources/GET -sys-ui-actions.resources/examples
+order: 1000

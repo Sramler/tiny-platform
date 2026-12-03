@@ -1,0 +1,5 @@
+{
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/JdbcHttpResourceBindingSource.java": "660facab14210df869b6f17a0dd8e1a5eec4d49cb0359d6a04418053501d7799",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/TinyAuthorizationManager.java": "3694ee27ceaad3855bb4f72bfe4e69251ef3d284b55691fc459624ee7a818f59",
+  "tiny-platform-boot/src/main/java/com/tiny/platform/boot/CarrierHttpOwnershipConfiguration.java": "3852e0e0e4f00bff6c102801d426d1cb01d716930019b59be55b03f6df06be35"
+}

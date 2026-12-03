@@ -1,0 +1,42 @@
+$kind: http-example
+id: c5850e2c-e76b-5c17-91aa-4b20fc8674fe
+request:
+  url: "{{baseUrl}}/platform/workload-sources/proposals/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 00000000-0000-4000-8000-000000000126
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "principalId": "example-workload",
+        "expectedHeadRevision": "4",
+        "startsAt": "2026-12-02T12:00:00Z",
+        "endsAt": "2026-12-02T13:00:00Z",
+        "grants": [
+          {
+            "scopeType": "PLATFORM",
+            "scopeId": null,
+            "action": "example:item:read",
+            "resourceType": "example-item",
+            "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+          }
+        ],
+        "proposalId": "00000000-0000-4000-8000-000000000126",
+        "sourceId": "00000000-0000-4000-8000-000000000125",
+        "policyEpoch": "7",
+        "proposerId": "42",
+        "definitionSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expiresAt": "2026-12-02T12:30:00Z",
+        "status": "PENDING",
+        "allowedActions": []
+      }
+order: 1000

@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-17T02:47:47.284087+00:00",
+  "recordId": "17",
+  "rows": [],
+  "create": "real UI",
+  "concurrentUpdates": "formal prepare/commit API, revisions2 and3",
+  "conflictObserved": "Prepared target revision changed",
+  "draftRetained": "RV20261117 unsaved revision-2 draft",
+  "draftEditableAfterRejection": true,
+  "delete": "real UI, refreshed current revision",
+  "pendingRefreshProven": false,
+  "firstConflictAttempt": "Invalidated by development HMR; not counted"
+}

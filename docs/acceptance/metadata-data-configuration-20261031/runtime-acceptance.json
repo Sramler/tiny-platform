@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-31",
+  "environment": "original IDEA dev DEBUG + npm dev 5173 + actual tiny_web",
+  "proposer": "1481",
+  "approver": "3289",
+  "beforeEpoch": 15,
+  "close": {
+    "proposalId": "a642dbab-d705-4c6b-8649-469e42c3e3f4",
+    "digest": "e4e89a472dc4ec2db37860144c3f46fa63723207d77702326994d63beb952265",
+    "submitStatus": 201,
+    "approveStatus": 204,
+    "publishedEpoch": 16,
+    "baselineRevision": 2,
+    "enabled": false,
+    "avatarStatus": 403,
+    "identityStatus": 200
+  },
+  "restore": {
+    "proposalId": "e85661ee-3f89-4cee-b6a5-8aa610be9983",
+    "digest": "7e3f41cd119d3ec67d164cd92cc83e4f7684f1e049f396d7e1e97698b4ed8715",
+    "submitStatus": 201,
+    "approveStatus": 204,
+    "publishedEpoch": 17,
+    "baselineRevision": 3,
+    "enabled": true,
+    "avatarStatus": 204,
+    "pendingProposals": 0
+  },
+  "invalidExecutionPoint": {
+    "status": 400,
+    "draftPreserved": true,
+    "path": "/platform/policies",
+    "newProposal": false
+  },
+  "negativeAdministratorApproval": {
+    "status": 403
+  },
+  "authorizationAndAccountFingerprints": "exactly equal before-publication and after-restoration",
+  "negativeReviewerSubmission": {
+    "subject": "3289",
+    "status": 403,
+    "epoch": 17,
+    "pending": 0,
+    "totalProposals": 6
+  },
+  "staleConfigurationRevision": {
+    "status": 409,
+    "draftPreserved": true,
+    "path": "/platform/policies",
+    "epoch": 17
+  },
+  "afterRestart": {
+    "debugPid": 18064,
+    "tabs": [
+      "资源层级",
+      "目录与页面",
+      "页签与按钮",
+      "后端 API 接口"
+    ],
+    "uiActionsStatus": 200,
+    "apiEndpointsStatus": 200,
+    "policyListStatus": 200,
+    "epoch": 17,
+    "pending": 0
+  }
+}

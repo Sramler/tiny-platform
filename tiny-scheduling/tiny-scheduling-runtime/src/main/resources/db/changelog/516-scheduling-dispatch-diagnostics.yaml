@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 516-scheduling-dispatch-diagnostics
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE scheduling_task_instance
+                ADD COLUMN dispatch_state VARCHAR(16) NOT NULL DEFAULT 'READY' COMMENT 'Technical dispatch only; READY is not an authorization decision',
+                ADD COLUMN dispatch_reason VARCHAR(64) NULL,
+                ADD COLUMN dispatch_revision BIGINT NOT NULL DEFAULT 0,
+                ADD COLUMN dispatch_attempts INT NOT NULL DEFAULT 0,
+                ADD COLUMN dispatch_next_at DATETIME(6) NULL,
+                ADD COLUMN dispatch_first_failure_at DATETIME(6) NULL,
+                ADD COLUMN dispatch_last_failure_at DATETIME(6) NULL,
+                ADD CONSTRAINT ck_scheduling_dispatch_state CHECK (dispatch_state IN ('READY','RETRY','BLOCKED')),
+                ADD CONSTRAINT ck_scheduling_dispatch_revision CHECK (dispatch_revision >= 0 AND dispatch_attempts >= 0),
+                ADD INDEX idx_scheduling_dispatch_ready(status,node_type,dispatch_state,dispatch_next_at,scheduled_at);

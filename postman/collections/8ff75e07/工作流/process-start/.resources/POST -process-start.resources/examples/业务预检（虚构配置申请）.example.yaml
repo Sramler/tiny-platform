@@ -1,0 +1,70 @@
+$kind: http-example
+id: 85c2dbb3-4e96-5bdf-9ce9-4c2a358089f5
+request:
+  url: "{{baseUrl}}/process/start?processKey=platform_config_change&expectedDefinitionId=platform_config_change:1:example&phase=PREPARE"
+  method: POST
+  headers:
+    Content-Type: application/json
+  queryParams:
+    - key: processKey
+      value: platform_config_change
+      description: String · 必填
+    - key: expectedDefinitionId
+      value: platform_config_change:1:example
+      description: String · 必填
+    - key: phase
+      value: PREPARE
+      description: String · 可选，默认 COMMIT
+  body:
+    type: json
+    content: |-
+      {
+        "requestId": "00000000-0000-4000-8000-000000000098",
+        "requestTitle": "演示配置申请",
+        "requestReason": "演示预检与确认",
+        "configKey": "workflow.business.maxSubmittedInputBytes",
+        "changeType": "UPDATE",
+        "rollbackPlan": "恢复此前发布版本",
+        "assetKey": "workflow.business.maxSubmittedInputBytes",
+        "assetName": "工作流输入上限",
+        "expectedRevision": "4",
+        "assetVersion": "5",
+        "assetPayload": {
+          "value": 16384
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "prepared": {
+          "confirmationId": "00000000-0000-4000-8000-000000000099",
+          "processDefinitionId": "platform_config_change:1:example",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scopeType": "PLATFORM",
+          "recordTenantId": null,
+          "preview": {
+            "requestId": "00000000-0000-4000-8000-000000000098",
+            "requestTitle": "演示配置申请",
+            "requestReason": "演示预检与确认",
+            "configKey": "workflow.business.maxSubmittedInputBytes",
+            "changeType": "UPDATE",
+            "rollbackPlan": "恢复此前发布版本",
+            "assetKey": "workflow.business.maxSubmittedInputBytes",
+            "assetName": "工作流输入上限",
+            "expectedRevision": "4",
+            "assetVersion": "5",
+            "assetPayload": {
+              "value": 16384
+            }
+          }
+        }
+      }
+order: 1000

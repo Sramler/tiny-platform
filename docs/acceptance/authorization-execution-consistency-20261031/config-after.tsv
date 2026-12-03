@@ -1,0 +1,7 @@
+scope_owner_id	action	revision	verification_required	accepted_methods	max_age_seconds
+0	access:api-endpoint:list	10	0		0
+0	access:api-endpoint:requirements:change	8	0		0
+0	platform:identity:update	2	0		0
+0	platform:policy:propose	5	0		0
+0	platform:user:avatar:read	4	0		0
+

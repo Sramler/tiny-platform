@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 395-pbac-scheduling-explicit-consent
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE scheduling_task ADD COLUMN execution_authority_until DATETIME(6) NULL;
+              ALTER TABLE scheduling_chain ADD COLUMN execution_authority_until DATETIME(6) NULL;

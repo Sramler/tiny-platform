@@ -1,0 +1,21 @@
+$kind: http-example
+id: ac71ad58-bf85-593f-a201-acdf4ce5fd23
+request:
+  url: "{{baseUrl}}/sys/role-constraints/prerequisite"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "roleId": "7",
+          "requiredRoleId": "8"
+        }
+      ]
+order: 1000

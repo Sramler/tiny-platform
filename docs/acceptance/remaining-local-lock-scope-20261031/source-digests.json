@@ -1,0 +1,14 @@
+{
+  "AGENTS.md": "3f9dce8e9e6752b11778ae69da17c4bf51637a45b876660b86eb03461147db97",
+  ".agent/src/rules/93-tiny-platform-authorization-model.rules.md": "f8f36bfa96ec2d3b330b3e75a9debeb1dbac31ed514bfb0fcc6bc65b02252e06",
+  "tiny-identity-access-jpa/src/main/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcTenantRoleGrantFence.java": "15b2b6749674d619454f17ef57301c9f2d75c9895f2f234a2d6c5620f5f873d8",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierRows.java": "0283b962f83754e994f9127c3284f7abd93ded945756494967995206d9df89e3",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierTransaction.java": "c65e237e8e3e8ba20db3077cf124f18b970c8ad22ded2769ca0fb8f93395ea78",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacCarrierAdministration.java": "835fbffeb4ad5814bb595d5f4083ebbb610f07ad504694d4cb92c5942108c19c",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacUiActionNavigation.java": "9c0bed5e3d31c670d86dc459f97090326743b202247394be14a200e399e82e73",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/MenuQueries.java": "480227b3cdb50b2944e7f7ebc9cc44d87f0402b1a07cfd733d9819a8b4eb51be",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/PbacMenuAdministration.java": "64813357fdbae163ff9fa4b165b1cde71ba4c74fc1a1d974b087436d28f8e313",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/ExplicitNavigationSelections.java": "bca59674dedf8c81331467985d94378553d6f8efd13c756ab7da64c9b5568c40",
+  "tiny-platform-boot/src/main/resources/db/changelog/483-local-resource-lock-indexes.yaml": "a41561ef7bd16785fe287fc3ad06130ca915449cc06d9af38bb2bfa156c4a1d2",
+  "tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml": "dfdad2a7728f716ef665be4c1b9332b4544fc7b486ee5d589a0913c1b4debc7c"
+}

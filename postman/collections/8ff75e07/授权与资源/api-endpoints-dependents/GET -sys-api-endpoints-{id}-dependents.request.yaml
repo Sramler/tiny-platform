@@ -1,0 +1,32 @@
+$kind: http-request
+id: 7f6b63d7-0542-5186-a789-6eb320ba3636
+name: GET /sys/api-endpoints/{id}/dependents
+description: |-
+  GET /sys/api-endpoints/{id}/dependents
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取 API 端点目录 ID。响应 owners 为可见引用方，restricted 表示存在调用者看不到的引用。无查询参数或请求体。
+
+  保存示例使用虚构标识。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:24`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/api-endpoints/:id/dependents"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("引用管理响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.owners).to.be.an("array"); pm.expect(body.restricted).to.be.a("boolean"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-api-endpoints-{id}-dependents.resources/examples
+order: 1000

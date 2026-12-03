@@ -1,0 +1,45 @@
+$kind: http-example
+id: 02c207e8-68f3-5fcd-ab92-56eeabefbe72
+request:
+  url: "{{baseUrl}}/sys/users/current/avatar/prepare"
+  method: POST
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: commandId
+        value: 00000000-0000-4000-8000-000000000045
+      - type: text
+        key: expectedRevision
+        value: "1"
+      - type: text
+        key: expectedActorId
+        value: "42"
+      - type: text
+        key: expectedScopeType
+        value: TENANT
+      - type: text
+        key: expectedScopeId
+        value: "3"
+        description: 租户必填，平台请禁用
+      - type: file
+        key: file
+        src: []
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: private, no-store
+    Vary: Cookie, Authorization
+  body:
+    type: text
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000045",
+        "previewId": "00000000-0000-4000-8000-000000000046",
+        "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "releaseEpoch": "7",
+        "expiresAt": "2026-12-02T05:10:00Z"
+      }
+order: 1000

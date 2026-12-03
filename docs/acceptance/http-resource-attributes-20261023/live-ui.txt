@@ -1,0 +1,3 @@
+Browser tab: 1846542446, Title: "Tiny app", URL: "http://localhost:5173/system/resource".
+There has been no change in the accessibility tree.
+The focused UI element is 97 button (expanded) Description: 关闭行, Secondary Actions: Collapse

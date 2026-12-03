@@ -1,0 +1,286 @@
+{
+  "roleId": 4194,
+  "status": 200,
+  "selectedKeys": [
+    "MENU:306",
+    "MENU:322",
+    "UI_ACTION:9573"
+  ],
+  "businessPermissionIds": [
+    "21721",
+    "22027"
+  ],
+  "revision": "1",
+  "businessRevision": "b4771e76bbe748260d8c6bad73de92160f8aeca862acc10f056665f2cb4e47b4",
+  "conditionStatus": 403,
+  "conditions": {},
+  "permissionGrants": {
+    "21721": {
+      "roleId": "4194",
+      "permissionId": "21721",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"dataset\"}}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-dataset",
+      "readableFields": [],
+      "writableFields": []
+    },
+    "22027": {
+      "roleId": "4194",
+      "permissionId": "22027",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "recentTotp",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "afterHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "beforeHash",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "billable",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "departmentId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "productCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "revision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "selectedCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "tenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "native-demo-usage-row",
+      "fieldRulesDocument": "{\"readable\":[\"description\"],\"writable\":[\"description\"]}",
+      "readableFields": [
+        "minValue",
+        "maxValue",
+        "usageQty",
+        "unit",
+        "categoryPath",
+        "searchKeyword",
+        "selectedFeatures",
+        "departmentId",
+        "productName",
+        "tags",
+        "paymentMethod",
+        "unitPrice",
+        "themeColor",
+        "discountPercentage",
+        "customerName",
+        "notes",
+        "metadata",
+        "status",
+        "endDate",
+        "endTime",
+        "usageDate",
+        "usageTime",
+        "productCode",
+        "region",
+        "qualityScore",
+        "planTier",
+        "billable",
+        "attachmentInfo",
+        "startDate",
+        "startTime",
+        "priority",
+        "apiKey",
+        "description",
+        "taxRate",
+        "currency",
+        "amount"
+      ],
+      "writableFields": [
+        "minValue",
+        "maxValue",
+        "usageQty",
+        "unit",
+        "categoryPath",
+        "searchKeyword",
+        "selectedFeatures",
+        "departmentId",
+        "productName",
+        "tags",
+        "paymentMethod",
+        "unitPrice",
+        "themeColor",
+        "discountPercentage",
+        "customerName",
+        "notes",
+        "metadata",
+        "status",
+        "endDate",
+        "endTime",
+        "usageDate",
+        "usageTime",
+        "productCode",
+        "region",
+        "qualityScore",
+        "planTier",
+        "billable",
+        "attachmentInfo",
+        "startDate",
+        "startTime",
+        "priority",
+        "apiKey",
+        "description",
+        "taxRate",
+        "currency",
+        "amount"
+      ]
+    }
+  }
+}

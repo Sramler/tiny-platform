@@ -1,0 +1,30 @@
+$kind: http-example
+id: 9e6c6fc7-e178-56ae-9150-996031bf6d43
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/join"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "42"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "membershipId": "71",
+        "userId": "42",
+        "tenantId": "3",
+        "status": "ACTIVE",
+        "revision": "0"
+      }
+order: 1000

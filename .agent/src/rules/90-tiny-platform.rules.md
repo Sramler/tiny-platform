@@ -15,6 +15,8 @@
 
 ## 必须（Must）
 
+- ✅ 标准语义优先。接口、权限标识和数据模型涉及已有标准定义的概念时，沿用该标准在适用场景中的含义与行为。标准未定义的业务概念，复用平台已有术语，确需新增时在对应领域规则中明确含义和边界。变更已发布的契约时，须验证现有调用方和历史数据在迁移后仍可正确识别和使用。
+- ✅ 模块化 DDD 重构必须遵循 `docs/TINY_PLATFORM_MODULAR_DDD_REFACTOR.md`：一级业务模块按限界上下文划分，依赖保持 `adapter/infrastructure -> application -> domain`，最终由 `tiny-platform-boot` 装配；禁止新增 `common/base/expand` 大杂烩或让领域层依赖 Spring/JPA/Web/Boot。
 - ✅ 平台特定规则优先级最高：与通用规则冲突时按裁决原则处理。
 - ✅ 新增权限标识、权限字典、菜单资源权限、`hasAuthority` / `@PreAuthorize` 命名必须遵循 `92-tiny-platform-permission.rules.md`，不得继续扩散历史别名风格。
 - ✅ 涉及认证授权/租户隔离：必须明确数据隔离维度与权限决策链路。
@@ -34,8 +36,8 @@
 - ✅ 平台治理任务卡交付必须显式说明“本卡负责什么、不负责什么”，尤其统一守卫回填、菜单回填、Liquibase include、real-controller 测试、启动验证这些责任不得默认外推到下一张卡或留给用户首次启动时发现。
 - ✅ 当前仓库分支治理默认口径是：`sb4` 为业务主干，`sb3` 为维护线，`main`/`master` 仅为历史入口；除非用户明确要求，助手不得默认把提交、PR、workflow 目标指向 `main`。
 - ✅ 需要进入 `sb3` 的修复，必须先在 `sb4` 收敛，再通过 `cherry-pick -x` 或专用 backport 分支选择性回补；不得默认创建整线 `sb4 -> sb3` 同步 PR。
-- ✅ 调整分支治理、AI 执行边界、PR 模板或自动化 workflow 时，必须在同一变更中同步更新 `AGENTS.md`、`.agent/src/rules/**`、相关文档与 workflow，防止 Cursor / Codex / CI 读取到分裂规则。
-- ✅ tiny-platform 本地 AI 验证默认应先执行 `tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh`；只有在明确不需要前端联动时，才降级使用 `verify-platform-dev-bootstrap.sh`，并且不得把脚本 `exit 2` 记成代码失败。
+- ✅ 调整分支治理、AI 执行边界、PR 模板或自动化 workflow 时，必须在同一变更中同步更新 `AGENTS.md`、`.agent/src/rules/**`、相关文档与 workflow，防止 Codex / CI 读取到分裂规则。
+- ✅ tiny-platform 本地业务验收默认使用 IDEA DEBUG 的 dev 后端、npm run dev 前端及实际本机 tiny_web，测试数据按规则 50 恢复并核验；禁止默认另建测试库或另启替代应用。dev-stack/bootstrap 仅用于明确要求的环境自举；不得把环境前置不足的 exit 2 记为代码失败。
 - ✅ 凡仓库内已有脚本、编译命令、数据库查询或自动化测试能够直接产出结论，助手必须优先**自行执行并报告结果**；不能把“请用户先手工启动数据库/前端/后端、手工查库、手工跑脚本”作为默认工作流。
 - ✅ 只有在环境前置缺失、权限不足、存在明确破坏性风险，或仓库内确实没有可自动化路径时，助手才可以请求用户介入；此时必须明确指出缺的前置条件，而不是笼统地让用户“先操作一下再说”。
 - ✅ 涉及调度、工作流、任务编排、统计 DAG 等编排型能力时，测试必须覆盖拓扑语义而不仅是接口可用性：至少包含并行分叉后归并、串行推进、失败后重试/取消/暂停恢复中的相关场景。

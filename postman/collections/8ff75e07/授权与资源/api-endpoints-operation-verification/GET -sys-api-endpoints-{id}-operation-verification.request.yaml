@@ -1,0 +1,36 @@
+$kind: http-request
+id: 4946803e-9c87-544f-ac8f-7902d1ff56c3
+name: GET /sys/api-endpoints/{id}/operation-verification
+description: |-
+  GET /sys/api-endpoints/{id}/operation-verification
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `action`（String · 必填）。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为 API 端点 ID。Query action 必填，取已登记的业务动作。响应 mandatoryChecks 为只读说明，revision 用于保存。 使用同源会话。 示例仅使用虚构数据和占位符。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:22`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/api-endpoints/:id/operation-verification?action={{operationAction}}"
+method: GET
+queryParams:
+  - key: action
+    value: "{{operationAction}}"
+    description: String · 必填
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("操作验证响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-api-endpoints-{id}-operation-verification.resources/examples
+order: 1000

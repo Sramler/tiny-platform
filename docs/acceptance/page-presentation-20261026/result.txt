@@ -1,0 +1,6 @@
+Migration 477-page-presentation EXECUTED 2026-10-26 16:17:01 via existing IDEA dev DEBUG.
+Database tiny_web; server UUID dc67ad14-9914-11f0-8286-9863279b9310.
+Before/after menu count 84; role_navigation_grant count 397; all existing rows presentation=PAGE.
+Backend tests 13 passed. Frontend 38 passed plus final 14 targeted (39 distinct). vue-tsc --build exit 0; boot reactor compile success.
+Live list/read and unsaved form interaction checked. No account, authorization, or test-resource writes.
+Live TAB create/readback and authorized route switching not performed; component/backend tests cover these semantics.

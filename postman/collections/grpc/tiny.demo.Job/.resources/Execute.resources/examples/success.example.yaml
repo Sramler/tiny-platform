@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "088526e6-fa96-5bf8-b940-732edda28eda",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "\"{\\\"secret\\\":\\\"{{demoServiceSecret}}\\\",\\\"id\\\":42,\\\"attempt\\\":1,\\\"op\\\":\\\"query\\\"}\""
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "3ca33652-261f-53a8-a6c3-3b3d8515ac21",
+        "type": "incoming",
+        "content": "\"{\\\"phase\\\":\\\"UNKNOWN\\\",\\\"remoteId\\\":\\\"42:1\\\",\\\"result\\\":null,\\\"errorCode\\\":\\\"DEMO_STATE_MISSING\\\"}\""
+      }
+    ]
+  }
+}

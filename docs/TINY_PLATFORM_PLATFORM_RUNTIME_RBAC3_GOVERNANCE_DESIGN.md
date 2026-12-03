@@ -1,9 +1,13 @@
 # 平台角色治理 + RBAC3 + 审批设计文稿（vNext）
 
+> 文档治理状态：专题设计，受 PBAC 目标约束；适用分支：`sb4`；校准日期：2026-09-20。
+> 本文保留领域事实、数据归属与治理职责；其中授权合并、默认行为及失效语义以 PBAC 目标设计为准，不独立定义通用策略引擎。目标设计不代表运行态已实现。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 > 状态：设计草案（2026-04-17）  
 > 目标：在不破坏现有 platform / tenant 隔离的前提下，为平台侧补齐“平台角色、角色绑定、RBAC3 约束、审批链、审计链”的完整治理能力。  
 > 范围：平台角色治理，不重做租户 bootstrap 主链，不展开 impersonation 实现细节本身。  
-> 关联：`docs/TINY_PLATFORM_AUTHORIZATION_MODEL.md`、`docs/TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md`、`docs/TINY_PLATFORM_PLATFORM_USER_MANAGEMENT_AND_IMPERSONATION_DESIGN.md`、`docs/TINY_PLATFORM_PLATFORM_ROLE_GOVERNANCE_CURSOR_TASK_CARDS.md`
+> 关联：`docs/TINY_PLATFORM_AUTHORIZATION_MODEL.md`、`docs/TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md`、`docs/TINY_PLATFORM_PLATFORM_USER_MANAGEMENT_AND_IMPERSONATION_DESIGN.md`、`docs/history/implementation/TINY_PLATFORM_PLATFORM_ROLE_GOVERNANCE_TASK_CARDS.md`
 
 ---
 
@@ -408,7 +412,7 @@ POST   /platform/role-assignment-requests/{id}/cancel
 
 要求：
 
-- 平台 token 的 `roleCodes`、`permissions` 必须基于平台 effective roles；
+- 平台 token 的 `roles`、`authorities` 必须基于平台 effective roles；
 - 平台角色的 bootstrap 来源属性不能被误当成另一套运行时角色来源。
 
 ## 9.4 `PlatformUserManagementService`

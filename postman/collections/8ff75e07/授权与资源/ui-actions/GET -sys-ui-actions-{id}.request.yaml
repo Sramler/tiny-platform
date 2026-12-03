@@ -1,0 +1,32 @@
+$kind: http-request
+id: 63f3cd41-98e9-54ae-9a78-70c31dae3b87
+name: GET /sys/ui-actions/{id}
+description: |-
+  GET /sys/ui-actions/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取同类目录记录的 ID。读取所选记录，无查询参数或请求体。
+
+  保存例中的标识与定义为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionController.java:25`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/ui-actions/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("资源目录响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-ui-actions-{id}.resources/examples
+order: 4000

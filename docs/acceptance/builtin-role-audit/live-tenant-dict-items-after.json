@@ -1,0 +1,31 @@
+{
+  "text": "Tiny app\n工作台\n系统管理\n用户管理\n角色管理\n菜单管理\n资源管理\n字典管理\n认证审计\n组织管理\n数据范围\n授权审计\n角色约束\n编号规则\n个人页\n高级工具\nadmin\nTENANT\n工作台\n字典管理\n字典类型\n字典项\n字典类型\n请选择字典类型\n字典值\n字典标签\n状态\n全部状态\n搜 索重 置\n字典项管理\n新建\nID\n\t字典编码\t字典值\t字典标签\t描述\t是否内置\t\n排序\n\t状态\t\n创建时间\n\t操作\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\n1\tENABLE_STATUS\tENABLED\t启用\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n3\tYES_NO\tY\t是\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n5\tBOOLEAN_FLAG\t1\t是\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n7\tDELETE_FLAG\tNORMAL\t正常\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n9\tDATA_STATUS\tDRAFT\t草稿\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n12\tAUDIT_STATUS\tPENDING\t待审核\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n15\tUSER_STATUS\tACTIVE\t正常\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n18\tACCOUNT_STATUS\tACTIVE\t正常\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n22\tUSER_TYPE\tPLATFORM\t平台用户\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n\n26\tROLE_TYPE\tPLATFORM_ADMIN\t平台管理员\t-\t是\t1\t启用\t2025-12-28T18:00:41\t\n删除\n查看\n共 97 条\n1\n2\n3\n4\n5\n•••\n10\n10 条/页",
+  "buttons": [
+    "搜 索",
+    "重 置",
+    "新建",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "删除",
+    "查看",
+    "",
+    ""
+  ],
+  "editButtons": 0
+}

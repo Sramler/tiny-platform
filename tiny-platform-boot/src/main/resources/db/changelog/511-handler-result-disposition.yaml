@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 511-handler-result-disposition
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE scheduling_handler_result_disposition (
+                control_id BIGINT NOT NULL PRIMARY KEY,
+                tenant_id BIGINT NULL,
+                scope_id BIGINT GENERATED ALWAYS AS (COALESCE(tenant_id,0)) STORED,
+                instance_id BIGINT NOT NULL,
+                attempt_no INT NOT NULL,
+                execution_epoch BIGINT NOT NULL,
+                request_digest CHAR(64) NOT NULL,
+                result_digest CHAR(64) NOT NULL,
+                receipt_document LONGTEXT NOT NULL,
+                receipt_sha256 CHAR(64) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                UNIQUE KEY uk_handler_result_disposition(scope_id,instance_id,attempt_no,execution_epoch),
+                CONSTRAINT fk_handler_result_disposition_control FOREIGN KEY(control_id) REFERENCES scheduling_handler_control(id),
+                CONSTRAINT ck_handler_result_disposition_document CHECK(JSON_VALID(receipt_document))
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+                COMMENT='Immutable result discard receipt; never evidence of physical exit or result acceptance';
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER scheduling_handler_result_disposition_immutable_update
+              BEFORE UPDATE ON scheduling_handler_result_disposition FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Handler result disposition receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER scheduling_handler_result_disposition_immutable_delete
+              BEFORE DELETE ON scheduling_handler_result_disposition FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Handler result disposition receipt is immutable'

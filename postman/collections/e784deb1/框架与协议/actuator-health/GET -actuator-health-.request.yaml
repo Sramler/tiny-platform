@@ -1,0 +1,19 @@
+$kind: http-request
+id: 29cc27cc-d3b7-5507-adb4-830688201f23
+name: GET /actuator/health/**
+description: |-
+  查看指定健康组或组件。路径参数 remainingPath 必填，按实际暴露的健康组或组件填写。
+
+  无请求体。主应用 dev 实例的匿名请求返回 401 和 Bearer 认证挑战。使用环境认可的管理端点访问凭据后再检查实际响应。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/actuator/health/:remainingPath"
+method: GET
+pathVariables:
+  - key: remainingPath
+    value: liveness
+    description: 必填
+auth:
+  type: noauth
+examples: ./.resources/GET -actuator-health-.resources/examples
+order: 2000

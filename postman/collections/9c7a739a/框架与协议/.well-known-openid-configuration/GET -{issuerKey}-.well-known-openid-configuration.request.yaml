@@ -1,0 +1,25 @@
+$kind: http-request
+id: 50420437-6183-52df-a94d-328237064682
+name: GET /{issuerKey}/.well-known/openid-configuration
+description: |-
+  公开发现请求，无查询参数及请求体。路径参数 issuerKey 必填。用于发现指定发行者路径的元数据。
+
+  成功返回 200 和 JSON。issuer 标识发行者。authorization_endpoint、token_endpoint 和 jwks_uri 指向当前环境的协议端点。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/:issuerKey/.well-known/openid-configuration"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: issuerKey
+    value: example
+    description: 必填
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().issuer).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -{issuerKey}-.well-known-openid-configuration.resources/examples
+order: 2000

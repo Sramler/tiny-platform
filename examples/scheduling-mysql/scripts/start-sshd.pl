@@ -1,0 +1,13 @@
+use strict;
+use warnings;
+use File::Copy qw(copy);
+umask 0077;
+copy('/run/export/host_key','/tmp/ssh-host-key') or die "Host key unavailable\n";
+chmod(0600,'/tmp/ssh-host-key') or die "Host key permissions\n";
+mkdir('/home/exporter',0700) unless -d '/home/exporter';
+mkdir('/home/exporter/.ssh',0700) unless -d '/home/exporter/.ssh';
+chmod(0700,'/home/exporter') or die "SSH home permissions\n";
+chmod(0700,'/home/exporter/.ssh') or die "SSH authorization directory permissions\n";
+copy('/run/export/authorized_keys','/home/exporter/.ssh/authorized_keys') or die "Authorized keys unavailable\n";
+chmod(0600,'/home/exporter/.ssh/authorized_keys') or die "Authorized keys permissions\n";
+exec('/usr/sbin/sshd','-D','-e','-f','/opt/tiny-export/sshd_config') or die "Cannot start SSH server\n";

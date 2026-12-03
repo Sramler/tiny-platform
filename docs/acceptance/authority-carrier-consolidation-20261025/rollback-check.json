@@ -1,0 +1,38 @@
+{
+  "rows": [
+    [
+      "exact",
+      "12162218fb861a7ea785bd159672d23ed6782c138d08beb114a7171d762b4325"
+    ],
+    [
+      "req",
+      "c7c71dea3dc92c4ccb3153cad200814410033c825169d18e43de357bc9d2f83f"
+    ],
+    [
+      "remaining",
+      "0"
+    ],
+    [
+      "archived",
+      "20"
+    ],
+    [
+      "exact",
+      "12162218fb861a7ea785bd159672d23ed6782c138d08beb114a7171d762b4325"
+    ],
+    [
+      "req",
+      "c7c71dea3dc92c4ccb3153cad200814410033c825169d18e43de357bc9d2f83f"
+    ],
+    [
+      "remaining",
+      "20"
+    ],
+    [
+      "archived",
+      "20"
+    ]
+  ],
+  "finalAction": "ROLLBACK",
+  "status": "passed"
+}

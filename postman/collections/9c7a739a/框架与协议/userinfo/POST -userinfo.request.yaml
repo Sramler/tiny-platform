@@ -1,0 +1,28 @@
+$kind: http-request
+id: 2cdd8d1c-59a9-56d3-89d5-544b4d52c227
+name: POST /userinfo
+description: |-
+  从同一发行者的 OpenID 配置获取 userinfo_endpoint。使用 openid 授权流程签发的访问令牌，将令牌放入本地私有变量 oidcAccessToken。模板通过 Authorization 使用 Bearer 认证。无查询参数和请求体。集合启用 allowWrites 后才会发送 POST。
+
+  成功返回 200 和用户声明。客户端以发行者 iss 和固定的 sub 识别账号。账号改名后 sub 保持原值。客户端应核对本次 UserInfo 的 sub 与同一授权的 ID Token 完全一致。其他声明按已授予范围和服务端配置返回。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/userinfo"
+method: POST
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{oidcAccessToken}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('UserInfo 返回主体标识', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().sub).to.be.a('string').and.not.be.empty; });
+    language: text/javascript
+examples: ./.resources/POST -userinfo.resources/examples
+order: 2000

@@ -1,0 +1,244 @@
+{
+  "triggerInventory": [
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Retain policy governance entitlement UUID tombstone'\", \"name\": \"pbac_human_policy_governance_no_delete\", \"table\": \"pbac_human_policy_governance_receipt\"}"
+    ],
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable policy governance entitlement receipt'\", \"name\": \"pbac_human_policy_governance_no_update\", \"table\": \"pbac_human_policy_governance_receipt\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('CONDITION',OLD.role_permission_id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_pbac_grant_condition_delete\", \"table\": \"pbac_grant_condition\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('CONDITION',NEW.role_permission_id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_pbac_grant_condition_insert\", \"table\": \"pbac_grant_condition\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF NOT (NEW.role_permission_id <=> OLD.role_permission_id) OR NOT (NEW.condition_document <=> OLD.condition_document) OR NOT (NEW.revision <=> OLD.revision) THEN\\n    INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n    VALUES('CONDITION',NEW.role_permission_id,1)\\n    ON DUPLICATE KEY UPDATE generation=generation+1\\n  ;\\n  END IF;\\nEND\", \"name\": \"pbac_rev_pbac_grant_condition_update\", \"table\": \"pbac_grant_condition\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('ASSIGNMENT',OLD.id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_role_assignment_delete\", \"table\": \"role_assignment\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('ASSIGNMENT',NEW.id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_role_assignment_insert\", \"table\": \"role_assignment\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.principal_type <=> OLD.principal_type) OR NOT (NEW.principal_id <=> OLD.principal_id) OR NOT (NEW.role_id <=> OLD.role_id) OR NOT (NEW.scope_type <=> OLD.scope_type) OR NOT (NEW.scope_id <=> OLD.scope_id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.status <=> OLD.status) OR NOT (NEW.start_time <=> OLD.start_time) OR NOT (NEW.end_time <=> OLD.end_time) THEN\\n    INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n    VALUES('ASSIGNMENT',NEW.id,1)\\n    ON DUPLICATE KEY UPDATE generation=generation+1\\n  ;\\n  END IF;\\nEND\", \"name\": \"pbac_rev_role_assignment_update\", \"table\": \"role_assignment\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('ROLE',OLD.id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_role_delete\", \"table\": \"role\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('ROLE',NEW.id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_role_insert\", \"table\": \"role\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('ROLE_PERMISSION',OLD.id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_role_permission_delete\", \"table\": \"role_permission\"}"
+    ],
+    [
+      "{\"body\": \"INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n  VALUES('ROLE_PERMISSION',NEW.id,1)\\n  ON DUPLICATE KEY UPDATE generation=generation+1\", \"name\": \"pbac_rev_role_permission_insert\", \"table\": \"role_permission\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.role_id <=> OLD.role_id) OR NOT (NEW.permission_id <=> OLD.permission_id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) THEN\\n    INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n    VALUES('ROLE_PERMISSION',NEW.id,1)\\n    ON DUPLICATE KEY UPDATE generation=generation+1\\n  ;\\n  END IF;\\nEND\", \"name\": \"pbac_rev_role_permission_update\", \"table\": \"role_permission\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.role_level <=> OLD.role_level) OR NOT (NEW.enabled <=> OLD.enabled) THEN\\n    INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)\\n    VALUES('ROLE',NEW.id,1)\\n    ON DUPLICATE KEY UPDATE generation=generation+1\\n  ;\\n  END IF;\\nEND\", \"name\": \"pbac_rev_role_update\", \"table\": \"role\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.role_level <=> OLD.role_level)\\n    OR NOT (NEW.code <=> OLD.code) OR NOT (NEW.name <=> OLD.name)\\n    OR NOT (NEW.description <=> OLD.description) OR NOT (NEW.enabled <=> OLD.enabled)\\n    OR NOT (NEW.builtin <=> OLD.builtin) OR NOT (NEW.risk_level <=> OLD.risk_level)\\n    OR NOT (NEW.approval_mode <=> OLD.approval_mode) THEN\\n    SET NEW.definition_revision = OLD.definition_revision + 1;\\n  ELSE\\n    SET NEW.definition_revision = OLD.definition_revision;\\n  END IF;\\nEND\", \"name\": \"pbac_role_definition_revision\", \"table\": \"role\"}"
+    ],
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization receipt is immutable'\", \"name\": \"pbac_source_authorization_receipt_no_delete\", \"table\": \"pbac_source_authorization_receipt\"}"
+    ],
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization receipt is immutable'\", \"name\": \"pbac_source_authorization_receipt_no_update\", \"table\": \"pbac_source_authorization_receipt\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF NEW.status='ACTIVE' AND EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.role_id) THEN\\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance assignment';\\n  END IF;\\nEND\", \"name\": \"policy_governance_assignment_no_reactivate\", \"table\": \"role_assignment\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.role_id) THEN\\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance role cannot be assigned';\\n  END IF;\\nEND\", \"name\": \"policy_governance_assignment_no_regrant\", \"table\": \"role_assignment\"}"
+    ],
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanent governance revocation tombstone'\", \"name\": \"policy_governance_lifecycle_no_delete\", \"table\": \"pbac_human_policy_governance_lifecycle_receipt\"}"
+    ],
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable governance lifecycle receipt'\", \"name\": \"policy_governance_lifecycle_no_update\", \"table\": \"pbac_human_policy_governance_lifecycle_receipt\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND (role_id=NEW.id OR BINARY role_code=BINARY NEW.code)) THEN\\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Retired governance role identity cannot be recreated';\\n  END IF;\\nEND\", \"name\": \"policy_governance_role_no_recreate\", \"table\": \"role\"}"
+    ],
+    [
+      "{\"body\": \"BEGIN\\n  IF NEW.enabled=TRUE AND EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.id) THEN\\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance role';\\n  END IF;\\nEND\", \"name\": \"policy_governance_role_no_reenable\", \"table\": \"role\"}"
+    ],
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Grant limit receipts are immutable'\", \"name\": \"trg_grant_limit_receipt_no_delete\", \"table\": \"pbac_grant_limit_receipt\"}"
+    ],
+    [
+      "{\"body\": \"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Grant limit receipts are immutable'\", \"name\": \"trg_grant_limit_receipt_no_update\", \"table\": \"pbac_grant_limit_receipt\"}"
+    ]
+  ],
+  "actors": [
+    [
+      "1481",
+      "platform_admin",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "NULL",
+      "4",
+      "1",
+      "ACTIVE",
+      "2"
+    ],
+    [
+      "3289",
+      "platform_governance_reviewer",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "NULL",
+      "1429",
+      "1",
+      "ACTIVE",
+      "3"
+    ]
+  ],
+  "credentialGenerations": [
+    [
+      "1481",
+      "GLOBAL",
+      "4",
+      "2026-10-23 10:31:20.946953"
+    ],
+    [
+      "1481",
+      "PLATFORM",
+      "1",
+      "1970-01-01 00:00:00.000000"
+    ],
+    [
+      "3289",
+      "GLOBAL",
+      "4",
+      "2026-10-31 14:58:48.758195"
+    ],
+    [
+      "3289",
+      "PLATFORM",
+      "3",
+      "2026-10-13 15:36:06.787131"
+    ]
+  ],
+  "credentialTypes": [
+    [
+      "1481",
+      "LOCAL",
+      "MFA_REMIND",
+      "GLOBAL",
+      "1",
+      "NULL"
+    ],
+    [
+      "1481",
+      "LOCAL",
+      "PASSWORD",
+      "GLOBAL",
+      "1",
+      "NULL"
+    ],
+    [
+      "1481",
+      "LOCAL",
+      "TOTP",
+      "GLOBAL",
+      "3",
+      "NULL"
+    ],
+    [
+      "3289",
+      "LOCAL",
+      "PASSWORD",
+      "GLOBAL",
+      "2",
+      "NULL"
+    ],
+    [
+      "3289",
+      "LOCAL",
+      "TOTP",
+      "GLOBAL",
+      "2",
+      "NULL"
+    ]
+  ],
+  "policyHead": [
+    [
+      "17",
+      "7e3f41cd119d3ec67d164cd92cc83e4f7684f1e049f396d7e1e97698b4ed8715"
+    ]
+  ],
+  "registryHead": [
+    [
+      "10",
+      "3be3f715cec7a61073b0e1707c8c0f7873c4d3e3ec2c6505630a2c0d0679535f"
+    ]
+  ],
+  "governancePermissions": [
+    [
+      "22199",
+      "platform:workload-source:read",
+      "1"
+    ],
+    [
+      "22200",
+      "platform:workload-source:propose",
+      "1"
+    ],
+    [
+      "22201",
+      "platform:workload-source:approve",
+      "1"
+    ],
+    [
+      "22202",
+      "platform:workload-source:revoke",
+      "1"
+    ]
+  ],
+  "drainVisibility": [
+    [
+      "EVENT"
+    ],
+    [
+      "PROCESS"
+    ],
+    [
+      "TRIGGER"
+    ]
+  ],
+  "enabledEvents": [
+    [
+      "0"
+    ]
+  ],
+  "sessions": [
+    [
+      "Sleep",
+      "5"
+    ],
+    [
+      "Execute",
+      "1"
+    ]
+  ],
+  "newProtocolReceipts": [],
+  "identity": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "writes": 0,
+  "capturedAt": "2026-11-17T04:27:04.861308+00:00"
+}

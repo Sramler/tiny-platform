@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 436-role-reviewer-initialization
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_role_reviewer_initialization (
+                initialization_key VARCHAR(64) PRIMARY KEY,
+                command_id CHAR(36) NOT NULL UNIQUE,
+                operator_identity VARCHAR(100) NOT NULL,
+                ticket VARCHAR(200) NOT NULL,
+                plan_sha256 CHAR(64) NOT NULL,
+                server_uuid CHAR(36) NOT NULL,
+                reviewer_id BIGINT NOT NULL,
+                requester_id BIGINT NOT NULL,
+                role_id BIGINT NOT NULL UNIQUE,
+                assignment_id BIGINT NOT NULL,
+                plan_document JSON NOT NULL,
+                base_epoch BIGINT NOT NULL,
+                result_epoch BIGINT NOT NULL,
+                result_digest CHAR(64) NOT NULL,
+                created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                CHECK (reviewer_id <> requester_id)
+              ) ENGINE=InnoDB;
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_role_reviewer_initialization_no_update BEFORE UPDATE ON pbac_role_reviewer_initialization FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable initial role reviewer receipt';
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_role_reviewer_initialization_no_delete BEFORE DELETE ON pbac_role_reviewer_initialization FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Role reviewer initialization cannot reopen';
+  - changeSet:
+      id: 436b-role-reviewer-maintenance-receipt
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_role_reviewer_maintenance (
+                initialization_command_id CHAR(36) NOT NULL,
+                operation VARCHAR(64) NOT NULL,
+                operator_identity VARCHAR(100) NOT NULL,
+                ticket VARCHAR(200) NOT NULL,
+                source_id BIGINT NOT NULL,
+                base_epoch BIGINT NOT NULL,
+                result_epoch BIGINT NOT NULL,
+                result_digest CHAR(64) NOT NULL,
+                runtime_digest CHAR(64) NOT NULL,
+                created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                PRIMARY KEY (initialization_command_id,operation)
+              ) ENGINE=InnoDB;
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_role_reviewer_maintenance_no_update BEFORE UPDATE ON pbac_role_reviewer_maintenance FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable reviewer maintenance receipt';
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER pbac_role_reviewer_maintenance_no_delete BEFORE DELETE ON pbac_role_reviewer_maintenance FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Reviewer maintenance cannot replay';

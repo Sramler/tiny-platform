@@ -1,0 +1,25 @@
+$kind: http-example
+id: 2161ce5a-acba-5339-829a-4a22de0cba93
+request:
+  url: "{{baseUrl}}/self/security/status"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "totpBound": true,
+        "totpActivated": true,
+        "forceMfa": true,
+        "disableMfa": false,
+        "requireTotp": true,
+        "activeScopeType": "PLATFORM"
+      }
+order: 1000

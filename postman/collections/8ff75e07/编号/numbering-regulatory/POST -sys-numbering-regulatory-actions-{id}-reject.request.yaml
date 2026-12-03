@@ -1,0 +1,49 @@
+$kind: http-request
+id: 86e0e567-a6ff-50c8-95c9-3f4c11d59387
+name: POST /sys/numbering/regulatory/actions/{id}/reject
+description: |-
+  POST /sys/numbering/regulatory/actions/{id}/reject
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `reason`：`String`
+  - `requestId`：`String`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  由独立审批人拒绝待决申请，id 是申请 ID。响应的 reason 仍是原申请原因，拒绝原因单独记录。 需要有相关权限的租户会话和同一会话的 CSRF token。示例业务值需替换。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/RegulatoryNumberingController.java:30`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/regulatory/actions/:id/reject"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "reason": "{{reason}}",
+      "requestId": "{{requestId}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.status).to.eql('REJECTED'); pm.expect(body.approvedBy).not.to.eql(body.requestedBy); });
+    language: text/javascript
+examples: ./.resources/POST -sys-numbering-regulatory-actions-{id}-reject.resources/examples
+order: 3000

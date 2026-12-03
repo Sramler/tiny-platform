@@ -1,0 +1,27 @@
+$kind: http-request
+id: bdea2e94-b951-5526-9dd5-f265086559b8
+name: GET /demo/export-usage/{id:[1-9][0-9]*}
+description: |-
+  使用有权访问导出演示数据的同源会话 Cookie。无请求体。
+
+  路径参数 id 必填，从列表取得正整数 ID。无查询参数。未找到目标时可返回 404。
+
+  记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:61`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填，从列表或编辑候选读取目标的正整数十进制 ID。
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('导出演示查询响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/GET -demo-export-usage-{id-[1-9][0-9]-}.resources/examples
+order: 11000

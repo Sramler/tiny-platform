@@ -1,0 +1,12 @@
+# Overlay after dev/prod. Trusted shared-DB Worker, not an untrusted/public executor agent.
+# Bind the HTTP listener to loopback; deploy behind an explicit management boundary if needed.
+server:
+  address: 127.0.0.1
+spring:
+  quartz:
+    auto-startup: false
+scheduling:
+  dispatcher:
+    enabled: false
+  worker:
+    enabled: true

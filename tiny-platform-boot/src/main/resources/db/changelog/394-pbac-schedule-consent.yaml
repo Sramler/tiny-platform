@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 394-pbac-explicit-schedule-consent
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE pbac_delegation
+                ADD COLUMN delegation_purpose VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'INTERACTIVE',
+                ADD COLUMN consent_until DATETIME(6) NULL,
+                DROP CHECK pbac_delegation_chk_1,
+                ADD CONSTRAINT chk_pbac_delegation_purpose_deadline CHECK (
+                  (delegation_purpose='INTERACTIVE' AND consent_until IS NULL AND expires_at<=authenticated_until)
+                  OR (delegation_purpose='AUTO_SCHEDULE' AND consent_until IS NOT NULL
+                      AND expires_at<=consent_until AND consent_until<=DATE_ADD(created_at,INTERVAL 30 DAY))
+                );

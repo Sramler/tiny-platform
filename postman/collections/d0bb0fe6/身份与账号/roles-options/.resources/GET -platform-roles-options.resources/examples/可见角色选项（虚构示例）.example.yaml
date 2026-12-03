@@ -1,0 +1,41 @@
+$kind: http-example
+id: 2d9c2c96-7c3f-50c9-a0c5-cc4fbf2af5e3
+request:
+  url: "{{baseUrl}}/platform/roles/options?limit=200"
+  method: GET
+  queryParams:
+    - key: keyword
+      value: "{{keyword}}"
+      disabled: true
+      description: String · 可选
+    - key: limit
+      value: "200"
+      description: Integer · 可选，默认 200
+    - key: targetUserId
+      value: "{{targetUserId}}"
+      disabled: true
+      description: Long · 可选
+    - key: actionType
+      value: "{{actionType}}"
+      disabled: true
+      description: String · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "roleId": "7",
+          "code": "example-role",
+          "name": "演示角色",
+          "enabled": true,
+          "builtin": false,
+          "approvalMode": "NONE"
+        }
+      ]
+order: 1000

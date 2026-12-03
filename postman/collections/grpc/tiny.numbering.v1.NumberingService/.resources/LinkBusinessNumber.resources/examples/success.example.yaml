@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "29736bcd-43e3-53f2-bf06-bd1529d7f42b",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"relationType\": \"PUSH\",\n  \"sourceType\": \"invoice\",\n  \"sourceId\": \"invoice-42\",\n  \"targetType\": \"order\",\n  \"targetId\": \"order-42\",\n  \"requestId\": \"demo-link-42\",\n  \"metadata\": {}\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "c8c27eaf-6884-53fa-aa6f-12170c6bbe62",
+        "type": "incoming",
+        "content": "{\n  \"relationType\": \"PUSH\",\n  \"sourceType\": \"invoice\",\n  \"sourceId\": \"invoice-42\",\n  \"targetType\": \"order\",\n  \"targetId\": \"order-42\",\n  \"requestId\": \"demo-link-42\",\n  \"id\": \"relation-42\",\n  \"metadataJson\": \"{}\",\n  \"createdAt\": \"2026-12-02T05:00:00Z\"\n}"
+      }
+    ]
+  }
+}

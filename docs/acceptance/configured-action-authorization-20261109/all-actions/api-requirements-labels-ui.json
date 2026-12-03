@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-11-09T11:14:07.287Z",
+  "url": "http://localhost:5173/system/resource/api-endpoints",
+  "status": 400,
+  "body": {
+    "detail": "接口补充访问要求与实际执行检查不一致（identity.global.password.reset）；请保留完整前置条件，不要添加部署未执行的权限条件",
+    "instance": "/sys/api-endpoints/22004/requirements",
+    "status": 400,
+    "title": "资源配置不一致",
+    "code": "INVALID_RESOURCE_CONFIGURATION"
+  },
+  "request": {
+    "expectedRevision": "1",
+    "values": [
+      {
+        "requiredPermissionId": 21928,
+        "group": 0,
+        "negated": false
+      },
+      {
+        "requiredPermissionId": 21927,
+        "group": 0,
+        "negated": false
+      },
+      {
+        "requiredPermissionId": 20733,
+        "group": 0,
+        "negated": false
+      }
+    ]
+  },
+  "before": "选择\t业务权限\t条件组\t取反\n\t\n重置他人账号密码 (platform:identity:password:reset)\n\t\n\t\n\n\t\n读取账号密码重置状态 (platform:identity:password:read)\n\t\n\t\n\n\t\naccess:api-endpoint:edit (access:api-endpoint:edit)\naccess:api-endpoint:edit (access:api-endpoint:edit)\n\t\n\t",
+  "after": "选择\t业务权限\t条件组\t取反\n\t\n重置他人账号密码 (platform:identity:password:reset)\n\t\n\t\n\n\t\n读取账号密码重置状态 (platform:identity:password:read)\n\t\n\t\n\n\t\naccess:api-endpoint:edit (access:api-endpoint:edit)\n\t\n\t",
+  "labelsPreserved": true,
+  "writesObserved": 1,
+  "cleanup": {
+    "readStatus": 200,
+    "readback": {
+      "revision": "1",
+      "values": [
+        {
+          "requiredPermissionId": "21928",
+          "group": 0,
+          "negated": false,
+          "permissionCode": "platform:identity:password:reset",
+          "permissionName": "重置他人账号密码"
+        },
+        {
+          "requiredPermissionId": "21927",
+          "group": 0,
+          "negated": false,
+          "permissionCode": "platform:identity:password:read",
+          "permissionName": "读取账号密码重置状态"
+        }
+      ]
+    },
+    "rows": 2,
+    "saveDisabled": true
+  },
+  "screenshot": "output/playwright/configured-action-20261109/api-requirements-labels-final.png"
+}

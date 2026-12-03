@@ -1,0 +1,53 @@
+databaseChangeLog:
+  - changeSet:
+      id: 579-resource-requirement-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled
+                AND u.page_path IN ('/system/menu','/system/resource/menus','/system/resource/ui-actions','/system/resource/api-endpoints')
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND b.scope='PLATFORM_OR_TENANT'
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND ((u.page_path='/system/menu' AND a.uri='/sys/menus/{id}/requirements'
+                    AND ((a.method='GET' AND e.execution_point='menu.requirement.read'
+                      AND u.action_key IN ('requirements-read','requirements-change'))
+                    OR (a.method='PUT' AND e.execution_point='menu.requirement.change'
+                      AND u.action_key='requirements-change')))
+                  OR (u.page_path='/system/resource/menus' AND a.uri='/sys/menus/{id}/requirements'
+                    AND ((a.method='GET' AND e.execution_point='menu.requirement.read'
+                      AND u.action_key IN ('menu-requirements-read','menu-requirements-change'))
+                    OR (a.method='PUT' AND e.execution_point='menu.requirement.change'
+                      AND u.action_key='menu-requirements-change')))
+                  OR (u.page_path='/system/resource/ui-actions' AND a.uri='/sys/ui-actions/{id}/requirements'
+                    AND ((a.method='GET' AND e.execution_point='ui-action.requirements.view'
+                      AND u.action_key IN ('ui-action-requirements-read','ui-action-requirements-change'))
+                    OR (a.method='PUT' AND e.execution_point='ui-action.requirements.change'
+                      AND u.action_key='ui-action-requirements-change')))
+                  OR (u.page_path='/system/resource/api-endpoints' AND a.uri='/sys/api-endpoints/{id}/requirements'
+                    AND ((a.method='GET' AND e.execution_point='api-endpoint.requirements.view'
+                      AND u.action_key IN ('api-endpoint-requirements-read','api-endpoint-requirements-change'))
+                    OR (a.method='PUT' AND e.execution_point='api-endpoint.requirements.change'
+                      AND u.action_key='api-endpoint-requirements-change'))));
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.page_path IN ('/system/menu','/system/resource/menus','/system/resource/ui-actions','/system/resource/api-endpoints')
+                AND u.action_key IN ('requirements-read','requirements-change','menu-requirements-read','menu-requirements-change','ui-action-requirements-read','ui-action-requirements-change','api-endpoint-requirements-read','api-endpoint-requirements-change')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point IN ('menu.requirement.read','menu.requirement.change','ui-action.requirements.view','ui-action.requirements.change','api-endpoint.requirements.view','api-endpoint.requirements.change'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='RESOURCE_REQUIREMENT_EXECUTION_POINTS_579',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.enabled AND u.page_path IN ('/system/menu','/system/resource/menus','/system/resource/ui-actions','/system/resource/api-endpoints') AND u.tenant_id <=> v.tenant_id AND BINARY u.resource_level=BINARY v.scope_type
+                  AND u.action_key IN ('requirements-read','requirements-change','menu-requirements-read','menu-requirements-change','ui-action-requirements-read','ui-action-requirements-change','api-endpoint-requirements-read','api-endpoint-requirements-change')
+                  AND d.execution_point IN ('menu.requirement.read','menu.requirement.change','ui-action.requirements.view','ui-action.requirements.change','api-endpoint.requirements.view','api-endpoint.requirements.change'));

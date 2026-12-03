@@ -1,0 +1,90 @@
+[
+  {
+    "title": "资源层级",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "title": "目录与页面",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "title": "页签与按钮",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "title": "后端 API 接口",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "title": "读取页面访问要求",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "title": "读取页面接口关联",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "title": "读取按钮接口关联",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "title": "查看接口关联资源",
+    "current": {
+      "checked": true,
+      "disabled": true
+    },
+    "draft": {
+      "checked": true,
+      "disabled": false
+    }
+  }
+]

@@ -1,0 +1,24 @@
+$kind: http-example
+id: 12cc3a18-930f-537d-8999-e5c89e592165
+request:
+  url: "{{baseUrl}}/error"
+  method: DELETE
+  headers:
+    Accept: application/json
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "timestamp": "2026-12-02T08:29:03.301Z",
+        "status": 403,
+        "error": "Forbidden",
+        "message": "Forbidden",
+        "path": "/error"
+      }
+order: 1000

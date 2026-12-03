@@ -1,0 +1,35 @@
+$kind: http-request
+id: 247fe8f4-5170-5ca7-9d6d-471dd7ab5714
+name: POST /asset-sync/usage-location
+description: |-
+  先设置 tinyWebBaseUrl，并使用独立应用的已认证会话与该会话的 CSRF 请求头。无路径和查询参数。启用 allowWrites 后可发送。
+
+  JSON 可选。dataDate 是 YYYY-MM-DD 格式的日期，不得晚于当前日期，省略时使用服务端昨天日期。dryRun 为可选布尔值，后端默认 false。模板设置为 true，预览不更新资产，但仍会产出失败日志。
+
+  200 响应的 data 包含同步批次 ID syncRunId、处理日期、预览标记，以及源记录、匹配、缺失、待更新、已更新和日志行数。发现同一天存在重复资产编码时返回 400，先清理源数据。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/asset/controller/AssetSyncController.java:27`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/asset-sync/usage-location"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dryRun": true
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('资产同步返回批次统计', () => { pm.response.to.have.status(200); const {code,data} = pm.response.json(); pm.expect(code).to.eql(200); pm.expect(data.syncRunId).to.be.a('string'); if (data.dryRun) pm.expect(data.updatedRows).to.eql(0); });
+    language: text/javascript
+examples: ./.resources/POST -asset-sync-usage-location.resources/examples
+order: 1000

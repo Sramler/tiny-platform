@@ -1,0 +1,23 @@
+$kind: http-example
+id: 167e1966-8791-58b6-a3f6-43c15ae269be
+request:
+  url: "{{baseUrl}}/process"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "error": "workflow_engine_disabled",
+        "message": "当前运行环境未启用流程引擎，流程管理接口不可用",
+        "path": "/process"
+      }
+order: 1000

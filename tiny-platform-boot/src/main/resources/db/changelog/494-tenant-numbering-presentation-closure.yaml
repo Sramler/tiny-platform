@@ -1,0 +1,69 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "494-tenant-numbering-presentation-closure",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "comment": "Register actual tenant version selection and template derivation; no role permission, navigation grant, assignment or account mutation.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "onError": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=4366 AND resource_level='TENANT' AND tenant_id=1 AND path='/system/numbering' AND type=1 AND enabled=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "5",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE resource_level='TENANT' AND tenant_id=1 AND enabled=TRUE AND parent_menu_id=4366 AND page_path='/system/numbering' AND action_key IN ('numbering-rule-retire','numbering-rule-delete','numbering-rule-publish','numbering-rule-preview','numbering-rule-update')"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=19739 AND resource_level='TENANT' AND tenant_id=1 AND enabled=TRUE AND method='GET' AND uri='/sys/numbering/rules/{ruleCode}/versions'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=19933 AND resource_level='TENANT' AND tenant_id=1 AND enabled=TRUE AND method='POST' AND uri='/sys/numbering/governance/derive-missing'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM permission WHERE tenant_id=1 AND permission_code='numbering:governance:template:derive' AND enabled=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE resource_level='TENANT' AND tenant_id=1 AND (name='numbering-template-derive' OR (page_path='/system/numbering' AND action_key='numbering-template-derive'))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding b JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.tenant_execution_point WHERE b.http_method='POST' AND b.route_template='/sys/numbering/governance/derive-missing' AND b.scope='TENANT' AND BINARY e.action=BINARY 'numbering:governance:template:derive'"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "sql": "CREATE TEMPORARY TABLE numbering_version_inputs_494 (owner_id BIGINT PRIMARY KEY, api_id BIGINT NOT NULL);\nINSERT INTO numbering_version_inputs_494(owner_id,api_id)\nSELECT u.id,19739 FROM ui_action u\nWHERE u.resource_level='TENANT' AND u.tenant_id=1 AND u.enabled=TRUE AND u.parent_menu_id=4366 AND u.page_path='/system/numbering'\n AND u.action_key IN ('numbering-rule-retire','numbering-rule-delete','numbering-rule-publish','numbering-rule-preview','numbering-rule-update')\n AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=19739);\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) SELECT owner_id,api_id,'REQUIRED' FROM numbering_version_inputs_494;\nUPDATE ui_action u JOIN numbering_version_inputs_494 n ON n.owner_id=u.id SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW();\nINSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,sort,enabled,presentation_kind,dependency_revision,dependency_declared,requirements_revision,created_at,updated_at)\nVALUES (1,'TENANT','numbering-template-derive','派生选中编号模板','numbering-template-derive','/system/numbering',4366,90,TRUE,'UI_ACTION',1,TRUE,1,NOW(),NOW());\nINSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT 1,u.id,0,0,p.id,FALSE,NOW(),NOW() FROM ui_action u JOIN permission p ON p.tenant_id=1 AND p.permission_code='numbering:governance:template:derive' AND p.enabled=TRUE\nWHERE u.tenant_id=1 AND u.resource_level='TENANT' AND u.name='numbering-template-derive' AND u.page_path='/system/numbering';\nINSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage)\nSELECT u.id,19933,'REQUIRED' FROM ui_action u WHERE u.tenant_id=1 AND u.resource_level='TENANT' AND u.name='numbering-template-derive' AND u.page_path='/system/numbering';\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='NUMBERING_PRESENTATION_CLOSURE_494',updated_at=NOW()\nWHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1;\nDROP TEMPORARY TABLE numbering_version_inputs_494;"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

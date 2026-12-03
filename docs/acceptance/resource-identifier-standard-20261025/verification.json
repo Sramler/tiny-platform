@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "records": {
+    "menu": {
+      "count": 84,
+      "renamed": 21,
+      "otherFieldsUnchanged": true
+    },
+    "ui_action": {
+      "count": 470,
+      "renamed": 15,
+      "otherFieldsUnchanged": true
+    },
+    "api_endpoint": {
+      "count": 1580,
+      "renamed": 141,
+      "otherFieldsUnchanged": true
+    }
+  },
+  "relationsPermissionsAccountsUnchanged": true,
+  "badIdentifiers": 0,
+  "policyEpoch": 13
+}

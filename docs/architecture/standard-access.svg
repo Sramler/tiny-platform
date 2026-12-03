@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400" role="img" aria-labelledby="title desc">
+  <title id="title">standard、standard_extend 与拟议 standard_cluster 访问架构</title>
+  <desc id="desc">依次展示基础单节点单实例、当前单节点双实例、拟议两节点双实例。standard 基础访问使用宿主 port-forward；当前扩展版使用 Envoy 网关。新增 Worker 尚未部署。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #182b3a; }
+      .title { font-size: 26px; font-weight: 650; }
+      .heading { font-size: 20px; font-weight: 650; }
+      .label { font-size: 16px; font-weight: 600; }
+      .small { font-size: 14px; fill: #475b69; }
+      .note { font-size: 13px; fill: #586a77; }
+      .node { fill: #f2f5f7; stroke: #b8c5cd; stroke-width: 1.5; }
+      .box { fill: #fff; stroke: #9fb0bc; stroke-width: 1.3; }
+      .flow { fill: none; stroke: #176f9b; stroke-width: 2; marker-end: url(#arrow); }
+      .accent { fill: #176f9b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#176f9b"/></marker>
+  </defs>
+  <rect width="1400" height="1400" fill="#fff"/>
+  <g transform="translate(100 20)">
+  <text x="40" y="46" class="title">平台访问架构：单实例 → 双实例 → 跨节点</text>
+  <text x="40" y="76" class="small">2026-09-20 验收基线 · Linux 7.2.6 · UI 内置于 Spring Boot，无独立 Nginx 前端</text>
+
+  <text x="40" y="117" class="heading">01  standard · 基础单节点单实例（非当前运行模式）</text>
+  <rect x="510" y="140" width="650" height="140" rx="8" class="node"/>
+  <text x="530" y="167" class="label">tiny-aio · 一个 Linux / Kubernetes 节点</text>
+  <rect x="40" y="190" width="140" height="65" rx="6" class="box"/>
+  <text x="61" y="218" class="label">浏览器</text><text x="61" y="240" class="small">localhost:9443</text>
+  <rect x="245" y="190" width="195" height="65" rx="6" class="box"/>
+  <text x="263" y="217" class="label">宿主访问转发</text><text x="263" y="240" class="small">kubectl port-forward</text>
+  <rect x="530" y="190" width="220" height="65" rx="6" class="box"/>
+  <text x="550" y="217" class="label">唯一应用实例</text><text x="550" y="240" class="small">Spring Boot :9443</text>
+  <rect x="890" y="190" width="235" height="65" rx="6" class="box"/>
+  <text x="910" y="217" class="label">MySQL · 单副本</text><text x="910" y="240" class="small">业务数据 / 本地持久化卷</text>
+  <path d="M180 222H245" class="flow"/><path d="M440 222H530" class="flow"/><path d="M750 222H890" class="flow"/>
+  <text x="780" y="205" class="note">SQL :3306</text>
+  <text x="40" y="308" class="small">基础清单 replicas=1、Recreate；更新期间会中断。也可单独接入 Envoy，但接入网关不等于多实例。</text>
+  <g transform="translate(0 230)">
+  <text x="40" y="117" class="heading">02  standard_extend · 当前单节点双实例</text>
+  <rect x="210" y="140" width="950" height="235" rx="8" class="node"/>
+  <text x="230" y="167" class="label">tiny-aio · 一个 Linux / Kubernetes 节点</text>
+  <rect x="40" y="230" width="140" height="65" rx="6" class="box"/>
+  <text x="63" y="258" class="label">浏览器</text><text x="63" y="280" class="small">macOS 宿主</text>
+  <rect x="245" y="230" width="195" height="65" rx="6" class="box"/>
+  <text x="265" y="257" class="label">Envoy 数据面</text><text x="265" y="280" class="small">NodePort → TLS 443</text>
+  <rect x="530" y="190" width="220" height="60" rx="6" class="box"/>
+  <text x="550" y="216" class="label">应用实例 A</text><text x="550" y="238" class="small">Spring Boot :9443</text>
+  <rect x="530" y="292" width="220" height="60" rx="6" class="box"/>
+  <text x="550" y="318" class="label">应用实例 B</text><text x="550" y="340" class="small">Spring Boot :9443</text>
+  <rect x="890" y="230" width="235" height="65" rx="6" class="box"/>
+  <text x="910" y="257" class="label">共用 MySQL</text><text x="910" y="280" class="small">业务 / Session / 调度状态</text>
+  <path d="M180 262H245" class="flow"/>
+  <path d="M440 250H480V220H530" class="flow"/><path d="M440 275H480V322H530" class="flow"/>
+  <path d="M750 220H820V247H890" class="flow"/><path d="M750 322H820V277H890" class="flow"/>
+  <text x="785" y="204" class="note">SQL :3306</text>
+  <text x="245" y="347" class="note">两个实例同时服务，不是主备</text>
+
+  <line x1="40" y1="405" x2="1160" y2="405" stroke="#d5dde2"/>
+  <text x="40" y="444" class="heading">03  standard_cluster · 拟议两节点验证版（尚未部署）</text>
+  <rect x="215" y="480" width="435" height="510" rx="8" class="node"/>
+  <rect x="700" y="480" width="460" height="510" rx="8" class="node" stroke-dasharray="7 5"/>
+  <text x="238" y="513" class="label">节点 A · tiny-aio（保留）</text>
+  <text x="725" y="513" class="label">节点 B · 新 Worker（待新增）</text>
+  <rect x="40" y="550" width="140" height="65" rx="6" class="box"/>
+  <text x="61" y="578" class="label">浏览器</text><text x="61" y="601" class="small">统一 HTTPS 入口</text>
+  <rect x="250" y="550" width="330" height="65" rx="6" class="box"/>
+  <text x="270" y="577" class="label">Envoy · 单副本</text><text x="270" y="600" class="small">TLS 终止；HTTPRoute 匹配 /</text>
+  <path d="M180 581H250" class="flow"/>
+  <text x="40" y="645" class="small">192.168.64.2:30443</text>
+  <text x="735" y="550" class="label">逻辑后端：Service tiny-platform:443</text>
+  <text x="735" y="576" class="small">Envoy 根据 Ready Pod 选择应用实例</text>
+  <text x="735" y="601" class="note">Service 不是额外的代理进程或必经一跳</text>
+  <path d="M415 615V710" class="flow"/>
+  <path d="M415 650H925V710" class="flow"/>
+  <text x="435" y="684" class="small">HTTPS → Pod:9443</text>
+  <text x="770" y="684" class="small accent">跨节点 · Calico Pod 网络</text>
+  <rect x="250" y="710" width="330" height="70" rx="6" class="box"/>
+  <text x="270" y="739" class="label">应用实例 A</text><text x="270" y="764" class="small">UI + API + 调度 Worker</text>
+  <rect x="750" y="710" width="350" height="70" rx="6" class="box"/>
+  <text x="770" y="739" class="label">应用实例 B</text><text x="770" y="764" class="small">相同镜像、相同认证和租户规则</text>
+  <path d="M415 780V866" class="flow"/>
+  <path d="M925 780V901H580" class="flow"/>
+  <text x="260" y="829" class="small">MySQL Service:3306</text>
+  <text x="740" y="822" class="small">跨节点访问数据库</text>
+  <text x="740" y="845" class="note">受 NetworkPolicy 限制</text>
+  <rect x="250" y="866" width="330" height="70" rx="6" class="box"/>
+  <text x="270" y="895" class="label">MySQL · 单副本</text><text x="270" y="920" class="small">业务数据 + JDBC Session + 调度协调</text>
+  <text x="237" y="960" class="note">本地 PV / ext4 卷；控制面与 etcd 也在节点 A</text>
+  <text x="725" y="948" class="small">不复制 MySQL 数据卷到 Worker</text>
+  <text x="725" y="974" class="small">两节点仍位于同一台 Mac</text>
+  <text x="40" y="1027" class="label">边界：应用跨节点 ≠ 整个平台高可用</text>
+  <text x="40" y="1055" class="small">原节点仍承载入口、数据库与控制面；原节点或 Mac 故障，仍可能导致整个平台不可用。</text>
+  <text x="40" y="1080" class="note">箭头为请求方向，响应沿原连接返回。虚线边框表示拟新增节点。图示不代表已实施多节点部署。</text>
+  </g>
+  </g>
+</svg>

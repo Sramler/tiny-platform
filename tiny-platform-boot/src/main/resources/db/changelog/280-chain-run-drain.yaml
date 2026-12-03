@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 280-chain-run-drain
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE `scheduling_run_control` (
+                `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '控制账本ID',
+                `tenant_id` BIGINT NULL COMMENT '作用域，NULL为平台',
+                `scope_id` BIGINT GENERATED ALWAYS AS (COALESCE(`tenant_id`,0)) STORED COMMENT '平台唯一约束作用域',
+                `chain_run_id` BIGINT NOT NULL COMMENT '目标运行',
+                `command_id` VARCHAR(36) NOT NULL COMMENT '请求幂等标识',
+                `action` VARCHAR(16) NOT NULL COMMENT 'PAUSE或RESUME',
+                `phase` VARCHAR(24) NOT NULL COMMENT 'PAUSING或PAUSED或RESUMED',
+                `reason` VARCHAR(512) NOT NULL COMMENT '操作原因',
+                `actor` VARCHAR(128) NOT NULL COMMENT '操作身份',
+                `create_time` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '受理时间',
+                `update_time` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '确认时间',
+                UNIQUE KEY `uk_run_control_scope_command` (`scope_id`,`command_id`),
+                KEY `idx_run_control_tenant_run` (`tenant_id`,`chain_run_id`,`id`),
+                KEY `idx_run_control_phase` (`phase`,`id`)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='任务链运行排空控制账本';
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),r.name,r.title,
+                '/scheduling/chain/{chainId}/run/{runId}/control',r.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT 'scheduling-run-control-read' name,'查看运行控制' title,'GET' method,'scheduling:console:view' permission_code
+                    UNION ALL SELECT 'scheduling-run-control-write','控制本次任务链运行','POST','scheduling:run:control') r
+              JOIN permission p ON p.permission_code=r.permission_code AND p.enabled=1
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                AND e.uri='/scheduling/chain/{chainId}/run/{runId}/control' AND e.method=r.method);
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.uri='/scheduling/chain/{chainId}/run/{runId}/control' AND e.required_permission_id IS NOT NULL
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);

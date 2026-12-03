@@ -1,0 +1,1 @@
+{"pid":45004,"policyEpoch":15,"database":{"name":"tiny_web","serverUuid":"dc67ad14-9914-11f0-8286-9863279b9310"},"debugEnabled":true,"observedAt":"2026-10-31T08:02:38.018293Z","evidence":"ACTUAL_APPLICATION_REGISTRY_ONLY_NOT_BUSINESS_ACCEPTANCE","profiles":"dev"}

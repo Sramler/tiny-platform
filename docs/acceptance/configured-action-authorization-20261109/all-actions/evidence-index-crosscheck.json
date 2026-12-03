@@ -1,0 +1,41 @@
+{
+  "mode": "OFFLINE_INDEPENDENT_RECOMPUTATION",
+  "indexSha256": "71561d1a793115bbc76da270b1ccf43e274bb8b2c136f949590bb1c8f38d5a47",
+  "checks": {
+    "countsReconcile": true,
+    "sourceFilesUnique": true,
+    "allSourceHashesUnchanged": true,
+    "allAttributedResponsesHaveOnePoint": true,
+    "allAttributedResponsesHaveExplicitResolvedScope": true,
+    "noAmbiguousResponseCountedAsAttributed": true,
+    "responsePointersUniqueWithinSources": true,
+    "allActionClosuresRemainPartial": true,
+    "twoScopedScenariosCompleteOnlyWithinDeclaredBoundary": true,
+    "workflowOnlyFourCurrentRequestsNotDuplicatedFromAudit": true,
+    "workflowSourceRejectionsAreCorroborationNotFabricatedPdpDenials": true,
+    "historicalPendingNotRewrittenAsCurrent": true,
+    "remainingRunningInstancesNotDeclaredSuccess": true,
+    "dedicatedTasksRemainDisabled": true
+  },
+  "allChecksPassed": true,
+  "summary": {
+    "actions": 409,
+    "executionPoints": 523,
+    "sourceFiles": 33,
+    "responseCandidates": 1043,
+    "attributedCurrentResponses": 139,
+    "attributedHistoricalResponses": 458,
+    "unresolvedResponses": 446,
+    "unresolvedReasons": {
+      "SCOPE_AMBIGUOUS": 231,
+      "NO_CURRENT_BINDING": 180,
+      "MISSING_REQUEST_METHOD": 35
+    },
+    "actionsWithCurrentSuccessfulHttp": 24,
+    "actionsWithCurrentRejectedHttp": 9,
+    "currentSuccessfulExecutionPointsObserved": 27,
+    "limitedScenariosVerified": 2,
+    "fullyAcceptedActions": 0,
+    "warning": "Counts are observations, not pass coverage. Shared commands require request command evidence, both scopes require actual scope proof, status-only records are not HTTP requests. Historical observations are not current reruns."
+  }
+}

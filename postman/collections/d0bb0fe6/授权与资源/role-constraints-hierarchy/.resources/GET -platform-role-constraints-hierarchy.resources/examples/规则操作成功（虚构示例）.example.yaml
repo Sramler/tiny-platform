@@ -1,0 +1,21 @@
+$kind: http-example
+id: 335db12e-3403-5de7-b072-1a1942a17781
+request:
+  url: "{{baseUrl}}/platform/role-constraints/hierarchy"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "childRoleId": "7",
+          "parentRoleId": "8"
+        }
+      ]
+order: 1000

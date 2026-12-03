@@ -1,0 +1,68 @@
+databaseChangeLog:
+  - changeSet:
+      id: 428-human-policy-governance-lifecycle
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE pbac_human_policy_governance_lifecycle_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                provision_command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                role_id BIGINT NOT NULL,
+                assignment_id BIGINT NOT NULL,
+                role_code VARCHAR(128) NOT NULL,
+                operation VARCHAR(6) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                intent_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_before_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                operator_identity VARCHAR(100) NOT NULL,
+                result_document JSON NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                INDEX ix_policy_governance_revoked_role(role_id,operation),
+                INDEX ix_policy_governance_revoked_code(role_code,operation),
+                CHECK(operation IN ('RENEW','REVOKE'))
+              ) ENGINE=InnoDB;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER policy_governance_lifecycle_no_update BEFORE UPDATE ON pbac_human_policy_governance_lifecycle_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Immutable governance lifecycle receipt';
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER policy_governance_lifecycle_no_delete BEFORE DELETE ON pbac_human_policy_governance_lifecycle_receipt FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanent governance revocation tombstone';
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER policy_governance_role_no_reenable BEFORE UPDATE ON role FOR EACH ROW
+              BEGIN
+                IF NEW.enabled=TRUE AND EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.id) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance role';
+                END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER policy_governance_role_no_recreate BEFORE INSERT ON role FOR EACH ROW
+              BEGIN
+                IF EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND (role_id=NEW.id OR BINARY role_code=BINARY NEW.code)) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Retired governance role identity cannot be recreated';
+                END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER policy_governance_assignment_no_regrant BEFORE INSERT ON role_assignment FOR EACH ROW
+              BEGIN
+                IF EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.role_id) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance role cannot be assigned';
+                END IF;
+              END;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER policy_governance_assignment_no_reactivate BEFORE UPDATE ON role_assignment FOR EACH ROW
+              BEGIN
+                IF NEW.status='ACTIVE' AND EXISTS(SELECT 1 FROM pbac_human_policy_governance_lifecycle_receipt WHERE operation='REVOKE' AND role_id=NEW.role_id) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Permanently revoked governance assignment';
+                END IF;
+              END;

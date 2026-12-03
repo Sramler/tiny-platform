@@ -1,0 +1,35 @@
+$kind: http-request
+id: f85d5e69-9d1b-508d-88fa-4e052ba108f5
+name: GET /platform/workload-sources/workloads
+description: |-
+  GET /platform/workload-sources/workloads
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `targetScopeType`（String · 必填）。
+
+  查询参数 `targetScopeId`（Long · 可选）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query targetScopeType 必填。PLATFORM 省略 targetScopeId，TENANT 同时传正整数 targetScopeId。响应 items 供选择，actions 提供可选动作和字段；headRevision 用于提案，currentSource 用于撤销。 使用获准的平台会话。示例数据为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/WorkloadSourceController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/workload-sources/workloads?targetScopeType=PLATFORM"
+method: GET
+queryParams:
+  - key: targetScopeType
+    value: PLATFORM
+    description: String · 必填
+  - key: targetScopeId
+    value: "{{targetScopeId}}"
+    disabled: true
+    description: Long · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作负载来源响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.items).to.be.an("array"); pm.expect(body.actions).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-workload-sources-workloads.resources/examples
+order: 1000

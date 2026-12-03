@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 549-numbering-grpc-standalone-actions
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO standalone_role_action(permission_id,execution_point,review_reference)
+              SELECT p.id,e.execution_point,CONCAT('NumberingService.',review.rpc,'; authorized tenant numbering facade')
+              FROM (
+                SELECT 'numbering:allocation:reserve' AS action_code,'numbering.allocation.reserve' AS execution_point,'Reserve' AS rpc
+                UNION ALL SELECT 'numbering:allocation:bind','numbering.allocation.bind','Bind'
+              ) review
+              JOIN permission p ON BINARY p.permission_code=BINARY review.action_code AND p.enabled AND p.tenant_id IS NOT NULL
+              JOIN operation_execution_binding e ON BINARY e.action=BINARY p.permission_code
+                AND e.execution_point=review.execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              WHERE NOT EXISTS (SELECT 1 FROM standalone_role_action s WHERE s.permission_id=p.id);

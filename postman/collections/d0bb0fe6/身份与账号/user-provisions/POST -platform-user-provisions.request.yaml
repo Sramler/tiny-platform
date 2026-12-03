@@ -1,0 +1,43 @@
+$kind: http-request
+id: 2e26da7b-454e-54a8-b8b3-4fb73e7cce7c
+name: POST /platform/user-provisions
+description: |-
+  使用有创建权限的平台会话。无路径参数和查询参数。准备好测试账号及补偿后启用 allowWrites，前置脚本会取得同一会话的 CSRF。
+
+  Body 为 JSON。commandId 必填，是小写 UUID。同一提交重试时保留原 UUID 和原请求内容。username 必填，1–50 字符，可用字母、数字、点、下划线、@ 和横线。userCode 必填，1–64 字符，可用字母、数字、点、下划线和横线。填写实际可用的测试账号标识。profile 必填，displayName、email、phone 可用字符串或 null，不能含控制字符，长度上限分别为 64、254、50。initialPassword 必填，使用本地私有测试值，不含控制字符，至少 12 个 UTF-16 代码单元，最多 72 个 UTF-8 字节。若在原始 JSON 模板中使用含引号或反斜杠的变量值，须保留有效的 JSON 转义。
+
+  成功返回 201。userId 为新建用户的字符串 ID，revision 为资料修订号，profile 为保存后的资料。subjectId 为当前操作者，scopeType、tenantId 和 permissionsVersion 描述调用上下文。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java:69`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/user-provisions"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{$guid}}",
+      "username": "{{provisionUsername}}",
+      "userCode": "{{provisionUserCode}}",
+      "profile": {
+        "displayName": "演示账号",
+        "email": "provision-demo@example.invalid",
+        "phone": null
+      },
+      "initialPassword": "{{initialPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('账号创建响应符合预期', () => { pm.response.to.have.status(201); const body = pm.response.json(); pm.expect(body.scopeType).to.eql('PLATFORM'); pm.expect(body.userId).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.profile).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/POST -platform-user-provisions.resources/examples
+order: 1000

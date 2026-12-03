@@ -1,0 +1,89 @@
+{
+  "status": "REVIEW_TEMPLATE_ONLY_NOT_AN_AUTHORIZATION_OR_EXECUTABLE_PLAN",
+  "databaseWrites": 0,
+  "scope": "one new fixed generation job, at most two rows, no old source reuse",
+  "plan": {
+    "commandId": "REQUIRED_NEW_UUID_NOT_PREVIOUS_APPROVAL",
+    "ticket": "REQUIRED_NEW_EXPLICIT_REVIEW",
+    "target": {
+      "environment": "local-dev",
+      "database": "tiny_web",
+      "namespace": "local-dev:501",
+      "deploymentUid": "RECOLLECT_HOST_REPO_ORIGINAL_COMMAND_SHA",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+      "headEpoch": 17,
+      "headDigest": "7e3f41cd119d3ec67d164cd92cc83e4f7684f1e049f396d7e1e97698b4ed8715",
+      "writerFreezeSha256": "REQUIRED_FRESH_STOPPED_WRITER_MANIFEST_SHA",
+      "operatorIdentity": "REQUIRED_REAL_501_OPERATOR_AND_HOST_UUID"
+    },
+    "runtimeSha256": "REQUIRED_FROZEN_COMPLETE_EXECUTING_RUNTIME_SHA",
+    "registryVersion": "REQUIRED_CURRENT_OPERATION_REGISTRY_VERSION",
+    "proposer": {
+      "userId": 1481,
+      "snapshotSha256": "REQUIRED_STOPPED_FENCED_ACTOR_SNAPSHOT"
+    },
+    "reviewer": {
+      "userId": 3289,
+      "snapshotSha256": "REQUIRED_STOPPED_FENCED_ACTOR_SNAPSHOT"
+    },
+    "workload": "demo-generator",
+    "governedScope": {
+      "kind": "PLATFORM",
+      "id": "platform"
+    },
+    "startsAt": "REQUIRED_FIXED_WHOLE_SECOND_START",
+    "endsAt": "REQUIRED_FIXED_END_MAX_30_MINUTES_NO_EXTENSION",
+    "proposerCapabilities": [
+      {
+        "executionPoint": "workload-source.read",
+        "action": "platform:workload-source:read",
+        "resourceType": "workload-source"
+      },
+      {
+        "executionPoint": "workload-source.propose",
+        "action": "platform:workload-source:propose",
+        "resourceType": "workload-source"
+      },
+      {
+        "executionPoint": "workload-source.revoke",
+        "action": "platform:workload-source:revoke",
+        "resourceType": "workload-source"
+      }
+    ],
+    "reviewerCapabilities": [
+      {
+        "executionPoint": "workload-source.read",
+        "action": "platform:workload-source:read",
+        "resourceType": "workload-source"
+      },
+      {
+        "executionPoint": "workload-source.approve",
+        "action": "platform:workload-source:approve",
+        "resourceType": "workload-source"
+      }
+    ],
+    "grantLimits": {
+      "mode": "BOUNDED",
+      "limits": "REQUIRED_EXACT_RESERVED_JOB_ROWS_INPUT_HASH_AND_REGISTRY_FIELD_LIMITS"
+    },
+    "proposerNavigation": {
+      "catalogRevision": "REQUIRED_STOPPED_FENCED_CURRENT_CATALOG_REVISION",
+      "selectedKeys": [
+        "MENU:312",
+        "MENU:4411",
+        "UI_ACTION:9897",
+        "UI_ACTION:9898",
+        "UI_ACTION:9900"
+      ]
+    },
+    "reviewerNavigation": {
+      "catalogRevision": "REQUIRED_STOPPED_FENCED_CURRENT_CATALOG_REVISION",
+      "selectedKeys": [
+        "MENU:312",
+        "MENU:4411",
+        "UI_ACTION:9897",
+        "UI_ACTION:9899"
+      ]
+    }
+  }
+}

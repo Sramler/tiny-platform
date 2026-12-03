@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 544-tenant-role-display-name-cleanup
+      author: tiny-platform
+      dbms: mysql
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: '0'
+            sql: |
+              WITH names AS (
+                SELECT id, tenant_id, name, RIGHT(name, 1) IN (CHAR(10), CHAR(13)) AS affected,
+                  CASE
+                    WHEN BINARY code = BINARY 'ROLE_TENANT_USER'
+                      AND BINARY REGEXP_REPLACE(name, '[[:space:]]+$', '') = BINARY '租户管理员'
+                      AND RIGHT(name, 1) IN (CHAR(10), CHAR(13)) THEN '租户用户'
+                    WHEN RIGHT(name, 1) IN (CHAR(10), CHAR(13)) THEN REGEXP_REPLACE(name, '[[:space:]]+$', '')
+                    ELSE name
+                  END AS clean_name
+                FROM role WHERE tenant_id IS NOT NULL AND role_level = 'TENANT'
+              )
+              SELECT COUNT(*) FROM names a
+              WHERE a.affected AND (CHAR_LENGTH(TRIM(a.clean_name)) = 0 OR EXISTS (
+                SELECT 1 FROM names b WHERE b.tenant_id = a.tenant_id AND b.id <> a.id
+                  AND b.clean_name = a.clean_name
+              ))
+      changes:
+        - sql:
+            sql: |
+              UPDATE role
+              SET name = CASE
+                WHEN BINARY code = BINARY 'ROLE_TENANT_USER'
+                  AND BINARY REGEXP_REPLACE(name, '[[:space:]]+$', '') = BINARY '租户管理员'
+                  THEN '租户用户'
+                ELSE REGEXP_REPLACE(name, '[[:space:]]+$', '')
+              END, updated_at = NOW()
+              WHERE tenant_id IS NOT NULL AND role_level = 'TENANT'
+                AND RIGHT(name, 1) IN (CHAR(10), CHAR(13));

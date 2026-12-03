@@ -1,0 +1,33 @@
+server_uuid	database_name
+dc67ad14-9914-11f0-8286-9863279b9310	tiny_web
+epoch
+15
+role_permissions
+940
+active_source_records
+875
+condition_receipts
+30
+authorization_receipts
+892
+identity_receipts
+52
+id	identity_revision	builtin	enabled	account_non_expired	account_non_locked	credentials_non_expired	deleted_at
+1	1	0	1	1	1	1	NULL
+1298	1	0	1	1	1	1	NULL
+1299	1	0	1	1	1	1	NULL
+1301	1	0	1	1	1	1	NULL
+1302	1	0	1	1	1	1	NULL
+1304	1	0	1	1	1	1	NULL
+1481	1	1	1	1	1	1	NULL
+1495	1	0	1	1	1	1	NULL
+1784	1	0	1	1	1	1	NULL
+3287	1	0	1	1	1	1	NULL
+3288	1	0	1	1	1	1	NULL
+3289	1	0	1	1	1	1	NULL
+3290	1	0	1	1	1	1	NULL
+3291	1	0	1	1	1	1	NULL
+3294	3	0	0	1	1	1	NULL
+3295	2	0	0	0	0	0	2026-10-21 15:47:27.718483
+3296	3	0	0	0	0	0	2026-10-30 17:38:07.574593
+

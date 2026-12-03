@@ -1,0 +1,35 @@
+$kind: http-example
+id: b2c34aee-872d-58e0-9b6e-e96e8e4bcace
+request:
+  url: "{{baseUrl}}/sys/ui-actions/:id/api-dependencies"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "expectedRevision": "9",
+        "declared": true,
+        "links": [
+          {
+            "apiEndpointId": 71,
+            "purpose": "AUXILIARY_READ",
+            "authorizationRelation": "CURRENT_ACTION",
+            "businessAction": "example:read"
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

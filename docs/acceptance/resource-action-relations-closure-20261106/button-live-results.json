@@ -1,0 +1,116 @@
+[
+  {
+    "check": "read dedicated resource identity",
+    "path": "/sys/ui-actions/9890",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "formal read grant survives restart",
+    "path": "/sys/roles/1040/permission-grants/20703",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "read grant is limited to administrator 1481",
+    "passed": true
+  },
+  {
+    "check": "read configuration saved through actual page",
+    "path": "/sys/ui-actions/9890/requirements",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "stale revision rejected",
+    "path": "/sys/ui-actions/9890/requirements",
+    "method": "PUT",
+    "status": 409,
+    "passed": true
+  },
+  {
+    "check": "read after stale command",
+    "path": "/sys/ui-actions/9890/requirements",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "stale command leaves original configuration",
+    "passed": true
+  },
+  {
+    "check": "removing current action rejected",
+    "path": "/sys/ui-actions/9890/requirements",
+    "method": "PUT",
+    "status": 409,
+    "passed": true
+  },
+  {
+    "check": "read after dependency conflict",
+    "path": "/sys/ui-actions/9890/requirements",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "dependency conflict leaves original configuration",
+    "passed": true
+  },
+  {
+    "check": "verify cleanup target identity",
+    "path": "/sys/ui-actions/9890",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "read cleanup dependency revision",
+    "path": "/sys/ui-actions/9890/api-dependencies",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "remove test associations",
+    "path": "/sys/ui-actions/9890/api-dependencies",
+    "method": "PUT",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "read cleanup permission revision",
+    "path": "/sys/ui-actions/9890/requirements",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "remove test permission references",
+    "path": "/sys/ui-actions/9890/requirements",
+    "method": "PUT",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "delete dedicated test resource",
+    "path": "/sys/ui-actions/9890",
+    "method": "DELETE",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "query test resource after cleanup",
+    "path": "/sys/ui-actions?name=rv20261106-button-permissions",
+    "method": "GET",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "no dedicated resource remains",
+    "passed": true
+  }
+]

@@ -1,0 +1,14 @@
+FROM docker.io/library/debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251
+# Versions observed in the initial isolated build; removal from repositories must fail, not silently upgrade.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    perl=5.36.0-7+deb12u3 perl-modules-5.36=5.36.0-7+deb12u3 libperl5.36=5.36.0-7+deb12u3 \
+    libdbi-perl=1.643-4+deb12u2 libdbd-mysql-perl=4.050-5+b1 \
+    libgdbm6=1.23-3 libgdbm-compat4=1.23-3 libmariadb3=1:10.11.18-0+deb12u1 \
+    mariadb-common=1:10.11.18-0+deb12u1 mysql-common=5.8+1.1.0 libssl3=3.0.20-1~deb12u2 \
+    && dpkg-query -W perl libdbi-perl libdbd-mysql-perl > /export-dependencies.txt \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/tiny-export
+COPY scripts/TinyExportFormat.pm scripts/export-mysql.pl scripts/format-test.pl ./
+RUN perl format-test.pl && perl -c export-mysql.pl && mkdir /exports && chown 10001:10001 /exports
+USER 10001:10001
+CMD ["sleep", "900"]

@@ -1,0 +1,187 @@
+{
+  "capturedAt": "2026-11-09T15:20:12.868602+08:00",
+  "database": "tiny_web",
+  "readOnly": true,
+  "roleId": 4200,
+  "userId": 3306,
+  "formalAssignmentApprovalIds": {
+    "grant": 29,
+    "revoke": 30
+  },
+  "expectedReceipts": 4,
+  "actualReceipts": 4,
+  "conditionCodec": "PolicyReleaseCodec.encodeCondition record field order / compact UTF-8 JSON",
+  "allExpectedConditionsMatched": true,
+  "receipts": [
+    {
+      "epoch": 17,
+      "action": "access:ui-action:list",
+      "roleId": 4200,
+      "scopeId": "platform",
+      "bindingId": 52210,
+      "receiptId": "grant:33783cf6-d917-30b9-bf78-a048c12cebcb",
+      "scopeKind": "PLATFORM",
+      "subjectId": 1481,
+      "generation": 1,
+      "permissionId": 20673,
+      "provenanceId": "33783cf6-d917-30b9-bf78-a048c12cebcb",
+      "resourceType": "ui-action",
+      "scopeOwnerId": 0,
+      "liveSourceRows": 0,
+      "provenanceKind": "GRANT_COMMAND",
+      "conditionSha256": "80bdd13ed8c75af5da1f76879bf4ffbed44bf6d300aa1a18708956216fa5524b",
+      "conditionRevision": 0,
+      "authorizationDigestValid": true,
+      "expectedCondition": {
+        "kind": "equal",
+        "attribute": {
+          "namespace": "RESOURCE",
+          "name": "id"
+        },
+        "expected": {
+          "kind": "text",
+          "value": "9659"
+        }
+      },
+      "expectedConditionSha256": "80bdd13ed8c75af5da1f76879bf4ffbed44bf6d300aa1a18708956216fa5524b",
+      "conditionDigestMatches": true,
+      "expectedChildCommandId": "33783cf6-d917-30b9-bf78-a048c12cebcb",
+      "provenanceMatches": true,
+      "targetMatches": true
+    },
+    {
+      "epoch": 17,
+      "action": "access:api-endpoint:list",
+      "roleId": 4200,
+      "scopeId": "platform",
+      "bindingId": 52211,
+      "receiptId": "grant:711c0e54-6ff2-33a9-b594-279f4611fed8",
+      "scopeKind": "PLATFORM",
+      "subjectId": 1481,
+      "generation": 1,
+      "permissionId": 20715,
+      "provenanceId": "711c0e54-6ff2-33a9-b594-279f4611fed8",
+      "resourceType": "api-endpoint",
+      "scopeOwnerId": 0,
+      "liveSourceRows": 0,
+      "provenanceKind": "GRANT_COMMAND",
+      "conditionSha256": "c7bf77f0d3f9513e23412c35b2655b6114a31a0fe3dfe4bed81655fbf0f04575",
+      "conditionRevision": 0,
+      "authorizationDigestValid": true,
+      "expectedCondition": {
+        "kind": "any",
+        "conditions": [
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "id"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "11"
+            }
+          },
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "id"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "13"
+            }
+          }
+        ]
+      },
+      "expectedConditionSha256": "c7bf77f0d3f9513e23412c35b2655b6114a31a0fe3dfe4bed81655fbf0f04575",
+      "conditionDigestMatches": true,
+      "expectedChildCommandId": "711c0e54-6ff2-33a9-b594-279f4611fed8",
+      "provenanceMatches": true,
+      "targetMatches": true
+    },
+    {
+      "epoch": 17,
+      "action": "access:api-endpoint:view",
+      "roleId": 4200,
+      "scopeId": "platform",
+      "bindingId": 52213,
+      "receiptId": "grant:d4d2ebbd-b51c-3343-b45d-1a7dbdb21982",
+      "scopeKind": "PLATFORM",
+      "subjectId": 1481,
+      "generation": 1,
+      "permissionId": 20721,
+      "provenanceId": "d4d2ebbd-b51c-3343-b45d-1a7dbdb21982",
+      "resourceType": "api-endpoint",
+      "scopeOwnerId": 0,
+      "liveSourceRows": 0,
+      "provenanceKind": "GRANT_COMMAND",
+      "conditionSha256": "a3d38c4106f0b935370c6a626d11a15c004a40f41b3121a4098e2b5c9774cc28",
+      "conditionRevision": 0,
+      "authorizationDigestValid": true,
+      "expectedCondition": {
+        "kind": "equal",
+        "attribute": {
+          "namespace": "RESOURCE",
+          "name": "id"
+        },
+        "expected": {
+          "kind": "text",
+          "value": "11"
+        }
+      },
+      "expectedConditionSha256": "a3d38c4106f0b935370c6a626d11a15c004a40f41b3121a4098e2b5c9774cc28",
+      "conditionDigestMatches": true,
+      "expectedChildCommandId": "d4d2ebbd-b51c-3343-b45d-1a7dbdb21982",
+      "provenanceMatches": true,
+      "targetMatches": true
+    },
+    {
+      "epoch": 17,
+      "action": "access:api-endpoint:edit",
+      "roleId": 4200,
+      "scopeId": "platform",
+      "bindingId": 52212,
+      "receiptId": "grant:01b94e3d-2586-330a-9d2e-eb0a8c2d6df1",
+      "scopeKind": "PLATFORM",
+      "subjectId": 1481,
+      "generation": 1,
+      "permissionId": 20733,
+      "provenanceId": "01b94e3d-2586-330a-9d2e-eb0a8c2d6df1",
+      "resourceType": "api-endpoint",
+      "scopeOwnerId": 0,
+      "liveSourceRows": 0,
+      "provenanceKind": "GRANT_COMMAND",
+      "conditionSha256": "a3d38c4106f0b935370c6a626d11a15c004a40f41b3121a4098e2b5c9774cc28",
+      "conditionRevision": 0,
+      "authorizationDigestValid": true,
+      "expectedCondition": {
+        "kind": "equal",
+        "attribute": {
+          "namespace": "RESOURCE",
+          "name": "id"
+        },
+        "expected": {
+          "kind": "text",
+          "value": "11"
+        }
+      },
+      "expectedConditionSha256": "a3d38c4106f0b935370c6a626d11a15c004a40f41b3121a4098e2b5c9774cc28",
+      "conditionDigestMatches": true,
+      "expectedChildCommandId": "01b94e3d-2586-330a-9d2e-eb0a8c2d6df1",
+      "provenanceMatches": true,
+      "targetMatches": true
+    }
+  ],
+  "roleCleanup": [
+    {
+      "id": 4200,
+      "type": "roleCleanup",
+      "enabled": 0,
+      "navigationRows": 0,
+      "rolePermissionRows": 0
+    }
+  ],
+  "evidenceBoundary": "Confirms exact immutable source receipts and absence of live source/bindings/navigation after cleanup; HTTP/UI behavior is separately recorded."
+}

@@ -1,0 +1,23 @@
+$kind: http-request
+id: 7e628be7-8f12-52d8-a533-dd026896f7e2
+name: GET /actuator/metrics/{requiredMetricName}
+description: |-
+  查看指标详情。路径参数 requiredMetricName 必填，从指标列表取得。可用重复的 tag 查询项按 key:value 筛选。
+
+  无请求体。主应用 dev 实例的匿名请求返回 401 和 Bearer 认证挑战。使用环境认可的管理端点访问凭据后再检查实际响应。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/actuator/metrics/:requiredMetricName"
+method: GET
+queryParams:
+  - key: tag
+    value: area:heap
+    disabled: true
+pathVariables:
+  - key: requiredMetricName
+    value: jvm.memory.used
+    description: 必填
+auth:
+  type: noauth
+examples: ./.resources/GET -actuator-metrics-{requiredMetricName}.resources/examples
+order: 2000

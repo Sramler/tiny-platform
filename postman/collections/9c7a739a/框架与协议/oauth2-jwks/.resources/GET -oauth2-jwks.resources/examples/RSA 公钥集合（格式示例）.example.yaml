@@ -1,0 +1,27 @@
+$kind: http-example
+id: ae9f5abf-5d4c-597a-bb46-f1c9e4adbfc8
+request:
+  url: "{{baseUrl}}/oauth2/jwks"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "keys": [
+          {
+            "kty": "RSA",
+            "kid": "example-key",
+            "n": "exampleModulus",
+            "e": "AQAB"
+          }
+        ]
+      }
+order: 1000

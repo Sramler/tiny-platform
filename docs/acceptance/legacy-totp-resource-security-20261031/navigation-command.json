@@ -1,0 +1,9 @@
+{
+  "commandId": "51b18e1e-a67e-4f03-bd1e-62e4b65328af",
+  "expectedRevision": "23",
+  "catalogRevision": "991a0c79c74ae3c1fc0d89a27d7a19b0ccc15fef48c78248c0fa2f539a7c2c7c",
+  "addKeys": [
+    "UI_ACTION:5810"
+  ],
+  "removeKeys": []
+}

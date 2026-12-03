@@ -1,0 +1,4 @@
+{
+  "tiny-platform-boot/src/main/resources/db/changelog/484-grant-authority-limits.yaml": "544b9866fd29cd64491062e25b4e1a269411fb0393f30829255d6a12cb32ccc0",
+  "tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml": "56cf1df2a24d1c239018af6a99eeaf5c831ae5927c011c2852749a22cffae8ab"
+}

@@ -1,0 +1,52 @@
+$kind: http-example
+id: b5412348-e86f-5d32-809c-704fdca845f5
+request:
+  url: "{{baseUrl}}/sys/numbering/numbers?limit=20&afterId=0"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: ruleCode
+      value: "{{ruleCode}}"
+      disabled: true
+      description: String · 可选
+    - key: status
+      value: "{{status}}"
+      disabled: true
+      description: String · 可选
+    - key: documentNumber
+      value: "{{documentNumber}}"
+      disabled: true
+      description: String · 可选
+    - key: businessType
+      value: "{{businessType}}"
+      disabled: true
+      description: String · 可选
+    - key: businessId
+      value: "{{businessId}}"
+      disabled: true
+      description: String · 可选
+    - key: createdFrom
+      value: "{{createdFrom}}"
+      disabled: true
+      description: java.time.Instant · 可选
+    - key: createdTo
+      value: "{{createdTo}}"
+      disabled: true
+      description: java.time.Instant · 可选
+    - key: limit
+      value: "20"
+      description: int · 可选，默认 50
+    - key: afterId
+      value: "0"
+      description: long · 可选，默认 0
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: "[]"
+order: 1000

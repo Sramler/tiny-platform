@@ -1,0 +1,64 @@
+$kind: http-example
+id: fe25c2ad-aa89-5c9b-87c9-8ea57b7ee5f7
+request:
+  url: "{{baseUrl}}/demo/export-usage?page=0&size=10"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "0"
+      description: 可选整数，零基页码，范围 0–100000，默认 0。
+    - key: size
+      value: "10"
+      description: 可选整数，每页行数 1–100，默认 10。
+    - key: productCode
+      value: DEMO
+      disabled: true
+      description: 可选字符串，产品编码，最多 64 字符。
+    - key: status
+      value: "{{demoUsageStatus}}"
+      disabled: true
+      description: 可选字符串，记录状态，最多 20 字符。
+    - key: startDate
+      value: 2026-12-01
+      disabled: true
+      description: 可选日期，YYYY-MM-DD。
+    - key: endDate
+      value: 2026-12-31
+      disabled: true
+      description: 可选日期，YYYY-MM-DD。
+    - key: purpose
+      value: view
+      disabled: true
+      description: 可选字符串，view（默认）或 edit。前端通过独立 edit-candidates 请求查询编辑候选。
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "total": 1,
+        "rows": [
+          {
+            "id": "42",
+            "revision": "3",
+            "definition": {
+              "productCode": "DEMO",
+              "description": "导出演示"
+            },
+            "fieldAccess": {
+              "readable": [
+                "productCode",
+                "description"
+              ],
+              "writable": []
+            }
+          }
+        ]
+      }
+order: 1000

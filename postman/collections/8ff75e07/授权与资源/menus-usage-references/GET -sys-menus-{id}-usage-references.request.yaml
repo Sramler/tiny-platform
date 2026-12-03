@@ -1,0 +1,32 @@
+$kind: http-request
+id: a51b2b68-b8c0-5b7c-9f01-b77b3fec197d
+name: GET /sys/menus/{id}/usage-references
+description: |-
+  GET /sys/menus/{id}/usage-references
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为源页面菜单 ID。GET 返回 revision、references、targets、endpoints、candidates、incoming 和 sources。candidates 供前端选择，incoming 仅展示被引用关系。
+
+  保存示例使用虚构标识。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:81`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/:id/usage-references"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("引用管理响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); for (const field of ["references","targets","endpoints","candidates","incoming","sources"]) pm.expect(body[field],field).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus-{id}-usage-references.resources/examples
+order: 1000

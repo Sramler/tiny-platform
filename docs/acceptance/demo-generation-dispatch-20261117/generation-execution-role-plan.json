@@ -1,0 +1,62 @@
+{
+  "origin": "CURRENT_FORMAL_HTTP_READ",
+  "permissionIds": {
+    "generate": "22033",
+    "create": "22025",
+    "read": "21722",
+    "delete": "22029",
+    "list": "21721"
+  },
+  "initialRequest": {
+    "method": "PUT",
+    "path": "/sys/roles/<NEW_EXECUTION_ROLE_ID>/permission-grants",
+    "bodyFile": "generation-execution-role-initial-payload.json"
+  },
+  "afterReserve": [
+    "Regenerate all five additions with formal reservation using role_payload; current revisions required for BOTH initial generate and create, ABSENT only for new bindings.",
+    "generate: subject1481/productCode/selectedCount<=2/exactjobId",
+    "create/read/delete: subject1481/productCode/exact two reserved row IDs",
+    "list: subject1481/id=dataset; per-row read remains exact two rows"
+  ],
+  "navigationSelection": [
+    {
+      "key": "MENU:306",
+      "title": "导出测试数据",
+      "actionKey": "",
+      "path": "/export/testData"
+    },
+    {
+      "key": "MENU:322",
+      "title": "高级工具",
+      "actionKey": "",
+      "path": "/monitor"
+    },
+    {
+      "key": "UI_ACTION:9574",
+      "title": "删除示例数据",
+      "actionKey": "demo-usage-delete",
+      "path": "/export/testData"
+    },
+    {
+      "key": "UI_ACTION:9575",
+      "title": "生成示例数据",
+      "actionKey": "demo-usage-generate",
+      "path": "/export/testData"
+    },
+    {
+      "key": "UI_ACTION:9577",
+      "title": "查看示例数据",
+      "actionKey": "demo-usage-view",
+      "path": "/export/testData"
+    }
+  ],
+  "navigationWrites": "Read NEW role navigation-grants after business saves; use its revision/catalogRevision. Never reuse role1040 revision or modify1040.",
+  "clock": "Start before first actual generate permission grant; fixed end<=start+30minutes; all subsequent windows bounded by same end",
+  "cleanup": [
+    "published: exact two rows formal delete+readback; failed/expired: await technical cleanup and exact privateRowsRemaining0",
+    "exact service source revoke+sameID generation REVOKED readback",
+    "formal exact execution assignment revoke via independent reviewer; clear dedicated grants/navigation and disable retained role",
+    "offline exact governance provision revoke, exact receipts and no revived old source"
+  ],
+  "bootstrap": "Initial single formal grant command includes generate22033 AND create22025: subject1481/productRV20261031DEMOAUTH/selectedCount<=2. Create facts count each row as1, therefore this is NOT a lifetime two-row quota. The approval must explicitly allow this temporary product-scoped create until reserve exactIDs tightening, plus exactly one orchestration command."
+}

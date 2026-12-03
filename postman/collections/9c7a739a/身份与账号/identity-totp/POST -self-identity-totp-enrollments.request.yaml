@@ -1,0 +1,40 @@
+$kind: http-request
+id: ed3d7b2e-42c4-537c-b55a-b0f0955d1d20
+name: POST /self/identity/totp/enrollments
+description: |-
+  使用本人同源会话 Cookie及同一会话的 CSRF 请求头。
+
+  响应中的 subjectId、scopeType、tenantId（租户会话）与 permissionsVersion 用于核对当前授权上下文。
+
+  commandId 是本次命令的小写 UUID。世代号和修订号必须使用十进制字符串，从本人 TOTP 查询取当前值。按服务端资源配置完成所需附加验证。
+
+  expectedCredentialGeneration 填当前 credential.generation。首次登记且无既有登记时，expectedEnrollmentId 为 null，expectedEnrollmentRevision 为 "0"；已有登记时使用其 ID 和 revision。只有本响应返回敏感 otpauthUri，用于当场生成二维码，不写日志或共享变量。示例 URI 为占位符。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeTotpController.java:18`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/identity/totp/enrollments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{commandId}}",
+      "expectedCredentialGeneration": "{{expectedCredentialGeneration}}",
+      "expectedEnrollmentId": "{{expectedEnrollmentId}}",
+      "expectedEnrollmentRevision": "{{expectedEnrollmentRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('本人 TOTP 接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.subjectId).to.be.a('string'); pm.expect(body.view.enrollment.enrollmentId).to.be.a('string').and.not.empty; pm.expect(body.otpauthUri).to.match(/^otpauth:/); });
+    language: text/javascript
+examples: ./.resources/POST -self-identity-totp-enrollments.resources/examples
+order: 2000

@@ -1,0 +1,37 @@
+$kind: http-example
+id: 858ab13d-82ef-55d6-b32e-246b8be3b99b
+request:
+  url: "{{baseUrl}}/sys/scheduling/task-types/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "87"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "record": {
+          "code": "example_type",
+          "name": "演示任务类型",
+          "executor": "example-executor",
+          "enabled": true,
+          "defaultTimeoutSec": 60,
+          "defaultMaxRetry": 0,
+          "id": "87",
+          "revision": "4",
+          "recordTenantId": "3",
+          "createdBy": "42",
+          "createdAt": "2026-12-02T12:00:00",
+          "updatedAt": "2026-12-02T12:00:00"
+        },
+        "description": null,
+        "paramSchema": "{\"type\":\"object\"}"
+      }
+order: 1000

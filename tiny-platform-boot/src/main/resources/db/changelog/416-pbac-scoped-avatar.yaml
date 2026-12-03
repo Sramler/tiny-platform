@@ -1,0 +1,123 @@
+databaseChangeLog:
+  - changeSet:
+      id: 416-pbac-scoped-avatar
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE user_scope_avatar (
+                user_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) NOT NULL,
+                tenant_id BIGINT NULL,
+                scope_key VARCHAR(40) GENERATED ALWAYS AS (CASE WHEN scope_type='PLATFORM' THEN 'PLATFORM' ELSE CONCAT('TENANT:',tenant_id) END) STORED,
+                revision BIGINT NOT NULL,
+                present BOOLEAN NOT NULL,
+                content_type VARCHAR(64) NULL,
+                content_sha256 CHAR(64) NULL,
+                content_bytes MEDIUMBLOB NULL,
+                size_bytes INT NOT NULL,
+                updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                PRIMARY KEY(user_id,scope_key),
+                CONSTRAINT fk_scoped_avatar_profile FOREIGN KEY(user_id,scope_key) REFERENCES user_scope_profile(user_id,scope_key),
+                CONSTRAINT ck_scoped_avatar_scope CHECK((scope_type='PLATFORM' AND tenant_id IS NULL) OR (scope_type='TENANT' AND tenant_id>0)),
+                CONSTRAINT ck_scoped_avatar_revision CHECK(revision>0),
+                CONSTRAINT ck_scoped_avatar_material CHECK((present=0 AND size_bytes=0 AND content_bytes IS NULL AND content_type IS NULL AND content_sha256 IS NULL) OR (present=1 AND size_bytes BETWEEN 1 AND 1048576 AND OCTET_LENGTH(content_bytes)=size_bytes AND content_type='image/png' AND content_sha256 REGEXP '^[0-9a-f]{64}$'))
+              );
+              CREATE TABLE pbac_avatar_prepared_command (
+                preview_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) NOT NULL,
+                scope_id BIGINT NULL,
+                action VARCHAR(128) NOT NULL,
+                input_sha256 CHAR(64) NOT NULL,
+                avatar_revision BIGINT NOT NULL,
+                profile_revision BIGINT NOT NULL,
+                source_sha256 CHAR(64) NOT NULL,
+                release_epoch BIGINT NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                retain_until DATETIME(6) NOT NULL,
+                status VARCHAR(16) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                INDEX idx_avatar_prepared_actor(subject_id,status,expires_at),
+                CONSTRAINT ck_avatar_prepared_scope CHECK(subject_id>0 AND ((scope_type='PLATFORM' AND scope_id IS NULL) OR (scope_type='TENANT' AND scope_id>0))),
+                CONSTRAINT ck_avatar_prepared_state CHECK(status IN('PREPARED','COMMITTED') AND avatar_revision>=0 AND profile_revision>0 AND release_epoch>0 AND expires_at>created_at AND retain_until>=expires_at)
+              );
+              CREATE TABLE pbac_avatar_prepared_budget (singleton TINYINT NOT NULL PRIMARY KEY, CONSTRAINT ck_avatar_preview_singleton CHECK(singleton=1));
+              INSERT INTO pbac_avatar_prepared_budget(singleton) VALUES(1);
+              CREATE TABLE pbac_avatar_command_receipt (
+                command_id CHAR(36) NOT NULL PRIMARY KEY,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) NOT NULL,
+                scope_key VARCHAR(40) NOT NULL,
+                action VARCHAR(128) NOT NULL,
+                user_id BIGINT NOT NULL,
+                payload_sha256 CHAR(64) NOT NULL,
+                result_revision BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+              );
+              CREATE TABLE pbac_avatar_legacy_retirement (
+                user_id BIGINT NOT NULL PRIMARY KEY,
+                original_sha256 CHAR(64) NOT NULL,
+                original_size_bytes BIGINT NOT NULL,
+                disposition VARCHAR(64) NOT NULL,
+                recorded_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+              );
+              INSERT INTO pbac_avatar_legacy_retirement(user_id,original_sha256,original_size_bytes,disposition)
+                SELECT user_id,LOWER(SHA2(data,256)),OCTET_LENGTH(data),'NO_SCOPE_PROVENANCE_REUPLOAD_REQUIRED' FROM user_avatar;
+  - changeSet:
+      id: 416-pbac-scoped-avatar-carriers
+      author: tiny-platform
+      comments: Independent scoped avatar actions and exact carriers only; no role grants or inferred self-write ALLOW.
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT CONCAT(IF(s.id IS NULL,'platform','system'),':',x.suffix),x.title,'native-avatar',x.verb,'API','Scope-owned image policy; no implicit self grant',1,0,s.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) s JOIN (
+                SELECT 'user:avatar:read' suffix,'读取受控作用域头像' title,'avatar-read' verb
+                UNION ALL SELECT 'self:avatar:write','写入当前作用域头像','avatar-write'
+                UNION ALL SELECT 'self:avatar:delete','删除当前作用域头像','avatar-delete'
+              ) x WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.normalized_tenant_id=IFNULL(s.id,0) AND BINARY p.permission_code=BINARY CONCAT(IF(s.id IS NULL,'platform','system'),':',x.suffix));
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT s.id,IF(s.id IS NULL,'PLATFORM','TENANT'),x.name,x.title,x.uri,x.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) s JOIN (
+                SELECT '/sys/users/current/avatar' uri,'GET' method,'current-avatar-read' name,'读取当前作用域头像' title,'user:avatar:read' suffix
+                UNION ALL SELECT '/sys/users/{id}/avatar','GET','scoped-avatar-read','读取目标作用域头像','user:avatar:read'
+                UNION ALL SELECT '/sys/users/current/avatar','POST','current-avatar-write','写入当前作用域头像','self:avatar:write'
+                UNION ALL SELECT '/sys/users/current/avatar','DELETE','current-avatar-delete','删除当前作用域头像','self:avatar:delete'
+                UNION ALL SELECT '/sys/users/current/avatar/prepare','POST','current-avatar-write-prepare','准备当前作用域头像写入','self:avatar:write'
+                UNION ALL SELECT '/sys/users/current/avatar/delete-prepare','POST','current-avatar-delete-prepare','准备当前作用域头像删除','self:avatar:delete'
+              ) x JOIN permission p ON p.normalized_tenant_id=IFNULL(s.id,0) AND BINARY p.permission_code=BINARY CONCAT(IF(s.id IS NULL,'platform','system'),':',x.suffix)
+              WHERE NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE IFNULL(e.tenant_id,0)=IFNULL(s.id,0) AND BINARY e.uri=BINARY x.uri AND e.method=x.method);
+              UPDATE api_endpoint e JOIN permission p ON p.normalized_tenant_id=IFNULL(e.tenant_id,0) AND BINARY p.permission_code=BINARY CONCAT(IF(e.tenant_id IS NULL,'platform','system'),':',IF(e.method='GET','user:avatar:read',IF(e.method='POST' AND e.uri<>'/sys/users/current/avatar/delete-prepare','self:avatar:write','self:avatar:delete')))
+              SET e.resource_level=IF(e.tenant_id IS NULL,'PLATFORM','TENANT'),e.permission=p.permission_code,e.required_permission_id=p.id,e.enabled=1,e.updated_at=NOW()
+              WHERE (BINARY e.uri=BINARY '/sys/users/current/avatar' AND e.method IN('GET','POST','DELETE')) OR (BINARY e.uri=BINARY '/sys/users/{id}/avatar' AND e.method='GET') OR (BINARY e.uri IN('/sys/users/current/avatar/prepare','/sys/users/current/avatar/delete-prepare') AND e.method='POST');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE (BINARY e.uri=BINARY '/sys/users/current/avatar' AND e.method IN('GET','POST','DELETE')) OR (BINARY e.uri=BINARY '/sys/users/{id}/avatar' AND e.method='GET') OR (BINARY e.uri IN('/sys/users/current/avatar/prepare','/sys/users/current/avatar/delete-prepare') AND e.method='POST');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE (BINARY e.uri=BINARY '/sys/users/current/avatar' AND e.method IN('GET','POST','DELETE')) OR (BINARY e.uri=BINARY '/sys/users/{id}/avatar' AND e.method='GET') OR (BINARY e.uri IN('/sys/users/current/avatar/prepare','/sys/users/current/avatar/delete-prepare') AND e.method='POST');
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',s.id,IF(s.id IS NULL,'PLATFORM','TENANT'),s.id,UUID(),1,'pbac-scoped-avatar',NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) s ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='pbac-scoped-avatar',updated_at=NOW();
+  - changeSet:
+      id: 416-pbac-avatar-prepared-intent-immutable
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_avatar_prepared_immutable BEFORE UPDATE ON pbac_avatar_prepared_command FOR EACH ROW
+              BEGIN
+                IF NOT(OLD.preview_id<=>NEW.preview_id) OR NOT(OLD.command_id<=>NEW.command_id)
+                  OR NOT(OLD.subject_id<=>NEW.subject_id) OR NOT(OLD.scope_type<=>NEW.scope_type) OR NOT(OLD.scope_id<=>NEW.scope_id)
+                  OR NOT(OLD.action<=>NEW.action) OR NOT(OLD.input_sha256<=>NEW.input_sha256)
+                  OR NOT(OLD.avatar_revision<=>NEW.avatar_revision) OR NOT(OLD.profile_revision<=>NEW.profile_revision)
+                  OR NOT(OLD.source_sha256<=>NEW.source_sha256) OR NOT(OLD.release_epoch<=>NEW.release_epoch)
+                  OR NOT(OLD.expires_at<=>NEW.expires_at) OR NOT(OLD.retain_until<=>NEW.retain_until) OR NOT(OLD.created_at<=>NEW.created_at)
+                  OR OLD.status<>'PREPARED' OR NEW.status<>'COMMITTED' THEN
+                    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Avatar prepared command cannot drift or revive';
+                END IF;
+              END

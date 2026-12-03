@@ -1,0 +1,37 @@
+{
+  "mode": "SNAPSHOT",
+  "approved": false,
+  "authorizationWritten": false,
+  "newWindowStarted": false,
+  "snapshotExit": 0,
+  "registryVersion": "10:3be3f715cec7a61073b0e1707c8c0f7873c4d3e3ec2c6505630a2c0d0679535f",
+  "headEpoch": 17,
+  "actorIds": [
+    1481,
+    3289
+  ],
+  "navigationCatalogRevision": "73f79f443f056f7a09bd2b77403874b8e8d57985846554b23d408cb139f7abec",
+  "runtimeSha256": "66a64f6272f8c7465da5e0716a1a6f0f36f88d46666580ab9199604122893851",
+  "snapshotResultSha256": "f04ed448f9ff3756899efe2ed9c1ad51578a6a73fca5a95971a537d2f3b3ebe2",
+  "countsAfter": [
+    [
+      "28",
+      "80",
+      "43",
+      "941",
+      "421",
+      "0"
+    ]
+  ],
+  "countsOrder": [
+    "user",
+    "role",
+    "role_assignment",
+    "role_permission",
+    "role_navigation_grant",
+    "demo_export_usage"
+  ],
+  "restoredPid": 37377,
+  "fullPrivateEvidenceDirectory": "/private/tmp/human-governance-snapshot-prepare",
+  "scope": "Actual stopped-writer SNAPSHOT only, not provision rollback/apply or online approval acceptance"
+}

@@ -1,0 +1,34 @@
+$kind: http-request
+id: a3a44f2c-d1ad-54ee-85ac-27ae145c2357
+name: GET /platform/scheduling/chains/{chainId}/versions/{versionId}
+description: |-
+  GET /platform/scheduling/chains/{chainId}/versions/{versionId}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `chainId`（必填 · Java 类型 String）
+  - `versionId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path chainId、versionId 取链详情和版本列表的 ID。无 Query 或 Body。record 是版本摘要，definition 是 JSON 字符串，nodes 和 edges 是图关系。viewport 为当前用户布局的 JSON 字符串或 null，viewportRevision 用于后续保存个人视角。 使用获准的平台活动作用域。示例 ID 与修订号为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingChainVersionController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/chains/:chainId/versions/:versionId"
+method: GET
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 String
+  - key: versionId
+    value: "{{versionId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("链版本响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.viewportRevision).to.be.a("string"); pm.expect(body.record.revision).to.be.a("string"); pm.expect(body.definition).to.be.a("string"); pm.expect(body.nodes).to.be.an("array"); pm.expect(body.edges).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-chains-{chainId}-versions-{versionId}.resources/examples
+order: 6000

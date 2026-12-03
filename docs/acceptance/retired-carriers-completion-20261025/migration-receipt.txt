@@ -1,0 +1,21 @@
+id	dateexecuted	exectype	md5sum
+474-reviewed-retired-carriers-archive	2026-10-25 12:55:46	EXECUTED	9:f159e40d700328a33d715ab87726dd5b
+474-reviewed-retired-carriers	2026-10-25 12:55:59	EXECUTED	9:e883e5efb57a36255f116d5d77b150a9
+carrier_namespace	COUNT(*)
+api_endpoint	264
+menu	22
+ui_action	114
+carrier	enabled	count
+menu	1	84
+ui_action	0	4
+ui_action	1	466
+api_endpoint	1	1580
+proposals
+4
+epoch
+13
+TRIGGER_NAME	ACTION_STATEMENT
+resource_carrier_archive_no_update	SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Resource carrier archive is immutable'
+resource_carrier_archive_no_delete	SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Resource carrier archive is immutable'
+
+

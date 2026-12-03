@@ -1,0 +1,42 @@
+$kind: http-example
+id: 35375ebc-d33a-5cf1-ac94-0031cbeef420
+request:
+  url: "{{baseUrl}}/sys/roles/:id/workflow-snapshot"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "roleId": "7",
+        "expectedRevision": "4",
+        "expectedBindingsSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "roleDefinition": {
+          "code": "example_role",
+          "name": "演示角色",
+          "description": null,
+          "enabled": true,
+          "builtin": false,
+          "riskLevel": "NORMAL",
+          "approvalMode": "NONE"
+        },
+        "bindings": [
+          {
+            "permissionId": "19",
+            "expectedPermissionRevision": "3",
+            "expectedConditionRevision": "2",
+            "expectedBindingGeneration": "1",
+            "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+          }
+        ]
+      }
+order: 1000

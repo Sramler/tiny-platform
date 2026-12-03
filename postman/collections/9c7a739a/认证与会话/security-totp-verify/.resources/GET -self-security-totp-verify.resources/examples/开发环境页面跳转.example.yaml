@@ -1,0 +1,20 @@
+$kind: http-example
+id: 6ab8511a-8cb5-5bdd-be38-e6ef21be6a06
+request:
+  url: "{{baseUrl}}/self/security/totp-verify?redirect=%2F"
+  method: GET
+  headers:
+    Accept: text/html
+  queryParams:
+    - key: redirect
+      value: "%2F"
+      description: String · 可选，默认 /
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: http://localhost:5173/self/security/totp-verify?redirect=%2F
+  body:
+    type: text
+    content: ""
+order: 1000

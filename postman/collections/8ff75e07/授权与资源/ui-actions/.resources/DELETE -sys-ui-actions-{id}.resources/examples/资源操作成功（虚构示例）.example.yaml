@@ -1,0 +1,18 @@
+$kind: http-example
+id: 23888e8a-c51c-5595-9665-2dd27e76d78f
+request:
+  url: "{{baseUrl}}/sys/ui-actions/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

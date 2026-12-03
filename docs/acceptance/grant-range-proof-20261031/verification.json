@@ -1,0 +1,11 @@
+{
+  "proofEngineRegressionPassed": true,
+  "tests": 29,
+  "baselineUnchanged": true,
+  "liveReadPassed": true,
+  "privilegeWriteRequests": 0,
+  "accountWriteRequests": 0,
+  "limitedIssuerLiveWriteTestComplete": false,
+  "a5Complete": false,
+  "finalStartup": "2026-10-31 17:34:18 Asia/Shanghai"
+}

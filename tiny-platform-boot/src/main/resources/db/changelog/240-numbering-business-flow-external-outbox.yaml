@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 240-numbering-business-flow-external-outbox
+      author: codex
+      changes:
+        - sqlFile:
+            path: db/changelog/sql/numbering-business-flow-external-outbox.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: true

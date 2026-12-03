@@ -1,0 +1,23 @@
+$kind: http-example
+id: b6966d96-2cd4-5a9e-bb2b-cb125629c2f9
+request:
+  url: "{{baseUrl}}/error"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "timestamp": "2026-12-02T08:29:03.301Z",
+        "status": 999,
+        "error": "None",
+        "message": "No message available"
+      }
+order: 1000

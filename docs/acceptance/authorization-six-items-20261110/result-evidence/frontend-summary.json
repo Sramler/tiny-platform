@@ -1,0 +1,29 @@
+{
+  "total": 163,
+  "passed": 163,
+  "failed": 0,
+  "pending": 0,
+  "startTime": 1794313454140,
+  "original": "/private/tmp/tiny-demo-result-ui-tests.json",
+  "originalSha256": "41d8a63a856f45f126af9edafe431be2bdc621f799a02e55e1758a8c7f6b0846",
+  "files": [
+    {
+      "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts",
+      "status": "passed",
+      "tests": 27,
+      "passed": 27
+    },
+    {
+      "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts",
+      "status": "passed",
+      "tests": 117,
+      "passed": 117
+    },
+    {
+      "path": "/Users/bliu/code/tiny-platform/tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts",
+      "status": "passed",
+      "tests": 19,
+      "passed": 19
+    }
+  ]
+}

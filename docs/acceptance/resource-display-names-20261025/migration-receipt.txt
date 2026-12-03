@@ -1,0 +1,13 @@
+ID	AUTHOR	FILENAME	DATEEXECUTED	EXECTYPE	MD5SUM
+472-reviewed-resource-display-names	tiny-platform	db/changelog/472-reviewed-resource-display-names.json	2026-10-25 11:40:32	EXECUTED	9:e07554e5c46c20509e847ead5c04c40d
+version_domain	tenant_id	scope_type	scope_id	version_seq	reason
+MENU_CONFIG	NULL	PLATFORM	NULL	320	472-reviewed-resource-display-names
+MENU_CONFIG	3	TENANT	3	205	472-reviewed-resource-display-names
+MENU_CONFIG	1	TENANT	1	702	472-reviewed-resource-display-names
+MENU_CONFIG	5	TENANT	5	38	472-reviewed-resource-display-names
+MENU_CONFIG	6	TENANT	6	38	472-reviewed-resource-display-names
+MENU_CONFIG	7	TENANT	7	38	472-reviewed-resource-display-names
+releases	epoch
+13	13
+
+

@@ -1,0 +1,46 @@
+$kind: http-request
+id: 0b309d8f-de3f-5212-8e9f-6a1c659ef1f2
+name: POST /sys/users/current/avatar/prepare
+description: |-
+  发送同源会话 Cookie及该会话的 CSRF 请求头。
+
+  无路径或查询参数。使用 multipart/form-data，把下述字段和一个 file 文件放入表单。文件必须非空且不超过 1 MiB，支持 PNG、JPEG、GIF 或 WebP（须匹配实际格式及服务端解码能力）。提交时使用预检的同一图片。 commandId 为本次命令的小写 UUID，expectedRevision 取读取响应的 X-Avatar-Revision。expectedActorId、expectedScopeType、expectedScopeId 取当前会话身份和作用域。平台作用域在表单中省略 expectedScopeId，JSON 中可传 null。响应的 previewId 用于确认提交，expiresAt 是确认期限。 本地变量 avatarCommandId、avatarRevision、avatarActorId、avatarScopeId 分别对应上述命令、修订号、操作者和租户。模板默认 TENANT，平台调用改为 PLATFORM。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeAvatarController.java:19`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/current/avatar/prepare"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: commandId
+      value: "{{avatarCommandId}}"
+    - type: text
+      key: expectedRevision
+      value: "{{avatarRevision}}"
+    - type: text
+      key: expectedActorId
+      value: "{{avatarActorId}}"
+    - type: text
+      key: expectedScopeType
+      value: TENANT
+    - type: text
+      key: expectedScopeId
+      value: "{{avatarScopeId}}"
+      description: 租户必填，平台请禁用
+    - type: file
+      key: file
+      src: []
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('头像操作返回预期结果', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.previewId).to.be.a('string').and.not.empty; pm.expect(body.expiresAt).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/POST -sys-users-current-avatar-prepare.resources/examples
+order: 8000

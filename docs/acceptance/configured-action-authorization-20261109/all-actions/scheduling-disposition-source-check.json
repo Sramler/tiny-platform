@@ -1,0 +1,169 @@
+{
+  "capturedAt": "2026-11-09T23:42:56.640309+08:00",
+  "mode": "read-only REPEATABLE READ transaction; ROLLBACK; no lock clauses or business writes",
+  "deployment": {
+    "kind": "deployment",
+    "database": "tiny_web",
+    "sampledAt": "2026-11-09 23:42:56.626449",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "instances": [
+    {
+      "id": "916",
+      "status": "RUNNING",
+      "attempt": 1,
+      "chainId": null,
+      "consumed": 0,
+      "tenantId": null,
+      "chainRunId": null,
+      "localExited": 1,
+      "handlerPhase": "SUCCESS",
+      "receiptCount": 0,
+      "executionEpoch": "1",
+      "reconcileState": "RETRY",
+      "executionActive": 1,
+      "reconcileReason": "RECONCILIATION_RETRY_REQUIRED",
+      "reconcileRevision": "746"
+    },
+    {
+      "id": "920",
+      "status": "RUNNING",
+      "attempt": 1,
+      "chainId": null,
+      "consumed": 0,
+      "tenantId": null,
+      "chainRunId": null,
+      "localExited": 1,
+      "handlerPhase": "SUCCESS",
+      "receiptCount": 0,
+      "executionEpoch": "1",
+      "reconcileState": "RETRY",
+      "executionActive": 1,
+      "reconcileReason": "RECONCILIATION_RETRY_REQUIRED",
+      "reconcileRevision": "746"
+    }
+  ],
+  "action": "platform:scheduling:execution:terminate",
+  "allPlatformBindings": [
+    {
+      "roleId": "1050",
+      "bindingId": "51214",
+      "roleEnabled": 1,
+      "permissionId": "21461",
+      "receiptMatches": true,
+      "conditionSha256": "18431a0b23ac7b9c542d4e6636539dd28b7747b5f84486b44be4d2de831a794f",
+      "conditionDocument": {
+        "condition": {
+          "attribute": {
+            "name": "chainId",
+            "namespace": "RESOURCE"
+          },
+          "expected": {
+            "kind": "text",
+            "value": "0"
+          },
+          "kind": "equal"
+        },
+        "kind": "not"
+      },
+      "conditionRevision": "0",
+      "permissionEnabled": 1,
+      "authorizationSha256": "8bb373e428bc046fd3ebeca88de5a4a72821812abaae7f89ba7139f31a22660d",
+      "currentGenerationsMatch": true,
+      "reviewedConditionMatches": true,
+      "authorizationDigestMatches": true,
+      "nativeConditionRequiresKnownNonzeroChain": true,
+      "everyActivatedAllowPolicyRequiresKnownNonzeroChain": true
+    },
+    {
+      "roleId": "1396",
+      "bindingId": "51622",
+      "roleEnabled": 1,
+      "permissionId": "21461",
+      "receiptMatches": true,
+      "conditionSha256": "18431a0b23ac7b9c542d4e6636539dd28b7747b5f84486b44be4d2de831a794f",
+      "conditionDocument": {
+        "condition": {
+          "attribute": {
+            "name": "chainId",
+            "namespace": "RESOURCE"
+          },
+          "expected": {
+            "kind": "text",
+            "value": "0"
+          },
+          "kind": "equal"
+        },
+        "kind": "not"
+      },
+      "conditionRevision": "0",
+      "permissionEnabled": 1,
+      "authorizationSha256": "eb447e47b054357e67a7602e3cb1798c92bd5fc79037f6a35545aae1682bea96",
+      "currentGenerationsMatch": true,
+      "reviewedConditionMatches": true,
+      "authorizationDigestMatches": true,
+      "nativeConditionRequiresKnownNonzeroChain": true,
+      "everyActivatedAllowPolicyRequiresKnownNonzeroChain": true
+    },
+    {
+      "roleId": "1040",
+      "bindingId": "51976",
+      "roleEnabled": 1,
+      "permissionId": "21461",
+      "receiptMatches": true,
+      "conditionSha256": "5d4c63766c7722a88d8fe2773c446dced31e5ff80fab322d4c4a93af7050a0f5",
+      "conditionDocument": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "SUBJECT",
+              "name": "id"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "1481"
+            }
+          },
+          {
+            "kind": "not",
+            "condition": {
+              "kind": "equal",
+              "attribute": {
+                "namespace": "RESOURCE",
+                "name": "chainId"
+              },
+              "expected": {
+                "kind": "text",
+                "value": "0"
+              }
+            }
+          }
+        ]
+      },
+      "conditionRevision": "1",
+      "permissionEnabled": 1,
+      "authorizationSha256": "1050c59f1b39fa80283a092449021d69d5fe790a083090b25c7fd6fc5a7295d6",
+      "currentGenerationsMatch": true,
+      "reviewedConditionMatches": true,
+      "authorizationDigestMatches": true,
+      "nativeConditionRequiresKnownNonzeroChain": true,
+      "everyActivatedAllowPolicyRequiresKnownNonzeroChain": true
+    }
+  ],
+  "currentActorBindings": [
+    {
+      "actor": "1481",
+      "roleId": "1040",
+      "bindingId": "51976",
+      "assignmentId": "4212"
+    }
+  ],
+  "conclusion": "All existing platform TERMINATE bindings require known chainId != text 0; standalone null is UNKNOWN, including under NOT. No existing binding admits instances 916/920. Other scopes do not authorize these PLATFORM instances.",
+  "limitations": [
+    "Read-only configuration and object evidence; not a successful final authorization invocation.",
+    "Source receipt/generation checks do not replace credential, identity, active policy, source fence, final PEP or submit-time checks.",
+    "No physical exit proof, result acceptance, disposition receipt or occupancy release claimed."
+  ]
+}

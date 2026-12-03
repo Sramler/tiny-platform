@@ -1,0 +1,34 @@
+$kind: http-example
+id: 6cc724f3-a424-5fec-9867-ebbc2711167b
+request:
+  url: "{{baseUrl}}/self/identity/totp/revoke"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000042",
+        "expectedCredentialId": "91",
+        "expectedCredentialGeneration": "2",
+        "confirmAccountRevocation": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "requiresRelogin": true
+      }
+order: 1000

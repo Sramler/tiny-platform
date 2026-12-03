@@ -1,0 +1,85 @@
+{
+  "suites": [
+    {
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceAttributesTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.057",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceAdmissionTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.577",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.core.oauth.interceptor.OperationVerificationAuditRedactionTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "time": "1.533",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.application.pbac.OperationVerificationExecutionTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.047",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.292",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyPublicationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.141",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOriginalAuthenticationRiskFreshnessTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.218",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.OperationVerificationAliasAuthorizationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.649",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerificationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "time": "0.562",
+      "timestamp": null
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationVerificationStoreTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "time": "1.748",
+      "timestamp": null
+    }
+  ],
+  "totalTests": 45
+}

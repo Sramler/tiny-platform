@@ -1,0 +1,28 @@
+$kind: http-example
+id: 4ba9bd1a-d953-5a38-8d26-6385cfc08fff
+request:
+  url: "{{baseUrl}}/dict/types/code/:dictCode"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: dictCode
+      value: DEMO_STATUS
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": 42,
+        "dictCode": "DEMO_STATUS",
+        "dictName": "演示状态",
+        "enabled": true,
+        "sortOrder": 0
+      }
+order: 1000

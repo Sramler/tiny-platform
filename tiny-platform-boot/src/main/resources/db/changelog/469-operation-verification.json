@@ -1,0 +1,19 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "469-operation-verification",
+        "author": "tiny-platform",
+        "comment": "Scoped verification configuration and API carriers only; no grants or account changes.",
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "sql": "CREATE TABLE operation_verification_policy (\n scope_owner_id BIGINT NOT NULL, action VARCHAR(150) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n revision BIGINT NOT NULL DEFAULT 0, verification_required BOOLEAN NOT NULL DEFAULT FALSE,\n accepted_methods VARCHAR(32) NOT NULL DEFAULT '', max_age_seconds INT NOT NULL DEFAULT 0,\n updated_by BIGINT NOT NULL, updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n PRIMARY KEY(scope_owner_id,action),\n CONSTRAINT ck_operation_verification CHECK ((verification_required=FALSE AND accepted_methods='' AND max_age_seconds=0) OR (verification_required=TRUE AND accepted_methods IN ('PASSWORD','TOTP','PASSWORD,TOTP') AND max_age_seconds BETWEEN 30 AND 1800))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nCREATE TABLE operation_verification_challenge (\n nonce CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,\n subject_id BIGINT NOT NULL, expires_at DATETIME(6) NOT NULL, consumed BOOLEAN NOT NULL DEFAULT FALSE,\n KEY ix_operation_verification_challenge_subject(subject_id,expires_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;\nINSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission) VALUES\n(407,'OperationVerificationConfiguration','GET','/sys/api-endpoints/{id}/operation-verification','{\"id\":\"POSITIVE_LONG\"}','api-endpoint.list','api-endpoint.list','{id}','PLATFORM_OR_TENANT','SCOPE_ONLY'),\n(408,'OperationVerificationConfiguration','PUT','/sys/api-endpoints/{id}/operation-verification','{\"id\":\"POSITIVE_LONG\"}','api-endpoint.requirements.change','api-endpoint.requirements.change','{id}','PLATFORM_OR_TENANT','SCOPE_ONLY');\nINSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)\nSELECT a.tenant_id,a.resource_level,CONCAT('operation-verification-',LOWER(a.method)),'\u4e1a\u52a1\u64cd\u4f5c\u4e8c\u6b21\u9a8c\u8bc1\u914d\u7f6e','/sys/api-endpoints/{id}/operation-verification',a.method,'',a.required_permission_id,1,NOW(),NOW()\nFROM api_endpoint a WHERE a.uri='/sys/api-endpoints/{id}/requirements' AND a.method IN ('GET','PUT');\nUPDATE api_endpoint a JOIN permission p ON p.tenant_id <=> a.tenant_id AND p.permission_code='access:api-endpoint:list' SET a.required_permission_id=p.id WHERE a.uri='/sys/api-endpoints/{id}/operation-verification' AND a.method='GET';\nINSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)\nSELECT a.tenant_id,a.id,0,0,a.required_permission_id,0,NOW(),NOW() FROM api_endpoint a WHERE a.uri='/sys/api-endpoints/{id}/operation-verification' AND a.required_permission_id IS NOT NULL;\n"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

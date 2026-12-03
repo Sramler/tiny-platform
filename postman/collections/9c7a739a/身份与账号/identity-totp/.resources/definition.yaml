@@ -1,0 +1,4 @@
+$kind: collection
+id: 2faedfd6-426e-5128-8c46-355f2029a456
+name: identity/totp
+order: 5000

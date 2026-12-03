@@ -1,0 +1,20 @@
+Port 2222
+ListenAddress 0.0.0.0
+HostKey /tmp/tiny-scheduling-ssh/host_key
+PidFile /tmp/tiny-scheduling-ssh/sshd.pid
+AuthorizedKeysFile /home/scheduler/.ssh/authorized_keys
+AllowUsers scheduler
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+PermitRootLogin no
+PermitTTY no
+DisableForwarding yes
+PermitUserEnvironment no
+X11Forwarding no
+MaxAuthTries 2
+MaxSessions 4
+LoginGraceTime 10
+ForceCommand /bin/sh /opt/tiny-scheduling/run-job.sh
+LogLevel VERBOSE

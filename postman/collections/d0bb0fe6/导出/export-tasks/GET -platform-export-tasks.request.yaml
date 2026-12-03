@@ -1,0 +1,23 @@
+$kind: http-request
+id: 7e29f5f9-49cc-55f6-a5eb-753fc5db33d0
+name: GET /platform/export/tasks
+description: |-
+  使用获准的同源会话 Cookie。
+
+  使用平台活动作用域，无查询参数或请求体。返回当前权限和作用域可见的任务数组。status 和 progress 表示任务状态和进度。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。
+
+  示例标识为虚构，执行前替换。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportTaskQueryController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/export/tasks"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('导出接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -platform-export-tasks.resources/examples
+order: 1000

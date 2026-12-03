@@ -1,0 +1,18 @@
+$kind: http-example
+id: 22fa692d-62a6-5620-ab40-23883385974f
+request:
+  url: "{{baseUrl}}/sys/menus/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,38 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: tiny-platform-failover
+  namespace: tiny-platform
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: tiny-platform
+  timeout:
+    tcp:
+      # 只限制连接建立（含 TLS），保留 HTTPRoute 的 60s 业务请求时限。
+      connectTimeout: 1s
+  healthCheck:
+    # 不把已经判为不健康的后端因 panic 模式重新投入流量。
+    panicThreshold: 0
+    active:
+      type: HTTP
+      interval: 2s
+      timeout: 1s
+      healthyThreshold: 2
+      unhealthyThreshold: 2
+      http:
+        path: /readyz
+        hostname: localhost
+        method: GET
+        expectedStatuses: [200]
+    passive:
+      interval: 2s
+      baseEjectionTime: 10s
+      maxEjectionPercent: 50
+      # 只统计连接等本地来源失败，不因应用普通 5xx 踢掉实例。
+      splitExternalLocalOriginErrors: true
+      consecutiveLocalOriginFailures: 2
+      consecutiveGatewayErrors: 0
+      consecutive5XxErrors: 0
+  # 不配置 retry：GET/POST 都不由此策略新增自动重试。

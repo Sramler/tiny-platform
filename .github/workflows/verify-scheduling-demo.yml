@@ -52,7 +52,7 @@ jobs:
           java-version: "21"
 
       - name: Build (skip tests)
-        run: mvn -q -DskipTests package -pl tiny-oauth-server -am
+        run: mvn -q -DskipTests package -pl tiny-platform-boot -am
         working-directory: ${{ github.workspace }}
 
       - name: Install MySQL client
@@ -61,7 +61,11 @@ jobs:
       - name: Run app and verify scheduling demo data
         run: |
           set -e
-          SPRING_PROFILES_ACTIVE=ci mvn -pl tiny-oauth-server spring-boot:run > /tmp/verify-scheduling-demo-backend.log 2>&1 &
+          export TINY_EXPORT_NATIVE_STAGING_DIRECTORY="$RUNNER_TEMP/tiny-export/staging"
+          export TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY="$RUNNER_TEMP/tiny-export/scratch"
+          export TINY_SCHEDULING_WORKLOAD_PRINCIPAL=scheduling-worker
+          install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
+          SPRING_PROFILES_ACTIVE=ci java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar > /tmp/verify-scheduling-demo-backend.log 2>&1 &
           APP_PID=$!
           trap "kill $APP_PID 2>/dev/null || true" EXIT
           for i in $(seq 1 60); do
@@ -76,5 +80,5 @@ jobs:
             fi
             sleep 2
           done
-          ./tiny-oauth-server/scripts/verify-scheduling-demo.sh
+          ./scripts/platform/verify-scheduling-demo.sh
         working-directory: ${{ github.workspace }}

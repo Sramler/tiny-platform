@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 243-numbering-regulatory-tamper-evident-audit-schema
+      author: codex
+      changes:
+        - addColumn:
+            tableName: numbering_regulatory_governance
+            columns:
+              - column: { name: decision_request_id, type: VARCHAR(128) }
+              - column: { name: decision_reason, type: VARCHAR(500) }
+        - addUniqueConstraint:
+            tableName: numbering_regulatory_governance
+            columnNames: tenant_id, decision_request_id
+            constraintName: uk_numbering_regulatory_decision_request
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              CREATE TABLE numbering_regulatory_audit_head (
+                tenant_id VARCHAR(64) NOT NULL, last_sequence BIGINT NOT NULL,
+                last_hash CHAR(64) NOT NULL, updated_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (tenant_id)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+              CREATE TABLE numbering_regulatory_audit (
+                tenant_id VARCHAR(64) NOT NULL, audit_sequence BIGINT NOT NULL,
+                event_type VARCHAR(64) NOT NULL, subject_type VARCHAR(32) NOT NULL,
+                subject_id VARCHAR(128) NOT NULL, request_id VARCHAR(128) NOT NULL,
+                actor_id VARCHAR(128) NOT NULL, occurred_at DATETIME(6) NOT NULL,
+                previous_hash CHAR(64) NOT NULL, record_hash CHAR(64) NOT NULL,
+                archive_status VARCHAR(16) NOT NULL, archive_batch_id VARCHAR(64) NULL,
+                archived_at DATETIME(6) NULL, PRIMARY KEY (tenant_id,audit_sequence),
+                UNIQUE KEY uk_numbering_regulatory_audit_hash (tenant_id,record_hash),
+                KEY idx_numbering_regulatory_audit_subject (tenant_id,subject_type,subject_id)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  - changeSet:
+      id: 243-numbering-regulatory-audit-deny-update
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_numbering_regulatory_audit_no_update
+              BEFORE UPDATE ON numbering_regulatory_audit FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='regulatory audit is immutable'
+  - changeSet:
+      id: 243-numbering-regulatory-audit-deny-delete
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER trg_numbering_regulatory_audit_no_delete
+              BEFORE DELETE ON numbering_regulatory_audit FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='regulatory audit is immutable'

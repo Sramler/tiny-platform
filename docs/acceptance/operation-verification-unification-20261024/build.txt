@@ -1,0 +1,265 @@
+npm warn Unknown user config "home". This will stop working in the next major version of npm.
+
+> @tiny-platform/platform-ui@0.0.0 build-only
+> vite build
+
+npm warn Unknown env config "home". This will stop working in the next major version of npm.
+npm warn Unknown user config "home". This will stop working in the next major version of npm.
+
+> @tiny-platform/numbering-ui@1.0.0 build
+> vite build && vue-tsc -p tsconfig.build.json && node verify-built-page.mjs
+
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 12 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/numbering-ui.css                      4.05 kB │ gzip:  1.15 kB
+dist/page.js                               0.08 kB │ gzip:  0.10 kB
+dist/module.js                             0.11 kB │ gzip:  0.11 kB
+dist/host.js                               0.23 kB │ gzip:  0.22 kB
+dist/module-DZ8e3XCF.js                    0.69 kB │ gzip:  0.42 kB
+dist/index.js                              1.71 kB │ gzip:  0.70 kB
+dist/NumberingRuleManagement-DmZUJrG4.js  60.77 kB │ gzip: 14.93 kB
+
+✓ built in 205ms
+Built numbering page: real AntD card/table rendered; closed editor stays hidden.
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 7336 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 3.44 kB │ gzip:   1.45 kB
+dist/assets/bpmn-DaJ2be00.woff2                                13.20 kB
+dist/assets/bpmn-DaGVGZ7K.woff                                 16.16 kB
+dist/assets/bpmn-CZlEAdL6.ttf                                  48.65 kB
+dist/assets/bpmn-Cyvp-fAH.eot                                  48.80 kB
+dist/assets/bpmn-0HrGCizt.svg                                 136.01 kB │ gzip:  25.97 kB
+dist/assets/Dashboard-x1XGuNl0.css                              0.00 kB │ gzip:   0.02 kB
+dist/assets/CronDesigner-DIa29fux.css                           0.04 kB │ gzip:   0.06 kB
+dist/assets/RoleTransfer-CF8tqQ21.css                           0.04 kB │ gzip:   0.06 kB
+dist/assets/UserTransfer-CVFtX2il.css                           0.04 kB │ gzip:   0.06 kB
+dist/assets/ApiDependencyEditor-Sn8A9mVI.css                    0.05 kB │ gzip:   0.07 kB
+dist/assets/ProcessDeployResultModal-BJWPq3Sc.css               0.05 kB │ gzip:   0.07 kB
+dist/assets/TenantMemberships-Bu-wGeyz.css                      0.05 kB │ gzip:   0.07 kB
+dist/assets/UserForm-Kr3e9Yc2.css                               0.07 kB │ gzip:   0.09 kB
+dist/assets/Icon-Do13kl3S.css                                   0.07 kB │ gzip:   0.09 kB
+dist/assets/AboutView-CXtZgaLf.css                              0.08 kB │ gzip:   0.10 kB
+dist/assets/CarrierRequirementsEditor-Bzo_0Gyw.css              0.13 kB │ gzip:   0.12 kB
+dist/assets/MenuRequirementsEditor-Bb8YS0cx.css                 0.13 kB │ gzip:   0.12 kB
+dist/assets/TemplateRoles-hQgs5y7O.css                          0.14 kB │ gzip:   0.12 kB
+dist/assets/HttpResourceAttributesPanel-CFGi-wOd.css            0.23 kB │ gzip:   0.18 kB
+dist/assets/ApiDependents-Bl0tpyoe.css                          0.26 kB │ gzip:   0.16 kB
+dist/assets/NavigationBusinessLinks-BQaoVLce.css                0.26 kB │ gzip:   0.17 kB
+dist/assets/JsonParameterEditor-DK4ukuTS.css                    0.28 kB │ gzip:   0.20 kB
+dist/assets/PlatformAudit-DZWWcWaE.css                          0.35 kB │ gzip:   0.21 kB
+dist/assets/CarrierManagement-DjSLidOs.css                      0.37 kB │ gzip:   0.22 kB
+dist/assets/dict-D6TVC4Q9.css                                   0.42 kB │ gzip:   0.18 kB
+dist/assets/OperationResourceAttributesPanel-DAjX08n4.css       0.46 kB │ gzip:   0.26 kB
+dist/assets/PermissionControl-Bdux7_jK.css                      0.46 kB │ gzip:   0.22 kB
+dist/assets/ResourceHierarchy-CtZw_EKs.css                      0.47 kB │ gzip:   0.25 kB
+dist/assets/TokenDebug-CVtAjfdg.css                             0.58 kB │ gzip:   0.28 kB
+dist/assets/ExecutionLog-DLdndpUP.css                           0.60 kB │ gzip:   0.30 kB
+dist/assets/PolicyProposals-D4mUekXf.css                        0.65 kB │ gzip:   0.31 kB
+dist/assets/TenantDetail-z93OO8aK.css                           0.66 kB │ gzip:   0.33 kB
+dist/assets/ResourceTransfer-Csl1F16H.css                       0.67 kB │ gzip:   0.25 kB
+dist/assets/Modeling-BB-N6tw_.css                               0.83 kB │ gzip:   0.29 kB
+dist/assets/NavigationGrantEditor-BXoQWRcp.css                  1.02 kB │ gzip:   0.46 kB
+dist/assets/ExportTaskExamples-RBaqd73n.css                     1.10 kB │ gzip:   0.44 kB
+dist/assets/PlatformRoleApprovals-CcBaxk3D.css                  1.23 kB │ gzip:   0.50 kB
+dist/assets/Setting-BBE2C0t3.css                                1.34 kB │ gzip:   0.48 kB
+dist/assets/Audit-BJwRU07s.css                                  1.36 kB │ gzip:   0.48 kB
+dist/assets/dicts-DGjClWdW.css                                  1.52 kB │ gzip:   0.43 kB
+dist/assets/resource-BUF8JwnH.css                               1.66 kB │ gzip:   0.41 kB
+dist/assets/TotpVerify-CbRVW-p-.css                             1.68 kB │ gzip:   0.61 kB
+dist/assets/403-hHAppHci.css                                    1.69 kB │ gzip:   0.64 kB
+dist/assets/404-7kb6XbxZ.css                                    1.76 kB │ gzip:   0.65 kB
+dist/assets/400-ZCvtNFjw.css                                    1.77 kB │ gzip:   0.66 kB
+dist/assets/500-DQ2-W9kL.css                                    1.81 kB │ gzip:   0.68 kB
+dist/assets/503-CYIxxmYc.css                                    1.81 kB │ gzip:   0.68 kB
+dist/assets/401-QrGgnKsq.css                                    1.83 kB │ gzip:   0.68 kB
+dist/assets/MenuForm-u-E6XnOL.css                               1.87 kB │ gzip:   0.58 kB
+dist/assets/PlatformUsers-DXfvrqi0.css                          1.91 kB │ gzip:   0.62 kB
+dist/assets/PlatformProcessModule-MWzOw2gn.css                  1.98 kB │ gzip:   0.59 kB
+dist/assets/Organization-xJqD9nFW.css                           1.98 kB │ gzip:   0.59 kB
+dist/assets/Login-BnAo-Xlq.css                                  2.01 kB │ gzip:   0.69 kB
+dist/assets/Profile-BzRQEdsy.css                                2.08 kB │ gzip:   0.68 kB
+dist/assets/Tenant-DqUqi7A2.css                                 2.08 kB │ gzip:   0.70 kB
+dist/assets/Chain-dXqSwFsX.css                                  2.14 kB │ gzip:   0.72 kB
+dist/assets/PlatformSchedulingModule-TrDXTEeZ.css               2.16 kB │ gzip:   0.65 kB
+dist/assets/index-BEGk18fR.css                                  2.18 kB │ gzip:   0.84 kB
+dist/assets/AuthenticationAudit-_Gn7DWdL.css                    2.40 kB │ gzip:   0.73 kB
+dist/assets/ChainHistory-B5h0RFz-.css                           2.44 kB │ gzip:   0.77 kB
+dist/assets/AuthorizationAudit-7xO1kS4D.css                     2.46 kB │ gzip:   0.77 kB
+dist/assets/ProcessDraftList-BTVPUZh2.css                       2.48 kB │ gzip:   0.76 kB
+dist/assets/ChainDetail-BVgaht9p.css                            2.49 kB │ gzip:   0.83 kB
+dist/assets/TotpBind-wCeAmDWg.css                               2.62 kB │ gzip:   0.88 kB
+dist/assets/HomeView-B-N_BoYD.css                               2.69 kB │ gzip:   0.92 kB
+dist/assets/Task-DgtjqjzD.css                                   2.71 kB │ gzip:   0.81 kB
+dist/assets/BootstrapView-eVd_nthH.css                          2.74 kB │ gzip:   1.00 kB
+dist/assets/Task-BIce8DNu.css                                   2.77 kB │ gzip:   0.79 kB
+dist/assets/vendor-antd-B6VCboLO.css                            3.10 kB │ gzip:   1.17 kB
+dist/assets/PlatformRoleConstraints-Lg4KsMWH.css                3.37 kB │ gzip:   0.92 kB
+dist/assets/RoleConstraint-BosSKg8N.css                         3.37 kB │ gzip:   0.92 kB
+dist/assets/Deployment-D_KO-Jqf.css                             3.83 kB │ gzip:   0.98 kB
+dist/assets/Overview-BWNmON8r.css                               3.89 kB │ gzip:   1.10 kB
+dist/assets/Instance-C7xATkRK.css                               4.00 kB │ gzip:   1.04 kB
+dist/assets/dictItem-D3aQ4BFM.css                               4.00 kB │ gzip:   0.96 kB
+dist/assets/dictType-C2wDjz4w.css                               4.19 kB │ gzip:   1.02 kB
+dist/assets/Menu-DA3pkuWY.css                                   4.19 kB │ gzip:   1.02 kB
+dist/assets/ChainDiagram-b_x6sAtr.css                           4.56 kB │ gzip:   1.18 kB
+dist/assets/Definition-CKqgFhgc.css                             4.62 kB │ gzip:   1.18 kB
+dist/assets/ExportTask-Cec6TJtT.css                             5.77 kB │ gzip:   1.29 kB
+dist/assets/ProcessDesigner-C1bhGAiZ.css                        6.01 kB │ gzip:   1.29 kB
+dist/assets/user-Ce6oQ8Eo.css                                   7.41 kB │ gzip:   1.62 kB
+dist/assets/role-Cjewjdz2.css                                   7.66 kB │ gzip:   1.45 kB
+dist/assets/PlatformTenantStewardshipTab-B7eGGLSJ.css           8.41 kB │ gzip:   1.90 kB
+dist/assets/testData-BhWjSLaB.css                               8.56 kB │ gzip:   1.75 kB
+dist/assets/PlatformUserGovernanceTab-CoFFOJ7A.css              8.89 kB │ gzip:   1.98 kB
+dist/assets/BasicLayout-zDRVfuzZ.css                           11.21 kB │ gzip:   2.33 kB
+dist/assets/vendor-bpmn-BNyzWjRV.css                          160.50 kB │ gzip:  56.23 kB
+dist/assets/utils-BlRQGHuV.js                                   0.12 kB │ gzip:   0.12 kB
+dist/assets/index_bak-BaUUmh9_.js                               0.19 kB │ gzip:   0.17 kB
+dist/assets/DictManagement-BnoDl4cn.js                          0.20 kB │ gzip:   0.17 kB
+dist/assets/LegacyTaskManagement-Cugvam0U.js                    0.21 kB │ gzip:   0.18 kB
+dist/assets/platform-role-Cvjt-VAu.js                           0.21 kB │ gzip:   0.17 kB
+dist/assets/usePlatformScope-CpcLf8d7.js                        0.22 kB │ gzip:   0.18 kB
+dist/assets/AboutView-Cpt7e1gs.js                               0.26 kB │ gzip:   0.24 kB
+dist/assets/Dashboard-gXbOWMnl.js                               0.26 kB │ gzip:   0.24 kB
+dist/assets/usePlatformUserPresentation-D4LxxpmL.js             0.37 kB │ gzip:   0.26 kB
+dist/assets/debounce-C-gftlC_.js                                0.38 kB │ gzip:   0.26 kB
+dist/assets/permission-HMkP62bW.js                              0.38 kB │ gzip:   0.21 kB
+dist/assets/scheduleConsent-ouAwnmjq.js                         0.43 kB │ gzip:   0.30 kB
+dist/assets/default-B17AL6Oy.js                                 0.46 kB │ gzip:   0.33 kB
+dist/assets/redirect-DxhAlw1H.js                                0.49 kB │ gzip:   0.31 kB
+dist/assets/permission-BpiiwJXV.js                              0.53 kB │ gzip:   0.26 kB
+dist/assets/debounce-DDkqjnfD.js                                0.55 kB │ gzip:   0.32 kB
+dist/assets/apiDependencies-xMYk6B5w.js                         0.70 kB │ gzip:   0.43 kB
+dist/assets/resourcePresentation-C-6RCUX_.js                    0.71 kB │ gzip:   0.30 kB
+dist/assets/tenant-DNZIkUvR.js                                  0.86 kB │ gzip:   0.32 kB
+dist/assets/rolldown-runtime-B0Z9INg1.js                        0.90 kB │ gzip:   0.51 kB
+dist/assets/org-DkH0DCOr.js                                     0.96 kB │ gzip:   0.41 kB
+dist/assets/useMenuAuthorization-DBwY2LTu.js                    1.11 kB │ gzip:   0.54 kB
+dist/assets/platform-role-approval-BtGHj-rB.js                  1.11 kB │ gzip:   0.45 kB
+dist/assets/useCarrierAuthorization-CGjZ9GaR.js                 1.16 kB │ gzip:   0.57 kB
+dist/assets/usePlatformDictionaryAuthorization-C-2AMyFj.js      1.17 kB │ gzip:   0.45 kB
+dist/assets/Icon-Ca2BJ0bU.js                                    1.36 kB │ gzip:   0.74 kB
+dist/assets/RoleTransfer-Btzbzf4E.js                            1.44 kB │ gzip:   0.90 kB
+dist/assets/idempotent-BCDO4l8B.js                              1.46 kB │ gzip:   0.50 kB
+dist/assets/audit-DQzrpjHx.js                                   1.48 kB │ gzip:   0.59 kB
+dist/assets/carrier-CfhMuosF.js                                 1.53 kB │ gzip:   0.71 kB
+dist/assets/platformRuntime-Cj3eDjmr.js                         1.59 kB │ gzip:   0.67 kB
+dist/assets/dict-CoJcpWn7.js                                    1.60 kB │ gzip:   0.84 kB
+dist/assets/PlatformAudit-BdGsSmv3.js                           1.65 kB │ gzip:   0.99 kB
+dist/assets/dict-JRvY4Sjr.js                                    1.72 kB │ gzip:   0.54 kB
+dist/assets/useUiActionProjection-DLN0E7CG.js                   1.74 kB │ gzip:   0.87 kB
+dist/assets/UserTransfer-DdojfgLX.js                            1.74 kB │ gzip:   1.03 kB
+dist/assets/role-DANGG8oq.js                                    1.89 kB │ gzip:   0.75 kB
+dist/assets/tenant-CuX8YUT5.js                                  2.03 kB │ gzip:   0.84 kB
+dist/assets/OperationResourceAttributesPanel-DQ-BwG8R.js        2.03 kB │ gzip:   1.22 kB
+dist/assets/antdIconLoaders-BfiIUHlW.js                         2.17 kB │ gzip:   0.54 kB
+dist/assets/TotpVerify-D2Non0cx.js                              2.36 kB │ gzip:   1.34 kB
+dist/assets/PlatformProcessModule-CgQMo1O5.js                   2.44 kB │ gzip:   1.29 kB
+dist/assets/resource-D_nTcYca.js                                2.51 kB │ gzip:   1.23 kB
+dist/assets/export-DpHiDWW5.js                                  2.52 kB │ gzip:   1.26 kB
+dist/assets/ProcessDeployResultModal-Bg2MsTZK.js                2.54 kB │ gzip:   1.25 kB
+dist/assets/DictTypeForm-CNOOM5Ae.js                            2.72 kB │ gzip:   1.24 kB
+dist/assets/403-CP6VVtpV.js                                     2.84 kB │ gzip:   1.39 kB
+dist/assets/400-D_D7W2ZY.js                                     2.84 kB │ gzip:   1.39 kB
+dist/assets/500-CCz7lYr8.js                                     2.88 kB │ gzip:   1.43 kB
+dist/assets/RoleForm-PH6pNW88.js                                2.88 kB │ gzip:   1.36 kB
+dist/assets/vendor-pinia-D4qlIDvP.js                            2.89 kB │ gzip:   1.40 kB
+dist/assets/BootstrapView-CSRzV1A6.js                           2.90 kB │ gzip:   1.55 kB
+dist/assets/503-efIXo_hm.js                                     2.93 kB │ gzip:   1.42 kB
+dist/assets/PlatformUsers-BVSRXi5J.js                           3.07 kB │ gzip:   1.56 kB
+dist/assets/DataScope-CRw00MFK.js                               3.10 kB │ gzip:   1.58 kB
+dist/assets/GlobalIdentityDelete-D05dednv.js                    3.12 kB │ gzip:   1.69 kB
+dist/assets/401-DI7JPsOy.js                                     3.15 kB │ gzip:   1.59 kB
+dist/assets/DictItemForm-oQkcTJri.js                            3.16 kB │ gzip:   1.41 kB
+dist/assets/process-BFxq3QSU.js                                 3.17 kB │ gzip:   1.17 kB
+dist/assets/404-CWjoVN1x.js                                     3.19 kB │ gzip:   1.53 kB
+dist/assets/ApiDependents-B3suckGs.js                           3.25 kB │ gzip:   1.81 kB
+dist/assets/Modeling-RXeCa3rd.js                                3.27 kB │ gzip:   1.60 kB
+dist/assets/HttpResourceAttributesPanel-DDfLRwp_.js             3.39 kB │ gzip:   1.47 kB
+dist/assets/platformRuntime-C5fY4N44.js                         3.55 kB │ gzip:   1.07 kB
+dist/assets/GlobalIdentityEditor-EMEmePXv.js                    3.82 kB │ gzip:   1.65 kB
+dist/assets/TokenDebug-KHgc5DUi.js                              4.00 kB │ gzip:   1.92 kB
+dist/assets/avatar-BKkaSBxq.js                                  4.34 kB │ gzip:   1.71 kB
+dist/assets/Login-NJWId15w.js                                   4.40 kB │ gzip:   2.04 kB
+dist/assets/TenantForm-DvRHKTLb.js                              4.45 kB │ gzip:   1.65 kB
+dist/assets/PlatformPasswordReset-DLm_3ogG.js                   4.60 kB │ gzip:   2.21 kB
+dist/assets/OrgForm-DPsMNNyd.js                                 4.65 kB │ gzip:   2.06 kB
+dist/assets/csrf-TJD8P2lU.js                                    4.71 kB │ gzip:   1.79 kB
+dist/assets/OperationVerificationEditor-CHNOYHO_.js             4.88 kB │ gzip:   2.43 kB
+dist/assets/JsonParameterEditor-CtKXLAxg.js                     5.01 kB │ gzip:   2.36 kB
+dist/assets/MenuRequirementsEditor-DKXbhd1q.js                  5.30 kB │ gzip:   2.33 kB
+dist/assets/modelerDefaults-BtwWwpEf.js                         5.59 kB │ gzip:   1.09 kB
+dist/assets/CarrierRequirementsEditor-B10gEnwR.js               5.60 kB │ gzip:   2.42 kB
+dist/assets/dicts-a6Ejd51p.js                                   6.07 kB │ gzip:   2.72 kB
+dist/assets/TemplateRoles-OadXjyS8.js                           6.17 kB │ gzip:   2.74 kB
+dist/assets/PermissionControl-DB2xweNT.js                       6.28 kB │ gzip:   2.76 kB
+dist/assets/PageRelations-BUyyYb03.js                           6.49 kB │ gzip:   2.75 kB
+dist/assets/NavigationBusinessLinks-D2fWQBZH.js                 6.57 kB │ gzip:   3.14 kB
+dist/assets/HomeView-CmwvzNUY.js                                6.76 kB │ gzip:   2.91 kB
+dist/assets/ApiDependencyEditor-S_IfK78Q.js                     6.86 kB │ gzip:   3.15 kB
+dist/assets/TenantMemberships-DP-QZalD.js                       6.88 kB │ gzip:   2.85 kB
+dist/assets/PolicyProposals-BnEpySuP.js                         6.92 kB │ gzip:   3.16 kB
+dist/assets/ResourceForm-kGMv3A0E.js                            7.17 kB │ gzip:   2.93 kB
+dist/assets/Audit-iHK-DZjI.js                                   7.22 kB │ gzip:   2.98 kB
+dist/assets/ExportTaskExamples-BRU2ICo5.js                      7.93 kB │ gzip:   3.31 kB
+dist/assets/UserForm-BuW9m9jA.js                                8.15 kB │ gzip:   3.12 kB
+dist/assets/TenantDetail-DjNc5z9-.js                            8.22 kB │ gzip:   2.97 kB
+dist/assets/ResourceTransfer-uYPSjIad.js                        8.54 kB │ gzip:   3.78 kB
+dist/assets/TotpBind-CPCH3x60.js                                9.22 kB │ gzip:   4.17 kB
+dist/assets/auth-BOuAtoIu.js                                   10.19 kB │ gzip:   4.08 kB
+dist/assets/ResourceHierarchy-CKouBEEz.js                      10.53 kB │ gzip:   4.03 kB
+dist/assets/AuthenticationAudit-DJdfvIpg.js                    10.60 kB │ gzip:   3.94 kB
+dist/assets/Organization-DtkhvHII.js                           10.77 kB │ gzip:   4.20 kB
+dist/assets/Profile-CVCgfrhc.js                                10.87 kB │ gzip:   3.91 kB
+dist/assets/PlatformSchedulingModule-BS-52Txt.js               10.88 kB │ gzip:   4.61 kB
+dist/assets/TenantCreateWizard-BvzsnzDA.js                     11.16 kB │ gzip:   3.85 kB
+dist/assets/CronDesigner-DgeziZiZ.js                           12.06 kB │ gzip:   3.41 kB
+dist/assets/CarrierManagement-w2V4QY02.js                      12.16 kB │ gzip:   4.72 kB
+dist/assets/Overview-DXyu84Xy.js                               12.44 kB │ gzip:   4.99 kB
+dist/assets/NavigationGrantEditor-BkGSs-nd.js                  12.64 kB │ gzip:   5.45 kB
+dist/assets/Deployment-CVyspPrZ.js                             12.82 kB │ gzip:   5.11 kB
+dist/assets/AuthorizationAudit-DwZ0CUTr.js                     13.01 kB │ gzip:   4.63 kB
+dist/assets/request-C0uBCNyw.js                                13.20 kB │ gzip:   4.79 kB
+dist/assets/MenuForm-BSO9IMcf.js                               13.86 kB │ gzip:   4.92 kB
+dist/assets/Task-DPZU-dli.js                                   14.24 kB │ gzip:   5.24 kB
+dist/assets/ExecutionLog-DMFxZf-Q.js                           14.76 kB │ gzip:   5.71 kB
+dist/assets/scheduling-3Dy0Htnf.js                             14.93 kB │ gzip:   4.60 kB
+dist/assets/PlatformRoleApprovals--gWVCnFb.js                  15.13 kB │ gzip:   5.73 kB
+dist/assets/ExportTask-Dqp7KRas.js                             15.65 kB │ gzip:   5.89 kB
+dist/assets/Setting-DjVNuTQa.js                                15.78 kB │ gzip:   5.63 kB
+dist/assets/dictType-CKnP1i8q.js                               16.69 kB │ gzip:   5.67 kB
+dist/assets/role-DSXKIxop.js                                   17.54 kB │ gzip:   6.36 kB
+dist/assets/BasicLayout-C9A-eQ5B.js                            17.79 kB │ gzip:   6.90 kB
+dist/assets/Chain-U3CGMeMm.js                                  18.87 kB │ gzip:   6.66 kB
+dist/assets/dictItem-Bx-KuBUr.js                               19.14 kB │ gzip:   6.33 kB
+dist/assets/Tenant-By8bOVXs.js                                 19.22 kB │ gzip:   6.28 kB
+dist/assets/Menu-CzZlI00t.js                                   20.21 kB │ gzip:   7.06 kB
+dist/assets/Instance-3xpRspGP.js                               22.14 kB │ gzip:   7.55 kB
+dist/assets/PlatformTenantStewardshipTab-CO1dfkZy.js           22.62 kB │ gzip:   8.23 kB
+dist/assets/user-BUU8dweA.js                                   22.65 kB │ gzip:   8.55 kB
+dist/assets/vendor-vue-router-8l4R3fLL.js                      23.18 kB │ gzip:   9.20 kB
+dist/assets/ChainDiagram-Ce4RIBcU.js                           25.60 kB │ gzip:   9.38 kB
+dist/assets/Task-DnWKPXFV.js                                   27.36 kB │ gzip:   9.52 kB
+dist/assets/ChainDetail-6yE5HX8L.js                            28.04 kB │ gzip:   9.69 kB
+dist/assets/RoleConstraint-_zdPnouU.js                         28.06 kB │ gzip:   6.81 kB
+dist/assets/ProcessDraftList-DUytROC6.js                       28.74 kB │ gzip:   9.10 kB
+dist/assets/ChainHistory-q6zBmI8X.js                           28.90 kB │ gzip:   8.95 kB
+dist/assets/PlatformRoleConstraints-fdp6e60i.js                30.82 kB │ gzip:   7.65 kB
+dist/assets/Definition-C8Ueaw2C.js                             32.06 kB │ gzip:  11.29 kB
+dist/assets/PlatformUserGovernanceTab-DYZSftJO.js              35.53 kB │ gzip:  11.83 kB
+dist/assets/vendor-axios-B0fvnqBc.js                           49.95 kB │ gzip:  18.75 kB
+dist/assets/testData-BaMyY_Ik.js                               50.36 kB │ gzip:  14.83 kB
+dist/assets/ProcessDesigner-DVBWWyaP.js                        51.77 kB │ gzip:  16.42 kB
+dist/assets/vendor-antd-icons-BNSa7WBL.js                      55.54 kB │ gzip:  11.93 kB
+dist/assets/index-CSp7cZQU.js                                  79.87 kB │ gzip:  23.91 kB
+dist/assets/vendor-other-BahU1V7f.js                          295.51 kB │ gzip:  96.08 kB
+dist/assets/page-Dw_rlKJl.js                                  885.16 kB │ gzip: 269.61 kB
+dist/assets/vendor-antd-D87m9gfu.js                         1,329.67 kB │ gzip: 415.38 kB
+dist/assets/vendor-bpmn-CtmFeF0G.js                         1,639.30 kB │ gzip: 447.21 kB
+
+✓ built in 6.09s

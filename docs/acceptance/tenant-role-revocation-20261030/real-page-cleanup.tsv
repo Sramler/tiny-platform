@@ -1,0 +1,16 @@
+database_name	port	server_uuid
+tiny_web	3306	dc67ad14-9914-11f0-8286-9863279b9310
+epoch
+14
+id	code	max_users	active_members
+1	default	NULL	4
+remaining_roles
+0
+remaining_assignments
+0
+remaining_permissions
+0
+created_fixture_users
+0
+
+

@@ -1,0 +1,21 @@
+$kind: http-request
+id: c2608ed7-a16c-5337-8530-a0a899058bee
+name: GET /.well-known/oauth-authorization-server
+description: |-
+  公开发现请求，无查询参数及请求体。无需填写路径参数。
+
+  成功返回 200 和 JSON。issuer 标识发行者。authorization_endpoint、token_endpoint 和 jwks_uri 指向当前环境的协议端点。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/.well-known/oauth-authorization-server"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().issuer).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -.well-known-oauth-authorization-server.resources/examples
+order: 1000

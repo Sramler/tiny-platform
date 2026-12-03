@@ -1,0 +1,41 @@
+$kind: http-example
+id: 559cffa3-96c1-5587-bcd6-5b16f9cd3c9d
+request:
+  url: "{{baseUrl}}/sys/menus"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "definition": {
+          "name": "example_menu",
+          "title": "演示菜单",
+          "url": "/example-menu",
+          "icon": "",
+          "showIcon": false,
+          "sort": 10,
+          "component": "",
+          "redirect": "",
+          "hidden": false,
+          "keepAlive": false,
+          "type": 0,
+          "parentId": null,
+          "enabled": true,
+          "presentation": "PAGE"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "31"
+      }
+order: 1000

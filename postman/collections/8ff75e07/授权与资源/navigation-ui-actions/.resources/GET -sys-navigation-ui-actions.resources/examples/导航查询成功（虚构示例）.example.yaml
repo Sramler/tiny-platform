@@ -1,0 +1,26 @@
+$kind: http-example
+id: f83ada8f-af47-5757-864a-7c60ac06a9af
+request:
+  url: "{{baseUrl}}/sys/navigation/ui-actions?pagePath=/system/user"
+  method: GET
+  queryParams:
+    - key: pagePath
+      value: /system/user
+      description: String · 必填
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "actorId": "42",
+        "tenantId": "3",
+        "policyEpoch": "7",
+        "validUntil": "2026-12-02T13:00:00Z",
+        "items": []
+      }
+order: 1000

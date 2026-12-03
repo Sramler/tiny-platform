@@ -1,0 +1,30 @@
+$kind: http-request
+id: f6a43ac2-1b4b-504a-8bc2-18092708eda7
+name: POST /logout
+description: |-
+  先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。
+
+  无查询参数。用同一 Cookie jar 先打开 GET /logout，再以 URL 编码表单提交 _csrf。退出当前会话。临时启用 allowWrites 后发送。成功返回 302，Location 指向 /login?logout。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/config/SecurityConfig.java:1`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/logout"
+method: POST
+body:
+  type: urlencoded
+  content:
+    _csrf: "{{tinyWebCsrf}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('独立应用返回会话跳转', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.match(/\/login\?logout$/); });
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/POST -logout.resources/examples
+order: 2000

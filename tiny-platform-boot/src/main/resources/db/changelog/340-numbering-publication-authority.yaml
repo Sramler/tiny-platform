@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 340-numbering-publication-authority
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: numbering_rule_publication_schedule
+            columns:
+              - column: {name: requested_by_user_id, type: BIGINT}
+              - column: {name: lease_token, type: CHAR(32)}
+      # Historical requester names are not guessed. Unresolved schedules cannot publish under PBAC.
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching authorized snapshot and PBAC artifact'

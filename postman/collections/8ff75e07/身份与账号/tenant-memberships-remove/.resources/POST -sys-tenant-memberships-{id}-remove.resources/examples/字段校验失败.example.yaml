@@ -1,0 +1,27 @@
+$kind: http-example
+id: 65ede78d-e8f2-5c51-8fab-5ce6d765e389
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/:id/remove"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_membership_revision"
+      }
+order: 2000

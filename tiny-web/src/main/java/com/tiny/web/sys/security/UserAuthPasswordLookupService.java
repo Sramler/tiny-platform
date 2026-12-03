@@ -1,8 +1,8 @@
 package com.tiny.web.sys.security;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import java.util.Map;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -54,7 +54,7 @@ public class UserAuthPasswordLookupService {
                     objectMapper.readValue(json, new TypeReference<Map<String, Object>>() {}));
         } catch (EmptyResultDataAccessException e) {
             return Optional.empty();
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.error("Failed to parse authentication_configuration JSON for userId={}", userId, e);
             return Optional.empty();
         }

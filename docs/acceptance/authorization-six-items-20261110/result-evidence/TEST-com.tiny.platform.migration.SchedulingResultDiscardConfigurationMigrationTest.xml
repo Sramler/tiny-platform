@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest" time="1.88" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="physicalCommandAndConditionChangesCannotBeReinterpretedAsAdministrativeAuthority" classname="com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest" time="0.118" />
+  <testcase name="allPreconditionsIncludingLastScopeAndParentDriftRejectBeforeAnyMutation" classname="com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest" time="1.227" />
+  <testcase name="lateFailureCannotPublishACompletionReceiptOrCommitTheOwningTransaction" classname="com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest" time="0.396" />
+  <testcase name="newAdministrativeBranchPreservesAllOriginalMappingsAndAddsNoAuthority" classname="com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigrationTest" time="0.137" />
+</testsuite>

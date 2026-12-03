@@ -1,0 +1,37 @@
+$kind: http-request
+id: 6bc02f49-44da-519d-ada7-9f4c8b1a7f3f
+name: GET /sys/menus/check-name
+description: |-
+  GET /sys/menus/check-name
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `name`（String · 必填）。
+
+  查询参数 `excludeId`（Long · 可选）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query name 必填。编辑时可用 excludeId 排除当前菜单。响应 exists 表示名称是否已被占用。
+
+  使用当前同源会话，示例标识为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:58`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/check-name?name=exampleUsers"
+method: GET
+queryParams:
+  - key: name
+    value: exampleUsers
+    description: String · 必填
+  - key: excludeId
+    value: "{{excludeId}}"
+    disabled: true
+    description: Long · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("导航响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().exists).to.be.a("boolean"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus-check-name.resources/examples
+order: 1000

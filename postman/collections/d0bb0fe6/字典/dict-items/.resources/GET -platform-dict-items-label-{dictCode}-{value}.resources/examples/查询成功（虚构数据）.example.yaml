@@ -1,0 +1,23 @@
+$kind: http-example
+id: 9c07553a-1d58-5b81-ab1f-6f95295d5cd1
+request:
+  url: "{{baseUrl}}/platform/dict/items/label/:dictCode/:value"
+  method: GET
+  headers:
+    Accept: text/plain
+  pathVariables:
+    - key: dictCode
+      value: DEMO_STATUS
+      description: 必填 · Java 类型 String
+    - key: value
+      value: "1"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: 启用
+order: 1000

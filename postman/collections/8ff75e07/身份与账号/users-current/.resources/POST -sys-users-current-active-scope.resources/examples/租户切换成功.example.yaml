@@ -1,0 +1,34 @@
+$kind: http-example
+id: b97d8758-8cee-57d9-a338-573c538ffef6
+request:
+  url: "{{baseUrl}}/sys/users/current/active-scope"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "scopeType": "TENANT",
+        "scopeId": "3"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "activeScopeType": "TENANT",
+        "newActiveScopeType": "TENANT",
+        "activeScopeId": "3",
+        "newActiveScopeId": "3",
+        "activeTenantId": "3",
+        "bearerAuthorizationRequired": false
+      }
+order: 1000

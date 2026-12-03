@@ -1,0 +1,17 @@
+{
+  "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/GrantConditionContainment.java": "3eb6b3929120f378f1e4267f5d52f5ee55b1215b6496f45c2535ea810885ae22",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeAvatarAuthority.java": "ac480dba49c3bfb8e28c64d0fc6bec3ab853dc7dd8fab04ed126668f3c9994de",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/JdbcNativeAvatarCommands.java": "6c184c13aae0301e50fd6bb0e51bcc1cb8ed4e760ff63d983cfc931ae4585411",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/user/pbac/NativeAvatarPbacConfiguration.java": "129cd50f080f065c64a62cc0673dbd6e6fda74074ad63913de8e248495bb0d49",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoGenerationWorker.java": "741cf1e6eccbd2562a34a8d4bd3f6848871b86efca94773349d2b992401c83af",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageAuthority.java": "3a3086bcc731154ed9ac07ebea542d2aa1165a02c268f5d58296b1f6d123f801",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageConfiguration.java": "2e4d3847673b8784b6b58ce1072eb254019a51fd2a43dbaa60bd143fb1bf9db0",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoGenerationSubmission.java": "7cccc00e8d04250dc91a1a1ea45115acbca17bf0b54aeb69d91e02e42eca738b",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoPreparedCommands.java": "9fddaee18dc1783a9a0b20d6ed054283c6f724efee5687db1e30e83d12cad9fd",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoGenerationPublication.java": "d7e5654f65c9ab5d8376215f9a062df9260945bec7e83367f6e0ba2de65b5c5c",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoUsageRows.java": "0fe8526069c8b87a2c6f0129daabe8c1ff25fb2b83ef3ae194ef6ee0642121a8",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoConfirmation.java": "36e73102ade16395eb535f80d2ca8321529f73939a991e34f7104dcffa61330e",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcGrantConditionCommands.java": "752bbe6356178ba5974fbf05da68472d7b4bb40a2b51614467e0f70c987b0e66",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcWorkflowAccessSnapshots.java": "1c0b1ccaa803eaa00fcc40f886f4188550ea7d00725e6a07ff51498ed93b80bd",
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/DelegatedWorkflowAccessAdapter.java": "328050a4b9cda652c52cde49e1c82e755c6970c6d60bed8b127c68ce78ca79a3"
+}

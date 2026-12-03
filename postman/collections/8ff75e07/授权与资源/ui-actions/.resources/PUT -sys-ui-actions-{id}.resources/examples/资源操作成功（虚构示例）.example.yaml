@@ -1,0 +1,34 @@
+$kind: http-example
+id: 4d70f731-dedf-5882-9d2a-099dfc1a2e33
+request:
+  url: "{{baseUrl}}/sys/ui-actions/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "name": "example_button",
+        "title": "演示按钮",
+        "actionKey": "example_read",
+        "pagePath": "/system/user",
+        "presentationKind": "UI_ACTION",
+        "parentMenuId": 30,
+        "parentUiActionId": null,
+        "sort": 10,
+        "enabled": true
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

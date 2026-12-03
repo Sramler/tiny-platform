@@ -234,7 +234,7 @@
    - 输出 effective repositories / mirrors
    - 对凭证字段做脱敏
    - 当前已落地首版：
-     `bash tiny-oauth-server/scripts/diagnose-sb4-maven-repository-chain.sh`
+     `bash scripts/platform/diagnose-sb4-maven-repository-chain.sh`
 
 ### 6.7 完成定义
 

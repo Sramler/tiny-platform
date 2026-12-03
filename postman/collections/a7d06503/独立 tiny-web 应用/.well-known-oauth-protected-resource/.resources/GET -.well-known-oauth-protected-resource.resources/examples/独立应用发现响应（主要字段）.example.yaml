@@ -1,0 +1,24 @@
+$kind: http-example
+id: 1fc21be3-e3d8-5c22-a227-495dbcddf66c
+request:
+  url: "{{tinyWebBaseUrl}}/.well-known/oauth-protected-resource"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "resource": "http://localhost:8080",
+        "bearer_methods_supported": [
+          "header"
+        ],
+        "tls_client_certificate_bound_access_tokens": true
+      }
+order: 1000

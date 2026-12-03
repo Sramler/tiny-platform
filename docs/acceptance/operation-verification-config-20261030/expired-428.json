@@ -1,0 +1,5 @@
+{
+  "status": 428,
+  "code": "OPERATION_VERIFICATION_REQUIRED",
+  "action": "access:api-endpoint:requirements:change"
+}

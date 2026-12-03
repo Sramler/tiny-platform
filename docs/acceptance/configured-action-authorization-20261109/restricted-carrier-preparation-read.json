@@ -1,0 +1,306 @@
+{
+  "readOnly": true,
+  "catalogRevision": "fa92ca4cc9a1097cfd0acb5a1dc4eadf6839119b155cc3f44431364e5678803f",
+  "nodes": [
+    {
+      "key": "MENU:312",
+      "title": "系统管理",
+      "kind": "DIRECTORY",
+      "path": "/system",
+      "actionKey": "",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "191",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "",
+      "ownPermissionIds": [
+        "191"
+      ],
+      "independentPermissionIds": []
+    },
+    {
+      "key": "MENU:318",
+      "parentKey": "MENU:312",
+      "title": "资源管理",
+      "kind": "MENU",
+      "path": "/system/resource",
+      "actionKey": "",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "20673",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "20715",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ownPermissionIds": [
+        "20673",
+        "20715"
+      ],
+      "independentPermissionIds": []
+    },
+    {
+      "key": "MENU:9422",
+      "parentKey": "MENU:318",
+      "title": "后端 API 接口",
+      "kind": "MENU",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "20715",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "97f5748dfd8f3136ebd224760213dcdad761d9caad86c01f8358127c489a1016",
+      "ownPermissionIds": [
+        "20715"
+      ],
+      "independentPermissionIds": []
+    },
+    {
+      "key": "UI_ACTION:9659",
+      "parentKey": "MENU:9422",
+      "title": "编辑后端接口",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-edit",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "20733",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false,
+      "businessIssue": "",
+      "dependencyRevision": "b19fddbf92d7b04d1809abfcd81483d609f6d9775a71bbb86f37e12063788d8a",
+      "ownPermissionIds": [
+        "20733"
+      ],
+      "independentPermissionIds": []
+    }
+  ],
+  "permissionQueries": [
+    {
+      "status": 200,
+      "data": [
+        {
+          "id": "20727",
+          "permissionCode": "access:api-endpoint:create",
+          "permissionName": "access:api-endpoint:create"
+        },
+        {
+          "id": "20739",
+          "permissionCode": "access:api-endpoint:delete",
+          "permissionName": "access:api-endpoint:delete"
+        },
+        {
+          "id": "20733",
+          "permissionCode": "access:api-endpoint:edit",
+          "permissionName": "access:api-endpoint:edit"
+        },
+        {
+          "id": "20715",
+          "permissionCode": "access:api-endpoint:list",
+          "permissionName": "access:api-endpoint:list"
+        },
+        {
+          "id": "20751",
+          "permissionCode": "access:api-endpoint:requirements:change",
+          "permissionName": "access:api-endpoint:requirements:change"
+        },
+        {
+          "id": "20745",
+          "permissionCode": "access:api-endpoint:requirements:view",
+          "permissionName": "access:api-endpoint:requirements:view"
+        },
+        {
+          "id": "20721",
+          "permissionCode": "access:api-endpoint:view",
+          "permissionName": "access:api-endpoint:view"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "data": [
+        {
+          "id": "20673",
+          "permissionCode": "access:ui-action:list",
+          "permissionName": "access:ui-action:list"
+        }
+      ]
+    }
+  ],
+  "uiActionAlternative": {
+    "nodes": [
+      {
+        "key": "MENU:312",
+        "title": "系统管理",
+        "kind": "DIRECTORY",
+        "path": "/system",
+        "actionKey": "",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "191",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "",
+        "ownPermissionIds": [
+          "191"
+        ],
+        "independentPermissionIds": []
+      },
+      {
+        "key": "MENU:318",
+        "parentKey": "MENU:312",
+        "title": "资源管理",
+        "kind": "MENU",
+        "path": "/system/resource",
+        "actionKey": "",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "20673",
+            "negated": false
+          },
+          {
+            "group": 0,
+            "permissionId": "20715",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ownPermissionIds": [
+          "20673",
+          "20715"
+        ],
+        "independentPermissionIds": []
+      },
+      {
+        "key": "MENU:9421",
+        "parentKey": "MENU:318",
+        "title": "页签与按钮",
+        "kind": "MENU",
+        "path": "/system/resource/ui-actions",
+        "actionKey": "",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "20673",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "4749f71059ce4d405ef68f5c265481ce556e76cbac6933d1f6b992705b5f6fc3",
+        "ownPermissionIds": [
+          "20673"
+        ],
+        "independentPermissionIds": []
+      },
+      {
+        "key": "UI_ACTION:9654",
+        "parentKey": "MENU:9421",
+        "title": "编辑页签或按钮",
+        "kind": "UI_ACTION",
+        "path": "/system/resource/ui-actions",
+        "actionKey": "ui-action-edit",
+        "enabled": true,
+        "requirements": [
+          {
+            "group": 0,
+            "permissionId": "20638",
+            "negated": false
+          },
+          {
+            "group": 0,
+            "permissionId": "20673",
+            "negated": false
+          },
+          {
+            "group": 0,
+            "permissionId": "20691",
+            "negated": false
+          }
+        ],
+        "accountBaseline": false,
+        "businessIssue": "",
+        "dependencyRevision": "4ef4f5f12cc0917d8ca4fbb292136fd286d7b0efb737ef9be0615f231148192e",
+        "ownPermissionIds": [
+          "20691"
+        ],
+        "independentPermissionIds": [
+          "20638",
+          "20673"
+        ]
+      }
+    ],
+    "permissions": [
+      {
+        "id": "20685",
+        "permissionCode": "access:ui-action:create",
+        "permissionName": "access:ui-action:create"
+      },
+      {
+        "id": "20697",
+        "permissionCode": "access:ui-action:delete",
+        "permissionName": "access:ui-action:delete"
+      },
+      {
+        "id": "20691",
+        "permissionCode": "access:ui-action:edit",
+        "permissionName": "access:ui-action:edit"
+      },
+      {
+        "id": "20673",
+        "permissionCode": "access:ui-action:list",
+        "permissionName": "access:ui-action:list"
+      },
+      {
+        "id": "20709",
+        "permissionCode": "access:ui-action:requirements:change",
+        "permissionName": "access:ui-action:requirements:change"
+      },
+      {
+        "id": "20703",
+        "permissionCode": "access:ui-action:requirements:view",
+        "permissionName": "access:ui-action:requirements:view"
+      },
+      {
+        "id": "20679",
+        "permissionCode": "access:ui-action:view",
+        "permissionName": "access:ui-action:view"
+      }
+    ]
+  }
+}

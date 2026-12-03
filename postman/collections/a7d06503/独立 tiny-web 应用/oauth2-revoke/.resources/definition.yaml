@@ -1,0 +1,4 @@
+$kind: collection
+id: 9d9c9682-bb59-5e08-b62b-6e77d530c21f
+name: oauth2/revoke
+order: 10000

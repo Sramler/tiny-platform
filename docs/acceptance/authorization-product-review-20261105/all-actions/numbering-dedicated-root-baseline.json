@@ -1,0 +1,5 @@
+{
+  "query": "SELECT COUNT(*) FROM document_number_rule WHERE rule_code LIKE 'RV20261105%'",
+  "count": 0,
+  "note": "No root created during current acceptance. Prefix alone never authorizes reuse; journal required."
+}

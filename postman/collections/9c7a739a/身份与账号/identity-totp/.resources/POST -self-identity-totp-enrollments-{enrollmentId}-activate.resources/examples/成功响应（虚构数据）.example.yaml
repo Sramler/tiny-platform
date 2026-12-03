@@ -1,0 +1,38 @@
+$kind: http-example
+id: 518de7a5-243a-5ecf-afcd-94c7b7ab0795
+request:
+  url: "{{baseUrl}}/self/identity/totp/enrollments/:enrollmentId/activate"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enrollmentId
+      value: 00000000-0000-4000-8000-000000000043
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000042",
+        "expectedEnrollmentRevision": "1",
+        "expectedCredentialGeneration": "0",
+        "totpCode": "{{totpCode}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "requiresRelogin": true
+      }
+order: 1000

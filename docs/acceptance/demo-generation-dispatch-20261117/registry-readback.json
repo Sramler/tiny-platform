@@ -1,0 +1,50 @@
+{
+  "changes": [
+    [
+      "524-demo-generation-dispatch-diagnostics",
+      "EXECUTED"
+    ],
+    [
+      "525-native-demo-retry-receipt",
+      "EXECUTED"
+    ],
+    [
+      "525-native-demo-retry-configuration",
+      "EXECUTED"
+    ]
+  ],
+  "bindings": [
+    [
+      "demo.generation.retry.platform",
+      "platform:demo:generation:retry",
+      "10"
+    ],
+    [
+      "demo.generation.retry.tenant",
+      "demo:generation:retry",
+      "10"
+    ]
+  ],
+  "definitions": [
+    [
+      "demo:generation:retry",
+      "native-demo-generation-control",
+      "10",
+      "[{\"name\": \"recentTotp\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedAuthenticationState\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedCredentialRealm\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedOriginalVerificationEpochSecond\", \"type\": \"INTEGER\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedTotpRecency\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"dispatchRevision\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"id\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"inputHash\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"productCode\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"revision\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"selectedCount\", \"type\": \"INTEGER\", \"namespace\": \"RESOURCE\"}, {\"name\": \"status\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"tenantId\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"id\", \"type\": \"TEXT\", \"namespace\": \"SUBJECT\"}]"
+    ],
+    [
+      "platform:demo:generation:retry",
+      "native-demo-generation-control",
+      "10",
+      "[{\"name\": \"recentTotp\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedAuthenticationState\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedCredentialRealm\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedOriginalVerificationEpochSecond\", \"type\": \"INTEGER\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"trustedTotpRecency\", \"type\": \"TEXT\", \"namespace\": \"ENVIRONMENT\"}, {\"name\": \"dispatchRevision\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"id\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"inputHash\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"productCode\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"revision\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"selectedCount\", \"type\": \"INTEGER\", \"namespace\": \"RESOURCE\"}, {\"name\": \"status\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"tenantId\", \"type\": \"TEXT\", \"namespace\": \"RESOURCE\"}, {\"name\": \"id\", \"type\": \"TEXT\", \"namespace\": \"SUBJECT\"}]"
+    ]
+  ],
+  "http": [
+    [
+      "/demo/export-usage/generate/{jobId}/retry",
+      "demo.generation.retry.tenant",
+      "demo.generation.retry.platform",
+      "PLATFORM_OR_TENANT"
+    ]
+  ]
+}

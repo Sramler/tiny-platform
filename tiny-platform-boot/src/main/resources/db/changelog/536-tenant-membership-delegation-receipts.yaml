@@ -1,0 +1,58 @@
+databaseChangeLog:
+  - changeSet:
+      id: 536-tenant-membership-delegation-receipts
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE tenant_membership_delegation_receipt (
+                receipt_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                tenant_id BIGINT NOT NULL,
+                operator_id BIGINT NOT NULL,
+                target_user_id BIGINT NOT NULL,
+                proposer_id BIGINT NOT NULL,
+                approver_id BIGINT NOT NULL,
+                operator_membership_id BIGINT NOT NULL,
+                assignment_id BIGINT NOT NULL,
+                assignment_generation BIGINT NOT NULL,
+                approved_at DATETIME(6) NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                UNIQUE KEY uk_tenant_delegation_operator (operator_id),
+                UNIQUE KEY uk_tenant_delegation_assignment (assignment_id),
+                CHECK (assignment_generation > 0 AND approved_at < expires_at),
+                CHECK (proposer_id <> approver_id AND operator_id <> target_user_id
+                     AND proposer_id NOT IN (operator_id,target_user_id)
+                     AND approver_id NOT IN (operator_id,target_user_id))
+              );
+              CREATE TABLE tenant_membership_delegation_revocation (
+                receipt_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                revoked_at DATETIME(6) NOT NULL,
+                revoked_by BIGINT NOT NULL,
+                CONSTRAINT fk_tenant_delegation_revocation_receipt
+                  FOREIGN KEY (receipt_id) REFERENCES tenant_membership_delegation_receipt(receipt_id)
+              );
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tenant_membership_delegation_receipt_no_update
+              BEFORE UPDATE ON tenant_membership_delegation_receipt FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Tenant membership delegation receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tenant_membership_delegation_receipt_no_delete
+              BEFORE DELETE ON tenant_membership_delegation_receipt FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Tenant membership delegation receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tenant_membership_delegation_revocation_no_update
+              BEFORE UPDATE ON tenant_membership_delegation_revocation FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Tenant membership delegation revocation is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tenant_membership_delegation_revocation_no_delete
+              BEFORE DELETE ON tenant_membership_delegation_revocation FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Tenant membership delegation revocation is immutable'

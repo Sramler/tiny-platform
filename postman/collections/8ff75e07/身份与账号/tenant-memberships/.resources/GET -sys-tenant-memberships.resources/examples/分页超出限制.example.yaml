@@ -1,0 +1,25 @@
+$kind: http-example
+id: 02191ba9-1b36-596c-a6bf-7f21c7047afa
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships?page=0&size=101"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "101"
+      description: int · 可选，默认 20
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "invalid_membership_page"
+      }
+order: 2000

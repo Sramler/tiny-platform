@@ -1,0 +1,22 @@
+{
+  "pid": 97103,
+  "profile": "dev",
+  "port": 9000,
+  "startedAt": "2026-11-17T01:12:21+08:00",
+  "results": [
+    {
+      "actor": "1481",
+      "path": "/platform/workload-sources",
+      "status": 403,
+      "traceId": "763be8e1ba0a6612b10e442fc3380a2d"
+    },
+    {
+      "actor": "3289",
+      "path": "/platform/workload-sources",
+      "status": 403,
+      "traceId": "e256be0ce859c5b7109e09e0f267b9e2"
+    }
+  ],
+  "authenticatedBy": "normal password Session; actor and PLATFORM verified",
+  "positiveGenerationVerified": false
+}

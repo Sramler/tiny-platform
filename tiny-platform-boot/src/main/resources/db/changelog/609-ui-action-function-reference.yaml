@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 609-ui-action-function-reference-owner
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE ui_action
+                ADD COLUMN function_reference_scope_id BIGINT GENERATED ALWAYS AS (
+                  CASE WHEN resource_level='PLATFORM' AND tenant_id IS NULL THEN 0
+                       WHEN resource_level='TENANT' AND tenant_id>0 THEN tenant_id END
+                ) STORED,
+                ADD UNIQUE KEY uk_ui_action_function_owner (id,function_reference_scope_id);
+  - changeSet:
+      id: 609-ui-action-function-reference
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE ui_action_function_reference (
+                source_ui_action_id BIGINT NOT NULL,
+                target_ui_action_id BIGINT NOT NULL,
+                owner_scope_id BIGINT NOT NULL,
+                PRIMARY KEY (source_ui_action_id),
+                KEY ix_ui_function_reference_source (source_ui_action_id,owner_scope_id),
+                KEY ix_ui_function_reference_target (target_ui_action_id,owner_scope_id),
+                CONSTRAINT ck_ui_function_reference_distinct CHECK (source_ui_action_id<>target_ui_action_id),
+                CONSTRAINT fk_ui_function_reference_source FOREIGN KEY (source_ui_action_id,owner_scope_id)
+                  REFERENCES ui_action (id,function_reference_scope_id),
+                CONSTRAINT fk_ui_function_reference_target FOREIGN KEY (target_ui_action_id,owner_scope_id)
+                  REFERENCES ui_action (id,function_reference_scope_id)
+              ) ENGINE=InnoDB COMMENT='按钮复用的功能入口';
+  - changeSet:
+      id: 609-platform-user-role-application-reference
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sqlFile:
+            path: sql/609-platform-user-role-application-reference.sql
+            relativeToChangelogFile: true

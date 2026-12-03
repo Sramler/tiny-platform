@@ -1,0 +1,29 @@
+$kind: http-example
+id: 6225ae48-c762-5128-a4ea-e73c7031757b
+request:
+  url: "{{baseUrl}}/self/security/operation-verification"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "nonce": "00000000-0000-4000-8000-000000000091",
+        "method": "TOTP",
+        "secret": "{{operationVerificationSecret}}"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "OPERATION_VERIFICATION_FAILED",
+        "message": "验证失败或当前验证请求已失效，请重新发起验证"
+      }
+order: 2000

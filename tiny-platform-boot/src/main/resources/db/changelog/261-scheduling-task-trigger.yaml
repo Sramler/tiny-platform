@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 261-scheduling-task-trigger
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE `scheduling_task`
+                ADD COLUMN `schedule_type` VARCHAR(32) NOT NULL DEFAULT 'NONE' COMMENT '任务调度类型',
+                ADD COLUMN `schedule_config` VARCHAR(128) NOT NULL DEFAULT '' COMMENT 'Cron或固定间隔秒',
+                ADD COLUMN `schedule_timezone` VARCHAR(64) NOT NULL DEFAULT 'Asia/Shanghai' COMMENT 'Cron时区',
+                ADD COLUMN `misfire_strategy` VARCHAR(32) NOT NULL DEFAULT 'DO_NOTHING' COMMENT '过期策略',
+                ADD COLUMN `next_trigger_at` DATETIME NULL COMMENT '下次计划派发时间',
+                ADD INDEX `idx_task_schedule_due` (`enabled`, `next_trigger_at`, `tenant_id`);
+              ALTER TABLE `scheduling_task_instance`
+                ADD COLUMN `execution_active` BOOLEAN NOT NULL DEFAULT FALSE COMMENT '执行线程尚未确认退出',
+                ADD COLUMN `cover_requested` BOOLEAN NOT NULL DEFAULT FALSE COMMENT '覆盖取消请求';
+      rollback:
+        - sql:
+            sql: |
+              ALTER TABLE `scheduling_task_instance` DROP COLUMN `execution_active`, DROP COLUMN `cover_requested`;
+              ALTER TABLE `scheduling_task` DROP INDEX `idx_task_schedule_due`, DROP COLUMN `schedule_type`, DROP COLUMN `schedule_config`, DROP COLUMN `schedule_timezone`, DROP COLUMN `misfire_strategy`, DROP COLUMN `next_trigger_at`;

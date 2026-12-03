@@ -1,0 +1,103 @@
+databaseChangeLog:
+  - changeSet:
+      id: 479-source-authorization-schema
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE pbac_source_authorization_receipt (
+                receipt_id VARCHAR(128) NOT NULL PRIMARY KEY,
+                role_permission_id BIGINT NOT NULL,
+                binding_generation BIGINT NOT NULL,
+                condition_generation BIGINT NOT NULL,
+                condition_revision BIGINT NOT NULL,
+                condition_sha256 CHAR(64) NOT NULL,
+                scope_kind VARCHAR(16) NOT NULL,
+                scope_id VARCHAR(64) NOT NULL,
+                action VARCHAR(160) NOT NULL,
+                resource_type VARCHAR(128) NOT NULL,
+                authorization_document LONGTEXT NOT NULL,
+                authorization_sha256 CHAR(64) NOT NULL,
+                activated_epoch BIGINT NOT NULL,
+                provenance_kind VARCHAR(32) NOT NULL,
+                provenance_id VARCHAR(128) NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                INDEX ix_source_authorization_receipt_source (role_permission_id),
+                CHECK(binding_generation>0 AND condition_generation>0 AND condition_revision>=0),
+                CHECK(scope_kind IN ('PLATFORM','TENANT'))
+              );
+              CREATE TABLE pbac_source_authorization (
+                role_permission_id BIGINT NOT NULL PRIMARY KEY,
+                receipt_id VARCHAR(128) NOT NULL,
+                binding_generation BIGINT NOT NULL,
+                condition_generation BIGINT NOT NULL,
+                condition_revision BIGINT NOT NULL,
+                condition_sha256 CHAR(64) NOT NULL,
+                scope_kind VARCHAR(16) NOT NULL,
+                scope_id VARCHAR(64) NOT NULL,
+                action VARCHAR(160) NOT NULL,
+                resource_type VARCHAR(128) NOT NULL,
+                authorization_document LONGTEXT NOT NULL,
+                authorization_sha256 CHAR(64) NOT NULL,
+                activated_epoch BIGINT NOT NULL,
+                provenance_kind VARCHAR(32) NOT NULL,
+                provenance_id VARCHAR(128) NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                CONSTRAINT fk_source_authorization_binding FOREIGN KEY(role_permission_id) REFERENCES role_permission(id) ON DELETE CASCADE,
+                CONSTRAINT fk_source_authorization_receipt FOREIGN KEY(receipt_id) REFERENCES pbac_source_authorization_receipt(receipt_id),
+                CHECK(binding_generation>0 AND condition_generation>0 AND condition_revision>=0),
+                CHECK(scope_kind IN ('PLATFORM','TENANT'))
+              );
+              CREATE TABLE pbac_source_authorization_migration (
+                id BIGINT NOT NULL PRIMARY KEY,
+                database_name VARCHAR(64) NOT NULL,
+                server_uuid VARCHAR(64) NOT NULL,
+                base_epoch BIGINT NOT NULL,
+                base_digest CHAR(64) NOT NULL,
+                result_epoch BIGINT NOT NULL,
+                result_digest CHAR(64) NOT NULL,
+                retired_policy_ids_sha256 CHAR(64) NOT NULL,
+                source_inventory_sha256 CHAR(64) NOT NULL,
+                source_count BIGINT NOT NULL,
+                activated_count BIGINT NOT NULL,
+                native_count BIGINT NOT NULL,
+                receipt_document LONGTEXT NOT NULL,
+                receipt_sha256 CHAR(64) NOT NULL,
+                created_at DATETIME(6) NOT NULL
+              );
+  - changeSet:
+      id: 479-reviewed-source-authorization-migration
+      author: tiny-platform
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.SourceAuthorizationMigration
+  - changeSet:
+      id: 479-source-authorization-evidence-immutable
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_source_authorization_receipt_no_update
+              BEFORE UPDATE ON pbac_source_authorization_receipt FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_source_authorization_receipt_no_delete
+              BEFORE DELETE ON pbac_source_authorization_receipt FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_source_authorization_migration_no_update
+              BEFORE UPDATE ON pbac_source_authorization_migration FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization migration evidence is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_source_authorization_migration_no_delete
+              BEFORE DELETE ON pbac_source_authorization_migration FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Source authorization migration evidence is immutable'

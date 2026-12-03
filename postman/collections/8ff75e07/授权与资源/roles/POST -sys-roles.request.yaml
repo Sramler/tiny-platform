@@ -1,0 +1,44 @@
+$kind: http-request
+id: eed930e8-5152-507c-96b6-8ffe871d579d
+name: POST /sys/roles
+description: |-
+  POST /sys/roles
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  前端调用契约：Body：code 和 name 为角色编码及名称，description 为说明，enabled、builtin 为布尔值。riskLevel 可选 LOW、NORMAL、HIGH、CRITICAL，approvalMode 可选 NONE、ONE_STEP。前端仅提交角色定义字段，角色成员及权限有独立接口。 响应 id 用于读取新角色。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleController.java:37`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "{{roleCode}}",
+      "name": "{{roleName}}",
+      "description": "Postman 示例",
+      "enabled": true,
+      "builtin": false,
+      "riskLevel": "NORMAL",
+      "approvalMode": "NONE"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(201); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/POST -sys-roles.resources/examples
+order: 2000

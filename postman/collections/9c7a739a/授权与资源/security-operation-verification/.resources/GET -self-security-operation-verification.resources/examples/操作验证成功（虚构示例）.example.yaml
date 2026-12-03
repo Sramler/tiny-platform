@@ -1,0 +1,30 @@
+$kind: http-example
+id: f5b7c22b-70c3-5777-8858-6d31b2bac401
+request:
+  url: "{{baseUrl}}/self/security/operation-verification?action=example:item:update"
+  method: GET
+  queryParams:
+    - key: action
+      value: example:item:update
+      description: String · 必填
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "nonce": "00000000-0000-4000-8000-000000000091",
+        "action": "example:item:update",
+        "revision": "4",
+        "availableMethods": [
+          "TOTP"
+        ],
+        "maxAgeSeconds": 120,
+        "expiresAt": "2026-12-02T12:02:00Z",
+        "unavailableReason": ""
+      }
+order: 1000

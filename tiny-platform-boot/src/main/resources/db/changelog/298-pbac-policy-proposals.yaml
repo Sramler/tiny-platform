@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 298-pbac-policy-proposals
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_policy_proposal (
+                id VARCHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                base_epoch BIGINT NOT NULL,
+                document LONGBLOB NOT NULL,
+                digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                proposed_by BIGINT NOT NULL,
+                status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                approved_by BIGINT NULL,
+                approved_epoch BIGINT NULL,
+                approved_at DATETIME(6) NULL,
+                PRIMARY KEY (id),
+                INDEX idx_pbac_proposal_page (created_at, id),
+                INDEX idx_pbac_proposal_pending (proposed_by, status, expires_at),
+                CONSTRAINT chk_pbac_proposal_epoch CHECK (base_epoch > 0),
+                CONSTRAINT chk_pbac_proposal_window CHECK (created_at < expires_at),
+                CONSTRAINT chk_pbac_proposal_state CHECK (
+                  (status = 'PENDING' AND approved_by IS NULL AND approved_epoch IS NULL AND approved_at IS NULL)
+                  OR (status = 'APPLIED' AND approved_by IS NOT NULL AND approved_by <> proposed_by AND approved_epoch IS NOT NULL
+                      AND approved_epoch = base_epoch + 1 AND approved_at IS NOT NULL)
+                )
+              ) ENGINE=InnoDB;

@@ -1,0 +1,28 @@
+$kind: http-example
+id: cbc06ade-de86-5ed6-a60e-bb7701b38d76
+request:
+  url: "{{baseUrl}}/sys/roles/:id/edit"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "code": "example_role",
+        "name": "演示角色",
+        "description": "Postman 示例",
+        "enabled": true,
+        "builtin": false,
+        "riskLevel": "NORMAL",
+        "approvalMode": "NONE"
+      }
+order: 1000

@@ -1,0 +1,67 @@
+databaseChangeLog:
+  - changeSet:
+      id: 413-pbac-workflow-cancellation-state
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE workflow_business_request DROP CHECK chk_workflow_business_request_status;
+              ALTER TABLE workflow_business_request ADD CONSTRAINT chk_workflow_business_request_status
+                CHECK(status IN ('PREPARED','SUBMITTED','START_FAILED','APPROVED_IN_STEP','REJECTED','APPLYING','APPLIED','COMPLETED','FAILED','CANCELLED'));
+              CREATE TABLE workflow_business_cancellation_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                process_instance_id VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+                process_definition_id VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+                request_id BIGINT NULL,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                tenant_id BIGINT NULL,
+                normalized_scope_id BIGINT GENERATED ALWAYS AS (IFNULL(tenant_id,0)) STORED,
+                cause VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                expected_engine_revision BIGINT NOT NULL,
+                request_before_revision BIGINT NULL,
+                request_after_revision BIGINT NULL,
+                previous_business_status VARCHAR(32) NULL,
+                resulting_business_status VARCHAR(32) NULL,
+                authority_stamp CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                input_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                reason VARCHAR(512) NOT NULL,
+                completed_at DATETIME(6) NOT NULL,
+                UNIQUE KEY uk_workflow_cancel_instance(process_instance_id),
+                KEY idx_workflow_cancel_scope(scope_type,normalized_scope_id,completed_at),
+                CONSTRAINT fk_workflow_cancel_request FOREIGN KEY(request_id) REFERENCES workflow_business_request(id),
+                CONSTRAINT chk_workflow_cancel_actor CHECK(subject_id>0),
+                CONSTRAINT chk_workflow_cancel_scope CHECK((scope_type='PLATFORM' AND tenant_id IS NULL) OR (scope_type='TENANT' AND tenant_id IS NOT NULL AND tenant_id>0)),
+                CONSTRAINT chk_workflow_cancel_cause CHECK(cause IN ('USER_CANCEL','APPROVAL_REJECT')),
+                CONSTRAINT chk_workflow_cancel_revision CHECK(expected_engine_revision>=0 AND ((request_id IS NULL AND request_before_revision IS NULL AND request_after_revision IS NULL) OR (request_id>0 AND request_before_revision IS NOT NULL AND request_after_revision IS NOT NULL AND request_before_revision>=0 AND request_after_revision=request_before_revision+1))),
+                CONSTRAINT chk_workflow_cancel_status CHECK((request_id IS NULL AND cause='USER_CANCEL' AND previous_business_status IS NULL AND resulting_business_status IS NULL) OR (request_id IS NOT NULL AND previous_business_status IS NOT NULL AND resulting_business_status IS NOT NULL AND ((cause='USER_CANCEL' AND resulting_business_status='CANCELLED') OR (cause='APPROVAL_REJECT' AND previous_business_status='REJECTED' AND resulting_business_status='REJECTED')))),
+                CONSTRAINT chk_workflow_cancel_hash CHECK(authority_stamp REGEXP '^[a-f0-9]{64}$' AND input_hash REGEXP '^[a-f0-9]{64}$')
+              ) ENGINE=InnoDB;
+  - changeSet:
+      id: 413-pbac-workflow-cancellation-preview-carrier
+      author: tiny-platform
+      comments: Typed cancellation preview reuses the independent delete capability; no role grants.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'workflow-cancellation-preview','读取流程取消确认快照',
+                '/process/instance/{instanceId}/cancellation-preview','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE BINARY p.permission_code=BINARY 'workflow:instance:delete'
+                AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND BINARY e.uri=BINARY '/process/instance/{instanceId}/cancellation-preview' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND BINARY p.permission_code=BINARY 'workflow:instance:delete'
+              SET e.resource_level=IF(e.tenant_id IS NULL,'PLATFORM','TENANT'),e.permission=p.permission_code,e.required_permission_id=p.id,e.enabled=1
+              WHERE BINARY e.uri=BINARY '/process/instance/{instanceId}/cancellation-preview' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE BINARY e.uri=BINARY '/process/instance/{instanceId}/cancellation-preview' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE BINARY e.uri=BINARY '/process/instance/{instanceId}/cancellation-preview' AND e.method='GET';
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              SELECT 'MENU_CONFIG',t.id,IF(t.id IS NULL,'PLATFORM','TENANT'),t.id,UUID(),1,'pbac-workflow-cancellation-preview',NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='pbac-workflow-cancellation-preview',updated_at=NOW();

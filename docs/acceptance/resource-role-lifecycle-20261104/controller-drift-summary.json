@@ -1,0 +1,116 @@
+{
+  "testsFound": 2,
+  "testsSucceeded": 2,
+  "testsFailed": 0,
+  "totalFailures": 0,
+  "entryCount": 404,
+  "matchedHttpBindingCount": 376,
+  "legacyRequirementFilterCount": 0,
+  "inventorySha256": "491c20937799e00a76df92dc2c17c342eb9681d57c364af35fbbb4dbeb7980f5",
+  "referenceRoutes": [
+    {
+      "method": "GET",
+      "template": "/platform/users/reference-options",
+      "httpBindingProbe": "MATCHED",
+      "actualSecurityChainAdmission": "VERIFIED_SCOPE_AND_AUTHENTICATION_MATRIX",
+      "byScope": {
+        "TENANT": null,
+        "PLATFORM": {
+          "resourceType": "platform-user",
+          "scopeType": "PLATFORM",
+          "action": "platform:user:read",
+          "executionPoint": "platform-user.list",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "template": "/sys/api-endpoints/{id}/operation-verification",
+      "httpBindingProbe": "MATCHED",
+      "actualSecurityChainAdmission": "VERIFIED_SCOPE_AND_AUTHENTICATION_MATRIX",
+      "byScope": {
+        "TENANT": {
+          "resourceType": "api-endpoint",
+          "scopeType": "TENANT",
+          "action": "access:api-endpoint:list",
+          "executionPoint": "api-endpoint.list",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        },
+        "PLATFORM": {
+          "resourceType": "api-endpoint",
+          "scopeType": "PLATFORM",
+          "action": "access:api-endpoint:list",
+          "executionPoint": "api-endpoint.list",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "template": "/sys/menus/{id}/usage-references",
+      "httpBindingProbe": "MATCHED",
+      "actualSecurityChainAdmission": "VERIFIED_SCOPE_AND_AUTHENTICATION_MATRIX",
+      "byScope": {
+        "TENANT": {
+          "resourceType": "menu",
+          "scopeType": "TENANT",
+          "action": "access:menu:read",
+          "executionPoint": "menu.carrier.list",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        },
+        "PLATFORM": {
+          "resourceType": "menu",
+          "scopeType": "PLATFORM",
+          "action": "access:menu:read",
+          "executionPoint": "menu.carrier.list",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "template": "/sys/api-endpoints/{id}/operation-verification",
+      "httpBindingProbe": "MATCHED",
+      "actualSecurityChainAdmission": "VERIFIED_SCOPE_AND_AUTHENTICATION_MATRIX",
+      "byScope": {
+        "TENANT": {
+          "resourceType": "api-endpoint-requirement",
+          "scopeType": "TENANT",
+          "action": "access:api-endpoint:requirements:change",
+          "executionPoint": "api-endpoint.requirements.change",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        },
+        "PLATFORM": {
+          "resourceType": "api-endpoint-requirement",
+          "scopeType": "PLATFORM",
+          "action": "access:api-endpoint:requirements:change",
+          "executionPoint": "api-endpoint.requirements.change",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "template": "/sys/menus/{id}/usage-references",
+      "httpBindingProbe": "MATCHED",
+      "actualSecurityChainAdmission": "VERIFIED_SCOPE_AND_AUTHENTICATION_MATRIX",
+      "byScope": {
+        "TENANT": {
+          "resourceType": "menu",
+          "scopeType": "TENANT",
+          "action": "access:menu:update",
+          "executionPoint": "menu.carrier.update",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        },
+        "PLATFORM": {
+          "resourceType": "menu",
+          "scopeType": "PLATFORM",
+          "action": "access:menu:update",
+          "executionPoint": "menu.carrier.update",
+          "evidenceLevel": "RUNTIME_RESOLVER_AND_AUTHENTICATED_SCOPE_ADMISSION_NOT_FINAL_BUSINESS_PEP"
+        }
+      }
+    }
+  ]
+}

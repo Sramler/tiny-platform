@@ -1,0 +1,24 @@
+$kind: http-example
+id: 18f681cc-dccc-5fee-8993-a102d5ec93f5
+request:
+  url: "{{baseUrl}}/dict/overlays/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "label": "租户自定义标签"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

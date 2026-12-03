@@ -1,0 +1,22 @@
+$kind: http-example
+id: 1d82c674-903c-58c2-907e-cad06b1b8484
+request:
+  url: "{{baseUrl}}/dict/items/batch/delete"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ids": [
+          71
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

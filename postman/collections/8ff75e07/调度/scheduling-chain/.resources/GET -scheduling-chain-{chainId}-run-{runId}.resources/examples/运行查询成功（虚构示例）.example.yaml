@@ -1,0 +1,34 @@
+$kind: http-example
+id: 64bf11d8-1dec-5b6f-ac25-f0a1353a205f
+request:
+  url: "{{baseUrl}}/scheduling/chain/:chainId/run/:runId"
+  method: GET
+  pathVariables:
+    - key: chainId
+      value: "81"
+      description: 必填 · Java 类型 String
+    - key: runId
+      value: "82"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "82",
+        "chainId": "81",
+        "versionId": "85",
+        "chainVersionId": "85",
+        "recordTenantId": "3",
+        "status": "RUNNING",
+        "revision": "4",
+        "chainParamsSnapshot": null,
+        "failureScheduleStrategySnapshot": null,
+        "metrics": null
+      }
+order: 1000

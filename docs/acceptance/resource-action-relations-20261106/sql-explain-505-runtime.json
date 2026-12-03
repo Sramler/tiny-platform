@@ -1,0 +1,487 @@
+{
+  "database": "tiny_web",
+  "mode": "EXPLAIN only; no ANALYZE or DML execution",
+  "validationEndpointId": 11,
+  "plans": {
+    "migration_optimized": {
+      "sql": "UPDATE menu_api_dependency d JOIN menu o ON o.id=d.menu_id\n JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.tenant_id <=> o.tenant_id AND BINARY a.resource_level=BINARY o.resource_level\n JOIN (\n   SELECT a2.id,MIN(f.action) action\n   FROM api_endpoint a2 STRAIGHT_JOIN api_resource_binding b\n     ON b.http_method=CONVERT(a2.method USING utf8mb4) COLLATE utf8mb4_bin AND BINARY b.http_method=BINARY a2.method\n     AND BINARY REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=BINARY a2.uri_shape\n     AND BINARY b.scope IN(BINARY a2.resource_level,BINARY 'PLATFORM_OR_TENANT')\n   STRAIGHT_JOIN operation_execution_binding e ON e.execution_point=CASE WHEN a2.resource_level='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END AND BINARY e.execution_point=BINARY CASE WHEN a2.resource_level='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END\n   STRAIGHT_JOIN operation_definition f ON f.action=e.action AND BINARY f.action=BINARY e.action AND f.revision=e.revision\n   STRAIGHT_JOIN operation_configuration_head h ON h.id=1 AND h.enabled=TRUE AND h.revision=f.revision\n   STRAIGHT_JOIN permission p ON BINARY p.permission_code=BINARY f.action AND p.normalized_tenant_id=COALESCE(a2.tenant_id,0) AND p.tenant_id <=> a2.tenant_id AND p.enabled=TRUE\n   WHERE a2.enabled=TRUE AND EXISTS(SELECT 1 FROM menu_api_dependency selected_dependency WHERE selected_dependency.api_endpoint_id=a2.id) GROUP BY a2.id HAVING COUNT(*)=1\n ) actual ON actual.id=a.id\n SET d.business_action=actual.action",
+      "nodes": [
+        {
+          "operation": "Update d (immediate)",
+          "estimated_rows": null,
+          "estimated_total_cost": null
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 16075.19899442194,
+          "estimated_total_cost": 2435.1699105554803
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 10.200000151991844,
+          "estimated_total_cost": 81.85000000000001
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 102.0,
+          "estimated_total_cost": 46.150000000000006
+        },
+        {
+          "operation": "Table scan on d",
+          "estimated_rows": 102.0,
+          "estimated_total_cost": 10.450000000000001
+        },
+        {
+          "operation": "Single-row index lookup on o using PRIMARY (id = d.menu_id)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.25098039215686274
+        },
+        {
+          "operation": "Filter: ((a.tenant_id <=> o.tenant_id) and (cast(a.resource_level as char charset binary) = cast(o.resource_level as char charset binary)))",
+          "estimated_rows": 0.10000000149011612,
+          "estimated_total_cost": 0.2500980392171472
+        },
+        {
+          "operation": "Single-row index lookup on a using PRIMARY (id = d.api_endpoint_id)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.2500980392171472
+        },
+        {
+          "operation": "Index lookup on actual using <auto_key0> (id = d.api_endpoint_id)",
+          "estimated_rows": 292.47058823529414,
+          "estimated_total_cost": 72491.30076700186
+        },
+        {
+          "operation": "Materialize",
+          "estimated_rows": 1575.9998779296875,
+          "estimated_total_cost": 72415.31576127757
+        },
+        {
+          "operation": "Filter: (count(0) = 1)",
+          "estimated_rows": 1575.9998779296875,
+          "estimated_total_cost": 72052.18214885137
+        },
+        {
+          "operation": "Group aggregate: count(0), min(f.`action`)",
+          "estimated_rows": 1575.9998779296875,
+          "estimated_total_cost": 72052.18214885137
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 29832.83934221191,
+          "estimated_total_cost": 65178.25603313434
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 1302.7440629489433,
+          "estimated_total_cost": 11548.626766955958
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 1302.7440629489433,
+          "estimated_total_cost": 11418.32736066069
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 13027.440435365443,
+          "estimated_total_cost": 6858.723208282785
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 13027.440435365443,
+          "estimated_total_cost": 2299.1190559048805
+        },
+        {
+          "operation": "Filter: ((a2.enabled = true) and exists(select #3))",
+          "estimated_rows": 158.10000235587358,
+          "estimated_total_cost": 166.35
+        },
+        {
+          "operation": "Index scan on a2 using PRIMARY",
+          "estimated_rows": 1581.0,
+          "estimated_total_cost": 166.35
+        },
+        {
+          "operation": "Limit: 1 row(s)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.36736741609740675
+        },
+        {
+          "operation": "Covering index lookup on selected_dependency using fk_menu_dependency_api (api_endpoint_id = a2.id)",
+          "estimated_rows": 1.1724138259887695,
+          "estimated_total_cost": 0.36736741609740675
+        },
+        {
+          "operation": "Filter: ((b.http_method = (convert(a2.method using utf8mb4) collate utf8mb4_bin)) and (cast(b.http_method as char charset binary) = cast(a2.method as char charset binary)) and (cast(regexp_replace(b.route_template,'[{][^}]+[}]','{}') as char charset binary) = cast(a2.uri_shape as char charset binary)) and (cast(b.scope as char charset binary) in (cast(a2.resource_level as char charset binary),<cache>(cast('PLATFORM_OR_TENANT' as char charset binary)))))",
+          "estimated_rows": 82.4000015258789,
+          "estimated_total_cost": 5.3021189122694645
+        },
+        {
+          "operation": "Index lookup on b using uk_api_resource_binding_route (http_method = (convert(a2.method using utf8mb4) collate utf8mb4_bin))",
+          "estimated_rows": 82.4000015258789,
+          "estimated_total_cost": 5.3021189122694645
+        },
+        {
+          "operation": "Filter: ((e.execution_point = (case when (a2.resource_level = 'PLATFORM') then b.platform_execution_point else b.tenant_execution_point end)) and (cast(e.execution_point as char charset binary) = cast((case when (a2.resource_level = 'PLATFORM') then b.platform_execution_point else b.tenant_execution_point end) as char charset binary)))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.2500076761049491
+        },
+        {
+          "operation": "Single-row index lookup on e using PRIMARY (execution_point = (case when (a2.resource_level = 'PLATFORM') then b.platform_execution_point else b.tenant_execution_point end))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.2500076761049491
+        },
+        {
+          "operation": "Filter: ((f.revision = e.revision) and (cast(f.`action` as char charset binary) = cast(e.`action` as char charset binary)))",
+          "estimated_rows": 0.10000000149011612,
+          "estimated_total_cost": 0.2500007676105063
+        },
+        {
+          "operation": "Single-row index lookup on f using PRIMARY (action = e.`action`)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.2500007676105063
+        },
+        {
+          "operation": "Filter: ((h.revision = e.revision) and (h.enabled = true))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 9.595131071990768e-05
+        },
+        {
+          "operation": "Constant row from h",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 9.595131071990768e-05
+        },
+        {
+          "operation": "Filter: ((p.enabled = true) and (cast(p.permission_code as char charset binary) = cast(f.`action` as char charset binary)) and (p.normalized_tenant_id = coalesce(a2.tenant_id,0)) and (p.tenant_id <=> a2.tenant_id))",
+          "estimated_rows": 22.900000230805972,
+          "estimated_total_cost": 15.001757828024868
+        },
+        {
+          "operation": "Index lookup on p using uk_permission_tenant_code (normalized_tenant_id = coalesce(a2.tenant_id,0))",
+          "estimated_rows": 261.6666564941406,
+          "estimated_total_cost": 15.001757828024868
+        }
+      ]
+    },
+    "validation_original": {
+      "sql": "SELECT f.action,e.execution_point FROM api_endpoint a JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method AND BINARY REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=BINARY REGEXP_REPLACE(a.uri,'[{][^}]+[}]','{}') JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.platform_execution_point JOIN operation_definition f ON BINARY f.action=BINARY e.action AND f.revision=e.revision JOIN operation_configuration_head h ON h.id=1 AND h.enabled=TRUE AND h.revision=f.revision JOIN permission p ON BINARY p.permission_code=BINARY f.action AND p.tenant_id <=> a.tenant_id AND p.enabled=TRUE WHERE a.id=11 AND a.tenant_id <=> NULL AND a.resource_level='PLATFORM' AND a.enabled=TRUE AND b.scope IN ('PLATFORM','PLATFORM_OR_TENANT') LIMIT 2 FOR SHARE",
+      "nodes": [
+        {
+          "operation": "Limit: 2 row(s)",
+          "estimated_rows": 2.0,
+          "estimated_total_cost": 66149.93960009533
+        },
+        {
+          "operation": "Inner hash join (cast(e.execution_point as char charset binary) = cast(b.platform_execution_point as char charset binary))",
+          "estimated_rows": 96606.46967598028,
+          "estimated_total_cost": 66149.93960009533
+        },
+        {
+          "operation": "Filter: ((b.scope in ('PLATFORM','PLATFORM_OR_TENANT')) and (cast(b.http_method as char charset binary) = <cache>(cast('GET' as char charset binary))) and (cast(regexp_replace(b.route_template,'[{][^}]+[}]','{}') as char charset binary) = <cache>(cast(regexp_replace('/sys/permissions','[{][^}]+[}]','{}') as char charset binary))))",
+          "estimated_rows": 82.40000122785568,
+          "estimated_total_cost": 0.01803112218258394
+        },
+        {
+          "operation": "Table scan on b",
+          "estimated_rows": 412.0,
+          "estimated_total_cost": 0.01803112218258394
+        },
+        {
+          "operation": "Inner hash join (cast(f.`action` as char charset binary) = cast(e.`action` as char charset binary))",
+          "estimated_rows": 5862.0428881603875,
+          "estimated_total_cost": 7285.024641413713
+        },
+        {
+          "operation": "Filter: (e.revision = 4)",
+          "estimated_rows": 51.80000077188015,
+          "estimated_total_cost": 0.016879181754504546
+        },
+        {
+          "operation": "Table scan on e",
+          "estimated_rows": 518.0,
+          "estimated_total_cost": 0.016879181754504546
+        },
+        {
+          "operation": "Inner hash join (cast(p.permission_code as char charset binary) = cast(f.`action` as char charset binary))",
+          "estimated_rows": 1131.668477501525,
+          "estimated_total_cost": 1237.1454643522056
+        },
+        {
+          "operation": "Filter: (f.revision = 4)",
+          "estimated_rows": 33.5000004991889,
+          "estimated_total_cost": 0.17774960443368706
+        },
+        {
+          "operation": "Table scan on f",
+          "estimated_rows": 335.0,
+          "estimated_total_cost": 0.17774960443368706
+        },
+        {
+          "operation": "Filter: (p.enabled = true)",
+          "estimated_rows": 337.8114757537842,
+          "estimated_total_cost": 48.78114757537842
+        },
+        {
+          "operation": "Index lookup on p using idx_permission_tenant_id (tenant_id = NULL), with index condition: (p.tenant_id <=> NULL)",
+          "estimated_rows": 386.0,
+          "estimated_total_cost": 48.78114757537842
+        }
+      ]
+    },
+    "validation_optimized": {
+      "sql": "SELECT f.action,e.execution_point FROM api_endpoint a JOIN api_resource_binding b ON b.http_method=CONVERT(a.method USING utf8mb4) COLLATE utf8mb4_bin AND BINARY b.http_method=BINARY a.method AND BINARY REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=BINARY a.uri_shape JOIN operation_execution_binding e ON e.execution_point=b.platform_execution_point AND BINARY e.execution_point=BINARY b.platform_execution_point JOIN operation_definition f ON f.action=e.action AND BINARY f.action=BINARY e.action AND f.revision=e.revision JOIN operation_configuration_head h ON h.id=1 AND h.enabled=TRUE AND h.revision=f.revision JOIN permission p ON BINARY p.permission_code=BINARY f.action AND p.tenant_id <=> a.tenant_id AND p.enabled=TRUE WHERE a.id=11 AND a.tenant_id <=> NULL AND a.resource_level='PLATFORM' AND a.enabled=TRUE AND b.scope IN ('PLATFORM','PLATFORM_OR_TENANT') LIMIT 2 FOR SHARE",
+      "nodes": [
+        {
+          "operation": "Limit: 2 row(s)",
+          "estimated_rows": 2.0,
+          "estimated_total_cost": 22.076080834159868
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 55.671334723844964,
+          "estimated_total_cost": 22.076080834159868
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 0.16480001041889214,
+          "estimated_total_cost": 13.242800275707248
+        },
+        {
+          "operation": "Nested loop inner join",
+          "estimated_rows": 1.6480000796318066,
+          "estimated_total_cost": 12.666000247836116
+        },
+        {
+          "operation": "Filter: (b.scope in ('PLATFORM','PLATFORM_OR_TENANT'))",
+          "estimated_rows": 16.480000550746922,
+          "estimated_total_cost": 6.898000055074692
+        },
+        {
+          "operation": "Index lookup on b using uk_api_resource_binding_route (http_method = (convert('GET' using utf8mb4) collate utf8mb4_bin)), with index condition: ((cast(b.http_method as char charset binary) = <cache>(cast('GET' as char charset binary))) and (cast(regexp_replace(b.route_template,'[{][^}]+[}]','{}') as char charset binary) = <cache>(cast('/sys/permissions' as char charset binary))))",
+          "estimated_rows": 82.4000015258789,
+          "estimated_total_cost": 6.898000055074692
+        },
+        {
+          "operation": "Filter: ((e.revision = 4) and (cast(e.execution_point as char charset binary) = cast(b.platform_execution_point as char charset binary)))",
+          "estimated_rows": 0.10000000149011612,
+          "estimated_total_cost": 0.25060679610526826
+        },
+        {
+          "operation": "Single-row index lookup on e using PRIMARY (execution_point = b.platform_execution_point)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.25060679610526826
+        },
+        {
+          "operation": "Filter: ((f.revision = 4) and (cast(f.`action` as char charset binary) = cast(e.`action` as char charset binary)))",
+          "estimated_rows": 0.10000000149011612,
+          "estimated_total_cost": 0.2560679609622627
+        },
+        {
+          "operation": "Single-row index lookup on f using PRIMARY (action = e.`action`)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.2560679609622627
+        },
+        {
+          "operation": "Filter: ((p.enabled = true) and (cast(p.permission_code as char charset binary) = cast(f.`action` as char charset binary)))",
+          "estimated_rows": 337.8114757537842,
+          "estimated_total_cost": 219.9826786388713
+        },
+        {
+          "operation": "Index lookup on p using idx_permission_tenant_id (tenant_id = NULL), with index condition: (p.tenant_id <=> NULL)",
+          "estimated_rows": 386.0,
+          "estimated_total_cost": 219.9826786388713
+        }
+      ]
+    },
+    "navigation_original": {
+      "sql": "SELECT d.ui_action_id owner_id,a.id,b.binding_id,f.action,p.id permission_id FROM ui_action_api_dependency d JOIN ui_action o ON o.id=d.ui_action_id LEFT JOIN api_endpoint a ON a.id=d.api_endpoint_id LEFT JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method AND BINARY REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=BINARY REGEXP_REPLACE(a.uri,'[{][^}]+[}]','{}') LEFT JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE WHEN 'PLATFORM'='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END LEFT JOIN operation_definition f ON BINARY f.action=BINARY e.action AND f.revision=e.revision LEFT JOIN operation_configuration_head h ON h.id=1 AND h.enabled=TRUE AND h.revision=f.revision LEFT JOIN permission p ON BINARY p.permission_code=BINARY f.action AND p.normalized_tenant_id=COALESCE(NULL,0) WHERE o.tenant_id <=> NULL AND BINARY o.resource_level=BINARY 'PLATFORM' AND d.ui_action_id IN(9659) ORDER BY owner_id,d.api_endpoint_id LIMIT 100001 FOR SHARE",
+      "nodes": [
+        {
+          "operation": "Limit: 100001 row(s)",
+          "estimated_rows": null,
+          "estimated_total_cost": null
+        },
+        {
+          "operation": "Sort: d.api_endpoint_id, limit input to 100001 row(s) per chunk",
+          "estimated_rows": null,
+          "estimated_total_cost": null
+        },
+        {
+          "operation": "Stream results",
+          "estimated_rows": 55193645920.0,
+          "estimated_total_cost": 7979739621.598021
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 55193645920.0,
+          "estimated_total_cost": 7979739621.598021
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 142988720.0,
+          "estimated_total_cost": 28609275.848020848
+        },
+        {
+          "operation": "Left hash join (f.revision = e.revision), (cast(f.`action` as char charset binary) = cast(e.`action` as char charset binary))",
+          "estimated_rows": 142988720.0,
+          "estimated_total_cost": 14310403.598020848
+        },
+        {
+          "operation": "Left hash join (cast(e.execution_point as char charset binary) = cast((case when <cache>(('PLATFORM' = 'PLATFORM')) then b.platform_execution_point else b.tenant_execution_point end) as char charset binary))",
+          "estimated_rows": 426832.0,
+          "estimated_total_cost": 42686.65710740136
+        },
+        {
+          "operation": "Left hash join (cast(b.http_method as char charset binary) = cast(a.method as char charset binary)), (<hash>(cast(regexp_replace(b.route_template,'[{][^}]+[}]','{}') as char charset binary))=<hash>(cast(regexp_replace(a.`uri`,'[{][^}]+[}]','{}') as char charset binary))), extra conditions: (cast(regexp_replace(b.route_template,'[{][^}]+[}]','{}') as char charset binary) = cast(regexp_replace(a.`uri`,'[{][^}]+[}]','{}') as char charset binary))",
+          "estimated_rows": 824.0,
+          "estimated_total_cost": 105.62608647346497
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 2.0,
+          "estimated_total_cost": 1.1509727626459143
+        },
+        {
+          "operation": "Covering index lookup on d using PRIMARY (ui_action_id = 9659)",
+          "estimated_rows": 2.0,
+          "estimated_total_cost": 0.4509727626459144
+        },
+        {
+          "operation": "Single-row index lookup on a using PRIMARY (id = d.api_endpoint_id)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.3
+        },
+        {
+          "operation": "Table scan on b",
+          "estimated_rows": 412.0,
+          "estimated_total_cost": 21.475362157821657
+        },
+        {
+          "operation": "Table scan on e",
+          "estimated_rows": 518.0,
+          "estimated_total_cost": 0.06697831200164499
+        },
+        {
+          "operation": "Table scan on f",
+          "estimated_rows": 335.0,
+          "estimated_total_cost": 0.027095135617087252
+        },
+        {
+          "operation": "Filter: ((h.revision = f.revision) and (h.enabled = true))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 2.4477455284584684e-09
+        },
+        {
+          "operation": "Constant row from h",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 2.4477455284584684e-09
+        },
+        {
+          "operation": "Filter: ((p.normalized_tenant_id = 0) and (cast(p.permission_code as char charset binary) = cast(f.`action` as char charset binary)))",
+          "estimated_rows": 386.0,
+          "estimated_total_cost": 17.00669669852279
+        },
+        {
+          "operation": "Covering index lookup on p using uk_permission_tenant_code (normalized_tenant_id = 0)",
+          "estimated_rows": 386.0,
+          "estimated_total_cost": 17.00669669852279
+        }
+      ]
+    },
+    "navigation_optimized": {
+      "sql": "SELECT d.ui_action_id owner_id,a.id,b.binding_id,f.action,p.id permission_id FROM ui_action_api_dependency d JOIN ui_action o ON o.id=d.ui_action_id LEFT JOIN api_endpoint a ON a.id=d.api_endpoint_id LEFT JOIN api_resource_binding b ON b.http_method=CONVERT(a.method USING utf8mb4) COLLATE utf8mb4_bin AND BINARY b.http_method=BINARY a.method AND BINARY REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=BINARY a.uri_shape LEFT JOIN operation_execution_binding e ON e.execution_point=CASE WHEN 'PLATFORM'='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END AND BINARY e.execution_point=BINARY CASE WHEN 'PLATFORM'='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END LEFT JOIN operation_definition f ON f.action=e.action AND BINARY f.action=BINARY e.action AND f.revision=e.revision LEFT JOIN operation_configuration_head h ON h.id=1 AND h.enabled=TRUE AND h.revision=f.revision LEFT JOIN permission p ON BINARY p.permission_code=BINARY f.action AND p.normalized_tenant_id=COALESCE(NULL,0) WHERE o.tenant_id <=> NULL AND BINARY o.resource_level=BINARY 'PLATFORM' AND d.ui_action_id IN(9659) ORDER BY owner_id,d.api_endpoint_id LIMIT 100001 FOR SHARE",
+      "nodes": [
+        {
+          "operation": "Limit: 100001 row(s)",
+          "estimated_rows": 63612.801177978516,
+          "estimated_total_cost": 9324.20471663597
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 63612.801177978516,
+          "estimated_total_cost": 9324.20471663597
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 164.8000030517578,
+          "estimated_total_cost": 160.22097550922797
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 164.8000030517578,
+          "estimated_total_cost": 143.49097520405218
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 164.8000030517578,
+          "estimated_total_cost": 85.81097413593693
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 164.8000030517578,
+          "estimated_total_cost": 28.130973067821696
+        },
+        {
+          "operation": "Nested loop left join",
+          "estimated_rows": 2.0,
+          "estimated_total_cost": 1.1509727626459143
+        },
+        {
+          "operation": "Covering index lookup on d using PRIMARY (ui_action_id = 9659)",
+          "estimated_rows": 2.0,
+          "estimated_total_cost": 0.4509727626459144
+        },
+        {
+          "operation": "Single-row index lookup on a using PRIMARY (id = d.api_endpoint_id)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.3
+        },
+        {
+          "operation": "Index lookup on b using uk_api_resource_binding_route (http_method = (convert(a.method using utf8mb4) collate utf8mb4_bin)), with index condition: <if>(is_not_null_compl(b), ((b.http_method = (convert(a.method using utf8mb4) collate utf8mb4_bin)) and (cast(b.http_method as char charset binary) = cast(a.method as char charset binary)) and (cast(regexp_replace(b.route_template,'[{][^}]+[}]','{}') as char charset binary) = cast(a.uri_shape as char charset binary))), true)",
+          "estimated_rows": 82.4000015258789,
+          "estimated_total_cost": 9.370000076293945
+        },
+        {
+          "operation": "Filter: ((e.execution_point = (case when <cache>(('PLATFORM' = 'PLATFORM')) then b.platform_execution_point else b.tenant_execution_point end)) and (cast(e.execution_point as char charset binary) = cast((case when <cache>(('PLATFORM' = 'PLATFORM')) then b.platform_execution_point else b.tenant_execution_point end) as char charset binary)))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.25060679610526826
+        },
+        {
+          "operation": "Single-row index lookup on e using PRIMARY (execution_point = (case when <cache>(('PLATFORM' = 'PLATFORM')) then b.platform_execution_point else b.tenant_execution_point end))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.25060679610526826
+        },
+        {
+          "operation": "Filter: ((f.revision = e.revision) and (cast(f.`action` as char charset binary) = cast(e.`action` as char charset binary)))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.25060679610526826
+        },
+        {
+          "operation": "Single-row index lookup on f using PRIMARY (action = e.`action`)",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.25060679610526826
+        },
+        {
+          "operation": "Filter: ((h.revision = f.revision) and (h.enabled = true))",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.002123786368438825
+        },
+        {
+          "operation": "Constant row from h",
+          "estimated_rows": 1.0,
+          "estimated_total_cost": 0.002123786368438825
+        },
+        {
+          "operation": "Filter: ((p.normalized_tenant_id = 0) and (cast(p.permission_code as char charset binary) = cast(f.`action` as char charset binary)))",
+          "estimated_rows": 386.0,
+          "estimated_total_cost": 17.240919725204968
+        },
+        {
+          "operation": "Covering index lookup on p using uk_permission_tenant_code (normalized_tenant_id = 0)",
+          "estimated_rows": 386.0,
+          "estimated_total_cost": 17.240919725204968
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+$kind: http-example
+id: c7157a1a-e014-5f13-8473-96a5db2a8c42
+request:
+  url: "{{baseUrl}}/actuator/metrics"
+  method: GET
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    WWW-Authenticate: Bearer resource_metadata="http://localhost:9000/.well-known/oauth-protected-resource"
+  body:
+    type: text
+    content: ""
+order: 1000

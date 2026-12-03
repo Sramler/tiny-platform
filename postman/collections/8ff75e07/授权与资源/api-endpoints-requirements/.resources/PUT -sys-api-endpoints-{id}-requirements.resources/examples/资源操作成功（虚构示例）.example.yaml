@@ -1,0 +1,33 @@
+$kind: http-example
+id: b5506125-ab73-5275-a7d1-dac61bc4f753
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id/requirements"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "expectedRevision": "4",
+        "values": [
+          {
+            "requiredPermissionId": 19,
+            "group": 0,
+            "negated": false
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

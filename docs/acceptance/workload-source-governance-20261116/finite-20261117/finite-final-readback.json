@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-11-16T17:09:06.734600+00:00",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "origin": "READ_ONLY_DATABASE",
+  "results": {
+    "roles": [
+      [
+        "4254",
+        "0"
+      ],
+      [
+        "4255",
+        "0"
+      ]
+    ],
+    "permissions": [],
+    "navigation": [],
+    "assignments": [],
+    "requests": [
+      [
+        "52",
+        "4254",
+        "GRANT",
+        "APPLIED",
+        "NULL"
+      ],
+      [
+        "54",
+        "4254",
+        "REVOKE",
+        "APPLIED",
+        "4315"
+      ]
+    ],
+    "prepared": [
+      [
+        "80b6fd26-5f67-43c5-bb26-9ea85d6da868",
+        "763d7c08-a6f8-463a-875f-1e2becc4d279",
+        "READY",
+        "2026-11-17 01:05:51.527894",
+        "1"
+      ]
+    ],
+    "generation": [
+      [
+        "6b5c4039-97aa-4dc0-a859-6d7f9323c1c0",
+        "PREPARING",
+        "0",
+        "NULL"
+      ]
+    ],
+    "rows": [
+      [
+        "0"
+      ]
+    ],
+    "serviceSources": [
+      [
+        "0"
+      ]
+    ],
+    "serviceProposals": [
+      [
+        "0"
+      ]
+    ],
+    "policyEpoch": [
+      [
+        "17"
+      ]
+    ]
+  }
+}

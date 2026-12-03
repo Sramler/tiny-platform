@@ -1,0 +1,22 @@
+[
+  {
+    "id": 9861,
+    "kind": "UI_ACTION",
+    "status": 204
+  },
+  {
+    "id": 9860,
+    "kind": "TAB",
+    "status": 204
+  },
+  {
+    "id": 4545,
+    "kind": "MENU",
+    "status": 204
+  },
+  {
+    "id": "4544",
+    "kind": "MENU",
+    "status": 204
+  }
+]

@@ -1,0 +1,21 @@
+$kind: http-example
+id: 4fd126d7-a030-5be3-a695-cd18ce32ab05
+request:
+  url: "{{baseUrl}}/sys/numbering/numbers/:allocationId/history"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: allocationId
+      value: "42"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: "[]"
+order: 1000

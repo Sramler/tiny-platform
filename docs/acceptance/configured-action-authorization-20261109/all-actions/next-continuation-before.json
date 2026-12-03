@@ -1,0 +1,197 @@
+{
+  "capturedAt": "2026-11-09T20:05:52.834808+08:00",
+  "mode": "read-only",
+  "deployment": [
+    {
+      "database": "tiny_web",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+    }
+  ],
+  "head": [
+    {
+      "policyEpoch": 17,
+      "configurationDigest": "81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886",
+      "configurationRevision": 5
+    }
+  ],
+  "endpoint": [
+    {
+      "id": 22004,
+      "uri": "/platform/identities/{userId}/password-reset",
+      "name": "platform-identity-password-reset",
+      "method": "POST",
+      "enabled": 1,
+      "requiredPermissionId": 21928,
+      "requirementsRevision": 1
+    }
+  ],
+  "requirements": [
+    {
+      "id": 35002,
+      "group": 0,
+      "negated": 0,
+      "permission": "platform:identity:password:reset",
+      "permissionId": 21928
+    },
+    {
+      "id": 35263,
+      "group": 0,
+      "negated": 0,
+      "permission": "platform:identity:password:read",
+      "permissionId": 21927
+    }
+  ],
+  "receipt": [
+    {
+      "sha256": "6ff149a0c2ae4776f06176bc70bc791e15ffa6a023f08c69691dbd135b60005a",
+      "migration": "509-api-reset-execution-requirements",
+      "digestValid": true
+    }
+  ],
+  "liquibase": [
+    {
+      "id": "509-api-reset-execution-requirements",
+      "type": "EXECUTED",
+      "executedAt": "2026-11-09 18:25:44.000000"
+    }
+  ],
+  "instances": [
+    {
+      "id": 916,
+      "error": "WAITING_RESULT: SUCCESS",
+      "status": "RUNNING",
+      "taskId": 860,
+      "attempt": 1,
+      "executionActive": 1
+    },
+    {
+      "id": 920,
+      "error": "WAITING_RESULT: SUCCESS",
+      "status": "RUNNING",
+      "taskId": 864,
+      "attempt": 1,
+      "executionActive": 1
+    },
+    {
+      "id": 924,
+      "error": "DISPATCH_TARGET_UNAVAILABLE",
+      "status": "CANCELLED",
+      "taskId": 860,
+      "attempt": 1,
+      "executionActive": 0
+    }
+  ],
+  "handlers": [
+    {
+      "phase": "SUCCESS",
+      "attempt": 1,
+      "consumed": 0,
+      "instanceId": 916,
+      "localExited": 1,
+      "reconcileState": "RETRY",
+      "reconcileReason": "RECONCILIATION_RETRY_REQUIRED"
+    },
+    {
+      "phase": "SUCCESS",
+      "attempt": 1,
+      "consumed": 0,
+      "instanceId": 920,
+      "localExited": 1,
+      "reconcileState": "RETRY",
+      "reconcileReason": "RECONCILIATION_RETRY_REQUIRED"
+    }
+  ],
+  "retainedTasks": [
+    {
+      "id": 858,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 859,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 860,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 861,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 862,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 863,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 864,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 865,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 866,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 867,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 868,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 869,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 870,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 871,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 872,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    },
+    {
+      "id": 873,
+      "enabled": 0,
+      "autoScheduleEnabled": 0
+    }
+  ],
+  "checks": {
+    "policyUnchanged": true,
+    "configurationUnchanged": true,
+    "requirementsUnchangedAfterRejectedWrite": true,
+    "receiptValid": true,
+    "only509Executed": true,
+    "oldResultsNotConsumed": true,
+    "pendingInstancesNotReleased": true,
+    "cancelledInstanceRemainsClosed": true,
+    "dedicatedTasksRemainDisabled": true
+  }
+}

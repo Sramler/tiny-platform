@@ -1,0 +1,362 @@
+{
+  "capturedAt": "2026-11-09T18:45:38+08:00",
+  "mode": "Independent read-only log/report/source review; no build, browser or database operation.",
+  "backend": {
+    "totals": {
+      "uniqueTests": 102,
+      "suites": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "runs": [
+      {
+        "log": "/private/tmp/tiny-authorization-continuation-final-tests.log",
+        "logSha256": "af1e3305896bbf8ae00396c84d910ee85950c121272c769f1b28ee7bf7bd5790",
+        "finishedAt": "2026-11-09T18:23:43+08:00",
+        "buildSuccess": true,
+        "tests": 90,
+        "suiteCount": 15
+      },
+      {
+        "log": "/private/tmp/tiny-resource-config-final-tests.log",
+        "logSha256": "e300b9784ca8b1a02b4693b393e04c9b626aea86fbcbea86843f94a668c6cc42",
+        "finishedAt": "2026-11-09T18:36:36+08:00",
+        "buildSuccess": true,
+        "tests": 12,
+        "suiteCount": 2
+      }
+    ],
+    "deduplication": "Two final logs contain disjoint suites: 90 + 12. Earlier six CarrierExecutionRequirementsTransactionTest cases are not added again. Scheduling expiry 19 is included in the 90, not additional.",
+    "suites": [
+      {
+        "name": "com.tiny.platform.accesscontrol.domain.navigation.ApiExecutionRequirementContractTest",
+        "tests": 7,
+        "report": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.navigation.ApiExecutionRequirementContractTest.xml",
+        "reportSha256": "3e854882065aec57366db5d8d5703c026f51e077dbaf9ce53f44f700d4f8c3f3",
+        "reportModifiedAt": "2026-11-09T18:23:05+08:00",
+        "testSource": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/navigation/ApiExecutionRequirementContractTest.java",
+        "testSourceSha256": "2ab283309a3c5bd4808e1f74c2a03ccd747588ee6c31166ad5143964fef4eff0",
+        "testSourceModifiedAt": "2026-11-09T18:08:15+08:00"
+      },
+      {
+        "name": "com.tiny.platform.accesscontrol.domain.pbac.InstalledExecutionContractLookupTest",
+        "tests": 4,
+        "report": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.InstalledExecutionContractLookupTest.xml",
+        "reportSha256": "dc00b3ddf8bd82145c1160884dc1331bb75c92a4f3e974c7f7796d2ff68c9d8b",
+        "reportModifiedAt": "2026-11-09T18:23:05+08:00",
+        "testSource": "tiny-access-control/src/test/java/com/tiny/platform/accesscontrol/domain/pbac/InstalledExecutionContractLookupTest.java",
+        "testSourceSha256": "16a38a5b26b641f55a5f7dadaf36f9f00dea16e2bd240e91b39830e0de122bf3",
+        "testSourceModifiedAt": "2026-10-31T23:23:56+08:00"
+      },
+      {
+        "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcDelegationAuthorityExpiryTest",
+        "tests": 7,
+        "report": "tiny-identity-access-jpa/target/surefire-reports/TEST-com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcDelegationAuthorityExpiryTest.xml",
+        "reportSha256": "03def2cb36ea99341a770c6449edb0d64e01effbba57fb87af933bd879945ac1",
+        "reportModifiedAt": "2026-11-09T18:23:07+08:00",
+        "testSource": "tiny-identity-access-jpa/src/test/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcDelegationAuthorityExpiryTest.java",
+        "testSourceSha256": "b18c00899a66424c9fedf0172a671de8e0c06f27662dfe68ea3a603b7074f9c6",
+        "testSourceModifiedAt": "2026-11-09T17:55:15+08:00"
+      },
+      {
+        "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.JdbcApiExecutionRequirementsTest",
+        "tests": 6,
+        "report": "tiny-access-control-jpa/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.infrastructure.jpa.navigation.JdbcApiExecutionRequirementsTest.xml",
+        "reportSha256": "b29a1de69db9ca41b2f5a8e67d0fbac01e287f5b862cfc01d51699e9fafe5300",
+        "reportModifiedAt": "2026-11-09T18:23:08+08:00",
+        "testSource": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/navigation/JdbcApiExecutionRequirementsTest.java",
+        "testSourceSha256": "5f24bb7804a4f88dfbb3d066af9651cbab28ebf2b3a3c3dc150b0a06e987dcf0",
+        "testSourceModifiedAt": "2026-11-09T18:08:15+08:00"
+      },
+      {
+        "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationPublicationTest",
+        "tests": 10,
+        "report": "tiny-access-control-jpa/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfigurationPublicationTest.xml",
+        "reportSha256": "bdf6c5f4f8113a37ec14256dbe01ddea676cbf4607fd37849f550f5b9e8242c9",
+        "reportModifiedAt": "2026-11-09T18:23:09+08:00",
+        "testSource": "tiny-access-control-jpa/src/test/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/JdbcOperationConfigurationPublicationTest.java",
+        "testSourceSha256": "eb07ff19ee9abf88e7e813fb2a99dcf41c7fac3f8d0a041eecd23eddc68680b3",
+        "testSourceModifiedAt": "2026-11-09T18:08:15+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditServiceTest",
+        "tests": 6,
+        "report": "tiny-audit/tiny-audit-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditServiceTest.xml",
+        "reportSha256": "e93bdf9f8f6ff3b2918cdb5b6366b6dbf1202b5adbadf5d48574dc649fd385ec",
+        "reportModifiedAt": "2026-11-09T18:23:11+08:00",
+        "testSource": "tiny-audit/tiny-audit-spring/src/test/java/com/tiny/platform/infrastructure/auth/audit/service/AuthorizationAuditServiceTest.java",
+        "testSourceSha256": "c94a15ff005eda151d82cb7289b2b1602d0e0a79e07b1459e5da40d4f9b3c131",
+        "testSourceModifiedAt": "2026-11-09T15:57:03+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyValidationTest",
+        "tests": 4,
+        "report": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyValidationTest.xml",
+        "reportSha256": "004746305c8d4c2341ce78e19c902ea2305a1ae02ccc250fc9d26ed8f5386d49",
+        "reportModifiedAt": "2026-11-09T18:23:12+08:00",
+        "testSource": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/ApiDependencyValidationTest.java",
+        "testSourceSha256": "ab34e841c037fdcb86218584235d40ec213959a556109eb77f2a7e8b76344369",
+        "testSourceModifiedAt": "2026-11-09T12:17:18+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierSourceRejectionAuditTest",
+        "tests": 3,
+        "report": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.resource.pbac.CarrierSourceRejectionAuditTest.xml",
+        "reportSha256": "791819ed13e8e508eee620c608e345b2139181dc9cea06257481579a24aaa9d7",
+        "reportModifiedAt": "2026-11-09T18:23:13+08:00",
+        "testSource": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierSourceRejectionAuditTest.java",
+        "testSourceSha256": "a4cdab0537cd0c67f8f0dda39f6f87204eda7753646d114ca0de1bdd1629b20a",
+        "testSourceModifiedAt": "2026-11-05T17:51:14+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditSummaryTest",
+        "tests": 4,
+        "report": "tiny-identity-access-management/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditSummaryTest.xml",
+        "reportSha256": "a6a0d4ec484e8ba9a8201e06774d90c734effde327b26efd0fbd4fff3a150f62",
+        "reportModifiedAt": "2026-11-09T18:23:19+08:00",
+        "testSource": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/audit/pbac/AuthorizationAuditSummaryTest.java",
+        "testSourceSha256": "9fde768c1d97b9e8319c99546f989cdbc85f116bf6905074f2e096fb4d493519",
+        "testSourceModifiedAt": "2026-11-09T17:54:34+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonReadOnlyMySqlIT",
+        "tests": 4,
+        "report": "tiny-identity-access-management/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonReadOnlyMySqlIT.xml",
+        "reportSha256": "fe02198e368522e8997f4f7feeca81ff5e04914d013d0ccdee9d5f9ce5ba0451",
+        "reportModifiedAt": "2026-11-09T18:23:20+08:00",
+        "testSource": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/audit/pbac/AuthorizationAuditReasonReadOnlyMySqlIT.java",
+        "testSourceSha256": "141f29e092650c2eb3caed57dc352b54eb267c4865c43a872d920599acf2419c",
+        "testSourceModifiedAt": "2026-11-09T16:34:35+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonFilterTest",
+        "tests": 3,
+        "report": "tiny-identity-access-management/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.audit.pbac.AuthorizationAuditReasonFilterTest.xml",
+        "reportSha256": "e0a4e19c871851dfe2fae180144faef4b870a058119a97379ce104df78020f0b",
+        "reportModifiedAt": "2026-11-09T18:23:20+08:00",
+        "testSource": "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/audit/pbac/AuthorizationAuditReasonFilterTest.java",
+        "testSourceSha256": "f3f8a32d39c4588a45862e0738006a2e6472400e1aaf374107f307d8fef8f344",
+        "testSourceModifiedAt": "2026-11-09T16:34:35+08:00"
+      },
+      {
+        "name": "com.tiny.platform.application.controller.audit.AuthorizationAuditControllerTest",
+        "tests": 6,
+        "report": "tiny-audit/tiny-audit-web/target/surefire-reports/TEST-com.tiny.platform.application.controller.audit.AuthorizationAuditControllerTest.xml",
+        "reportSha256": "389e018c839bb93fec48cf028efec99eef332852422e0cba1d2a8939b3cf31dc",
+        "reportModifiedAt": "2026-11-09T18:23:27+08:00",
+        "testSource": "tiny-audit/tiny-audit-web/src/test/java/com/tiny/platform/application/controller/audit/AuthorizationAuditControllerTest.java",
+        "testSourceSha256": "2b892964098fa5a5641d9f714ea2c338653075d6dc5958a4dd6f52f0b98238a0",
+        "testSourceModifiedAt": "2026-11-09T17:59:50+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationBoundaryTest",
+        "tests": 12,
+        "report": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationBoundaryTest.xml",
+        "reportSha256": "4f59f14e32bc886d72bb5159f48454d78738e0014d8a48b2e1938414472a3868",
+        "reportModifiedAt": "2026-11-09T18:23:29+08:00",
+        "testSource": "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/HandlerReconciliationBoundaryTest.java",
+        "testSourceSha256": "3dc7b3d0a0a31e3131c4065d98299a2697d7ceee771761a0aa25a4a3775fae07",
+        "testSourceModifiedAt": "2026-11-09T18:04:48+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.workflow.pbac.WorkflowContentSourceRejectionAuditTest",
+        "tests": 9,
+        "report": "tiny-workflow/tiny-workflow-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.workflow.pbac.WorkflowContentSourceRejectionAuditTest.xml",
+        "reportSha256": "5b956ad926671be1a05aa91ea1ef49b2a862bb0dcfc17d842485857c6db9ca51",
+        "reportModifiedAt": "2026-11-09T18:23:31+08:00",
+        "testSource": "tiny-workflow/tiny-workflow-spring/src/test/java/com/tiny/platform/infrastructure/workflow/pbac/WorkflowContentSourceRejectionAuditTest.java",
+        "testSourceSha256": "f160eda6ea12f21d5b70c27ce653bbcaaa8f8f12595ec9ce6816bcbaa9891a4f",
+        "testSourceModifiedAt": "2026-11-09T16:06:41+08:00"
+      },
+      {
+        "name": "com.tiny.platform.migration.ApiResetExecutionRequirementsMigrationTest",
+        "tests": 5,
+        "report": "tiny-platform-migration/target/surefire-reports/TEST-com.tiny.platform.migration.ApiResetExecutionRequirementsMigrationTest.xml",
+        "reportSha256": "ef25394788843021cd15bdf4c8a235e9898eca3c6c74ae40542ac020fbe89dd0",
+        "reportModifiedAt": "2026-11-09T18:23:34+08:00",
+        "testSource": "tiny-platform-migration/src/test/java/com/tiny/platform/migration/ApiResetExecutionRequirementsMigrationTest.java",
+        "testSourceSha256": "b876f071ef1b95e13bb80a51c389ca44d64d9db1faf6c38632e5a5e06aeef426",
+        "testSourceModifiedAt": "2026-11-09T18:22:00+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.resource.service.ResourcePermissionBindingServiceTest",
+        "tests": 6,
+        "report": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.resource.service.ResourcePermissionBindingServiceTest.xml",
+        "reportSha256": "9d0a515797277b590f95ca81e2697d7f7b0bac8638f079015a6241efd7b7a935",
+        "reportModifiedAt": "2026-11-09T18:36:36+08:00",
+        "testSource": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/service/ResourcePermissionBindingServiceTest.java",
+        "testSourceSha256": "2d40274163be09545f4561b2ed5b100186ef66e0003e15f93b40881d155e6b99",
+        "testSourceModifiedAt": "2026-11-09T18:32:05+08:00"
+      },
+      {
+        "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierExecutionRequirementsTransactionTest",
+        "tests": 6,
+        "report": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.resource.pbac.CarrierExecutionRequirementsTransactionTest.xml",
+        "reportSha256": "16a4e876cee21b7204952d0499b60824588b7ebe3651d38f3338a5ceaa8edd45",
+        "reportModifiedAt": "2026-11-09T18:36:36+08:00",
+        "testSource": "tiny-access-control-spring/src/test/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierExecutionRequirementsTransactionTest.java",
+        "testSourceSha256": "30ad716ede47fb59eef4dd64b5b4a27aa6d4522055f87157a80201870df65d7c",
+        "testSourceModifiedAt": "2026-11-09T18:24:24+08:00"
+      }
+    ],
+    "freshness": {
+      "allTestSourcesNotNewerThanReport": true,
+      "allTestSourcesNotNewerThanCurrentClass": true,
+      "currentClassesRecompiledAfterRecordedTest": [
+        "com.tiny.platform.infrastructure.auth.resource.pbac.ApiDependencyValidationTest",
+        "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierSourceRejectionAuditTest"
+      ],
+      "boundary": "Source SHA records the reviewed current snapshot. Current class files for the listed suites were rebuilt later and are not represented as the exact earlier tested binaries. This is not a clean-commit/whole-project final-SHA receipt."
+    }
+  },
+  "productionSourceSnapshot": [
+    {
+      "path": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/navigation/ApiDependencyRules.java",
+      "sha256": "7dfebd341281555e0f03b78deda5f45c7a8bd45ec53c971f7098471959eb993b",
+      "modifiedAt": "2026-11-09T18:13:52+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:32+08:00"
+    },
+    {
+      "path": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/ExecutionContract.java",
+      "sha256": "9915f5ea77ea583abb26aa75d560470a94d3cf6a6fa573f4805699b3605d8f39",
+      "modifiedAt": "2026-11-09T18:13:52+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:32+08:00"
+    },
+    {
+      "path": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/pbac/OperationContracts.java",
+      "sha256": "4653e6695fa7ae2da28ee20e2d01218a2ace60aaa20cc9493cc2cd5ff3298f42",
+      "modifiedAt": "2026-11-09T17:58:16+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:32+08:00"
+    },
+    {
+      "path": "tiny-access-control-jpa/src/main/java/com/tiny/platform/accesscontrol/infrastructure/jpa/navigation/JdbcApiExecutionRequirements.java",
+      "sha256": "af194ede5bc968ca529cba5eb859dd78cd59c542adb02d1b95a706a45a832590",
+      "modifiedAt": "2026-11-09T18:03:56+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:40+08:00"
+    },
+    {
+      "path": "tiny-access-control-jpa/src/main/java/com/tiny/platform/accesscontrol/infrastructure/jpa/pbac/JdbcOperationConfigurationPublication.java",
+      "sha256": "bada8222c5b0893a6487cb3983cf4e8392dc6f04bb16148d5009c43812eee87a",
+      "modifiedAt": "2026-11-09T18:06:36+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:41+08:00"
+    },
+    {
+      "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/ApiDependencyValidation.java",
+      "sha256": "21e995099663f21c61c376f8d6e2aa5c5ad0b8f295b86bf7d378d07c5ea8fc7f",
+      "modifiedAt": "2026-11-09T18:04:54+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:36:32+08:00"
+    },
+    {
+      "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacCarrierAdministration.java",
+      "sha256": "c700a4f7f6881716491060331c0b428b19264c723615fce4754373cdaeb85051",
+      "modifiedAt": "2026-11-09T18:09:24+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:36:32+08:00"
+    },
+    {
+      "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/service/ResourcePermissionBindingService.java",
+      "sha256": "016462569080fa350e37c3ef63f91e3f1ceabb11856c5a3eccd4f60ee9e7cdc0",
+      "modifiedAt": "2026-11-09T18:31:48+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:36:32+08:00"
+    },
+    {
+      "path": "tiny-audit/tiny-audit-spring/src/main/java/com/tiny/platform/infrastructure/auth/audit/service/AuthorizationAuditService.java",
+      "sha256": "42d77f57163cae45c84ed91df135da118ee687352f4c70bef33beb6c160248b1",
+      "modifiedAt": "2026-11-09T15:53:49+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:43+08:00"
+    },
+    {
+      "path": "tiny-audit/tiny-audit-web/src/main/java/com/tiny/platform/application/controller/audit/AuthorizationAuditController.java",
+      "sha256": "25ceb4a407de33d77589a253c0fed606be1b026ed2817b02ada3988527055889",
+      "modifiedAt": "2026-10-02T15:46:25+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:15:03+08:00"
+    },
+    {
+      "path": "tiny-identity-access/src/main/java/com/tiny/platform/identityaccess/application/port/DelegationAuthority.java",
+      "sha256": "b0c651f42b329c23c9ae6e077616902111dbee7d273ae6445ecdb822635f67be",
+      "modifiedAt": "2026-11-09T17:52:23+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:36+08:00"
+    },
+    {
+      "path": "tiny-identity-access-jpa/src/main/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcDelegationAuthority.java",
+      "sha256": "95d7ccbf6f4d89b1d980c9f73a2a7fe03b49c7c06ceb7d31e16b6d90f6198c95",
+      "modifiedAt": "2026-11-09T17:52:23+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:37+08:00"
+    },
+    {
+      "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/audit/pbac/JdbcAuthorizationAuditQueries.java",
+      "sha256": "859993e8bc8153e46fd6cd54e2c9f1d15b8b75d9855a35c56b06ca1a330932a5",
+      "modifiedAt": "2026-11-09T17:52:06+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:14:49+08:00"
+    },
+    {
+      "path": "tiny-platform-migration/src/main/java/com/tiny/platform/migration/ApiResetExecutionRequirementsMigration.java",
+      "sha256": "ac9fda8ac91a6ccc9200dad4c46f8f4332e5a747bf75bfd4c410def979973af9",
+      "modifiedAt": "2026-11-09T18:21:25+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:23:32+08:00"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/HandlerExecutionService.java",
+      "sha256": "90d7aff711104d5113e5f56f2e58cf296ba80bd017bb5dcbc537f992b8de83ee",
+      "modifiedAt": "2026-11-09T18:04:48+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:15:07+08:00"
+    },
+    {
+      "path": "tiny-workflow/tiny-workflow-spring/src/main/java/com/tiny/platform/infrastructure/workflow/pbac/WorkflowContentExecutor.java",
+      "sha256": "07e2f090c16d770b55c6f3d6ceeef40760db10621b890c978250b925fee8f7b3",
+      "modifiedAt": "2026-11-09T16:02:28+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:15:10+08:00"
+    },
+    {
+      "path": "tiny-workflow/tiny-workflow-spring/src/main/java/com/tiny/platform/infrastructure/workflow/pbac/WorkflowContentPbacConfiguration.java",
+      "sha256": "fa4d55a8a93ed4c124c2d8b6002d4bfc3c08866b61543b2909d338dbae09aa16",
+      "modifiedAt": "2026-11-09T15:53:49+08:00",
+      "compiledClassModifiedAt": "2026-11-09T18:15:10+08:00"
+    }
+  ],
+  "frontend": {
+    "audit": {
+      "tests": 19,
+      "files": 2,
+      "log": "/private/tmp/tiny-audit-stage-ui-test.log",
+      "logSha256": "f1f2288b1c51a1551c181b8a7137d876527d0a83a9ecfb36be9ca4aa7c204872",
+      "startedAt": "2026-11-09T18:06:50+08:00",
+      "evidence": "Persisted Vitest log independently parsed."
+    },
+    "scheduling": {
+      "tests": 15,
+      "files": 1,
+      "startedAt": "2026-11-09T18:00:50+08:00",
+      "durationSeconds": 9.73,
+      "command": "PATH=/Users/bliu/.nvm/versions/node/v24.14.0/bin:$PATH npm run test:unit -- src/__tests__/module-pages/ExecutionControlPanel.test.ts",
+      "evidence": "This agent executed the test and observed exit 0 / 15 passed in its earlier tool result. No separate raw log was persisted; not independently reparsed from a log in this review."
+    },
+    "typeCheck": {
+      "log": "/private/tmp/tiny-authorization-continuation-types.log",
+      "logSha256": "849f148c301defb30adb7cfd48b0c0fc9dccadb26d80dc1b316ae07fb9977540",
+      "logModifiedAt": "2026-11-09T18:23:02+08:00",
+      "command": "npm run type-check (vue-tsc --build)",
+      "ownerReportedExitCode": 0,
+      "boundary": "Log confirms invocation with no diagnostics; exit 0 is the root execution result, not encoded in the log."
+    },
+    "sourceSha256": {
+      "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.test.ts": "5a8e05865cc925b4f09b873530cbd9b655b62b608759403e56168c888611519a",
+      "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue": "3ab2552db1206e24f13579f631e6d5a8600dd0f329850b50d4703bc179f45c2c",
+      "tiny-platform-ui/src/api/audit.test.ts": "47670de04bfd94b96f82ef3e4d8c2c66a49d6627caae94188684161295b740a0",
+      "tiny-platform-ui/packages/audit-ui/src/api/audit.ts": "c8facea3204fd6e0ea86c32e652dcc5a9b79bffb52566ff0ca8de89815a1f4b8",
+      "tiny-platform-ui/src/__tests__/module-pages/ExecutionControlPanel.test.ts": "7b50f3bd48c85de9d10b28a9610b0b8876ead7b5892bf53af777336c9fbab3ee",
+      "tiny-scheduling/tiny-scheduling-ui/src/components/ExecutionControlPanel.vue": "2178ee240c70ced1903cad4d4642f517a5242d8fa1b797c13eb96a35e69b54e5"
+    }
+  },
+  "evidenceBoundaries": [
+    "AuthorizationAuditReasonReadOnlyMySqlIT contains four existing opt-in real-MySQL SELECT-only cases; no mutation or fixture creation. This review did not rerun them.",
+    "Scheduling tests use simulated JDBC/transaction collaborators; no actual concurrent MySQL CAS, physical remote exit or completed result disposition is established.",
+    "Live scheduling snapshots remain inventory/read-only evidence. Instances 916/920 are not claimed consumed, released or disposed; no old task/source was reactivated.",
+    "Test counts do not establish all 409 actions or all UI/HTTP paths are live-accepted."
+  ],
+  "linkedEvidence": {
+    "schedulingReadiness": "scheduling-expiry-readiness.json",
+    "otherCandidate": "scheduling-expiry-other-candidate.json",
+    "restart": "continuation-restart.json"
+  }
+}

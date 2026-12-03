@@ -1,0 +1,482 @@
+{
+  "approval": "call_d0332b909762433797271985e1ba38cd",
+  "approved": true,
+  "started": true,
+  "roles": {
+    "R": "4203",
+    "R2": "4204"
+  },
+  "userId": "3307",
+  "dataId": null,
+  "requests": [],
+  "permissionIds": {
+    "platform:demo:usage:create": "22025",
+    "platform:demo:usage:list": "21721",
+    "platform:demo:usage:read": "21722",
+    "platform:demo:usage:update": "22027"
+  },
+  "events": [
+    {
+      "at": "2026-11-10T13:00:07.704242+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:create&limit=10",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:00:07.857234+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:create&limit=10",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:00:07.857270+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:list&limit=10",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:00:07.956233+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:list&limit=10",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:00:07.956309+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:read&limit=10",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:00:08.046188+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:read&limit=10",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:00:08.046217+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:update&limit=10",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:00:08.129933+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/permissions/options?keyword=platform:demo:usage:update&limit=10",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:00:08.129966+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/1040/navigation-grants",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:00:08.595726+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/1040/navigation-grants",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:00:08.595864+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/demo/export-usage?purpose=view&page=0&size=1&productCode=RV20261031DEMOAUTH",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:00:08.726184+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/demo/export-usage?purpose=view&page=0&size=1&productCode=RV20261031DEMOAUTH",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:01:07.626804+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/platform/user-provisions",
+      "commandId": "32c44eaa-e917-4b19-a3eb-caeeeb9dc8a1"
+    },
+    {
+      "at": "2026-11-10T13:01:07.905281+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/platform/user-provisions",
+      "commandId": "32c44eaa-e917-4b19-a3eb-caeeeb9dc8a1",
+      "status": 201
+    },
+    {
+      "at": "2026-11-10T13:01:07.905993+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/sys/roles",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:08.006284+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/sys/roles",
+      "commandId": null,
+      "status": 201
+    },
+    {
+      "at": "2026-11-10T13:01:08.006967+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:08.276966+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:01:08.277647+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/sys/roles",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:08.359928+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/sys/roles",
+      "commandId": null,
+      "status": 201
+    },
+    {
+      "at": "2026-11-10T13:01:08.360608+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4204/navigation-grants",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:08.630085+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4204/navigation-grants",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:01:18.305545+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:18.584382+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:01:18.585136+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21721",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:18.669169+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21721",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:01:18.669904+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21722",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:18.739923+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21722",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:01:18.740682+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/22025",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:18.836596+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/22025",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:01:18.837533+00:00",
+      "event": "draft-prepared",
+      "stage": "initial",
+      "roleId": "4203",
+      "permissionIds": [
+        "21721",
+        "21722",
+        "22025"
+      ],
+      "navigationKeys": [
+        "MENU:306",
+        "MENU:322",
+        "UI_ACTION:9572",
+        "UI_ACTION:9577"
+      ]
+    },
+    {
+      "at": "2026-11-10T13:01:29.224491+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "PUT",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": "10f84605-007c-4fdc-9abb-0fbe1bf46de5"
+    },
+    {
+      "at": "2026-11-10T13:01:29.504380+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "PUT",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": "10f84605-007c-4fdc-9abb-0fbe1bf46de5",
+      "status": 400
+    },
+    {
+      "at": "2026-11-10T13:01:29.505746+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/platform/role-assignment-requests/precheck",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:01:29.689998+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/platform/role-assignment-requests/precheck",
+      "commandId": null,
+      "status": 409
+    },
+    {
+      "at": "2026-11-10T13:04:27.927160+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:04:28.197679+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:04:28.198431+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21721",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:04:28.270408+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21721",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:04:28.271146+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21722",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:04:28.336511+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/21722",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:04:28.337389+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/22025",
+      "commandId": null
+    },
+    {
+      "at": "2026-11-10T13:04:28.392628+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/sys/roles/4203/permission-grants/22025",
+      "commandId": null,
+      "status": 200
+    },
+    {
+      "at": "2026-11-10T13:04:28.393421+00:00",
+      "event": "draft-prepared",
+      "stage": "initial",
+      "roleId": "4203",
+      "permissionIds": [
+        "21721",
+        "21722",
+        "22025"
+      ],
+      "navigationKeys": [
+        "MENU:306",
+        "MENU:322",
+        "UI_ACTION:9572",
+        "UI_ACTION:9577"
+      ]
+    },
+    {
+      "at": "2026-11-10T13:04:28.394356+00:00",
+      "event": "before-request",
+      "actor": "admin",
+      "method": "PUT",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": "835e83c2-eb9a-4dbb-a1d0-459323b1552a"
+    },
+    {
+      "at": "2026-11-10T13:04:29.913731+00:00",
+      "event": "response",
+      "actor": "admin",
+      "method": "PUT",
+      "path": "/sys/roles/4203/navigation-grants",
+      "commandId": "835e83c2-eb9a-4dbb-a1d0-459323b1552a",
+      "status": 200
+    }
+  ],
+  "evidenceBoundary": "FORMAL_HTTP; browser interactions recorded separately",
+  "mayAddGovernanceNavigation": false,
+  "mayRestoreWorkload": false,
+  "cleanupOnly": false,
+  "assignments": {},
+  "assignmentDrafts": {
+    "A:GRANT": {
+      "stage": "A",
+      "body": {
+        "targetUserId": "3307",
+        "roleIds": [
+          "4203"
+        ],
+        "actionType": "GRANT",
+        "reason": "20261110130107_eb92:A:GRANT",
+        "requestedEndTime": "2026-11-10T13:11:07+00:00"
+      },
+      "report": {
+        "digest": "4509234f0ab61e871572af91835884d74c183f45820729263a13dde6fd2cb228",
+        "targetUserId": "3307",
+        "scope": {
+          "kind": "PLATFORM",
+          "id": "platform"
+        },
+        "roleIds": [
+          "4203"
+        ],
+        "policyEpoch": "17",
+        "entries": [],
+        "canConfirm": false,
+        "requestedEndTime": "2026-11-10T13:11:07Z"
+      }
+    }
+  },
+  "requestRecords": {},
+  "run": "20261110130107_eb92",
+  "start": "2026-11-10T13:01:07+00:00",
+  "firstEnd": "2026-11-10T13:11:07+00:00",
+  "replacementEnd": "2026-11-10T13:26:07+00:00",
+  "cleanupDeadline": "2026-11-10T13:31:07+00:00",
+  "username": "rbac3_enforce_user_20261110130107_eb92",
+  "userCode": "rbac3-six-20261110130107-eb92",
+  "roleCodes": {
+    "R": "ROLE_SIX_20261110130107_EB92",
+    "R2": "ROLE_SIX_AUX_20261110130107_EB92"
+  },
+  "provisionCommandId": "32c44eaa-e917-4b19-a3eb-caeeeb9dc8a1",
+  "createdRoleCodes": [
+    "ROLE_SIX_20261110130107_EB92",
+    "ROLE_SIX_AUX_20261110130107_EB92"
+  ],
+  "currentRoleStages": {
+    "R": "initial"
+  }
+}

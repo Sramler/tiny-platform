@@ -1,0 +1,417 @@
+{
+  "capturedAt": "2026-11-10T12:56:07.076204+00:00",
+  "repositoryHead": "b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b",
+  "basis": "Uncommitted workspace source hashes; git HEAD alone does not identify these changes. Latest affected classes were re-run after the final production delta.",
+  "validationKind": "Component/unit tests with mocked JDBC and real Spring transaction lifecycle where stated; no database runtime acceptance.",
+  "uniqueSchedulingTests": 64,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "deduplication": "58 scheduling cases in combined gate; final gate repeats 29 and adds 6 (3 cancellation + 3 current body read). The latest seven class reports total 64.",
+  "batches": [
+    {
+      "path": "/private/tmp/six-items-final-runtime-gate.log",
+      "finishedAt": "2026-11-10T20:48:07+08:00",
+      "build": "SUCCESS",
+      "totalTests": 106,
+      "schedulingTests": 58,
+      "sha256": "241a40971404f7f370b40b2b784271835b6bac463a952d56c24796707760d13e"
+    },
+    {
+      "path": "/private/tmp/six-items-control-final-gate.log",
+      "finishedAt": "2026-11-10T20:54:52+08:00",
+      "build": "SUCCESS",
+      "totalTests": 35,
+      "schedulingTests": 35,
+      "sha256": "e68dd98a4c4be0c21a538f84fb4e2e71190648a13d8e7f2ab490ca622a333a3e"
+    }
+  ],
+  "reports": [
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.SchedulingDispatchDiagnosticsTest",
+      "report": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.SchedulingDispatchDiagnosticsTest.xml",
+      "counts": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reportSha256": "810e6994dd07d481bcf2ac92c004f4e150b7629cb052cdac0ec45d31eddd562e",
+      "reportModifiedAt": "2026-11-10T12:47:47.383778+00:00",
+      "testCases": [
+        {
+          "name": "diagnosticWriteOwnsAnIndependentTransactionAndCommitsOnlyAfterTheCas",
+          "seconds": "1.606"
+        },
+        {
+          "name": "staleObservationCannotBeUsedForAnotherAttemptOrOriginalIdentity",
+          "seconds": "0.022"
+        },
+        {
+          "name": "trustedDispatchDenialPersistsOnlyTechnicalColumnsWithExactOriginalCas(String)[1]",
+          "seconds": "0.013"
+        },
+        {
+          "name": "trustedDispatchDenialPersistsOnlyTechnicalColumnsWithExactOriginalCas(String)[2]",
+          "seconds": "0.004"
+        },
+        {
+          "name": "trustedDispatchDenialPersistsOnlyTechnicalColumnsWithExactOriginalCas(String)[3]",
+          "seconds": "0.003"
+        },
+        {
+          "name": "trustedDispatchDenialPersistsOnlyTechnicalColumnsWithExactOriginalCas(String)[4]",
+          "seconds": "0.002"
+        },
+        {
+          "name": "expiredOrRevokedOriginalCannotBeReplacedByTheNodeControlPermission",
+          "seconds": "0.038"
+        },
+        {
+          "name": "authorizedNodeTriggerRevalidatesTheOriginalBeforeAndAfterExactDiagnosticRecovery",
+          "seconds": "0.007"
+        },
+        {
+          "name": "noDiagnosticCanCommitInsideTheFailedBusinessTransaction",
+          "seconds": "0.002"
+        },
+        {
+          "name": "changedDiagnosticDuringRecoveryRejectsWithoutASecondAuthorizationOrLeaseChange",
+          "seconds": "0.003"
+        },
+        {
+          "name": "activeTransactionWithoutSynchronizationCannotUseTheDispatchCallbackAsAnEscape",
+          "seconds": "0.017"
+        },
+        {
+          "name": "workerRecordsReservationFailureAfterRollbackAndNeverDispatches",
+          "seconds": "0.418"
+        },
+        {
+          "name": "originalFailureRequiresMatchingDelegationAndUnknownOrTransientFailuresKeepBoundedRetry",
+          "seconds": "0.005"
+        },
+        {
+          "name": "blockedAttemptCannotReachReservationEvenThroughImmediateDispatch",
+          "seconds": "0.002"
+        },
+        {
+          "name": "recoveryRequiresTheExistingCurrentNativeControlCommand",
+          "seconds": "0.002"
+        },
+        {
+          "name": "diagnosticRevisionChangesDoNotRewriteExecutionBindingsAndRecoveredOriginalCanActuallyReserve",
+          "seconds": "0.28"
+        }
+      ]
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.SchedulingDispatchTransactionLifecycleTest",
+      "report": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.SchedulingDispatchTransactionLifecycleTest.xml",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reportSha256": "4a0d7a6e439f8483565a01a46dc54cf8913e272a8389620f3760195117e88015",
+      "reportModifiedAt": "2026-11-10T12:47:47.490192+00:00",
+      "testCases": [
+        {
+          "name": "rollingBackTheSubmissionNeverRunsItsAfterCommitDispatchOrDiagnostic",
+          "seconds": "0.059"
+        },
+        {
+          "name": "anUncommittedCallerCannotSuspendItsTransactionToPersistADiagnostic",
+          "seconds": "0.005"
+        },
+        {
+          "name": "productionAfterCommitHookBlocksImmediatelyAndRestoresTheCommittedOuterContext",
+          "seconds": "0.012"
+        },
+        {
+          "name": "downstreamChainWakeAlsoBlocksInItsOwnTransactionImmediatelyAfterCommit",
+          "seconds": "0.005"
+        },
+        {
+          "name": "afterCommitRestoresCommittedOuterContextAfterRequiresNewReservationRollback",
+          "seconds": "0.004"
+        },
+        {
+          "name": "staleDiagnosticCasDoesNotAlterTheAttemptOrRepeatTheBusinessTransaction",
+          "seconds": "0.004"
+        },
+        {
+          "name": "anImmediateDispatchWithoutAnOuterTransactionRecordsTheRejectionAfterRollback",
+          "seconds": "0.004"
+        },
+        {
+          "name": "diagnosticFailureRollsBackOnlyItsOwnTransactionAndLeavesTheCommittedAttemptForRecovery",
+          "seconds": "0.009"
+        }
+      ]
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.ControlNodeDiagnosticsTest",
+      "report": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.ControlNodeDiagnosticsTest.xml",
+      "counts": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reportSha256": "a18230d52cb76a9c8dc339e205fcdfe6a9af1dd0aa06e4ec6279a7a214d231a2",
+      "reportModifiedAt": "2026-11-10T12:54:41.411922+00:00",
+      "testCases": [
+        {
+          "name": "metadataOnlyRunRevisionDoesNotCreateANewCleanupGenerationOrResetItsBlockedState",
+          "seconds": "0.799"
+        },
+        {
+          "name": "cleanupDenialUsesItsOwnGenerationAndNeverClearsNormalBlocked",
+          "seconds": "0.01"
+        },
+        {
+          "name": "aCompletedCleanupWritesOnlyItsDiagnosticInTheOwningNodeTransaction",
+          "seconds": "0.005"
+        },
+        {
+          "name": "missingOrNullChildStatusCannotEstablishCleanupCompletion",
+          "seconds": "0.003"
+        },
+        {
+          "name": "runningControlFailureKeepsBusinessStateChildIdentityLeaseAndTimeoutClock",
+          "seconds": "0.004"
+        },
+        {
+          "name": "staleFailureCannotApplyAfterCurrentExecutionOrCleanupStateChanged(String)[1]",
+          "seconds": "0.008"
+        },
+        {
+          "name": "staleFailureCannotApplyAfterCurrentExecutionOrCleanupStateChanged(String)[2]",
+          "seconds": "0.003"
+        },
+        {
+          "name": "staleFailureCannotApplyAfterCurrentExecutionOrCleanupStateChanged(String)[3]",
+          "seconds": "0.003"
+        },
+        {
+          "name": "staleFailureCannotApplyAfterCurrentExecutionOrCleanupStateChanged(String)[4]",
+          "seconds": "0.003"
+        },
+        {
+          "name": "staleFailureCannotApplyAfterCurrentExecutionOrCleanupStateChanged(String)[5]",
+          "seconds": "0.003"
+        },
+        {
+          "name": "staleFailureCannotApplyAfterCurrentExecutionOrCleanupStateChanged(String)[6]",
+          "seconds": "0.003"
+        },
+        {
+          "name": "historicalCancelledNodeWithSettledChildAndNoCleanupWorkIsANoOp",
+          "seconds": "0.003"
+        },
+        {
+          "name": "controlFailureCannotEscapeAnUncommittedBusinessTransaction",
+          "seconds": "0.003"
+        },
+        {
+          "name": "completedHistoricalSubchainIsNotAControlOrCleanupCandidate(String)[1]",
+          "seconds": "0.002"
+        },
+        {
+          "name": "completedHistoricalSubchainIsNotAControlOrCleanupCandidate(String)[2]",
+          "seconds": "0.002"
+        },
+        {
+          "name": "completedHistoricalSubchainIsNotAControlOrCleanupCandidate(String)[3]",
+          "seconds": "0.002"
+        },
+        {
+          "name": "onlyExplicitTerminalChildStatusesCanEstablishCleanupCompletion(String)[1]",
+          "seconds": "0.002"
+        },
+        {
+          "name": "onlyExplicitTerminalChildStatusesCanEstablishCleanupCompletion(String)[2]",
+          "seconds": "0.002"
+        },
+        {
+          "name": "onlyExplicitTerminalChildStatusesCanEstablishCleanupCompletion(String)[3]",
+          "seconds": "0.002"
+        },
+        {
+          "name": "onlyExplicitTerminalChildStatusesCanEstablishCleanupCompletion(String)[4]",
+          "seconds": "0.001"
+        }
+      ]
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.SchedulingControlCleanupMigrationTest",
+      "report": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.SchedulingControlCleanupMigrationTest.xml",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reportSha256": "116394b5f34860ada527b920bb4b561d5efcc29b7fb2e2e7c657ab913af6fae0",
+      "reportModifiedAt": "2026-11-10T12:47:47.535761+00:00",
+      "testCases": [
+        {
+          "name": "cleanupGenerationUsesOnlyStatusTransitionsAndLeavesOptimisticLockingAndExistingDiagnosticsIntact",
+          "seconds": "0.001"
+        },
+        {
+          "name": "cleanupHistoryIsIsolatedByInstanceAndStableParentStateGeneration",
+          "seconds": "0.0"
+        }
+      ]
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.service.ChainControlRuntimeTransactionTest",
+      "report": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.ChainControlRuntimeTransactionTest.xml",
+      "counts": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reportSha256": "294d6229221d217b00341fb346d204f4a03909d2d918628ae7c077c31e7b177f",
+      "reportModifiedAt": "2026-11-10T12:54:42.241893+00:00",
+      "testCases": [
+        {
+          "name": "scanningUsesAStableCursorAndDoesNotKeepSelectingTheFirstPage",
+          "seconds": "0.584"
+        },
+        {
+          "name": "oneChildOriginalRejectionRollsBackTheEntireCancellationAndBlocksOnlyTheParentCleanup",
+          "seconds": "0.065"
+        },
+        {
+          "name": "settledCancelledNodeCompletesOnlyItsExistingCleanupDiagnosticWithoutRewritingItsBusinessTerminal",
+          "seconds": "0.01"
+        },
+        {
+          "name": "pauseBarrierUsesTheLockedCurrentRunStateEvenIfDiscoverySawAnOlderTerminalState",
+          "seconds": "0.028"
+        },
+        {
+          "name": "committedOuterSubmissionAdvancesOnlyAfterCommitWithoutRecursiveSynchronization",
+          "seconds": "0.054"
+        },
+        {
+          "name": "joinRecomputesCurrentDependenciesUnderLocksInsteadOfUsingDiscoveryState",
+          "seconds": "0.01"
+        },
+        {
+          "name": "rejectedNodeRollsBackBeforeDiagnosisAndDoesNotStarveAnIndependentBranch",
+          "seconds": "0.015"
+        },
+        {
+          "name": "cancellationOfAnUnstartedChildGraphConvergesWithoutExecutingItsControls",
+          "seconds": "0.039"
+        },
+        {
+          "name": "finalParentRejectionRollsBackAlreadyStagedChildControlsAndChildRunCancellation",
+          "seconds": "0.012"
+        },
+        {
+          "name": "uncommittedOuterSubmissionDefersAllControlWorkAndRollbackRunsNothing",
+          "seconds": "0.003"
+        },
+        {
+          "name": "aChildCreationAndItsParentReferenceRollBackTogetherOnFinalOriginalRejection",
+          "seconds": "0.008"
+        },
+        {
+          "name": "runningSubchainPollRetainsItsChildAndDoesNotStartAnotherExecution",
+          "seconds": "0.006"
+        }
+      ]
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingDispatchRecoveryControllerTest",
+      "report": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.controller.SchedulingDispatchRecoveryControllerTest.xml",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reportSha256": "74d5c3a447bba929f614bb5729861519669df1d282c2f614c0e46499b9df07f4",
+      "reportModifiedAt": "2026-11-10T12:48:07.682510+00:00",
+      "testCases": [
+        {
+          "name": "originalExpiryAtFinalRecoveryFenceRollsBackAndRemainsForbidden",
+          "seconds": "1.852"
+        },
+        {
+          "name": "unavailableOriginalIsForbiddenThroughTheExistingNodeTriggerServiceEvenWhenTechnicallyReady(String)[1]",
+          "seconds": "0.086"
+        },
+        {
+          "name": "unavailableOriginalIsForbiddenThroughTheExistingNodeTriggerServiceEvenWhenTechnicallyReady(String)[2]",
+          "seconds": "0.058"
+        }
+      ]
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingRuntimeDetailCurrentReadTest",
+      "report": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.pbac.SchedulingRuntimeDetailCurrentReadTest.xml",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reportSha256": "ca8eb4b2b82ede0c603f4ba28f132bd54da05a4908b2ef9ffc0d4ebb59cd4d0a",
+      "reportModifiedAt": "2026-11-10T12:54:42.798973+00:00",
+      "testCases": [
+        {
+          "name": "rejectedCurrentObjectNeverReadsThePrivateBody",
+          "seconds": "0.433"
+        },
+        {
+          "name": "bodyAndPolicyFactsUseTheSameLockedCurrentObject(boolean)[1]",
+          "seconds": "0.069"
+        },
+        {
+          "name": "bodyAndPolicyFactsUseTheSameLockedCurrentObject(boolean)[2]",
+          "seconds": "0.053"
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/ChainControlRuntime.java": "e9f023136acfd9a5265ae3a2440ea97b8857ef5f8b00442ad21a4b967391d151",
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingDispatchDiagnostics.java": "7ddf85843e9013ab902acc0d7ff11a3a53e2af9b255104f835f7deb930d7aee4",
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingService.java": "c870b273af76ed984e3864a189d4b2fab196431a3a83f4df908d104071538fd5",
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/TaskWorkerService.java": "ee866886d03b58502bdeea76087e03876c52a70ef2ac74114862ca84f1e35a15",
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/delegation/SchedulingAuthorizationFailure.java": "2c98743d7ae33945886b3d61a023d693bd4c698e3c5a7575c62359ca107b993c",
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/pbac/JdbcSchedulingRuntimeQueries.java": "c2beac00865bbe6c0a4dc29ec9d053b964626514d5d91d149e1b33d54d517cee",
+    "tiny-scheduling/tiny-scheduling-runtime/src/main/resources/db/changelog/518-scheduling-control-cleanup-diagnostics.yaml": "079c70a30c2c9c2cf66b2259b611eb9f9d82c9f149ec03a629b12b26760b1ad4",
+    "tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml": "587b3e555257cf537004d49372735ba1d015a0bfa97d26c5ec1ff103a2a87ee9",
+    "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts": "cda299efb94baeb1a3d29ccbcac82afb9f69863f797228cb8c4f9dda76fe9d09",
+    "tiny-scheduling/tiny-scheduling-ui/src/pages/ExecutionLog.vue": "fd80d6d16de8af55be227703aba54119bd1ffd66f5d80ffd28833540fe56d52e",
+    "tiny-platform-ui/src/__tests__/module-pages/ExecutionLog.test.ts": "5a43ba280c8776dd8fb3ca26d206f4a593a8e9c1d5b543677a32ec5dab97ae4a",
+    "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingDispatchDiagnosticsTest.java": "15d97143a36ddb5bea94e2cd124960e9552a2ebdf626b176643595db24261a3a",
+    "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingDispatchTransactionLifecycleTest.java": "00c447cf0d4df8c8edb664cb8d464b2e0e2bc7ede7361214433aa7a52f5193a3",
+    "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/ControlNodeDiagnosticsTest.java": "0e142939022d5c8f5a50aeac1687cc66c8a4321fd6bb25fc96b39fb720396ac3",
+    "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/SchedulingControlCleanupMigrationTest.java": "f0e1243adfa3b223b0824ae035703f0bec6847641ecf6c1b12b99b7cecb82c13",
+    "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/service/ChainControlRuntimeTransactionTest.java": "32cc1f3741fb69d77af0feeafa35f056105c206225d6ae9529ede76a5fb2a53e",
+    "tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingDispatchRecoveryControllerTest.java": "c0a67bfc7016376b288b2465798c88fd3ca637c849f2e6c4cd70e2cb3cac5e3d",
+    "tiny-scheduling/tiny-scheduling-runtime/src/test/java/com/tiny/platform/infrastructure/scheduling/pbac/SchedulingRuntimeDetailCurrentReadTest.java": "a854dc7b78f14604c9c6222b6c0fb65904db8d049e1f713131935a4a0044fdbe"
+  },
+  "frontend": {
+    "executionLogTests": 7,
+    "testLog": "/private/tmp/six-items-control-cleanup-ui-test.log",
+    "testLogSha256": "f0e2428cdb41854a7f77b4fb7c6cc6a10f4fb9c7dcc71511088bb782470bb89e",
+    "typecheckExit": 0,
+    "typecheckLog": "/private/tmp/six-items-control-cleanup-ui-typecheck.log"
+  },
+  "notEstablished": [
+    "Actual SpringLiquibase 518 startup and MySQL trigger behavior were not established by these tests.",
+    "No new real background BLOCKED/recovery/contended CAS run was performed by this agent.",
+    "No historical scheduling instance, delegation, role, database row, or service lifecycle was mutated by this agent."
+  ]
+}

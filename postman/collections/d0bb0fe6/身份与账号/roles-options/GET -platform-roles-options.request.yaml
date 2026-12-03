@@ -1,0 +1,49 @@
+$kind: http-request
+id: 1051617e-9c2d-5a9e-8e49-bf21ade674dc
+name: GET /platform/roles/options
+description: |-
+  GET /platform/roles/options
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `keyword`（String · 可选）。
+
+  查询参数 `limit`（Integer · 可选，默认 200）。
+
+  查询参数 `targetUserId`（Long · 可选）。
+
+  查询参数 `actionType`（String · 可选）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：使用获准的平台活动作用域。Query：keyword 可省略，limit 默认 200。通用选择只传 keyword、limit。审批候选查询同时发送 targetUserId 和 actionType（GRANT 或 REVOKE），此时 limit 为 1–500。撤销候选的 assignmentId 和 assignmentRevision 为字符串，提交时保留原值。
+
+  示例标识为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/identityaccess/adapter/web/role/PlatformRoleLookupController.java:25`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/roles/options?limit=200"
+method: GET
+queryParams:
+  - key: keyword
+    value: "{{keyword}}"
+    disabled: true
+    description: String · 可选
+  - key: limit
+    value: "200"
+    description: Integer · 可选，默认 200
+  - key: targetUserId
+    value: "{{targetUserId}}"
+    disabled: true
+    description: Long · 可选
+  - key: actionType
+    value: "{{actionType}}"
+    disabled: true
+    description: String · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("角色规则或选项响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-roles-options.resources/examples
+order: 1000

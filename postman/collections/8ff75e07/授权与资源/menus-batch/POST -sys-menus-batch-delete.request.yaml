@@ -1,0 +1,43 @@
+$kind: http-request
+id: 8fe75c3b-0b5f-53a1-b5c8-a9b60336f2be
+name: POST /sys/menus/batch/delete
+description: |-
+  POST /sys/menus/batch/delete
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `ids`：`List<?>`
+
+  前端调用契约：Body ids 必填，包含 1–100 个不同的正 JSON 整数，取选中菜单的 id。 使用当前会话及其 CSRF。
+
+  示例数据为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:68`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/batch/delete"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        {{menuId}}
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("菜单响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/POST -sys-menus-batch-delete.resources/examples
+order: 1000

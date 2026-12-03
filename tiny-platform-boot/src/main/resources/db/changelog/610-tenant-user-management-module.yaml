@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: 610-product-function-module
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE product_function_module (
+                module_code VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                module_name VARCHAR(100) NOT NULL,
+                PRIMARY KEY (module_code)
+              ) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COMMENT='产品共享功能模块';
+  - changeSet:
+      id: 610-menu-function-module-binding
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE menu_function_module_binding (
+                resource_level VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                route_path VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+                module_code VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                entry_kind VARCHAR(12) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                PRIMARY KEY (resource_level,route_path),
+                KEY ix_menu_module_code (module_code),
+                CONSTRAINT ck_menu_module_scope CHECK (resource_level IN ('PLATFORM','TENANT')),
+                CONSTRAINT ck_menu_module_entry CHECK (entry_kind IN ('DIRECT','REFERENCE')),
+                CONSTRAINT fk_menu_product_module FOREIGN KEY (module_code) REFERENCES product_function_module(module_code)
+              ) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COMMENT='各作用域的产品路由与共享功能模块';
+  - changeSet:
+      id: 610-tenant-user-management-entries
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO product_function_module(module_code,module_name)
+              VALUES ('tenant-user-management','租户用户管理');
+              INSERT INTO menu_function_module_binding(resource_level,route_path,module_code,entry_kind)
+              VALUES ('TENANT','/system/user','tenant-user-management','DIRECT'),
+                     ('PLATFORM','/platform/users/tenant-stewardship','tenant-user-management','REFERENCE');

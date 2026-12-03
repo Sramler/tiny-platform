@@ -1,0 +1,21 @@
+{
+  "actorId": "1481",
+  "scope": "PLATFORM",
+  "recordedAt": "2026-11-17T04:00:29.665626+00:00",
+  "businessWrites": 0,
+  "authorizationWrites": 0,
+  "checks": [
+    {
+      "path": "/platform/workload-sources/workloads?targetScopeType=PLATFORM",
+      "status": 403,
+      "code": 40301,
+      "message": null
+    },
+    {
+      "path": "/platform/workload-sources/workloads?targetScopeType=TENANT&targetScopeId=1",
+      "status": 403,
+      "code": 40301,
+      "message": null
+    }
+  ]
+}

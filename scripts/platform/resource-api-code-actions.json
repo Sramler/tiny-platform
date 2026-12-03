@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "actions": [
+    {
+      "permissionCode": "platform:scheduling:run-control:read",
+      "evidence": [
+        "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/ChainRunControlMetadata.java",
+        "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ChainRunControlHttpMetadata.java",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/PlatformChainRunControlController.java"
+      ]
+    },
+    {
+      "permissionCode": "platform:scheduling:run-control:pause",
+      "evidence": [
+        "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/ChainRunControlMetadata.java",
+        "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ChainRunControlHttpMetadata.java",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/PlatformChainRunControlController.java"
+      ]
+    },
+    {
+      "permissionCode": "platform:scheduling:run-control:resume",
+      "evidence": [
+        "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/application/pbac/ChainRunControlMetadata.java",
+        "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ChainRunControlHttpMetadata.java",
+        "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/PlatformChainRunControlController.java"
+      ]
+    }
+  ]
+}

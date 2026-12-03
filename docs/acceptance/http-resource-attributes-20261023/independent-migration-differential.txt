@@ -1,0 +1,2 @@
+comparisons=182574 differences=0
+bindings=56 routes=406 runtimeProjectionChecks=812 missingAttributes=0 mismatches=0

@@ -1,0 +1,494 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.tiny:tiny-identity-access-management:jar:1.0.0
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-clean-plugin is missing. @ line 33, column 15
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.tiny:tiny-access-control-web:jar:1.0.0
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-clean-plugin is missing. @ line 28, column 27
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] tiny-platform                                                      [pom]
+[INFO] tiny-runtime-version                                               [jar]
+[INFO] tiny-web-api                                                       [jar]
+[INFO] tiny-access-control                                                [jar]
+[INFO] Tiny Idempotent                                                    [pom]
+[INFO] tiny-idempotent-api                                                [jar]
+[INFO] tiny-idempotent-core                                               [jar]
+[INFO] tiny-identity-access                                               [jar]
+[INFO] tiny-identity-access-jpa                                           [jar]
+[INFO] tiny-tenant-management                                             [jar]
+[INFO] tiny-tenant-management-jpa                                         [jar]
+[INFO] tiny-identity-access-spring                                        [jar]
+[INFO] tiny-access-control-web-api                                        [jar]
+[INFO] tiny-access-control-jpa                                            [jar]
+[INFO] Tiny Workforce                                                     [pom]
+[INFO] tiny-workforce-api                                                 [jar]
+[INFO] tiny-workforce-jpa                                                 [jar]
+[INFO] Tiny Audit                                                         [pom]
+[INFO] tiny-audit-api                                                     [jar]
+[INFO] tiny-audit-jpa                                                     [jar]
+[INFO] Tiny Audit Spring                                                  [jar]
+[INFO] tiny-access-control-spring                                         [jar]
+[INFO] tiny-access-control-web                                            [jar]
+[INFO] 
+[INFO] -----------------------< com.tiny:tiny-platform >-----------------------
+[INFO] Building tiny-platform 1.0.0                                      [1/23]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------------------< com.tiny:tiny-runtime-version >--------------------
+[INFO] Building tiny-runtime-version 1.0.0                               [2/23]
+[INFO]   from tiny-runtime-version/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-runtime-version ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-runtime-version/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-runtime-version ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-runtime-version ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-runtime-version/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-runtime-version ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-runtime-version ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.tiny:tiny-web-api >------------------------
+[INFO] Building tiny-web-api 1.0.0                                       [3/23]
+[INFO]   from tiny-web-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-web-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-web-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-web-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-web-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-web-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-web-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-web-api ---
+[INFO] 
+[INFO] --------------------< com.tiny:tiny-access-control >--------------------
+[INFO] Building tiny-access-control 1.0.0                                [4/23]
+[INFO]   from tiny-access-control/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-access-control ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-access-control ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-access-control ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-access-control ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-access-control ---
+[INFO] 
+[INFO] ----------------------< com.tiny:tiny-idempotent >----------------------
+[INFO] Building Tiny Idempotent 1.0.0                                    [5/23]
+[INFO]   from tiny-idempotent/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --------------------< com.tiny:tiny-idempotent-api >--------------------
+[INFO] Building tiny-idempotent-api 1.0.0                                [6/23]
+[INFO]   from tiny-idempotent/tiny-idempotent-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-idempotent-api ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-idempotent-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-idempotent-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-idempotent/tiny-idempotent-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-idempotent-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-idempotent-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -------------------< com.tiny:tiny-idempotent-core >--------------------
+[INFO] Building tiny-idempotent-core 1.0.0                               [7/23]
+[INFO]   from tiny-idempotent/tiny-idempotent-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-idempotent-core ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-idempotent/tiny-idempotent-core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-idempotent-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-idempotent-core ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-idempotent/tiny-idempotent-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-idempotent-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-idempotent-core ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -------------------< com.tiny:tiny-identity-access >--------------------
+[INFO] Building tiny-identity-access 1.0.0                               [8/23]
+[INFO]   from tiny-identity-access/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-identity-access ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-identity-access ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-identity-access ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-identity-access/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-identity-access ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-identity-access ---
+[INFO] 
+[INFO] -----------------< com.tiny:tiny-identity-access-jpa >------------------
+[INFO] Building tiny-identity-access-jpa 1.0.0                           [9/23]
+[INFO]   from tiny-identity-access-jpa/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-identity-access-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-identity-access-jpa/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-identity-access-jpa ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-identity-access-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-identity-access-jpa/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-identity-access-jpa ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-identity-access-jpa ---
+[INFO] 
+[INFO] ------------------< com.tiny:tiny-tenant-management >-------------------
+[INFO] Building tiny-tenant-management 1.0.0                            [10/23]
+[INFO]   from tiny-tenant-management/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-tenant-management ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-tenant-management ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-tenant-management ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-tenant-management/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-tenant-management ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-tenant-management ---
+[INFO] 
+[INFO] ----------------< com.tiny:tiny-tenant-management-jpa >-----------------
+[INFO] Building tiny-tenant-management-jpa 1.0.0                        [11/23]
+[INFO]   from tiny-tenant-management-jpa/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-tenant-management-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-tenant-management-jpa/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-tenant-management-jpa ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-tenant-management-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-tenant-management-jpa/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-tenant-management-jpa ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-tenant-management-jpa ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------< com.tiny:tiny-identity-access-spring >----------------
+[INFO] Building tiny-identity-access-spring 1.0.0                       [12/23]
+[INFO]   from tiny-identity-access-spring/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-identity-access-spring ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-identity-access-spring/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-identity-access-spring ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-identity-access-spring ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-identity-access-spring/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-identity-access-spring ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-identity-access-spring ---
+[INFO] 
+[INFO] ----------------< com.tiny:tiny-access-control-web-api >----------------
+[INFO] Building tiny-access-control-web-api 1.0.0                       [13/23]
+[INFO]   from tiny-access-control-web-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-access-control-web-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-web-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-access-control-web-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-access-control-web-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-web-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-access-control-web-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-access-control-web-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ------------------< com.tiny:tiny-access-control-jpa >------------------
+[INFO] Building tiny-access-control-jpa 1.0.0                           [14/23]
+[INFO]   from tiny-access-control-jpa/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-access-control-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-jpa/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-access-control-jpa ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-access-control-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-jpa/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-access-control-jpa ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-access-control-jpa ---
+[INFO] 
+[INFO] ----------------------< com.tiny:tiny-workforce >-----------------------
+[INFO] Building Tiny Workforce 1.0.0                                    [15/23]
+[INFO]   from tiny-workforce/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --------------------< com.tiny:tiny-workforce-api >---------------------
+[INFO] Building tiny-workforce-api 1.0.0                                [16/23]
+[INFO]   from tiny-workforce/tiny-workforce-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-workforce-api ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-workforce-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-workforce-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-workforce/tiny-workforce-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-workforce-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-workforce-api ---
+[INFO] 
+[INFO] --------------------< com.tiny:tiny-workforce-jpa >---------------------
+[INFO] Building tiny-workforce-jpa 1.0.0                                [17/23]
+[INFO]   from tiny-workforce/tiny-workforce-jpa/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-workforce-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-workforce/tiny-workforce-jpa/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-workforce-jpa ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-workforce-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-workforce/tiny-workforce-jpa/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-workforce-jpa ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-workforce-jpa ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ------------------------< com.tiny:tiny-audit >-------------------------
+[INFO] Building Tiny Audit 1.0.0                                        [18/23]
+[INFO]   from tiny-audit/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ----------------------< com.tiny:tiny-audit-api >-----------------------
+[INFO] Building tiny-audit-api 1.0.0                                    [19/23]
+[INFO]   from tiny-audit/tiny-audit-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-audit-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-audit/tiny-audit-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-audit-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-audit-api ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-audit/tiny-audit-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-audit-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-audit-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------------< com.tiny:tiny-audit-jpa >-----------------------
+[INFO] Building tiny-audit-jpa 1.0.0                                    [20/23]
+[INFO]   from tiny-audit/tiny-audit-jpa/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-audit-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-audit/tiny-audit-jpa/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-audit-jpa ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-audit-jpa ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-audit/tiny-audit-jpa/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-audit-jpa ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-audit-jpa ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------------< com.tiny:tiny-audit-spring >---------------------
+[INFO] Building Tiny Audit Spring 1.0.0                                 [21/23]
+[INFO]   from tiny-audit/tiny-audit-spring/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-audit-spring ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-audit/tiny-audit-spring/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-audit-spring ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-audit-spring ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-audit/tiny-audit-spring/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-audit-spring ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-audit-spring ---
+[INFO] 
+[INFO] ----------------< com.tiny:tiny-access-control-spring >-----------------
+[INFO] Building tiny-access-control-spring 1.0.0                        [22/23]
+[INFO]   from tiny-access-control-spring/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-access-control-spring ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-spring/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-access-control-spring ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-access-control-spring ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-spring/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-access-control-spring ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-access-control-spring ---
+[INFO] 
+[INFO] ------------------< com.tiny:tiny-access-control-web >------------------
+[INFO] Building tiny-access-control-web 1.0.0                           [23/23]
+[INFO]   from tiny-access-control-web/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (remove-retired-http-authorization-classes) @ tiny-access-control-web ---
+[INFO] Deleting /Users/bliu/code/tiny-platform/tiny-access-control-web/target/classes/com/tiny/platform/accesscontrol/adapter/web/pbac (includes = [PbacAuthorizationManager*.class, PbacHttpBindingCatalog*.class, HttpResourceAttributes*.class, HttpResourceAdmission*.class], excludes = [])
+[INFO] Deleting /Users/bliu/code/tiny-platform/tiny-access-control-web/target/test-classes/com/tiny/platform/accesscontrol/adapter/web/pbac (includes = [PbacAuthorizationManagerTest*.class, PbacHttpBindingCatalogTest*.class, PersistentHttpBindingCatalogTest*.class, *ResourceAttributesTest*.class, HttpResourceAdmissionTest*.class], excludes = [])
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tiny-access-control-web ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-web/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ tiny-access-control-web ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 33 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/bliu/code/tiny-platform/tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleConstraintRuleController.java: /Users/bliu/code/tiny-platform/tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleConstraintRuleController.java使用或覆盖了已过时的 API。
+[INFO] /Users/bliu/code/tiny-platform/tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleConstraintRuleController.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tiny-access-control-web ---
+[INFO] skip non existing resourceDirectory /Users/bliu/code/tiny-platform/tiny-access-control-web/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ tiny-access-control-web ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 43 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.1:test (default-test) @ tiny-access-control-web ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationHttpBindingTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.195 s -- in com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationHttpBindingTest
+[INFO] Running com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationUseCaseHttpTest
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+22:44:38.803 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.1.3.Final
+22:44:39.181 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:44:39.182 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:44:39.186 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 2 ms
+22:44:39.362 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:44:39.362 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:44:39.362 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:44:39.425 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:44:39.426 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:44:39.426 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.602 s -- in com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationUseCaseHttpTest
+[INFO] Running com.tiny.platform.accesscontrol.adapter.web.pbac.JdbcHttpResourceBindingSourceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.710 s -- in com.tiny.platform.accesscontrol.adapter.web.pbac.JdbcHttpResourceBindingSourceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for tiny-platform 1.0.0:
+[INFO] 
+[INFO] tiny-platform ...................................... SUCCESS [  0.002 s]
+[INFO] tiny-runtime-version ............................... SUCCESS [  0.480 s]
+[INFO] tiny-web-api ....................................... SUCCESS [  0.181 s]
+[INFO] tiny-access-control ................................ SUCCESS [  0.065 s]
+[INFO] Tiny Idempotent .................................... SUCCESS [  0.001 s]
+[INFO] tiny-idempotent-api ................................ SUCCESS [  0.056 s]
+[INFO] tiny-idempotent-core ............................... SUCCESS [  0.105 s]
+[INFO] tiny-identity-access ............................... SUCCESS [  0.056 s]
+[INFO] tiny-identity-access-jpa ........................... SUCCESS [  0.161 s]
+[INFO] tiny-tenant-management ............................. SUCCESS [  0.039 s]
+[INFO] tiny-tenant-management-jpa ......................... SUCCESS [  0.039 s]
+[INFO] tiny-identity-access-spring ........................ SUCCESS [  0.224 s]
+[INFO] tiny-access-control-web-api ........................ SUCCESS [  0.032 s]
+[INFO] tiny-access-control-jpa ............................ SUCCESS [  0.088 s]
+[INFO] Tiny Workforce ..................................... SUCCESS [  0.000 s]
+[INFO] tiny-workforce-api ................................. SUCCESS [  0.035 s]
+[INFO] tiny-workforce-jpa ................................. SUCCESS [  0.031 s]
+[INFO] Tiny Audit ......................................... SUCCESS [  0.000 s]
+[INFO] tiny-audit-api ..................................... SUCCESS [  0.012 s]
+[INFO] tiny-audit-jpa ..................................... SUCCESS [  0.021 s]
+[INFO] Tiny Audit Spring .................................. SUCCESS [  0.100 s]
+[INFO] tiny-access-control-spring ......................... SUCCESS [  0.149 s]
+[INFO] tiny-access-control-web ............................ SUCCESS [  7.029 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.631 s
+[INFO] Finished at: 2026-10-31T22:44:40+08:00
+[INFO] ------------------------------------------------------------------------

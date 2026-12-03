@@ -1,0 +1,25 @@
+FROM debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       openssh-server perl libdbi-perl libdbd-mysql-perl libdbd-pg-perl \
+       mariadb-client postgresql-client redis-tools ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /etc/ssh/ssh_host_* \
+    && useradd --uid 10001 --create-home --shell /bin/sh --password '*' scheduler \
+    && mkdir -p /run/sshd /opt/tiny-scheduling /run/tiny-scheduling-jobs \
+    && chown scheduler:scheduler /opt/tiny-scheduling
+
+COPY start-sshd.sh /opt/tiny-scheduling/start-sshd.sh
+COPY run-job.sh /opt/tiny-scheduling/run-job.sh
+COPY sshd_config /opt/tiny-scheduling/sshd_config
+
+RUN chmod 0555 /opt/tiny-scheduling/start-sshd.sh /opt/tiny-scheduling/run-job.sh \
+    && chmod 0444 /opt/tiny-scheduling/sshd_config \
+    && perl -MDBI -MDBD::mysql -MDBD::Pg -e 1
+
+USER 10001:10001
+EXPOSE 2222
+ENTRYPOINT ["/bin/sh", "/opt/tiny-scheduling/start-sshd.sh"]

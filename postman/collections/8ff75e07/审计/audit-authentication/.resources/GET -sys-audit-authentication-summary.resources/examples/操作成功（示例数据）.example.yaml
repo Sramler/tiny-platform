@@ -1,0 +1,53 @@
+$kind: http-example
+id: 56e2b42a-8082-5f2d-9b6b-32f6852aacb2
+request:
+  url: "{{baseUrl}}/sys/audit/authentication/summary"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: tenantId
+      value: "{{tenantId}}"
+      disabled: true
+      description: Long
+    - key: userId
+      value: "{{userId}}"
+      disabled: true
+      description: Long
+    - key: username
+      value: "{{username}}"
+      disabled: true
+      description: String
+    - key: eventType
+      value: "{{eventType}}"
+      disabled: true
+      description: String
+    - key: success
+      value: "{{success}}"
+      disabled: true
+      description: Boolean
+    - key: startTime
+      value: "{{startTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: endTime
+      value: "{{endTime}}"
+      disabled: true
+      description: LocalDateTime
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "totalCount": 0,
+        "successCount": 0,
+        "failureCount": 0,
+        "loginSuccessCount": 0,
+        "loginFailureCount": 0,
+        "eventTypeCounts": []
+      }
+order: 1000

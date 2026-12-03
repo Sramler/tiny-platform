@@ -1,0 +1,14 @@
+[
+  {
+    "operation": "revoke",
+    "status": 200
+  },
+  {
+    "operation": "emptyReadback",
+    "status": 200
+  },
+  {
+    "operation": "delete",
+    "status": 204
+  }
+]

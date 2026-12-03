@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 402-pbac-access-definition-revision
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE role ADD COLUMN definition_revision BIGINT NOT NULL DEFAULT 1;
+              ALTER TABLE permission ADD COLUMN definition_revision BIGINT NOT NULL DEFAULT 1;
+              ALTER TABLE role ADD CONSTRAINT chk_role_definition_revision CHECK(definition_revision > 0);
+              ALTER TABLE permission ADD CONSTRAINT chk_permission_definition_revision CHECK(definition_revision > 0);
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_role_definition_revision BEFORE UPDATE ON role FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.role_level <=> OLD.role_level)
+                  OR NOT (NEW.code <=> OLD.code) OR NOT (NEW.name <=> OLD.name)
+                  OR NOT (NEW.description <=> OLD.description) OR NOT (NEW.enabled <=> OLD.enabled)
+                  OR NOT (NEW.builtin <=> OLD.builtin) OR NOT (NEW.risk_level <=> OLD.risk_level)
+                  OR NOT (NEW.approval_mode <=> OLD.approval_mode) THEN
+                  SET NEW.definition_revision = OLD.definition_revision + 1;
+                ELSE
+                  SET NEW.definition_revision = OLD.definition_revision;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_permission_definition_revision BEFORE UPDATE ON permission FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.permission_code <=> OLD.permission_code)
+                  OR NOT (NEW.permission_name <=> OLD.permission_name) OR NOT (NEW.module_code <=> OLD.module_code)
+                  OR NOT (NEW.action_code <=> OLD.action_code) OR NOT (NEW.permission_type <=> OLD.permission_type)
+                  OR NOT (NEW.description <=> OLD.description) OR NOT (NEW.enabled <=> OLD.enabled)
+                  OR NOT (NEW.built_in_flag <=> OLD.built_in_flag) THEN
+                  SET NEW.definition_revision = OLD.definition_revision + 1;
+                ELSE
+                  SET NEW.definition_revision = OLD.definition_revision;
+                END IF;
+              END

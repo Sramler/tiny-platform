@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "84046d59-8a9e-5c16-85f1-c683f25687b8",
+  "name": "查询成功，结果为空",
+  "request": {
+    "message": {
+      "content": "{\n  \"aggregateType\": \"invoice\",\n  \"aggregateId\": \"42\"\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "67feb2cc-773c-5579-b172-49aca04d4371",
+        "type": "incoming",
+        "content": "{\n  \"items\": []\n}"
+      }
+    ]
+  }
+}

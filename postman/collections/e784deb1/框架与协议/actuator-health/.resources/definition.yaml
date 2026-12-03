@@ -1,0 +1,4 @@
+$kind: collection
+id: 81ad11ea-410a-54e1-b4c1-83435de4eb41
+name: actuator/health
+order: 2000

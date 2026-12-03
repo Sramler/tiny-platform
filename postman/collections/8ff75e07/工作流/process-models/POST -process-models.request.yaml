@@ -1,0 +1,52 @@
+$kind: http-request
+id: fc203f7f-b2b3-5846-8d6b-20da902ae48d
+name: POST /process/models
+description: |-
+  POST /process/models
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `modelKey`：`String`，校验声明 `[{"name": "Size", "args": {"max": 128}}]`
+  - `name`：`String`，校验声明 `[{"name": "Size", "args": {"max": 200}}]`
+  - `description`：`String`，校验声明 `[{"name": "Size", "args": {"max": 1000}}]`
+  - `version`：`Integer`，校验声明 `[{"name": "Min", "args": {"value": 1}}]`
+  - `bpmnXml`：`String`
+  - `svg`：`String`
+
+  前端调用契约：Body 提交 BPMN XML 字符串 bpmnXml，可带 modelKey、name、description、version（正整数）及 svg。返回保存后的模型及 id。
+
+  使用获准的同源会话。提交须携带本会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/model/ProcessModelController.java:47`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/models"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "modelKey": "example_process",
+      "name": "演示流程模型",
+      "description": "演示",
+      "version": 1,
+      "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:example\">\n  <process id=\"example_process\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><endEvent id=\"end\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n  </process>\n</definitions>"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("流程模型响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/POST -process-models.resources/examples
+order: 2000

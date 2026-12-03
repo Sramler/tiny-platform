@@ -1,0 +1,10 @@
+{
+  "baseline": 1,
+  "enabledSource": 0,
+  "negatedRequirement": 0,
+  "disabledSuccessor": 0,
+  "missingSuccessorApis": 0,
+  "changedSourcePath": 0,
+  "finalAction": "ROLLBACK",
+  "status": "passed"
+}

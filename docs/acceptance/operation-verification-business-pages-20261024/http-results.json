@@ -1,0 +1,534 @@
+[
+  {
+    "time": "2026-10-24 22:54:04.206",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "3ef8f741f0df402fa8c790921f3514f5"
+  },
+  {
+    "time": "2026-10-24 22:54:05.473",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "ace029e63cbc49338f02fb33bd8bffff"
+  },
+  {
+    "time": "2026-10-24 22:54:06.700",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "8fbf4f05e0894b529d1f304453db2b33"
+  },
+  {
+    "time": "2026-10-24 22:54:07.942",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 403,
+    "requestId": "0faee51bacb0459497f7916f6a871e9c"
+  },
+  {
+    "time": "2026-10-24 22:54:11.020",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "531a95865aad459bbab8651325eef4f5"
+  },
+  {
+    "time": "2026-10-24 22:54:11.955",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "e909b118ea264604b08015d265239511"
+  },
+  {
+    "time": "2026-10-24 22:54:25.803",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "20359df94f1e4f058505a1a3a54c54a2"
+  },
+  {
+    "time": "2026-10-24 22:54:26.985",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "b887580e71044caa897fe967cc8fe896"
+  },
+  {
+    "time": "2026-10-24 22:54:34.554",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "b49d98ca41424c2b876ed207fee39322"
+  },
+  {
+    "time": "2026-10-24 22:54:35.799",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "7d03718df8064cf0bcb978927ce65c5d"
+  },
+  {
+    "time": "2026-10-24 22:54:37.015",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "e02d6e83376d48f3b1452f4ea3790c01"
+  },
+  {
+    "time": "2026-10-24 22:54:37.821",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "270d848ab1f44ed386297ccc3d15f8b5"
+  },
+  {
+    "time": "2026-10-24 22:54:38.273",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "251239a77f0248d79047a1029ef540be"
+  },
+  {
+    "time": "2026-10-24 22:54:39.499",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "3881baf25bcf495c856fe0cad79fb7c8"
+  },
+  {
+    "time": "2026-10-24 22:54:40.718",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "3bb57f02a4104833a8da9c2f7f6f4a89"
+  },
+  {
+    "time": "2026-10-24 22:54:40.842",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "d9bd60bc8e9f4eccbc48a95449d4a33e"
+  },
+  {
+    "time": "2026-10-24 22:54:41.923",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "5e3c62490972463a891eee438fcf604a"
+  },
+  {
+    "time": "2026-10-24 22:54:55.816",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "97d9ca1ad677420b9332581ffca608d2"
+  },
+  {
+    "time": "2026-10-24 22:54:59.509",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "7a682fa59ec8454c86ffefb29cc02ca5"
+  },
+  {
+    "time": "2026-10-24 22:54:59.755",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "cd2380300d46422b867308567519a3cf"
+  },
+  {
+    "time": "2026-10-24 22:55:10.793",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "20ac543a781845ac98db4a473f6bc1b3"
+  },
+  {
+    "time": "2026-10-24 22:55:11.942",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "d478c64938b4439e87c560d8ba317583"
+  },
+  {
+    "time": "2026-10-24 22:55:25.804",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "d6a00b2d9e3d42a0b7bd85d5529e14ec"
+  },
+  {
+    "time": "2026-10-24 22:55:26.945",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "3da9ba68f9d84a5b88c31be567e24b84"
+  },
+  {
+    "time": "2026-10-24 22:55:40.811",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "c7206463d1814f5fa19fdb26629af4c3"
+  },
+  {
+    "time": "2026-10-24 22:55:41.159",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "2d567af54797412f8ff2e6dc1bebd36b"
+  },
+  {
+    "time": "2026-10-24 22:55:42.092",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "d24fcd8994d74785933cf98ddb2522c7"
+  },
+  {
+    "time": "2026-10-24 22:55:55.808",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "2d9351a534fa4df1b8290455e3d71631"
+  },
+  {
+    "time": "2026-10-24 22:55:56.928",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "6397a6bad3104b0eb54546f6ce968776"
+  },
+  {
+    "time": "2026-10-24 22:56:09.032",
+    "method": "POST",
+    "path": "/platform/policies/proposals",
+    "status": 428,
+    "requestId": "83a2ae0ef43b43d2811b8edb1a9c082f"
+  },
+  {
+    "time": "2026-10-24 22:56:09.128",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "262d66d0feb44d7996166a0cb0f891aa"
+  },
+  {
+    "time": "2026-10-24 22:56:11.921",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "6f33a19430db4a0f91ddbb7e2fd50214"
+  },
+  {
+    "time": "2026-10-24 22:56:25.810",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "b1be4cdc6e1f4c39b866776348b31b51"
+  },
+  {
+    "time": "2026-10-24 22:56:26.983",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "6ff5c7439d8c4c208ad73f47918a4734"
+  },
+  {
+    "time": "2026-10-24 22:56:34.554",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "40d7b2214a6c48a0bf66cff837f836cd"
+  },
+  {
+    "time": "2026-10-24 22:56:35.322",
+    "method": "POST",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "58a1032445ce4f2fba10393f65d8f4d9"
+  },
+  {
+    "time": "2026-10-24 22:56:35.402",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "df6f83c33c0a4e10b9393d2644e98861"
+  },
+  {
+    "time": "2026-10-24 22:56:40.910",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "d2f54189a66641649dc0e09321b2dcba"
+  },
+  {
+    "time": "2026-10-24 22:56:42.060",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "6b6453c40d1f46f5b231e74b2970d9a2"
+  },
+  {
+    "time": "2026-10-24 22:56:44.281",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "ce6647d54949470998224b15b21b469f"
+  },
+  {
+    "time": "2026-10-24 22:56:55.805",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "38241288457a42c6a165ba01d6e91624"
+  },
+  {
+    "time": "2026-10-24 22:56:57.101",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "373c9778506c453e847e6d1a06255aa1"
+  },
+  {
+    "time": "2026-10-24 22:57:10.910",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "82b19639e5764e05ae6b74faea54337f"
+  },
+  {
+    "time": "2026-10-24 22:57:14.258",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "e4e604f1987f47c1a79715f25774979e"
+  },
+  {
+    "time": "2026-10-24 22:57:14.491",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "44285ebd64a94e49a8b8f79e4fa9418f"
+  },
+  {
+    "time": "2026-10-24 22:57:25.816",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "586deab0de5d49f48d6530b00f00b5cc"
+  },
+  {
+    "time": "2026-10-24 22:57:27.048",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "bc6e97bc5ab84b058238aba56ba8ec08"
+  },
+  {
+    "time": "2026-10-24 22:57:40.828",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "2373edf1cea14313883151bcdabcb696"
+  },
+  {
+    "time": "2026-10-24 22:57:41.933",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "68ca141febd445c59a0ea8d2be1f06f0"
+  },
+  {
+    "time": "2026-10-24 22:57:47.311",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "7c3c69d0bd594312bd44e2945d175892"
+  },
+  {
+    "time": "2026-10-24 22:57:55.813",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "9e48f9270e0544c9bc7279b8a2e6ecb1"
+  },
+  {
+    "time": "2026-10-24 22:57:56.909",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "e32d756b9cc04cbf86e08ee49b246bdf"
+  },
+  {
+    "time": "2026-10-24 22:58:07.473",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "0c9c1bdfd977470ba0d7287dfc355396"
+  },
+  {
+    "time": "2026-10-24 22:58:49.512",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "22b957db97ef4881adcafd524d86df48"
+  },
+  {
+    "time": "2026-10-24 22:58:51.763",
+    "method": "GET",
+    "path": "/platform/identities/{userId}",
+    "status": 200,
+    "requestId": "dff810b7ff2148ec9d68e69d8c0b662f"
+  },
+  {
+    "time": "2026-10-24 22:59:25.919",
+    "method": "PUT",
+    "path": "/platform/identities/{userId}",
+    "status": 403,
+    "requestId": "99985642d2544c0090d709a9c0a3b618"
+  },
+  {
+    "time": "2026-10-24 22:59:50.281",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "9516eba5e69e47788f931d56e3bb23ed"
+  },
+  {
+    "time": "2026-10-24 22:59:54.313",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "80131f6037874470ac744e0c891ac9e4"
+  },
+  {
+    "time": "2026-10-24 23:00:21.159",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "900a1c4f7c5048ef84164abe1c75c710"
+  },
+  {
+    "time": "2026-10-24 23:00:40.397",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "808baf195785421cbc5cc787145250f5"
+  },
+  {
+    "time": "2026-10-24 23:00:50.144",
+    "method": "POST",
+    "path": "/platform/policies/proposals",
+    "status": 428,
+    "requestId": "8956d231fbaa432aa87fd93973026ce2"
+  },
+  {
+    "time": "2026-10-24 23:00:50.219",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "a87d2a65f7ef447fb31e4c7ea0a0bb63"
+  },
+  {
+    "time": "2026-10-24 23:01:12.966",
+    "method": "POST",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "21eaf937c6b040c2a71e8bc5a8f68f7d"
+  },
+  {
+    "time": "2026-10-24 23:01:13.078",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "afd7d658b42349c3a71da9691be38185"
+  },
+  {
+    "time": "2026-10-24 23:02:00.684",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "1be39b15bbe9441b99494dfbd5a01604"
+  },
+  {
+    "time": "2026-10-24 23:02:34.913",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "a057c8a611bd48e08383e1d5949f0600"
+  },
+  {
+    "time": "2026-10-24 23:02:36.147",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "ce8b5b1f4b6b4a4d97942fd5eb2407dc"
+  },
+  {
+    "time": "2026-10-24 23:02:37.398",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "e4c0a81433094c8d9acfd25121b3b598"
+  },
+  {
+    "time": "2026-10-24 23:02:38.639",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "b5cf9d4307d7406e9f28383acd44fbe6"
+  },
+  {
+    "time": "2026-10-24 23:02:39.898",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "fc33ce5fb2e8416e8e147ff1f1534fa8"
+  },
+  {
+    "time": "2026-10-24 23:02:41.147",
+    "method": "GET",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 200,
+    "requestId": "7f33f23a2e29486688869465168cc6a3"
+  },
+  {
+    "time": "2026-10-24 23:03:04.707",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "e85083c6e225421ea784c8ffbb4970eb"
+  },
+  {
+    "time": "2026-10-24 23:03:10.406",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "e7d0149ab8b742029e2d637d0a7a320d"
+  },
+  {
+    "time": "2026-10-24 23:03:25.595",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "0d4c663ccc324c65a7c3566fcdc6f507"
+  },
+  {
+    "time": "2026-10-24 23:03:40.395",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "76cbe2cf4c7845cba41bd36ae69ab921"
+  },
+  {
+    "time": "2026-10-24 23:03:55.410",
+    "method": "GET",
+    "path": "/platform/policies/proposals",
+    "status": 200,
+    "requestId": "7f2ae8bcf8e9445fae35836b256664bd"
+  }
+]

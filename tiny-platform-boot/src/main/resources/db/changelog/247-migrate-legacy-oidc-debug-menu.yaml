@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 247-migrate-legacy-oidc-debug-menu
+      author: codex
+      comment: 将已删除的 OIDCDebug 宿主页菜单迁移到 identity-ui 的平台 Token 调试页
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - dbms:
+            type: mysql
+        - tableExists:
+            tableName: menu
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              UPDATE `menu` legacy_menu
+              LEFT JOIN `menu` existing_menu
+                ON existing_menu.`tenant_id` <=> legacy_menu.`tenant_id`
+               AND existing_menu.`id` <> legacy_menu.`id`
+               AND existing_menu.`path` = '/platform/token-debug'
+              SET legacy_menu.`name` = 'platform-token-debug',
+                  legacy_menu.`title` = '平台 Token 调试',
+                  legacy_menu.`path` = '/platform/token-debug',
+                  legacy_menu.`component` = '/views/platform/token-debug/TokenDebug.vue',
+                  legacy_menu.`updated_at` = NOW()
+              WHERE legacy_menu.`component` = '/OIDCDebug.vue'
+                AND existing_menu.`id` IS NULL;
+
+              -- 若目标菜单已由其他迁移创建，关闭旧入口，避免同租户出现重复动态路由。
+              UPDATE `menu` legacy_menu
+              SET legacy_menu.`enabled` = 0,
+                  legacy_menu.`updated_at` = NOW()
+              WHERE legacy_menu.`component` = '/OIDCDebug.vue';

@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 390-pbac-chain-execution-state
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE scheduling_chain_version ADD COLUMN published_body_revision BIGINT NULL,
+                ADD CONSTRAINT ck_chain_published_body_revision CHECK(published_body_revision IS NULL OR published_body_revision>=0);
+              UPDATE scheduling_chain_version SET published_body_revision=lock_version
+                WHERE activated_at IS NOT NULL AND status IN ('ACTIVE','ARCHIVED');
+              ALTER TABLE scheduling_chain_run ADD COLUMN authorization_parent_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                ADD COLUMN authorization_subject_id BIGINT NULL;
+              CREATE TABLE scheduling_chain_schedule_authorization (
+                chain_id BIGINT NOT NULL PRIMARY KEY,
+                version_id BIGINT NOT NULL,
+                subject_id BIGINT NOT NULL,
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                FOREIGN KEY(chain_id) REFERENCES scheduling_chain(id),
+                FOREIGN KEY(version_id) REFERENCES scheduling_chain_version(id),
+                CONSTRAINT ck_scheduling_chain_schedule_subject CHECK(subject_id>0)
+              );

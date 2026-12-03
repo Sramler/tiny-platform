@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 527-demo-generation-cleanup-diagnostics
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE native_demo_usage_generation
+                ADD COLUMN cleanup_state VARCHAR(16) NOT NULL DEFAULT 'READY',
+                ADD COLUMN cleanup_revision BIGINT NOT NULL DEFAULT 0,
+                ADD COLUMN cleanup_attempts BIGINT NOT NULL DEFAULT 0,
+                ADD COLUMN cleanup_reason VARCHAR(64) NULL,
+                ADD COLUMN cleanup_next_at DATETIME(6) NULL,
+                ADD COLUMN cleanup_last_failure_at DATETIME(6) NULL,
+                ADD CONSTRAINT chk_demo_cleanup_state CHECK (cleanup_state IN ('READY','RETRY','BLOCKED')),
+                ADD CONSTRAINT chk_demo_cleanup_revision CHECK (cleanup_revision>=0 AND cleanup_attempts>=0),
+                ADD INDEX idx_demo_cleanup_due (cleanup_state,cleanup_next_at,status);
+              UPDATE native_demo_usage_generation
+                SET cleanup_state='BLOCKED',cleanup_reason='HISTORICAL_DISPATCH_BLOCK'
+                WHERE dispatch_state='BLOCKED';

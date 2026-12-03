@@ -1,0 +1,138 @@
+{
+  "phase": "pre",
+  "passed": true,
+  "checks": [
+    {
+      "check": "precondition-1",
+      "passed": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "check": "precondition-2",
+      "passed": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "check": "precondition-3",
+      "passed": true,
+      "actual": "2",
+      "expected": "2"
+    },
+    {
+      "check": "precondition-4",
+      "passed": true,
+      "actual": "2",
+      "expected": "2"
+    },
+    {
+      "check": "precondition-5",
+      "passed": true,
+      "actual": "46",
+      "expected": "46"
+    },
+    {
+      "check": "precondition-6",
+      "passed": true,
+      "actual": "15",
+      "expected": "15"
+    },
+    {
+      "check": "precondition-7",
+      "passed": true,
+      "actual": "4",
+      "expected": "4"
+    },
+    {
+      "check": "precondition-8",
+      "passed": true,
+      "actual": "0",
+      "expected": "0"
+    },
+    {
+      "check": "precondition-9",
+      "passed": true,
+      "actual": "2",
+      "expected": "2"
+    },
+    {
+      "check": "precondition-10",
+      "passed": true,
+      "actual": "4",
+      "expected": "4"
+    },
+    {
+      "check": "precondition-11",
+      "passed": true,
+      "actual": "6",
+      "expected": "6"
+    },
+    {
+      "check": "precondition-12",
+      "passed": true,
+      "actual": "10",
+      "expected": "10"
+    },
+    {
+      "check": "precondition-13",
+      "passed": true,
+      "actual": "10",
+      "expected": "10"
+    },
+    {
+      "check": "precondition-14",
+      "passed": true,
+      "actual": "0",
+      "expected": "0"
+    },
+    {
+      "check": "precondition-15",
+      "passed": true,
+      "actual": "11",
+      "expected": "11"
+    },
+    {
+      "check": "precondition-16",
+      "passed": true,
+      "actual": "11",
+      "expected": "11"
+    },
+    {
+      "check": "precondition-17",
+      "passed": true,
+      "actual": "7",
+      "expected": "7"
+    },
+    {
+      "check": "precondition-18",
+      "passed": true,
+      "actual": "7",
+      "expected": "7"
+    },
+    {
+      "check": "precondition-19",
+      "passed": true,
+      "actual": "6",
+      "expected": "6"
+    },
+    {
+      "check": "precondition-20",
+      "passed": true,
+      "actual": "4",
+      "expected": "4"
+    },
+    {
+      "check": "precondition-21",
+      "passed": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "check": "precondition-22",
+      "passed": true,
+      "actual": "7",
+      "expected": "7"
+    }
+  ]
+}

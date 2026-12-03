@@ -1,0 +1,14 @@
+id	name	method	uri
+22177	native-demo-generate-prepare	POST	/demo/export-usage/prepare/generate
+22178	native-demo-generate-prepare	POST	/demo/export-usage/prepare/generate
+22179	native-demo-generate-commit	POST	/demo/export-usage/commit/generate
+22180	native-demo-generate-commit	POST	/demo/export-usage/commit/generate
+22181	native-demo-status	GET	/demo/export-usage/generate/{jobId}
+22182	native-demo-status	GET	/demo/export-usage/generate/{jobId}
+scope_owner_id	action	revision	verification_required	accepted_methods	max_age_seconds
+0	access:api-endpoint:list	10	0		0
+0	access:api-endpoint:requirements:change	8	0		0
+0	platform:identity:update	2	0		0
+0	platform:policy:propose	5	0		0
+0	platform:user:avatar:read	4	0		0
+

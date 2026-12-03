@@ -43,7 +43,7 @@
 - ✅ 开发者提交前必须运行与改动范围匹配的快速验证链路；默认应包括 format / lint / typecheck / unit 中的相关项。
 - ✅ 本地快速链路必须可在干净工作区运行，不依赖手工准备的外部基础设施或个人环境状态。
 - ✅ 慢测试、真实数据库测试、E2E、性能测试必须与本地快速链路隔离。
-- ✅ 如果仓库已提供“本地自举 / 自愈”验证脚本，本地与 AI 助手应优先复用它们，而不是各自发明一套启动顺序；对 tiny-platform 而言，**默认入口**是 `verify-platform-local-dev-stack.sh`，仅在明确不需要前端联动时才降级到 `verify-platform-dev-bootstrap.sh`，仅在纯 Maven 门禁时才使用 `mvn-tiny-oauth-server-gate-sequential.sh`。
+- ✅ tiny-platform 本地业务验收默认复用 IDEA DEBUG（dev）、前端 npm dev 和本机 `tiny_web`，详见测试规则 50。明确要求自举时使用 `verify-platform-local-dev-stack.sh`，不需要前端联动的后端自举使用 `verify-platform-dev-bootstrap.sh`。纯 Maven 门禁使用 `mvn-platform-boot-gate-sequential.sh`。
 - ✅ 同一 Maven 模块的 `compile` / `test` / `package` 在本地门禁中必须顺序执行；共享 `target/` 的并发执行属于执行噪声，不能作为代码回归依据。
 - ✅ 本地验证脚本如果区分 `exit 0/1/2`，流水线和报告必须保留该语义：`exit 2` 代表环境前置未满足，不得记为代码失败。
 

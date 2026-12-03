@@ -1,0 +1,59 @@
+{
+  "backend": [
+    {
+      "tests": 18,
+      "name": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest"
+    },
+    {
+      "tests": 4,
+      "name": "com.tiny.platform.accesscontrol.spring.pbac.TinyObjectAuthorizationManagerTest"
+    },
+    {
+      "tests": 12,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ResourceTransactionPolicyDeadlineTest"
+    },
+    {
+      "tests": 2,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDetailLockScopeTest"
+    },
+    {
+      "tests": 4,
+      "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierTransactionFreshnessTest"
+    },
+    {
+      "tests": 1,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuScopeSelectionTest"
+    },
+    {
+      "tests": 2,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuDefinitionReferencesTest"
+    },
+    {
+      "tests": 1,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuIdentifierConflictTest"
+    },
+    {
+      "tests": 2,
+      "name": "com.tiny.platform.infrastructure.menu.pbac.MenuPresentationTest"
+    },
+    {
+      "tests": 5,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleAssignmentEffectsTest"
+    },
+    {
+      "tests": 4,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleAssignmentQueryTest"
+    },
+    {
+      "tests": 6,
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleRevocationApprovalTest"
+    },
+    {
+      "tests": 7,
+      "name": "com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManagerTest"
+    }
+  ],
+  "total": 68,
+  "frontend": 35,
+  "typecheck": "vue-tsc --noEmit -p tsconfig.app.json: exit 0"
+}

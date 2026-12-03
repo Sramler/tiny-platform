@@ -1,0 +1,153 @@
+{
+  "capturedAt": "2026-11-09T15:29:02.658047+00:00",
+  "mode": "read-only SQL and local log/source inspection; no HTTP mutation, grants, accounts or database writes",
+  "deployment": {
+    "database": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+    "observedProcessId": 93024
+  },
+  "request": {
+    "method": "GET",
+    "path": "/process/deployments?page=0&size=1",
+    "actor": "1481",
+    "scope": "PLATFORM",
+    "status": 403,
+    "traceId": "a24a36b93a27a4a96d83ac0b1553bf0b",
+    "requestId": "9447ba5fa9b849f6bf777971bde68765",
+    "source": "workflow-query-http-live.json"
+  },
+  "conclusion": {
+    "classification": "EXPECTED_SCOPE_ADMISSION_REJECTION",
+    "reason": "The deployed route accepts TENANT only; a PLATFORM request is rejected by TinyAuthorizationManager before business grant or policy evaluation.",
+    "grantConclusion": "Not evaluated by this request; no claim that actor 1481 lacks a formal grant.",
+    "gateDrift": false,
+    "repairRequiredForObservedRejection": false
+  },
+  "binding": {
+    "id": 267,
+    "bindingId": "Workflow",
+    "method": "GET",
+    "routeTemplate": "/process/deployments",
+    "scope": "TENANT",
+    "credentialAdmission": "SCOPE_ONLY",
+    "tenantExecutionPoint": "workflow-deployment.list",
+    "platformExecutionPoint": "workflow-deployment.list",
+    "platformPointMeaning": "Stored non-applicable branch does not broaden binding scope"
+  },
+  "runtimeCarriers": [
+    {
+      "id": 514,
+      "scope": "TENANT",
+      "tenant": 1,
+      "enabled": true,
+      "requiredPermissionId": null,
+      "requirements": [
+        {
+          "group": 0,
+          "negated": false,
+          "permissionId": 20219,
+          "action": "workflow:deployment:read"
+        }
+      ]
+    },
+    {
+      "id": 20712,
+      "scope": "TENANT",
+      "tenant": 3,
+      "enabled": true,
+      "requiredPermissionId": null,
+      "requirements": [
+        {
+          "group": 0,
+          "negated": false,
+          "permissionId": 20220,
+          "action": "workflow:deployment:read"
+        }
+      ]
+    },
+    {
+      "id": 20713,
+      "scope": "TENANT",
+      "tenant": 5,
+      "enabled": true,
+      "requiredPermissionId": null,
+      "requirements": [
+        {
+          "group": 0,
+          "negated": false,
+          "permissionId": 20221,
+          "action": "workflow:deployment:read"
+        }
+      ]
+    },
+    {
+      "id": 20714,
+      "scope": "TENANT",
+      "tenant": 6,
+      "enabled": true,
+      "requiredPermissionId": null,
+      "requirements": [
+        {
+          "group": 0,
+          "negated": false,
+          "permissionId": 20222,
+          "action": "workflow:deployment:read"
+        }
+      ]
+    },
+    {
+      "id": 20715,
+      "scope": "TENANT",
+      "tenant": 7,
+      "enabled": true,
+      "requiredPermissionId": null,
+      "requirements": [
+        {
+          "group": 0,
+          "negated": false,
+          "permissionId": 20223,
+          "action": "workflow:deployment:read"
+        }
+      ]
+    }
+  ],
+  "platformCarrierCount": 0,
+  "operationMapping": {
+    "executionPoint": "workflow-deployment.list",
+    "action": "workflow:deployment:read",
+    "revision": 5
+  },
+  "evidence": [
+    {
+      "path": "logs/oauth-server.log",
+      "line": 211168,
+      "fact": "Matching real request uses TinyAuthorizationManager"
+    },
+    {
+      "path": "logs/oauth-server.log",
+      "line": 211173,
+      "fact": "AuthorizationDeniedException originates in AuthorizationFilter.doFilter"
+    },
+    {
+      "path": "logs/oauth-server.log",
+      "line": 211448,
+      "fact": "Same trace and request ID logged status 403"
+    },
+    {
+      "path": "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/TinyAuthorizationManager.java",
+      "line": 280,
+      "fact": "Authentication and current-scope match precede SCOPE_ONLY allowance; TENANT requires a positive active tenant matching scope ID"
+    },
+    {
+      "path": "tiny-workflow/tiny-workflow-camunda7/src/main/java/com/tiny/platform/workflow/camunda7/pbac/WorkflowDeploymentQueryExecutor.java",
+      "line": 62,
+      "fact": "Final executor independently requires authenticated TENANT scope; uses only tenant source fence and queryTenant row predicate"
+    },
+    {
+      "path": "tiny-workflow/tiny-workflow-camunda7/src/main/java/com/tiny/platform/workflow/camunda7/pbac/WorkflowTaskPbacConfiguration.java",
+      "line": 183,
+      "fact": "Deployment query wiring supplies JdbcTenantRoleGrantFence and TENANT audit scope"
+    }
+  ],
+  "nextValidation": "Validate deployment-list success using an already-authorized TENANT session only; platform capability expansion would be a separate implementation/governance task, not a permission grant repair."
+}

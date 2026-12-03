@@ -1,0 +1,249 @@
+{
+  "rejection": {
+    "capturedAt": "2026-11-09T12:53:32.525Z",
+    "repeatManualAttempt": 2,
+    "before": {
+      "status": 200,
+      "body": {
+        "revision": "0",
+        "values": [
+          {
+            "requiredPermissionId": "20526",
+            "group": 0,
+            "negated": false,
+            "permissionCode": "platform:dict:type:read",
+            "permissionName": "platform:dict:type:read"
+          }
+        ]
+      }
+    },
+    "status": 400,
+    "body": {
+      "detail": "接口补充访问要求与实际执行检查不一致（platform-dict.type.list）；请保留完整前置条件，不要添加部署未执行的权限条件",
+      "instance": "/sys/api-endpoints/31/requirements",
+      "status": 400,
+      "title": "资源配置不一致",
+      "code": "INVALID_RESOURCE_CONFIGURATION"
+    },
+    "sent": {
+      "expectedRevision": "0",
+      "values": [
+        {
+          "requiredPermissionId": 20526,
+          "group": 0,
+          "negated": false
+        },
+        {
+          "requiredPermissionId": 20715,
+          "group": 0,
+          "negated": false
+        }
+      ]
+    },
+    "after": {
+      "status": 200,
+      "body": {
+        "revision": "0",
+        "values": [
+          {
+            "requiredPermissionId": "20526",
+            "group": 0,
+            "negated": false,
+            "permissionCode": "platform:dict:type:read",
+            "permissionName": "platform:dict:type:read"
+          }
+        ]
+      }
+    },
+    "draftRows": 2,
+    "draftRetained": true,
+    "unchanged": true
+  },
+  "draftCleanup": {
+    "rows": 1,
+    "saveDisabled": true,
+    "invalidDraftVisible": false
+  },
+  "dictionaryInvestigation": [
+    {
+      "path": "/sys/users/current",
+      "status": 200,
+      "body": {
+        "id": "1481",
+        "username": "platform_admin",
+        "activeScopeType": "PLATFORM"
+      }
+    },
+    {
+      "path": "/sys/menus/tree",
+      "status": 200,
+      "body": [
+        {
+          "id": "312",
+          "name": "system",
+          "title": "系统管理",
+          "url": "/system",
+          "icon": "SettingOutlined",
+          "showIcon": true,
+          "sort": 1,
+          "component": "",
+          "redirect": "",
+          "hidden": false,
+          "keepAlive": false,
+          "type": 0,
+          "leaf": false,
+          "carrierKind": "menu",
+          "enabled": true,
+          "presentation": "PAGE",
+          "projectionKind": "STRUCTURAL_ANCESTOR"
+        },
+        {
+          "id": "323",
+          "name": "platform-dicts",
+          "title": "平台字典管理",
+          "url": "/platform/dicts",
+          "icon": "",
+          "showIcon": true,
+          "sort": 5,
+          "component": "/views/platform/dicts/index.vue",
+          "redirect": "",
+          "hidden": false,
+          "keepAlive": false,
+          "type": 1,
+          "parentId": "312",
+          "leaf": true,
+          "carrierKind": "menu",
+          "enabled": true,
+          "presentation": "PAGE",
+          "projectionKind": "MENU"
+        }
+      ]
+    },
+    {
+      "path": "/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fdicts",
+      "status": 200,
+      "body": {
+        "actorId": "1481",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-09T13:27:24.877Z",
+        "items": []
+      }
+    },
+    {
+      "path": "/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fdicts%2Ftype",
+      "status": 200,
+      "body": {
+        "actorId": "1481",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-09T13:27:25.031Z",
+        "items": []
+      }
+    },
+    {
+      "path": "/platform/dict/types?page=0&size=1",
+      "status": 200,
+      "body": {
+        "keys": [
+          "content",
+          "pageNumber",
+          "pageSize",
+          "totalElements",
+          "totalPages"
+        ],
+        "count": "25",
+        "code": null
+      }
+    }
+  ],
+  "authenticationAudit": {
+    "capturedAt": "2026-11-09T13:01:48.404Z",
+    "url": "http://localhost:5173/system/audit/authentication",
+    "responses": [
+      {
+        "path": "/platform/audit/authentication",
+        "status": 200,
+        "count": "1692"
+      },
+      {
+        "path": "/platform/audit/authentication/summary",
+        "status": 200,
+        "count": null
+      }
+    ]
+  },
+  "authorizationAudit": {
+    "capturedAt": "2026-11-09T13:02:49.282Z",
+    "url": "http://localhost:5173/system/audit/authorization",
+    "responses": [
+      {
+        "path": "/platform/audit/authorization",
+        "status": 200,
+        "count": "1791606"
+      },
+      {
+        "path": "/platform/audit/authorization/summary",
+        "status": 200,
+        "count": null
+      }
+    ]
+  },
+  "idempotent": {
+    "capturedAt": "2026-11-09T13:04:18.318Z",
+    "url": "http://localhost:5173/ops/idempotent",
+    "responses": [
+      {
+        "path": "/metrics/idempotent",
+        "status": 200
+      },
+      {
+        "path": "/metrics/idempotent/top-keys",
+        "status": 200
+      },
+      {
+        "path": "/metrics/idempotent/mq",
+        "status": 200
+      }
+    ]
+  },
+  "scope": {
+    "actorId": 1481,
+    "activeScope": "PLATFORM",
+    "grantWrites": false,
+    "accountWrites": false
+  },
+  "dictionaryUiBoundary": {
+    "visiblePage": 323,
+    "unselectedTabs": [
+      9435,
+      9436,
+      9437
+    ],
+    "roleId": 1040,
+    "presentationGrants": false,
+    "uiStatus": "当前没有可用的字典页签。",
+    "classification": "EXISTING_PRESENTATION_SELECTION_MISSING",
+    "evidence": "docs/acceptance/role-1040-resource-audit/permission-review.md",
+    "businessApiStatus": 200,
+    "notFixedByGranting": true
+  },
+  "screenshots": [
+    "output/playwright/next-dictionary-requirements-rejected.png",
+    "output/playwright/next-dictionary-draft-retained.png",
+    "output/playwright/next-dictionary-original-restored.png",
+    "output/playwright/next-dictionary-tabs-blocked.png",
+    "output/playwright/next-authentication-audit-page.png",
+    "output/playwright/next-authorization-audit-page.png",
+    "output/playwright/next-idempotent-page.png"
+  ],
+  "screenshotSha256": {
+    "output/playwright/next-dictionary-requirements-rejected.png": "cdc1ac629763faadc4b3344e051d77477c430d94684bb93ad01e46259a7034fb",
+    "output/playwright/next-dictionary-draft-retained.png": "f151edb8f99959017ef6fb5be9b186e461e1afe8947706d9290f594153d7d26a",
+    "output/playwright/next-dictionary-original-restored.png": "466c3a05ea076eb08e0839fb5a78deec4f21eff489de19d44a2dbe112dc2389c",
+    "output/playwright/next-dictionary-tabs-blocked.png": "dfb2584026ee3da38a8a9711bd96e6d38de29af2def4fad1e67416a37580a787",
+    "output/playwright/next-authentication-audit-page.png": "8ab52468eeb6fdd69dd844bc5be406f9709b2803a57e290798ec82f85a78634f",
+    "output/playwright/next-authorization-audit-page.png": "918f1fcc57724b6b3230c0924f6b05513d78aac9a8fb491001d7467104e75747",
+    "output/playwright/next-idempotent-page.png": "9e13794add4fbda7b051551c0ff2cd33487e7b5170e97048285109b20df7929a"
+  },
+  "auditScreenshotLoadingIndicators": 0,
+  "screenshotNote": "截图在接口完成后单独采集；持续写入的审计计数可能与较早HTTP回执不同，不用于同一快照计数断言。"
+}

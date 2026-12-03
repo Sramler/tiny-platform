@@ -1,0 +1,10 @@
+### Result
+{
+  "challengeStatus": 200,
+  "verifiedStatus": 200,
+  "result": {
+    "manualResubmitRequired": true,
+    "verified": true
+  },
+  "observedAt": "2026-10-31T02:35:08.921Z"
+}

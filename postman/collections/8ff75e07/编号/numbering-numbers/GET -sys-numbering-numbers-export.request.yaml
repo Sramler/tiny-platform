@@ -1,0 +1,68 @@
+$kind: http-request
+id: 5cce7862-fa52-57ac-83b8-73eb86dc8cb5
+name: GET /sys/numbering/numbers/export
+description: |-
+  GET /sys/numbering/numbers/export
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `ruleCode`（String · 可选）。
+
+  查询参数 `status`（String · 可选）。
+
+  查询参数 `documentNumber`（String · 可选）。
+
+  查询参数 `businessType`（String · 可选）。
+
+  查询参数 `businessId`（String · 可选）。
+
+  查询参数 `createdFrom`（java.time.Instant · 可选）。
+
+  查询参数 `createdTo`（java.time.Instant · 可选）。
+
+  此请求模板未配置请求体。
+
+  使用具备台账导出权限的租户会话。过滤参数均可省略。createdFrom 含边界，createdTo 不含边界。无匹配记录时 CSV 仅含表头。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingOperationController.java:48`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/numbers/export"
+method: GET
+headers:
+  Accept: text/csv
+queryParams:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    disabled: true
+    description: String · 可选
+  - key: status
+    value: "{{status}}"
+    disabled: true
+    description: String · 可选
+  - key: documentNumber
+    value: "{{documentNumber}}"
+    disabled: true
+    description: String · 可选
+  - key: businessType
+    value: "{{businessType}}"
+    disabled: true
+    description: String · 可选
+  - key: businessId
+    value: "{{businessId}}"
+    disabled: true
+    description: String · 可选
+  - key: createdFrom
+    value: "{{createdFrom}}"
+    disabled: true
+    description: java.time.Instant · 可选
+  - key: createdTo
+    value: "{{createdTo}}"
+    disabled: true
+    description: java.time.Instant · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回编号台账 CSV', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'); pm.expect(pm.response.text()).to.match(/^allocationId,number,ruleCode,/); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-numbers-export.resources/examples
+order: 2000

@@ -1,0 +1,25 @@
+$kind: http-example
+id: e58ecf2d-3081-5a2f-b843-3b319b86b474
+request:
+  url: "{{baseUrl}}/console/rules/disable"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ids": [
+          42
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

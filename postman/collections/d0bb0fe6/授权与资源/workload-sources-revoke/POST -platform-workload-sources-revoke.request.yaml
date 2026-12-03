@@ -1,0 +1,45 @@
+$kind: http-request
+id: 407b140e-9bd1-5c3c-9777-592429f8c491
+name: POST /platform/workload-sources/revoke
+description: |-
+  POST /platform/workload-sources/revoke
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `sourceId`：`String`
+  - `generation`：`long`
+  - `expectedRevision`：`long`
+  - `reason`：`String`
+
+  前端调用契约：Body sourceId、generation、expectedRevision 来自同一个 currentSource，其中 expectedRevision 对应 revision。reason 为撤销理由。提交后重新读取目录。 使用获准的平台会话。提交需同一会话 CSRF。示例数据为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/WorkloadSourceController.java:24`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/workload-sources/revoke"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "sourceId": "{{workloadSourceId}}",
+      "generation": "{{workloadGeneration}}",
+      "expectedRevision": "{{workloadExpectedRevision}}",
+      "reason": "演示撤销"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作负载来源响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.receiptId).to.be.a("string"); pm.expect(body.definitionSha256).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/POST -platform-workload-sources-revoke.resources/examples
+order: 1000

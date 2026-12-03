@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "owners": [
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/process"
+      },
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267",
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformProcessModule.vue:67"
+      ],
+      "apis": [],
+      "noApiReason": "Presentation container; registered child nodes own business requests"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/scheduling"
+      },
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-platform-ui/packages/runtime-ui/src/pages/runtime/PlatformSchedulingModule.vue:63"
+      ],
+      "apis": [],
+      "noApiReason": "Presentation container; registered child nodes own business requests"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/numbering"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/modeling"
+      },
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267"
+      ],
+      "apis": [],
+      "noApiReason": "Presentation container; registered child nodes own business requests"
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/deployment"
+      },
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/deployments",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/definition"
+      },
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/definitions",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/instance"
+      },
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/history/instances",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/process/instances",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/process/task"
+      },
+      "evidence": [
+        "tiny-workflow/tiny-workflow-ui/src/api/process.ts:267"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/process/tasks",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/chain"
+      },
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/task"
+      },
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/tasks",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/chain/history"
+      },
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:452"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/scheduling/audit"
+      },
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/audits",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/numbering"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/governance/quota",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/governance/template-diff",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 3,
+        "path": "/scheduling/chain/history"
+      },
+      "evidence": [
+        "tiny-scheduling/tiny-scheduling-ui/src/api/scheduling.ts:19",
+        "tiny-scheduling/tiny-scheduling-ui/src/pages/ChainHistory.vue:452"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/scheduling/chain/{chainId}/runs",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/scheduling/chains",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "页面初始化，或用户打开对应详情/子页签时请求；保留接口独立授权"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-retire"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/retire",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-delete"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-publish"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/publish",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-preview"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/detailed-preview",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-update"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/structured",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/structured",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-create"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/structured-drafts",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-retire"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/retire",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-delete"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-publish"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/publish",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-preview"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/detailed-preview",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-update"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/structured",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions/{version}/structured",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/numbering/rules/{ruleCode}/versions",
+          "purpose": "为当前动作选择目标规则版本"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-rule-create"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue:289"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/rules/structured-drafts",
+          "purpose": "实际页面或操作处理器直接请求；保持独立业务授权",
+          "condition": "用户触发该按钮；命令结果刷新由页面列表依赖承载"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "type": "UI_ACTION",
+        "kind": "UI_ACTION",
+        "level": "TENANT",
+        "tenantId": 1,
+        "pagePath": "/system/numbering",
+        "actionKey": "numbering-template-derive"
+      },
+      "evidence": [
+        "tiny-numbering/tiny-numbering-ui/src/pages/NumberingRuleManagement.vue"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/numbering/governance/derive-missing",
+          "purpose": "显式选定模板后提交派生命令；页面承载规则列表、配额和差异读取"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "type": "MENU",
+      "id": 297,
+      "path": "/process/modeling",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 299,
+      "path": "/process/deployment",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 300,
+      "path": "/process/definition",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 301,
+      "path": "/process/instance",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 302,
+      "path": "/process/task",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 324,
+      "path": "/scheduling/chain",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 325,
+      "path": "/scheduling/task",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 326,
+      "path": "/scheduling/task-type",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 327,
+      "path": "/scheduling/chain/history",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 328,
+      "path": "/scheduling/audit",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "MENU",
+      "id": 40,
+      "path": "/scheduling/task-type",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 337,
+      "actionKey": "scheduling-authority-read",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 338,
+      "actionKey": "scheduling-authority-manage-config",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 339,
+      "actionKey": "scheduling-authority-operate-run",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 340,
+      "actionKey": "scheduling-authority-view-audit",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 341,
+      "actionKey": "scheduling-authority-view-cluster-status",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 342,
+      "actionKey": "scheduling-authority-wildcard",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 343,
+      "actionKey": "scheduling:*",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 5666,
+      "actionKey": "numbering-template-derive",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 45,
+      "actionKey": "scheduling-authority-read",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 46,
+      "actionKey": "scheduling-authority-manage-config",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 47,
+      "actionKey": "scheduling-authority-operate-run",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 48,
+      "actionKey": "scheduling-authority-view-audit",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 49,
+      "actionKey": "scheduling-authority-view-cluster-status",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 50,
+      "actionKey": "scheduling-authority-wildcard",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 52,
+      "actionKey": "scheduling:*",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 350,
+      "actionKey": "system:org:list",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 351,
+      "actionKey": "system:org:view",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 617,
+      "actionKey": "scheduling-config-authority",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 618,
+      "actionKey": "scheduling-run-authority",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 619,
+      "actionKey": "scheduling-cluster-authority",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 5665,
+      "actionKey": "numbering-template-derive",
+      "reason": "现有禁用历史载体，不启用"
+    },
+    {
+      "type": "UI_ACTION",
+      "id": 53,
+      "actionKey": "scheduling:*",
+      "reason": "现有禁用历史载体，不启用"
+    }
+  ]
+}

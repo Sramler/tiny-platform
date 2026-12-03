@@ -1,0 +1,18 @@
+START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY;
+SELECT JSON_OBJECT('type','capture','database',DATABASE(),'serverUuid',@@server_uuid,'capturedAt',NOW());
+SELECT JSON_OBJECT('type','role','id',id,'scope',role_level,'tenant',tenant_id,'code',code,'enabled',enabled+0) FROM role WHERE builtin=1;
+SELECT JSON_OBJECT('type','grant','role',g.role_id,'kind',g.carrier_type,'id',g.carrier_id) FROM role_navigation_grant g JOIN role r ON r.id=g.role_id WHERE r.builtin=1;
+SELECT JSON_OBJECT('type','menu','id',id,'scope',resource_level,'tenant',tenant_id,'name',name,'title',title,'parent',parent_id,'path',path,'kind',type,'presentation',presentation,'enabled',enabled+0,'declared',dependency_declared,'revision',dependency_revision) FROM menu;
+SELECT JSON_OBJECT('type','ui','id',id,'scope',resource_level,'tenant',tenant_id,'name',name,'title',title,'page',parent_menu_id,'parent',parent_ui_action_id,'path',page_path,'kind',presentation_kind,'enabled',enabled+0,'declared',dependency_declared,'revision',dependency_revision,'key',action_key) FROM ui_action;
+SELECT JSON_OBJECT('type','api','id',id,'scope',resource_level,'tenant',tenant_id,'name',name,'title',title,'path',uri,'method',method,'enabled',enabled+0) FROM api_endpoint;
+SELECT JSON_OBJECT('type','edge','kind','MENU','owner',menu_id,'api',api_endpoint_id,'usage','REQUIRED','selectedPoint',execution_point) FROM menu_api_dependency;
+SELECT JSON_OBJECT('type','edge','kind','UI_ACTION','owner',ui_action_id,'api',api_endpoint_id,'usage',dependency_usage,'selectedPoint',execution_point) FROM ui_action_api_dependency;
+SELECT JSON_OBJECT('type','binding','id',id,'method',http_method,'path',route_template,'tenantPoint',tenant_execution_point,'platformPoint',platform_execution_point,'scope',scope,'variables',variable_types,'target',resource_expression,'usage',usage_contract) FROM api_resource_binding;
+SELECT JSON_OBJECT('type','executionCommand','binding',binding_row_id,'command',command_key,'tenantPoint',tenant_execution_point,'platformPoint',platform_execution_point) FROM api_resource_execution;
+SELECT JSON_OBJECT('type','operation','point',e.execution_point,'action',e.action,'resourceType',d.resource_type) FROM operation_execution_binding e LEFT JOIN operation_definition d ON BINARY d.action=BINARY e.action;
+SELECT JSON_OBJECT('type','req','kind','MENU','owner',menu_id,'permission',permission_id,'group',requirement_group,'sort',sort_order,'negated',negated,'fixed',fixed_grant_condition) FROM menu_permission_requirement;
+SELECT JSON_OBJECT('type','req','kind','UI_ACTION','owner',ui_action_id,'permission',permission_id,'group',requirement_group,'sort',sort_order,'negated',negated,'fixed',NULL) FROM ui_action_permission_requirement;
+SELECT JSON_OBJECT('type','req','kind','API','owner',api_endpoint_id,'permission',permission_id,'group',requirement_group,'sort',sort_order,'negated',negated,'fixed',NULL) FROM api_endpoint_permission_requirement;
+SELECT JSON_OBJECT('type','permission','id',id,'action',permission_code,'enabled',enabled+0) FROM permission;
+SELECT JSON_OBJECT('type','rolePermission','role',rp.role_id,'permission',rp.permission_id,'binding',rp.id) FROM role_permission rp JOIN role r ON r.id=rp.role_id WHERE r.builtin=1;
+COMMIT;

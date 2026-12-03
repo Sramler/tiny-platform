@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "owners": [
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/menu"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/parent/{parentId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create",
+            "edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create",
+            "requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/menus/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus/batch/delete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "requirements-change",
+            "requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/menu.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/resource"
+      },
+      "retainApis": [],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "resource-menu",
+            "resource-tree",
+            "ui-action-create",
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "resource-tree",
+            "resource-ui-actions",
+            "ui-action-create",
+            "ui-action-delete",
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-create",
+            "api-endpoint-delete",
+            "menu-api-dependencies-change",
+            "resource-api-endpoints",
+            "ui-action-api-dependencies-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/ui-actions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/ui-actions/batch/delete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-requirements-change",
+            "ui-action-requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/api-endpoints",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/api-endpoints/batch/delete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-requirements-change",
+            "api-endpoint-requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-api-dependencies-change",
+            "menu-api-dependencies-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-api-dependencies-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-api-dependencies-change",
+            "ui-action-api-dependencies-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-api-dependencies-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/dependents",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-dependents"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-requirements-change",
+            "menu-requirements-change",
+            "ui-action-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-requirements-change",
+            "menu-requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceHierarchy.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependents.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/apiDependencies.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/api/carrier.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/tenant"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/tenants"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "POST",
+          "uri": "/sys/tenants/precheck",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/tenants",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/tenants/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "tenant-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/tenant/Tenant.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/tenant.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/role-assignment-requests"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/platform/role-assignment-requests/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "approve",
+            "cancel",
+            "reject",
+            "view"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/precheck",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "submit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "submit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/{id}/approve",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "approve"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/{id}/reject",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "reject"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/role-assignment-requests/{id}/cancel",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "cancel"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "submit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/users/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "submit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/roles/options",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "submit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/role-assignment-requests/PlatformRoleApprovals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/platform-role-approval.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/policies"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/platform/policies/proposals"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/platform/policies/proposals/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "view"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/policies/proposals",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "propose"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/platform/policies/proposals/{id}/approve",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "approve"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/platform/policies/PolicyProposals.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/policy-publication.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/menu"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/parent/{parentId}",
+          "conditional": true,
+          "condition": "Called only when the corresponding UI capability or selected operation is available"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create",
+            "edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create",
+            "requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/menus/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/menus/batch/delete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "requirements-change",
+            "requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/menu/Menu.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/menu.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/resource"
+      },
+      "retainApis": [],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/menus/tree/all",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "resource-menu",
+            "resource-tree",
+            "ui-action-create",
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "resource-tree",
+            "resource-ui-actions",
+            "ui-action-create",
+            "ui-action-delete",
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-create",
+            "api-endpoint-delete",
+            "menu-api-dependencies-change",
+            "resource-api-endpoints",
+            "ui-action-api-dependencies-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/ui-actions",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/ui-actions/batch/delete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-requirements-change",
+            "ui-action-requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/api-endpoints",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/api-endpoints/batch/delete",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-requirements-change",
+            "api-endpoint-requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/api-endpoints/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-api-dependencies-change",
+            "menu-api-dependencies-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-api-dependencies-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/ui-actions/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-api-dependencies-change",
+            "ui-action-api-dependencies-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/ui-actions/{id}/api-dependencies",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "ui-action-api-dependencies-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/api-endpoints/{id}/dependents",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-dependents"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/permissions/options",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "api-endpoint-requirements-change",
+            "menu-requirements-change",
+            "ui-action-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-requirements-change",
+            "menu-requirements-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}/requirements",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-requirements-change"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/menus/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "menu-edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceHierarchy.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/CarrierManagement.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependents.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/apiDependencies.ts",
+        "tiny-platform-ui/packages/access-control-ui/src/api/carrier.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/org"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/org/tree"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/organization-affiliations/unit/{unitId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "member-add",
+            "member-remove",
+            "members-read"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/organization-commands/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "delete",
+            "edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/organization-commands",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/organization-commands/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "edit"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/organization-commands/{id}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/organization-affiliations/user/{userId}/unit/{unitId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "member-add",
+            "member-remove"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/tenant-ui/src/pages/org/Organization.vue",
+        "tiny-platform-ui/packages/tenant-ui/src/api/org.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/datascope"
+      },
+      "retainApis": [],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/roles/{roleId}/permission-grants/{permissionId}",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "condition-read",
+            "condition-save"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "PUT",
+          "uri": "/sys/roles/{roleId}/permission-grants",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "condition-save"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/datascope/DataScope.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/role.ts"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": 1,
+        "path": "/system/role/constraint"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/roles/all"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/hierarchy",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "hierarchy",
+            "hierarchy-create",
+            "hierarchy-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/mutex",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "mutex",
+            "mutex-create",
+            "mutex-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/prerequisite",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "prerequisite",
+            "prerequisite-create",
+            "prerequisite-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/cardinality",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "cardinality",
+            "cardinality-create",
+            "cardinality-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/role-constraints/violations",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "violations"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/hierarchy",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "hierarchy-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/hierarchy",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "hierarchy-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/mutex",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "mutex-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/mutex",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "mutex-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/prerequisite",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "prerequisite-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/prerequisite",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "prerequisite-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/role-constraints/cardinality",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "cardinality-create"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/role-constraints/cardinality",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "cardinality-delete"
+          ],
+          "reason": "Source-reviewed child TAB or business handler call; not a direct parent initial/shared read"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/access-control-ui/src/pages/constraint/RoleConstraint.vue",
+        "tiny-platform-ui/packages/access-control-ui/src/api/roleConstraint.ts"
+      ]
+    }
+  ],
+  "notes": [
+    "Only remove exact edges introduced by changeset 463 after matching child dependencies exist. Never remove original baseline edges.",
+    "Keep direct parent/shared reads even if child commands also refresh them."
+  ]
+}

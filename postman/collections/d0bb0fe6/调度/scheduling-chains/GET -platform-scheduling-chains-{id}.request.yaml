@@ -1,0 +1,30 @@
+$kind: http-request
+id: f835a274-8406-5944-9081-f804928ded72
+name: GET /platform/scheduling/chains/{id}
+description: |-
+  GET /platform/scheduling/chains/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为链列表的记录 ID。无 Query 或 Body。响应 record.revision 用于更新或删除，description 和 chainParams 在外层返回。 使用获准的平台活动作用域。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingChainController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/chains/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度链响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); const row = body.record || body; pm.expect(row.id).to.be.a("string"); pm.expect(row.revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-chains-{id}.resources/examples
+order: 12000

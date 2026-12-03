@@ -1,0 +1,802 @@
+{
+  "run": "20261109064754_eb1400",
+  "mutationsStarted": true,
+  "roleId": 4199,
+  "roleCode": "ROLE_RBAC3_CARRIER_20261109064754_EB1400",
+  "userId": 3305,
+  "username": "rbac3_enforce_user_20261109064754_eb1400",
+  "targetIds": {
+    "A": 9891,
+    "B": 9892
+  },
+  "targetNames": {
+    "A": "rbac3-carrier-20261109064754-eb1400-a",
+    "B": "rbac3-carrier-20261109064754-eb1400-b"
+  },
+  "pendingRequests": [],
+  "inflight": null,
+  "unknownOutcomes": [],
+  "cleanupErrors": [],
+  "events": [
+    {
+      "event": "http",
+      "path": "/sys/permissions/options?keyword=access%3Aui-action%3Aedit&limit=50",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/permissions/options?keyword=access%3Aui-action%3Aview&limit=50",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/permissions/options?keyword=access%3Aui-action%3Alist&limit=50",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/permissions/options?keyword=access%3Amenu%3Aread&limit=50",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/permissions/options?keyword=access%3Aapi-endpoint%3Alist&limit=50",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/users?keyword=rbac3_enforce_user_20261109064754_eb1400&size=100",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles?code=ROLE_RBAC3_CARRIER_20261109064754_EB1400&size=100",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions?name=rbac3-carrier-20261109064754-eb1400-a&limit=10",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions?name=rbac3-carrier-20261109064754-eb1400-b&limit=10",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles",
+      "method": "POST",
+      "commandId": null,
+      "status": 201,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions",
+      "method": "POST",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions",
+      "method": "POST",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/permission-grants/20691",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/permission-grants/20673",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/permission-grants/20638",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/permission-grants/20715",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "baseline-prepared",
+      "roleId": 4199,
+      "targetIds": {
+        "A": 9891,
+        "B": 9892
+      },
+      "permissionIds": {
+        "access:ui-action:edit": "20691",
+        "access:ui-action:view": "20679",
+        "access:ui-action:list": "20673",
+        "access:menu:read": "20638",
+        "access:api-endpoint:list": "20715"
+      },
+      "navigationKeys": [
+        "MENU:312",
+        "MENU:318",
+        "MENU:9421",
+        "UI_ACTION:9654"
+      ],
+      "sourceConditions": [
+        {
+          "permissionId": "20691",
+          "condition": {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "id"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "9891"
+            }
+          }
+        },
+        {
+          "permissionId": "20673",
+          "condition": {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "9891"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "9892"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "permissionId": "20638",
+          "condition": {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "312"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "318"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "id"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "9421"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "permissionId": "20715",
+          "condition": {
+            "kind": "equal",
+            "attribute": {
+              "namespace": "RESOURCE",
+              "name": "id"
+            },
+            "expected": {
+              "kind": "text",
+              "value": "21235"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "PUT",
+      "commandId": "79b37fb1-67e9-40c3-b384-86a6a6f59934",
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/permission-grants/20679",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/user-provisions",
+      "method": "POST",
+      "commandId": "d4ea1489-47de-412e-a33e-a88a9fe5d024",
+      "status": 201,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/role-assignment-requests",
+      "method": "POST",
+      "commandId": null,
+      "status": 409,
+      "reason": null
+    },
+    {
+      "event": "finite-activation-review-checked",
+      "targetUserId": 3305,
+      "roleId": 4199,
+      "actions": [
+        "access:api-endpoint:list",
+        "access:menu:read",
+        "access:ui-action:edit",
+        "access:ui-action:list"
+      ]
+    },
+    {
+      "event": "http",
+      "path": "/platform/role-assignment-requests",
+      "method": "POST",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/role-assignment-requests/27/approve",
+      "method": "POST",
+      "commandId": null,
+      "status": 409,
+      "reason": null
+    },
+    {
+      "event": "finite-activation-review-checked",
+      "targetUserId": 3305,
+      "roleId": 4199,
+      "actions": [
+        "access:api-endpoint:list",
+        "access:menu:read",
+        "access:ui-action:edit",
+        "access:ui-action:list"
+      ]
+    },
+    {
+      "event": "http",
+      "path": "/platform/role-assignment-requests/27/approve",
+      "method": "POST",
+      "commandId": null,
+      "status": 200,
+      "reason": "Dedicated carrier edit acceptance; clean up exact test subject and role"
+    },
+    {
+      "event": "assignment",
+      "action": "GRANT",
+      "requestId": 27,
+      "status": "APPLIED"
+    },
+    {
+      "event": "http",
+      "path": "/platform/users/3305/roles",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "GET",
+      "commandId": null,
+      "status": 403,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891/edit",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892/edit",
+      "method": "GET",
+      "commandId": null,
+      "status": 403,
+      "reason": "NO_COMPLETE_AUTHORIZATION"
+    },
+    {
+      "event": "edit-only-boundary",
+      "independentView": 403,
+      "inRangeEditRead": 200,
+      "outOfRangeEditRead": 403
+    },
+    {
+      "event": "ui-pause",
+      "stage": "edit-only-before-save"
+    },
+    {
+      "event": "ui-continued",
+      "stage": "edit-only-before-save"
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891/edit",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "PUT",
+      "commandId": null,
+      "status": 204,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891/edit",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892",
+      "method": "PUT",
+      "commandId": null,
+      "status": 403,
+      "reason": "NO_COMPLETE_AUTHORIZATION"
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "GET",
+      "commandId": null,
+      "status": 403,
+      "reason": null
+    },
+    {
+      "event": "in-range-save-and-out-of-range-rollback",
+      "inRangeSave": 204,
+      "outOfRangeSave": 403
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/permission-grants/20679",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "PUT",
+      "commandId": "e88fbec3-b6b4-459a-9779-57a450ea4d4d",
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892",
+      "method": "GET",
+      "commandId": null,
+      "status": 403,
+      "reason": "NO_COMPLETE_AUTHORIZATION"
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "PUT",
+      "commandId": "eb3427b1-f90c-4a83-8844-f8c641360397",
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/users/current",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891/edit",
+      "method": "GET",
+      "commandId": null,
+      "status": 403,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "PUT",
+      "commandId": null,
+      "status": 403,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892",
+      "method": "GET",
+      "commandId": null,
+      "status": 403,
+      "reason": "NO_COMPLETE_AUTHORIZATION"
+    },
+    {
+      "event": "old-session-revocation",
+      "authenticatedCurrent": 200,
+      "editRead": 403,
+      "editSave": 403,
+      "independentView": 200,
+      "outOfRangeView": 403
+    },
+    {
+      "event": "ui-pause",
+      "stage": "after-edit-revocation-independent-view-preserved"
+    },
+    {
+      "event": "ui-continued",
+      "stage": "after-edit-revocation-independent-view-preserved"
+    },
+    {
+      "event": "acceptance",
+      "status": "passed"
+    },
+    {
+      "event": "http",
+      "path": "/platform/role-assignment-requests?targetUserId=3305&size=100",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/users/3305/roles",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/role-assignment-requests",
+      "method": "POST",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/role-assignment-requests/28/approve",
+      "method": "POST",
+      "commandId": null,
+      "status": 200,
+      "reason": "Dedicated carrier edit acceptance; clean up exact test subject and role"
+    },
+    {
+      "event": "assignment",
+      "action": "REVOKE",
+      "requestId": 28,
+      "status": "APPLIED"
+    },
+    {
+      "event": "http",
+      "path": "/platform/users/3305/roles",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "PUT",
+      "commandId": "a047e74d-8893-4ecc-9258-806715c71ed9",
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199/navigation-grants",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199",
+      "method": "PUT",
+      "commandId": null,
+      "status": 204,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/roles/4199",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "role-retired",
+      "roleId": 4199,
+      "authorizationCleared": true,
+      "historyRetained": true
+    },
+    {
+      "event": "http",
+      "path": "/platform/identities/3305",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/platform/identities/3305/deletion",
+      "method": "POST",
+      "commandId": "23a79be7-bb9c-4a39-9497-ffe52579c6cd",
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/users/current",
+      "method": "GET",
+      "commandId": null,
+      "status": 401,
+      "reason": null
+    },
+    {
+      "event": "test-identity-soft-deleted",
+      "userId": 3305
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9891",
+      "method": "DELETE",
+      "commandId": null,
+      "status": 204,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions?name=rbac3-carrier-20261109064754-eb1400-a&limit=10",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "test-carrier-deleted",
+      "tag": "A",
+      "targetId": 9891
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions/9892",
+      "method": "DELETE",
+      "commandId": null,
+      "status": 204,
+      "reason": null
+    },
+    {
+      "event": "http",
+      "path": "/sys/ui-actions?name=rbac3-carrier-20261109064754-eb1400-b&limit=10",
+      "method": "GET",
+      "commandId": null,
+      "status": 200,
+      "reason": null
+    },
+    {
+      "event": "test-carrier-deleted",
+      "tag": "B",
+      "targetId": 9892
+    },
+    {
+      "event": "cleanup",
+      "status": "complete",
+      "auditAndApprovalHistoryRetained": true
+    }
+  ]
+}

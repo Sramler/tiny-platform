@@ -1,0 +1,30 @@
+$kind: http-request
+id: 363e9706-1476-55bf-8b67-88a648bfc89e
+name: GET /sys/scheduling/tasks/{id}
+description: |-
+  GET /sys/scheduling/tasks/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取任务定义列表中的 ID。无 Query 或 Body。record.revision 用于后续写入，description、params、paramSchema、retryPolicy 在外层返回。 使用获准的租户活动作用域。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingTaskController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/scheduling/tasks/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度任务响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); const record = body.record || body; pm.expect(record.id).to.be.a("string"); pm.expect(record.revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-scheduling-tasks-{id}.resources/examples
+order: 4000

@@ -1,0 +1,17 @@
+{
+  "url": "http://localhost:5173/system/audit/authorization",
+  "status": 200,
+  "auditId": "1782895",
+  "total": "1",
+  "rows": [
+    "ID事件类型操作用户目标用户角色ID模块权限结果IP地址时间",
+    "1782895PBAC_SOURCE_PRECONDITION3289workflow-contentworkflow:content:validateNOT_APPLICABLE0:0:0:0:0:0:0:12026/11/09 16:13:38",
+    "事件详情：{\n  \"actor\": \"3289\",\n  \"scope\": {\n    \"id\": \"platform\",\n    \"kind\": \"PLATFORM\"\n  },\n  \"action\": \"workflow:content:validate\",\n  \"occurredAt\": \"2026-11-09T08:13:38.157841Z\",\n  \"policyEpoch\": \"17\",\n  \"sourceReason\": \"No current platform authority source\",\n  \"objectDecisionStarted\": false\n}结果原因：SOURCE_PRECONDITION_REJECTED"
+  ],
+  "filters": {
+    "actorUserId": 3289,
+    "detailReason": "SOURCE_PRECONDITION_REJECTED",
+    "resourcePermission": "workflow:content:validate"
+  },
+  "screenshot": "output/playwright/configured-action-20261109/workflow-source-rejection-audit.png"
+}

@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "release": {
+    "epoch": 1,
+    "policies": [
+      {
+        "id": "role-approval-approve",
+        "scope": {
+          "kind": "PLATFORM",
+          "id": "platform"
+        },
+        "action": "platform:role:approval:approve",
+        "resourceType": "role-assignment-request",
+        "effect": "ALLOW",
+        "condition": {
+          "kind": "constant",
+          "value": true
+        },
+        "obligations": []
+      },
+      {
+        "id": "role-approval-reject",
+        "scope": {
+          "kind": "PLATFORM",
+          "id": "platform"
+        },
+        "action": "platform:role:approval:reject",
+        "resourceType": "role-assignment-request",
+        "effect": "ALLOW",
+        "condition": {
+          "kind": "constant",
+          "value": true
+        },
+        "obligations": []
+      },
+      {
+        "id": "role-approval-cancel",
+        "scope": {
+          "kind": "PLATFORM",
+          "id": "platform"
+        },
+        "action": "platform:role:approval:cancel",
+        "resourceType": "role-assignment-request",
+        "effect": "ALLOW",
+        "condition": {
+          "kind": "constant",
+          "value": true
+        },
+        "obligations": []
+      },
+      {
+        "id": "role-approval-list",
+        "scope": {
+          "kind": "PLATFORM",
+          "id": "platform"
+        },
+        "action": "platform:role:approval:list",
+        "resourceType": "role-assignment-request-queue",
+        "effect": "ALLOW",
+        "condition": {
+          "kind": "constant",
+          "value": true
+        },
+        "obligations": []
+      }
+    ],
+    "platformConstraints": [
+      {
+        "id": "role-approval-approve-pending-or-own-replay",
+        "action": "platform:role:approval:approve",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "not",
+          "condition": {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "status"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "PENDING"
+                }
+              },
+              {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "equal",
+                    "attribute": {
+                      "namespace": "RESOURCE",
+                      "name": "status"
+                    },
+                    "expected": {
+                      "kind": "text",
+                      "value": "APPLIED"
+                    }
+                  },
+                  {
+                    "kind": "same",
+                    "left": {
+                      "namespace": "SUBJECT",
+                      "name": "id"
+                    },
+                    "right": {
+                      "namespace": "RESOURCE",
+                      "name": "reviewedBy"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "role-approval-approve-separate-reviewer",
+        "action": "platform:role:approval:approve",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "any",
+          "conditions": [
+            {
+              "kind": "same",
+              "left": {
+                "namespace": "SUBJECT",
+                "name": "id"
+              },
+              "right": {
+                "namespace": "RESOURCE",
+                "name": "requestedBy"
+              }
+            },
+            {
+              "kind": "same",
+              "left": {
+                "namespace": "SUBJECT",
+                "name": "id"
+              },
+              "right": {
+                "namespace": "RESOURCE",
+                "name": "targetUserId"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "role-approval-approve-enabled-role-only",
+        "action": "platform:role:approval:approve",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "equal",
+              "attribute": {
+                "namespace": "RESOURCE",
+                "name": "assignmentAction"
+              },
+              "expected": {
+                "kind": "text",
+                "value": "GRANT"
+              }
+            },
+            {
+              "kind": "not",
+              "condition": {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "roleEnabled"
+                },
+                "expected": {
+                  "kind": "flag",
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "role-approval-reject-pending-or-own-replay",
+        "action": "platform:role:approval:reject",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "not",
+          "condition": {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "status"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "PENDING"
+                }
+              },
+              {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "equal",
+                    "attribute": {
+                      "namespace": "RESOURCE",
+                      "name": "status"
+                    },
+                    "expected": {
+                      "kind": "text",
+                      "value": "REJECTED"
+                    }
+                  },
+                  {
+                    "kind": "same",
+                    "left": {
+                      "namespace": "SUBJECT",
+                      "name": "id"
+                    },
+                    "right": {
+                      "namespace": "RESOURCE",
+                      "name": "reviewedBy"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "role-approval-reject-separate-reviewer",
+        "action": "platform:role:approval:reject",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "any",
+          "conditions": [
+            {
+              "kind": "same",
+              "left": {
+                "namespace": "SUBJECT",
+                "name": "id"
+              },
+              "right": {
+                "namespace": "RESOURCE",
+                "name": "requestedBy"
+              }
+            },
+            {
+              "kind": "same",
+              "left": {
+                "namespace": "SUBJECT",
+                "name": "id"
+              },
+              "right": {
+                "namespace": "RESOURCE",
+                "name": "targetUserId"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "role-approval-cancel-pending-or-own-replay",
+        "action": "platform:role:approval:cancel",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "not",
+          "condition": {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "status"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "PENDING"
+                }
+              },
+              {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "equal",
+                    "attribute": {
+                      "namespace": "RESOURCE",
+                      "name": "status"
+                    },
+                    "expected": {
+                      "kind": "text",
+                      "value": "CANCELED"
+                    }
+                  },
+                  {
+                    "kind": "same",
+                    "left": {
+                      "namespace": "SUBJECT",
+                      "name": "id"
+                    },
+                    "right": {
+                      "namespace": "RESOURCE",
+                      "name": "reviewedBy"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "role-approval-cancel-owner-only",
+        "action": "platform:role:approval:cancel",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "not",
+          "condition": {
+            "kind": "same",
+            "left": {
+              "namespace": "SUBJECT",
+              "name": "id"
+            },
+            "right": {
+              "namespace": "RESOURCE",
+              "name": "requestedBy"
+            }
+          }
+        }
+      },
+      {
+        "id": "role-approval-submit-active-target",
+        "action": "platform:role:approval:submit",
+        "resourceType": "role-assignment-request-proposal",
+        "condition": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "equal",
+              "attribute": {
+                "namespace": "RESOURCE",
+                "name": "assignmentAction"
+              },
+              "expected": {
+                "kind": "text",
+                "value": "GRANT"
+              }
+            },
+            {
+              "kind": "not",
+              "condition": {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "targetEnabled"
+                },
+                "expected": {
+                  "kind": "flag",
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "role-approval-submit-enabled-role",
+        "action": "platform:role:approval:submit",
+        "resourceType": "role-assignment-request-proposal",
+        "condition": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "equal",
+              "attribute": {
+                "namespace": "RESOURCE",
+                "name": "assignmentAction"
+              },
+              "expected": {
+                "kind": "text",
+                "value": "GRANT"
+              }
+            },
+            {
+              "kind": "not",
+              "condition": {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "roleEnabled"
+                },
+                "expected": {
+                  "kind": "flag",
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "role-approval-approve-active-target-for-grant",
+        "action": "platform:role:approval:approve",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "equal",
+              "attribute": {
+                "namespace": "RESOURCE",
+                "name": "assignmentAction"
+              },
+              "expected": {
+                "kind": "text",
+                "value": "GRANT"
+              }
+            },
+            {
+              "kind": "not",
+              "condition": {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "targetEnabled"
+                },
+                "expected": {
+                  "kind": "flag",
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "role-approval-approve-known-assignment-action",
+        "action": "platform:role:approval:approve",
+        "resourceType": "role-assignment-request",
+        "condition": {
+          "kind": "not",
+          "condition": {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "assignmentAction"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "GRANT"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "assignmentAction"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "REVOKE"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "role-approval-submit-known-assignment-action",
+        "action": "platform:role:approval:submit",
+        "resourceType": "role-assignment-request-proposal",
+        "condition": {
+          "kind": "not",
+          "condition": {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "assignmentAction"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "GRANT"
+                }
+              },
+              {
+                "kind": "equal",
+                "attribute": {
+                  "namespace": "RESOURCE",
+                  "name": "assignmentAction"
+                },
+                "expected": {
+                  "kind": "text",
+                  "value": "REVOKE"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

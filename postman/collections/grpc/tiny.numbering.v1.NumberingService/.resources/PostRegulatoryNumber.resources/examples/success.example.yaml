@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "e002d082-aae1-5ea1-977c-7b5859b27e46",
+  "name": "成功响应（示例数据）",
+  "request": {
+    "message": {
+      "content": "{\n  \"ruleCode\": \"invoice\",\n  \"requestId\": \"demo-post-42\",\n  \"ledgerBook\": \"demo-book\",\n  \"fiscalPeriod\": \"2026\",\n  \"businessType\": \"invoice\",\n  \"businessId\": \"invoice-42\",\n  \"variables\": {}\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "2ffffb4b-dea7-5a0a-9b3e-a3e6ba8dcafe",
+        "type": "incoming",
+        "content": "{\n  \"id\": \"7\",\n  \"allocationId\": \"42\",\n  \"number\": \"INV-202612-00042\",\n  \"ruleCode\": \"invoice\",\n  \"ledgerBook\": \"demo-book\",\n  \"fiscalPeriod\": \"2026\",\n  \"businessType\": \"invoice\",\n  \"businessId\": \"invoice-42\",\n  \"status\": \"POSTED\",\n  \"postedBy\": \"requester-demo\",\n  \"postedAt\": \"2026-12-02T05:00:00Z\"\n}"
+      }
+    ]
+  }
+}

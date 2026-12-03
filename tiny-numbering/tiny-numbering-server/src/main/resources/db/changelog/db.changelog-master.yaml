@@ -1,0 +1,302 @@
+databaseChangeLog:
+  - changeSet:
+      id: tiny-numbering-014-regulatory-tamper-evident-audit
+      author: codex
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE numbering_regulatory_governance ADD COLUMN decision_request_id VARCHAR(128) NULL,
+                ADD COLUMN decision_reason VARCHAR(500) NULL,
+                ADD UNIQUE KEY uk_numbering_regulatory_decision_request (tenant_id,decision_request_id);
+              CREATE TABLE numbering_regulatory_audit_head (tenant_id VARCHAR(64) NOT NULL,last_sequence BIGINT NOT NULL,
+                last_hash CHAR(64) NOT NULL,updated_at DATETIME(6) NOT NULL,PRIMARY KEY(tenant_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+              CREATE TABLE numbering_regulatory_audit (tenant_id VARCHAR(64) NOT NULL,audit_sequence BIGINT NOT NULL,
+                event_type VARCHAR(64) NOT NULL,subject_type VARCHAR(32) NOT NULL,subject_id VARCHAR(128) NOT NULL,
+                request_id VARCHAR(128) NOT NULL,actor_id VARCHAR(128) NOT NULL,occurred_at DATETIME(6) NOT NULL,
+                previous_hash CHAR(64) NOT NULL,record_hash CHAR(64) NOT NULL,archive_status VARCHAR(16) NOT NULL,
+                archive_batch_id VARCHAR(64) NULL,archived_at DATETIME(6) NULL,PRIMARY KEY(tenant_id,audit_sequence),
+                UNIQUE KEY uk_numbering_regulatory_audit_hash(tenant_id,record_hash),
+                KEY idx_numbering_regulatory_audit_subject(tenant_id,subject_type,subject_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  - changeSet:
+      id: tiny-numbering-014-regulatory-audit-no-update
+      author: codex
+      changes:
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER trg_numbering_regulatory_audit_no_update BEFORE UPDATE ON numbering_regulatory_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='regulatory audit is immutable'
+  - changeSet:
+      id: tiny-numbering-014-regulatory-audit-no-delete
+      author: codex
+      changes:
+        - sql:
+            splitStatements: false
+            sql: CREATE TRIGGER trg_numbering_regulatory_audit_no_delete BEFORE DELETE ON numbering_regulatory_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='regulatory audit is immutable'
+  - changeSet:
+      id: tiny-numbering-013-regulatory-ledger-governance
+      author: codex
+      changes:
+        - sqlFile:
+            path: db/tiny-numbering-regulatory-013.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: true
+  - changeSet:
+      id: tiny-numbering-012-business-flow-external-outbox
+      author: codex
+      changes:
+        - sqlFile:
+            path: db/tiny-numbering-business-flow-012.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: true
+  - changeSet:
+      id: tiny-numbering-005-scheduled-publication
+      author: codex
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE numbering_rule_publication_schedule (
+                id BIGINT NOT NULL AUTO_INCREMENT,
+                tenant_id VARCHAR(64) NOT NULL, rule_code VARCHAR(64) NOT NULL,
+                version_no INT NOT NULL, expected_lock_version BIGINT NOT NULL,
+                publish_at DATETIME(6) NOT NULL, status VARCHAR(16) NOT NULL,
+                attempts INT NOT NULL DEFAULT 0, lease_until DATETIME(6) NULL,
+                last_error VARCHAR(500) NULL, completed_at DATETIME(6) NULL,
+                created_at DATETIME(6) NOT NULL, updated_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (id),
+                UNIQUE KEY uk_numbering_publication_version (tenant_id, rule_code, version_no),
+                KEY idx_numbering_publication_due (status, publish_at, lease_until)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  - changeSet:
+      id: tiny-numbering-001-core-schema
+      author: tiny-platform
+      changes:
+        - sqlFile:
+            path: db/tiny-numbering-schema.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: true
+  - changeSet:
+      id: tiny-numbering-002-structured-rule
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: document_number_rule_version
+            columns:
+              - column:
+                  name: encoding_mode
+                  type: VARCHAR(24)
+                  defaultValue: AUTO
+                  constraints:
+                    nullable: false
+              - column:
+                  name: duplicate_policy
+                  type: VARCHAR(32)
+                  defaultValue: REJECT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: gap_policy
+                  type: VARCHAR(32)
+                  defaultValue: ALLOW_WITH_AUDIT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: synchronization_policy
+                  type: VARCHAR(32)
+                  defaultValue: SNAPSHOT_ON_GENERATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: identifier_flag
+                  type: TINYINT(1)
+                  defaultValueNumeric: 1
+                  constraints:
+                    nullable: false
+        - sqlFile:
+            path: db/tiny-numbering-structured-rule-002.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: true
+  - changeSet:
+      id: tiny-numbering-003-draft-version-lock
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: document_number_rule_version
+            columns:
+              - column:
+                  name: version_lock
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: tiny-numbering-004-allocation-source-type
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: document_number_allocation
+            columns:
+              - column:
+                  name: source_type
+                  type: VARCHAR(16)
+                  defaultValue: AUTO
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: document_number_allocation
+            indexName: idx_document_number_allocation_source
+            columns:
+              - column:
+                  name: tenant_id
+              - column:
+                  name: source_type
+              - column:
+                  name: created_at
+  - changeSet:
+      id: tiny-numbering-006-invocation-audit
+      author: codex
+      changes:
+        - addColumn:
+            tableName: document_number_allocation
+            columns:
+              - column:
+                  name: call_entry
+                  type: VARCHAR(32)
+                  defaultValue: LEGACY
+                  constraints: { nullable: false }
+              - column: { name: actor_id, type: VARCHAR(128) }
+              - column: { name: correlation_id, type: VARCHAR(128) }
+              - column:
+                  name: node_id
+                  type: VARCHAR(128)
+                  defaultValue: legacy
+                  constraints: { nullable: false }
+        - createIndex:
+            tableName: document_number_allocation
+            indexName: idx_numbering_allocation_invocation
+            columns:
+              - column: { name: tenant_id }
+              - column: { name: call_entry }
+              - column: { name: created_at }
+  - changeSet:
+      id: tiny-numbering-007-runtime-duplicate-policy
+      author: codex
+      changes:
+        - addColumn:
+            tableName: document_number_allocation
+            columns:
+              - column:
+                  name: duplicate_policy
+                  type: VARCHAR(32)
+                  defaultValue: REJECT
+                  constraints: { nullable: false }
+        - dropUniqueConstraint:
+            tableName: document_number_allocation
+            constraintName: uk_document_number_allocation_number
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE document_number_allocation
+                ADD COLUMN unique_document_number VARCHAR(128)
+                  GENERATED ALWAYS AS (
+                    CASE WHEN duplicate_policy = 'ALLOW_WITHIN_SCOPE'
+                         THEN NULL ELSE document_number END
+                  ) STORED,
+                ADD UNIQUE KEY uk_document_number_allocation_policy_number
+                  (tenant_id, unique_document_number);
+  - changeSet:
+      id: tiny-numbering-008-rule-administration-audit
+      author: codex
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE numbering_rule_administration_audit (
+                id BIGINT NOT NULL AUTO_INCREMENT,
+                tenant_id VARCHAR(64) NOT NULL, rule_code VARCHAR(64) NOT NULL,
+                version_no INT NULL, action VARCHAR(40) NOT NULL,
+                reason VARCHAR(500) NOT NULL, before_snapshot LONGTEXT NULL,
+                after_snapshot LONGTEXT NULL, call_entry VARCHAR(32) NOT NULL,
+                actor_id VARCHAR(128) NULL, correlation_id VARCHAR(128) NULL,
+                node_id VARCHAR(128) NOT NULL, created_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (id),
+                KEY idx_numbering_rule_audit_query (tenant_id, rule_code, created_at)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  - changeSet:
+      id: tiny-numbering-016-platform-template-scope
+      author: codex
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE numbering_rule_administration_audit
+                MODIFY tenant_id VARCHAR(64) NULL;
+  - changeSet:
+      id: tiny-numbering-009-reservation-expiry-cluster-lease
+      author: codex
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE numbering_reservation_expiry_lease (
+                tenant_id VARCHAR(64) NOT NULL,
+                lease_version BIGINT NOT NULL DEFAULT 0,
+                lease_until DATETIME(6) NULL,
+                next_scan_at DATETIME(6) NOT NULL,
+                attempts BIGINT NOT NULL DEFAULT 0,
+                last_error VARCHAR(500) NULL,
+                created_at DATETIME(6) NOT NULL,
+                updated_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (tenant_id),
+                KEY idx_numbering_expiry_lease_due (next_scan_at, lease_until)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  - changeSet:
+      id: tiny-numbering-010-saas-template-quota
+      author: codex
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE document_number_rule_version MODIFY tenant_id VARCHAR(64) NULL;
+              ALTER TABLE document_number_rule_element MODIFY tenant_id VARCHAR(64) NULL;
+              ALTER TABLE document_number_rule DROP INDEX uk_document_number_rule_tenant_code;
+              ALTER TABLE document_number_rule
+                MODIFY tenant_id VARCHAR(64) NULL,
+                ADD COLUMN normalized_tenant_id VARCHAR(64)
+                  GENERATED ALWAYS AS (COALESCE(tenant_id, '__PLATFORM_TEMPLATE__')) STORED,
+                ADD UNIQUE KEY uk_document_number_rule_scope_code (normalized_tenant_id, rule_code);
+              CREATE TABLE numbering_plan_quota (
+                plan_code VARCHAR(64) NOT NULL PRIMARY KEY,
+                rule_limit INT NOT NULL, monthly_allocation_limit BIGINT NOT NULL,
+                enabled TINYINT(1) NOT NULL DEFAULT 1,
+                created_at DATETIME(6) NOT NULL, updated_at DATETIME(6) NOT NULL
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+              CREATE TABLE numbering_tenant_subscription (
+                tenant_id VARCHAR(64) NOT NULL PRIMARY KEY, plan_code VARCHAR(64) NOT NULL,
+                rule_limit_override INT NULL, monthly_allocation_limit_override BIGINT NULL,
+                enabled TINYINT(1) NOT NULL DEFAULT 1,
+                created_at DATETIME(6) NOT NULL, updated_at DATETIME(6) NOT NULL,
+                KEY idx_numbering_subscription_plan (plan_code)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+              INSERT INTO numbering_plan_quota VALUES
+                ('FREE', 5, 10000, 1, NOW(), NOW()),
+                ('STANDARD', 50, 1000000, 1, NOW(), NOW()),
+                ('ENTERPRISE', -1, -1, 1, NOW(), NOW());
+  - changeSet:
+      id: tiny-numbering-011-monthly-quota-ledger
+      author: codex
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE numbering_monthly_usage (
+                tenant_id VARCHAR(64) NOT NULL, usage_month CHAR(7) NOT NULL,
+                allocation_count BIGINT NOT NULL DEFAULT 0,
+                created_at DATETIME(6) NOT NULL, updated_at DATETIME(6) NOT NULL,
+                PRIMARY KEY (tenant_id, usage_month),
+                KEY idx_numbering_monthly_usage_month (usage_month, tenant_id)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

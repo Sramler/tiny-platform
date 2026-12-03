@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "resources_inspected": 2554,
+  "changed": 1107,
+  "by_carrier": {
+    "MENU": 12,
+    "UI_ACTION": 34,
+    "API_ENDPOINT": 1061
+  },
+  "rules": 1107,
+  "scope": "Exact existing owner + namespace + stable name + path + API method / UI action key + old title. No wildcard title replacement.",
+  "tests": {
+    "generator_tests": 6,
+    "transaction_apply_reverse_rollback": "passed for all 1107 rows",
+    "resources_build": "passed",
+    "real_SpringLiquibase": "472 EXECUTED on original IDEA dev DEBUG",
+    "protected_16_tables_unchanged": true,
+    "accounts_identity_revisions_unchanged": true,
+    "policy_epoch": 13,
+    "current_authorization_title_dependencies": "0 grant conditions and active epoch13 document has no title references"
+  },
+  "migration_sha256": "c6eded79f4cbafb789f6274d9b540f02f492110ce907035c1dc3c1e9d947205f",
+  "actual_ui": [
+    "API list Permission mixed titles now Chinese",
+    "Permission-code title now concrete scheduling task operation; readonly detail keeps original action/path/method",
+    "UI action 新增后端接口 keeps original name/page/tab",
+    "Menu tree + navigation 平台角色约束 retain original name/route/status"
+  ],
+  "remaining_terms": [
+    "后端 API 接口",
+    "BPMN / XML with Chinese explanation"
+  ],
+  "limitations": [
+    "Only current reviewed existing records were renamed; future custom or new tenant resources are not silently rewritten.",
+    "Menu identifier filter did not return the child node during this run; full tree reset/expand showed the correct renamed node. Filtering logic is outside this title-only migration and was not changed."
+  ],
+  "screenshots": [
+    "api-names-after.png",
+    "api-code-name-detail-after.png",
+    "button-name-after.png",
+    "menu-name-after.png"
+  ],
+  "menu_config_scopes_signaled": 6
+}

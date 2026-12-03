@@ -1,0 +1,39 @@
+$kind: http-request
+id: 2049809a-3d6a-5a6f-8bb3-d73132ba31a5
+name: POST /oauth2/introspect
+description: |-
+  使用该发行者已登记的客户端认证方式。模板使用 HTTP Basic，通过本地私有变量 clientId 和 clientSecret 提供凭据。无查询参数。
+
+  URL 编码表单中 token 必填，填入本地 protocolToken。token_type_hint 可省略，常用 access_token 或 refresh_token。启用 allowWrites 后发送。
+
+  成功返回 200，active 为布尔值。令牌无效时可返回 active=false。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/oauth2/introspect"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: urlencoded
+  content:
+    - key: token
+      value: "{{protocolToken}}"
+    - key: token_type_hint
+      value: access_token
+      description: 可选，令牌类型提示
+auth:
+  type: basic
+  credentials:
+    username: "{{clientId}}"
+    password: "{{clientSecret}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('令牌管理响应符合协议', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().active).to.be.a('boolean'); });
+    language: text/javascript
+examples: ./.resources/POST -oauth2-introspect.resources/examples
+order: 1000

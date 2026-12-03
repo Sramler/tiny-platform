@@ -1,0 +1,40 @@
+$kind: http-request
+id: aca4ccb4-20f3-51f8-b938-d1523cf98ec0
+name: POST /dict/items
+description: |-
+  使用具备相应权限的租户会话和同一会话的 CSRF 请求头。
+
+  dictTypeId、value、label、enabled 和 sortOrder 必填。dictTypeId 取所属字典类型的正整数 ID。value 和 label 分别最多 64、128 字符，enabled 为布尔值，sortOrder 为 0–9999 的整数。description 可选，最长 255 字符。 成功返回 201，id 是新记录 ID。
+
+  示例仅使用虚构值。调用前替换为实际且有权操作的记录。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/DictController.java:181`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/dict/items"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dictTypeId": 0,
+      "value": "{{value}}",
+      "label": "{{label}}",
+      "description": "{{description}}",
+      "enabled": false,
+      "sortOrder": 0
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('创建字典记录并返回 ID', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().id).to.be.a('number').and.above(0); });
+    language: text/javascript
+examples: ./.resources/POST -dict-items.resources/examples
+order: 2000

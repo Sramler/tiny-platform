@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "body": {
+    "id": "11",
+    "targetUserId": "3297",
+    "roleId": "4186",
+    "roleCode": "RV20261031_GRANTOR",
+    "roleName": "受限授予专用验收",
+    "actionType": "GRANT",
+    "status": "APPLIED",
+    "requestedBy": "1481",
+    "requestedAt": "2026-10-31T19:38:35",
+    "reviewedBy": "3289",
+    "reviewedAt": "2026-10-31T19:41:23",
+    "reason": "RV20261031GRANT 专用受限测试：已核对均为对象条件范围，结束撤销清理",
+    "reviewComment": "已核对仅专用测试主体、目标和范围，批准后验收清理",
+    "appliedAt": "2026-10-31T19:41:23",
+    "allowedActions": []
+  }
+}

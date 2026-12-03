@@ -1,0 +1,54 @@
+$kind: http-example
+id: 41ce67c8-a594-50ba-a493-387b82864797
+request:
+  url: "{{baseUrl}}/platform/identities"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000046",
+        "definition": {
+          "username": "postman.demo",
+          "userCode": "postman-demo",
+          "enabled": true,
+          "accountNonExpired": true,
+          "accountNonLocked": true,
+          "credentialsNonExpired": true
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "11",
+        "scopeType": "PLATFORM",
+        "tenantId": null,
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "revision": "1",
+        "definition": {
+          "username": "postman.demo",
+          "userCode": "postman-demo",
+          "enabled": true,
+          "accountNonExpired": true,
+          "accountNonLocked": true,
+          "credentialsNonExpired": true
+        },
+        "builtin": false,
+        "deleted": false,
+        "editPresentation": {
+          "state": "UNAVAILABLE",
+          "editableFields": []
+        }
+      }
+order: 1000

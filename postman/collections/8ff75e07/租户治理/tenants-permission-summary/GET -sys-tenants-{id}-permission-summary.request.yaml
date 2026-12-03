@@ -1,0 +1,32 @@
+$kind: http-request
+id: 8fe88fac-0be5-53de-abac-f7e3fe09e18b
+name: GET /sys/tenants/{id}/permission-summary
+description: |-
+  GET /sys/tenants/{id}/permission-summary
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取平台租户列表中选中记录的 id。无查询参数或请求体。返回角色总数和启用数、权限总数和已分配数、资源载体总数和已绑定数，以及菜单、按钮、API 端点各自的计数。tenantId 和计数按十进制字符串返回。
+
+  使用获准的同源会话。保存示例使用虚构数据。
+
+  实现来源：`tiny-tenant-management-web/src/main/java/com/tiny/platform/tenantmanagement/adapter/web/TenantAuthorizationSummaryController.java:10`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenants/:id/permission-summary"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户目录响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.tenantId).to.be.a("string"); pm.expect(body.totalRoles).to.match(/^\d+$/); pm.expect(body.boundCarriers).to.match(/^\d+$/); });
+    language: text/javascript
+examples: ./.resources/GET -sys-tenants-{id}-permission-summary.resources/examples
+order: 1000

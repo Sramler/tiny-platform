@@ -1,0 +1,20 @@
+$kind: http-example
+id: 473b5ee3-f16d-559b-bca7-f4a04c2b2bc1
+request:
+  url: "{{baseUrl}}/self/security/totp-bind?redirect=%2F"
+  method: GET
+  headers:
+    Accept: text/html
+  queryParams:
+    - key: redirect
+      value: "%2F"
+      description: String · 可选，默认 /
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/html
+  body:
+    type: text
+    content: <!doctype html><html><body><div id="app"></div></body></html>
+order: 2000

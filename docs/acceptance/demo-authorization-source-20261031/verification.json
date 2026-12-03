@@ -1,0 +1,8 @@
+{
+  "authenticatedActor": "1481",
+  "scope": "PLATFORM",
+  "allFourRequestsDenied403": true,
+  "businessAndAuthorizationBaselineUnchanged": true,
+  "positiveCrudVerified": false,
+  "reason": "No existing role_permission binding or activated source for any native demo action; no grant was added"
+}

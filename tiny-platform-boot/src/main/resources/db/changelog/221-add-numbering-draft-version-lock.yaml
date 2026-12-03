@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 221-add-numbering-draft-version-lock
+      author: codex
+      comment: 结构化规则草稿编辑使用独立版本级乐观锁
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            columnExists:
+              tableName: document_number_rule_version
+              columnName: version_lock
+      changes:
+        - addColumn:
+            tableName: document_number_rule_version
+            columns:
+              - column:
+                  name: version_lock
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false

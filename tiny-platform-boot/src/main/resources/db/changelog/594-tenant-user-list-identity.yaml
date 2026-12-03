@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 594-tenant-user-list-identity
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.TenantUserListActionMigration

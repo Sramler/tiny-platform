@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-tenant-management</artifactId>
+  <name>tiny-tenant-management</name>
+  <description>Tenant and active-scope domain contracts.</description>
+  <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId></dependency>
+
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins><plugin>
+    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId>
+    <executions><execution><id>remove-retired-tenant-template-classes</id><phase>generate-sources</phase><goals><goal>clean</goal></goals>
+      <configuration><excludeDefaultDirectories>true</excludeDefaultDirectories><filesets>
+        <fileset><directory>${project.build.outputDirectory}</directory><includes>
+          <include>com/tiny/platform/tenantmanagement/application/TenantBootstrapUseCase.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/TenantBootstrapUseCase$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/PlatformTemplateProvisioner.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/PlatformTemplateProvisioner$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/HistoricalPlatformTenantSource.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/HistoricalPlatformTenantSource$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/HistoricalPlatformTenantResolver.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/HistoricalPlatformTenantResolver$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/TenantRoleTemplateGateway.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/TenantRoleTemplateGateway$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/TenantTemplatePermissionGateway.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/port/TenantTemplatePermissionGateway$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/HistoricalPlatformTenantResolution.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/HistoricalPlatformTenantResolution$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/CarrierPermissionBinding.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/CarrierPermissionBinding$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/RoleTemplateSnapshot.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/RoleTemplateSnapshot$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/RoleTemplateClone.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/RoleTemplateClone$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/RoleCarrierGrant.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/RoleCarrierGrant$*.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/TenantBootstrapPreview.class</include>
+          <include>com/tiny/platform/tenantmanagement/application/model/TenantBootstrapPreview$*.class</include>
+        </includes></fileset>
+      </filesets></configuration>
+    </execution></executions>
+  </plugin></plugins></build>
+</project>

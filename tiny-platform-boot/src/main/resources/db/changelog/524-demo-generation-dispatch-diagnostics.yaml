@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 524-demo-generation-dispatch-diagnostics
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE native_demo_usage_generation
+                ADD COLUMN dispatch_state VARCHAR(16) NOT NULL DEFAULT 'READY',
+                ADD COLUMN dispatch_revision BIGINT NOT NULL DEFAULT 0,
+                ADD COLUMN dispatch_attempts BIGINT NOT NULL DEFAULT 0,
+                ADD COLUMN dispatch_reason VARCHAR(64) NULL,
+                ADD COLUMN dispatch_next_at DATETIME(6) NULL,
+                ADD COLUMN dispatch_last_failure_at DATETIME(6) NULL,
+                ADD CONSTRAINT chk_demo_dispatch_state CHECK (dispatch_state IN ('READY','RETRY','BLOCKED')),
+                ADD CONSTRAINT chk_demo_dispatch_revision CHECK (dispatch_revision>=0 AND dispatch_attempts>=0),
+                ADD INDEX idx_demo_dispatch_due (dispatch_state,dispatch_next_at,status);

@@ -1,0 +1,32 @@
+$kind: http-example
+id: 8dcebd76-4133-55f3-b3f0-9ddbdd609035
+request:
+  url: "{{baseUrl}}/sys/menus/tree/all"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": "31",
+          "tenantId": "3",
+          "resourceLevel": "TENANT",
+          "name": "exampleUsers",
+          "title": "演示用户管理",
+          "url": "/system/user",
+          "type": 1,
+          "parentId": null,
+          "enabled": true,
+          "leaf": true,
+          "children": [],
+          "projectionKind": "MENU",
+          "presentation": "PAGE"
+        }
+      ]
+order: 1000

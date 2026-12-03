@@ -1,0 +1,23 @@
+{
+  "draft": {
+    "preserved": true,
+    "condition": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"11\"}}"
+  },
+  "widths": [
+    {
+      "class": "ant-drawer-body",
+      "client": 968,
+      "scroll": 968
+    },
+    {
+      "class": "business-grants",
+      "client": 920,
+      "scroll": 920
+    },
+    {
+      "class": "grant-limits-editor",
+      "client": 918,
+      "scroll": 918
+    }
+  ]
+}

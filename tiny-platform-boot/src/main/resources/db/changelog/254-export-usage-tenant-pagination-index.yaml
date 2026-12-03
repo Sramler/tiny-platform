@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 254-export-usage-tenant-pagination-index
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            indexExists:
+              tableName: demo_export_usage
+              indexName: idx_demo_usage_tenant_id
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              ALTER TABLE demo_export_usage
+                ADD INDEX idx_demo_usage_tenant_id (tenant_id, id),
+                ALGORITHM=INPLACE, LOCK=NONE;
+      rollback:
+        - dropIndex:
+            tableName: demo_export_usage
+            indexName: idx_demo_usage_tenant_id

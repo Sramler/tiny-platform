@@ -1,0 +1,103 @@
+ownerKind	ownerId	apiEndpointId	scope	tenantId	usage	method	path	purpose	authorizationRelation	businessAction	executionPoint	rationale
+MENU	5	20104	TENANT	1	REQUIRED	GET	/sys/roles	EXECUTE	CURRENT_ACTION	access:role:read	role.list	角色页加载、搜索和分页的主体角色目录读取。
+MENU	6	20105	TENANT	1	REQUIRED	GET	/sys/menus	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.list	菜单管理表格的主体列表读取。
+MENU	6	21175	TENANT	1	REQUIRED	GET	/sys/menus/parent/{parentId}	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.parent	菜单树展开时读取子层级，属于同一菜单目录查询。
+MENU	8	1072	TENANT	1	REQUIRED	GET	/sys/users	EXECUTE	CURRENT_ACTION	access:user:list	tenant-user.list	租户用户页主体列表读取；页面明确拒绝平台作用域。
+MENU	12	21923	TENANT	1	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	13	21802	TENANT	1	REQUIRED	GET	/self/identity/profile	EXECUTE	CURRENT_ACTION	system:self:profile:read	identity.self.profile.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	13	21816	TENANT	1	REQUIRED	GET	/self/identity/credential	EXECUTE	CURRENT_ACTION	system:self:credential:read	identity.self.password.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	13	21830	TENANT	1	REQUIRED	GET	/self/identity/totp	EXECUTE	CURRENT_ACTION	system:self:totp:read	identity.self.totp.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	13	21923	TENANT	1	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	21	514	TENANT	1	REQUIRED	GET	/process/deployments	EXECUTE	CURRENT_ACTION	workflow:deployment:read	workflow-deployment.list	流程页面所选列表模式的主体业务查询；历史实例与运行实例仍是独立后端动作。
+MENU	22	498	TENANT	1	REQUIRED	GET	/process/definitions	EXECUTE	CURRENT_ACTION	workflow:definition:read	workflow-definition.list	流程页面所选列表模式的主体业务查询；历史实例与运行实例仍是独立后端动作。
+MENU	23	503	TENANT	1	REQUIRED	GET	/process/history/instances	EXECUTE	INDEPENDENT_ACTION	workflow:history-instance:read	workflow-history-instance.list	流程页面所选列表模式的主体业务查询；历史实例与运行实例仍是独立后端动作。
+MENU	23	511	TENANT	1	REQUIRED	GET	/process/instances	EXECUTE	CURRENT_ACTION	workflow:instance:read	workflow-instance.list	流程页面所选列表模式的主体业务查询；历史实例与运行实例仍是独立后端动作。
+MENU	24	506	TENANT	1	REQUIRED	GET	/process/tasks	EXECUTE	CURRENT_ACTION	workflow:task:read	workflow-task.list	流程页面所选列表模式的主体业务查询；历史实例与运行实例仍是独立后端动作。
+MENU	30	21456	TENANT	1	REQUIRED	GET	/sys/export/tasks	EXECUTE	CURRENT_ACTION	export:task:list	tenant.export.task.list	导出任务页主体任务列表，作用域由显式 platform 参数决定。
+MENU	31	1009	TENANT	1	REQUIRED	GET	/demo/export-usage	EXECUTE	CURRENT_ACTION	tenant:demo:usage:list	demo.usage.native.tenant.list	导出演示数据表主体列表；view/edit 目的参数仍由已有控制逻辑决定。
+MENU	38	21577	TENANT	1	REQUIRED	GET	/sys/scheduling/chains	EXECUTE	CURRENT_ACTION	scheduling:chain:list	tenant.scheduling.chain.list	调度定义页主体列表读取，完整保留原作用域与来源检查。
+MENU	39	21537	TENANT	1	REQUIRED	GET	/sys/scheduling/tasks	EXECUTE	CURRENT_ACTION	scheduling:task:list	tenant.scheduling.task.list	调度定义页主体列表读取，完整保留原作用域与来源检查。
+MENU	41	20241	TENANT	1	REQUIRED	GET	/scheduling/chain/{chainId}/runs	EXECUTE	CURRENT_ACTION	scheduling:run:list	tenant.scheduling.run.list	运行历史表根据是否选择任务链查询全列表或单链列表；两者是同一运行列表业务动作。
+MENU	41	20505	TENANT	1	REQUIRED	GET	/scheduling/chain/runs	EXECUTE	CURRENT_ACTION	scheduling:run:list	tenant.scheduling.run.list	运行历史表根据是否选择任务链查询全列表或单链列表；两者是同一运行列表业务动作。
+MENU	41	21577	TENANT	1	REQUIRED	GET	/sys/scheduling/chains	REFERENCE_QUERY	CURRENT_ACTION	scheduling:chain:list	tenant.scheduling.chain.list	运行历史页加载任务链下拉候选，供筛选历史记录；角色原有 chain:list 正向要求保留。
+MENU	42	21472	TENANT	1	REQUIRED	GET	/sys/scheduling/audits	EXECUTE	CURRENT_ACTION	scheduling:audit:list	tenant.scheduling.audit.list	调度审计页主体列表查询。
+MENU	43	993	TENANT	1	REQUIRED	GET	/dict/items	EXECUTE	INDEPENDENT_ACTION	dict:item:read	tenant-dict.item.list	字典页对应类型/字典项页签主体列表；父页面的 OR 分组不转成共同必需动作。
+MENU	43	1000	TENANT	1	REQUIRED	GET	/dict/types	EXECUTE	INDEPENDENT_ACTION	dict:type:read	tenant-dict.type.list	字典页对应类型/字典项页签主体列表；父页面的 OR 分组不转成共同必需动作。
+MENU	43	21115	TENANT	1	REQUIRED	GET	/dict/types/current	REFERENCE_QUERY	INDEPENDENT_ACTION	dict:type:read	tenant-dict.type.current	字典项页筛选和表单选择所用的可见字典类型候选。
+MENU	296	21037	PLATFORM		REQUIRED	POST	/sys/platform/token-debug/decode	EXECUTE	CURRENT_ACTION	platform:token:inspect	platform-token.inspect	用户明确提交令牌诊断，返回诊断结果；不是仅因 POST 方法判定执行。
+MENU	305	21470	PLATFORM		REQUIRED	GET	/platform/export/tasks	EXECUTE	CURRENT_ACTION	platform:export:task:list	platform.export.task.list	导出任务页主体任务列表，作用域由显式 platform 参数决定。
+MENU	306	20055	PLATFORM		REQUIRED	GET	/demo/export-usage	EXECUTE	CURRENT_ACTION	platform:demo:usage:list	demo.usage.native.platform.list	导出演示数据表主体列表；view/edit 目的参数仍由已有控制逻辑决定。
+MENU	308	575	PLATFORM		REQUIRED	GET	/sys/roles	EXECUTE	CURRENT_ACTION	access:role:read	role.list	角色页加载、搜索和分页的主体角色目录读取。
+MENU	310	21918	PLATFORM		REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	platform:user:avatar:read	platform-avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	313	583	PLATFORM		REQUIRED	GET	/sys/menus	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.list	菜单管理表格的主体列表读取。
+MENU	313	21180	PLATFORM		REQUIRED	GET	/sys/menus/parent/{parentId}	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.parent	菜单树展开时读取子层级，属于同一菜单目录查询。
+MENU	315	21857	PLATFORM		REQUIRED	GET	/self/identity/profile	EXECUTE	CURRENT_ACTION	platform:self:profile:read	identity.platform.self.profile.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	315	21859	PLATFORM		REQUIRED	GET	/self/identity/credential	EXECUTE	CURRENT_ACTION	platform:self:credential:read	identity.platform.self.password.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	315	21861	PLATFORM		REQUIRED	GET	/self/identity/totp	EXECUTE	CURRENT_ACTION	platform:self:totp:read	identity.platform.self.totp.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	315	21918	PLATFORM		REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	platform:user:avatar:read	platform-avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	323	31	PLATFORM		REQUIRED	GET	/platform/dict/types	EXECUTE	INDEPENDENT_ACTION	platform:dict:type:read	platform-dict.type.list	字典页对应类型/字典项页签主体列表；父页面的 OR 分组不转成共同必需动作。
+MENU	323	40	PLATFORM		REQUIRED	GET	/platform/dict/items	EXECUTE	INDEPENDENT_ACTION	platform:dict:item:read	platform-dict.item.list	字典页对应类型/字典项页签主体列表；父页面的 OR 分组不转成共同必需动作。
+MENU	566	671	TENANT	1	REQUIRED	GET	/sys/audit/authentication	EXECUTE	CURRENT_ACTION	audit:authentication:read	tenant-authentication-audit.list	审计页主体记录列表读取。
+MENU	566	675	TENANT	1	REQUIRED	GET	/sys/audit/authentication/summary	AUXILIARY_READ	CURRENT_ACTION	audit:authentication:read	tenant-authentication-audit.summary	审计表同次加载的概览卡片统计，辅助解释当前查询结果。
+MENU	567	1039	TENANT	1	REQUIRED	GET	/sys/org/tree	EXECUTE	CURRENT_ACTION	workforce:organization:list	workforce.organization.list	组织管理主体组织树读取。
+MENU	569	685	TENANT	1	REQUIRED	GET	/sys/audit/authorization	EXECUTE	CURRENT_ACTION	audit:authorization:read	tenant-authorization-audit.list	审计页主体记录列表读取。
+MENU	569	693	TENANT	1	REQUIRED	GET	/sys/audit/authorization/summary	AUXILIARY_READ	CURRENT_ACTION	audit:authorization:read	tenant-authorization-audit.summary	审计表同次加载的概览卡片统计，辅助解释当前查询结果。
+MENU	570	20139	TENANT	1	REQUIRED	GET	/sys/roles/all	REFERENCE_QUERY	CURRENT_ACTION	access:role:read	role.options	角色约束页的角色选择候选；不会因参照用途跳过角色目录读取权。
+MENU	646	563	PLATFORM		REQUIRED	GET	/sys/tenants	EXECUTE	CURRENT_ACTION	platform:tenant:list	platform-tenant.list	租户管理主体目录查询。
+MENU	647	563	PLATFORM		REQUIRED	GET	/sys/tenants	REFERENCE_QUERY	INDEPENDENT_ACTION	platform:tenant:list	platform-tenant.list	幂等指标或代管成员查询前的租户选择候选；所选租户对象授权仍由最终 PEP 独立校验。
+MENU	647	1019	PLATFORM		REQUIRED	GET	/metrics/idempotent	EXECUTE	CURRENT_ACTION	platform:idempotent:metrics:read	idempotent-metrics.summary	幂等治理监控台同次采样的主体指标、消息指标或热点数据面板。
+MENU	647	1020	PLATFORM		REQUIRED	GET	/metrics/idempotent/mq	EXECUTE	CURRENT_ACTION	platform:idempotent:metrics:read	idempotent-metrics.mq	幂等治理监控台同次采样的主体指标、消息指标或热点数据面板。
+MENU	647	1029	PLATFORM		REQUIRED	GET	/metrics/idempotent/top-keys	EXECUTE	CURRENT_ACTION	platform:idempotent:metrics:read	idempotent-metrics.top-scopes	幂等治理监控台同次采样的主体指标、消息指标或热点数据面板。
+MENU	648	20888	PLATFORM		REQUIRED	GET	/platform/audit/authorization	EXECUTE	CURRENT_ACTION	platform:audit:authorization:read	platform-authorization-audit.list	审计页主体记录列表读取。
+MENU	648	20889	PLATFORM		REQUIRED	GET	/platform/audit/authorization/summary	AUXILIARY_READ	CURRENT_ACTION	platform:audit:authorization:read	platform-authorization-audit.summary	审计表同次加载的概览卡片统计，辅助解释当前查询结果。
+MENU	649	20894	PLATFORM		REQUIRED	GET	/platform/audit/authentication	EXECUTE	CURRENT_ACTION	platform:audit:authentication:read	platform-authentication-audit.list	审计页主体记录列表读取。
+MENU	649	20895	PLATFORM		REQUIRED	GET	/platform/audit/authentication/summary	AUXILIARY_READ	CURRENT_ACTION	platform:audit:authentication:read	platform-authentication-audit.summary	审计表同次加载的概览卡片统计，辅助解释当前查询结果。
+MENU	653	69	PLATFORM		REQUIRED	GET	/platform/role-assignment-requests	EXECUTE	INDEPENDENT_ACTION	platform:role:approval:list	role-approval.list	审批页主体申请列表；父页面存在多个 OR 权限组，列表动作不是所有分支共同要求。
+MENU	971	20242	TENANT	3	REQUIRED	GET	/scheduling/chain/{chainId}/runs	EXECUTE	CURRENT_ACTION	scheduling:run:list	tenant.scheduling.run.list	运行历史表根据是否选择任务链查询全列表或单链列表；两者是同一运行列表业务动作。
+MENU	971	20506	TENANT	3	REQUIRED	GET	/scheduling/chain/runs	EXECUTE	CURRENT_ACTION	scheduling:run:list	tenant.scheduling.run.list	运行历史表根据是否选择任务链查询全列表或单链列表；两者是同一运行列表业务动作。
+MENU	971	21578	TENANT	3	REQUIRED	GET	/sys/scheduling/chains	REFERENCE_QUERY	CURRENT_ACTION	scheduling:chain:list	tenant.scheduling.chain.list	运行历史页加载任务链下拉候选，供筛选历史记录；角色原有 chain:list 正向要求保留。
+MENU	4366	19733	TENANT	1	REQUIRED	GET	/sys/numbering/rules	EXECUTE	CURRENT_ACTION	numbering:rule:read	numbering.rule.list	编号管理页主体规则列表查询。
+MENU	4366	19921	TENANT	1	REQUIRED	GET	/sys/numbering/governance/quota	AUXILIARY_READ	INDEPENDENT_ACTION	numbering:governance:quota:read	numbering.governance.quota.read	编号规则页独立授权的配额信息读取；可用性判定不能替代治理鉴权。
+MENU	4366	19927	TENANT	1	REQUIRED	GET	/sys/numbering/governance/template-diff	REFERENCE_QUERY	INDEPENDENT_ACTION	numbering:governance:template:diff	numbering.governance.template.diff	读取模板差异及可选择的稳定模板候选，供显式派生操作参照。
+MENU	4367	19732	PLATFORM		REQUIRED	GET	/sys/numbering/rules	EXECUTE	CURRENT_ACTION	numbering:rule:read	numbering.rule.list	编号管理页主体规则列表查询。
+MENU	4411	20706	PLATFORM		REQUIRED	GET	/platform/policies/proposals	EXECUTE	CURRENT_ACTION	platform:policy:read	policy-release.read	策略发布页主体提案列表读取。
+MENU	4459	21919	TENANT	7	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4460	21920	TENANT	6	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4461	21921	TENANT	5	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4462	21922	TENANT	3	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4463	21806	TENANT	7	REQUIRED	GET	/self/identity/profile	EXECUTE	INDEPENDENT_ACTION	system:self:profile:read	identity.self.profile.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4463	21820	TENANT	7	REQUIRED	GET	/self/identity/credential	EXECUTE	INDEPENDENT_ACTION	system:self:credential:read	identity.self.password.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4463	21834	TENANT	7	REQUIRED	GET	/self/identity/totp	EXECUTE	INDEPENDENT_ACTION	system:self:totp:read	identity.self.totp.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4463	21919	TENANT	7	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4464	21805	TENANT	6	REQUIRED	GET	/self/identity/profile	EXECUTE	INDEPENDENT_ACTION	system:self:profile:read	identity.self.profile.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4464	21819	TENANT	6	REQUIRED	GET	/self/identity/credential	EXECUTE	INDEPENDENT_ACTION	system:self:credential:read	identity.self.password.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4464	21833	TENANT	6	REQUIRED	GET	/self/identity/totp	EXECUTE	INDEPENDENT_ACTION	system:self:totp:read	identity.self.totp.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4464	21920	TENANT	6	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4465	21804	TENANT	5	REQUIRED	GET	/self/identity/profile	EXECUTE	INDEPENDENT_ACTION	system:self:profile:read	identity.self.profile.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4465	21818	TENANT	5	REQUIRED	GET	/self/identity/credential	EXECUTE	INDEPENDENT_ACTION	system:self:credential:read	identity.self.password.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4465	21832	TENANT	5	REQUIRED	GET	/self/identity/totp	EXECUTE	INDEPENDENT_ACTION	system:self:totp:read	identity.self.totp.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4465	21921	TENANT	5	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4466	21803	TENANT	3	REQUIRED	GET	/self/identity/profile	EXECUTE	INDEPENDENT_ACTION	system:self:profile:read	identity.self.profile.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4466	21817	TENANT	3	REQUIRED	GET	/self/identity/credential	EXECUTE	INDEPENDENT_ACTION	system:self:credential:read	identity.self.password.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4466	21831	TENANT	3	REQUIRED	GET	/self/identity/totp	EXECUTE	INDEPENDENT_ACTION	system:self:totp:read	identity.self.totp.read	个人设置中本人资料/密码状态/验证器状态的主体读取，使用统一账号自服务基线。
+MENU	4466	21922	TENANT	3	REQUIRED	GET	/sys/users/current/avatar	AUXILIARY_READ	INDEPENDENT_ACTION	system:user:avatar:read	avatar.read	当前账号头像展示辅助读取；头像独立动作不等同于资料读取动作。
+MENU	4537	22143	TENANT		REQUIRED	GET	/sys/users	EXECUTE	CURRENT_ACTION	access:user:list	tenant-user.list	租户用户页主体列表读取；页面明确拒绝平台作用域。
+MENU	4538	21369	TENANT	3	REQUIRED	GET	/sys/users	EXECUTE	CURRENT_ACTION	access:user:list	tenant-user.list	租户用户页主体列表读取；页面明确拒绝平台作用域。
+MENU	4539	21370	TENANT	5	REQUIRED	GET	/sys/users	EXECUTE	CURRENT_ACTION	access:user:list	tenant-user.list	租户用户页主体列表读取；页面明确拒绝平台作用域。
+MENU	4540	21371	TENANT	6	REQUIRED	GET	/sys/users	EXECUTE	CURRENT_ACTION	access:user:list	tenant-user.list	租户用户页主体列表读取；页面明确拒绝平台作用域。
+MENU	4541	21372	TENANT	7	REQUIRED	GET	/sys/users	EXECUTE	CURRENT_ACTION	access:user:list	tenant-user.list	租户用户页主体列表读取；页面明确拒绝平台作用域。
+MENU	5752	25	PLATFORM		REQUIRED	GET	/platform/users	EXECUTE	CURRENT_ACTION	platform:user:read	platform-user.list	平台用户页签主体用户列表。
+MENU	5760	29	PLATFORM		REQUIRED	GET	/platform/tenants/{tenantId}/users	EXECUTE	CURRENT_ACTION	platform:tenant:user:list	platform-tenant-user.list	租户用户代管页签所选租户的主体成员列表；复合最终 PEP 保留。
+MENU	5760	563	PLATFORM		REQUIRED	GET	/sys/tenants	REFERENCE_QUERY	CURRENT_ACTION	platform:tenant:list	platform-tenant.list	幂等指标或代管成员查询前的租户选择候选；所选租户对象授权仍由最终 PEP 独立校验。
+MENU	9419	584	PLATFORM		REQUIRED	GET	/sys/menus/tree/all	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.tree-all	资源层级页签主体目录/页面树读取。
+MENU	9419	21235	PLATFORM		REQUIRED	GET	/sys/ui-actions	AUXILIARY_READ	INDEPENDENT_ACTION	access:ui-action:list	ui-action.list	资源层级页在目录/页面树下补充按钮叶子；其列表权限独立于菜单读取，缺权仅显示可读取部分。
+MENU	9420	583	PLATFORM		REQUIRED	GET	/sys/menus	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.list	菜单管理表格的主体列表读取。
+MENU	9420	584	PLATFORM		REQUIRED	GET	/sys/menus/tree/all	REFERENCE_QUERY	CURRENT_ACTION	access:menu:read	menu.carrier.tree-all	目录与页面编辑表单读取可选父菜单树，并复核编辑对象仍可读；并非页面表格的主体列表。
+MENU	9421	21235	PLATFORM		REQUIRED	GET	/sys/ui-actions	EXECUTE	CURRENT_ACTION	access:ui-action:list	ui-action.list	载体页签主体分页列表；列表读取不等于载体业务权限或写权限。
+MENU	9422	21283	PLATFORM		REQUIRED	GET	/sys/api-endpoints	EXECUTE	CURRENT_ACTION	access:api-endpoint:list	api-endpoint.list	载体页签主体分页列表；列表读取不等于载体业务权限或写权限。
+MENU	9423	20118	TENANT	1	REQUIRED	GET	/sys/menus/tree/all	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.tree-all	资源层级页签主体目录/页面树读取。
+MENU	9423	21240	TENANT	1	REQUIRED	GET	/sys/ui-actions	AUXILIARY_READ	INDEPENDENT_ACTION	access:ui-action:list	ui-action.list	资源层级页在目录/页面树下补充按钮叶子；其列表权限独立于菜单读取，缺权仅显示可读取部分。
+MENU	9424	20105	TENANT	1	REQUIRED	GET	/sys/menus	EXECUTE	CURRENT_ACTION	access:menu:read	menu.carrier.list	菜单管理表格的主体列表读取。
+MENU	9424	20118	TENANT	1	REQUIRED	GET	/sys/menus/tree/all	REFERENCE_QUERY	CURRENT_ACTION	access:menu:read	menu.carrier.tree-all	目录与页面编辑表单读取可选父菜单树，并复核编辑对象仍可读；并非页面表格的主体列表。
+MENU	9425	21240	TENANT	1	REQUIRED	GET	/sys/ui-actions	EXECUTE	CURRENT_ACTION	access:ui-action:list	ui-action.list	载体页签主体分页列表；列表读取不等于载体业务权限或写权限。
+MENU	9426	21288	TENANT	1	REQUIRED	GET	/sys/api-endpoints	EXECUTE	CURRENT_ACTION	access:api-endpoint:list	api-endpoint.list	载体页签主体分页列表；列表读取不等于载体业务权限或写权限。

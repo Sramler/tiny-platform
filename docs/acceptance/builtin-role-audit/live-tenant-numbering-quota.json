@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/sys/numbering/governance/quota",
+    "status": 403,
+    "body": {
+      "detail": "拒绝访问: Current enabled numbering subscription required",
+      "instance": "/sys/numbering/governance/quota",
+      "status": 403,
+      "title": "拒绝访问",
+      "code": 40301,
+      "path": "/sys/numbering/governance/quota",
+      "traceId": "f45b86889fd980f9fe665477d3fbe44e",
+      "requestId": "8b0ef6f03d034773815a32a154cb7009"
+    }
+  }
+]

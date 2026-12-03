@@ -1,0 +1,26 @@
+$kind: http-example
+id: 9192be13-d1f0-540d-b3f2-a0ad54b7d7d2
+request:
+  url: "{{baseUrl}}/sys/menus/:id/sort"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "sort": 10
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

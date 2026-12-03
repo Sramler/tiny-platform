@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 257-scheduling-task-owner
+      author: codex
+      comment: 可选业务负责人，与 created_by 审计及数据权限独立
+      changes:
+        - addColumn:
+            tableName: scheduling_task
+            columns:
+              - column:
+                  name: owner
+                  type: varchar(128)
+                  remarks: 业务负责人，不参与授权
+      rollback:
+        - dropColumn:
+            tableName: scheduling_task
+            columnName: owner

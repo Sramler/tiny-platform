@@ -1,0 +1,37 @@
+$kind: http-example
+id: 946fae6d-6189-5be1-9d55-b5fa93d52b76
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/batch/suspend"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "members": [
+          {
+            "membershipId": "71",
+            "expectedRevision": "4"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "membershipId": "71",
+          "userId": "42",
+          "tenantId": "3",
+          "status": "SUSPENDED",
+          "revision": "5"
+        }
+      ]
+order: 1000

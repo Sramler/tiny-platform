@@ -1,0 +1,44 @@
+$kind: http-request
+id: cca5a1b9-4162-5173-8fbc-2832615c1398
+name: GET /scheduling/task-instance/{instanceId}/log
+description: |-
+  GET /scheduling/task-instance/{instanceId}/log
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `attempt`（Integer · 可选）。
+
+  查询参数 `after`（long · 可选，默认 0）。
+
+  路径参数
+  - `instanceId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path instanceId 取实例列表 id。Query attempt 可选，省略时取当前尝试，after 默认 0。后续读取使用 nextCursor 作为 after，hasMore 表示是否还有事件。 使用获准的同源会话，查询由当前活动作用域决定。保存示例中的标识为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingController.java:20`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/task-instance/:instanceId/log?after=0"
+method: GET
+queryParams:
+  - key: attempt
+    value: "{{attempt}}"
+    disabled: true
+    description: Integer · 可选
+  - key: after
+    value: "0"
+    description: long · 可选，默认 0
+pathVariables:
+  - key: instanceId
+    value: "{{instanceId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度运行查询响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.events).to.be.an("array"); pm.expect(body.nextCursor).to.be.a("string"); pm.expect(body.hasMore).to.be.a("boolean"); });
+    language: text/javascript
+examples: ./.resources/GET -scheduling-task-instance-{instanceId}-log.resources/examples
+order: 1000

@@ -1,0 +1,34 @@
+$kind: http-request
+id: a343aa79-15ea-56e2-b50d-4a68c82e0bae
+name: GET /platform/policies/proposals
+description: |-
+  GET /platform/policies/proposals
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query page 从 0 开始，size 默认 20。items[].id 用于详情，policyEpoch 用于提案的 expectedEpoch。 使用获准的平台会话。示例标识与摘要为虚构值，document 占位符须用经审阅的文档替换。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/PolicyPublicationController.java:19`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/policies/proposals?page=0&size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("策略提案响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -platform-policies-proposals.resources/examples
+order: 1000

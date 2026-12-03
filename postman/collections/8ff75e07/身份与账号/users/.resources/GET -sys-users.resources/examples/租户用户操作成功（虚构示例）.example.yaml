@@ -1,0 +1,49 @@
+$kind: http-example
+id: 2af1d1ec-bed5-5d4a-a842-4f5f9ae0a13e
+request:
+  url: "{{baseUrl}}/sys/users?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+    - key: size
+      value: "10"
+    - key: username
+      value: example
+      disabled: true
+      description: 可选，最多 50 字符
+    - key: displayName
+      value: 演示
+      disabled: true
+      description: 可选，最多 100 字符
+    - key: sort
+      value: id,desc
+      disabled: true
+      description: 可选，排序字段和方向
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "42",
+            "userCode": "EXAMPLE",
+            "username": "example-user",
+            "displayName": "演示成员",
+            "membershipId": "71",
+            "membershipStatus": "ACTIVE",
+            "effectiveActive": true
+          }
+        ],
+        "totalElements": "1",
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

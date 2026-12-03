@@ -1,0 +1,11 @@
+{
+  "readStatus": 200,
+  "saved": {
+    "name": "permission-management-list-get",
+    "title": "查询权限主数据列表（验收）",
+    "uri": "/sys/permissions",
+    "method": "GET",
+    "enabled": true
+  },
+  "matchesPlannedTitle": true
+}

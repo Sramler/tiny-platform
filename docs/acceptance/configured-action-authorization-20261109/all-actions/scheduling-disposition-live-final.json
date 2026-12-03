@@ -1,0 +1,208 @@
+{
+  "capturedAt": "2026-11-09T23:43:05.503658+08:00",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "pid": 95856,
+  "before": [
+    {
+      "id": 916,
+      "epoch": 1,
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 860,
+      "attempt": 1,
+      "chainId": null,
+      "consumed": 0,
+      "logCount": 0,
+      "inputDigest": "707206a621878f932e8a17310fe2e792b6d9634a2398752e6f135df57731b0e9",
+      "leaseDigest": "c7dfdbdf11e4d7836a778db77bfb0f7168e2ba4498fdeefbe868472d06b69b6e",
+      "localExited": 1,
+      "controlCount": 0,
+      "receiptCount": 0,
+      "resultDigest": "de48dda6da82287eef686f19e0cf56c7a20b9a90e9527adb2f4f99b6652ed434",
+      "callbackDigest": "1b60c6cb91608ded4a80efbf6579058a424cb9d66120c8c62ed3208eb945aff3",
+      "executionActive": 1
+    },
+    {
+      "id": 920,
+      "epoch": 1,
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 864,
+      "attempt": 1,
+      "chainId": null,
+      "consumed": 0,
+      "logCount": 0,
+      "inputDigest": "707206a621878f932e8a17310fe2e792b6d9634a2398752e6f135df57731b0e9",
+      "leaseDigest": "68f0d385a17a41d94dcfec21ea291a9f8f2a5c9f5d68a3c2dd83e581a22ac157",
+      "localExited": 1,
+      "controlCount": 0,
+      "receiptCount": 0,
+      "resultDigest": "2b5c08207b857a9db4d63d56293f726123b9713f0bac628102eecf251fbd1da6",
+      "callbackDigest": "787312f2057d9c90404a85c15bfe3893a7c5283bd6eeaa898497e4f163bb12cc",
+      "executionActive": 1
+    }
+  ],
+  "requests": [
+    {
+      "instanceId": 916,
+      "statusRead": {
+        "http": 200,
+        "body": {
+          "enabled": false,
+          "supported": false,
+          "version": "0",
+          "phase": "NONE",
+          "executionEpoch": "1",
+          "attemptNo": 1,
+          "executionPhase": "SUCCESS",
+          "localExited": true,
+          "capabilities": {
+            "protocolVersion": 1,
+            "pauseMode": "NONE",
+            "checkpointResumable": false,
+            "terminationMode": "NONE",
+            "confirmationMode": "NONE",
+            "checkpointPortable": false
+          },
+          "allowedActions": [],
+          "blockedReason": "执行控制未启用",
+          "reconciliation": {
+            "state": "RETRY",
+            "reason": "RECONCILIATION_RETRY_REQUIRED",
+            "attempts": 742,
+            "nextAttemptAt": "2026-11-09T23:44:47.702982",
+            "firstFailureAt": "2026-11-05T21:51:12.289142",
+            "lastFailureAt": "2026-11-09T23:39:47.702982"
+          },
+          "pendingResult": {
+            "eligible": true,
+            "resultDigest": "de48dda6da82287eef686f19e0cf56c7a20b9a90e9527adb2f4f99b6652ed434",
+            "reconcileRevision": "746",
+            "occupancyRetained": true
+          }
+        }
+      },
+      "request": {
+        "commandId": "07ba6fd9-49bf-4cfd-a080-c16a4aecdb18",
+        "action": "TERMINATE",
+        "resultDisposition": "DISCARD_AND_ISOLATE",
+        "expectedVersion": "0",
+        "reason": "专用调度验收遗留结果处置边界核验；不确认物理退出，不释放执行占用",
+        "expectedAttempt": "1",
+        "expectedExecutionEpoch": "1",
+        "expectedReconcileRevision": "746",
+        "expectedResultDigest": "de48dda6da82287eef686f19e0cf56c7a20b9a90e9527adb2f4f99b6652ed434"
+      },
+      "http": 403,
+      "response": {
+        "detail": "当前操作未获得授权",
+        "instance": "/scheduling/execution-log/916/control",
+        "status": 403,
+        "title": "权限不足",
+        "reason": "REQUIRED_ATTRIBUTE_UNKNOWN"
+      }
+    },
+    {
+      "instanceId": 920,
+      "statusRead": {
+        "http": 200,
+        "body": {
+          "enabled": false,
+          "supported": false,
+          "version": "0",
+          "phase": "NONE",
+          "executionEpoch": "1",
+          "attemptNo": 1,
+          "executionPhase": "SUCCESS",
+          "localExited": true,
+          "capabilities": {
+            "protocolVersion": 1,
+            "pauseMode": "NONE",
+            "checkpointResumable": false,
+            "terminationMode": "NONE",
+            "confirmationMode": "NONE",
+            "checkpointPortable": false
+          },
+          "allowedActions": [],
+          "blockedReason": "执行控制未启用",
+          "reconciliation": {
+            "state": "RETRY",
+            "reason": "RECONCILIATION_RETRY_REQUIRED",
+            "attempts": 742,
+            "nextAttemptAt": "2026-11-09T23:44:47.708866",
+            "firstFailureAt": "2026-11-05T21:51:24.444748",
+            "lastFailureAt": "2026-11-09T23:39:47.708866"
+          },
+          "pendingResult": {
+            "eligible": true,
+            "resultDigest": "2b5c08207b857a9db4d63d56293f726123b9713f0bac628102eecf251fbd1da6",
+            "reconcileRevision": "746",
+            "occupancyRetained": true
+          }
+        }
+      },
+      "request": {
+        "commandId": "91bfcc28-d718-4170-a880-6cf1d8c13f44",
+        "action": "TERMINATE",
+        "resultDisposition": "DISCARD_AND_ISOLATE",
+        "expectedVersion": "0",
+        "reason": "专用调度验收遗留结果处置边界核验；不确认物理退出，不释放执行占用",
+        "expectedAttempt": "1",
+        "expectedExecutionEpoch": "1",
+        "expectedReconcileRevision": "746",
+        "expectedResultDigest": "2b5c08207b857a9db4d63d56293f726123b9713f0bac628102eecf251fbd1da6"
+      },
+      "http": 403,
+      "response": {
+        "detail": "当前操作未获得授权",
+        "instance": "/scheduling/execution-log/920/control",
+        "status": 403,
+        "title": "权限不足",
+        "reason": "REQUIRED_ATTRIBUTE_UNKNOWN"
+      }
+    }
+  ],
+  "after": [
+    {
+      "id": 916,
+      "epoch": 1,
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 860,
+      "attempt": 1,
+      "chainId": null,
+      "consumed": 0,
+      "logCount": 0,
+      "inputDigest": "707206a621878f932e8a17310fe2e792b6d9634a2398752e6f135df57731b0e9",
+      "leaseDigest": "c7dfdbdf11e4d7836a778db77bfb0f7168e2ba4498fdeefbe868472d06b69b6e",
+      "localExited": 1,
+      "controlCount": 0,
+      "receiptCount": 0,
+      "resultDigest": "de48dda6da82287eef686f19e0cf56c7a20b9a90e9527adb2f4f99b6652ed434",
+      "callbackDigest": "1b60c6cb91608ded4a80efbf6579058a424cb9d66120c8c62ed3208eb945aff3",
+      "executionActive": 1
+    },
+    {
+      "id": 920,
+      "epoch": 1,
+      "phase": "SUCCESS",
+      "status": "RUNNING",
+      "taskId": 864,
+      "attempt": 1,
+      "chainId": null,
+      "consumed": 0,
+      "logCount": 0,
+      "inputDigest": "707206a621878f932e8a17310fe2e792b6d9634a2398752e6f135df57731b0e9",
+      "leaseDigest": "68f0d385a17a41d94dcfec21ea291a9f8f2a5c9f5d68a3c2dd83e581a22ac157",
+      "localExited": 1,
+      "controlCount": 0,
+      "receiptCount": 0,
+      "resultDigest": "2b5c08207b857a9db4d63d56293f726123b9713f0bac628102eecf251fbd1da6",
+      "callbackDigest": "787312f2057d9c90404a85c15bfe3893a7c5283bd6eeaa898497e4f163bb12cc",
+      "executionActive": 1
+    }
+  ],
+  "protectedExecutionUnchanged": true,
+  "allRequests403": true
+}

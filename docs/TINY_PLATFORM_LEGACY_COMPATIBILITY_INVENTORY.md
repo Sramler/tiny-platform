@@ -50,8 +50,8 @@
 | 项 | 位置 | 说明 | 收口建议 |
 |----|------|------|----------|
 | ~~**"ADMIN" 与 "ROLE_ADMIN" 并存**~~ | 旧：各 AccessGuard 中 `Set.of("ROLE_ADMIN", "ADMIN")` | ✅ **已收口**：所有 Guard 已移除 ROLE_ADMIN/ADMIN 兜底，改为纯细粒度权限码判定。`LegacyAuthConstants` 已物理删除。默认 seed 通过 `role_permission -> permission` 将全部权限码授予 ROLE_ADMIN 角色。 | 已达目标态。 |
-| **role.name 用于展示/下游** | `RoleController`（返回 name/code）、`CamundaIdentityProvider`（`group.setName(role.getName())`） | 运行态鉴权已不依赖 role.name，但 API 与工作流仍用 name。 | 展示可保留；Camunda 若强依赖 name，可保留至工作流迁移或改为用 role.code。 |
-| ~~**role.getCode() 进入 authority**~~ | `SecurityUser.buildAuthorities`、`JwtTokenCustomizer.resolveRoleCodes` | ✅ **已收口**：`SecurityUser.buildAuthorities(...)` 已不再输出 `role.code` authorities，`JwtTokenCustomizer.resolveRoleCodes(...)` 只接受显式 `roleCodes`；缺显式角色码时返回空集合，不再从 `ROLE_*` authority 反推。 | 当前角色码仅作为显式 `roleCodes` 契约提供给少量合法消费者，已不再是一般 authority 主链。 |
+| **role.name 用于展示** | `RoleController`（返回 name/code） | name 为策略过滤后的展示属性；未注册的 CamundaIdentityProvider、工厂、插件与裸角色查询已删除。 | 不恢复身份插件绕过 PBAC；验证状态见任务清单与实施证据。 |
+| ~~**role.getCode() 进入 authority**~~ | `SecurityUser`、`JwtTokenCustomizer` | 当前作用域的显式角色编码单独写入 `roles`。 | 兼容读取见 §8.1。 |
 
 ---
 
@@ -115,18 +115,14 @@
 
 ## 8. CARD-10 兼容壳边界（2026-04）
 
-### 8.1 JWT / Session 解码兼容窗口（CARD-10A）
+### 8.1 JWT 与 Session 身份中的角色
 
-- （保持成立）`SecurityUser` 反序列化已移除“`roleCodes` 缺失时从旧角色型 authorities 恢复角色码”的兼容逻辑，`TinyPlatformJwtGrantedAuthoritiesConverter` 也已拒绝旧角色 authority claim 的 Bearer 解码。
-- （保持成立）`SecurityUser` 构造器层已移除“`authorities -> roleCodes`”隐式恢复，主链若需要角色码必须显式传入 `roleCodes`。
-- （更新：CARD-15B 已完成）`SecurityUser.buildAuthorities(...)` 已不再把 `role.code` 放进 Session authorities；`JwtTokenCustomizer.resolveRoleCodes(...)` 也只接受显式 `roleCodes`。
-- 主线现状：JWT / Session 只认显式 `roleCodes` + permission/factor/scope authority 契约；缺显式角色码时返回空集合。
+- 新签发的用户访问令牌与身份接口输出 `roles`。读取旧令牌及旧接口时，只在 `roles` 缺失时读取 `roleCodes`。两者同时存在时，以 `roles` 为准。详见[认证矩阵](./TINY_PLATFORM_SESSION_BEARER_AUTH_MATRIX.md#85-字段与错误码摘要)。
+- 已存的 `SecurityUser` 和 MFA Session 继续读取原序列化字段 `roleCodes`。角色与业务权限独立提取。
 
-### 8.2 roleCodes 消费者 fallback（CARD-10B）
+### 8.2 工作流组映射
 
-- （保持成立）`CamundaIdentityBridgeFilter` 等合法消费者主线已优先接受显式 `roleCodes`（`SecurityUser` principal/details 或 JWT `roleCodes` claim）。
-- （更新：CARD-15B 已完成）`JwtTokenCustomizer.resolveRoleCodes(...)` 已删除 authority 反推路径；`SecurityUser` Session carrier 也不再携带 role-code authorities。
-- 主线现状：显式 `roleCodes` 已是唯一入口；缺失时返回空集合，不再回退通用 `ROLE_* authorities`。
+- `CamundaIdentityBridgeFilter` 复用同一角色声明读取规则，再将显式角色编码映射到既有工作流组。若没有角色，组集合为空。
 
 ### 8.3 default/platformTenantCode 兼容壳（CARD-10C）
 

@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-11-16T17:45:25.186200+00:00",
+  "origin": "READ_ONLY_DATABASE",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "columns": [
+    "assignmentId",
+    "roleId",
+    "principalId",
+    "status",
+    "scopeType",
+    "startsAt",
+    "endsAt",
+    "expectedRevision"
+  ],
+  "rows": [
+    [
+      "4316",
+      "4256",
+      "1481",
+      "ACTIVE",
+      "PLATFORM",
+      "2026-11-17 01:45:06",
+      "2026-11-17 02:14:00",
+      "1"
+    ]
+  ]
+}

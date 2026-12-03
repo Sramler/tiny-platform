@@ -1,0 +1,18 @@
+$kind: http-example
+id: dc3d6101-f84b-5bb2-9733-9db92898a325
+request:
+  url: "{{baseUrl}}/connect/logout?id_token_hint={{oidcIdToken}}&post_logout_redirect_uri={{oidcLogoutRedirectUri}}&state={{oidcLogoutState}}"
+  method: GET
+  queryParams:
+    id_token_hint: "{{oidcIdToken}}"
+    post_logout_redirect_uri: "{{oidcLogoutRedirectUri}}"
+    state: "{{oidcLogoutState}}"
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/signed-out?state=example-state
+  body:
+    type: text
+    content: ""
+order: 1000

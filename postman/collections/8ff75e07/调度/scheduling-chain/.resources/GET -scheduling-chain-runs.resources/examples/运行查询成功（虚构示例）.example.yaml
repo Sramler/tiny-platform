@@ -1,0 +1,58 @@
+$kind: http-example
+id: 62e0a3bc-e689-535c-bca8-295bbdbe63d1
+request:
+  url: "{{baseUrl}}/scheduling/chain/runs?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: status
+      value: "{{status}}"
+      disabled: true
+      description: String · 可选
+    - key: triggerType
+      value: "{{triggerType}}"
+      disabled: true
+      description: String · 可选
+    - key: runNo
+      value: "{{runNo}}"
+      disabled: true
+      description: String · 可选
+    - key: startTimeFrom
+      value: "{{startTimeFrom}}"
+      disabled: true
+      description: String · 可选
+    - key: startTimeTo
+      value: "{{startTimeTo}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "10"
+      description: int · 可选，默认 10
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "82",
+            "chainId": "81",
+            "versionId": "85",
+            "chainVersionId": "85",
+            "recordTenantId": "3",
+            "status": "RUNNING",
+            "revision": "4"
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 10
+      }
+order: 1000

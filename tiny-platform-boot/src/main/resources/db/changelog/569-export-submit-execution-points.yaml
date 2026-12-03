@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 569-export-submit-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled
+                AND ((u.page_path='/system/user' AND u.action_key IN ('export','export-async'))
+                  OR (u.page_path='/export/testData' AND u.action_key IN ('demo-export-sync','demo-export-async')))
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled AND a.method='POST'
+                AND a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+                AND ((u.action_key IN ('export','demo-export-sync') AND a.uri IN ('/export/prepare/sync','/export/sync'))
+                  OR (u.action_key IN ('export-async','demo-export-async') AND a.uri IN ('/export/prepare/async','/export/async')))
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND b.scope='PLATFORM_OR_TENANT'
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point WHEN 'TENANT' THEN b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND BINARY e.execution_point=BINARY CONCAT('export.native.',LOWER(u.resource_level),'.submit.',
+                  CASE WHEN a.uri IN ('/export/prepare/sync','/export/prepare/async') THEN 'prepare' ELSE 'commit' END);
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.page_path IN ('/system/user','/export/testData')
+                AND u.action_key IN ('export','export-async','demo-export-sync','demo-export-async')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point LIKE 'export.native.%.submit.%');
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='EXPORT_SUBMIT_EXECUTION_POINTS_569',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.enabled AND u.page_path IN ('/system/user','/export/testData') AND u.tenant_id <=> v.tenant_id
+                  AND BINARY u.resource_level=BINARY v.scope_type
+                  AND u.action_key IN ('export','export-async','demo-export-sync','demo-export-async')
+                  AND d.execution_point LIKE 'export.native.%.submit.%');

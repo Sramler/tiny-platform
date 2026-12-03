@@ -1,0 +1,83 @@
+{
+  "standard": [
+    {
+      "buttonHeight": 24,
+      "height": 56,
+      "text": "工作台页面/启用访问要求页面关联"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "系统管理目录/system启用访问要求"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "角色管理页面/system/role启用访问要求页面关联"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "新增角色按钮/system/rolecreate启用调用接口"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "修改角色按钮/system/roleedit启用调用接口"
+    }
+  ],
+  "uiActions": [
+    {
+      "buttonHeight": 24,
+      "height": 56,
+      "text": "字典类型新增dict-type-create/platform/dic"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "字典类型删除dict-type-delete/platform/dic"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "字典项新增dict-item-create/platform/dict"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "字典项删除dict-item-delete/platform/dict"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "租户编辑tenant-edit/system/tenant按钮租户管理"
+    }
+  ],
+  "api": [
+    {
+      "buttonHeight": 24,
+      "height": 56,
+      "text": "查询权限主数据列表permission-management-list"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "读取权限主数据详情permission-management-deta"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "租户权限摘要读取tenant-permission-summary-g"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "租户模板差异读取tenant-platform-template-di"
+    },
+    {
+      "buttonHeight": 24,
+      "height": 57,
+      "text": "平台用户列表platform-users-getGET/platfor"
+    }
+  ]
+}

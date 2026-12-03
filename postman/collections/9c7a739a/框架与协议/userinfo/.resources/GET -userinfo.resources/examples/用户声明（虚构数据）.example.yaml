@@ -1,0 +1,20 @@
+$kind: http-example
+id: f7923aad-4724-5e94-8e15-6c37af5487b4
+request:
+  url: "{{baseUrl}}/userinfo"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "sub": "example-subject"
+      }
+order: 1000

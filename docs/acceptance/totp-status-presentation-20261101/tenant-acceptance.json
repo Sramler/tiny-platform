@@ -1,0 +1,9 @@
+{
+  "subject": "1",
+  "scope": "TENANT",
+  "credentialState": "ACTIVE",
+  "enrollmentState": "ACTIVATED",
+  "status": 200,
+  "path": "/profile/setting",
+  "card": "两步验证\n两步验证已开启\n您的账户已启用两步验证，可以提供额外的安全保障。\n解绑两步验证"
+}

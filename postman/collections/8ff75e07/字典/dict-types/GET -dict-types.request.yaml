@@ -1,0 +1,40 @@
+$kind: http-request
+id: b86cccff-3096-54d9-8a41-580fecfca13b
+name: GET /dict/types
+description: |-
+  使用当前租户作用域下有权读取该资源的同源会话。
+
+  page 从 0 开始，默认 0。size 为 1–100，默认 10。可选过滤项：dictCode 字典编码（字符串）、dictName 字典名称（字符串）、enabled 启用状态（布尔值）。响应的 content 是当前页，totalElements 是总条数，totalPages 是总页数，pageNumber 和 pageSize 描述当前页。
+
+  示例编码及 ID 均为虚构，调用时替换为当前作用域内的实际值。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/DictController.java:39`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/dict/types?page=0&size=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "0"
+  - key: size
+    value: "10"
+  - key: dictCode
+    value: "{{dictCode}}"
+    disabled: true
+    description: 可选，字典编码（字符串）
+  - key: dictName
+    value: "{{dictName}}"
+    disabled: true
+    description: 可选，字典名称（字符串）
+  - key: enabled
+    value: "{{enabled}}"
+    disabled: true
+    description: 可选，启用状态（布尔值）
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('字典读取返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an('array'); pm.expect(body.totalElements).to.be.a('number').and.at.least(body.content.length); pm.expect(body.pageNumber).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/GET -dict-types.resources/examples
+order: 1000

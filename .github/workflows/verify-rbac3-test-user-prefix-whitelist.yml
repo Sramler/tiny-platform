@@ -18,4 +18,4 @@ jobs:
 
       - name: Verify RBAC3 test user prefix whitelist
         run: |
-          bash tiny-oauth-server/scripts/verify-rbac3-test-user-prefix-whitelist.sh
+          bash scripts/platform/verify-rbac3-test-user-prefix-whitelist.sh

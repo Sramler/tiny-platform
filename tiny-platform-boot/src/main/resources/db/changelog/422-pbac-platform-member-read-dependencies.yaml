@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 422-pbac-platform-member-read-dependencies
+      author: codex
+      comment: Native member reads also require object-level target tenant list or view; carrier projection grants no authority.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: 4
+            sql: SELECT COUNT(*) FROM permission WHERE tenant_id IS NULL AND permission_code IN ('platform:tenant:user:list','platform:tenant:user:view','platform:tenant:list','platform:tenant:view')
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              CREATE TABLE pbac_member_read_carrier_migration (
+                api_endpoint_id BIGINT NOT NULL PRIMARY KEY,
+                endpoint_document JSON NOT NULL,
+                requirements_document JSON NOT NULL,
+                created_at DATETIME(6) NOT NULL
+              );
+              INSERT INTO pbac_member_read_carrier_migration (api_endpoint_id,endpoint_document,requirements_document,created_at)
+              SELECT e.id,JSON_OBJECT('id',CAST(e.id AS CHAR),'tenantId',e.tenant_id,'resourceLevel',e.resource_level,
+                'method',e.method,'uri',e.uri,'permission',e.permission,'requiredPermissionId',e.required_permission_id,'enabled',e.enabled),
+                COALESCE((SELECT JSON_ARRAYAGG(JSON_OBJECT('id',CAST(r.id AS CHAR),'tenantId',r.tenant_id,'group',r.requirement_group,
+                  'permissionId',CAST(r.permission_id AS CHAR),'negated',r.negated,'sortOrder',r.sort_order))
+                  FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id),JSON_ARRAY()),NOW(6)
+              FROM api_endpoint e WHERE e.tenant_id IS NULL AND BINARY e.resource_level=BINARY 'PLATFORM'
+                AND e.method='GET' AND e.uri IN ('/platform/tenants/{tenantId}/users','/platform/tenants/{tenantId}/users/{userId}');
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.tenant_id IS NULL AND BINARY e.resource_level=BINARY 'PLATFORM'
+                AND e.method='GET' AND e.uri IN ('/platform/tenants/{tenantId}/users','/platform/tenants/{tenantId}/users/{userId}');
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,g.group_id,x.sort_order,p.id,0,NOW(),NOW()
+              FROM api_endpoint e CROSS JOIN (SELECT 0 group_id UNION ALL SELECT 1) g
+                CROSS JOIN (SELECT 0 sort_order UNION ALL SELECT 1) x
+                JOIN permission p ON p.tenant_id IS NULL AND p.permission_code=
+                  CASE WHEN x.sort_order=0 THEN IF(e.uri='/platform/tenants/{tenantId}/users','platform:tenant:user:list','platform:tenant:user:view')
+                    ELSE IF(g.group_id=0,'platform:tenant:list','platform:tenant:view') END
+              WHERE e.tenant_id IS NULL AND BINARY e.resource_level=BINARY 'PLATFORM'
+                AND e.method='GET' AND e.uri IN ('/platform/tenants/{tenantId}/users','/platform/tenants/{tenantId}/users/{userId}');
+              UPDATE api_endpoint SET required_permission_id=NULL,permission=NULL,updated_at=NOW()
+              WHERE tenant_id IS NULL AND BINARY resource_level=BINARY 'PLATFORM'
+                AND method='GET' AND uri IN ('/platform/tenants/{tenantId}/users','/platform/tenants/{tenantId}/users/{userId}');
+              INSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)
+              VALUES('MENU_CONFIG',NULL,'PLATFORM',NULL,UUID(),1,'pbac-platform-member-read-dependencies',NOW(),NOW())
+              ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='pbac-platform-member-read-dependencies',updated_at=NOW();
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Forward PBAC member dependency migration; restore only a verified matching backup and artifact'

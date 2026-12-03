@@ -1,0 +1,30 @@
+[
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.NavigationCompositionReceiptTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationGrantsTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.RoleNavigationCompositionTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.NavigationAuthenticationPolicyTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

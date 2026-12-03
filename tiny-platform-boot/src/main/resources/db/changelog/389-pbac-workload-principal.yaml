@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 389-pbac-workload-principal
+      author: tiny
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_workload_principal (
+                principal_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                credential_digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                enabled BOOLEAN NOT NULL DEFAULT FALSE,
+                revision BIGINT NOT NULL DEFAULT 0,
+                expires_at DATETIME(6) NOT NULL,
+                CHECK (revision >= 0)
+              );
+              CREATE TABLE pbac_workload_grant (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                principal_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                scope_type VARCHAR(16) NOT NULL,
+                scope_id BIGINT NULL,
+                normalized_scope_id BIGINT GENERATED ALWAYS AS (COALESCE(scope_id,0)) STORED,
+                action VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                resource_type VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                condition_document JSON NOT NULL,
+                starts_at DATETIME(6) NOT NULL,
+                ends_at DATETIME(6) NOT NULL,
+                revision BIGINT NOT NULL DEFAULT 0,
+                FOREIGN KEY (principal_id) REFERENCES pbac_workload_principal(principal_id),
+                INDEX idx_pbac_workload_action (principal_id,scope_type,normalized_scope_id,action),
+                CHECK ((scope_type='PLATFORM' AND scope_id IS NULL) OR (scope_type='TENANT' AND scope_id > 0)),
+                CHECK (starts_at < ends_at AND revision >= 0)
+              );
+      rollback:
+        - sql:
+            sql: DROP TABLE pbac_workload_grant; DROP TABLE pbac_workload_principal;

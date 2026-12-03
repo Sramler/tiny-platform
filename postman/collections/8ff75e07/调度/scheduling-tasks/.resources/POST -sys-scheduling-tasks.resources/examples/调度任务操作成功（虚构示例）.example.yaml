@@ -1,0 +1,48 @@
+$kind: http-example
+id: 21a7bfac-672c-5949-8449-9fe45f828f1c
+request:
+  url: "{{baseUrl}}/sys/scheduling/tasks"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000116",
+        "definition": {
+          "code": "example_task",
+          "name": "演示任务",
+          "description": null,
+          "executor": "example-executor",
+          "owner": null,
+          "params": "{}",
+          "paramSchema": null,
+          "timeoutSec": 60,
+          "maxRetry": 0,
+          "retryPolicy": null,
+          "blockStrategy": "WAIT",
+          "routeStrategy": "FIRST",
+          "enabled": true,
+          "scheduleType": "NONE",
+          "autoScheduleEnabled": false,
+          "scheduleConfig": "",
+          "scheduleTimezone": "UTC",
+          "misfireStrategy": "DO_NOTHING",
+          "executionAuthorityUntil": null
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "86",
+        "revision": "0"
+      }
+order: 1000

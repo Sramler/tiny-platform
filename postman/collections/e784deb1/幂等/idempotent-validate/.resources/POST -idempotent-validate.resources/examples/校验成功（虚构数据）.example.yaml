@@ -1,0 +1,29 @@
+$kind: http-example
+id: 177e0e76-705d-538f-bcb5-1a79bb88c660
+request:
+  url: "{{baseUrl}}/idempotent/validate"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "token": "http:default:00000000000040008000000000000056"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "token": "http:default:00000000000040008000000000000056",
+        "valid": true
+      }
+order: 1000

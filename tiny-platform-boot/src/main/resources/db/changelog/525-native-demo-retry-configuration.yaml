@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 525-native-demo-retry-receipt
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE native_demo_generation_retry_receipt (
+                command_id CHAR(36) NOT NULL PRIMARY KEY,
+                generation_id CHAR(36) NOT NULL,
+                actor_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) NOT NULL,
+                scope_id BIGINT NULL,
+                generation_revision BIGINT NOT NULL,
+                before_dispatch_revision BIGINT NOT NULL,
+                after_dispatch_revision BIGINT NOT NULL,
+                delegation_id CHAR(36) NOT NULL,
+                input_hash CHAR(64) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                CONSTRAINT chk_demo_retry_scope CHECK ((scope_type='PLATFORM' AND scope_id IS NULL) OR (scope_type='TENANT' AND scope_id>0)),
+                CONSTRAINT chk_demo_retry_revision CHECK (generation_revision>0 AND before_dispatch_revision>=0 AND after_dispatch_revision=before_dispatch_revision+1),
+                INDEX idx_demo_retry_generation (generation_id)
+              );
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER native_demo_retry_receipt_no_update BEFORE UPDATE ON native_demo_generation_retry_receipt FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Generation retry receipt is immutable'
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER native_demo_retry_receipt_no_delete BEFORE DELETE ON native_demo_generation_retry_receipt FOR EACH ROW
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Generation retry receipt is immutable'
+  - changeSet:
+      id: 525-native-demo-retry-configuration
+      author: tiny-platform
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.NativeDemoRetryConfigurationMigration

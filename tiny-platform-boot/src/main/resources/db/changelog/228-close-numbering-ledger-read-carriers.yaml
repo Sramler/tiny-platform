@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 228-close-numbering-ledger-read-carriers
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code, permission_name, module_code, action_code,
+                permission_type, description, enabled, built_in_flag, tenant_id, created_at, updated_at)
+              SELECT 'numbering:number:read', '查看编号流水与编码日志', 'numbering',
+                     'number:read', 'OTHER', '查询本租户编号分配台账及状态变更日志',
+                     1, 1, tenant.id, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM (SELECT NULL AS id UNION ALL SELECT id FROM tenant) tenant
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> tenant.id
+                AND p.permission_code = 'numbering:number:read');
+
+              INSERT INTO role_permission (tenant_id, role_id, permission_id, created_at, created_by)
+              SELECT r.tenant_id, r.id, p.id, CURRENT_TIMESTAMP, NULL
+              FROM role r JOIN permission p ON p.tenant_id <=> r.tenant_id
+                AND p.permission_code = 'numbering:number:read' AND p.enabled = 1
+              WHERE r.code = 'ROLE_TENANT_ADMIN' AND r.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM role_permission rp
+                  WHERE rp.role_id = r.id AND rp.permission_id = p.id);
+
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT p.tenant_id, CASE WHEN p.tenant_id IS NULL THEN 'PLATFORM' ELSE 'TENANT' END,
+                     endpoint.name, endpoint.title, endpoint.uri, 'GET',
+                     'numbering:number:read', p.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM permission p JOIN (
+                SELECT 'numbering-number-list' name, '查看编号流水' title,
+                       '/sys/numbering/numbers' uri
+                UNION ALL
+                SELECT 'numbering-number-history', '查看编号状态日志',
+                       '/sys/numbering/numbers/{allocationId}/history'
+              ) endpoint
+              WHERE p.permission_code = 'numbering:number:read' AND p.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND UPPER(TRIM(e.method)) = 'GET'
+                  AND TRIM(TRAILING '/' FROM e.uri) = endpoint.uri);
+
+              INSERT INTO api_endpoint_permission_requirement (tenant_id, api_endpoint_id,
+                requirement_group, sort_order, permission_id, negated,
+                created_at, created_by, updated_at, updated_by)
+              SELECT e.tenant_id, e.id, 0, 1, p.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code = 'numbering:number:read' AND p.enabled = 1
+              WHERE UPPER(TRIM(e.method)) = 'GET'
+                AND TRIM(TRAILING '/' FROM e.uri) IN (
+                  '/sys/numbering/numbers', '/sys/numbering/numbers/{allocationId}/history')
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement req
+                  WHERE req.api_endpoint_id = e.id AND req.requirement_group = 0
+                    AND req.permission_id = p.id AND req.negated = 0);

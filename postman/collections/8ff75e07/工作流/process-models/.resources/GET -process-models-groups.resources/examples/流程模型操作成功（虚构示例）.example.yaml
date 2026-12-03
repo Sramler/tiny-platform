@@ -1,0 +1,65 @@
+$kind: http-example
+id: 4aa0de79-5de6-5807-8d6f-38e38845f780
+request:
+  url: "{{baseUrl}}/process/models/groups?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: name
+      value: "{{name}}"
+      disabled: true
+      description: String · 可选
+    - key: modelKey
+      value: "{{modelKey}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "modelKey": "example_process",
+            "name": "演示流程模型",
+            "scopeType": "TENANT",
+            "recordTenantId": "3",
+            "latestVersion": 1,
+            "latestDesignVersion": 1,
+            "latestStatus": "DRAFT",
+            "currentRuntimeVersion": null,
+            "currentDeploymentId": null,
+            "hasUndeployedChanges": true,
+            "versionCount": "1",
+            "latestModel": {
+              "id": "51",
+              "modelKey": "example_process",
+              "name": "演示流程模型",
+              "description": "演示",
+              "scopeType": "TENANT",
+              "recordTenantId": "3",
+              "status": "DRAFT",
+              "runtimeState": "NOT_DEPLOYED",
+              "version": 1,
+              "validationStatus": "NOT_VALIDATED",
+              "lockVersion": "0",
+              "allowedActions": []
+            },
+            "versions": []
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 20
+      }
+order: 1000

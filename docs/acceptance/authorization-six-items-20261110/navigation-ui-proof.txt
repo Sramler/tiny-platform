@@ -1,0 +1,32 @@
+CASE: unchanged disabled
+SNAPSHOT: .playwright-cli/page-2026-11-10T11-28-02-294Z.yml
+            - button "保存本次授权" [disabled] [ref=f17e7468]
+            - status [ref=f17e7471]: 尚无待保存的授权变更。
+
+CASE: valid empty BOUNDED permits saving explicit empty ceiling
+SNAPSHOT: .playwright-cli/page-2026-11-10T11-30-16-518Z.yml
+                    - paragraph [ref=f17e7782]: 当前不允许授予任何业务能力；撤销仍按现有治理规则处理
+            - button "保存本次授权" [ref=f17e7468] [cursor=pointer]
+
+CASE: incomplete new row disables save with reason
+SNAPSHOT: .playwright-cli/page-2026-11-10T11-30-33-010Z.yml
+                    - generic [ref=f17e7784]: 请逐行选择业务操作并填写完整的上限条件
+            - button "保存本次授权" [disabled] [ref=f17e7468]
+            - status [ref=f17e7800]: 请逐行选择业务操作并填写完整的上限条件
+
+CASE: remove invalid row restores save availability
+SNAPSHOT: .playwright-cli/page-2026-11-10T11-31-46-936Z.yml
+                    - paragraph [ref=f17e7826]: 当前不允许授予任何业务能力；撤销仍按现有治理规则处理
+            - button "保存本次授权" [ref=f17e7468] [cursor=pointer]
+
+CASE: close prompts discard; explicit discard closes editor
+SNAPSHOT: .playwright-cli/page-2026-11-10T11-32-20-995Z.yml
+                    - paragraph [ref=f17e7826]: 当前不允许授予任何业务能力；撤销仍按现有治理规则处理
+            - button "保存本次授权" [ref=f17e7468] [cursor=pointer]
+          - generic [ref=f17e7836]: 放弃尚未保存的授权变更？
+          - button "继续编辑" [ref=f17e7839] [cursor=pointer]
+          - button "放弃更改" [active] [ref=f17e7841] [cursor=pointer]
+
+CASE: close prompts discard; explicit discard closes editor
+SNAPSHOT: .playwright-cli/page-2026-11-10T11-32-38-177Z.yml
+

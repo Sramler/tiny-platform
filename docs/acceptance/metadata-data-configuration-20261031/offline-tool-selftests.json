@@ -1,0 +1,48 @@
+[
+  {
+    "name": "PolicyGovernanceRecoveryTest",
+    "status": "passed",
+    "output": "PASS: 17 recovery workload, expiry, distinct-subject, exact-condition and control-policy boundaries\n"
+  },
+  {
+    "name": "AccountPolicyAcceptanceRecoveryTest",
+    "status": "requires_external_reviewed_policy_inputs"
+  },
+  {
+    "name": "StandingPolicyGovernanceTest",
+    "status": "passed",
+    "output": "PASS: exact epoch/deployment/digest standing plan boundaries\n"
+  },
+  {
+    "name": "PlatformUserDeleteInitializationTest",
+    "status": "passed",
+    "output": "PASS: explicit installation targets, role-based Constant(true), generic RECENT policy, no subject whitelist and bounded plan\n"
+  },
+  {
+    "name": "PlatformInitialRoleTransitionTest",
+    "status": "passed",
+    "output": "PASS: owner preservation, freshness, UNKNOWN and other-holder equivalence (32 checks)\n"
+  },
+  {
+    "name": "AccountSoftDeleteGovernanceRecoveryTest",
+    "status": "requires_external_reviewed_policy_inputs"
+  },
+  {
+    "name": "PolicyGovernanceManagedActorsTest",
+    "status": "passed",
+    "output": "PASS: exact managed actor handoff, retained business policies, unchanged control/constraints, bounded delete candidate, expiry and time zones\n"
+  },
+  {
+    "name": "AccountPolicyNavigationRecoveryTest",
+    "status": "requires_external_reviewed_policy_inputs"
+  },
+  {
+    "name": "PlatformRoleApprovalInitializationTest",
+    "status": "passed",
+    "output": "PASS: general reviewer condition checks; arbitrary future targets, independent subject, resource-configured verification boundary, revoked source and scope boundary\n"
+  },
+  {
+    "name": "AccountPolicyGovernanceRecoveryTest",
+    "status": "requires_external_reviewed_policy_inputs"
+  }
+]

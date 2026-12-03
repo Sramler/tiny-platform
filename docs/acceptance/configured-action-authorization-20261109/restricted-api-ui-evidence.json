@@ -1,0 +1,33 @@
+{
+  "actorId": 3306,
+  "roleId": 4200,
+  "afterTestIdentityDeletion": 401,
+  "dedicatedBrowserClosed": true,
+  "targets": {
+    "editable": 11,
+    "rejectionControl": 13
+  },
+  "save": {
+    "operation": "restricted-api-ui-save",
+    "target": 11,
+    "status": 204
+  },
+  "readBack": {
+    "operation": "restricted-api-ui-read-back",
+    "status": 200,
+    "title": "查询权限主数据列表（受限验收）"
+  },
+  "afterRevocation": {
+    "operation": "api-same-browser-after-revocation",
+    "editButtons": 0,
+    "viewDrawer": 1,
+    "current": 200,
+    "view": 200,
+    "edit": 403
+  },
+  "screenshots": [
+    "output/playwright/configured-action-20261109/restricted-api-edit-readback.png",
+    "output/playwright/configured-action-20261109/restricted-api-revoked-view.png"
+  ],
+  "note": "Readonly drawer renders authorized list definition; independent object GET and old-session rejected PUT are separately verified. Title restoration is captured in the lifecycle journal."
+}

@@ -1,0 +1,59 @@
+$kind: http-request
+id: 05e3cb30-aca4-5dab-8e9b-f84f8e8a56d1
+name: GET /demo/export-usage
+description: |-
+  使用有权访问导出演示数据的同源会话 Cookie。无请求体。
+
+  查询参数各字段最多传一次。
+  - page 可选整数，零基页码，范围 0–100000，默认 0。
+  - size 可选整数，每页行数 1–100，默认 10。
+  - productCode 可选字符串，产品编码，最多 64 字符。
+  - status 可选字符串，记录状态，最多 20 字符。
+  - startDate 可选日期，YYYY-MM-DD。
+  - endDate 可选日期，YYYY-MM-DD。
+  - purpose 可选字符串，view（默认）或 edit。前端通过独立 edit-candidates 请求查询编辑候选。
+
+  返回 total 和当前页 rows。筛选先于分页。
+
+  记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:32`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage?page=0&size=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "0"
+    description: 可选整数，零基页码，范围 0–100000，默认 0。
+  - key: size
+    value: "10"
+    description: 可选整数，每页行数 1–100，默认 10。
+  - key: productCode
+    value: DEMO
+    disabled: true
+    description: 可选字符串，产品编码，最多 64 字符。
+  - key: status
+    value: "{{demoUsageStatus}}"
+    disabled: true
+    description: 可选字符串，记录状态，最多 20 字符。
+  - key: startDate
+    value: 2026-12-01
+    disabled: true
+    description: 可选日期，YYYY-MM-DD。
+  - key: endDate
+    value: 2026-12-31
+    disabled: true
+    description: 可选日期，YYYY-MM-DD。
+  - key: purpose
+    value: view
+    disabled: true
+    description: 可选字符串，view（默认）或 edit。前端通过独立 edit-candidates 请求查询编辑候选。
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('导出演示查询响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.total).to.be.a('number'); pm.expect(body.rows).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -demo-export-usage.resources/examples
+order: 1000

@@ -1,0 +1,26 @@
+[
+  {
+    "at": "2026-11-10 12:51:35.280193",
+    "kind": "deployment",
+    "uuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+    "database": "tiny_web"
+  },
+  {
+    "id": "916",
+    "kind": "protectedInstance",
+    "active": 1,
+    "status": "RUNNING",
+    "attempts": 0,
+    "dispatch": "READY",
+    "revision": 0
+  },
+  {
+    "id": "920",
+    "kind": "protectedInstance",
+    "active": 1,
+    "status": "RUNNING",
+    "attempts": 0,
+    "dispatch": "READY",
+    "revision": 0
+  }
+]

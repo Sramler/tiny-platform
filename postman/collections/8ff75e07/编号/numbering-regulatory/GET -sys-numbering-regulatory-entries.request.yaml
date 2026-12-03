@@ -1,0 +1,41 @@
+$kind: http-request
+id: 4a4105ba-4b2c-5aac-b216-621754555326
+name: GET /sys/numbering/regulatory/entries
+description: |-
+  GET /sys/numbering/regulatory/entries
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `ledgerBook`（String · 必填）。
+
+  查询参数 `fiscalPeriod`（String · 必填）。
+
+  查询参数 `limit`（int · 可选，默认 200）。
+
+  此请求模板未配置请求体。
+
+  ledgerBook 和 fiscalPeriod 必填。使用已配置的账簿和会计期间，limit 默认 200。 使用具备相应编号读取权限的会话。保存的示例展示成功且没有匹配记录的情况。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/RegulatoryNumberingController.java:34`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/regulatory/entries?ledgerBook={{ledgerBook}}&fiscalPeriod={{fiscalPeriod}}&limit=200"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: ledgerBook
+    value: "{{ledgerBook}}"
+    description: String · 必填
+  - key: fiscalPeriod
+    value: "{{fiscalPeriod}}"
+    description: String · 必填
+  - key: limit
+    value: "200"
+    description: int · 可选，默认 200
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号查询返回 JSON 数组', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-regulatory-entries.resources/examples
+order: 4000

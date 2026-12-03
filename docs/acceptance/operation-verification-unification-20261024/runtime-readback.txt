@@ -1,0 +1,17 @@
+raw_path	status	request_at
+/sys/api-endpoints/20705/operation-verification	200	2026-10-24 16:42:15
+/sys/api-endpoints/20708/operation-verification	200	2026-10-24 16:42:58
+/sys/api-endpoints/22004/operation-verification	200	2026-10-24 16:43:11
+/sys/api-endpoints/22005/operation-verification	200	2026-10-24 16:44:07
+proposals
+4
+releases	latest_epoch
+13	13
+accounts	identity_revisions	deleted_accounts
+16	19	1
+scope_owner_id	action	revision	verification_required	accepted_methods	max_age_seconds
+0	access:api-endpoint:requirements:change	2	0		0
+challenges
+0
+
+

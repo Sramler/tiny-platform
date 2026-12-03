@@ -1,0 +1,29 @@
+$kind: http-example
+id: a1435789-79bf-5489-89ed-fe63ace52cb7
+request:
+  url: "{{baseUrl}}/sys/tenants"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "expectedDefinitionId": "platform_tenant_onboarding:1:example",
+        "confirmationId": "00000000-0000-4000-8000-000000000093"
+      }
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "status": "PENDING_APPROVAL",
+        "requestId": "00000000-0000-4000-8000-000000000092",
+        "processInstanceId": "example-process-instance"
+      }
+order: 1000

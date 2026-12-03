@@ -1,0 +1,30 @@
+$kind: http-request
+id: de99894b-10b1-5f68-944c-568d937bfcd0
+name: GET /platform/dict/items/label/{dictCode}/{value}
+description: |-
+  使用当前平台作用域下有权读取该资源的同源会话。
+
+  dictCode 是字典编码，value 是选项的业务值。返回显示标签的纯文本，可直接渲染为文本。
+
+  示例编码及 ID 均为虚构，调用时替换为当前作用域内的实际值。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/PlatformDictController.java:143`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/dict/items/label/:dictCode/:value"
+method: GET
+headers:
+  Accept: text/plain
+pathVariables:
+  - key: dictCode
+    value: "{{dictCode}}"
+    description: 必填 · Java 类型 String
+  - key: value
+    value: "{{value}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回字典项标签文本', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); pm.expect(pm.response.text()).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -platform-dict-items-label-{dictCode}-{value}.resources/examples
+order: 5000

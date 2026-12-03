@@ -1,0 +1,27 @@
+$kind: http-request
+id: 24ba5314-68cc-50ce-9c6c-f148aed03a15
+name: GET /platform/dict/items/code/{dictCode}
+description: |-
+  使用当前平台作用域下有权读取该资源的同源会话。
+
+  dictCode 取字典类型编码，返回该编码下的字典项。
+
+  示例编码及 ID 均为虚构，调用时替换为当前作用域内的实际值。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/PlatformDictController.java:118`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/dict/items/code/:dictCode"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: dictCode
+    value: "{{dictCode}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('字典读取返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -platform-dict-items-code-{dictCode}.resources/examples
+order: 4000

@@ -1,0 +1,42 @@
+$kind: http-request
+id: 13a136c3-df35-5125-b876-26910c989abd
+name: POST /sys/numbering/governance/derive-missing
+description: |-
+  POST /sys/numbering/governance/derive-missing
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  templates 必填，包含 1–100 个选项。先从 template-diff 选择缺失规则对应的 templateRuleId 和 templateVersionId，再按原始字符串提交。每项仅允许这两个字段，不能用规则编码或 JSON 数字替代。响应 derivedRules 是派生数量，ruleCodes 是派生的规则编码。选择格式错误时返回 400 invalid_template_selection。 需要有相关权限的租户会话和同一会话的 CSRF token。示例业务值需替换。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingGovernanceController.java:35`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/governance/derive-missing"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "templates": [
+        {
+          "templateRuleId": "{{templateRuleId}}",
+          "templateVersionId": "{{templateVersionId}}"
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.ruleCodes).to.be.an('array'); pm.expect(body.derivedRules).to.eql(body.ruleCodes.length); });
+    language: text/javascript
+examples: ./.resources/POST -sys-numbering-governance-derive-missing.resources/examples
+order: 1000

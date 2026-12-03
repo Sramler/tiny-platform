@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "body": {
+    "id": "12",
+    "targetUserId": "3297",
+    "roleId": "4186",
+    "roleCode": "RV20261031_GRANTOR",
+    "roleName": "受限授予专用验收",
+    "actionType": "REVOKE",
+    "status": "APPLIED",
+    "requestedBy": "1481",
+    "requestedAt": "2026-10-31T19:51:23",
+    "reviewedBy": "3289",
+    "reviewedAt": "2026-10-31T20:12:57",
+    "reason": "RV20261031GRANT 验收完成后清理专用测试角色分配",
+    "reviewComment": "专用授予及后台验收完成，测试产品数据已清零，批准撤销3297/4186",
+    "appliedAt": "2026-10-31T20:12:57",
+    "allowedActions": []
+  }
+}

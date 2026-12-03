@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 515-platform-role-assignment-exact-revocation
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE platform_role_assignment_request
+                ADD COLUMN target_assignment_id BIGINT NULL,
+                ADD COLUMN target_assignment_revision BIGINT NULL,
+                ADD CONSTRAINT ck_platform_request_exact_revocation CHECK (
+                  (target_assignment_id IS NULL AND target_assignment_revision IS NULL)
+                  OR (target_assignment_id IS NOT NULL AND target_assignment_revision IS NOT NULL
+                      AND target_assignment_id > 0 AND target_assignment_revision > 0
+                      AND action_type = 'REVOKE' AND requested_end_time IS NULL)
+                )
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER platform_role_request_exact_source_immutable
+              BEFORE UPDATE ON platform_role_assignment_request FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.target_assignment_id <=> OLD.target_assignment_id)
+                  OR NOT (NEW.target_assignment_revision <=> OLD.target_assignment_revision) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Requested assignment identity and generation are immutable';
+                END IF;
+              END

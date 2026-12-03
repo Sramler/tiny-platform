@@ -1,0 +1,12 @@
+id	name	method	uri
+22231	operation-verification-put	PUT	/sys/api-endpoints/{id}/operation-verification
+22232	operation-verification-put	PUT	/sys/api-endpoints/{id}/operation-verification
+22233	operation-verification-put	PUT	/sys/api-endpoints/{id}/operation-verification
+22234	operation-verification-put	PUT	/sys/api-endpoints/{id}/operation-verification
+22235	operation-verification-put	PUT	/sys/api-endpoints/{id}/operation-verification
+22236	operation-verification-put	PUT	/sys/api-endpoints/{id}/operation-verification
+action	revision	verification_required	accepted_methods	max_age_seconds
+access:api-endpoint:list	10	0		0
+access:api-endpoint:requirements:change	2	0		0
+
+

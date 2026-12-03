@@ -1,0 +1,589 @@
+Window: "Tiny app", App: Google Chrome.
+0 标准窗口 Tiny app - Google Chrome, URL: localhost:5173/system/resource, Secondary Actions: Raise
+	1 container Tiny app - Google Chrome, URL: localhost:5173/system/resource
+		2 container
+			3 工具栏
+				4 按钮 返回
+				5 按钮 (disabled) 前进
+				6 按钮 重新加载
+				7 container
+					8 弹出式按钮 查看网站信息
+					9 文本栏 (settable) 地址和搜索栏, Value: localhost:5173/system/resource, Placeholder: 在 Google 中搜索，或输入网址
+					10 按钮 为此标签页添加书签
+				11 container
+					12 弹出式按钮 Google翻译
+
+左键点击即可翻译！
+右键点击即可查看选项。
+可以访问此网站
+					13 弹出式按钮 iCloud 密码
+可以访问此网站
+					14 弹出式按钮 扩展程序
+				15 按钮 节能模式已开启
+				16 按钮 Kang
+				17 弹出式按钮 Chrome
+			18 工具栏 书签
+				19 工具栏 已保存的标签页分组
+					20 “已保存的标签页分组”按钮 “🔎 治理职责验收”分组 - 已打开
+					21 按钮 标签页分组
+				22 分离器 分隔符
+				23 书签文件夹按钮 DM
+				24 书签文件夹按钮 sz
+				25 书签文件夹按钮 oracle
+				26 书签文件夹按钮 vagrant
+				27 书签文件夹按钮 mysql
+				28 书签文件夹按钮 CL
+				29 书签按钮 Spring Authorization Server （三）客户端搭建_mb60c76b137dc85的技术博客_51CTO博客
+				30 书签按钮 Maven Repository: us.codecraft » webmagic-core » 0.5.2
+				31 书签按钮 Spring Initializr
+				32 书签按钮 阿里巴巴开源镜像站-OPSX镜像站-阿里云开发者社区
+				33 书签文件夹按钮 etl
+				34 书签按钮 Redis+Spring缓存实例（windows环境，附实例源码及详解） - ImportNew
+				35 书签按钮 Java使用Tess4J 进行图片文字识别 笔记 - 我为码狂 - ITeye技术网站
+				36 弹出式按钮 包含隐藏书签的菜单
+			37 container
+				38 滚动区
+					39 HTML 内容 Tiny app, URL: localhost:5173/system/resource
+						40 container
+							41 未加标签的图片 logo. 要获取缺失的图片说明，请打开上下文菜单。
+							42 文本 Tiny app
+							43 内容列表
+								44 container
+									45 图像 home
+									46 文本 工作台
+								47 container
+									48 图像 setting
+									49 文本 系统管理
+									50 图像 down
+								51 文本 角色管理
+								52 文本 菜单管理
+								53 文本 资源管理
+								54 文本 平台字典管理
+								55 文本 租户管理
+								56 文本 幂等治理
+								57 文本 认证审计
+								58 文本 用户治理
+								59 文本 平台角色赋权审批
+								60 文本 授权审计
+								61 文本 策略发布
+								62 文本 平台 RBAC3 约束
+								63 文本 编号规则
+								64 container
+									65 图像 user
+									66 文本 个人页
+									67 图像 right
+								68 container
+									69 图像 alert
+									70 文本 高级工具
+									71 图像 right
+							72 图像 menu-fold
+							73 container
+								74 container 默认头像
+									75 图像 user
+								76 文本 platform_admin
+								77 图像 down
+								78 文本 PLATFORM
+							79 container
+								80 文本 工作台
+								81 图像 reload, Help: 刷新
+							82 container
+								83 文本 资源管理
+								84 图像 reload, Help: 刷新
+								85 图像 close
+							86 图像 more
+							87 标签页组
+								88 container
+									89 标签 (settable, integer) 资源层级, Value: 0
+									90 标签 (settable, integer) 目录与页面, Value: 0
+									91 标签 (settable, integer) 页签与按钮, Value: 0
+									92 标签 (selected) 后端 API 接口, Value: 1
+							93 container 后端 API 接口
+								94 container
+									95 文本栏 (settable) 按名称精确查询
+									96 按钮 查 询
+									97 按钮 新 增
+									98 按钮 (disabled) 批量删除
+									99 container
+										100 表格
+											101 row
+												102 列标题
+													103 container
+														104 复选框 Select all, Value: 0
+												105 列标题
+													106 文本 名称
+												107 列标题
+													108 文本 标题
+												109 列标题
+													110 文本 请求方法
+												111 列标题
+													112 文本 接口路径
+												113 列标题
+													114 文本 状态
+												115 列标题
+													116 文本 操作
+										117 表格
+											118 row
+												119 单元格
+													120 按钮 展开行
+												121 单元格
+													122 container
+														123 复选框  , Value: 0
+												124 单元格
+													125 文本 permission-management-list-get
+												126 单元格
+													127 文本 Permission 主数据列表
+												128 单元格
+													129 文本 GET
+												130 单元格
+													131 文本 /sys/permissions
+												132 单元格
+													133 文本 启用
+												134 单元格
+													135 按钮 关联资源
+													136 按钮 删除
+											137 row
+												138 单元格
+													139 按钮 关闭行
+												140 单元格
+													141 container
+														142 复选框  , Value: 0
+												143 单元格
+													144 文本 permission-management-detail-get
+												145 单元格
+													146 文本 Permission 主数据详情
+												147 单元格
+													148 文本 GET
+												149 单元格
+													150 文本 /sys/permissions/{id}
+												151 单元格
+													152 文本 启用
+												153 单元格
+													154 按钮 关联资源
+													155 按钮 删除
+											156 row
+												157 单元格 0-7
+													158 container 接口资源属性
+														159 文本 已部署接口的持久化资源属性（只读），不代表当前用户已有业务权限。访问要求通过独立配置维护。
+														160 定义列表
+															161 container 登记状态
+																162 文本 登记状态
+															163 文本 已登记
+															164 container 声明标识
+																165 文本 声明标识
+															166 文本 PermissionRead
+															167 container 作用域
+																168 文本 作用域
+															169 文本 PLATFORM_OR_TENANT
+															170 container 租户执行检查点
+																171 文本 租户执行检查点
+															172 文本 permission.detail
+															173 container 平台执行检查点
+																174 文本 平台执行检查点
+															175 文本 permission.detail
+															176 container 目标资源表达式
+																177 文本 目标资源表达式
+															178 文本 {id1}
+															179 container 凭据检查位置
+																180 文本 凭据检查位置
+															181 文本 HTTP 作用域准入
+														182 container
+															183 container 租户业务操作属性
+																184 文本 租户业务操作
+																185 定义列表
+																	186 container 权限标识
+																		187 文本 权限标识
+																	188 文本 access:permission:read
+																	189 container 资源类型
+																		190 文本 资源类型
+																	191 文本 permission
+																192 开合三角标记 可用于策略条件的属性（10）
+																	193 文本 可用于策略条件的属性（10）
+																194 文本 这里只展示入口关联的操作；执行时还会校验目标对象及关联业务。属性值由服务端取得，不能在此填写。
+															195 container 平台业务操作属性
+																196 文本 平台业务操作
+																197 定义列表
+																	198 container 权限标识
+																		199 文本 权限标识
+																	200 文本 access:permission:read
+																	201 container 资源类型
+																		202 文本 资源类型
+																	203 文本 permission
+																204 开合三角标记 可用于策略条件的属性（10）
+																	205 文本 可用于策略条件的属性（10）
+																206 文本 这里只展示入口关联的操作；执行时还会校验目标对象及关联业务。属性值由服务端取得，不能在此填写。
+											207 row
+												208 单元格
+													209 按钮 展开行
+												210 单元格
+													211 container
+														212 复选框  , Value: 0
+												213 单元格
+													214 文本 tenant-permission-summary-get
+												215 单元格
+													216 文本 租户权限摘要读取
+												217 单元格
+													218 文本 GET
+												219 单元格
+													220 文本 /sys/tenants/{id}/permission-summary
+												221 单元格
+													222 文本 启用
+												223 单元格
+													224 按钮 关联资源
+													225 按钮 删除
+											226 row
+												227 单元格
+													228 按钮 展开行
+												229 单元格
+													230 container
+														231 复选框  , Value: 0
+												232 单元格
+													233 文本 tenant-platform-template-diff-get
+												234 单元格
+													235 文本 租户模板差异读取
+												236 单元格
+													237 文本 GET
+												238 单元格
+													239 文本 /sys/tenants/{id}/platform-template/diff
+												240 单元格
+													241 文本 启用
+												242 单元格
+													243 按钮 关联资源
+													244 按钮 删除
+											245 row
+												246 单元格
+													247 按钮 展开行
+												248 单元格
+													249 container
+														250 复选框  , Value: 0
+												251 单元格
+													252 文本 platform-users-get
+												253 单元格
+													254 文本 平台用户列表
+												255 单元格
+													256 文本 GET
+												257 单元格
+													258 文本 /platform/users
+												259 单元格
+													260 文本 启用
+												261 单元格
+													262 按钮 关联资源
+													263 按钮 删除
+											264 row
+												265 单元格
+													266 按钮 展开行
+												267 单元格
+													268 container
+														269 复选框  , Value: 0
+												270 单元格
+													271 文本 platform-users-post
+												272 单元格
+													273 文本 平台用户创建
+												274 单元格
+													275 文本 POST
+												276 单元格
+													277 文本 /platform/users
+												278 单元格
+													279 文本 启用
+												280 单元格
+													281 按钮 关联资源
+													282 按钮 删除
+											283 row
+												284 单元格
+													285 按钮 展开行
+												286 单元格
+													287 container
+														288 复选框  , Value: 0
+												289 单元格
+													290 文本 platform-users-id-get
+												291 单元格
+													292 文本 平台用户详情
+												293 单元格
+													294 文本 GET
+												295 单元格
+													296 文本 /platform/users/{id}
+												297 单元格
+													298 文本 启用
+												299 单元格
+													300 按钮 关联资源
+													301 按钮 删除
+											302 row
+												303 单元格
+													304 按钮 展开行
+												305 单元格
+													306 container
+														307 复选框  , Value: 0
+												308 单元格
+													309 文本 platform-users-id-status-patch
+												310 单元格
+													311 文本 平台用户状态更新
+												312 单元格
+													313 文本 PATCH
+												314 单元格
+													315 文本 /platform/users/{id}/status
+												316 单元格
+													317 文本 启用
+												318 单元格
+													319 按钮 关联资源
+													320 按钮 删除
+											321 row
+												322 单元格
+													323 按钮 展开行
+												324 单元格
+													325 container
+														326 复选框  , Value: 0
+												327 单元格
+													328 文本 platform-tenant-users-get
+												329 单元格
+													330 文本 平台租户用户列表
+												331 单元格
+													332 文本 GET
+												333 单元格
+													334 文本 /platform/tenants/{tenantId}/users
+												335 单元格
+													336 文本 启用
+												337 单元格
+													338 按钮 关联资源
+													339 按钮 删除
+											340 row
+												341 单元格
+													342 按钮 展开行
+												343 单元格
+													344 container
+														345 复选框  , Value: 0
+												346 单元格
+													347 文本 role-constraint-violations-get
+												348 单元格
+													349 文本 RBAC3 约束违例日志查询
+												350 单元格
+													351 文本 GET
+												352 单元格
+													353 文本 /sys/role-constraints/violations
+												354 单元格
+													355 文本 停用
+												356 单元格
+													357 按钮 关联资源
+													358 按钮 删除
+											359 row
+												360 单元格
+													361 按钮 展开行
+												362 单元格
+													363 container
+														364 复选框  , Value: 0
+												365 单元格
+													366 文本 platform-dict-types-get
+												367 单元格
+													368 文本 平台字典类型列表
+												369 单元格
+													370 文本 GET
+												371 单元格
+													372 文本 /platform/dict/types
+												373 单元格
+													374 文本 启用
+												375 单元格
+													376 按钮 关联资源
+													377 按钮 删除
+											378 row
+												379 单元格
+													380 按钮 展开行
+												381 单元格
+													382 container
+														383 复选框  , Value: 0
+												384 单元格
+													385 文本 platform-dict-types-post
+												386 单元格
+													387 文本 平台字典类型创建
+												388 单元格
+													389 文本 POST
+												390 单元格
+													391 文本 /platform/dict/types
+												392 单元格
+													393 文本 启用
+												394 单元格
+													395 按钮 关联资源
+													396 按钮 删除
+											397 row
+												398 单元格
+													399 按钮 展开行
+												400 单元格
+													401 container
+														402 复选框  , Value: 0
+												403 单元格
+													404 文本 platform-dict-type-id-get
+												405 单元格
+													406 文本 平台字典类型详情
+												407 单元格
+													408 文本 GET
+												409 单元格
+													410 文本 /platform/dict/types/{id}
+												411 单元格
+													412 文本 启用
+												413 单元格
+													414 按钮 关联资源
+													415 按钮 删除
+											416 row
+												417 单元格
+													418 按钮 展开行
+												419 单元格
+													420 container
+														421 复选框  , Value: 0
+												422 单元格
+													423 文本 platform-dict-type-id-put
+												424 单元格
+													425 文本 平台字典类型更新
+												426 单元格
+													427 文本 PUT
+												428 单元格
+													429 文本 /platform/dict/types/{id}
+												430 单元格
+													431 文本 启用
+												432 单元格
+													433 按钮 关联资源
+													434 按钮 删除
+											435 row
+												436 单元格
+													437 按钮 展开行
+												438 单元格
+													439 container
+														440 复选框  , Value: 0
+												441 单元格
+													442 文本 platform-dict-type-id-delete
+												443 单元格
+													444 文本 平台字典类型删除
+												445 单元格
+													446 文本 DELETE
+												447 单元格
+													448 文本 /platform/dict/types/{id}
+												449 单元格
+													450 文本 启用
+												451 单元格
+													452 按钮 关联资源
+													453 按钮 删除
+											454 row
+												455 单元格
+													456 按钮 展开行
+												457 单元格
+													458 container
+														459 复选框  , Value: 0
+												460 单元格
+													461 文本 platform-dict-type-code-get
+												462 单元格
+													463 文本 平台字典类型按编码读取
+												464 单元格
+													465 文本 GET
+												466 单元格
+													467 文本 /platform/dict/types/code/{dictCode}
+												468 单元格
+													469 文本 启用
+												470 单元格
+													471 按钮 关联资源
+													472 按钮 删除
+											473 row
+												474 单元格
+													475 按钮 展开行
+												476 单元格
+													477 container
+														478 复选框  , Value: 0
+												479 单元格
+													480 文本 platform-dict-types-batch-delete
+												481 单元格
+													482 文本 平台字典类型批量删除
+												483 单元格
+													484 文本 POST
+												485 单元格
+													486 文本 /platform/dict/types/batch/delete
+												487 单元格
+													488 文本 启用
+												489 单元格
+													490 按钮 关联资源
+													491 按钮 删除
+											492 row
+												493 单元格
+													494 按钮 展开行
+												495 单元格
+													496 container
+														497 复选框  , Value: 0
+												498 单元格
+													499 文本 platform-dict-overrides-get
+												500 单元格
+													501 文本 平台字典租户覆盖摘要读取
+												502 单元格
+													503 文本 GET
+												504 单元格
+													505 文本 /platform/dict/types/{dictTypeId}/overrides
+												506 单元格
+													507 文本 启用
+												508 单元格
+													509 按钮 关联资源
+													510 按钮 删除
+											511 row
+												512 单元格
+													513 按钮 展开行
+												514 单元格
+													515 container
+														516 复选框  , Value: 0
+												517 单元格
+													518 文本 platform-dict-overrides-tenant-get
+												519 单元格
+													520 文本 平台字典租户覆盖明细读取
+												521 单元格
+													522 文本 GET
+												523 单元格
+													524 文本 /platform/dict/types/{dictTypeId}/overrides/{tenantId}
+												525 单元格
+													526 文本 启用
+												527 单元格
+													528 按钮 关联资源
+													529 按钮 删除
+											530 row
+												531 单元格
+													532 按钮 展开行
+												533 单元格
+													534 container
+														535 复选框  , Value: 0
+												536 单元格
+													537 文本 platform-dict-items-get
+												538 单元格
+													539 文本 平台字典项列表
+												540 单元格
+													541 文本 GET
+												542 单元格
+													543 文本 /platform/dict/items
+												544 单元格
+													545 文本 启用
+												546 单元格
+													547 按钮 关联资源
+													548 按钮 删除
+									549 按钮 (disabled) 上一页
+									550 文本 第 1 页
+									551 按钮 下一页
+						552 container
+							553 container Toggle devtools panel, Help: Toggle Vue DevTools
+								554 图像
+							555 图像
+			556 弹出式按钮 标签页搜索
+			557 container
+				558 标签页组
+					559 标签 (selected, settable, boolean) Tiny app, Value: on
+						560 按钮 关闭
+					561 标签 (settable, boolean) 谷歌翻译 - Google 搜索, Value: off
+						562 按钮 关闭
+					563 标签 (settable, boolean) Google 翻译 - 闲置标签页 - 已释放 136 MB, Value: off
+						564 按钮 关闭
+					565 标签页组 分组“🔎 治理职责验收”- 1 个标签页•  localhost - 已收起
+			566 按钮 新标签页
+	567 关闭按钮
+	568 全屏幕按钮 Help: 此按钮也可以执行缩放窗口的操作, Secondary Actions: 缩放窗口
+	569 最小化按钮
+570 menu bar
+	571 Chrome
+	572 文件
+	573 编辑
+	574 显示
+	575 历史记录
+	576 书签
+	577 个人资料
+	578 标签页
+	579 窗口
+	580 帮助
+
+The focused UI element is 139 按钮 关闭行

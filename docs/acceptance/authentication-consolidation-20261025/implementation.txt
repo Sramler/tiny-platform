@@ -1,0 +1,7 @@
+范围：只收敛已确认的重复认证实现，不更改权限来源、策略、账号或数据库结构。
+1. JdbcVerifiedCredentialFence.lock 返回已校验的材料/原始认证有效期；validateOriginal、validateRefresh、lockOriginalWithinTransaction 复用该结果，删除第二次材料校验。
+2. 登录与作用域切换共用 lockActiveIdentity，原 tenant→user→strong-state 锁顺序保留；目标资格和作用域切换原始密码规则保留。
+3. RecentAuthenticationFacts.evaluateVerifiedAt 统一可信时间近期性计算；Session 原有主体/来源验证保留；原始认证风险事实复用计算，不启用默认业务验证。
+4. NativeAvatarAuthority 删除无调用方的 requireRecentTotp、requireRecentPassword；当前原始凭据及最终业务裁决保留。
+5. AuthenticationFreshnessPolicy 的现有期限仍供发布策略事实及凭据变更协议使用；不删除策略字段，不改已发布策略。附加操作验证仍由资源 scope/action 显式配置启用。
+验证：59项定向测试通过，覆盖强失效、材料世代、有效期、提交前拒绝、资源二次验证与真实SecurityFilterChain；未运行建删库MySQL场景。实际启动及页面验收另记。

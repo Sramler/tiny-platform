@@ -1,0 +1,208 @@
+{
+  "capturedAt": "2026-11-10T18:47:57.810620+08:00",
+  "workingTree": "uncommitted; report hashes bind the executed reports",
+  "head": "b7b781d5e8830370cc43f9e4f3c5f1d2cad4dd0b",
+  "testCount": 189,
+  "reports": [
+    {
+      "name": "com.tiny.platform.accesscontrol.domain.pbac.FieldAccessTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.106",
+      "path": "tiny-access-control/target/surefire-reports/TEST-com.tiny.platform.accesscontrol.domain.pbac.FieldAccessTest.xml",
+      "reportSha256": "791e622caef6bb9216c0071f9c789bab2a443441a96e673617f99efaebceb94d",
+      "mtime": "2026-11-10T18:40:52.299493+08:00"
+    },
+    {
+      "name": "com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestApiEndpointGuardRealControllerIntegrationTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.939",
+      "path": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.application.controller.role.PlatformRoleAssignmentRequestApiEndpointGuardRealControllerIntegrationTest.xml",
+      "reportSha256": "a9a3adaacdef3d6eeee99671b88e28c5f5ae4b9dca9beaa7d64c547fbd0cf5f1",
+      "mtime": "2026-11-10T18:46:47.049171+08:00"
+    },
+    {
+      "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcDelegationAuthorityExpiryTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.209",
+      "path": "tiny-identity-access-jpa/target/surefire-reports/TEST-com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcDelegationAuthorityExpiryTest.xml",
+      "reportSha256": "1f364e3cde8c6f177cbdf268ea533a7fc8e9e2def6b2aa9f72e669c80b5cb1f0",
+      "mtime": "2026-11-10T18:40:54.029620+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.repository.PlatformRoleAssignmentRequestQueryImplTest",
+      "tests": "32",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.626",
+      "path": "tiny-access-control-jpa/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.role.repository.PlatformRoleAssignmentRequestQueryImplTest.xml",
+      "reportSha256": "4eabba7702de1beaa11b574446c9f808811579c1db3409b14bc687f2fc9311de",
+      "mtime": "2026-11-10T18:40:56.189819+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.service.PlatformRoleApplicationCandidatesTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.058",
+      "path": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.role.service.PlatformRoleApplicationCandidatesTest.xml",
+      "reportSha256": "975662f3055e6126e5a9696d111084a71eda78ed01f0b4ecb30fd7abbb689485",
+      "mtime": "2026-11-10T18:41:06.482037+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.service.PlatformRoleAssignmentRequestServiceImplTest",
+      "tests": "32",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.526",
+      "path": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.role.service.PlatformRoleAssignmentRequestServiceImplTest.xml",
+      "reportSha256": "d608ffea7403f12805ba8ff70e8c893205101d3d08c89445902746be8354d1eb",
+      "mtime": "2026-11-10T18:41:06.424297+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.service.RoleAssignmentSyncServiceTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.304",
+      "path": "tiny-access-control-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.auth.role.service.RoleAssignmentSyncServiceTest.xml",
+      "reportSha256": "9df0b52afa9f2c0b0c081999af596978cf540375d1d04ce56f8bbf2a35873012",
+      "mtime": "2026-11-10T18:41:05.892209+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationPublicationFieldTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.028",
+      "path": "tiny-export/tiny-export-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoGenerationPublicationFieldTest.xml",
+      "reportSha256": "bca72a75a43b413a3b278662b28aa33dac9bb75a49299cf833ff90d0cb24c38e",
+      "mtime": "2026-11-10T18:41:21.163660+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageAuthorityVerificationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.197",
+      "path": "tiny-export/tiny-export-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoUsageAuthorityVerificationTest.xml",
+      "reportSha256": "757e1d2eea88bd636198edb1fa2745d2cba1db44b4e983eac8a55f9b9943ada7",
+      "mtime": "2026-11-10T18:41:21.361018+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageFieldProjectionTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009",
+      "path": "tiny-export/tiny-export-spring/target/surefire-reports/TEST-com.tiny.platform.infrastructure.export.demo.NativeDemoUsageFieldProjectionTest.xml",
+      "reportSha256": "7e07497210a5af943c55d3a3e96e72c821e58905ca660bc96e5ece812b50e532",
+      "mtime": "2026-11-10T18:41:21.372206+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingDispatchRecoveryControllerTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.109",
+      "path": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.controller.SchedulingDispatchRecoveryControllerTest.xml",
+      "reportSha256": "1e3e6e300737a9684637a1bb38dbbf86278b8e6c6b8362c092cc75107217cea6",
+      "mtime": "2026-11-10T18:46:48.142059+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.scheduling.delegation.NativeExecutionSnapshotCodecTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.344",
+      "path": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.delegation.NativeExecutionSnapshotCodecTest.xml",
+      "reportSha256": "c31a38314aaf015e0f08275e429e7ceb8242d26a62ad03ed212909bb4b63102b",
+      "mtime": "2026-11-10T18:41:25.556128+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.scheduling.delegation.SchedulingDelegatedExecutionTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.45",
+      "path": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.delegation.SchedulingDelegatedExecutionTest.xml",
+      "reportSha256": "8e81b6753acb65d1a95113610cee1bff091b3c64c5eb44c42684eb645355df9b",
+      "mtime": "2026-11-10T18:41:26.008547+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.scheduling.service.HandlerAuthorizationReconciliationTest",
+      "tests": "24",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.38",
+      "path": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.HandlerAuthorizationReconciliationTest.xml",
+      "reportSha256": "48f172a4e0f2c2cda29d93a5e4c5efd719c1d182af5c72521aed086ed30ea6e9",
+      "mtime": "2026-11-10T18:43:28.965687+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationBoundaryTest",
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.088",
+      "path": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationBoundaryTest.xml",
+      "reportSha256": "37fbcb10a641bb982ba2ddefe7d99d73370492543b054f2c713b08969fda0fe8",
+      "mtime": "2026-11-10T18:41:28.549010+08:00"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.scheduling.service.SchedulingDispatchDiagnosticsTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.882",
+      "path": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.SchedulingDispatchDiagnosticsTest.xml",
+      "reportSha256": "6bc36184f42010c6ddd8b19988ec5b75672a1745f8330b18e881280d8428dc91",
+      "mtime": "2026-11-10T18:41:26.896223+08:00"
+    },
+    {
+      "name": "com.tiny.platform.migration.PlatformRoleAssignmentExactRevocationMigrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.039",
+      "path": "tiny-platform-migration/target/surefire-reports/TEST-com.tiny.platform.migration.PlatformRoleAssignmentExactRevocationMigrationTest.xml",
+      "reportSha256": "6202951c3190d7eb1d08ad9de29f6d6297719fd355460c4242b5addebcdca2cd",
+      "mtime": "2026-11-10T18:43:30.774021+08:00"
+    }
+  ],
+  "excludedHistoricalReports": [
+    {
+      "name": "com.tiny.platform.infrastructure.scheduling.service.TaskWorkerServiceFairnessTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.016",
+      "path": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.TaskWorkerServiceFairnessTest.xml",
+      "reportSha256": "1e6152aeb73805c686ba3883ea700c92f6275e290a0d919ff9ca524cce2bbcfb",
+      "mtime": "2026-11-07T16:53:32.425418+08:00"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-09",
+  "actor": "1481",
+  "roleId": "1040",
+  "scope": "PLATFORM",
+  "formalSave": {
+    "method": "PUT",
+    "path": "/sys/roles/1040/navigation-grants",
+    "status": 200,
+    "commandId": "99bdc194-cf1b-461d-8ac8-47afb6021646",
+    "beforeRevision": "25",
+    "afterRevision": "26",
+    "addKeys": [
+      "UI_ACTION:9435",
+      "UI_ACTION:9436",
+      "UI_ACTION:9437"
+    ],
+    "removeKeys": [],
+    "explicitBusinessPermissionIds": []
+  },
+  "readback": {
+    "status": 200,
+    "revision": "26",
+    "selectedKeys": [
+      "UI_ACTION:9435",
+      "UI_ACTION:9436",
+      "UI_ACTION:9437"
+    ]
+  },
+  "projection": {
+    "status": 200,
+    "actorId": "1481",
+    "policyEpoch": "17",
+    "actionKeys": [
+      "type",
+      "item",
+      "overrides"
+    ]
+  },
+  "pageTabs": [
+    {
+      "name": "平台字典类型",
+      "path": "/platform/dicts/type",
+      "selected": true
+    },
+    {
+      "name": "平台字典项",
+      "path": "/platform/dicts/item",
+      "selected": true
+    },
+    {
+      "name": "租户覆盖关系",
+      "path": "/platform/dicts/overrides",
+      "selected": true
+    }
+  ],
+  "screenshots": [
+    "output/playwright/dictionary-three-tabs-save-20261109.png",
+    "output/playwright/dictionary-tab-0-20261109.png",
+    "output/playwright/dictionary-tab-1-20261109.png",
+    "output/playwright/dictionary-overrides-loaded-20261109.png"
+  ],
+  "protectedReceipt": "dictionary-display-protected-after.json",
+  "limitation": "Initial full navigation hit a stale identity/scope bootstrap response; the official retry recovered. No bypass or account-factor change.",
+  "readEndpoints": [
+    {
+      "path": "/platform/dict/types?page=0&size=1",
+      "status": 200,
+      "totalElements": "25"
+    },
+    {
+      "path": "/platform/dict/items?page=0&size=1",
+      "status": 200,
+      "totalElements": "97"
+    },
+    {
+      "path": "/platform/dict/types/1/overrides",
+      "status": 200,
+      "rows": 5
+    },
+    {
+      "path": "/platform/dict/types/1/overrides/1",
+      "status": 200,
+      "rows": 2
+    }
+  ]
+}

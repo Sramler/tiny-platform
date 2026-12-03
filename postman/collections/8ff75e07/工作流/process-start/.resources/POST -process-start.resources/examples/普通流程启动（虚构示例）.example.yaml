@@ -1,0 +1,35 @@
+$kind: http-example
+id: dc20bbef-1724-5955-809a-89a154ad36df
+request:
+  url: "{{baseUrl}}/process/start?processKey=example_process&expectedDefinitionId=example_process:1:example&phase=COMMIT"
+  method: POST
+  headers:
+    Content-Type: application/json
+  queryParams:
+    - key: processKey
+      value: example_process
+      description: String · 必填
+    - key: expectedDefinitionId
+      value: example_process:1:example
+      description: String · 必填
+    - key: phase
+      value: COMMIT
+      description: String · 可选，默认 COMMIT
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "instanceId": "example-instance",
+        "message": "流程实例启动成功"
+      }
+order: 3000

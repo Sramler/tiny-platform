@@ -1,0 +1,44 @@
+$kind: http-request
+id: c3f4385f-d0d8-5ed7-849d-9e9a9f7e0d07
+name: POST /demo/export-usage/reserve/generate
+description: |-
+  使用有权限的同源会话。无查询参数。
+
+  JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）和 expectedScopeId（租户 ID 字符串，平台传 null）。启用 allowWrites 后前置脚本取得 CSRF。
+
+  首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）、rowsPerDay（整数 1–2000）和 productCode（非空字符串，最多 64 字符）。总行数最多 10000。expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。
+
+  成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:25`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/reserve/generate"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{demoCommandId}}",
+      "expectedActorId": "{{demoActorId}}",
+      "expectedScopeType": "TENANT",
+      "expectedScopeId": "{{demoScopeId}}",
+      "input": {
+        "firstDate": "2026-12-02",
+        "days": 1,
+        "rowsPerDay": 2,
+        "productCode": "DEMO"
+      },
+      "expiresAt": "{{demoReservationExpiresAt}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+examples: ./.resources/POST -demo-export-usage-reserve-generate.resources/examples
+order: 9000

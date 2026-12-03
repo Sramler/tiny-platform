@@ -1,0 +1,78 @@
+package com.tiny.platform.infrastructure.auth.resource.pbac;
+
+import com.tiny.platform.accesscontrol.application.pbac.*;
+import com.tiny.platform.accesscontrol.domain.pbac.*;
+import com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.*;
+import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore;
+import com.tiny.platform.accesscontrol.spring.pbac.NativeOriginalAuthenticationRiskProvider;
+import com.tiny.platform.accesscontrol.adapter.web.dto.CarrierCommands;
+import com.tiny.platform.core.oauth.config.AuthenticationFreshnessPolicy;
+import com.tiny.platform.identityaccess.application.port.*;
+import java.time.*;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import javax.sql.DataSource;
+import org.springframework.jdbc.datasource.AbstractDataSource;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.transaction.*;
+import tools.jackson.databind.ObjectMapper;
+
+public class AuthorizationReviewProbe {
+ static final Instant NOW=Instant.parse("2026-10-31T00:00:00Z");
+ static final Scope SCOPE=new Scope(ScopeKind.PLATFORM,"platform");
+ static final DataSource DATA=new AbstractDataSource(){public java.sql.Connection getConnection(){throw new AssertionError("NO DATABASE ALLOWED");}public java.sql.Connection getConnection(String u,String p){throw new AssertionError("NO DATABASE ALLOWED");}};
+ static final OriginalCredentialTransactionFence FENCE=new OriginalCredentialTransactionFence(){public void guardUntil(Instant a,Instant b){throw new AssertionError("No credential I/O in this probe");}public void lockOriginal(VerifiedCredentialContext.Snapshot s){throw new AssertionError("No credential I/O in this probe");}};
+ static final PlatformTransactionManager TX=new PlatformTransactionManager(){public TransactionStatus getTransaction(TransactionDefinition d){throw new AssertionError();}public void commit(TransactionStatus s){throw new AssertionError();}public void rollback(TransactionStatus s){throw new AssertionError();}};
+ static NativeOriginalAuthenticationRiskProvider provider(){return new NativeOriginalAuthenticationRiskProvider(AuthenticationFreshnessPolicy.defaults(),FENCE,Clock.fixed(NOW,ZoneOffset.UTC));}
+ static OperationVerification.Required required(String action){return new OperationVerification.Required(new OperationVerification.Requirement(action,"1",true,Set.of(OperationVerification.Method.PASSWORD),60));}
+ static Grant grant(String action,String resource){return new Grant("g","s","1481",SCOPE,action,resource,new Constant(true),NOW.minusSeconds(1),NOW.plusSeconds(60),new SourceAuthorization("proof",SCOPE,action,resource,List.of()));}
+ static void inject(Object target,String name,Object value)throws Exception{var f=target.getClass().getDeclaredField(name);f.setAccessible(true);f.set(target,value);}
+ static void nestedProvider() {
+  String action="sample:item:read",resource="sample-item";
+  var registry=new OperationRegistry(List.of(new OperationRegistry.Operation(action,resource,Set.of("sample.read"),new AttributeSchema(Map.of()))));
+  var release=new PolicyRelease(15,List.of(),List.of());
+  var request=new Request("1481",SCOPE,SCOPE,action,resource,true,Map.of(),NOW);
+  var snap=new PbacExecutionService.Snapshot("42",request,List.of(grant(action,resource)),release.compile(registry,Set.of()),15,NOW,NOW.plusSeconds(60));
+  var calls=new AtomicInteger();var gateCalls=new AtomicInteger();
+  var global=provider().withOperationVerification((r,until)->{gateCalls.incrementAndGet();throw required(r.action());});
+  var pep=new PbacExecutionService(registry,i->snap,Clock.fixed(NOW,ZoneOffset.UTC),a->{},Map.of());
+  try(var outer=TrustedRiskFactsPip.bind(global)) {
+   try{pep.execute(new PbacExecutionService.Invocation("sample.read","42"),calls::incrementAndGet);throw new AssertionError("Global gate must reject");}catch(OperationVerification.Required expected){}
+   try(var inner=TrustedRiskFactsPip.bind(provider())){pep.execute(new PbacExecutionService.Invocation("sample.read","42"),calls::incrementAndGet);}
+   try{pep.execute(new PbacExecutionService.Invocation("sample.read","42"),calls::incrementAndGet);throw new AssertionError("Global gate must be restored");}catch(OperationVerification.Required expected){}
+  }
+  if(calls.get()!=1 || gateCalls.get()!=2)throw new AssertionError();
+  System.out.println("{\"probe\":\"nested-provider\",\"globalGateRejects\":true,\"nestedDefaultProviderExecutesCallback\":true,\"callbackCount\":"+calls.get()+",\"globalGateCalls\":"+gateCalls.get()+"}");
+ }
+ static void carrierEmptyQuery(boolean nonempty)throws Exception {
+  var registry=CarrierMetadata.OPERATIONS;var kind=CarrierMetadata.Kind.API_ENDPOINT;
+  var release=new PolicyRelease(15,List.of(),List.of());
+  var context=new CarrierTransaction.Context(1481,null,kind,false,"list",release,release.compile(registry,Set.of()),SCOPE,List.of(grant(kind.action("list"),kind.resource(false))),Map.of(CarrierMetadata.SUBJECT,new Text("1481")),NOW.plusSeconds(60));
+  var authorization=new CarrierTransaction(DATA,TX,new JdbcPolicyReleaseStore(DATA,registry,Set.of(),TX),registry,Clock.fixed(NOW,ZoneOffset.UTC),ZoneOffset.UTC,Duration.ofMinutes(5),a->{});
+  var rows=new CarrierRows(DATA,new ObjectMapper());
+  var jdbc=new JdbcTemplate(){@Override public List<Map<String,Object>> queryForList(String sql,Object... args){return sql.startsWith("SELECT permission,required_permission_id")?List.of(new HashMap<>()):List.of();}};
+  var named=new NamedParameterJdbcTemplate(DATA){
+   @Override public <T>T queryForObject(String sql,Map<String,?> parameters,Class<T> type){return type.cast(nonempty?1L:0L);}
+   @Override public List<Map<String,Object>> queryForList(String sql,Map<String,?> parameters){return nonempty?List.of(Map.of("id",42L,"resource_level","PLATFORM","enabled",true,"name","test","uri","/test","method","GET")):List.of();}
+  };
+  inject(rows,"jdbc",jdbc);inject(rows,"named",named);
+  var gateCalls=new AtomicInteger();boolean returned=false;
+  try(var binding=TrustedRiskFactsPip.bind(provider().withOperationVerification((r,u)->{gateCalls.incrementAndGet();throw required(r.action());}))){
+   try{rows.queryPage(context,new CarrierCommands.Query(null,null,20,0,null),authorization);returned=true;}catch(OperationVerification.Required expected){}
+  }
+  if(returned||gateCalls.get()!=1)throw new AssertionError();
+  System.out.println("{\"probe\":\"carrier-query\",\"rows\":"+(nonempty?1:0)+",\"returnedWithoutProof\":"+returned+",\"gateCalls\":"+gateCalls.get()+"}");
+ }
+ static void unrestrictedClassification() {
+  var subject=new Attribute(Namespace.SUBJECT,"id");
+  var tautology=new Same(subject,subject);
+  boolean reportedUnrestricted=tautology.evaluate(Map.of())==Match.TRUE;
+  var gate=new Equal(GrantConditionMetadata.UNRESTRICTED,new Flag(false));
+  boolean passesRestrictedOnly=gate.evaluate(Map.of(GrantConditionMetadata.UNRESTRICTED,new Flag(reportedUnrestricted)))==Match.TRUE;
+  if(reportedUnrestricted || !passesRestrictedOnly || tautology.evaluate(Map.of(subject,new Text("1481")))!=Match.TRUE
+      ||tautology.evaluate(Map.of(subject,new Text("3289")))!=Match.TRUE)throw new AssertionError();
+  System.out.println("{\"probe\":\"unrestricted-classification\",\"reportedUnrestricted\":false,\"matchesEveryKnownSubject\":true,\"passesRestrictedOnlyFlag\":true,\"liveAuthorizationWriteTested\":false}");
+ }
+ public static void main(String[] args)throws Exception{nestedProvider();carrierEmptyQuery(false);carrierEmptyQuery(true);unrestrictedClassification();}
+}

@@ -1,0 +1,16 @@
+$kind: http-example
+id: fadb8d0f-4806-5366-b801-e7329d8b54c9
+request:
+  url: "{{tinyWebBaseUrl}}/login"
+  method: GET
+  headers:
+    Accept: text/html
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/html
+  body:
+    type: text
+    content: <form method="post" action="/login"><input name="username"><input name="password" type="password"><input type="hidden" name="_csrf" value="example-csrf"></form>
+order: 1000

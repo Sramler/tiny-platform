@@ -1,0 +1,8 @@
+2026-10-26 目录/页面与无路由页签/按钮边界收敛
+目录和页面：MenuForm新增显式type选择0/1，不再根据组件文本决定提交类型；编辑保留原类型避免隐式拓扑变更。目录布局组件与页面内容组件分别标注，既有布局及缓存值不清除。
+页签/按钮：TAB文案页内页签（无独立路由），二者均必须选择所属页面；所属页面路由只读显示，页面选择后派生，清空页面同时清空路径和父页签。按钮可直接属于页面或属于同页面直接页签；TAB不能嵌套。保留存量presentationKind=UI_ACTION按钮编码，未机械改名或迁移ID。
+后端：CarrierCommands.UiAction拒绝无页面归属；PbacCarrierAdministration最终父链校验同样拒绝孤立按钮，保留精确页面路由/作用域、父页签类型、防循环及子项保护。未知url字段拒绝，不能向TAB注入独立路由。
+测试：首轮相关前端77项通过；最后MenuForm/ResourceForm回归27项通过。后端CarrierCommands/MenuCommands/CarrierParentRules/ExplicitUiActionChain共13项通过，Maven reactor BUILD SUCCESS。
+实际Chrome：目录页面新增显示显式类型，类型可选择页面；页签按钮新增显示两类选项、所属页面必填和只读继承路由，TAB隐藏所属页签字段；未提交资源变更。截图page-form.png/tab-form.png。
+现有IDEA DEBUG由工具重启：PID68988，dev profile，15:11:38 Tomcat9000，15:11:39 Started完成；无替代服务。端口恢复，匿名health401只证明HTTP就绪，不冒充健康200。
+实库只读核查ui_action parent_menu_id IS NULL为0；未执行数据回填、DDL、授权、账号更改。未执行真实新增/编辑提交闭环，不能用表单展示和单测代替HTTP写入验收。

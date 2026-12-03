@@ -1,0 +1,50 @@
+databaseChangeLog:
+  - changeSet:
+      id: 391-pbac-native-grant-condition-commands
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_grant_condition_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                subject_id BIGINT NOT NULL,
+                scope_owner_id BIGINT NOT NULL,
+                role_id BIGINT NOT NULL,
+                permission_id BIGINT NOT NULL,
+                payload_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                role_permission_id BIGINT NOT NULL,
+                result_revision BIGINT NOT NULL,
+                result_generation BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                CHECK(subject_id > 0 AND scope_owner_id >= 0 AND role_id > 0 AND permission_id > 0),
+                CHECK(result_revision >= 0 AND result_generation > 0)
+              );
+              CREATE TABLE pbac_grant_condition_batch_receipt (
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                subject_id BIGINT NOT NULL,
+                scope_owner_id BIGINT NOT NULL,
+                role_id BIGINT NOT NULL,
+                payload_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                CHECK(subject_id > 0 AND scope_owner_id >= 0 AND role_id > 0)
+              );
+              -- Independent definitions only: no role grants and no implicit conversion predicates.
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'access:grant-condition:read','access:grant-condition:read','access','grant-condition:read','BUTTON','PBAC explicit source predicate governance',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='access:grant-condition:read');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-tenant-grant-condition-read','access:grant-condition:read','/sys/roles/{roleId}/permission-grants/{permissionId}','GET',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='access:grant-condition:read' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='GET');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'access:grant-condition:read','access:grant-condition:read','access','grant-condition:read','BUTTON','PBAC explicit source predicate governance',1,0,NULL,NOW(),NOW()  WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='access:grant-condition:read');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'PLATFORM','pbac-platform-grant-condition-read','access:grant-condition:read','/sys/roles/{roleId}/permission-grants/{permissionId}','GET',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='access:grant-condition:read' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='access:grant-condition:read' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e JOIN permission p ON p.id=e.required_permission_id AND p.tenant_id <=> e.tenant_id AND p.permission_code='access:grant-condition:read' WHERE e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='GET';
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'access:grant-condition:write','access:grant-condition:write','access','grant-condition:write','BUTTON','PBAC explicit source predicate governance',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='access:grant-condition:write');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-tenant-grant-condition-write','access:grant-condition:write','/sys/roles/{roleId}/permission-grants/{permissionId}','PUT',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='access:grant-condition:write' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='PUT');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'access:grant-condition:write','access:grant-condition:write','access','grant-condition:write','BUTTON','PBAC explicit source predicate governance',1,0,NULL,NOW(),NOW()  WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='access:grant-condition:write');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'PLATFORM','pbac-platform-grant-condition-write','access:grant-condition:write','/sys/roles/{roleId}/permission-grants/{permissionId}','PUT',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='access:grant-condition:write' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='PUT');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='access:grant-condition:write' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='PUT';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='PUT';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e JOIN permission p ON p.id=e.required_permission_id AND p.tenant_id <=> e.tenant_id AND p.permission_code='access:grant-condition:write' WHERE e.uri='/sys/roles/{roleId}/permission-grants/{permissionId}' AND e.method='PUT';
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-tenant-grant-condition-batch','access:grant-condition:write','/sys/roles/{roleId}/permission-grants','PUT',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='access:grant-condition:write' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/roles/{roleId}/permission-grants' AND e.method='PUT');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'PLATFORM','pbac-platform-grant-condition-batch','access:grant-condition:write','/sys/roles/{roleId}/permission-grants','PUT',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='access:grant-condition:write' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/roles/{roleId}/permission-grants' AND e.method='PUT');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='access:grant-condition:write' SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/sys/roles/{roleId}/permission-grants' AND e.method='PUT';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/roles/{roleId}/permission-grants' AND e.method='PUT';
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e JOIN permission p ON p.id=e.required_permission_id AND p.tenant_id <=> e.tenant_id AND p.permission_code='access:grant-condition:write' WHERE e.uri='/sys/roles/{roleId}/permission-grants' AND e.method='PUT';

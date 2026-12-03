@@ -1,0 +1,38 @@
+$kind: http-request
+id: 3d67ba61-b902-5588-9a51-06dbcb4e71d9
+name: POST /idempotent/execute
+description: |-
+  仅在 tiny.idempotent.http-api.enabled=true 时可用。使用当前同源会话，启用 allowWrites 后前置脚本会获取 CSRF。无路径和查询参数。
+
+  JSON 中 key 为必填字符串，格式 namespace:scope:uniqueKey。为本次测试使用独立 key。ttl 为可选整数，单位秒，省略使用服务端配置。failOpen 为可选布尔值，省略使用服务端策略。payload 可选，提供时作为执行结果返回。bizContext 为兼容字段，当前执行逻辑未使用。
+
+  新 key 成功执行时返回 200，result 为 payload 或默认消息。重复使用同一 key 触发幂等冲突时返回 409。
+
+  实现来源：`tiny-idempotent/tiny-idempotent-spring-boot-starter/src/main/java/com/tiny/platform/infrastructure/idempotent/starter/controller/IdempotentExecuteController.java:33`。路由登记状态：conditional-not-registered-in-dev。
+url: "{{baseUrl}}/idempotent/execute"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "key": "{{idempotentExecutionKey}}",
+      "payload": {
+        "message": "演示执行"
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('幂等执行返回成功或冲突', () => { pm.expect(pm.response.code).to.be.oneOf([200,409]); const body = pm.response.json(); if (pm.response.code === 200) { pm.expect(body.success).to.eql(true); pm.expect(body.key).to.be.a('string'); } else pm.expect(body.code).to.eql('IDEMPOTENT_CONFLICT'); });
+    language: text/javascript
+examples: ./.resources/POST -idempotent-execute.resources/examples
+order: 1000

@@ -1,0 +1,43 @@
+### Result
+{
+  "observedAt": "2026-10-31T08:03:33.799Z",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "currentStatus": 200,
+  "listStatus": 200,
+  "list": {
+    "total": "0",
+    "rows": []
+  },
+  "deletedDetailStatus": 403,
+  "deletedDetail": {
+    "detail": "拒绝访问: Current published owned demo row required",
+    "instance": "/demo/export-usage/2",
+    "status": 403,
+    "title": "拒绝访问",
+    "code": 40301,
+    "path": "/demo/export-usage/2",
+    "traceId": "c674ff835223bbddb798fb1183cc9516",
+    "requestId": "6bad2b72ef634bb7afed163d8e97e8e9"
+  },
+  "projectionStatus": 200,
+  "policyEpoch": "15",
+  "actionKeys": [
+    "demo-usage-create",
+    "demo-usage-update",
+    "demo-usage-delete",
+    "demo-usage-view"
+  ],
+  "navigationStatus": 200,
+  "navigationRevision": "25"
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const current=await fetch("/sys/users/current");const actor=await current.json();if(current.status!==200||String(actor.userId??actor.id)!=="1481"||actor.activeScopeType!=="PLATFORM")throw Error("Exact authenticated administrator required");const list=await fetch("/demo/export-usage?page=0&size=10");const rows=await list.json();const detail=await fetch("/demo/export-usage/2");const refusal=await detail.json();const projection=await fetch("/sys/navigation/ui-actions?pagePath="+encodeURIComponent("/export/testData"));const p=await projection.json();const nav=await fetch("/sys/roles/1040/navigation-grants");const n=await nav.json();return {observedAt:new Date().toISOString(),actor:"1481",scope:"PLATFORM",currentStatus:current.status,listStatus:list.status,list:rows,deletedDetailStatus:detail.status,deletedDetail:refusal,projectionStatus:projection.status,policyEpoch:p.policyEpoch,actionKeys:p.items?.map(x=>x.actionKey),navigationStatus:nav.status,navigationRevision:n.revision};}');
+```
+### Page
+- Page URL: http://localhost:5173/
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T08-02-45-792Z.log#L4-L10

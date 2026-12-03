@@ -1,0 +1,15 @@
+[Unit]
+Description=Worker routing and mount propagation for Apple container
+After=systemd-sysctl.service
+Before=containerd.service kubelet.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/mount --make-shared /sys
+ExecStart=/bin/mount --make-shared /run
+# Existing API certificate covers this address. It belongs to A, never assign it to B.
+ExecStart=/usr/sbin/ip route replace 10.255.255.1/32 via 192.168.64.2
+ExecStart=/usr/sbin/iptables-nft -t mangle -A OUTPUT -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --set-mss 1220
+ExecStart=/usr/sbin/iptables-nft -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --set-mss 1220
+[Install]
+WantedBy=multi-user.target

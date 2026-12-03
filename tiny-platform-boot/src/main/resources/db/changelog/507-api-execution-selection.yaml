@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 507-api-execution-selection
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: false
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE api_resource_execution (
+                binding_row_id BIGINT NOT NULL,
+                command_key VARCHAR(100) COLLATE utf8mb4_bin NOT NULL,
+                tenant_execution_point VARCHAR(150) COLLATE utf8mb4_bin NOT NULL,
+                platform_execution_point VARCHAR(150) COLLATE utf8mb4_bin NOT NULL,
+                PRIMARY KEY(binding_row_id,command_key),
+                UNIQUE KEY uk_api_execution_tenant(binding_row_id,tenant_execution_point),
+                UNIQUE KEY uk_api_execution_platform(binding_row_id,platform_execution_point),
+                CONSTRAINT fk_api_execution_binding FOREIGN KEY(binding_row_id) REFERENCES api_resource_binding(id) ON DELETE RESTRICT
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+              ALTER TABLE menu_api_dependency ADD COLUMN execution_point VARCHAR(150) COLLATE utf8mb4_bin NULL;
+              ALTER TABLE ui_action_api_dependency ADD COLUMN execution_point VARCHAR(150) COLLATE utf8mb4_bin NULL;
+            splitStatements: true
+      rollback:
+        - sql:
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Use a reviewed forward migration preserving execution selections and receipts'

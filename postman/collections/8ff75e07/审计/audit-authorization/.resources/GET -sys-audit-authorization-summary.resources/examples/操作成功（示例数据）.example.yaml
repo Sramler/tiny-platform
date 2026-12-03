@@ -1,0 +1,74 @@
+$kind: http-example
+id: 458b06e2-106d-571c-b836-701eb719d38e
+request:
+  url: "{{baseUrl}}/sys/audit/authorization/summary"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: tenantId
+      value: "{{tenantId}}"
+      disabled: true
+      description: Long
+    - key: eventType
+      value: "{{eventType}}"
+      disabled: true
+      description: String
+    - key: actorUserId
+      value: "{{actorUserId}}"
+      disabled: true
+      description: Long
+    - key: targetUserId
+      value: "{{targetUserId}}"
+      disabled: true
+      description: Long
+    - key: result
+      value: "{{result}}"
+      disabled: true
+      description: String
+    - key: resourcePermission
+      value: "{{resourcePermission}}"
+      disabled: true
+      description: String
+    - key: detailReason
+      value: "{{detailReason}}"
+      disabled: true
+      description: String
+    - key: carrierType
+      value: "{{carrierType}}"
+      disabled: true
+      description: String
+    - key: requirementGroup
+      value: "{{requirementGroup}}"
+      disabled: true
+      description: Integer
+    - key: decision
+      value: "{{decision}}"
+      disabled: true
+      description: String
+    - key: startTime
+      value: "{{startTime}}"
+      disabled: true
+      description: LocalDateTime
+    - key: endTime
+      value: "{{endTime}}"
+      disabled: true
+      description: LocalDateTime
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "totalCount": 0,
+        "decisionAllowCount": 0,
+        "decisionDenyCount": 0,
+        "sourceRejectedCount": 0,
+        "mutationSuccessCount": 0,
+        "otherCount": 0,
+        "eventTypeCounts": []
+      }
+order: 1000

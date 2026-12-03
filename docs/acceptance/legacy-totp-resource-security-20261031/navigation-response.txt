@@ -1,0 +1,19 @@
+### Result
+{
+  "status": 200,
+  "traceId": "143f3fce49acb62ea8eaad74dae75751",
+  "body": {
+    "revision": "24",
+    "catalogRevision": "991a0c79c74ae3c1fc0d89a27d7a19b0ccc15fef48c78248c0fa2f539a7c2c7c",
+    "selected": true
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const snapshot=await fetch("/sys/roles/1040/navigation-grants",{credentials:"same-origin"}); const before=await snapshot.json(); const node=before.nodes?.find(n=>n.key==="UI_ACTION:5810"); if(!snapshot.ok || before.revision!=="23" || !node || node.actionKey!=="identity-delete" || before.selectedKeys.includes(node.key)) return {preconditionFailed:true,status:snapshot.status}; const cr=await fetch("/csrf",{credentials:"same-origin"});if(!cr.ok)return {csrfStatus:cr.status};const csrf=await cr.json();const r=await fetch("/sys/roles/1040/navigation-grants",{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json",[csrf.headerName]:csrf.token},body:JSON.stringify({"commandId":"51b18e1e-a67e-4f03-bd1e-62e4b65328af","expectedRevision":"23","catalogRevision":"991a0c79c74ae3c1fc0d89a27d7a19b0ccc15fef48c78248c0fa2f539a7c2c7c","addKeys":["UI_ACTION:5810"],"removeKeys":[]})});const body=await r.json();return {status:r.status,traceId:r.headers.get("X-Trace-Id"),body:r.ok?{revision:body.revision,catalogRevision:body.catalogRevision,selected:body.selectedKeys.includes("UI_ACTION:5810")}:body}; }');
+```
+### Page
+- Page URL: http://localhost:5173/platform/users/governance
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T17-29-43-167Z.log#L304-L372

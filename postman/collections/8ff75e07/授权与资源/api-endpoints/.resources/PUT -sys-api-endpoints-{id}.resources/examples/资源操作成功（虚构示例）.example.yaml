@@ -1,0 +1,30 @@
+$kind: http-example
+id: 2396827a-b98b-53d5-bc11-2ee8d09c727b
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "name": "example_read",
+        "title": "演示读取",
+        "uri": "/example/items/{id}",
+        "method": "GET",
+        "enabled": true
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

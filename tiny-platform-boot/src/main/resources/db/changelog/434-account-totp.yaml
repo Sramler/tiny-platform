@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 434-account-totp-material
+      author: tiny-platform
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: '0'
+            sql: SELECT COUNT(*) FROM (SELECT user_id FROM user_auth_credential WHERE authentication_type='TOTP' GROUP BY user_id HAVING COUNT(*)>1) conflicting_account_totp
+        - sqlCheck:
+            expectedResult: '0'
+            sql: SELECT COUNT(*) FROM user_auth_credential c WHERE c.authentication_type='TOTP' AND JSON_UNQUOTE(JSON_EXTRACT(c.authentication_configuration,'$.activated'))='true' AND NOT EXISTS(SELECT 1 FROM user_auth_scope_policy p WHERE p.credential_id=c.id AND p.is_method_enabled=TRUE)
+      changes:
+        - sql:
+            sql: |
+              UPDATE user_auth_credential SET realm_type='GLOBAL',realm_scope_id=NULL,credential_generation=credential_generation+1,updated_at=CURRENT_TIMESTAMP WHERE authentication_type='TOTP' AND realm_type<>'GLOBAL';
+              UPDATE pbac_totp_enrollment e LEFT JOIN user_auth_credential c ON c.user_id=e.subject_id AND c.authentication_provider='LOCAL' AND c.authentication_type='TOTP' AND c.realm_key='GLOBAL' SET e.status='CANCELLED',e.revision=e.revision+1,e.updated_at=CURRENT_TIMESTAMP(6) WHERE e.status='PENDING' AND (NOT(e.base_credential_id <=> c.id) OR e.base_credential_generation<>COALESCE(c.credential_generation,0));
+              DELETE p FROM user_auth_scope_policy p JOIN user_auth_credential c ON c.id=p.credential_id WHERE c.authentication_type='TOTP';
+  - changeSet:
+      id: 434-account-totp-invariants
+      author: tiny-platform
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: '0'
+            sql: SELECT COUNT(*) FROM (SELECT subject_id FROM pbac_totp_enrollment WHERE status='PENDING' GROUP BY subject_id HAVING COUNT(*)>1) conflicting_account_enrollments
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE user_auth_credential ADD CONSTRAINT ck_account_totp_realm CHECK (authentication_type<>'TOTP' OR (authentication_provider='LOCAL' AND realm_type='GLOBAL' AND realm_scope_id IS NULL));
+              ALTER TABLE pbac_totp_enrollment DROP INDEX uk_totp_pending_owner, MODIFY pending_key VARCHAR(40) GENERATED ALWAYS AS (CASE WHEN status='PENDING' THEN 'ACCOUNT' ELSE NULL END) STORED, ADD UNIQUE KEY uk_totp_pending_owner(subject_id,pending_key);

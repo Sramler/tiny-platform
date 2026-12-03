@@ -1,0 +1,56 @@
+$kind: http-request
+id: 42037a7c-dd34-5345-b28b-03f8bd3a963d
+name: PUT /sys/menus/{id}/usage-references
+description: |-
+  PUT /sys/menus/{id}/usage-references
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `expectedRevision`：`String`
+  - `references`：`List<Reference>`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 为源页面菜单 ID。GET 返回 revision、references、targets、endpoints、candidates、incoming 和 sources。candidates 供前端选择，incoming 仅展示被引用关系。 PUT 带同一页面最新 revision 作为 expectedRevision。references 最多 100 条且不能重复。每条从可选候选组合取 targetMenuId 和 apiEndpointId，按前端保留为字符串，usage 为 REFERENCE_PICKER。 使用同源会话及其 CSRF，成功返回 204，再刷新读取。
+
+  保存示例使用虚构标识。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:83`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/:id/usage-references"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "expectedRevision": "{{menuUsageRevision}}",
+      "references": [
+        {
+          "targetMenuId": "{{referenceTargetMenuId}}",
+          "apiEndpointId": "{{referenceApiEndpointId}}",
+          "usage": "REFERENCE_PICKER"
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("引用管理响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-menus-{id}-usage-references.resources/examples
+order: 2000

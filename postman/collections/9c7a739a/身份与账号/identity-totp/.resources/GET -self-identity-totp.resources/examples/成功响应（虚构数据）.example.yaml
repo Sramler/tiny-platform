@@ -1,0 +1,37 @@
+$kind: http-example
+id: 5f5b16b7-88a5-5d3f-8a65-33deb2fa4850
+request:
+  url: "{{baseUrl}}/self/identity/totp"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "credential": {
+          "userId": "42",
+          "generation": "0",
+          "realmKey": "GLOBAL",
+          "state": "ABSENT",
+          "sharedAcrossScopes": true
+        },
+        "enrollment": {
+          "enrollmentId": "00000000-0000-4000-8000-000000000043",
+          "revision": "1",
+          "state": "PENDING",
+          "expiresAt": "2026-12-02T05:10:00Z",
+          "baseCredentialGeneration": "0"
+        }
+      }
+order: 1000

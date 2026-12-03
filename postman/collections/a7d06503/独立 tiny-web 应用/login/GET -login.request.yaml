@@ -1,0 +1,23 @@
+$kind: http-request
+id: df101e89-906e-5222-9ffa-66e523241be3
+name: GET /login
+description: |-
+  先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。
+
+  打开默认登录表单。无必填查询参数或请求体。成功返回 200 HTML。从表单隐藏字段读取当前会话的 _csrf。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/config/SecurityConfig.java:1`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/login"
+method: GET
+headers:
+  Accept: text/html
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('独立应用返回表单', () => { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); pm.expect(pm.response.text()).to.include('_csrf'); });
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/GET -login.resources/examples
+order: 1000

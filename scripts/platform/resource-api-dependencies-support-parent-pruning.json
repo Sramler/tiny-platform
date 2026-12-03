@@ -1,0 +1,936 @@
+{
+  "schemaVersion": 1,
+  "owners": [
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/profile/setting"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile",
+          "purpose": "读取本人资料"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential",
+          "purpose": "读取凭据状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp",
+          "purpose": "读取TOTP状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取头像"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "PUT",
+          "uri": "/self/identity/profile",
+          "purpose": "保存资料",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-profile-save"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/password",
+          "purpose": "本人变更密码",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-password-change"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/totp/revoke",
+          "purpose": "本人撤销TOTP",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-totp-revoke"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/prepare",
+          "purpose": "头像上传预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-write"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "上传头像",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-write"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/delete-prepare",
+          "purpose": "头像删除预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "删除头像",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/audit/authentication"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authentication",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authentication/summary",
+          "purpose": "读取统计摘要"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authentication/export",
+          "purpose": "点击导出时调用",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "audit-authentication-export"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthenticationAudit.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/system/audit/authorization"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization/summary",
+          "purpose": "读取统计摘要"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization/export",
+          "purpose": "点击导出时调用",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "audit-authorization-export"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/platform/audit/authorization/purge",
+          "purpose": "仅可见清理能力时执行清理",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "audit-authorization-purge"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/export/task"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/platform/export/tasks",
+          "purpose": "读取任务列表"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/platform/export/tasks/{taskId}",
+          "purpose": "查看任务详情",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "export-task-view"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "GET",
+          "uri": "/export/task/{taskId}/download",
+          "purpose": "确认下载",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "export-task-download"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/export/testData"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage",
+          "purpose": "读取示例业务列表"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/{id}",
+          "purpose": "编辑前读取详情",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-update",
+            "demo-usage-view"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/create",
+          "purpose": "示例create的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-create"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/create",
+          "purpose": "示例create的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-create"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/update",
+          "purpose": "示例update的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-update"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/update",
+          "purpose": "示例update的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-update"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/delete",
+          "purpose": "示例delete的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/delete",
+          "purpose": "示例delete的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/clear",
+          "purpose": "示例clear的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-clear"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/clear",
+          "purpose": "示例clear的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-clear"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/generate",
+          "purpose": "示例generate的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-generate"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/generate",
+          "purpose": "示例generate的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-generate"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/generate/{jobId}",
+          "purpose": "查询生成进度",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-generate"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/prepare/sync",
+          "purpose": "同步导出预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-sync"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/sync",
+          "purpose": "同步导出",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-sync"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/prepare/async",
+          "purpose": "异步导出预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-async"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/async",
+          "purpose": "异步导出",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-async"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/profile/setting"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile",
+          "purpose": "读取本人资料"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential",
+          "purpose": "读取凭据状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp",
+          "purpose": "读取TOTP状态"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取头像"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "PUT",
+          "uri": "/self/identity/profile",
+          "purpose": "保存资料",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-profile-save"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/password",
+          "purpose": "本人变更密码",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-password-change"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/totp/revoke",
+          "purpose": "本人撤销TOTP",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-totp-revoke"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/prepare",
+          "purpose": "头像上传预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-write"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "上传头像",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-write"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/delete-prepare",
+          "purpose": "头像删除预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "删除头像",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "self-avatar-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/system/audit/authentication"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authentication",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authentication/summary",
+          "purpose": "读取统计摘要"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authentication/export",
+          "purpose": "点击导出时调用",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "audit-authentication-export"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthenticationAudit.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/system/audit/authorization"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization",
+          "purpose": "读取审计记录"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization/summary",
+          "purpose": "读取统计摘要"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization/export",
+          "purpose": "点击导出时调用",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "audit-authorization-export"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/audit/authorization/purge",
+          "purpose": "仅可见清理能力时执行清理",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "audit-authorization-purge"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/export/task"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/export/tasks",
+          "purpose": "读取任务列表"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/export/tasks/{taskId}",
+          "purpose": "查看任务详情",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "export-task-view"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "GET",
+          "uri": "/export/task/{taskId}/download",
+          "purpose": "确认下载",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "export-task-download"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/export/testData"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage",
+          "purpose": "读取示例业务列表"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/{id}",
+          "purpose": "编辑前读取详情",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-update",
+            "demo-usage-view"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/create",
+          "purpose": "示例create的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-create"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/create",
+          "purpose": "示例create的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-create"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/update",
+          "purpose": "示例update的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-update"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/update",
+          "purpose": "示例update的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-update"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/delete",
+          "purpose": "示例delete的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/delete",
+          "purpose": "示例delete的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-delete"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/clear",
+          "purpose": "示例clear的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-clear"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/clear",
+          "purpose": "示例clear的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-clear"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/generate",
+          "purpose": "示例generate的prepare阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-generate"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/generate",
+          "purpose": "示例generate的commit阶段",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-generate"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/generate/{jobId}",
+          "purpose": "查询生成进度",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-usage-generate"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/prepare/sync",
+          "purpose": "同步导出预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-sync"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/sync",
+          "purpose": "同步导出",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-sync"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/prepare/async",
+          "purpose": "异步导出预检",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-async"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/async",
+          "purpose": "异步导出",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "demo-export-async"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/platform/dicts"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types",
+          "purpose": "类型页签直接读取"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/items",
+          "purpose": "项页签直接读取"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types/{dictTypeId}/overrides",
+          "purpose": "覆盖摘要",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "overrides"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/dict/types/{dictTypeId}/overrides/{tenantId}",
+          "purpose": "覆盖明细",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "override-detail"
+          ],
+          "reason": "Source-reviewed operation or tab handler; parent initial/shared reads retained separately"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/dict-ui/src/pages/platform/dicts/index.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "PLATFORM",
+        "tenantId": null,
+        "path": "/profile/center"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取本人头像"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/login-history",
+          "purpose": "切换登录历史页签时读取",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "profile-login-history"
+          ],
+          "reason": "Profile.vue mounts LoginHistoryTab only for selected login-history tab; shared avatar remains parent-owned"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ]
+    },
+    {
+      "owner": {
+        "type": "MENU",
+        "level": "TENANT",
+        "tenantId": "*",
+        "path": "/profile/center"
+      },
+      "retainApis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar",
+          "purpose": "读取本人头像"
+        }
+      ],
+      "removeOnlyIfIntroducedBy463": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/login-history",
+          "purpose": "切换登录历史页签时读取",
+          "classification": "child-owned",
+          "childActionKeys": [
+            "profile-login-history"
+          ],
+          "reason": "Profile.vue mounts LoginHistoryTab only for selected login-history tab; shared avatar remains parent-owned"
+        }
+      ],
+      "unresolvedApis": [],
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ]
+    }
+  ],
+  "guard": "Only 463-introduced edges outside pre463 baseline26; child-owned requires registered child edge in same page/scope"
+}

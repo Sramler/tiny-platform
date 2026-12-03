@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 410-pbac-scheduling-independent-cover-control
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE scheduling_cover_batch (
+                id CHAR(36) NOT NULL PRIMARY KEY,
+                tenant_id BIGINT NULL,
+                origin_instance_id BIGINT NOT NULL,
+                subject_id BIGINT NOT NULL,
+                parent_delegation_id CHAR(36) NOT NULL,
+                target_count INT NOT NULL,
+                phase VARCHAR(24) NOT NULL DEFAULT 'DRAFT',
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                UNIQUE KEY uk_cover_origin(origin_instance_id),
+                INDEX idx_cover_pending(phase,created_at)
+              );
+              CREATE TABLE scheduling_cover_target (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                tenant_id BIGINT NULL,
+                batch_id CHAR(36) NOT NULL,
+                origin_instance_id BIGINT NOT NULL,
+                target_instance_id BIGINT NOT NULL,
+                subject_id BIGINT NOT NULL,
+                original_target_subject_id BIGINT NOT NULL,
+                original_target_delegate_id CHAR(36) NOT NULL,
+                task_id BIGINT NOT NULL,
+                attempt_no INT NOT NULL,
+                target_revision BIGINT NOT NULL,
+                target_input_hash CHAR(64) NOT NULL,
+                target_lease_epoch BIGINT NOT NULL,
+                target_physical_epoch BIGINT NOT NULL,
+                target_lease_identity_hash CHAR(64) NOT NULL,
+                original_state VARCHAR(24) NOT NULL,
+                target_state VARCHAR(24) NOT NULL DEFAULT 'CANCELLED',
+                authorization_delegation_id CHAR(36) NULL,
+                handler_control_id BIGINT NULL,
+                phase VARCHAR(24) NOT NULL DEFAULT 'DRAFT',
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                UNIQUE KEY uk_cover_batch_target(batch_id,target_instance_id),
+                INDEX idx_cover_target_phase(phase,id),
+                INDEX idx_cover_target_latest(target_instance_id,tenant_id,id)
+              );
+              ALTER TABLE scheduling_handler_control ADD COLUMN cover_target_id BIGINT NULL;
+              CREATE INDEX idx_handler_cover_target ON scheduling_handler_control(cover_target_id);
+        - sql:
+            splitStatements: true
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'scheduling:task:cover','scheduling:task:cover','scheduling','task:cover','BUTTON','Independent bounded automatic cover consent',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code='scheduling:task:cover');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'platform:scheduling:task:cover','platform:scheduling:task:cover','scheduling','task:cover','BUTTON','Independent bounded automatic cover consent',1,0,NULL,NOW(),NOW() WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code='platform:scheduling:task:cover');

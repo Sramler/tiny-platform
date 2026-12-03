@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 393-pbac-workflow-native-action-catalogue
+      author: codex
+      comment: Register native platform actions without copying role grants or synthesizing source predicates.
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT x.code,x.title,x.module,x.verb,'BUTTON','PBAC native workflow domain target',1,0,NULL,NOW(),NOW()
+              FROM (
+                SELECT 'access:permission:create' code,'创建注册权限定义' title,'access' module,'create' verb
+                UNION ALL SELECT 'access:permission:update','变更注册权限定义','access','update'
+                UNION ALL SELECT 'workflow:connector:publish','发布注册连接器配置','workflow','publish'
+                UNION ALL SELECT 'workflow:template:publish','发布完整不可变租户模板','workflow','publish'
+                UNION ALL SELECT 'workflow:configuration:publish','发布注册工作流配置','workflow','publish'
+              ) x
+              WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND BINARY p.permission_code=BINARY x.code);
+  - changeSet:
+      id: 393-pbac-workflow-platform-input-snapshot-carriers
+      author: codex
+      comment: Complete snapshots still run each role, permission, binding and condition read PEP.
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM',x.name,x.title,x.uri,'GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p JOIN (
+                SELECT 'access:role:read' code,'workflow-role-snapshot' name,'角色审批完整输入快照' title,'/sys/roles/{id}/workflow-snapshot' uri
+                UNION ALL SELECT 'access:permission:read','workflow-permission-snapshot','权限审批完整输入快照','/sys/permissions/{id}/workflow-snapshot'
+              ) x ON BINARY p.permission_code=BINARY x.code
+              WHERE p.tenant_id IS NULL AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL AND BINARY e.uri=BINARY x.uri AND e.method='GET');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW()
+              FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri IN('/sys/roles/{id}/workflow-snapshot','/sys/permissions/{id}/workflow-snapshot') AND e.method='GET'
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);

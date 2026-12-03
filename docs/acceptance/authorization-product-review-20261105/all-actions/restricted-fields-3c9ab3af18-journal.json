@@ -1,0 +1,303 @@
+{
+  "run": "3c9ab3af18",
+  "role": "4193",
+  "roleCode": "ROLE_INTEGRATION_FIELD_3C9AB3AF18",
+  "user": "3300",
+  "username": "integration_field_3c9ab3af18",
+  "records": [
+    "10"
+  ],
+  "pending": [],
+  "inflight": null,
+  "unresolved": [],
+  "cleanupErrors": [
+    {
+      "step": "cancel-pending-requests",
+      "errorType": "TypeError"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/sys/permissions/options?keyword=platform%3Ademo%3Ausage&limit=50",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/permission-grants/21721",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/permission-grants/21722",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/permission-grants/22025",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/permission-grants/22027",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "path": "/platform/user-provisions",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/platform/role-assignment-requests",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "review": "explicit scoped source report checked",
+      "targetUserId": "3300",
+      "roleId": "4193",
+      "actions": [
+        "platform:demo:usage:create",
+        "platform:demo:usage:list",
+        "platform:demo:usage:read",
+        "platform:demo:usage:update"
+      ]
+    },
+    {
+      "path": "/platform/role-assignment-requests",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/platform/role-assignment-requests/17/approve",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "review": "explicit scoped source report checked",
+      "targetUserId": "3300",
+      "roleId": "4193",
+      "actions": [
+        "platform:demo:usage:create",
+        "platform:demo:usage:list",
+        "platform:demo:usage:read",
+        "platform:demo:usage:update"
+      ]
+    },
+    {
+      "path": "/platform/role-assignment-requests/17/approve",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "assignment": "GRANT",
+      "requestId": "17",
+      "status": "APPLIED"
+    },
+    {
+      "path": "/demo/export-usage/prepare/create",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/demo/export-usage/prepare/create",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/demo/export-usage/prepare/create",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/commit/create",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/10",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/prepare/update",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/demo/export-usage/prepare/update",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/demo/export-usage/prepare/update",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/commit/update",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/10",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/prepare/update",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/commit/update",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/demo/export-usage/prepare/update",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/demo/export-usage/10",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "test": "old Cookie revoked edit rejected; independent read preserved",
+      "user": "3300",
+      "role": "4193",
+      "record": "10"
+    },
+    {
+      "path": "/demo/export-usage/10",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/prepare/delete",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/demo/export-usage/commit/delete",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/platform/role-assignment-requests?targetUserId=3300&size=100",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/platform/users/3300/roles",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/platform/role-assignment-requests",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/platform/role-assignment-requests/18/approve",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "assignment": "REVOKE",
+      "requestId": "18",
+      "status": "APPLIED"
+    },
+    {
+      "path": "/platform/users/3300/roles",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193/navigation-grants",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles/4193",
+      "method": "PUT",
+      "status": 204
+    },
+    {
+      "path": "/sys/roles/4193",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/platform/identities/3300",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/platform/identities/3300/deletion",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "cleanup": "incomplete",
+      "user": "3300",
+      "role": "4193",
+      "records": [
+        "10"
+      ],
+      "acceptanceFailed": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: 567-tenant-role-constraint-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE menu_api_dependency d
+              JOIN menu m ON m.id=d.menu_id AND m.enabled AND m.resource_level='TENANT'
+                AND m.path='/system/role/constraint'
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id=m.tenant_id AND a.resource_level='TENANT'
+                AND a.method='GET' AND a.uri='/sys/roles/all'
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri
+                AND b.scope IN ('TENANT','PLATFORM_OR_TENANT')
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.tenant_execution_point
+                AND e.execution_point='role.options'
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND d.dependency_purpose='REFERENCE_QUERY'
+                AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action);
+
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled AND u.resource_level='TENANT'
+                AND u.page_path='/system/role/constraint'
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id=u.tenant_id AND a.resource_level='TENANT'
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri
+                AND b.scope IN ('TENANT','PLATFORM_OR_TENANT')
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.tenant_execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND (
+                  (a.uri='/sys/roles/all' AND a.method='GET' AND d.dependency_purpose='REFERENCE_QUERY'
+                   AND u.action_key IN ('cardinality','hierarchy','mutex','prerequisite','violations')
+                   AND e.execution_point='role.options')
+                  OR
+                  (a.uri IN ('/sys/role-constraints/cardinality','/sys/role-constraints/hierarchy',
+                             '/sys/role-constraints/mutex','/sys/role-constraints/prerequisite',
+                             '/sys/role-constraints/violations')
+                   AND BINARY e.execution_point=BINARY CONCAT('tenant-role-constraint.',SUBSTRING_INDEX(a.uri,'/',-1),
+                       CASE a.method WHEN 'GET' THEN '' WHEN 'POST' THEN '.upsert' WHEN 'DELETE' THEN '.delete' END)
+                   AND (
+                     (d.dependency_purpose='EXECUTE' AND BINARY u.action_key=BINARY CONCAT(SUBSTRING_INDEX(a.uri,'/',-1),
+                        CASE a.method WHEN 'GET' THEN '' WHEN 'POST' THEN '-create' WHEN 'DELETE' THEN '-delete' END))
+                     OR
+                     (d.dependency_purpose='REFRESH' AND a.method='GET'
+                      AND u.action_key IN (CONCAT(SUBSTRING_INDEX(a.uri,'/',-1),'-create'),
+                                           CONCAT(SUBSTRING_INDEX(a.uri,'/',-1),'-delete')))
+                   ))
+                );
+
+              UPDATE menu m SET m.dependency_revision=m.dependency_revision+1,m.updated_at=NOW()
+              WHERE m.enabled AND m.resource_level='TENANT' AND m.path='/system/role/constraint'
+                AND EXISTS (SELECT 1 FROM menu_api_dependency d WHERE d.menu_id=m.id AND d.execution_point='role.options');
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/role/constraint'
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND (d.execution_point LIKE 'tenant-role-constraint.%' OR d.execution_point='role.options'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='TENANT_ROLE_CONSTRAINT_EXECUTION_POINTS_567',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT' AND EXISTS (
+                SELECT 1 FROM menu m JOIN menu_api_dependency d ON d.menu_id=m.id
+                WHERE m.enabled AND m.resource_level='TENANT' AND m.path='/system/role/constraint'
+                  AND m.tenant_id=v.tenant_id AND d.execution_point='role.options');

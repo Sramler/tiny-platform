@@ -1,0 +1,65 @@
+tiny_web	dc67ad14-9914-11f0-8286-9863279b9310
+5799	1	memberships	/system/user	8	2	0
+9868	1	tenant-membership-remove	/system/user	8	1	1
+9867	1	tenant-membership-resume	/system/user	8	1	1
+9866	1	tenant-membership-suspend	/system/user	8	1	1
+9869	3	memberships	/system/user	4538	1	1
+9872	3	tenant-membership-remove	/system/user	4538	1	1
+9871	3	tenant-membership-resume	/system/user	4538	1	1
+9870	3	tenant-membership-suspend	/system/user	4538	1	1
+9873	5	memberships	/system/user	4539	1	1
+9876	5	tenant-membership-remove	/system/user	4539	1	1
+9875	5	tenant-membership-resume	/system/user	4539	1	1
+9874	5	tenant-membership-suspend	/system/user	4539	1	1
+9877	6	memberships	/system/user	4540	1	1
+9880	6	tenant-membership-remove	/system/user	4540	1	1
+9879	6	tenant-membership-resume	/system/user	4540	1	1
+9878	6	tenant-membership-suspend	/system/user	4540	1	1
+9881	7	memberships	/system/user	4541	1	1
+9884	7	tenant-membership-remove	/system/user	4541	1	1
+9883	7	tenant-membership-resume	/system/user	4541	1	1
+9882	7	tenant-membership-suspend	/system/user	4541	1	1
+1	memberships	0	identity:membership:list	0	21405	1	GET	/sys/tenant-memberships	REQUIRED
+1	tenant-membership-remove	0	identity:membership:remove	0	21398	1	POST	/sys/tenant-memberships/{id}/remove	REQUIRED
+1	tenant-membership-remove	0	identity:membership:remove	0	21426	1	POST	/sys/tenant-memberships/batch/remove	REQUIRED
+1	tenant-membership-resume	0	identity:membership:resume	0	21391	1	POST	/sys/tenant-memberships/{id}/resume	REQUIRED
+1	tenant-membership-resume	0	identity:membership:resume	0	21419	1	POST	/sys/tenant-memberships/batch/resume	REQUIRED
+1	tenant-membership-suspend	0	identity:membership:suspend	0	21384	1	POST	/sys/tenant-memberships/{id}/suspend	REQUIRED
+1	tenant-membership-suspend	0	identity:membership:suspend	0	21412	1	POST	/sys/tenant-memberships/batch/suspend	REQUIRED
+3	memberships	0	identity:membership:list	0	21406	3	GET	/sys/tenant-memberships	REQUIRED
+3	tenant-membership-remove	0	identity:membership:remove	0	21399	3	POST	/sys/tenant-memberships/{id}/remove	REQUIRED
+3	tenant-membership-remove	0	identity:membership:remove	0	21427	3	POST	/sys/tenant-memberships/batch/remove	REQUIRED
+3	tenant-membership-resume	0	identity:membership:resume	0	21392	3	POST	/sys/tenant-memberships/{id}/resume	REQUIRED
+3	tenant-membership-resume	0	identity:membership:resume	0	21420	3	POST	/sys/tenant-memberships/batch/resume	REQUIRED
+3	tenant-membership-suspend	0	identity:membership:suspend	0	21385	3	POST	/sys/tenant-memberships/{id}/suspend	REQUIRED
+3	tenant-membership-suspend	0	identity:membership:suspend	0	21413	3	POST	/sys/tenant-memberships/batch/suspend	REQUIRED
+5	memberships	0	identity:membership:list	0	21407	5	GET	/sys/tenant-memberships	REQUIRED
+5	tenant-membership-remove	0	identity:membership:remove	0	21400	5	POST	/sys/tenant-memberships/{id}/remove	REQUIRED
+5	tenant-membership-remove	0	identity:membership:remove	0	21428	5	POST	/sys/tenant-memberships/batch/remove	REQUIRED
+5	tenant-membership-resume	0	identity:membership:resume	0	21393	5	POST	/sys/tenant-memberships/{id}/resume	REQUIRED
+5	tenant-membership-resume	0	identity:membership:resume	0	21421	5	POST	/sys/tenant-memberships/batch/resume	REQUIRED
+5	tenant-membership-suspend	0	identity:membership:suspend	0	21386	5	POST	/sys/tenant-memberships/{id}/suspend	REQUIRED
+5	tenant-membership-suspend	0	identity:membership:suspend	0	21414	5	POST	/sys/tenant-memberships/batch/suspend	REQUIRED
+6	memberships	0	identity:membership:list	0	21408	6	GET	/sys/tenant-memberships	REQUIRED
+6	tenant-membership-remove	0	identity:membership:remove	0	21401	6	POST	/sys/tenant-memberships/{id}/remove	REQUIRED
+6	tenant-membership-remove	0	identity:membership:remove	0	21429	6	POST	/sys/tenant-memberships/batch/remove	REQUIRED
+6	tenant-membership-resume	0	identity:membership:resume	0	21394	6	POST	/sys/tenant-memberships/{id}/resume	REQUIRED
+6	tenant-membership-resume	0	identity:membership:resume	0	21422	6	POST	/sys/tenant-memberships/batch/resume	REQUIRED
+6	tenant-membership-suspend	0	identity:membership:suspend	0	21387	6	POST	/sys/tenant-memberships/{id}/suspend	REQUIRED
+6	tenant-membership-suspend	0	identity:membership:suspend	0	21415	6	POST	/sys/tenant-memberships/batch/suspend	REQUIRED
+7	memberships	0	identity:membership:list	0	21409	7	GET	/sys/tenant-memberships	REQUIRED
+7	tenant-membership-remove	0	identity:membership:remove	0	21402	7	POST	/sys/tenant-memberships/{id}/remove	REQUIRED
+7	tenant-membership-remove	0	identity:membership:remove	0	21430	7	POST	/sys/tenant-memberships/batch/remove	REQUIRED
+7	tenant-membership-resume	0	identity:membership:resume	0	21395	7	POST	/sys/tenant-memberships/{id}/resume	REQUIRED
+7	tenant-membership-resume	0	identity:membership:resume	0	21423	7	POST	/sys/tenant-memberships/batch/resume	REQUIRED
+7	tenant-membership-suspend	0	identity:membership:suspend	0	21388	7	POST	/sys/tenant-memberships/{id}/suspend	REQUIRED
+7	tenant-membership-suspend	0	identity:membership:suspend	0	21416	7	POST	/sys/tenant-memberships/batch/suspend	REQUIRED
+1	714	1234f2b4-d8fa-11f1-a7cb-82347cd1a4c3	TENANT_MEMBERSHIP_PRESENTATION_499
+3	210	1234f944-d8fa-11f1-a7cb-82347cd1a4c3	TENANT_MEMBERSHIP_PRESENTATION_499
+5	42	1234fc14-d8fa-11f1-a7cb-82347cd1a4c3	TENANT_MEMBERSHIP_PRESENTATION_499
+6	42	1234fd72-d8fa-11f1-a7cb-82347cd1a4c3	TENANT_MEMBERSHIP_PRESENTATION_499
+7	42	1234ff34-d8fa-11f1-a7cb-82347cd1a4c3	TENANT_MEMBERSHIP_PRESENTATION_499
+499-tenant-membership-presentation	2026-11-05 17:19:58	EXECUTED
+36
+500-resource-field-display	2026-11-05 17:19:58	EXECUTED
+{"roles": 64, "users": 21, "database": "tiny_web", "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310", "rolePermissions": 940, "navigationGrants": 418}

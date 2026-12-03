@@ -1,0 +1,51 @@
+{
+  "status": "complete_with_explicit_limits",
+  "frontendTests": 139,
+  "testFiles": 10,
+  "typecheck": "PASS",
+  "build": "PASS",
+  "boundaries": [
+    "DDD PASS",
+    "Session-only PASS"
+  ],
+  "runtime": {
+    "backend": "existing IDEA dev DEBUG :9000",
+    "frontend": "existing Vite :5173",
+    "database": "tiny_web"
+  },
+  "matrix": {
+    "PASSWORD60": "428 before proof, verification200, read200; browser draft retained and manual query200",
+    "PASSWORD30": "old revision proof428, new proof200/read200, natural expiry428",
+    "PASSWORD_OR_TOTP45": "PASSWORD verification200/read200",
+    "TOTP45": "PASSWORD proof428; no bound available factor; challenge cancelled204; actual browser unavailable-factor prompt",
+    "staleRevision": "409",
+    "OFF": "PUT200 revision5, GET200, actual query button200 without verification"
+  },
+  "restoration": {
+    "effectiveBaselineRestored": true,
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "revision": "5",
+    "note": "Baseline had no row/revision0. Formal save preserves disabled revision tombstone for CAS/audit; no raw deletion."
+  },
+  "authorizationHashesUnchanged": true,
+  "accounts": {
+    "count": 16,
+    "identityRevisionSum": 19,
+    "deleted": 1,
+    "modified": false
+  },
+  "policies": {
+    "proposals": 4,
+    "releases": 13,
+    "epoch": 13,
+    "submitted": false
+  },
+  "residualChallenges": 0,
+  "limitations": [
+    "TOTP success not executed: current account has no active TOTP factor; no account change authorized.",
+    "Configuration writes used existing authorized API session; current presentation grant leaves editor read-only. No display grant expanded.",
+    "Account and proposal write drafts/manual resubmit verified by component tests, without live business mutations."
+  ]
+}

@@ -1,0 +1,23 @@
+$kind: http-request
+id: d755b9bc-fadd-505c-bd43-60e618888301
+name: 3. GET /self/security/status
+description: |-
+  读取当前会话的 MFA 状态。发送同源会话 Cookie，无路径参数、查询参数或请求体。已完成密码但等待 TOTP 的会话也可读取。
+
+  200 返回布尔字段 totpBound（已绑定）、totpActivated（已激活）、forceMfa（策略要求 MFA）、disableMfa（策略禁用 MFA）和 requireTotp（当前会话还需完成 TOTP）。前端根据 requireTotp 决定是否继续验证，根据绑定和激活状态选择验证页或绑定页。租户会话还会返回活动租户和作用域标识。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/SecurityController.java:85`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/status"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('返回 MFA 状态且不含凭据材料', () => { pm.response.to.have.status(200); const body = pm.response.json(); for (const field of ['totpBound','totpActivated','forceMfa','disableMfa','requireTotp']) pm.expect(body[field], field).to.be.a('boolean'); for (const field of ['secret','secretKey','otpauthUri','password']) pm.expect(body).not.to.have.property(field); });
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('当前会话无需完成 TOTP', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().requireTotp).to.eql(false); });
+    language: text/javascript
+order: 3000

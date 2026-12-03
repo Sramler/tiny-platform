@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 337-dictionary-actor-identity
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: dict_type
+            columns:
+              - column:
+                  name: created_by_user_id
+                  type: BIGINT
+        - addColumn:
+            tableName: dict_item
+            columns:
+              - column:
+                  name: created_by_user_id
+                  type: BIGINT
+      # Existing created_by names are historical display references. No runtime fallback or
+      # heuristic username-to-ID backfill: unresolved identity remains UNKNOWN for PBAC.
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching authorized snapshot and PBAC artifact'

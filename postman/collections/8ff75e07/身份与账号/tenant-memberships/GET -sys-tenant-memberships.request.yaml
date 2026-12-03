@@ -1,0 +1,36 @@
+$kind: http-request
+id: c9e8576d-6c91-54b5-a17e-51a47bd546fc
+name: GET /sys/tenant-memberships
+description: |-
+  GET /sys/tenant-memberships
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 20）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query page 默认 0，size 默认 20、范围 1–100，page × size 不超过 10000。响应 items[] 的 membershipId 和 revision 用于后续单笔或批量操作。
+
+  使用获准的同源 Session。保存示例中的 ID、修订号和邀请截止时间为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/TenantMembershipController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenant-memberships?page=0&size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "20"
+    description: int · 可选，默认 20
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("成员管理响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.items).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-tenant-memberships.resources/examples
+order: 1000

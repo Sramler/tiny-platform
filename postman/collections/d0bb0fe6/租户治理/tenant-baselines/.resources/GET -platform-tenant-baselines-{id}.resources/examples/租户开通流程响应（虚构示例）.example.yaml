@@ -1,0 +1,32 @@
+$kind: http-example
+id: 91dc3108-c8c5-55af-8391-5ceeeaa1a451
+request:
+  url: "{{baseUrl}}/platform/tenant-baselines/:id?version=1"
+  method: GET
+  queryParams:
+    - key: version
+      value: "1"
+      description: String · 必填
+  pathVariables:
+    - key: id
+      value: "12"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "publication": {
+          "templateAssetId": "12",
+          "templateVersion": "1",
+          "templateKey": "example",
+          "templateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "payload": {}
+      }
+order: 1000

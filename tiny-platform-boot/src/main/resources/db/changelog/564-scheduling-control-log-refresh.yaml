@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 564-scheduling-control-log-refresh
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                  authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'OPTIONAL_GESTURE','REFRESH','INDEPENDENT_ACTION',e.action,e.execution_point
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+                AND a.enabled AND a.method='GET' AND a.uri='/scheduling/execution-log/{instanceId}'
+              JOIN api_resource_binding b ON b.http_method='GET' AND b.route_template='/scheduling/execution-log/{log}'
+                AND b.scope='PLATFORM_OR_TENANT'
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level
+                WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              WHERE u.enabled AND ((u.resource_level='TENANT' AND u.page_path='/scheduling/task') OR (u.resource_level='PLATFORM' AND u.page_path='/platform/scheduling')) AND u.resource_level IN ('PLATFORM','TENANT')
+                AND u.action_key IN ('scheduling-execution-pause','scheduling-execution-resume','scheduling-execution-terminate','scheduling-execution-discard-result')
+                AND e.execution_point IN ('tenant.scheduling.log.read','platform.scheduling.log.read')
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND ((u.resource_level='TENANT' AND u.page_path='/scheduling/task') OR (u.resource_level='PLATFORM' AND u.page_path='/platform/scheduling'))
+                AND u.action_key IN ('scheduling-execution-pause','scheduling-execution-resume','scheduling-execution-terminate','scheduling-execution-discard-result')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point IN ('tenant.scheduling.log.read','platform.scheduling.log.read') AND d.dependency_purpose='REFRESH');
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='SCHEDULING_CONTROL_LOG_REFRESH_564',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.enabled AND ((u.resource_level='TENANT' AND u.page_path='/scheduling/task') OR (u.resource_level='PLATFORM' AND u.page_path='/platform/scheduling')) AND u.tenant_id <=> v.tenant_id
+                  AND BINARY u.resource_level=BINARY v.scope_type
+                  AND u.action_key IN ('scheduling-execution-pause','scheduling-execution-resume','scheduling-execution-terminate','scheduling-execution-discard-result')
+                  AND d.execution_point IN ('tenant.scheduling.log.read','platform.scheduling.log.read') AND d.dependency_purpose='REFRESH');

@@ -1,0 +1,25 @@
+$kind: http-example
+id: 6bb2e3c5-f8f6-5a15-ace9-14c1c80e22ba
+request:
+  url: "{{baseUrl}}/sys/role-constraints/mutex?roleIdA=7&roleIdB=8"
+  method: DELETE
+  headers:
+    - key: X-Idempotency-Key
+      value: "{{roleConstraintCommandKey}}"
+      description: 为一次独立提交填写幂等键，重试时复用
+  queryParams:
+    - key: roleIdA
+      value: "7"
+      description: Long · 必填
+    - key: roleIdB
+      value: "8"
+      description: Long · 必填
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

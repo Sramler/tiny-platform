@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 359-numbering-template-provenance
+      author: tiny-platform
+      comment: Explicit versioned derivation provenance; no runtime inference or historical label backfill.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              ALTER TABLE document_number_rule
+                ADD source_template_rule_id BIGINT NULL,
+                ADD source_template_version_id BIGINT NULL,
+                ADD source_template_digest CHAR(64) NULL,
+                ADD CONSTRAINT uk_numbering_template_source UNIQUE(tenant_id,source_template_rule_id),
+                ADD CONSTRAINT fk_numbering_template_rule FOREIGN KEY(source_template_rule_id) REFERENCES document_number_rule(id),
+                ADD CONSTRAINT fk_numbering_template_version FOREIGN KEY(source_template_version_id) REFERENCES document_number_rule_version(id),
+                ADD CONSTRAINT ck_numbering_template_source CHECK ((source_template_rule_id IS NULL AND source_template_version_id IS NULL AND source_template_digest IS NULL) OR (tenant_id IS NOT NULL AND source_template_rule_id IS NOT NULL AND source_template_version_id IS NOT NULL AND source_template_digest IS NOT NULL));
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching authorized snapshot and PBAC artifact'

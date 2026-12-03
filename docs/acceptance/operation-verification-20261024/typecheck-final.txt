@@ -1,0 +1,5 @@
+npm warn Unknown user config "home". This will stop working in the next major version of npm.
+
+> @tiny-platform/platform-ui@0.0.0 type-check
+> vue-tsc --build
+

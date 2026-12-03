@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 272-scheduling-handler-execution
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE scheduling_handler_execution (
+                instance_id BIGINT NOT NULL,
+                attempt_no INT NOT NULL,
+                tenant_id BIGINT NULL,
+                handler_id VARCHAR(255) NOT NULL,
+                callback_hash VARCHAR(64) NOT NULL,
+                phase VARCHAR(32) NOT NULL,
+                remote_id VARCHAR(512) NULL,
+                result_json JSON NULL,
+                error_code VARCHAR(128) NULL,
+                local_exited BOOLEAN NOT NULL DEFAULT FALSE,
+                consumed BOOLEAN NOT NULL DEFAULT FALSE,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                PRIMARY KEY(instance_id,attempt_no),
+                INDEX idx_handler_pending(consumed,local_exited,updated_at),
+                INDEX idx_handler_scope(tenant_id,instance_id)
+              );
+      rollback:
+        - dropTable:
+            tableName: scheduling_handler_execution

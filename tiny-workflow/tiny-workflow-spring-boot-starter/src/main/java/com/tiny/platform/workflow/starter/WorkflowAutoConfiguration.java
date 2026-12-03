@@ -1,0 +1,35 @@
+package com.tiny.platform.workflow.starter;
+
+import com.tiny.platform.workflow.camunda7.CamundaProcessEngineService;
+import com.tiny.platform.workflow.core.BpmnValidationHelper;
+import org.camunda.bpm.engine.ProcessEngine;
+import org.camunda.bpm.spring.boot.starter.CamundaBpmAutoConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfigureAfter;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Bean;
+
+@AutoConfiguration
+@org.springframework.context.annotation.Import({com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskPbacConfiguration.class})
+@AutoConfigureAfter(CamundaBpmAutoConfiguration.class)
+@ConditionalOnClass(name = "org.camunda.bpm.engine.ProcessEngine")
+@ConditionalOnBean(ProcessEngine.class)
+@ConditionalOnProperty(prefix = "camunda.bpm", name = "enabled", havingValue = "true", matchIfMissing = true)
+public class WorkflowAutoConfiguration {
+
+  @Bean
+  @ConditionalOnMissingBean
+  BpmnValidationHelper bpmnValidationHelper() {
+    return new BpmnValidationHelper();
+  }
+
+  @Bean
+  @ConditionalOnMissingBean
+  CamundaProcessEngineService camundaProcessEngineService() {
+    return new CamundaProcessEngineService();
+  }
+
+}

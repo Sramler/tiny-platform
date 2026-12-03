@@ -1,0 +1,41 @@
+$kind: http-example
+id: c6b2632c-516f-56d7-b3cd-ae66353e8a7c
+request:
+  url: "{{baseUrl}}/sys/platform/token-debug/decode"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "token": "{{inspectionToken}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "authorities": [
+          "platform:user:list"
+        ],
+        "authenticationMethods": [
+          "password"
+        ],
+        "roles": [],
+        "permissionsVersion": "example-version",
+        "activeScopeType": "PLATFORM",
+        "activeTenantId": null,
+        "claims": {
+          "sub": "example-subject",
+          "userId": "42",
+          "activeScopeType": "PLATFORM"
+        }
+      }
+order: 1000

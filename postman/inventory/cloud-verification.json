@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-12-02T11:16:39.309Z",
+  "sourceDigest": "8c77f0673983d2ee407a2c2ec6b17cfca8ed9a55f527b2ea992fce3360a67cd4",
+  "collections": [
+    {
+      "name": "tiny-platform · 租户及业务控制面",
+      "cloudId": "5197044-21a9dbfd-8d62-43fd-be88-16878a1ae578",
+      "requests": 294,
+      "examples": 332,
+      "result": "pass"
+    },
+    {
+      "name": "tiny-platform · 认证与本人会话",
+      "cloudId": "5197044-bac7c58c-f15c-40b1-a7c6-f1a0cb50e58b",
+      "requests": 51,
+      "examples": 63,
+      "result": "pass"
+    },
+    {
+      "name": "tiny-platform · 独立应用",
+      "cloudId": "5197044-80002844-baab-4ce6-bd7b-2f354d2ed961",
+      "requests": 14,
+      "examples": 14,
+      "result": "pass"
+    },
+    {
+      "name": "tiny-platform · 平台控制面",
+      "cloudId": "5197044-68057240-fe96-4449-b048-4d7d3d65656d",
+      "requests": 114,
+      "examples": 123,
+      "result": "pass"
+    },
+    {
+      "name": "tiny-platform · 运维与条件接口",
+      "cloudId": "5197044-8b9e5b97-b2fc-4881-896b-1f1478431d43",
+      "requests": 47,
+      "examples": 48,
+      "result": "pass"
+    },
+    {
+      "name": "tiny-platform · gRPC",
+      "cloudId": "6b0fa32851ecbf74ff4a9641",
+      "requests": 17,
+      "examples": 17,
+      "result": "pass"
+    }
+  ],
+  "totalRequests": 537,
+  "result": "pass"
+}

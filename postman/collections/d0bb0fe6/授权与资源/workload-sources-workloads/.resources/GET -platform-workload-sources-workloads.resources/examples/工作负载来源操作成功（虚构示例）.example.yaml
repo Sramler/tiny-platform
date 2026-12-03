@@ -1,0 +1,42 @@
+$kind: http-example
+id: 30f3e81b-2a63-58e8-902a-e609aa379c54
+request:
+  url: "{{baseUrl}}/platform/workload-sources/workloads?targetScopeType=PLATFORM"
+  method: GET
+  queryParams:
+    - key: targetScopeType
+      value: PLATFORM
+      description: String · 必填
+    - key: targetScopeId
+      value: "{{targetScopeId}}"
+      disabled: true
+      description: Long · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "items": [
+          {
+            "principalId": "example-workload",
+            "headRevision": "4",
+            "currentSource": {
+              "sourceId": "00000000-0000-4000-8000-000000000125",
+              "generation": "1",
+              "revision": "3",
+              "status": "ACTIVE",
+              "startsAt": "2026-12-02T12:00:00Z",
+              "endsAt": "2026-12-02T13:00:00Z"
+            },
+            "allowedActions": [],
+            "conditionalActions": []
+          }
+        ],
+        "actions": []
+      }
+order: 1000

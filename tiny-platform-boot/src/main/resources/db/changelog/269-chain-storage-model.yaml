@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - changeSet:
+      id: 269-chain-storage-model
+      author: codex
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM scheduling_chain_run WHERE status='RUNNING'
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              ALTER TABLE scheduling_chain_version ADD COLUMN lock_version BIGINT NOT NULL DEFAULT 0;
+              ALTER TABLE scheduling_chain_node ADD COLUMN node_type VARCHAR(8) NOT NULL DEFAULT 'TASK', MODIFY task_id BIGINT NULL;
+              ALTER TABLE scheduling_chain_edge ADD COLUMN edge_type VARCHAR(8) NOT NULL DEFAULT 'TASK';
+              CREATE TABLE scheduling_chain_viewport (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                tenant_id BIGINT NULL,
+                scope_key BIGINT GENERATED ALWAYS AS (COALESCE(tenant_id,0)) STORED,
+                user_id VARCHAR(128) NOT NULL,
+                dag_version_id BIGINT NOT NULL,
+                viewport JSON NOT NULL,
+                updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE KEY uk_chain_viewport_owner (scope_key,user_id,dag_version_id)
+              );
+              INSERT INTO scheduling_chain_node (dag_version_id,tenant_id,node_code,node_type,task_id,name,meta,created_at)
+              SELECT id,tenant_id,'__chain_start__','START',NULL,'开始',
+                COALESCE(JSON_EXTRACT(definition,'$.controlFlow.start'),JSON_EXTRACT(definition,'$.boundaries.start'),JSON_OBJECT('x',40,'y',160)),NOW()
+              FROM scheduling_chain_version;
+              INSERT INTO scheduling_chain_node (dag_version_id,tenant_id,node_code,node_type,task_id,name,meta,created_at)
+              SELECT v.id,v.tenant_id,'__chain_end__','END',NULL,'结束',
+                CASE WHEN JSON_TYPE(JSON_EXTRACT(v.definition,'$.controlFlow.end'))='OBJECT'
+                  THEN JSON_EXTRACT(v.definition,'$.controlFlow.end') ELSE COALESCE(JSON_EXTRACT(v.definition,'$.boundaries.end'),JSON_OBJECT('x',800,'y',160)) END,NOW()
+              FROM scheduling_chain_version v
+              WHERE JSON_TYPE(JSON_EXTRACT(v.definition,'$.controlFlow.end'))='OBJECT'
+                OR (JSON_EXTRACT(v.definition,'$.controlFlow') IS NULL
+                  AND EXISTS(SELECT 1 FROM scheduling_chain_node n WHERE n.dag_version_id=v.id AND n.node_type='TASK'));
+              INSERT INTO scheduling_chain_edge (dag_version_id,tenant_id,from_node_code,to_node_code,edge_type,created_at)
+              SELECT v.id,v.tenant_id,j.src,j.dst,'CONTROL',NOW()
+              FROM scheduling_chain_version v JOIN JSON_TABLE(COALESCE(v.definition,JSON_OBJECT()),'$.controlFlow.edges[*]'
+                COLUMNS(src VARCHAR(128) PATH '$.fromNodeCode',dst VARCHAR(128) PATH '$.toNodeCode')) j;
+              INSERT INTO scheduling_chain_edge (dag_version_id,tenant_id,from_node_code,to_node_code,edge_type,created_at)
+              SELECT n.dag_version_id,n.tenant_id,'__chain_start__',n.node_code,'CONTROL',NOW()
+              FROM scheduling_chain_node n JOIN scheduling_chain_version v ON v.id=n.dag_version_id
+              WHERE n.node_type='TASK' AND JSON_EXTRACT(v.definition,'$.controlFlow') IS NULL
+                AND NOT EXISTS(SELECT 1 FROM scheduling_chain_edge e WHERE e.dag_version_id=n.dag_version_id AND e.to_node_code=n.node_code);
+              INSERT INTO scheduling_chain_edge (dag_version_id,tenant_id,from_node_code,to_node_code,edge_type,created_at)
+              SELECT n.dag_version_id,n.tenant_id,n.node_code,'__chain_end__','CONTROL',NOW()
+              FROM scheduling_chain_node n JOIN scheduling_chain_version v ON v.id=n.dag_version_id
+              WHERE n.node_type='TASK' AND JSON_EXTRACT(v.definition,'$.controlFlow') IS NULL
+                AND NOT EXISTS(SELECT 1 FROM scheduling_chain_edge e WHERE e.dag_version_id=n.dag_version_id AND e.from_node_code=n.node_code);
+              INSERT INTO scheduling_chain_viewport (tenant_id,user_id,dag_version_id,viewport)
+              SELECT tenant_id,'',id,JSON_EXTRACT(definition,'$.viewport') FROM scheduling_chain_version
+              WHERE JSON_TYPE(JSON_EXTRACT(definition,'$.viewport'))='OBJECT';
+              UPDATE scheduling_chain_version SET definition=JSON_REMOVE(COALESCE(definition,JSON_OBJECT()),'$.controlFlow','$.viewport','$.boundaries');
+              ALTER TABLE scheduling_chain_node ADD CONSTRAINT ck_chain_node_kind CHECK
+                ((node_type='TASK' AND task_id IS NOT NULL AND node_code NOT IN ('__chain_start__','__chain_end__'))
+                OR (node_type='START' AND task_id IS NULL AND node_code='__chain_start__')
+                OR (node_type='END' AND task_id IS NULL AND node_code='__chain_end__'));
+              ALTER TABLE scheduling_chain_edge ADD CONSTRAINT ck_chain_edge_kind CHECK
+                ((edge_type='TASK' AND from_node_code NOT IN ('__chain_start__','__chain_end__') AND to_node_code NOT IN ('__chain_start__','__chain_end__'))
+                OR (edge_type='CONTROL' AND (from_node_code='__chain_start__' OR to_node_code='__chain_end__')));

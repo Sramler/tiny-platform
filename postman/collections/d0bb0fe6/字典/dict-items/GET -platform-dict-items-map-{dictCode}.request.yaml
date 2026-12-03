@@ -1,0 +1,27 @@
+$kind: http-request
+id: cdbc34a1-d1ad-5d56-a99f-99eb539c3861
+name: GET /platform/dict/items/map/{dictCode}
+description: |-
+  使用当前平台作用域下有权读取该资源的同源会话。
+
+  dictCode 必填。响应是以字典项 value 为键、label 为值的 JSON 对象。
+
+  示例编码及 ID 均为虚构，调用时替换为当前作用域内的实际值。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/PlatformDictController.java:138`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/dict/items/map/:dictCode"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: dictCode
+    value: "{{dictCode}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('字典读取返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body).to.be.an('object'); pm.expect(Object.values(body).every(value => typeof value === 'string')).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/GET -platform-dict-items-map-{dictCode}.resources/examples
+order: 6000

@@ -1,0 +1,27 @@
+$kind: http-request
+id: ca4febb2-177e-5548-b100-e3fdd1712d31
+name: GET /platform/identities/{userId}
+description: |-
+  使用有操作权限的平台会话 Cookie。无查询参数。路径参数 userId 必填，从平台用户列表取得目标用户的正整数 ID。
+
+  无请求体。普通读取用于查看定义，/edit 读取用于编辑并返回当前修订号。根据 editPresentation.state 和 editableFields 确定可编辑字段，保存仍以服务端授权为准。
+
+  成功返回 200，包含 userId、revision、definition、builtin、deleted、editPresentation 和会话上下文字段。userId 与 revision 均为字符串。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/NativeIdentityController.java:79`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/identities/:userId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: userId
+    value: "{{userId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('共享身份响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.scopeType).to.eql('PLATFORM'); pm.expect(body.userId).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/GET -platform-identities-{userId}.resources/examples
+order: 2000

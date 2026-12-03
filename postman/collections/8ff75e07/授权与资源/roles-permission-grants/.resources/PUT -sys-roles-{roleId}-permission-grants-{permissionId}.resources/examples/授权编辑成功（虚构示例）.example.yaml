@@ -1,0 +1,46 @@
+$kind: http-example
+id: 679ccfe3-523d-5932-94ba-1dcd18eb77bf
+request:
+  url: "{{baseUrl}}/sys/roles/:roleId/permission-grants/:permissionId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: roleId
+      value: "7"
+      description: 必填 · Java 类型 long
+    - key: permissionId
+      value: "19"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000081",
+        "expectedRevision": "3",
+        "conditionDocument": "{\"kind\":\"constant\",\"value\":false}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "roleId": "7",
+        "permissionId": "19",
+        "revision": "4",
+        "conditionDocument": "{\"kind\":\"constant\",\"value\":false}",
+        "attributes": [],
+        "grantLimitsDocument": null,
+        "resourceType": null,
+        "fieldRulesDocument": null,
+        "readableFields": [],
+        "writableFields": [],
+        "fieldLabels": {},
+        "grantLimitsRequired": false
+      }
+order: 1000

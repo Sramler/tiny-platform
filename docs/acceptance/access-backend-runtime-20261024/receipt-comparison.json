@@ -1,0 +1,68 @@
+[
+  {
+    "menuId": 2,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 3,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 4,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 17,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 20,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 3,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 25,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 312,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 317,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 321,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 322,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  },
+  {
+    "menuId": 970,
+    "disposition": "STRUCTURAL_DIRECTORY",
+    "currentRequirementCount": 1,
+    "originalRequirementsMatch": true
+  }
+]

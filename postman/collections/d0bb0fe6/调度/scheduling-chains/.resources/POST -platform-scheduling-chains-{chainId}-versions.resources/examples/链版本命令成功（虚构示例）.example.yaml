@@ -1,0 +1,76 @@
+$kind: http-example
+id: a28cac35-04ba-52bc-970b-33b8ab1b3195
+request:
+  url: "{{baseUrl}}/platform/scheduling/chains/:chainId/versions"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: chainId
+      value: "81"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000114",
+        "expectedChainRevision": "4",
+        "graph": {
+          "definition": {
+            "editor": "diagram-js",
+            "controlFlow": {
+              "version": 1,
+              "start": {
+                "x": 0,
+                "y": 0
+              },
+              "end": {
+                "x": 250,
+                "y": 0
+              },
+              "edges": [
+                {
+                  "fromNodeCode": "__chain_start__",
+                  "toNodeCode": "example_task"
+                },
+                {
+                  "fromNodeCode": "example_task",
+                  "toNodeCode": "__chain_end__"
+                }
+              ]
+            }
+          },
+          "nodes": [
+            {
+              "nodeCode": "example_task",
+              "nodeType": "TASK",
+              "taskId": "86",
+              "childVersionId": null,
+              "name": "演示任务",
+              "overrideParams": null,
+              "timeoutSec": null,
+              "maxRetry": null,
+              "parallelGroup": null,
+              "meta": null,
+              "controlConfig": null
+            }
+          ],
+          "edges": []
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "85",
+        "revision": "0",
+        "chainRevision": "5",
+        "status": "DRAFT"
+      }
+order: 1000

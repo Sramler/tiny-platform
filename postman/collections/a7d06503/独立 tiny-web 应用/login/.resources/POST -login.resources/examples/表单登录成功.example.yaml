@@ -1,0 +1,20 @@
+$kind: http-example
+id: 0ea0d8b9-5f5e-5a3d-959c-b1cbbe4a60a6
+request:
+  url: "{{tinyWebBaseUrl}}/login"
+  method: POST
+  body:
+    type: urlencoded
+    content:
+      username: "{{tinyWebUsername}}"
+      password: "{{tinyWebPassword}}"
+      _csrf: "{{tinyWebCsrf}}"
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: http://localhost:8080/
+  body:
+    type: text
+    content: ""
+order: 1000

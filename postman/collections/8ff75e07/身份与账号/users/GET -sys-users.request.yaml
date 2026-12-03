@@ -1,0 +1,42 @@
+$kind: http-request
+id: 937eb552-4ae8-5148-897b-101662596847
+name: GET /sys/users
+description: |-
+  GET /sys/users
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query：page 从 0 开始，size 默认 10，范围 1–100，page × size 不超过 10000。username 和 displayName 可选，最多分别 50 和 100 字符。sort 形如 id,desc，前端支持 id、username、userCode、displayName。响应只包含当前租户可读成员。
+
+  使用获准的租户活动作用域，示例标识为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/TenantUserQueryController.java:16`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users?page=0&size=10"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+  - key: size
+    value: "10"
+  - key: username
+    value: example
+    disabled: true
+    description: 可选，最多 50 字符
+  - key: displayName
+    value: 演示
+    disabled: true
+    description: 可选，最多 100 字符
+  - key: sort
+    value: id,desc
+    disabled: true
+    description: 可选，排序字段和方向
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户用户响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-users.resources/examples
+order: 1000

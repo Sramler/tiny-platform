@@ -1,0 +1,39 @@
+$kind: http-example
+id: a035c235-0d27-5b8c-897d-f7b9a73c50f1
+request:
+  url: "{{baseUrl}}/sys/numbering/numbers/:allocationId/replace"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: allocationId
+      value: "42"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "ruleCode": "invoice",
+        "requestId": "demo-replace-42",
+        "reason": "演示替换编号",
+        "variables": {}
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "allocationId": 43,
+        "value": "INV-202612-00043",
+        "sequence": 43,
+        "periodKey": "202612",
+        "partitionKey": "",
+        "ruleVersion": 1
+      }
+order: 1000

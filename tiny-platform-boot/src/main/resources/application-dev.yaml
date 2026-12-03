@@ -1,0 +1,103 @@
+# 开发环境配置
+# 使用方式: spring.profiles.active=dev
+#
+# 在开发环境中，前端运行在 Vite dev server (http://localhost:5173)
+# 后端通过重定向将请求转发到前端开发服务器
+
+# Tenant initialization uses the explicitly selected published native baseline.
+# Startup never derives grants or navigation from platform runtime carrier rows.
+tiny:
+  export:
+    native:
+      # IDEA dev 使用本项目的私有目录；生产部署仍须显式配置。
+      staging-directory: ${user.dir}/.local/runtime/native-export/staging
+      scratch-directory: ${user.dir}/.local/runtime/native-export/scratch
+  scheduling:
+    # 仅选择工作负载身份；执行仍须校验已登记凭据、当前策略及原始委托。
+    workload-principal: scheduling-worker
+    ssh:
+      enabled: true
+      targets:
+        localSshVerification:
+          connection-file: /private/tmp/tiny-scheduling-ssh-medium/connection.properties
+          command: tiny-job-verify-transport
+          scopes: [PLATFORM]
+  logging:
+    async:
+      queue-size: 256 # 队列大小：开发环境较小，便于快速响应
+      discard-threshold: 0 # 不丢弃日志：开发环境需要完整日志
+
+spring:
+  config:
+    import: optional:file:./.local/dev/application.yaml
+  web:
+    error:
+      # 开发环境：始终显示异常堆栈信息，便于调试
+      include-stacktrace: always
+      include-message: always
+      include-binding-errors: always
+
+frontend:
+  # 登录页面 - 重定向到 Vite dev server（real-link E2E 可通过 E2E_FRONTEND_BASE_URL 覆盖端口）
+  login-url: redirect:${E2E_FRONTEND_BASE_URL:http://localhost:5173}/login
+  # TOTP 绑定页面 - 重定向到 Vite dev server
+  totp-bind-url: redirect:${E2E_FRONTEND_BASE_URL:http://localhost:5173}/self/security/totp-bind
+  # TOTP 验证页面 - 重定向到 Vite dev server
+  totp-verify-url: redirect:${E2E_FRONTEND_BASE_URL:http://localhost:5173}/self/security/totp-verify
+# 开发环境日志配置
+logging:
+  # 日志文件路径（开发环境可以使用相对路径）
+  file:
+    path: ./logs
+  # 异步日志配置（开发环境使用较小的队列，便于快速发现问题）
+  # 日志级别：开发环境可以更详细
+  level:
+    root: INFO
+    # 关闭或压低 RMI/JMX 相关日志
+    sun.rmi.transport.tcp: WARN
+    sun.rmi.loader: WARN
+    javax.management.remote.rmi: WARN
+    # Hibernate Validator 启动噪音
+    #org.hibernate.validator: WARN
+    #org.hibernate.validator.internal: WARN
+    com.tiny.platform: DEBUG # 业务代码 DEBUG 级别，便于调试
+    org.springframework.security: INFO # 逐过滤器诊断时用标准 Spring 日志级别覆盖
+    # Spring Security 配置警告：开发环境保持 WARN，便于发现问题
+    # 这是预期的配置：MultiAuthenticationProvider 内部使用 UserDetailsService，符合设计
+    org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer: WARN
+    org.camunda.bpm.engine.persistence: DEBUG
+    org.camunda.bpm.engine.impl.db.sql: DEBUG
+    org.camunda.bpm.engine.impl.persistence.entity: DEBUG
+    org.camunda.bpm.engine.impl.persistence: DEBUG
+    com.zaxxer.hikari: INFO
+    org.hibernate.SQL: INFO # SQL 日志 DEBUG，便于查看完整 SQL
+    org.hibernate.orm.jdbc.bind: INFO # 参数绑定 TRACE
+    org.camunda: INFO
+
+# HTTP 请求日志配置（开发环境：记录更多信息，便于调试）
+http:
+  request-log:
+    enabled: true
+    include-request-body: true # 开发环境记录请求体，便于调试
+    include-response-body: true # 开发环境记录响应体，便于调试
+    max-body-length: 1048576 # 1MB，开发环境可以更大
+    excluded-path-prefixes:
+      - /actuator
+      - /dist
+      - /static
+      - /webjars
+
+# Permission refactor gray-run defaults for dev verification (Phase F)
+permission-refactor:
+  authority-diff-log-enabled: true
+  permission-version-debug-enabled: true
+  fail-closed-strict-enabled: true
+  # Larger tenant expansion: keep existing set and add one medium-complexity tenant.
+  gray-tenant-allow-list: [1, 3, 5, 6]
+  # DEPT real gray expansion round.
+  gray-scope-type-allow-list: [PLATFORM, TENANT, ORG, DEPT]
+  diff-sample-rate: 1.0
+  # Stage 2 canary-read (read path only), keep low-risk defaults.
+  menu-canary-read-enabled: true
+  menu-canary-tenant-allow-list: [1, 3]
+  menu-canary-sample-rate: 1.0

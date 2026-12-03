@@ -1,0 +1,32 @@
+$kind: http-request
+id: 61dc6168-f5d4-5aeb-8d80-fb16ebc58c9d
+name: GET /sys/permissions/{id}
+description: |-
+  GET /sys/permissions/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  调用契约：Path：id 取目录或选项的 id。无查询参数或请求体。找不到可读权限时返回 404。
+
+  示例 ID 和编码为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/PermissionManagementController.java:40`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/permissions/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("权限目录响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a("string"); pm.expect(body.enabled).to.be.a("boolean"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-permissions-{id}.resources/examples
+order: 2000

@@ -1,0 +1,43 @@
+$kind: http-request
+id: 7b524873-d20a-51b9-9ca7-99eddf2a3f93
+name: POST /self/security/operation-verification
+description: |-
+  POST /self/security/operation-verification
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `nonce`：`String`
+  - `method`：`OperationVerification.Method`
+  - `secret`：`String`
+
+  前端调用契约：Body 提交同一会话的 nonce、availableMethods 中的 method，以及 secret。secret 从本地私有变量填写，TOTP 验证码保留为字符串。验证成功后原操作需手动重新确认，失败时重新获取挑战。 使用同源会话。 请求需要该会话的 CSRF。 示例仅使用虚构数据和占位符。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/OperationVerificationController.java:23`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/operation-verification"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nonce": "{{operationVerificationNonce}}",
+      "method": "TOTP",
+      "secret": "{{operationVerificationSecret}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("操作验证响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.verified).to.eql(true); pm.expect(body.manualResubmitRequired).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/POST -self-security-operation-verification.resources/examples
+order: 3000

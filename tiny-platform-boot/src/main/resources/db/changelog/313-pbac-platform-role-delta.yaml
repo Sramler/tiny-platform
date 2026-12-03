@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 313-pbac-platform-role-delta
+      author: codex
+      comment: Explicit role deltas replace whole-set writes; per-role delegation is enforced at execution, no grants copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE (e.method='PUT' AND e.uri='/platform/users/{id}/roles')
+                OR (e.tenant_id IS NOT NULL AND ((e.method='PATCH' AND e.uri='/platform/users/{id}/roles') OR (e.method='POST' AND e.uri='/platform/users/{id}/roles/precheck')));
+              DELETE FROM api_endpoint WHERE (method='PUT' AND uri='/platform/users/{id}/roles')
+                OR (tenant_id IS NOT NULL AND ((method='PATCH' AND uri='/platform/users/{id}/roles') OR (method='POST' AND uri='/platform/users/{id}/roles/precheck')));
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:user:roles:change','变更平台用户角色','platform','change','BUTTON','PBAC explicit target delta with per-role delegation',1,0,NULL,NOW(),NOW()
+              WHERE NOT EXISTS (SELECT 1 FROM permission WHERE tenant_id IS NULL AND permission_code='platform:user:roles:change');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM',x.name,x.title,x.uri,x.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT 'platform-user-role-change' name,'平台用户角色变更' title,'/platform/users/{id}/roles' uri,'PATCH' method
+                UNION ALL SELECT 'platform-user-role-change-precheck','平台用户角色变更预检','/platform/users/{id}/roles/precheck','POST') x
+              JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:user:roles:change'
+              WHERE NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri=x.uri AND e.method=x.method);
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:user:roles:change'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.tenant_id IS NULL AND ((e.method='PATCH' AND e.uri='/platform/users/{id}/roles') OR (e.method='POST' AND e.uri='/platform/users/{id}/roles/precheck'));
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.tenant_id IS NULL AND ((e.method='PATCH' AND e.uri='/platform/users/{id}/roles') OR (e.method='POST' AND e.uri='/platform/users/{id}/roles/precheck'));
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.tenant_id IS NULL AND ((e.method='PATCH' AND e.uri='/platform/users/{id}/roles') OR (e.method='POST' AND e.uri='/platform/users/{id}/roles/precheck'));
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Restore requires matching backup and PBAC artifact; no implicit full-set role write restoration'

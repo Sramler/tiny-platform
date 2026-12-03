@@ -1,0 +1,47 @@
+$kind: http-example
+id: 8583c7e0-4faa-59f3-92d2-fffb714220b7
+request:
+  url: "{{baseUrl}}/sys/roles?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+    - key: size
+      value: "10"
+    - key: name
+      value: 演示
+      disabled: true
+      description: 可选，角色筛选条件
+    - key: code
+      value: example_role
+      disabled: true
+      description: 可选，角色筛选条件
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "7",
+            "recordTenantId": "3",
+            "code": "example_role",
+            "name": "演示角色",
+            "description": "Postman 示例",
+            "enabled": true,
+            "builtin": false,
+            "riskLevel": "NORMAL",
+            "approvalMode": "NONE"
+          }
+        ],
+        "totalElements": "1",
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

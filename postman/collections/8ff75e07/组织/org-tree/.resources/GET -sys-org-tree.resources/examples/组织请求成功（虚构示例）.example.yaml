@@ -1,0 +1,46 @@
+$kind: http-example
+id: b5019c7d-6b76-5b5d-8589-081c46efd06c
+request:
+  url: "{{baseUrl}}/sys/org/tree"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": "30",
+          "tenantId": "3",
+          "unitType": "ORG",
+          "code": "EXAMPLE_ROOT",
+          "name": "演示组织",
+          "parentId": null,
+          "sortOrder": 10,
+          "status": "ACTIVE",
+          "createdAt": "2026-12-02T12:00:00",
+          "createdBy": "42",
+          "updatedAt": "2026-12-02T12:00:00",
+          "children": [
+            {
+              "id": "31",
+              "tenantId": "3",
+              "unitType": "DEPT",
+              "code": "EXAMPLE",
+              "name": "演示部门",
+              "parentId": "30",
+              "sortOrder": 10,
+              "status": "ACTIVE",
+              "createdAt": "2026-12-02T12:00:00",
+              "createdBy": "42",
+              "updatedAt": "2026-12-02T12:00:00",
+              "children": []
+            }
+          ]
+        }
+      ]
+order: 1000

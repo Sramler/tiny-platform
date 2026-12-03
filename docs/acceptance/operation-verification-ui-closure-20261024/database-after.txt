@@ -1,0 +1,10 @@
+accounts	identity_revisions	deleted_accounts
+16	19	1
+proposals
+4
+releases	epoch
+13	13
+challenges
+0
+
+

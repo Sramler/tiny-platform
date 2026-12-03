@@ -1,0 +1,18 @@
+$kind: http-example
+id: 12a0228e-067a-595b-82dd-89aed5195a2d
+request:
+  url: "{{tinyWebBaseUrl}}/logout"
+  method: POST
+  body:
+    type: urlencoded
+    content:
+      _csrf: "{{tinyWebCsrf}}"
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: http://localhost:8080/login?logout
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,42 @@
+{
+  "roleId": "4203",
+  "command": {
+    "commandId": "835e83c2-eb9a-4dbb-a1d0-459323b1552a",
+    "expectedRevision": "0",
+    "catalogRevision": "3d2fcbf4d886cd99320941e83a21e4e5923ce401e4f23c7d4d6e9c41d350d607",
+    "expectedBusinessRevision": "da71ac7ec5536343cd0aec0e7df6c9a1be3a77e7ec79adb0aa27c0878260ec4d",
+    "addKeys": [
+      "MENU:306",
+      "MENU:322",
+      "UI_ACTION:9572",
+      "UI_ACTION:9577"
+    ],
+    "removeKeys": [],
+    "businessConditions": [
+      {
+        "permissionId": "21721",
+        "expectedRevision": "ABSENT",
+        "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"dataset\"}}"
+      },
+      {
+        "permissionId": "21722",
+        "expectedRevision": "ABSENT",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"3307\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}}]}",
+        "fieldRulesDocument": "{\"readable\":[\"productCode\",\"productName\",\"description\"],\"writable\":[]}"
+      },
+      {
+        "permissionId": "22025",
+        "expectedRevision": "ABSENT",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"3307\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}}]}",
+        "fieldRulesDocument": "{\"readable\":[],\"writable\":[\"usageDate\",\"productCode\",\"productName\",\"planTier\",\"unit\",\"usageQty\",\"unitPrice\",\"amount\",\"currency\",\"billable\",\"status\"]}"
+      }
+    ],
+    "removeBusinessPermissionIds": [],
+    "explicitBusinessPermissionIds": [
+      "21721",
+      "21722",
+      "22025"
+    ],
+    "sharedScopes": []
+  }
+}

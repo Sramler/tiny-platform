@@ -1,0 +1,45 @@
+$kind: http-example
+id: ee4a97e0-9889-55a5-a287-f009f57b5c12
+request:
+  url: "{{baseUrl}}/scheduling/execution-log/:instanceId/control"
+  method: GET
+  pathVariables:
+    - key: instanceId
+      value: "83"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "enabled": true,
+        "supported": true,
+        "version": "4",
+        "phase": "NONE",
+        "executionEpoch": "3",
+        "attemptNo": 1,
+        "executionPhase": "RUNNING",
+        "localExited": false,
+        "blockedReason": "",
+        "allowedActions": [
+          "PAUSE",
+          "TERMINATE"
+        ],
+        "reconciliation": null,
+        "pendingResult": null,
+        "capabilities": {
+          "protocolVersion": 1,
+          "pauseMode": "CHECKPOINT_EXIT",
+          "checkpointResumable": true,
+          "checkpointSchemaVersion": "1",
+          "terminationMode": "COOPERATIVE_CANCEL",
+          "confirmationMode": "QUERY",
+          "checkpointPortable": false
+        }
+      }
+order: 1000

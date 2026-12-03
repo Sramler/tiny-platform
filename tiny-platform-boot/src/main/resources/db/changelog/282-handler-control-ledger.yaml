@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 282-handler-control-ledger
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE scheduling_handler_execution
+                ADD execution_epoch BIGINT NOT NULL DEFAULT 1 COMMENT '物理执行段，独立于失败尝试',
+                ADD invocation_context JSON NULL COMMENT '平台上下文快照，不包含回调凭证',
+                ADD invocation_params JSON NULL COMMENT '业务输入快照',
+                ADD input_digest VARCHAR(64) NULL COMMENT '输入快照SHA256';
+              CREATE TABLE scheduling_handler_control (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                tenant_id BIGINT NULL,
+                scope_id BIGINT GENERATED ALWAYS AS (COALESCE(tenant_id,0)) STORED,
+                command_id VARCHAR(36) NOT NULL,
+                instance_id BIGINT NOT NULL,
+                attempt_no INT NOT NULL,
+                execution_epoch BIGINT NOT NULL,
+                expected_version BIGINT NOT NULL,
+                action VARCHAR(16) NOT NULL,
+                phase VARCHAR(32) NOT NULL,
+                checkpoint_json JSON NULL,
+                confirmation_reference VARCHAR(512) NULL,
+                reason VARCHAR(512) NOT NULL,
+                actor VARCHAR(128) NOT NULL,
+                deadline DATETIME(6) NOT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+                UNIQUE KEY uk_handler_control_command(scope_id,command_id),
+                KEY idx_handler_control_instance(tenant_id,instance_id,id),
+                KEY idx_handler_control_pending(phase,id)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+                COMMENT='任务执行控制命令账本，受理不等于停止';
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,enabled,built_in_flag,tenant_id)
+              SELECT 'scheduling:execution:terminate','终止任务执行','scheduling','terminate','OTHER',1,1,p.tenant_id
+                FROM permission p WHERE p.permission_code='scheduling:run:control'
+                AND NOT EXISTS(SELECT 1 FROM permission q WHERE q.tenant_id <=> p.tenant_id AND q.permission_code='scheduling:execution:terminate');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),r.name,r.title,
+                '/scheduling/execution-log/{instanceId}/control',r.method,p.permission_code,p.id,1,NOW(),NOW()
+              FROM (SELECT 'scheduling-execution-control-read' name,'查看实例控制状态' title,'GET' method,'scheduling:console:view' permission_code
+                UNION ALL SELECT 'scheduling-execution-control-write','控制任务执行实例','POST','scheduling:run:control') r
+              JOIN permission p ON p.permission_code=r.permission_code AND p.enabled=1
+              WHERE NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                AND e.uri='/scheduling/execution-log/{instanceId}/control' AND e.method=r.method);
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e
+              WHERE e.uri='/scheduling/execution-log/{instanceId}/control' AND e.required_permission_id IS NOT NULL
+                AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);

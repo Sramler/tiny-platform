@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 453-user-governance-button-mapping
+      author: tiny-platform
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "15"
+            sql: "SELECT COUNT(*) FROM (SELECT 'roles-edit' action_key,'GET' method,'/platform/users/{id}/roles' uri UNION ALL SELECT 'roles-edit' action_key,'GET' method,'/platform/roles/options' uri UNION ALL SELECT 'roles-edit' action_key,'POST' method,'/platform/users/{id}/roles/precheck' uri UNION ALL SELECT 'roles-edit' action_key,'PATCH' method,'/platform/users/{id}/roles' uri UNION ALL SELECT 'approval-list' action_key,'GET' method,'/platform/role-assignment-requests' uri UNION ALL SELECT 'tenant-list' action_key,'GET' method,'/sys/tenants' uri UNION ALL SELECT 'tenant-list' action_key,'GET' method,'/platform/tenants/{tenantId}/users' uri UNION ALL SELECT 'tenant-list-query' action_key,'GET' method,'/sys/tenants' uri UNION ALL SELECT 'tenant-list-query' action_key,'GET' method,'/platform/tenants/{tenantId}/users' uri UNION ALL SELECT 'tenant-view' action_key,'GET' method,'/sys/tenants/{id}' uri UNION ALL SELECT 'tenant-view' action_key,'GET' method,'/platform/tenants/{tenantId}/users/{userId}' uri UNION ALL SELECT 'tenant-directory-view' action_key,'GET' method,'/sys/tenants/{id}' uri UNION ALL SELECT 'identity-view' action_key,'GET' method,'/platform/identities/{userId}' uri UNION ALL SELECT 'identity-edit' action_key,'GET' method,'/platform/identities/{userId}' uri UNION ALL SELECT 'identity-edit' action_key,'PUT' method,'/platform/identities/{userId}' uri) x JOIN api_endpoint a ON a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND BINARY a.method=BINARY x.method AND BINARY a.uri=BINARY x.uri AND a.enabled=1"
+        - sqlCheck:
+            expectedResult: "0"
+            sql: "SELECT COUNT(*) FROM role_navigation_grant g JOIN ui_action u ON u.id=g.carrier_id AND g.carrier_type='UI_ACTION' WHERE u.tenant_id IS NULL AND BINARY u.resource_level=BINARY 'PLATFORM' AND u.page_path='/platform/users' AND u.action_key='identity-create'"
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id)
+              SELECT u.id,a.id FROM ui_action u JOIN (SELECT 'roles-edit' action_key,'GET' method,'/platform/users/{id}/roles' uri UNION ALL SELECT 'roles-edit' action_key,'GET' method,'/platform/roles/options' uri UNION ALL SELECT 'roles-edit' action_key,'POST' method,'/platform/users/{id}/roles/precheck' uri UNION ALL SELECT 'roles-edit' action_key,'PATCH' method,'/platform/users/{id}/roles' uri UNION ALL SELECT 'approval-list' action_key,'GET' method,'/platform/role-assignment-requests' uri UNION ALL SELECT 'tenant-list' action_key,'GET' method,'/sys/tenants' uri UNION ALL SELECT 'tenant-list' action_key,'GET' method,'/platform/tenants/{tenantId}/users' uri UNION ALL SELECT 'tenant-list-query' action_key,'GET' method,'/sys/tenants' uri UNION ALL SELECT 'tenant-list-query' action_key,'GET' method,'/platform/tenants/{tenantId}/users' uri UNION ALL SELECT 'tenant-view' action_key,'GET' method,'/sys/tenants/{id}' uri UNION ALL SELECT 'tenant-view' action_key,'GET' method,'/platform/tenants/{tenantId}/users/{userId}' uri UNION ALL SELECT 'tenant-directory-view' action_key,'GET' method,'/sys/tenants/{id}' uri UNION ALL SELECT 'identity-view' action_key,'GET' method,'/platform/identities/{userId}' uri UNION ALL SELECT 'identity-edit' action_key,'GET' method,'/platform/identities/{userId}' uri UNION ALL SELECT 'identity-edit' action_key,'PUT' method,'/platform/identities/{userId}' uri) x ON BINARY x.action_key=BINARY u.action_key
+              JOIN api_endpoint a ON a.tenant_id IS NULL AND BINARY a.resource_level=BINARY 'PLATFORM' AND BINARY a.method=BINARY x.method AND BINARY a.uri=BINARY x.uri AND a.enabled=1
+              WHERE u.tenant_id IS NULL AND BINARY u.resource_level=BINARY 'PLATFORM' AND u.page_path='/platform/users' AND u.dependency_declared=0 AND u.enabled=1
+              AND NOT EXISTS(SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+              UPDATE ui_action u SET dependency_declared=1,dependency_revision=dependency_revision+1
+              WHERE tenant_id IS NULL AND BINARY resource_level=BINARY 'PLATFORM' AND page_path='/platform/users' AND dependency_declared=0
+              AND action_key IN ('roles-edit','approval-list','tenant-list','tenant-list-query','tenant-view','tenant-directory-view','identity-view','identity-edit')
+              AND EXISTS(SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id);
+              -- This control only navigates to the independently authorized approval page; it submits no API here.
+              UPDATE ui_action SET dependency_declared=1,dependency_revision=dependency_revision+1 WHERE tenant_id IS NULL AND BINARY resource_level=BINARY 'PLATFORM' AND page_path='/platform/users' AND action_key='submit' AND dependency_declared=0;
+              -- Retain the independent account API and its business permission; detach only the unreachable page carrier.
+              UPDATE ui_action u SET enabled=0,parent_menu_id=NULL,parent_ui_action_id=NULL
+              WHERE tenant_id IS NULL AND BINARY resource_level=BINARY 'PLATFORM' AND page_path='/platform/users' AND action_key='identity-create'
+              AND NOT EXISTS(SELECT 1 FROM role_navigation_grant g WHERE g.carrier_type='UI_ACTION' AND g.carrier_id=u.id);
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=CAST(version_seq AS CHAR),reason='user-governance-button-mapping'
+              WHERE version_domain='MENU_CONFIG' AND tenant_id IS NULL AND scope_type='PLATFORM';

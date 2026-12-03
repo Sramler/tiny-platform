@@ -1,0 +1,56 @@
+$kind: http-request
+id: 0da9967b-526a-5330-92a4-2bb1ef4a4942
+name: PUT /sys/scheduling/chains/{chainId}/versions/{versionId}/viewport
+description: |-
+  PUT /sys/scheduling/chains/{chainId}/versions/{versionId}/viewport
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体必填。
+
+  路径参数
+  - `chainId`（必填 · Java 类型 String）
+  - `versionId`（必填 · Java 类型 String）
+
+  前端调用契约：Path chainId、versionId 取链详情和版本列表的 ID。Body 只传 commandId、expectedVersionRevision、expectedViewportRevision、viewport。两项修订号取同一版本详情的 record.revision 和 viewportRevision。命令 UUID 在同一请求重试时复用。viewport 可为 null（清除个人布局），或仅含有限数值 x、y、scale 的对象，坐标绝对值不超过 10000000，scale 为 0.01–10。保存成功后使用响应的新 viewportRevision。 使用获准的租户活动作用域。保存需同源会话及其 CSRF。示例 ID 与修订号为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingChainViewportController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/scheduling/chains/:chainId/versions/:versionId/viewport"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 String
+  - key: versionId
+    value: "{{versionId}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{viewportCommandId}}",
+      "expectedVersionRevision": "{{chainVersionRevision}}",
+      "expectedViewportRevision": "{{chainViewportRevision}}",
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("链版本响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.viewportRevision).to.be.a("string"); pm.expect(body.versionId).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-scheduling-chains-{chainId}-versions-{versionId}-viewpo.resources/examples
+order: 10000

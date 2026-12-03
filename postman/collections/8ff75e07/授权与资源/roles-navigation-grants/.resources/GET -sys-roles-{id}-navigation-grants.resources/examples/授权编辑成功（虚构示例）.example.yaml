@@ -1,0 +1,32 @@
+$kind: http-example
+id: 56dbb10f-ae77-5d4b-9432-d3e98941ad3f
+request:
+  url: "{{baseUrl}}/sys/roles/:id/navigation-grants"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "7"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "revision": "4",
+        "catalogRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nodes": [],
+        "selectedKeys": [],
+        "businessPermissionIds": [
+          "19"
+        ],
+        "businessRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "standalonePermissionIds": [
+          "19"
+        ]
+      }
+order: 1000

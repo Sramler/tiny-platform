@@ -1,0 +1,48 @@
+{
+  "menu": {
+    "before": 106,
+    "after": 84,
+    "archived": 22,
+    "remainingUnchanged": true
+  },
+  "ui_action": {
+    "before": 584,
+    "after": 470,
+    "archived": 114,
+    "remainingUnchanged": true
+  },
+  "api_endpoint": {
+    "before": 1844,
+    "after": 1580,
+    "archived": 264,
+    "remainingUnchanged": true
+  },
+  "onlyRemainingDisabledUiActions": [
+    {
+      "id": 64,
+      "name": "dict-type-create-authority",
+      "scope": "TENANT",
+      "tenant": 1
+    },
+    {
+      "id": 66,
+      "name": "dict-type-delete-authority",
+      "scope": "TENANT",
+      "tenant": 1
+    },
+    {
+      "id": 68,
+      "name": "dict-item-create-authority",
+      "scope": "TENANT",
+      "tenant": 1
+    },
+    {
+      "id": 70,
+      "name": "dict-item-delete-authority",
+      "scope": "TENANT",
+      "tenant": 1
+    }
+  ],
+  "authorityRemaining": 17,
+  "status": "passed"
+}

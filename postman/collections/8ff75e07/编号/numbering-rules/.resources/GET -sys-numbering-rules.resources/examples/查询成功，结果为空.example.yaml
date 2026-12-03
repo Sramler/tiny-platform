@@ -1,0 +1,24 @@
+$kind: http-example
+id: feea7725-b6d1-5ee2-9b1e-b5abebfea932
+request:
+  url: "{{baseUrl}}/sys/numbering/rules?offset=0&limit=20"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: offset
+      value: "0"
+      description: int · 可选，默认 0
+    - key: limit
+      value: "20"
+      description: int · 可选，默认 50
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: "[]"
+order: 1000

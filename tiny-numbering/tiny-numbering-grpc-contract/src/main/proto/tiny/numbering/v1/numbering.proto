@@ -1,0 +1,116 @@
+syntax = "proto3";
+package tiny.numbering.v1;
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+option java_package = "com.tiny.platform.numbering.grpc.v1";
+option java_multiple_files = true;
+
+service NumberingService {
+  rpc GenerateAndBind(GenerateAndBindRequest) returns (DocumentNumberResponse);
+  rpc RegisterManualAndBind(RegisterManualAndBindRequest) returns (DocumentNumberResponse);
+  rpc Reserve(ReserveRequest) returns (DocumentNumberResponse);
+  rpc Bind(BindRequest) returns (DocumentNumberResponse);
+  rpc Release(ReleaseRequest) returns (google.protobuf.Empty);
+  rpc VoidNumber(VoidNumberRequest) returns (google.protobuf.Empty);
+  rpc Replace(ReplaceRequest) returns (DocumentNumberResponse);
+  rpc RegisterExternalNumber(RegisterExternalNumberRequest) returns (ExternalNumberResponse);
+  rpc LinkBusinessNumber(LinkBusinessNumberRequest) returns (BusinessNumberRelationResponse);
+  rpc ListExternalNumbers(AggregateReferenceRequest) returns (ExternalNumberListResponse);
+  rpc ListBusinessRelations(AggregateReferenceRequest) returns (BusinessNumberRelationListResponse);
+  rpc PostRegulatoryNumber(PostRegulatoryNumberRequest) returns (RegulatoryLedgerEntryResponse);
+  rpc RequestRegulatoryAction(RequestRegulatoryActionRequest) returns (RegulatoryGovernanceResponse);
+  rpc ApproveRegulatoryAction(ApproveRegulatoryActionRequest) returns (RegulatoryGovernanceResponse);
+  rpc RejectRegulatoryAction(RejectRegulatoryActionRequest) returns (RegulatoryGovernanceResponse);
+  rpc ListRegulatoryEntries(ListRegulatoryEntriesRequest) returns (RegulatoryLedgerEntryListResponse);
+}
+message PostRegulatoryNumberRequest { string rule_code=1; string request_id=2; string ledger_book=3;
+  string fiscal_period=4; string business_type=5; string business_id=6; map<string,string> variables=7; }
+message RequestRegulatoryActionRequest { int64 ledger_entry_id=1; string action_type=2; string reason=3; string request_id=4; }
+message ApproveRegulatoryActionRequest { int64 governance_request_id=1; string request_id=2;
+  string reversal_business_type=3; string reversal_business_id=4; map<string,string> variables=5; }
+message RejectRegulatoryActionRequest { int64 governance_request_id=1; string reason=2; string request_id=3; }
+message ListRegulatoryEntriesRequest { string ledger_book=1; string fiscal_period=2; int32 limit=3; }
+message RegulatoryLedgerEntryResponse { int64 id=1; int64 allocation_id=2; string number=3; string rule_code=4;
+  string ledger_book=5; string fiscal_period=6; string business_type=7; string business_id=8;
+  string status=9; int64 reversal_of_id=10; string posted_by=11; google.protobuf.Timestamp posted_at=12; }
+message RegulatoryLedgerEntryListResponse { repeated RegulatoryLedgerEntryResponse items=1; }
+message RegulatoryGovernanceResponse { int64 id=1; int64 ledger_entry_id=2; string action_type=3;
+  string status=4; string reason=5; string requested_by=6; string approved_by=7;
+  google.protobuf.Timestamp requested_at=8; google.protobuf.Timestamp decided_at=9; int64 result_ledger_entry_id=10; }
+message RegisterExternalNumberRequest {
+  string aggregate_type = 1; string aggregate_id = 2; string external_system = 3;
+  string external_type = 4; string external_number = 5; map<string,string> metadata = 6;
+  string request_id = 7;
+}
+message LinkBusinessNumberRequest {
+  string relation_type = 1; string source_type = 2; string source_id = 3;
+  string target_type = 4; string target_id = 5; map<string,string> metadata = 6;
+  string request_id = 7;
+}
+message AggregateReferenceRequest { string aggregate_type = 1; string aggregate_id = 2; }
+message ExternalNumberResponse {
+  string id = 1; string aggregate_type = 2; string aggregate_id = 3;
+  string external_system = 4; string external_type = 5; string external_number = 6;
+  string metadata_json = 7; string request_id = 8; google.protobuf.Timestamp created_at = 9;
+}
+message ExternalNumberListResponse { repeated ExternalNumberResponse items = 1; }
+message BusinessNumberRelationResponse {
+  string id = 1; string relation_type = 2; string source_type = 3; string source_id = 4;
+  string target_type = 5; string target_id = 6; string metadata_json = 7;
+  string request_id = 8; google.protobuf.Timestamp created_at = 9;
+}
+message BusinessNumberRelationListResponse { repeated BusinessNumberRelationResponse items = 1; }
+message RegisterManualAndBindRequest {
+  string rule_code = 1;
+  string request_id = 2;
+  string business_type = 3;
+  string business_id = 4;
+  string number = 5;
+  string reason = 6;
+}
+
+message GenerateAndBindRequest {
+  string rule_code = 1;
+  string request_id = 2;
+  string business_type = 3;
+  string business_id = 4;
+  map<string, string> variables = 5;
+}
+message ReserveRequest {
+  string rule_code = 1;
+  string request_id = 2;
+  string business_type = 3;
+  map<string, string> variables = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+message BindRequest {
+  int64 allocation_id = 1;
+  string business_type = 2;
+  string business_id = 3;
+  string request_id = 4;
+}
+message ReleaseRequest {
+  int64 allocation_id = 1;
+  string reason = 2;
+  string request_id = 3;
+}
+message VoidNumberRequest {
+  int64 allocation_id = 1;
+  string reason = 2;
+  string request_id = 3;
+}
+message ReplaceRequest {
+  int64 original_allocation_id = 1;
+  string rule_code = 2;
+  string request_id = 3;
+  string reason = 4;
+  map<string, string> variables = 5;
+}
+message DocumentNumberResponse {
+  string value = 1;
+  int64 sequence = 2;
+  string period_key = 3;
+  string partition_key = 4;
+  int32 rule_version = 5;
+  int64 allocation_id = 6;
+}

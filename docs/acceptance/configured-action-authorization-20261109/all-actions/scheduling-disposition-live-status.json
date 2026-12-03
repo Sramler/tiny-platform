@@ -1,0 +1,82 @@
+{
+  "capturedAt": "2026-11-09T23:41:50.492793+08:00",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "pid": 95856,
+  "status": {
+    "916": {
+      "http": 200,
+      "body": {
+        "enabled": false,
+        "supported": false,
+        "version": "0",
+        "phase": "NONE",
+        "executionEpoch": "1",
+        "attemptNo": 1,
+        "executionPhase": "SUCCESS",
+        "localExited": true,
+        "capabilities": {
+          "protocolVersion": 1,
+          "pauseMode": "NONE",
+          "checkpointResumable": false,
+          "terminationMode": "NONE",
+          "confirmationMode": "NONE",
+          "checkpointPortable": false
+        },
+        "allowedActions": [],
+        "blockedReason": "执行控制未启用",
+        "reconciliation": {
+          "state": "RETRY",
+          "reason": "RECONCILIATION_RETRY_REQUIRED",
+          "attempts": 742,
+          "nextAttemptAt": "2026-11-09T23:44:47.702982",
+          "firstFailureAt": "2026-11-05T21:51:12.289142",
+          "lastFailureAt": "2026-11-09T23:39:47.702982"
+        },
+        "pendingResult": {
+          "eligible": true,
+          "resultDigest": "de48dda6da82287eef686f19e0cf56c7a20b9a90e9527adb2f4f99b6652ed434",
+          "reconcileRevision": "746",
+          "occupancyRetained": true
+        }
+      }
+    },
+    "920": {
+      "http": 200,
+      "body": {
+        "enabled": false,
+        "supported": false,
+        "version": "0",
+        "phase": "NONE",
+        "executionEpoch": "1",
+        "attemptNo": 1,
+        "executionPhase": "SUCCESS",
+        "localExited": true,
+        "capabilities": {
+          "protocolVersion": 1,
+          "pauseMode": "NONE",
+          "checkpointResumable": false,
+          "terminationMode": "NONE",
+          "confirmationMode": "NONE",
+          "checkpointPortable": false
+        },
+        "allowedActions": [],
+        "blockedReason": "执行控制未启用",
+        "reconciliation": {
+          "state": "RETRY",
+          "reason": "RECONCILIATION_RETRY_REQUIRED",
+          "attempts": 742,
+          "nextAttemptAt": "2026-11-09T23:44:47.708866",
+          "firstFailureAt": "2026-11-05T21:51:24.444748",
+          "lastFailureAt": "2026-11-09T23:39:47.708866"
+        },
+        "pendingResult": {
+          "eligible": true,
+          "resultDigest": "2b5c08207b857a9db4d63d56293f726123b9713f0bac628102eecf251fbd1da6",
+          "reconcileRevision": "746",
+          "occupancyRetained": true
+        }
+      }
+    }
+  }
+}

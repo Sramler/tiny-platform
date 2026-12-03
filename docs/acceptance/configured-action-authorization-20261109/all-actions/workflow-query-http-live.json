@@ -1,0 +1,85 @@
+{
+  "capturedAt": "2026-11-09T23:25:36.848983+08:00",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "results": [
+    {
+      "path": "/process/tasks?page=0&size=1",
+      "status": 200,
+      "shape": [
+        "content",
+        "totalElements",
+        "number",
+        "size"
+      ],
+      "total": "3",
+      "returned": 1,
+      "reason": null
+    },
+    {
+      "path": "/process/definitions?page=0&size=1",
+      "status": 200,
+      "shape": [
+        "content",
+        "totalElements",
+        "number",
+        "size"
+      ],
+      "total": "10",
+      "returned": 1,
+      "reason": null
+    },
+    {
+      "path": "/process/deployments?page=0&size=1",
+      "status": 403,
+      "shape": [],
+      "total": null,
+      "returned": 0,
+      "reason": null
+    },
+    {
+      "path": "/process/instances?page=0&size=1",
+      "status": 200,
+      "shape": [
+        "content",
+        "totalElements",
+        "number",
+        "size"
+      ],
+      "total": "3",
+      "returned": 1,
+      "reason": null
+    },
+    {
+      "path": "/process/history/instances?page=0&size=1",
+      "status": 200,
+      "shape": [
+        "content",
+        "totalElements",
+        "number",
+        "size"
+      ],
+      "total": "5",
+      "returned": 1,
+      "reason": null
+    },
+    {
+      "path": "/process/history/tasks?page=0&size=1",
+      "status": 400,
+      "shape": [
+        "detail",
+        "instance",
+        "status",
+        "title",
+        "code",
+        "path",
+        "traceId",
+        "requestId"
+      ],
+      "total": null,
+      "returned": 0,
+      "reason": "缺少必填请求参数"
+    }
+  ],
+  "mode": "actual authenticated Session GET; no mutation"
+}

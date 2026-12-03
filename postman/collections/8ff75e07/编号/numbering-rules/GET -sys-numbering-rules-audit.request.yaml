@@ -1,0 +1,48 @@
+$kind: http-request
+id: 291171e4-bb69-5ba2-b1f5-7a812e32c069
+name: GET /sys/numbering/rules/audit
+description: |-
+  GET /sys/numbering/rules/audit
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `ruleCode`（String · 可选）。
+
+  查询参数 `action`（String · 可选）。
+
+  查询参数 `limit`（int · 可选，默认 50）。
+
+  查询参数 `afterId`（long · 可选，默认 0）。
+
+  此请求模板未配置请求体。
+
+  ruleCode 和 action 可省略。limit 取 1–200，默认 50。afterId 为非负整数，默认 0。 使用具备相应编号读取权限的会话。保存的示例展示成功且没有匹配记录的情况。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingRuleController.java:62`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/rules/audit?limit=50&afterId=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    disabled: true
+    description: String · 可选
+  - key: action
+    value: "{{action}}"
+    disabled: true
+    description: String · 可选
+  - key: limit
+    value: "50"
+    description: int · 可选，默认 50
+  - key: afterId
+    value: "0"
+    description: long · 可选，默认 0
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号查询返回 JSON 数组', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-rules-audit.resources/examples
+order: 2000

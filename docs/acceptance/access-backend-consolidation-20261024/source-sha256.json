@@ -1,0 +1,16 @@
+{
+  "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/ResourceRequirements.java": "d46c053adb9d85307f8f66e9de76447c63285866c35feb77b606353eaa5be767",
+  "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/MenuCommands.java": "0aab27a3f3a8890c5d18102633e8aaca0dfb49ccbfac98e816fd64271fc2fe09",
+  "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/CarrierCommands.java": "2356c057b1aee005e43fead2a7e9700680f23596bb352bea3a9daa50ecc1d692",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/RequirementPermissionFacts.java": "6e6a8cefabeecc5fa9a5464afba76056621a9592e3ce96e5288ebbf62b9accdd",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/NavigationRequirementRows.java": "9d0c4d346649b7eb8f3ae09b03df0965b3284f1e3b7bec09a97568fc6b1df4bb",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacCarrierAdministration.java": "493b44a0340162120f2e26f82b9596e114d12ff3e44d073f40d7f6144adfbcc4",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacUiActionNavigation.java": "21bd1074185e8cb0136d5bbd9005b583843fe5648ff2cb3517a4a8c1905172be",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierTransaction.java": "5bf60bf874a698d4a67817dfdfdd530bef6bb8824cec58aea01287c7aab2afcc",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/PbacMenuAdministration.java": "b27e420509f42c6e20a417079a48428c1a437ac13754510e7c2c912a89df74b3",
+  "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/PbacMenuNavigation.java": "0b2857696f1dfb1d854ea6f072cdd76682c17fedb0e21d5792dbe72f482f659c",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java": "9af4ccdb160d9b4c7bf737aa3e9cd1db40b780d7e3a13e19ca454f26f274baee",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionController.java": "d75e0cc3473b1c910360033379225086992208fb15bba93ebb3c5639105af950",
+  "tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java": "0b3efa0604407112d56aac434a863dba57c7be218ca311389a691c25fa465892",
+  "tiny-platform-boot/src/main/java/com/tiny/platform/boot/CodeOwnedCarrierHttpBindingOwnership.java": "ccabe3cd6abc79e0abda53b100f579f2c14a292d2eb3be58c40039d485d8ce1c"
+}

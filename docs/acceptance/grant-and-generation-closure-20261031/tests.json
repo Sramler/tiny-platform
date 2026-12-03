@@ -1,0 +1,77 @@
+{
+  "reports": [
+    {
+      "name": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest",
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerificationTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.core.oauth.security.pbac.DelegationOperationReceiptTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageAuthorityVerificationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoPreparedExpiryTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.export.demo.NativeDemoSourceRejectionTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.GrantAuthorityLimitsGuardTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionRangeEnforcementTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.auth.role.pbac.GrantConditionSourceActivationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.tiny.platform.infrastructure.export.pbac.NativeExportVerificationFactsTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "total": 50,
+  "buildSuccess": true,
+  "rulesValidate": true
+}

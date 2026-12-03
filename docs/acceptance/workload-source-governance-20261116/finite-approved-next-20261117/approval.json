@@ -1,0 +1,31 @@
+{
+  "status": "APPROVED",
+  "userApprovalReference": "call_d663f4db74a043aeaffe5b81255989d1",
+  "runId": "d8133468-78c0-4997-9a7e-6d0849a8a48e",
+  "scope": {
+    "actors": {
+      "admin": "1481",
+      "reviewer": "3289"
+    },
+    "scopeType": "PLATFORM",
+    "principalId": "demo-generator",
+    "productCode": "RV20261031DEMOAUTH",
+    "maxMinutes": 30,
+    "maxJobs": 1,
+    "maxRows": 2,
+    "newRoles": 2,
+    "originalGenerate": true,
+    "serviceActions": [
+      "platform:demo:usage:generate",
+      "platform:demo:usage:create",
+      "platform:demo:generation:fail",
+      "platform:demo:generation:expire",
+      "platform:demo:generation:cleanup"
+    ],
+    "cleanup": true,
+    "existingRolesUnchanged": true,
+    "accountsUnchanged": true,
+    "oldSourcesRemainClosed": true,
+    "planOrigin": "FORMAL_PREPARE_RESPONSE"
+  }
+}

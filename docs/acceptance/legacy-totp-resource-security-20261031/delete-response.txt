@@ -1,0 +1,33 @@
+### Result
+{
+  "path": "/platform/identities/3296/deletion",
+  "method": "POST",
+  "status": 200,
+  "traceId": "3a21d53bd639842e74f0b18b9c458d48",
+  "body": {
+    "subjectId": "1481",
+    "scopeType": "PLATFORM",
+    "permissionsVersion": "f7b9df416506e21b137770eddb8ed0dfb4ed99062d0aa1e808d7046713797444",
+    "userId": "3296",
+    "revision": "3",
+    "definition": {
+      "username": "rbac3_dryrun_user_rv",
+      "userCode": "RV20261030ABCFED",
+      "enabled": false,
+      "accountNonExpired": false,
+      "accountNonLocked": false,
+      "credentialsNonExpired": false
+    },
+    "builtin": false,
+    "deleted": true
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const check=await fetch("/platform/identities/3296",{credentials:"same-origin"}); const target=await check.json(); if(check.status!==200 || target.userId!=="3296" || target.revision!=="2" || target.builtin!==false || target.deleted!==false || target.definition?.enabled!==false || target.definition?.username!=="rbac3_dryrun_user_rv") return {preconditionFailed:true,status:check.status,target}; const cr=await fetch("/csrf",{credentials:"same-origin"}); if(!cr.ok)return {csrfStatus:cr.status}; const csrf=await cr.json(); const r=await fetch("/platform/identities/3296/deletion",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json",[csrf.headerName]:csrf.token},body:JSON.stringify({"commandId":"a30a165c-6db1-45ac-b8b7-9de231804871","expectedRevision":"2"})}); return {path:"/platform/identities/3296/deletion",method:"POST",status:r.status,traceId:r.headers.get("X-Trace-Id"),body:await r.json()}; }');
+```
+### Page
+- Page URL: http://localhost:5173/platform/users/governance
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T17-29-43-167Z.log#L272-L303

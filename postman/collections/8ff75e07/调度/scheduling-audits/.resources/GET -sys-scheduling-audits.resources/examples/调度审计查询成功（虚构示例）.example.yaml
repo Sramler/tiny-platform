@@ -1,0 +1,46 @@
+$kind: http-example
+id: 6d96f950-2db6-58c2-9155-7de82d0208c4
+request:
+  url: "{{baseUrl}}/sys/scheduling/audits?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: objectType
+      value: "{{objectType}}"
+      disabled: true
+      description: String · 可选
+    - key: action
+      value: "{{action}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "10"
+      description: int · 可选，默认 10
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "91",
+            "recordTenantId": "3",
+            "objectType": "TASK",
+            "objectId": "86",
+            "action": "UPDATE",
+            "performedBy": "42",
+            "createdAt": "2026-12-02T12:00:00"
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 10
+      }
+order: 1000

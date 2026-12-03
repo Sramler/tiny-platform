@@ -1,0 +1,29 @@
+$kind: http-example
+id: d2815456-2c68-5338-8ecd-49f189463d6c
+request:
+  url: "{{baseUrl}}/platform/users/:id/roles/precheck"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填 · Java 类型 Long
+  body:
+    type: json
+    content: |-
+      {
+        "addRoleIds": [
+          7
+        ],
+        "removeRoleIds": []
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

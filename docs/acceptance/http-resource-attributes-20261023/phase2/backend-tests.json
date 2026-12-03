@@ -1,0 +1,268 @@
+{
+  "suites": 37,
+  "tests": 141,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.WorkflowAndTenantUserBindingContractTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityDeletionHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleReadResourceAttributesTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.AuthorizationAuditRetentionResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.MenuCommandsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.TenantMembershipDeclarationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantErrorsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.CoreResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceAttributesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ModuleBindingOwnershipTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleNavigationGrantResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.UserRoleResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeHttpPathContractTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.RoleMemberResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ApiDependenciesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeDemoUsageAdmissionContractTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.AuthorizationAuditReadResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierCommandsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeCatalogCoverageTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.PbacHttpBindingCatalogTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ScopeAdmissionAuthorizationManagerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.PlatformGovernanceBindingContractTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationRecentTotpHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.CarrierConflictExceptionHandlerTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.NativeIdentityPasswordResetHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.PolicyPublicationResourceAttributesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.MenuResourceAttributesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.AuthenticationAuditReadResourceAttributesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.NumberingRuleResourceAttributesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.accesscontrol.adapter.web.pbac.ResourceAttributeBoundaryRegressionTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.boot.CodeOwnedCarrierHttpBindingOwnershipTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.application.controller.resource.ResourceControllerRbacIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.application.controller.dict.DictControllerApiEndpointGuardRealControllerIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.infrastructure.scheduling.controller.SchedulingControllerRbacIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.application.controller.dict.PlatformDictControllerApiEndpointGuardRealControllerIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.application.controller.menu.MenuControllerRbacIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.tiny.platform.tenantmanagement.adapter.web.TenantControllerRbacIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

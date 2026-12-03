@@ -1,0 +1,188 @@
+{
+  "status": 200,
+  "revision": "24",
+  "catalogRevision": "991a0c79c74ae3c1fc0d89a27d7a19b0ccc15fef48c78248c0fa2f539a7c2c7c",
+  "selectedKeys": [
+    "UI_ACTION:9646",
+    "UI_ACTION:9647",
+    "UI_ACTION:9648",
+    "UI_ACTION:9649",
+    "UI_ACTION:5656",
+    "UI_ACTION:5658",
+    "UI_ACTION:5657",
+    "UI_ACTION:5659",
+    "MENU:307",
+    "UI_ACTION:5802",
+    "UI_ACTION:5803",
+    "MENU:308",
+    "UI_ACTION:5804",
+    "UI_ACTION:5809",
+    "MENU:9419",
+    "UI_ACTION:9651",
+    "UI_ACTION:9652",
+    "UI_ACTION:9653",
+    "UI_ACTION:9654",
+    "UI_ACTION:9655",
+    "UI_ACTION:5661",
+    "UI_ACTION:5660",
+    "UI_ACTION:9658",
+    "UI_ACTION:9659",
+    "UI_ACTION:5785",
+    "MENU:310",
+    "UI_ACTION:5788",
+    "MENU:312",
+    "MENU:313",
+    "MENU:315",
+    "UI_ACTION:5810",
+    "MENU:9420",
+    "MENU:9421",
+    "MENU:9422",
+    "MENU:318",
+    "MENU:317",
+    "MENU:4367",
+    "UI_ACTION:9660",
+    "UI_ACTION:9858",
+    "UI_ACTION:9661",
+    "MENU:295",
+    "UI_ACTION:9663",
+    "UI_ACTION:5791",
+    "MENU:298",
+    "UI_ACTION:9665",
+    "UI_ACTION:5794",
+    "UI_ACTION:9664",
+    "MENU:320",
+    "MENU:322",
+    "MENU:323",
+    "MENU:5752",
+    "UI_ACTION:5753",
+    "UI_ACTION:5754",
+    "UI_ACTION:5755",
+    "UI_ACTION:5756",
+    "UI_ACTION:5758",
+    "UI_ACTION:5759",
+    "MENU:646",
+    "MENU:647",
+    "MENU:648",
+    "MENU:649",
+    "MENU:5760",
+    "UI_ACTION:678",
+    "UI_ACTION:5761",
+    "UI_ACTION:5762",
+    "UI_ACTION:5763",
+    "UI_ACTION:5764",
+    "MENU:652",
+    "MENU:653",
+    "UI_ACTION:680",
+    "UI_ACTION:681",
+    "UI_ACTION:682",
+    "UI_ACTION:683"
+  ],
+  "nodes": [
+    {
+      "key": "MENU:306",
+      "parentKey": "MENU:322",
+      "title": "导出测试数据",
+      "kind": "MENU",
+      "path": "/export/testData",
+      "actionKey": "",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 1,
+          "permissionId": "21721",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false
+    },
+    {
+      "key": "MENU:322",
+      "title": "高级工具",
+      "kind": "DIRECTORY",
+      "path": "/monitor",
+      "actionKey": "",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "84",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false
+    },
+    {
+      "key": "UI_ACTION:9572",
+      "parentKey": "MENU:306",
+      "title": "新增示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-create",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "22025",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false
+    },
+    {
+      "key": "UI_ACTION:9573",
+      "parentKey": "MENU:306",
+      "title": "编辑示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-update",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "22027",
+          "negated": false
+        },
+        {
+          "group": 0,
+          "permissionId": "21722",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false
+    },
+    {
+      "key": "UI_ACTION:9574",
+      "parentKey": "MENU:306",
+      "title": "删除示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-delete",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "22029",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false
+    },
+    {
+      "key": "UI_ACTION:9577",
+      "parentKey": "MENU:306",
+      "title": "查看示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-view",
+      "enabled": true,
+      "requirements": [
+        {
+          "group": 0,
+          "permissionId": "21722",
+          "negated": false
+        }
+      ],
+      "accountBaseline": false
+    }
+  ]
+}

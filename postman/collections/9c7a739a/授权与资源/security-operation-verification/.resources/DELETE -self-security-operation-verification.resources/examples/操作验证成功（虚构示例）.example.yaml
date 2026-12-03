@@ -1,0 +1,18 @@
+$kind: http-example
+id: 6d17c224-ad37-5e76-9f9d-75f4111bf3b5
+request:
+  url: "{{baseUrl}}/self/security/operation-verification?nonce=00000000-0000-4000-8000-000000000091"
+  method: DELETE
+  queryParams:
+    - key: nonce
+      value: 00000000-0000-4000-8000-000000000091
+      description: String · 必填
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

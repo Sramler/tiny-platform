@@ -1,0 +1,37 @@
+$kind: http-request
+id: 4b97aee2-b027-5473-9033-6cdb880d0ee4
+name: POST /demo/export-usage/commit/{verb:create|update|delete|clear|generate}
+description: |-
+  使用当前有授权的同源会话。无查询参数。
+
+  路径 verb 与预览一致。JSON 仅包含 previewId 和 commandId，均为预览返回的 UUID。保持同一会话和作用域，启用 allowWrites 后自动获取 CSRF。
+
+  create、update、delete、clear 成功返回 200 及 mutation（commandId、resultRevision、affectedIds）。generate 成功接受任务时返回 202 及 generation。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:30`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/commit/:verb"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: verb
+    value: update
+    description: 必填 · Java 类型 String · 路径匹配 create|update|delete|clear|generate
+body:
+  type: json
+  content: |-
+    {
+      "previewId": "{{demoPreviewId}}",
+      "commandId": "{{demoCommandId}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+examples: ./.resources/POST -demo-export-usage-commit-{verb-create-update-delete-clear-.resources/examples
+order: 3000

@@ -1,0 +1,53 @@
+$kind: http-example
+id: 94b4bc99-f267-5e91-b691-461531de1519
+request:
+  url: "{{baseUrl}}/scheduling/execution-log/:instanceId/control"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: instanceId
+      value: "83"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000121",
+        "action": "PAUSE",
+        "expectedVersion": "4",
+        "reason": "演示暂停"
+      }
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "enabled": true,
+        "supported": true,
+        "version": "5",
+        "phase": "REQUESTED",
+        "executionEpoch": "3",
+        "attemptNo": 1,
+        "executionPhase": "RUNNING",
+        "localExited": false,
+        "blockedReason": "",
+        "allowedActions": [],
+        "reconciliation": null,
+        "pendingResult": null,
+        "capabilities": {
+          "protocolVersion": 1,
+          "pauseMode": "CHECKPOINT_EXIT",
+          "checkpointResumable": true,
+          "checkpointSchemaVersion": "1",
+          "terminationMode": "COOPERATIVE_CANCEL",
+          "confirmationMode": "QUERY",
+          "checkpointPortable": false
+        }
+      }
+order: 1000

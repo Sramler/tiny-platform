@@ -1,0 +1,23 @@
+# 仅用于用户批准的集群 tiny_web 历史数据修复，不接入全局主 changelog。
+databaseChangeLog:
+  - changeSet:
+      id: approved-cluster-chain-scope-repair-20260914
+      author: codex
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: '1'
+            sql: SELECT COUNT(*) FROM scheduling_dag_version v JOIN scheduling_dag d ON d.id=v.dag_id WHERE v.id=1 AND v.dag_id=1 AND v.tenant_id=0 AND d.tenant_id=1
+        - sqlCheck:
+            expectedResult: '2'
+            sql: SELECT COUNT(*) FROM scheduling_dag_task n JOIN scheduling_task t ON t.id=n.task_id WHERE n.id IN (1,2) AND n.dag_version_id=1 AND n.tenant_id=0 AND t.tenant_id=1
+        - sqlCheck:
+            expectedResult: '1'
+            sql: SELECT COUNT(*) FROM scheduling_dag_edge WHERE id=1 AND dag_version_id=1 AND tenant_id=0
+      changes:
+        - sql:
+            dbms: mysql
+            sql: |
+              UPDATE scheduling_dag_version SET tenant_id=1 WHERE id=1 AND dag_id=1 AND tenant_id=0;
+              UPDATE scheduling_dag_task SET tenant_id=1 WHERE id IN (1,2) AND dag_version_id=1 AND tenant_id=0;
+              UPDATE scheduling_dag_edge SET tenant_id=1 WHERE id=1 AND dag_version_id=1 AND tenant_id=0;

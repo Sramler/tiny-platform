@@ -1,0 +1,50 @@
+{
+  "accounts": {
+    "sha256": "ce1c826ce1fb5fe58c8f95d215bd156ae5f801fe8d62666bd1392b38b3fdbeb2",
+    "rows": 18
+  },
+  "role_permissions": {
+    "sha256": "cd65c7712464b2c6da62876422a18d5f8642d9746eadfdbf24bcc7c78f60460e",
+    "rows": 940
+  },
+  "authorization_sources": {
+    "sha256": "f8a0262a2b2dabb8c1b01606cce63bc3172f4cfb9cef4dc2ea1eb058b4dc6a64",
+    "rows": 875
+  },
+  "source_conditions": {
+    "sha256": "a304b8fa3c861360ee3918ee3637d48f278e9cbe4b14a1f6f70eada00802a69d",
+    "rows": 940
+  },
+  "operation_definitions": {
+    "sha256": "90362abc6eda738c04d652a5331438f96d3f638696103a1f0c40d84fd507476c",
+    "rows": 411
+  },
+  "execution_bindings": {
+    "sha256": "97405c586adf37930442b60e8663354f6780013548dd61822b9b5de5e13f4399",
+    "rows": 520
+  },
+  "baseline_rules_semantics": {
+    "sha256": "2fd8a4865dbec350b0a1d786a298ce00c4603227ad383a3916911e765f4ab1e3",
+    "rows": 26
+  },
+  "baseline_enabled": {
+    "sha256": "15b461f1e6d277d7843239bcd1702c009c5af9371ebeee3e3526d2bc5c00051d",
+    "rows": 4
+  },
+  "roles": {
+    "sha256": "639216fa38630d6acd6c202cd91e63afb9cc758048638851815b44635c828f7c",
+    "rows": 61
+  },
+  "navigation": {
+    "sha256": "25c79ae7d3cf42972207eae6334731eeda92be2794ba4412e099bc9255490436",
+    "rows": 416
+  },
+  "navigation_revisions": {
+    "sha256": "5d7285937f7e07126f1629b1b76d6633c026108da670baaf2ab36ce8d2f389da",
+    "rows": 47
+  },
+  "role_assignments": {
+    "sha256": "0c81d31e5c09ad3cc98ac4b826c22291d45a788202e59853693e58f7f4a58e32",
+    "rows": 43
+  }
+}

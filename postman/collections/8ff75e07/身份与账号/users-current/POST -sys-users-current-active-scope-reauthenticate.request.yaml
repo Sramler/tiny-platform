@@ -1,0 +1,46 @@
+$kind: http-request
+id: c7e1dd25-2891-5d7f-a729-0cce26e1897a
+name: POST /sys/users/current/active-scope/reauthenticate
+description: |-
+  POST /sys/users/current/active-scope/reauthenticate
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `scopeType`：`String`
+  - `scopeId`：`String`，JSON 必填
+  - `password`：`String`
+
+  使用有效 Web Session 和同一会话的 CSRF token。scopeType 必填，为 TENANT 或 PLATFORM。scopeId 字段必须提供：TENANT 使用正整数的十进制字符串（如 "3"，最大为有符号 64 位整数）；PLATFORM 使用 JSON null。目标需要有效资格。成功后会改变当前 Session 的作用域，请重新读取 GET /sys/users/current。403 表示目标不可用，409 表示需要重新验证目标凭据。保存的示例使用虚构资料，不应直接提交。
+
+  仅在目标要求重新验证时使用，password 为该目标所需的原始密码，非空且最多 1024 字符。在本地私有环境填写。验证失败返回 403 TARGET_VERIFICATION_FAILED，当前作用域保留。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/UserController.java:176`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/current/active-scope/reauthenticate"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "scopeType": "TENANT",
+      "scopeId": "{{targetTenantId}}",
+      "password": "{{targetScopePassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('确认会话切换到请求的作用域', () => { pm.response.to.have.status(200); const input = JSON.parse(pm.variables.replaceIn(pm.request.body.raw)); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.activeScopeType).to.eql(input.scopeType); pm.expect(body.activeScopeId).to.eql(input.scopeId); pm.expect(body.bearerAuthorizationRequired).to.eql(false); });
+    language: text/javascript
+examples: ./.resources/POST -sys-users-current-active-scope-reauthenticate.resources/examples
+order: 3000

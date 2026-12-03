@@ -1,0 +1,45 @@
+$kind: http-request
+id: f3adf208-371c-5f30-9885-37254a9b3023
+name: DELETE /sys/role-constraints/cardinality
+description: |-
+  DELETE /sys/role-constraints/cardinality
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  查询参数 `roleId`（Long · 必填）。
+
+  查询参数 `scopeType`（String · 必填）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：使用当前租户活动作用域，会话确定租户。Query 必填字段：roleId、scopeType。角色 ID 取选项或现有规则。 scopeType 使用规则作用域类型，前端默认 TENANT，创建时 maxAssignments 为数量上限。 使用同源 Session、CSRF 和前端的 X-Idempotency-Key。相同提交重试沿用同一幂等键。
+
+  示例标识为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleConstraintRuleController.java:144`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/role-constraints/cardinality?roleId={{roleId}}&scopeType={{scopeType}}"
+method: DELETE
+headers:
+  - key: X-Idempotency-Key
+    value: "{{roleConstraintCommandKey}}"
+    description: 为一次独立提交填写幂等键，重试时复用
+queryParams:
+  - key: roleId
+    value: "{{roleId}}"
+    description: Long · 必填
+  - key: scopeType
+    value: "{{scopeType}}"
+    description: String · 必填
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("角色规则或选项响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/DELETE -sys-role-constraints-cardinality.resources/examples
+order: 1000

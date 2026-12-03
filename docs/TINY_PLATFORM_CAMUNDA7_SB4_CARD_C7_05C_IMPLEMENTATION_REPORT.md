@@ -22,7 +22,7 @@
 
 - 新增：
   - `.github/actions/install-camunda-fork-local/action.yml`
-  - `docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_CURSOR_TASK_CARD.md`
+  - `docs/history/implementation/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_TASK_CARD.md`
   - `docs/TINY_PLATFORM_CAMUNDA7_SB4_GITHUB_PACKAGES_RUNBOOK.md`
   - `docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_IMPLEMENTATION_REPORT.md`
 - 更新：
@@ -104,7 +104,7 @@ git -C /Users/bliu/code/tiny-platform diff --check -- \
   .github/workflows/verify-auth-backend.yml \
   .github/workflows/verify-auth-db-residuals.yml \
   .github/workflows/verify-migration-smoke-mysql.yml \
-  docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_CURSOR_TASK_CARD.md \
+  docs/history/implementation/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_TASK_CARD.md \
   docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_IMPLEMENTATION_REPORT.md \
   docs/TINY_PLATFORM_CAMUNDA7_SB4_FORK_TASK_CARDS.md \
   docs/TINY_PLATFORM_CAMUNDA7_SB4_GITHUB_PACKAGES_RUNBOOK.md

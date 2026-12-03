@@ -1,0 +1,28 @@
+$kind: http-example
+id: 3bf57926-f8d1-5f48-9fc7-1b5452861a2d
+request:
+  url: "{{baseUrl}}/sys/roles/all"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": "7",
+          "recordTenantId": "3",
+          "code": "example_role",
+          "name": "演示角色",
+          "description": "Postman 示例",
+          "enabled": true,
+          "builtin": false,
+          "riskLevel": "NORMAL",
+          "approvalMode": "NONE"
+        }
+      ]
+order: 1000

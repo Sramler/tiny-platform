@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 603-scheduling-edit-suffixes
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.SchedulingEditSuffixMigration

@@ -1,0 +1,4 @@
+Pure synthetic reservation; actual registry and actor/navigation snapshot. No source issued.
+Typed governance plan and actual versioned executable registry validated; no authorization issued
+
+exit=0

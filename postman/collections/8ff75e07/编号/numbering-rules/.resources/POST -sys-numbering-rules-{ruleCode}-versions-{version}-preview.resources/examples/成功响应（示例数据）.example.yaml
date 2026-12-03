@@ -1,0 +1,36 @@
+$kind: http-example
+id: 63750e57-5fd3-5e11-baeb-8d007e1e35e4
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/preview"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: ruleCode
+      value: invoice
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+  body:
+    type: json
+    content: |-
+      {
+        "sampleSequence": 42,
+        "variables": {},
+        "at": "2026-12-02T05:00:00Z"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "value": "INV-202612-00042"
+      }
+order: 1000

@@ -1,0 +1,45 @@
+$kind: http-example
+id: 290312b1-759a-5047-bc01-4e97a32ddd98
+request:
+  url: "{{baseUrl}}/sys/user-provisions"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000045",
+        "username": "postman.provision.demo",
+        "userCode": "postman-provision-demo",
+        "profile": {
+          "displayName": "演示账号",
+          "email": "provision-demo@example.invalid",
+          "phone": null
+        },
+        "initialPassword": "{{initialPassword}}"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "11",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "revision": "1",
+        "profile": {
+          "displayName": "演示账号",
+          "email": "provision-demo@example.invalid",
+          "phone": null
+        }
+      }
+order: 1000

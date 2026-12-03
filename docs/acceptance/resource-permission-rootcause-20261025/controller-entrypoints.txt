@@ -1,0 +1,2 @@
+tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionController.java:15:@RequestMapping("/sys/ui-actions")
+tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:15:@RequestMapping("/sys/api-endpoints")

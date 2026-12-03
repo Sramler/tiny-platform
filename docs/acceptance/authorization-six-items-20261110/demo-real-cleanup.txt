@@ -1,0 +1,12 @@
+### Result
+{"at":"2026-11-10T11:57:51.235Z","events":[{"path":"/demo/export-usage/prepare/delete","status":200,"commandId":"ed47b377-09f2-4402-a638-dc96d990578d","input":{"targets":[{"id":"11","revision":"2"}]}},{"path":"/demo/export-usage/commit/delete","status":200,"commandId":"ed47b377-09f2-4402-a638-dc96d990578d","receipt":{"mutation":{"commandId":"ed47b377-09f2-4402-a638-dc96d990578d","resultRevision":"3","affectedIds":["11"]}}}],"empty":true}
+### Ran Playwright code
+```js
+await (async page=>{const events=[];const pending=[];const listener=r=>{if(r.request().method()==="POST"&&r.url().includes("/demo/export-usage/")){pending.push((async()=>{const req=r.request().postDataJSON();const b=await r.json();events.push({path:new URL(r.url()).pathname,status:r.status(),commandId:req.commandId,input:req.input,receipt:r.url().includes("/commit/")?b:undefined});})());}};page.on("response",listener);const done=page.waitForResponse(r=>r.request().method()==="POST"&&r.url().includes("/demo/export-usage/commit/delete"),{timeout:10000});await page.getByRole("dialog").getByRole("button",{name:"确 认",exact:true}).click();await done;await Promise.all(pending);page.off("response",listener);await page.getByText("暂无数据",{exact:true}).waitFor();return {at:new Date().toISOString(),events,empty:await page.getByText("暂无数据",{exact:true}).isVisible()};})(page);
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-52-17-045Z.log#L854-L859

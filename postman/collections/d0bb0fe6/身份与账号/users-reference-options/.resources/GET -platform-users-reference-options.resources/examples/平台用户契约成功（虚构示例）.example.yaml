@@ -1,0 +1,26 @@
+$kind: http-example
+id: 7647b83d-20eb-54cb-b9cc-9bcd488d5255
+request:
+  url: "{{baseUrl}}/platform/users/reference-options?keyword=example"
+  method: GET
+  queryParams:
+    - key: keyword
+      value: example
+      description: String · 必填
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "userId": "42",
+          "username": "example-user",
+          "displayName": "演示账号"
+        }
+      ]
+order: 1000

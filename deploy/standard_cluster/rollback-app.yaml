@@ -1,0 +1,20 @@
+# 仅将应用回到原单节点双副本模式；不删 Worker/卷/数据，不改网关信任。
+metadata:
+  labels:
+    tiny-platform.io/deployment-mode: standard-extend
+spec:
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        tiny-platform.io/deployment-mode: standard-extend
+    spec:
+      topologySpreadConstraints: null
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values: [tiny-aio]

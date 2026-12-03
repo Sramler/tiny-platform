@@ -1,0 +1,43 @@
+$kind: http-example
+id: 01de1b72-7231-5f13-8664-4ef0bbaeeb65
+request:
+  url: "{{baseUrl}}/sys/scheduling/chains/:chainId/versions?page=0&size=200"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "200"
+      description: int · 可选，默认 10
+  pathVariables:
+    - key: chainId
+      value: "81"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "85",
+            "revision": "5",
+            "publishedBodyRevision": "3",
+            "chainId": "81",
+            "chainRevision": "4",
+            "versionNo": "1",
+            "status": "ACTIVE",
+            "activatedAt": "2026-12-02T12:00:00"
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 200
+      }
+order: 1000

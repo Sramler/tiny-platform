@@ -1,0 +1,32 @@
+$kind: http-request
+id: 6780f17a-7ff1-5f6a-83a2-f3630f9f8640
+name: GET /sys/menus/{id}/api-dependencies
+description: |-
+  GET /sys/menus/{id}/api-dependencies
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取菜单或按钮目录中的记录 ID。GET 返回 revision、declared、scope、endpoints、links、optionalGestureEndpointIds 和 executionProvidedByReference。links 的验证字段用于展示。
+
+  保存示例使用虚构标识。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:76`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/:id/api-dependencies"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("引用管理响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); pm.expect(body.links).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus-{id}-api-dependencies.resources/examples
+order: 1000

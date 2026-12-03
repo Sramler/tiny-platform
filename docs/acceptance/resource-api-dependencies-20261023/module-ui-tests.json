@@ -1,0 +1,28 @@
+{
+  "command": "npm --prefix tiny-platform-ui run test:unit -- src/api/process.test.ts src/api/processIdempotency.test.ts src/api/scheduling.test.ts src/__tests__/module-pages/Definition.test.ts src/__tests__/module-pages/Deployment.test.ts src/__tests__/module-pages/ChainHistory.test.ts src/__tests__/module-pages/PlatformProcessScope.test.ts",
+  "cwd": "/Users/bliu/code/tiny-platform",
+  "result": {
+    "exitCode": 0,
+    "testFilesPassed": 7,
+    "testsPassed": 63,
+    "testsFailed": 0,
+    "durationSeconds": 11.86
+  },
+  "files": [
+    "src/api/process.test.ts",
+    "src/api/processIdempotency.test.ts",
+    "src/api/scheduling.test.ts",
+    "src/__tests__/module-pages/Definition.test.ts",
+    "src/__tests__/module-pages/Deployment.test.ts",
+    "src/__tests__/module-pages/ChainHistory.test.ts",
+    "src/__tests__/module-pages/PlatformProcessScope.test.ts"
+  ],
+  "verifiedBehaviors": [
+    "PLATFORM blocks tenant-only deployment list/delete and definition delete before HTTP",
+    "Platform process excludes tenant deployment tab and deep link falls back to definitions",
+    "ChainHistory uses correct authority prefix and explicit scope for run control",
+    "Run control platform and tenant URLs differ and stale expected scope rejects before transmission",
+    "Tenant deployment behavior and existing process idempotency remain passing"
+  ],
+  "source": "Observed Vitest run output in exec session 39040; no account authentication or authorization mutation"
+}

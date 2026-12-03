@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 496-create-field-authorization
+      author: tiny
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.FieldAuthorizationMigration
+            param:
+              name: migrationId
+              value: 496-create-field-authorization

@@ -1,0 +1,11 @@
+{
+  "$kind": "collection",
+  "id": "906ecc81-696e-58af-b7cf-c6382ef162df",
+  "name": "tiny-platform · gRPC",
+  "description": "全部仓库 protobuf RPC。编号服务须启用 tiny.numbering.grpc.enabled，使用独立 Bearer 凭据与最终 PBAC；调度 Job 为 opt-in 示例。未启动这些服务，也未执行业务写入。地址默认未配置，避免误发。",
+  "variables": {
+    "numberingGrpcUrl": "",
+    "demoGrpcUrl": "",
+    "allowGrpcWrites": "false"
+  }
+}

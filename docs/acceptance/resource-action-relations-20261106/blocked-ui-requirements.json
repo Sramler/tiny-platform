@@ -1,0 +1,27 @@
+[
+  {
+    "check": "read existing edit definition",
+    "method": "GET",
+    "path": "/sys/ui-actions/9573",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "read existing edit business permission",
+    "method": "GET",
+    "path": "/sys/ui-actions/9573/requirements",
+    "status": 403,
+    "passed": false,
+    "problem": {
+      "code": 40301,
+      "title": "拒绝访问",
+      "detail": "拒绝访问: Current carrier source required",
+      "traceId": "6b6d4a5a3764ec2bd42838c572aa9c19"
+    }
+  },
+  {
+    "check": "contract assertion",
+    "passed": false,
+    "error": "read existing edit business permission: HTTP 403, {'detail': '拒绝访问: Current carrier source required', 'instance': '/sys/ui-actions/9573/requirements', 'status': 403, 'title': '拒绝访问', 'code': 40301, 'path': '/sys/ui-actions/9573/requirements', 'traceId': '6b6d4a5a3764ec2bd42838c572aa9c19', 'requestId': 'ebb1b44579b24ec8ade5626fd51b3bc6'}"
+  }
+]

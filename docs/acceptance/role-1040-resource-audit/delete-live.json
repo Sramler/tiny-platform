@@ -1,0 +1,35 @@
+[
+  {
+    "name": "rv-role1040-delete-20261104-button",
+    "id": "9864",
+    "route": "/system/resource/ui-actions",
+    "before": 200,
+    "confirmation": "确认删除 1 项资源？\n删除该资源定义，不是移除关联。子资源、展示授权或接口关联等有效引用会阻止删除。\n取 消确 定",
+    "writes": [
+      {
+        "method": "DELETE",
+        "path": "/sys/ui-actions/9864",
+        "status": 204
+      }
+    ],
+    "after": 403,
+    "visibleAfter": 0
+  },
+  {
+    "name": "rv-role1040-delete-20261104-page",
+    "id": "9431",
+    "route": "/system/resource/menus",
+    "before": 200,
+    "confirmation": "确认删除\n确定要删除菜单 角色1040删除验收页面 吗？\n取 消确 认",
+    "writes": [
+      {
+        "method": "DELETE",
+        "path": "/sys/menus/9431",
+        "status": 204
+      }
+    ],
+    "after": 200,
+    "remaining": 0,
+    "visibleAfter": 0
+  }
+]

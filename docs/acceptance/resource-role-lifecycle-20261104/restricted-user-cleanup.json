@@ -1,0 +1,21 @@
+{
+  "roleId": "4192",
+  "userId": "3299",
+  "requestId": "15",
+  "revokeRequest": "16",
+  "rowId": "7",
+  "editPermission": "22027",
+  "readPermission": "21722",
+  "editOnlyVerified": true,
+  "uiEditVerified": true,
+  "verified": true,
+  "rowCleaned": true,
+  "assignmentCleaned": true,
+  "grantsCleaned": true,
+  "roleCleaned": true,
+  "userCleaned": true,
+  "finalSelectedKeys": 0,
+  "finalPermissions": 0,
+  "testDataRemaining": 0,
+  "oldTestSessionStatus": 401
+}

@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 406-carrier-permission-nullable-prerequisite
+      author: tiny-platform
+      comments: >-
+        Grouped PBAC requirements are authoritative. A carrier with grouped or
+        alternative requirements must be able to clear its former scalar hint.
+        Run before 336 on fresh installations; existing installations apply this
+        forward schema change without modifying historical changeset checksums.
+      changes:
+        - dropNotNullConstraint:
+            tableName: menu
+            columnName: permission
+            columnDataType: VARCHAR(100)
+        - dropNotNullConstraint:
+            tableName: ui_action
+            columnName: permission
+            columnDataType: VARCHAR(100)
+        - dropNotNullConstraint:
+            tableName: api_endpoint
+            columnName: permission
+            columnDataType: VARCHAR(100)
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Scalar permission rollback requires an explicitly reviewed carrier requirements migration'

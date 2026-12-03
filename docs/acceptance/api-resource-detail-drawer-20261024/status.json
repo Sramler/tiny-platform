@@ -1,0 +1,34 @@
+{
+  "implementation": "complete",
+  "tests": {
+    "files": 4,
+    "passed": 46,
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "actual_ui": {
+    "table_without_expand": true,
+    "readonly_configuration_separation": true,
+    "configuration_off_readback": true,
+    "draft_restored_and_fresh_read_required": true,
+    "clean_close_reopen": true,
+    "dark_mode_contrast_fixed": true,
+    "dirty_close_cancel_and_accept": "not conclusively verified: native confirm automation and HMR interrupted observations",
+    "fresh_password_challenge_and_manual_save": "not repeated this round; shared editor tests and prior operation-verification-page-20261024 live evidence"
+  },
+  "unchanged": {
+    "authorization_digests": true,
+    "accounts": 16,
+    "identity_revision_sum": 19,
+    "deleted_accounts": 1,
+    "proposals": 4,
+    "release_epoch": 13,
+    "configuration_revisions": [
+      10,
+      4,
+      2,
+      5
+    ]
+  },
+  "writes_this_round": false
+}

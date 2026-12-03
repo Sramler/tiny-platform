@@ -1,0 +1,34 @@
+$kind: http-example
+id: f5a1f158-3ca3-5a2b-838d-28cc1134768f
+request:
+  url: "{{baseUrl}}/platform/tenants/:tenantId/memberships/join"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: tenantId
+      value: "3"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "42"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "membershipId": "71",
+        "userId": "42",
+        "tenantId": "3",
+        "status": "ACTIVE",
+        "revision": "0"
+      }
+order: 1000

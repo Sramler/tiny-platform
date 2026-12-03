@@ -1,0 +1,411 @@
+{
+  "method": "Manual review complete for original 32 no-literal entries. New tests pending parent run; dynamic existing tests not executed; scope-specific and command-only coverage explicitly separated.",
+  "actions": [
+    {
+      "action": "platform:demo:generation:expire",
+      "status": "NEW_JDBC_COMMAND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeDemoTechnicalBoundaryTest",
+      "evidence": "Existing expire/fail tests invoke TENANT fixture only; platform linkage iteration is configuration checking, not execution",
+      "nextTest": "Exercise technical fail/expiry with PLATFORM workload source, wrong scope and missing source; isolated fixture needed",
+      "limitation": "Production technical command, mocked JDBC response/store and real PEP; checks rollback callback, not real InnoDB rollback",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:demo:generation:fail",
+      "status": "NEW_JDBC_COMMAND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeDemoTechnicalBoundaryTest",
+      "evidence": "Existing expire/fail tests invoke TENANT fixture only; platform linkage iteration is configuration checking, not execution",
+      "nextTest": "Exercise technical fail/expiry with PLATFORM workload source, wrong scope and missing source; isolated fixture needed",
+      "limitation": "Production technical command, mocked JDBC response/store and real PEP; checks rollback callback, not real InnoDB rollback",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:identity:create",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:scheduling:chain-edge:create",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:scheduling:chain-edge:delete",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:scheduling:chain-node:create",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:scheduling:chain-node:delete",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:scheduling:chain-viewport:update",
+      "status": "NEW_PRODUCTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingViewportPepBoundaryTest",
+      "evidence": "Only DTO canonicalization, owner input rejection, CAS required and bounds; does not invoke viewport store/PEP",
+      "nextTest": "Actual viewport command matching owner allow; wrong owner/scope deny; grant revoked before commit deny; CAS replay; requires controlled JDBC fixture",
+      "limitation": "Production private decide facts/PEP only; no JDBC mutation or concurrency acceptance",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:self:credential:read",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:self:profile:read",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:self:profile:update",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "platform:self:totp:read",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain-edge:create",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain-edge:delete",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain-edge:update",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain-node:delete",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain-node:update",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingChainChildAuthorizationBoundaryTest",
+      "scenarios": [
+        "matching chain allows",
+        "different chain rejects",
+        "explicit deny wins",
+        "reloaded authority without source rejects"
+      ],
+      "limitation": "No database transaction or concurrent revocation claim",
+      "evidence": "Production children PEP invoked for exact platform/tenant node/edge verb",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain-viewport:update",
+      "status": "NEW_PRODUCTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "SchedulingViewportPepBoundaryTest",
+      "evidence": "Only DTO canonicalization, owner input rejection, CAS required and bounds; does not invoke viewport store/PEP",
+      "nextTest": "Actual viewport command matching owner allow; wrong owner/scope deny; grant revoked before commit deny; CAS replay; requires controlled JDBC fixture",
+      "limitation": "Production private decide facts/PEP only; no JDBC mutation or concurrency acceptance",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain:execute",
+      "status": "NEW_RESOLVER_AND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "TenantSchedulingControlBoundaryTest",
+      "evidence": "Read nativeDispatchReceipt/nativeStateConditionalStop/nativeResume/nativeCommands methods: actual graph control uses PLATFORM fixture. It does not establish TENANT operation PEP coverage.",
+      "nextTest": "Tenant actual command per verb with object source, wrong scope, replaced original source, no state change on reject; isolated graph fixture required",
+      "limitation": "Actual control row resolver with isolated JDBC plus final PEP; chain.execute published graph loader isolated; no physical scheduling execution",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain:retry",
+      "status": "NEW_RESOLVER_AND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "TenantSchedulingControlBoundaryTest",
+      "evidence": "Read nativeDispatchReceipt/nativeStateConditionalStop/nativeResume/nativeCommands methods: actual graph control uses PLATFORM fixture. It does not establish TENANT operation PEP coverage.",
+      "nextTest": "Tenant actual command per verb with object source, wrong scope, replaced original source, no state change on reject; isolated graph fixture required",
+      "limitation": "Actual control row resolver with isolated JDBC plus final PEP; chain.execute published graph loader isolated; no physical scheduling execution",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:chain:stop",
+      "status": "NEW_RESOLVER_AND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "TenantSchedulingControlBoundaryTest",
+      "evidence": "Read nativeDispatchReceipt/nativeStateConditionalStop/nativeResume/nativeCommands methods: actual graph control uses PLATFORM fixture. It does not establish TENANT operation PEP coverage.",
+      "nextTest": "Tenant actual command per verb with object source, wrong scope, replaced original source, no state change on reject; isolated graph fixture required",
+      "limitation": "Actual control row resolver with isolated JDBC plus final PEP; chain.execute published graph loader isolated; no physical scheduling execution",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:node:pause",
+      "status": "NEW_RESOLVER_AND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "TenantSchedulingControlBoundaryTest",
+      "evidence": "Read nativeDispatchReceipt/nativeStateConditionalStop/nativeResume/nativeCommands methods: actual graph control uses PLATFORM fixture. It does not establish TENANT operation PEP coverage.",
+      "nextTest": "Tenant actual command per verb with object source, wrong scope, replaced original source, no state change on reject; isolated graph fixture required",
+      "limitation": "Actual control row resolver with isolated JDBC plus final PEP; chain.execute published graph loader isolated; no physical scheduling execution",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:node:resume",
+      "status": "NEW_RESOLVER_AND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "TenantSchedulingControlBoundaryTest",
+      "evidence": "Read nativeDispatchReceipt/nativeStateConditionalStop/nativeResume/nativeCommands methods: actual graph control uses PLATFORM fixture. It does not establish TENANT operation PEP coverage.",
+      "nextTest": "Tenant actual command per verb with object source, wrong scope, replaced original source, no state change on reject; isolated graph fixture required",
+      "limitation": "Actual control row resolver with isolated JDBC plus final PEP; chain.execute published graph loader isolated; no physical scheduling execution",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:node:retry",
+      "status": "NEW_RESOLVER_AND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "TenantSchedulingControlBoundaryTest",
+      "evidence": "Read nativeDispatchReceipt/nativeStateConditionalStop/nativeResume/nativeCommands methods: actual graph control uses PLATFORM fixture. It does not establish TENANT operation PEP coverage.",
+      "nextTest": "Tenant actual command per verb with object source, wrong scope, replaced original source, no state change on reject; isolated graph fixture required",
+      "limitation": "Actual control row resolver with isolated JDBC plus final PEP; chain.execute published graph loader isolated; no physical scheduling execution",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "scheduling:node:trigger",
+      "status": "NEW_RESOLVER_AND_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "TenantSchedulingControlBoundaryTest",
+      "evidence": "Read nativeDispatchReceipt/nativeStateConditionalStop/nativeResume/nativeCommands methods: actual graph control uses PLATFORM fixture. It does not establish TENANT operation PEP coverage.",
+      "nextTest": "Tenant actual command per verb with object source, wrong scope, replaced original source, no state change on reject; isolated graph fixture required",
+      "limitation": "Actual control row resolver with isolated JDBC plus final PEP; chain.execute published graph loader isolated; no physical scheduling execution",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "system:self:avatar:delete",
+      "status": "EXISTING_DYNAMIC_EXECUTION_TEST_NOT_RUN",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeAvatarCommandsMySqlIT.avatarExactScopeTombstoneCasAndCurrentSourceReplay",
+      "evidence": "original(11L); avatars.deleteOwn(deleteCommand(\"1\")); asserts absent/revision2 and other PLATFORM row retained",
+      "limitation": "Isolated MySQL integration, excluded current safe suite"
+    },
+    {
+      "action": "system:self:credential:change",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "system:self:credential:read",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "system:self:profile:update",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "system:self:totp:read",
+      "status": "NEW_EXECUTION_PEP_TEST_PASSED",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeIdentityActionBoundaryTest",
+      "scenarios": [
+        "matching userId source allows",
+        "different userId rejects",
+        "current source absent rejects",
+        "explicit deny wins"
+      ],
+      "limitation": "Production Context PEP only, no JDBC or credential protocol claim; historical NativeIdentityCommandsMySqlIT contains stale per-realm credential and NULL quota expectations",
+      "runEvidence": "/private/tmp/authorization-seven-targeted.log"
+    },
+    {
+      "action": "tenant:demo:generation:expire",
+      "status": "EXISTING_DYNAMIC_EXECUTION_TEST_NOT_RUN",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeDemoGenerationMySqlIT",
+      "methods": [
+        "independentQueuedExpiryRequiresOriginalAbsoluteDeadlineAndNeverExpiresLivePending"
+      ],
+      "limitation": "Destructive isolated MySQL test excluded from current safe suite; do not run against tiny_web"
+    },
+    {
+      "action": "tenant:demo:generation:fail",
+      "status": "EXISTING_DYNAMIC_EXECUTION_TEST_NOT_RUN",
+      "live": "NOT_RUN_THIS_REVIEW",
+      "test": "NativeDemoGenerationMySqlIT",
+      "methods": [
+        "independentFailRequiresItsOwnGrantAndAllowsCleanupAfterUserRevocation"
+      ],
+      "limitation": "Destructive isolated MySQL test excluded from current safe suite; do not run against tiny_web"
+    }
+  ],
+  "summary": {
+    "EXISTING_DYNAMIC_EXECUTION_TEST_NOT_RUN": 3,
+    "NEW_EXECUTION_PEP_TEST_PASSED": 18,
+    "NEW_JDBC_COMMAND_PEP_TEST_PASSED": 2,
+    "NEW_PRODUCTION_PEP_TEST_PASSED": 2,
+    "NEW_RESOLVER_AND_PEP_TEST_PASSED": 7
+  }
+}

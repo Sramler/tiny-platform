@@ -1,0 +1,34 @@
+$kind: http-request
+id: 7944a01c-5e15-5ce1-9c39-50a81f2e89e6
+name: GET /process/models/{id}
+description: |-
+  GET /process/models/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取模型列表或创建结果。响应 bpmnXml、svg 用于设计器，lockVersion 用于下一次保存。
+
+  使用获准的同源会话。示例数据为虚构。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/model/ProcessModelController.java:54`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/models/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("流程模型响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -process-models-{id}.resources/examples
+order: 5000

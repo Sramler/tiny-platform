@@ -14,6 +14,20 @@
 
 ## 1. 什么时候补什么测试
 
+### 本地 dev 验收与收尾（2026-10-11，覆盖历史自举默认值）
+
+本地业务验收使用 IDEA DEBUG 的 dev 应用、`tiny-platform-ui npm run dev` 及实际本机 `tiny_web`。先核实运行配置和数据源；不默认另建临时库或另启替代应用。单元/组件测试仍可单独运行，但不能替代真实本地业务结果。
+
+IDEA 日常 DEBUG 关闭 Settings → Build Tools → Maven → Runner 的 **Delegate IDE build/run actions to Maven**，使用已导入的模块源码与 IDEA 增量 Make，不以前置 `install` 同步本地包。TinyPlatformBootApplication 的 Before launch 顺序为：在 `tiny-numbering/tiny-numbering-grpc-contract/pom.xml` 执行 Maven `generate-sources` → Build/Make → 原有调度 SSH 介质检查。生成任务只处理协议模块，不执行 compile/test/package/install；测试在独立验证阶段执行。`clean` 会删除生成目录，故不能移除生成任务、仅登记 generated source root，或提交手写协议类。新导入项目须确认生成目录已被 Maven 导入为源码根、模块依赖指向当前项目而非旧仓库 JAR。本机配置修改后须核验 IDEA 实际启动日志；命令行生成/编译成功不能代替 IDEA DEBUG 和业务验收。
+
+验收前登记测试数据的精确 ID、原值、预期变更及恢复步骤。事务内操作回滚；浏览器/API 和异步任务已提交的写入须经业务接口补偿恢复、删除本轮新增数据，再查询确认无业务残留。保留必要审计及正式结构迁移；遇到并发基线漂移或恢复失败时，不覆盖其他人的数据，不报告完成。
+
+禁止把会建删库、清表、create-drop 或故障注入的隔离测试改接 `tiny_web`。确需独立破坏性验证先说明确认，CI 使用明确独立环境；其结果与本地业务验收分开记账。默认不保留诊断库；清理结果以查询确认为准。
+
+已删除的本地替代入口：`checkpoint-ui-session.mjs`、`verify-checkpoint-platform.mjs`、`verify-checkpoint-ssh-local.py`、`deploy/standard_cluster/verify-mysql-local.py`。不保留兼容包装，不按历史文档恢复。`verify-checkpoint-local.mjs` 是独立 JVM 崩溃组件探针，不是 dev 业务验收入口，未经上述隔离验证确认不得在本地运行。
+
+规则/退休入口静态检查：`bash scripts/platform/verify-local-dev-test-contract.sh`。此检查不启动服务、不访问数据库，也不替代本地业务验收。
+
 | 变更类型 | 最低要求 | 常见补充 |
 | --- | --- | --- |
 | 纯逻辑 / 工具类 / 校验函数 | 单元测试 | 参数化测试 |
@@ -58,7 +72,7 @@
 
 - **问题**：对 **`tiny-oauth-server` 同一 `target/`** 并发跑多个 Maven 进程，可能产生 `NoSuchFileException`、类文件半写入 → **误判为代码回归**。
 - **性质**：**执行方式噪声**（见 `TINY_PLATFORM_BUILD_TECH_DEBT_LEDGER.md` §0、§2.1）。
-- **要求**：同一模块 **顺序**执行；本地门禁可：`bash tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh`（先 `compile` 再 `test`）。若刚跑过其他 Maven 目标、JaCoCo 报 `execution data does not match`，可 **`GATE_CLEAN_FIRST=1`** 再跑该脚本，或 **`mvn clean test`**。
+- **要求**：同一模块 **顺序**执行；本地门禁可：`bash scripts/platform/mvn-platform-boot-gate-sequential.sh`（先 `compile` 再 `test`）。若刚跑过其他 Maven 目标、JaCoCo 报 `execution data does not match`，可 **`GATE_CLEAN_FIRST=1`** 再跑该脚本，或 **`mvn clean test`**。
 
 ### 1.3.1 Maven 仓库链路噪音（SB4 / Spring snapshot / Camunda fork，2026-04-17）
 
@@ -74,7 +88,7 @@
   - Spring snapshot：`spring-snapshots`
   - Camunda SB4 fork：受控 profile `camunda-github-packages` 下的 `github-camunda-fork`
 - **排查命令**：
-  - `bash tiny-oauth-server/scripts/diagnose-sb4-maven-repository-chain.sh`
+  - `bash scripts/platform/diagnose-sb4-maven-repository-chain.sh`
 - **结果解释**：
   - 若 `effective settings` / `effective POM` 中没有 `camunda-nexus`，但本地仓库 `.lastUpdated` / `resolver-status.properties` 有其 `401` 痕迹：
     - 先归类为仓库链路噪音
@@ -91,31 +105,31 @@
 
 ### 1.4 Vite `build-only`：mixed import 门禁口径（2026-03-28）
 
-- **命令**：`npm --prefix tiny-oauth-server/src/main/webapp run build-only`
+- **命令**：`npm --prefix tiny-platform-ui run build-only`
 - **期望**：构建 **exit 0**，且日志中 **不出现** `[plugin vite:reporter]` 下 “dynamically imported … but also statically imported” 行（同模块混用静态与动态 `import`）。
-- **已收口策略摘要**：工具链（`logger` / `traceId` / `tenant`）与 `auth` / `oidc` / `router` 的交叉引用已统一为静态导入或去掉无效动态边界；`traceId` 不再动态 `import('@/router')`（见 `TINY_PLATFORM_BUILD_TECH_DEBT_LEDGER.md` §1）。
-- **回归**：相关单测至少包含 `src/utils/traceId.test.ts`（401 跳转与 `fetchWithTraceId` 行为）。
+- **已收口策略摘要**：工具链（`logger` / `correlationId` / `tenant`）与 `auth` / `oidc` / `router` 的交叉引用已统一为静态导入或去掉无效动态边界；`correlationId` 不动态 `import('@/router')`（见 `TINY_PLATFORM_BUILD_TECH_DEBT_LEDGER.md` §1）。
+- **回归**：相关单测至少包含 `src/utils/correlationId.test.ts`（401 跳转与 `fetchWithCorrelationId` 行为）。标准 tracing 与业务关联 ID 的边界见 `TINY_PLATFORM_TRACING.md`。
 
 ### 1.4.1 Vite 主入口、路由拆包与 Ant Design Vue（2026-03-28）
 
 - **与 §1.4 的关系**：§1.4 管 **mixed import**；本节管 **入口 chunk 体积、拆包与 UI 库**（不同类问题，勿混写）。
-- **命令**：`npm --prefix tiny-oauth-server/src/main/webapp run build-only`
+- **命令**：`npm --prefix tiny-platform-ui run build-only`
 - **期望**：主入口 `dist/assets/index-*.js` 为 **应用业务壳**（体积应远小于历史单文件 ~2.8MB）；`vendor-*` 为 `manualChunks` 拆出的依赖块；**不出现**新的 `plugin vite:reporter` mixed import 行。
 - **路由与 vendor 策略摘要**：见 `TINY_PLATFORM_BUILD_TECH_DEBT_LEDGER.md` §1（路由异步组件 + `manualChunks`）。
 - **Ant Design Vue 唯一主策略（策略 B）**：`unplugin-vue-components` + `AntDesignVueResolver`；**禁止** `app.use(整包 Antd)`；全局样式保留 `ant-design-vue/dist/reset.css`；`App.vue` **显式** `ConfigProvider` + `zh_CN`；`message` / `Modal` 等 **按文件** `import { message } from 'ant-design-vue'`。图标：`@ant-design/icons-vue` **禁止** `import *`（`Icon.vue` / `IconSelect` 用 `import.meta.glob` + 懒加载）；各页 **命名导入** `XxxOutlined` 保留。详情与体积对比见台账 §1。
-- **可选产物分析**：`npm --prefix tiny-oauth-server/src/main/webapp run build:analyze` → `dist/bundle-stats.html`。
-- **回归**：`src/router/lazy-routes.test.ts`（顶层路由保持异步组件）；涉及认证/租户/trace 时仍跑 `src/api/user.test.ts`、`src/utils/traceId.test.ts`、`src/views/Setting.test.ts` 等定向单测。
+- **可选产物分析**：`npm --prefix tiny-platform-ui run build:analyze` → `dist/bundle-stats.html`。
+- **回归**：`src/router/lazy-routes.test.ts`（顶层路由保持异步组件）；涉及认证/租户/trace 时仍跑 `src/api/user.test.ts`、`src/utils/correlationId.test.ts`、`src/views/Setting.test.ts` 等定向单测。
 
 ### 1.5 本地自愈式 dev stack 入口（2026-03-30）
 
-- **统一默认入口**：`bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh`
+- **统一默认入口**：`bash scripts/platform/verify-platform-local-dev-stack.sh`
 - **职责**：
   - 先调用 `verify-platform-dev-bootstrap.sh` 自愈并验证 DB + oauth-server
   - 再检查前端 `Vite`；未运行时自动启动并等待健康检查
 - **使用顺序**：
   - 默认先跑 `verify-platform-local-dev-stack.sh`
   - 只有在明确不需要前端联动时，才降级到 `verify-platform-dev-bootstrap.sh`
-  - 只有在纯 Maven 编译/定向测试门禁时，才单独运行 `mvn-tiny-oauth-server-gate-sequential.sh`
+  - 只有在纯 Maven 编译/定向测试门禁时，才单独运行 `mvn-platform-boot-gate-sequential.sh`
 - **结果语义**：
   - `exit 0`：前后端 dev stack 就绪
   - `exit 1`：前置满足，但某个服务启动/校验失败
@@ -129,8 +143,8 @@
 
 适用范围：
 
-- `docs/TINY_PLATFORM_PLATFORM_ROLE_GOVERNANCE_CURSOR_TASK_CARDS.md`
 - 平台角色 / 平台用户角色绑定 / 平台 RBAC3 / 平台角色审批相关实现卡
+- 历史任务编号和过程见[平台角色治理任务卡](history/implementation/TINY_PLATFORM_PLATFORM_ROLE_GOVERNANCE_TASK_CARDS.md)
 
 触发条件：
 
@@ -145,14 +159,14 @@
 
 - 上述任一条件成立时，任务完成条件不再只是“单测/集测通过”，而是必须补至少一次**真实 `SpringLiquibase` 执行路径**验证。
 - 推荐执行顺序：
-  1. `bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh`
-  2. 若明确不需要前端联动：`DB_PASSWORD='…' bash tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh`
+  1. `bash scripts/platform/verify-platform-local-dev-stack.sh`
+  2. 若明确不需要前端联动：`DB_PASSWORD='…' bash scripts/platform/verify-platform-dev-bootstrap.sh`
   3. 若脚本不适用，可直接启动 `OauthServerApplication` 或等价入口，让 `SpringLiquibase` 真正跑过
 - 结果必须在交付中写清：
   - 执行命令
   - existing DB 还是 fresh DB 路径
   - 是“changeset 已执行并成功越过 Liquibase”还是“未执行/被环境阻塞”
-- 涉及受保护 Controller 或 `api_endpoint` 时，还必须执行 `bash tiny-oauth-server/scripts/verify-api-endpoint-controller-drift.sh`；该门禁使用真实 MySQL 比较 MVC method/template、scope 载体、主 permission 与 requirement，`exit 2` 仅表示环境前置不足。
+- 涉及受保护 Controller 或 `api_endpoint` 时，还必须执行 `bash scripts/platform/verify-api-endpoint-controller-drift.sh`；该门禁使用真实 MySQL 比较 MVC method/template、scope 载体、主 permission 与 requirement，`exit 2` 仅表示环境前置不足。
 
 补充边界：
 
@@ -212,7 +226,7 @@
 - **新模型运行时强约束（CARD-09A 数据面 + CARD-13A 读侧）**
   - production runtime 主链只允许读取 `user_auth_credential + user_auth_scope_policy`，不再允许旧表 fallback 参与鉴权。
   - `scope_key` 必须统一为：`GLOBAL` / `PLATFORM` / `TENANT:{id}`；读写、回填脚本、迁移脚本不得各写一套格式。
-  - **读侧（CARD-13A 起）**：认证主链只查询与当前激活作用域一致的**单个** `scope_key`（平台登录 `PLATFORM`、租户登录 `TENANT:{id}`、仅全局会话 `GLOBAL`），**不再**在运行时做「先 `PLATFORM`/`TENANT` 再合并 `GLOBAL`」的桥接顺序。数据侧应在各 `scope_key` 上具备完整策略行；存量缺口用 Liquibase `135-duplicate-global-auth-scope-policy-card-13a`（或等价）与 `tiny-oauth-server/scripts/verify-card-13a-global-auth-scope-policy-rollout.sh` 验收（口径见 `docs/TINY_PLATFORM_TENANT_GOVERNANCE.md` §3.1）。
+  - **读侧（CARD-13A 起）**：认证主链只查询与当前激活作用域一致的**单个** `scope_key`（平台登录 `PLATFORM`、租户登录 `TENANT:{id}`、仅全局会话 `GLOBAL`），**不再**在运行时做「先 `PLATFORM`/`TENANT` 再合并 `GLOBAL`」的桥接顺序。数据侧应在各 `scope_key` 上具备完整策略行；存量缺口用 Liquibase `135-duplicate-global-auth-scope-policy-card-13a`（或等价）与 `scripts/platform/verify-card-13a-global-auth-scope-policy-rollout.sh` 验收（口径见 `docs/TINY_PLATFORM_TENANT_GOVERNANCE.md` §3.1）。
   - 旧表 `user_authentication_method` 若仍存在，仅允许用于迁移、审计、历史对账，不得作为测试验证“主链读取正确性”的依据。
   - 回归时若发现认证主链重新读取旧表，应按阻断问题处理，而不是再补 compat/fallback 配置。
 
@@ -220,9 +234,9 @@
   - 在进入 `CARD-09B` 物理删旧表前，至少保留 1 条平台 real-link 和 1 条租户 real-link 覆盖真实登录链路。
   - 该类用例要验证最终业务结果（能否登录、是否触发 MFA、是否拒绝跨租户/错误作用域），不只验证接口 200。
   - 当前已固定的最小真实链路证据：
-    - `tiny-oauth-server/src/main/webapp/e2e/real/platform-vue-login.spec.ts`
-    - `tiny-oauth-server/src/main/webapp/e2e/real/mfa-login-flow.spec.ts`
-  - `tiny-oauth-server/src/main/webapp/e2e/real/tenant-create-wizard.spec.ts`（平台管理员向导创建租户主链）
+    - `tiny-platform-ui/e2e/real/platform-vue-login.spec.ts`
+    - `tiny-platform-ui/e2e/real/mfa-login-flow.spec.ts`
+  - `tiny-platform-ui/e2e/real/tenant-create-wizard.spec.ts`（平台管理员向导创建租户主链）
 
 ## 2. tiny-platform 测试分层
 
@@ -552,7 +566,7 @@
 
 ## 10. AI 工具协作模板
 
-适用于 Cursor / Continue / Copilot / Codex。
+适用于 Codex。
 
 ### 10.1 让 AI 补测试时，至少给出这 6 项
 

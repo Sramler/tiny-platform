@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 442-resource-api-dependencies
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE menu ADD COLUMN dependency_revision BIGINT NOT NULL DEFAULT 0, ADD COLUMN dependency_declared BOOLEAN NOT NULL DEFAULT FALSE;
+              ALTER TABLE ui_action ADD COLUMN dependency_revision BIGINT NOT NULL DEFAULT 0, ADD COLUMN dependency_declared BOOLEAN NOT NULL DEFAULT FALSE;
+              CREATE TABLE menu_api_dependency (
+                menu_id BIGINT NOT NULL,
+                api_endpoint_id BIGINT NOT NULL,
+                PRIMARY KEY(menu_id,api_endpoint_id),
+                CONSTRAINT fk_menu_dependency_owner FOREIGN KEY(menu_id) REFERENCES menu(id) ON DELETE RESTRICT,
+                CONSTRAINT fk_menu_dependency_api FOREIGN KEY(api_endpoint_id) REFERENCES api_endpoint(id) ON DELETE RESTRICT
+              );
+              CREATE TABLE ui_action_api_dependency (
+                ui_action_id BIGINT NOT NULL,
+                api_endpoint_id BIGINT NOT NULL,
+                PRIMARY KEY(ui_action_id,api_endpoint_id),
+                CONSTRAINT fk_action_dependency_owner FOREIGN KEY(ui_action_id) REFERENCES ui_action(id) ON DELETE RESTRICT,
+                CONSTRAINT fk_action_dependency_api FOREIGN KEY(api_endpoint_id) REFERENCES api_endpoint(id) ON DELETE RESTRICT
+              );

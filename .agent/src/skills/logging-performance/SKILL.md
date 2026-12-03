@@ -6,8 +6,8 @@
 
 ### 统一日志字段建议
 
-- `traceId` / `requestId` / `tenantId` / `userId` / `clientIp` 为默认字段
-- 网关与后端均需透传并写入 MDC
+- `traceId` / `spanId` / `correlationId` / `requestId` / `activeTenantId` / `userId` / `clientIp` 为默认字段
+- trace/span 由官方 Micrometer Tracing 管理；业务 MDC 与追踪上下文分开维护，详见 `docs/TINY_PLATFORM_TRACING.md`。
 
 ### 后端：结构化日志与上下文
 
@@ -25,53 +25,9 @@ logger.warn('API request failed', { url, status })
 logger.error('Failed to load data', error)
 ```
 
-### TraceId 注入（前端）
+### 请求关联与链路追踪
 
-```typescript
-import axios from 'axios'
-import { getOrCreateTraceId, generateRequestId } from '@/utils/traceId'
-
-const request = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL
-})
-
-request.interceptors.request.use(config => {
-  const traceId = getOrCreateTraceId()
-  const requestId = generateRequestId()
-
-  config.headers['X-Trace-Id'] = traceId
-  config.headers['X-Request-Id'] = requestId
-
-  return config
-})
-```
-
-### TraceId 提取（后端 Filter）
-
-```java
-@Component
-public class HttpRequestLoggingFilter extends OncePerRequestFilter {
-
-    @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                   HttpServletResponse response,
-                                   FilterChain filterChain) throws ServletException, IOException {
-        String traceId = resolveTraceId(request);
-        String requestId = getOrCreateRequestId(request);
-        String clientIp = IpUtils.getClientIp(request);
-
-        MDC.put("traceId", traceId);
-        MDC.put("requestId", requestId);
-        MDC.put("clientIp", clientIp);
-
-        try {
-            filterChain.doFilter(request, response);
-        } finally {
-            MDC.clear();
-        }
-    }
-}
-```
+复用 [Web 请求客户端](../../../../tiny-platform-ui/packages/ui-infrastructure/src/utils/request.ts)。`X-Correlation-Id` 用于业务关联，客户端 `X-Request-Id` 与后端每请求生成的 ID 分开记录。有效 W3C `traceparent` 由可信链路及追踪组件处理。在 HTTP observation 内从 Micrometer Span 读取 trace/span，响应的 `X-Trace-Id` 由服务端生成。字段生命周期及边界见[链路追踪规范](../../../../docs/TINY_PLATFORM_TRACING.md)。
 
 ### 日志脱敏示例
 

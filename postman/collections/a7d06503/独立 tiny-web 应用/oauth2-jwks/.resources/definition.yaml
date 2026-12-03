@@ -1,0 +1,4 @@
+$kind: collection
+id: fe936150-fc69-58e2-8e62-e52a7254a028
+name: oauth2/jwks
+order: 9000

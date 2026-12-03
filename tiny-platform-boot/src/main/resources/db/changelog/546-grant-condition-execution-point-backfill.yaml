@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 546-grant-condition-action-dependencies
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id=u.tenant_id AND a.resource_level=u.resource_level
+              JOIN api_resource_binding b ON b.http_method=a.method
+                AND b.scope='PLATFORM_OR_TENANT'
+                AND b.route_template=REPLACE(REPLACE(a.uri,'{roleId}','{id1}'),'{permissionId}','{id2}')
+              JOIN operation_execution_binding e ON e.execution_point=b.tenant_execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.dependency_purpose=CASE WHEN u.action_key='condition-save' AND a.method='GET' THEN 'REFRESH' ELSE 'EXECUTE' END,
+                  d.authorization_relation=CASE WHEN u.action_key='condition-save' AND a.method='GET' THEN 'INDEPENDENT_ACTION' ELSE 'CURRENT_ACTION' END,
+                  d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE u.resource_level='TENANT' AND u.enabled AND u.page_path='/system/datascope'
+                AND d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND ((u.action_key IN ('condition-read','condition-save')
+                    AND a.method='GET' AND a.uri='/sys/roles/{roleId}/permission-grants/{permissionId}'
+                    AND e.execution_point='role.grant-condition.read' AND e.action='access:grant-condition:read')
+                  OR (u.action_key='condition-save' AND a.method='PUT' AND a.uri='/sys/roles/{roleId}/permission-grants'
+                    AND e.execution_point='role.grant-condition.write' AND e.action='access:grant-condition:write'));
+
+              UPDATE ui_action u
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.resource_level='TENANT' AND u.enabled AND u.page_path='/system/datascope'
+                AND u.action_key IN ('condition-read','condition-save')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point IN ('role.grant-condition.read','role.grant-condition.write'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='GRANT_CONDITION_ACTION_DEPENDENCIES_546',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT'
+                AND EXISTS (SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                  WHERE u.tenant_id=v.tenant_id AND u.resource_level='TENANT' AND u.enabled AND u.page_path='/system/datascope'
+                    AND u.action_key IN ('condition-read','condition-save')
+                    AND d.execution_point IN ('role.grant-condition.read','role.grant-condition.write'));

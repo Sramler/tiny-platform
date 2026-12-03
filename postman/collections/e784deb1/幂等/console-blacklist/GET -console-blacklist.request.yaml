@@ -1,0 +1,42 @@
+$kind: http-request
+id: a42e78b7-e649-52b9-afd8-ac2e93943815
+name: GET /console/blacklist
+description: |-
+  GET /console/blacklist
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnWebApplication", "args": {}}, {"name": "ConditionalOnExpression", "args": {"value": "${tiny.idempotent.enabled:true} and '${tiny.idempotent.store:database}' == 'database'"}}]`
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 10）。
+
+  此请求模板未配置请求体。
+
+  使用有权读取该控制台资源的平台会话。无请求体。
+
+  page 为可选整数，零基页码 0–10000，默认 0。size 为可选整数，范围 1–100，默认 10。支持分页。返回黑名单 ID、keyPattern 和 reason。
+
+  成功返回 200，content 为当前页数组，totalElements 和 totalPages 为总条数和总页数，pageNumber 和 pageSize 为当前分页参数。查询期间选中记录发生变化时可返回 409，重新读取当前页。
+
+  实现来源：`tiny-idempotent/tiny-idempotent-web/src/main/java/com/tiny/platform/application/controller/idempotent/controller/IdempotentConsoleController.java:29`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/console/blacklist?page=0&size=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "10"
+    description: int · 可选，默认 10
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('控制台分页响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an('array'); pm.expect(body.totalElements).to.be.a('number'); pm.expect(body.pageNumber).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/GET -console-blacklist.resources/examples
+order: 1000

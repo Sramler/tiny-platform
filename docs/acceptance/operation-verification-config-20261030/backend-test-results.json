@@ -1,0 +1,121 @@
+[
+  {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.application.pbac.PbacExecutionServiceTest"
+  },
+  {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.application.pbac.OperationVerificationExecutionTest"
+  },
+  {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.application.pbac.PolicyFactDependenciesTest"
+  },
+  {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationTest"
+  },
+  {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.domain.pbac.SourceAuthorizationMigrationEquivalenceTest"
+  },
+  {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.domain.pbac.PolicyDecisionPointTest"
+  },
+  {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.core.oauth.security.RecentAuthenticationFactsTest"
+  },
+  {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.SourceAuthorizationCodecTest"
+  },
+  {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.spring.publication.PolicyProposalOperationVerificationTest"
+  },
+  {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerificationTest"
+  },
+  {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.ResourceTransactionPolicyDeadlineTest"
+  },
+  {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierTransactionFreshnessTest"
+  },
+  {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.infrastructure.menu.pbac.MenuTransactionFreshnessTest"
+  },
+  {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.NavigationAuthenticationPolicyTest"
+  },
+  {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.infrastructure.auth.role.pbac.TenantRoleAssignmentEffectsTest"
+  },
+  {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.infrastructure.scheduling.pbac.SchedulingQueryPolicyDeadlineTest"
+  },
+  {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "name": "com.tiny.platform.numbering.pbac.NumberingRulePolicyDeadlineTest"
+  }
+]

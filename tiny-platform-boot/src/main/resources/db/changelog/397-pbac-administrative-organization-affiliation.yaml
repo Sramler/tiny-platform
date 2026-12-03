@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: 397-pbac-administrative-organization-affiliation
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE organization_affiliation (
+                tenant_id BIGINT NOT NULL,
+                user_id BIGINT NOT NULL,
+                unit_id BIGINT NOT NULL,
+                revision BIGINT NOT NULL,
+                administrative_primary BOOLEAN NOT NULL,
+                status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                joined_at DATETIME(6) NOT NULL,
+                left_at DATETIME(6) NULL,
+                active_primary_user BIGINT GENERATED ALWAYS AS (CASE WHEN administrative_primary=1 AND status='ACTIVE' THEN user_id ELSE NULL END) STORED,
+                PRIMARY KEY(tenant_id,user_id,unit_id),
+                UNIQUE KEY uk_affiliation_primary(tenant_id,active_primary_user),
+                KEY ix_affiliation_unit(tenant_id,unit_id,user_id),
+                CONSTRAINT chk_affiliation_revision CHECK(revision>0),
+                CONSTRAINT chk_affiliation_state CHECK(status IN ('ACTIVE','INACTIVE') AND (status='ACTIVE' OR administrative_primary=0)),
+                CONSTRAINT fk_affiliation_tenant FOREIGN KEY(tenant_id) REFERENCES tenant(id),
+                CONSTRAINT fk_affiliation_account FOREIGN KEY(user_id) REFERENCES `user`(id),
+                CONSTRAINT fk_affiliation_unit FOREIGN KEY(unit_id) REFERENCES organization_unit(id)
+              );
+              CREATE TABLE organization_affiliation_receipt (
+                tenant_id BIGINT NOT NULL,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                actor_id BIGINT NOT NULL,
+                user_id BIGINT NOT NULL,
+                unit_id BIGINT NOT NULL,
+                payload VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                result_revision BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                PRIMARY KEY(tenant_id,command_id)
+              );
+              CREATE TABLE organization_affiliation_conversion_receipt (
+                source_row_id BIGINT NOT NULL PRIMARY KEY,
+                tenant_id BIGINT NOT NULL,
+                user_id BIGINT NOT NULL,
+                unit_id BIGINT NOT NULL,
+                source_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                conversion_command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                converted_at DATETIME(6) NOT NULL,
+                UNIQUE KEY uk_affiliation_source_target(tenant_id,user_id,unit_id)
+              );
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'workforce:affiliation:read','workforce:affiliation:read','workforce','affiliation:read','BUTTON','PBAC administrative account affiliation',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='workforce:affiliation:read');
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at) SELECT 'workforce:affiliation:write','workforce:affiliation:write','workforce','affiliation:write','BUTTON','PBAC administrative account affiliation',1,0,t.id,NOW(),NOW() FROM tenant t WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id=t.id AND p.permission_code='workforce:affiliation:write');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-affiliation-unit','workforce:affiliation:read','/sys/organization-affiliations/unit/{unitId}','GET',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='workforce:affiliation:read' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id=p.tenant_id AND e.uri='/sys/organization-affiliations/unit/{unitId}' AND e.method='GET');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-affiliation-user','workforce:affiliation:read','/sys/organization-affiliations/user/{userId}','GET',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='workforce:affiliation:read' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id=p.tenant_id AND e.uri='/sys/organization-affiliations/user/{userId}' AND e.method='GET');
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at) SELECT p.tenant_id,'TENANT','pbac-affiliation-write','workforce:affiliation:write','/sys/organization-affiliations/user/{userId}/unit/{unitId}','PUT',p.permission_code,p.id,1,NOW(),NOW() FROM permission p WHERE p.tenant_id IS NOT NULL AND p.permission_code='workforce:affiliation:write' AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id=p.tenant_id AND e.uri='/sys/organization-affiliations/user/{userId}/unit/{unitId}' AND e.method='PUT');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at) SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri LIKE '/sys/organization-affiliations/%' AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);
+              UPDATE api_endpoint SET enabled=0,updated_at=NOW() WHERE uri='/sys/data-scope' OR uri LIKE '/sys/data-scope/%' OR uri IN('/sys/org/{unitId}/users','/sys/org/user/{userId}/units','/sys/org/{unitId}/users/{userId}','/sys/org/user/{userId}/primary/{unitId}','/sys/org/user/{userId}/primary');

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "com.tiny.platform.infrastructure.auth.role.repository.PlatformRoleAssignmentRequestQueryReadOnlyMySqlIT",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "reportSha256": "4e176cac5bac4c4f91e06f7a4e690a261ddce1d0162ece3ada063ec3661673b4"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationReadOnlyMySqlIT",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "reportSha256": "2efb9bb698147419d1b620c227bea0a28beeaa6b0ee9e67fa22b0f33866300dc"
+  }
+]

@@ -1,0 +1,29 @@
+$kind: http-request
+id: 9a3cfda4-152d-5cfd-badd-8a88a8e4898b
+name: GET /process
+description: |-
+  GET /process
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "false"}}]`
+
+  此请求模板未配置请求体。
+
+  仅在 camunda.bpm.enabled=false 且请求通过安全链时由此控制器处理。无业务查询参数或请求体。
+
+  预期返回 503，error 为 workflow_engine_disabled，path 为实际请求路径。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessDisabledFallbackController.java:26`。路由登记状态：conditional-not-registered-in-dev。
+url: "{{baseUrl}}/process"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('工作流禁用回退返回预期状态', () => { pm.response.to.have.status(503); const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.eql('workflow_engine_disabled'); });
+    language: text/javascript
+examples: ./.resources/GET -process.resources/examples
+order: 2000

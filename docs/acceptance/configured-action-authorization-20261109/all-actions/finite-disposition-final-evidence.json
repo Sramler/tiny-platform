@@ -1,0 +1,62 @@
+{
+  "status": "completed within approved two-instance administrative scope",
+  "originalDeadline": "2026-11-09T17:19:39Z",
+  "cleanupCompletedAt": "2026-11-09T17:05:08.401905+00:00",
+  "receipts": {
+    "916": 3,
+    "920": 4
+  },
+  "grantRequests": [
+    31,
+    33
+  ],
+  "revokeRequests": [
+    32,
+    34
+  ],
+  "retiredRoles": [
+    4201,
+    4202
+  ],
+  "retiredSources": [
+    52214,
+    52215
+  ],
+  "policyEpoch": 17,
+  "configurationRevision": 6,
+  "executionScriptSha256": "1b027e1efdbb6182ac100fa8549cf78b03f3becf6cebce5a32ef8feda51df8a0",
+  "retiredScriptSha256": "778c4a41fbd98a81ecba652b3c4f3d54bdcb029132e695401208e46f2c49065f",
+  "offlineTests": 29,
+  "offlineLog": "/private/tmp/tiny-finite-resume-retired-tests.log",
+  "offlineLogSha256": "bd55cf5b982ba6fe16d69eaa1b3d919da4af1908206e5761fdcd1db733d4eb6e",
+  "artifacts": {
+    "finite-disposition-20261110004937_A6F6CB58.json": "5443961e7b1300d14e5802cb52e51e5c1760206d3b9b49a92fd759e4c45967d6",
+    "finite-disposition-20261110010459_7A8ABAB7.json": "1d4c5c4ea7bdfafe3ff0f0fa67e86e24afd959389358b501316d153358c171fe",
+    "finite-disposition-final-readback.json": "7fb62cc0a7ef8f785524c7c14c7ccc71a9f3e32736d7444f95fbddaefc33fd98",
+    "finite-protected-after-final-cleanup.json": "caacef668ee5f1f4c7a727e8bd3153d49804da3dfe09ae54a0cc3053b3e670ba",
+    "finite-post-cleanup-http.json": "d19ee53f7c95f52d016a6d43c3d8ae2d9ae12b7b757ef9ad5b05e828ebe48fb3",
+    "execute-finite-disposition.py": "778c4a41fbd98a81ecba652b3c4f3d54bdcb029132e695401208e46f2c49065f",
+    "disposition-replay-test-receipt.json": "5435fc64cbbf384321d4d395890fca05e35216b47317c702477b2236237946e6",
+    "disposition-replay-restart.json": "89b8bd75f03b5e1133d38d90dfd3946c72d4e69d387101de445438177a9d7fdd"
+  },
+  "screenshots": [
+    "output/playwright/finite-approval-first-cleanup-20261110.png",
+    "output/playwright/finite-approval-final-cleanup-20261110.png"
+  ],
+  "limits": [
+    "No physical process termination or occupancy release",
+    "No real scheduling disposition button UI acceptance; formal approval UI and actual disposition HTTP separately verified",
+    "No claim of all product lifecycles or production cluster acceptance"
+  ],
+  "finalDictionaryUiScreenshots": [
+    "output/playwright/dictionary-types-post-disposition-20261110.png",
+    "output/playwright/dictionary-items-post-disposition-20261110.png",
+    "output/playwright/dictionary-overrides-post-disposition-20261110.png"
+  ],
+  "docDriftReview": {
+    "currentTruthReview": 0,
+    "otherReview": 3,
+    "review": "Existing hits are an explicit prohibition of implicit default, a Camunda script profile argument, and the named default tenant in historical acceptance; none grants implicit platform scope.",
+    "log": "/private/tmp/tiny-final-authorization-doc-drift.log"
+  }
+}

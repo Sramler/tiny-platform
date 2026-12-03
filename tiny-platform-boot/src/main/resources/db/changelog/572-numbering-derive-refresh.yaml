@@ -1,0 +1,45 @@
+databaseChangeLog:
+  - changeSet:
+      id: 572-numbering-derive-refresh
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                  authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'OPTIONAL_GESTURE','REFRESH','INDEPENDENT_ACTION',e.action,e.execution_point
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level
+                AND a.enabled AND a.method='GET'
+                AND a.uri IN ('/sys/numbering/governance/quota','/sys/numbering/governance/template-diff','/sys/numbering/rules')
+              JOIN api_resource_binding b ON b.http_method='GET' AND BINARY b.route_template=BINARY a.uri
+                AND b.scope IN ('PLATFORM_OR_TENANT','TENANT')
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.tenant_execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/numbering'
+                AND u.action_key='numbering-template-derive'
+                AND ((a.uri='/sys/numbering/governance/quota' AND e.execution_point='numbering.governance.quota.read')
+                  OR (a.uri='/sys/numbering/governance/template-diff' AND e.execution_point='numbering.governance.template.diff')
+                  OR (a.uri='/sys/numbering/rules' AND e.execution_point='numbering.rule.list'))
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency cmd JOIN api_endpoint target ON target.id=cmd.api_endpoint_id
+                  WHERE cmd.ui_action_id=u.id AND target.enabled AND target.tenant_id=u.tenant_id
+                    AND target.resource_level='TENANT' AND target.method='POST'
+                    AND target.uri='/sys/numbering/governance/derive-missing'
+                    AND cmd.execution_point='numbering.governance.template.derive')
+                AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id AND d.api_endpoint_id=a.id);
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/numbering'
+                AND u.action_key='numbering-template-derive'
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point IN ('numbering.governance.quota.read','numbering.governance.template.diff','numbering.rule.list') AND d.dependency_purpose='REFRESH');
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='NUMBERING_DERIVE_REFRESH_572',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/numbering' AND u.tenant_id <=> v.tenant_id
+                  AND BINARY u.resource_level=BINARY v.scope_type
+                  AND u.action_key='numbering-template-derive'
+                  AND d.execution_point IN ('numbering.governance.quota.read','numbering.governance.template.diff','numbering.rule.list') AND d.dependency_purpose='REFRESH');

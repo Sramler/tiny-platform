@@ -1,0 +1,31 @@
+$kind: http-request
+id: 0400bc01-d0a9-5e4c-9ece-b6f80a206191
+name: GET /idempotent/token
+description: |-
+  仅在 tiny.idempotent.http-api.enabled=true 的环境可用。使用当前会话并启用 allowWrites。
+
+  GET 和 POST 都会创建令牌。无请求体。scope 为可选查询字符串，省略时使用 default。成功返回 200，token 用于后续校验或释放，ttl 单位为秒，expireAt 为服务端本地日期时间。
+
+  实现来源：`tiny-idempotent/tiny-idempotent-spring-boot-starter/src/main/java/com/tiny/platform/infrastructure/idempotent/starter/controller/IdempotentTokenController.java:33`。路由登记状态：conditional-not-registered-in-dev。
+url: "{{baseUrl}}/idempotent/token"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: scope
+    value: "{{scope}}"
+    disabled: true
+    description: String · 可选
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('幂等令牌响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.token).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/GET -idempotent-token.resources/examples
+order: 1000

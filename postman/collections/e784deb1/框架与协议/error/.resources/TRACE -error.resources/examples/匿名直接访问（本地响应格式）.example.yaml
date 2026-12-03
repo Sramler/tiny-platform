@@ -1,0 +1,24 @@
+$kind: http-example
+id: 73af258a-fe1f-51af-867e-b2c14c353aa4
+request:
+  url: "{{baseUrl}}/error"
+  method: TRACE
+  headers:
+    Accept: application/json
+response:
+  statusCode: 405
+  statusText: Method Not Allowed
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "timestamp": "2026-12-02T08:29:03.301Z",
+        "status": 405,
+        "error": "Method Not Allowed",
+        "message": "TRACE method is not allowed",
+        "path": "/error"
+      }
+order: 1000

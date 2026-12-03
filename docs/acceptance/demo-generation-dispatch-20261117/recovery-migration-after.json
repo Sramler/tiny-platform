@@ -1,0 +1,57 @@
+{
+  "time": "2026-11-17T05:07:31.731607+00:00",
+  "identity": [
+    [
+      "tiny_web",
+      "dc67ad14-9914-11f0-8286-9863279b9310"
+    ]
+  ],
+  "generationStates": [
+    [
+      "PREPARING",
+      "READY",
+      "READY",
+      "3"
+    ],
+    [
+      "PUBLISHED",
+      "READY",
+      "READY",
+      "3"
+    ]
+  ],
+  "migration": [
+    [
+      "528-demo-cleanup-recovery-receipt",
+      "EXECUTED"
+    ]
+  ],
+  "runtimePid": 40242,
+  "accountIdentity": {
+    "count": 28,
+    "sha256": "c7bb9c615dac103f296122cfa2aff98bd181a7cbe247b48b82b486be1981b431"
+  },
+  "rolePermissions": {
+    "count": 941,
+    "sha256": "39fb604c39a026de6b7df4beb1b1448d916ea71f2d9c75c98cbdd6343fa7b418"
+  },
+  "assignments": {
+    "count": 43,
+    "sha256": "a7a42be1925ea607aa41d2dc2890574856f4488869996895bb7c05bd88ba5167"
+  },
+  "navigation": {
+    "count": 421,
+    "sha256": "b01e9c85dd2ceb1820e8de988365a9baef4479b2afce8c4b51da1c01988144a1"
+  },
+  "businessRows": [
+    [
+      "0"
+    ]
+  ],
+  "recoveryReceipts": [
+    [
+      "0"
+    ]
+  ],
+  "unchangedBaseline": true
+}

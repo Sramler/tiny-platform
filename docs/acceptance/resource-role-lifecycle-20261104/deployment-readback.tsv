@@ -1,0 +1,16 @@
+deployment	tiny_web	dc67ad14-9914-11f0-8286-9863279b9310
+migration	488-cross-module-reference-contract	EXECUTED
+migration	489-fixed-navigation-prerequisites	EXECUTED
+usage_reference_revision	bigint	NO		0	
+usage_contract	varchar(32)	NO			
+usage_target_path	varchar(255)	NO			
+menu_usage_reference	CREATE TABLE `menu_usage_reference` (\n  `source_menu_id` bigint NOT NULL,\n  `target_menu_id` bigint NOT NULL,\n  `api_endpoint_id` bigint NOT NULL,\n  `usage_kind` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `tenant_id` bigint DEFAULT NULL,\n  `created_by` bigint DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`source_menu_id`,`target_menu_id`,`api_endpoint_id`,`usage_kind`),\n  KEY `idx_menu_usage_target` (`target_menu_id`,`source_menu_id`),\n  KEY `idx_menu_usage_api` (`api_endpoint_id`,`source_menu_id`),\n  CONSTRAINT `fk_menu_usage_api` FOREIGN KEY (`api_endpoint_id`) REFERENCES `api_endpoint` (`id`),\n  CONSTRAINT `fk_menu_usage_source` FOREIGN KEY (`source_menu_id`) REFERENCES `menu` (`id`),\n  CONSTRAINT `fk_menu_usage_target` FOREIGN KEY (`target_menu_id`) REFERENCES `menu` (`id`),\n  CONSTRAINT `ck_menu_usage_distinct` CHECK ((`source_menu_id` <> `target_menu_id`)),\n  CONSTRAINT `ck_menu_usage_kind` CHECK ((`usage_kind` = _utf8mb4'REFERENCE_PICKER'))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+consumer	308	/system/role	5752	/platform/users/governance	22247	/platform/users/reference-options	REFERENCE_PICKER
+consumer	653	/platform/role-assignment-requests	5752	/platform/users/governance	22247	/platform/users/reference-options	REFERENCE_PICKER
+binding	GET	/sys/menus/{id}/usage-references		
+binding	PUT	/sys/menus/{id}/usage-references		
+binding	GET	/platform/users/reference-options	REFERENCE_PICKER	/platform/users/governance
+control-association	PLATFORM	NULL	menu-api-dependencies-change	PUT	/sys/menus/{id}/usage-references
+control-association	PLATFORM	NULL	menu-api-dependencies-read	GET	/sys/menus/{id}/usage-references
+control-association	TENANT	1	menu-api-dependencies-change	PUT	/sys/menus/{id}/usage-references
+control-association	TENANT	1	menu-api-dependencies-read	GET	/sys/menus/{id}/usage-references

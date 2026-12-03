@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "backendTests": 12,
+  "httpInvalidWriteRequests": 14,
+  "frontendTests": 80,
+  "typeCheck": "passed",
+  "runtimePid": 89375,
+  "runtimePort": 9000,
+  "runtime": "Existing IDEA dev DEBUG",
+  "protectedTables": 16,
+  "protectedSnapshotsUnchanged": true,
+  "dataWrites": 0,
+  "permissionChanges": 0,
+  "accountChanges": 0,
+  "policyEpoch": 13,
+  "proposalCount": 4,
+  "scope": [
+    "directories",
+    "pages/menus",
+    "tabs",
+    "buttons",
+    "API endpoints"
+  ],
+  "liveAcceptance": "Existing authorized readonly resource list restored; no new create/edit display grant added. Invalid and duplicate writes validated through real-controller MockMvc and actual uniqueness helpers with controlled JDBC fixtures, not live business mutations.",
+  "concurrency": "Existing REPEATABLE_READ + FOR UPDATE preserved. No DB unique index added and no live concurrent write injection performed."
+}

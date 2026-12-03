@@ -1,0 +1,80 @@
+### Result
+{
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "observedAt": "2026-10-31T02:46:22.531Z",
+  "results": [
+    {
+      "verb": "list",
+      "status": 403,
+      "body": {
+        "detail": "拒绝访问: Current native demo authorization source required",
+        "instance": "/demo/export-usage",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/demo/export-usage",
+        "traceId": "d2ed6e26cb51d5d956aff40584692089",
+        "requestId": "c2d1efaf8bed45ad80ea3d5eb9659a1c"
+      }
+    },
+    {
+      "verb": "create",
+      "commandId": "b5f28f85-0ffb-42cd-8a43-8c92850a2cc9",
+      "status": 403,
+      "traceId": "e4c82235ca71b566474efd46f7a0cd77",
+      "body": {
+        "detail": "拒绝访问: Current native demo authorization source required",
+        "instance": "/demo/export-usage/prepare/create",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/demo/export-usage/prepare/create",
+        "traceId": "e4c82235ca71b566474efd46f7a0cd77",
+        "requestId": "35e04c26e8a24d989cd9b5ac8bc23ab4"
+      }
+    },
+    {
+      "verb": "update",
+      "commandId": "c12a90f4-2ba2-4332-b63c-e701debfe0ce",
+      "status": 403,
+      "traceId": "15b18aca6e1be29688450722cfe09f6a",
+      "body": {
+        "detail": "拒绝访问: Current native demo authorization source required",
+        "instance": "/demo/export-usage/prepare/update",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/demo/export-usage/prepare/update",
+        "traceId": "15b18aca6e1be29688450722cfe09f6a",
+        "requestId": "d2cfec80b0f14a6e89cb5959524b7309"
+      }
+    },
+    {
+      "verb": "delete",
+      "commandId": "1771af0f-82c5-4af0-b116-27e41290c4be",
+      "status": 403,
+      "traceId": "121ca66885a938370ceec11d65e2beb8",
+      "body": {
+        "detail": "拒绝访问: Current native demo authorization source required",
+        "instance": "/demo/export-usage/prepare/delete",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/demo/export-usage/prepare/delete",
+        "traceId": "121ca66885a938370ceec11d65e2beb8",
+        "requestId": "2b7a2ec3fb1a467fa5e6ccce53585f72"
+      }
+    }
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const current=await fetch("/sys/users/current");const actor=await current.json();if(current.status!==200||String(actor.userId??actor.id)!=="1481")throw Error("Exact authenticated actor required");const csrf=await (await fetch("/csrf")).json();const headers={"Content-Type":"application/json",[csrf.headerName]:csrf.token};const results=[];const list=await fetch("/demo/export-usage?page=0&size=1");results.push({verb:"list",status:list.status,body:await list.json()});const definition={"amount":1,"apiKey":null,"attachmentInfo":null,"billable":false,"categoryPath":null,"currency":"CNY","customerName":null,"departmentId":null,"description":null,"discountPercentage":null,"endDate":null,"endTime":null,"maxValue":null,"metadata":null,"minValue":null,"notes":null,"paymentMethod":null,"planTier":"TEST","priority":null,"productCode":"RV20261031DEMOAUTH","productName":"RV 授权拒绝验收","qualityScore":null,"region":null,"searchKeyword":null,"selectedFeatures":null,"startDate":null,"startTime":null,"status":"TEST","tags":null,"taxRate":null,"themeColor":null,"unit":"次","unitPrice":1,"usageDate":"2026-10-31","usageQty":1,"usageTime":null};for(const verb of ["create","update","delete"]){const commandId=crypto.randomUUID();const input=verb==="create"?{definition}:verb==="update"?{id:"1",expectedRevision:"1",definition}:{targets:[{id:"1",revision:"1"}]};const r=await fetch("/demo/export-usage/prepare/"+verb,{method:"POST",headers,body:JSON.stringify({commandId,input,expectedActorId:"1481",expectedScopeType:"PLATFORM",expectedScopeId:null})});results.push({verb,commandId,status:r.status,traceId:r.headers.get("X-Trace-Id"),body:await r.json()});}return {actor:"1481",scope:actor.activeScopeType,observedAt:new Date().toISOString(),results};}');
+```
+### Page
+- Page URL: http://localhost:5173/
+- Page Title: Tiny app
+- Console: 4 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-38-06-206Z.log#L432-L435

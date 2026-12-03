@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 250-tenant-role-list-api-carrier
+      author: codex
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              -- Only materialize the existing tenant permission. Never borrow PLATFORM grants.
+              -- Preserve existing carriers and requirements, including explicit restrictions.
+              INSERT INTO api_endpoint (tenant_id, resource_level, name, title, uri, method,
+                permission, required_permission_id, enabled, created_at, updated_at)
+              SELECT p.tenant_id, 'TENANT', 'tenant-role-list', '查询租户角色', '/sys/roles', 'GET',
+                     p.permission_code, p.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM permission p
+              WHERE p.tenant_id IS NOT NULL AND p.permission_code = 'system:role:list' AND p.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e
+                  WHERE e.tenant_id = p.tenant_id AND e.resource_level = 'TENANT'
+                    AND UPPER(TRIM(e.method)) = 'GET'
+                    AND TRIM(TRAILING '/' FROM e.uri) = '/sys/roles');
+
+              INSERT INTO api_endpoint_permission_requirement (tenant_id, api_endpoint_id,
+                requirement_group, sort_order, permission_id, negated,
+                created_at, created_by, updated_at, updated_by)
+              SELECT e.tenant_id, e.id, 0, 1, p.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint e JOIN permission p
+                ON p.id = e.required_permission_id AND p.tenant_id = e.tenant_id
+              WHERE e.resource_level = 'TENANT' AND e.name = 'tenant-role-list'
+                AND e.uri = '/sys/roles' AND e.method = 'GET' AND e.enabled = 1
+                AND p.permission_code = 'system:role:list' AND p.enabled = 1
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint_permission_requirement r
+                  WHERE r.api_endpoint_id = e.id);

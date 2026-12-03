@@ -1,0 +1,33 @@
+$kind: http-example
+id: 9840abb5-1df3-5ce4-bc1a-6f51399e1a12
+request:
+  url: "{{baseUrl}}/sys/ui-actions/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "31"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "name": "example_button",
+        "title": "演示按钮",
+        "actionKey": "example_read",
+        "pagePath": "/system/user",
+        "presentationKind": "UI_ACTION",
+        "parentMenuId": "30",
+        "parentUiActionId": null,
+        "sort": 10,
+        "enabled": true,
+        "id": "31",
+        "tenantId": "3",
+        "kind": "UI_ACTION"
+      }
+order: 1000

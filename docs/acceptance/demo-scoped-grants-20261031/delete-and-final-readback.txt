@@ -1,0 +1,69 @@
+### Result
+{
+  "listStatus": 200,
+  "list": {
+    "total": "0",
+    "rows": []
+  },
+  "deletedDetailStatus": 500,
+  "deletedDetail": "{\"detail\":\"Bounded actual native decisions required\",\"instance\":\"/demo/export-usage/2\",\"status\":500,\"title\":\"服务器内部错误\",\"code\":50001,\"path\":\"/demo/export-usage/2\",\"traceId\":\"f989866e0b92cbccc4e3024f1aa21b15\",\"requestId\":\"c3f79b1b9bf94f06815135ca25d4bb35\"}",
+  "deletion": [
+    {
+      "url": "http://localhost:5173/demo/export-usage/prepare/delete",
+      "status": 200,
+      "body": {
+        "previewId": "76eaa5dc-eff8-4b15-a918-0bd53cbbf11c",
+        "commandId": "66a48753-e64d-4497-92f2-6e668bd9fc51",
+        "verb": "delete",
+        "inputHash": "fa1915005df730feae087c1dee5a38d40f5a672318ca45e28a00dafcb8513347",
+        "sourceHash": "80cace6acd9629314b67a5288f0112d331f794cd298cd4976a66d6d5dbc0e003",
+        "releaseEpoch": "15",
+        "expiresAt": "2026-10-31T03:19:13.508788Z"
+      },
+      "request": {
+        "commandId": "66a48753-e64d-4497-92f2-6e668bd9fc51",
+        "input": {
+          "targets": [
+            {
+              "id": "2",
+              "revision": "2"
+            }
+          ]
+        },
+        "expectedActorId": "1481",
+        "expectedScopeType": "PLATFORM",
+        "expectedScopeId": null
+      }
+    },
+    {
+      "url": "http://localhost:5173/demo/export-usage/commit/delete",
+      "status": 200,
+      "body": {
+        "mutation": {
+          "commandId": "66a48753-e64d-4497-92f2-6e668bd9fc51",
+          "resultRevision": "3",
+          "affectedIds": [
+            "2"
+          ]
+        }
+      },
+      "request": {
+        "commandId": "66a48753-e64d-4497-92f2-6e668bd9fc51",
+        "previewId": "76eaa5dc-eff8-4b15-a918-0bd53cbbf11c"
+      }
+    }
+  ],
+  "buttons": [
+    "新建"
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const r=await fetch("/demo/export-usage?page=0&size=10");const d=await fetch("/demo/export-usage/2");return {listStatus:r.status,list:await r.json(),deletedDetailStatus:d.status,deletedDetail:await d.text(),deletion:window.__demoAcceptanceDelete??null,buttons:Array.from(document.querySelectorAll("button")).map(x=>x.textContent?.trim()).filter(x=>x&&/新建|生成测试|删除当前|导出当前|导出全部/.test(x))};}');
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 5 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-53-40-168Z.log#L778-L790

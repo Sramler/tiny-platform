@@ -1,0 +1,27 @@
+$kind: http-example
+id: 0812421b-094a-55d7-80b6-50ded7077deb
+request:
+  url: "{{baseUrl}}/scheduling/execution-log/:instanceId/control"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: instanceId
+      value: "83"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "error": "INVALID_NATIVE_CONTROL_COMMAND"
+      }
+order: 3000

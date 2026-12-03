@@ -1,0 +1,23 @@
+$kind: http-example
+id: 39b033b7-354e-5f36-8932-5689eaefcc0d
+request:
+  url: "{{baseUrl}}/process/deployment/:deploymentId"
+  method: DELETE
+  pathVariables:
+    - key: deploymentId
+      value: example-deployment
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "部署删除成功"
+      }
+order: 1000

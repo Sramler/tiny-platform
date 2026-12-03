@@ -1,0 +1,8 @@
+export { default as NumberingRuleManagement } from './pages/NumberingRuleManagement.vue'
+export { configureNumberingUi, useNumberingHost } from './host'
+export type { NumberingPrincipal, NumberingRequestClient, NumberingUiHost } from './host'
+export { createNumberingRoute } from './routes'
+export * from './permissions'
+export * from './api/numbering'
+export * from './ruleEditor'
+export { numberingUiModule } from './module'

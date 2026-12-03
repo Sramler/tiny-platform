@@ -1,0 +1,139 @@
+[
+  {
+    "path": "/system/menu",
+    "landed": "/system/menu",
+    "buttons": [
+      "查询",
+      "重置"
+    ],
+    "tabs": [],
+    "endText": [],
+    "projection": [],
+    "projectionStatus": 200,
+    "events": [
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/self/identity/totp",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/identity/totp",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree",
+        "status": 304
+      }
+    ]
+  },
+  {
+    "path": "/system/audit/authentication",
+    "landed": "/system/audit/authentication",
+    "buttons": [
+      "搜 索",
+      "重 置",
+      "导出 CSV",
+      "展开行"
+    ],
+    "tabs": [],
+    "endText": [],
+    "projection": [],
+    "projectionStatus": 200,
+    "events": [
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "path": "/platform/audit/authentication",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/platform/audit/authentication/summary",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      }
+    ]
+  },
+  {
+    "path": "/system/audit/authorization",
+    "landed": "/exception/503",
+    "buttons": [],
+    "tabs": [],
+    "endText": [],
+    "projection": [],
+    "projectionStatus": 200,
+    "events": [
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/self/security/status",
+        "status": 200
+      },
+      {
+        "path": "/sys/menus/tree",
+        "status": 304
+      },
+      {
+        "path": "/sys/users/current",
+        "status": 200
+      },
+      {
+        "path": "/sys/users/current/avatar",
+        "status": 204
+      },
+      {
+        "path": "/platform/audit/authorization",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "path": "/platform/role-assignment-requests",
+    "error": "page.waitForFunction: Timeout 20000ms exceeded."
+  }
+]

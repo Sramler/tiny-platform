@@ -1,0 +1,77 @@
+{
+  "deployment": {
+    "at": "2026-11-05 16:03:41.000000",
+    "database": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "head": {
+    "digest": "4bff7fad67b48ba46126f605195034f5f3a1050b2d7596c1cbcb6cfb55752a08",
+    "revision": 3
+  },
+  "counts": {
+    "roles": 63,
+    "users": 20,
+    "policy": 17,
+    "sources": 875,
+    "bindings": 940,
+    "assignments": 43
+  },
+  "bindings": [
+    {
+      "point": "demo.usage.native.platform.create",
+      "action": "platform:demo:usage:create"
+    },
+    {
+      "point": "demo.usage.native.platform.create.commit",
+      "action": "platform:demo:usage:create"
+    },
+    {
+      "point": "demo.usage.native.platform.create.prepare",
+      "action": "platform:demo:usage:create"
+    },
+    {
+      "point": "demo.usage.native.tenant.create",
+      "action": "tenant:demo:usage:create"
+    },
+    {
+      "point": "demo.usage.native.tenant.create.commit",
+      "action": "tenant:demo:usage:create"
+    },
+    {
+      "point": "demo.usage.native.tenant.create.prepare",
+      "action": "tenant:demo:usage:create"
+    }
+  ],
+  "sources": [
+    {
+      "scope": "PLATFORM",
+      "action": "platform:demo:usage:create",
+      "digest": "0bef837faa311e0e681d2460d01d18ac2f69ef1cc22fd755e80f2e8c85e553de",
+      "binding": 52159,
+      "receipt": "field-496:52159:a9a1278da75f0827",
+      "scopeId": "platform",
+      "document": "{\"id\":\"field-496:52159:a9a1278da75f0827\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:create\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[],\"fieldRules\":{\"readable\":[],\"writable\":[\"endTime\",\"endDate\",\"status\",\"metadata\",\"notes\",\"customerName\",\"discountPercentage\",\"themeColor\",\"unitPrice\",\"paymentMethod\",\"tags\",\"productName\",\"departmentId\",\"selectedFeatures\",\"searchKeyword\",\"categoryPath\",\"unit\",\"usageQty\",\"maxValue\",\"minValue\",\"amount\",\"currency\",\"taxRate\",\"description\",\"apiKey\",\"priority\",\"startTime\",\"startDate\",\"attachmentInfo\",\"billable\",\"planTier\",\"qualityScore\",\"region\",\"productCode\",\"usageTime\",\"usageDate\"]}}",
+      "conditionDigest": "f9fd0f6641a3acd0c18db1626f3934d908bce14ed1f3f8c4fa11ada1980e3086",
+      "bindingGeneration": 1,
+      "conditionRevision": 0,
+      "conditionGeneration": 1
+    }
+  ],
+  "receipts": [
+    {
+      "digest": "0bef837faa311e0e681d2460d01d18ac2f69ef1cc22fd755e80f2e8c85e553de",
+      "receipt": "field-496:52159:a9a1278da75f0827",
+      "document": "{\"id\":\"field-496:52159:a9a1278da75f0827\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:create\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[],\"fieldRules\":{\"readable\":[],\"writable\":[\"endTime\",\"endDate\",\"status\",\"metadata\",\"notes\",\"customerName\",\"discountPercentage\",\"themeColor\",\"unitPrice\",\"paymentMethod\",\"tags\",\"productName\",\"departmentId\",\"selectedFeatures\",\"searchKeyword\",\"categoryPath\",\"unit\",\"usageQty\",\"maxValue\",\"minValue\",\"amount\",\"currency\",\"taxRate\",\"description\",\"apiKey\",\"priority\",\"startTime\",\"startDate\",\"attachmentInfo\",\"billable\",\"planTier\",\"qualityScore\",\"region\",\"productCode\",\"usageTime\",\"usageDate\"]}}"
+    },
+    {
+      "digest": "a9a1278da75f082794672c638a3192997bfdb4854e78954f88a963cce09dd5fc",
+      "receipt": "grant:19d60b51-e36a-3908-995b-d8e937cdf52a",
+      "document": "{\"id\":\"grant:19d60b51-e36a-3908-995b-d8e937cdf52a\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:create\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    },
+    {
+      "digest": "7623f908f84263eae2dba20330c1e9ecdf78fd2d8625d960515e67ea65ec323a",
+      "receipt": "grant:4288e7c4-b109-39c6-a13a-4ba5b1a837f7",
+      "document": "{\"id\":\"grant:4288e7c4-b109-39c6-a13a-4ba5b1a837f7\",\"scope\":{\"kind\":\"PLATFORM\",\"id\":\"platform\"},\"action\":\"platform:demo:usage:create\",\"resourceType\":\"native-demo-usage-row\",\"allowPolicies\":[]}"
+    }
+  ]
+}

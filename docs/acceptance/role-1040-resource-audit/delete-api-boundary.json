@@ -1,0 +1,35 @@
+{
+  "fixtureCreation": {
+    "page": {
+      "status": 200,
+      "id": "9431"
+    },
+    "act": {
+      "status": 200,
+      "id": "9864"
+    },
+    "api": {
+      "status": 500,
+      "error": "Unable to load a complete valid api_resource_binding snapshot; HTTP authorization is unavailable: Transaction timed out: deadline was Wed Nov 04 01:27:26 CST 2026"
+    }
+  },
+  "fixtureRetry": {
+    "api": {
+      "status": 403,
+      "error": "拒绝访问: Only an exact code-owned business HTTP binding in the current scope is mutable"
+    }
+  },
+  "cancelAndDeny": {
+    "id": 22247,
+    "name": "platform-users-reference-options-get",
+    "path": "/platform/users/reference-options",
+    "read": 200,
+    "confirm": "确认删除 1 项资源？\n删除该资源定义，不是移除关联。子资源、展示授权或接口关联等有效引用会阻止删除。\n取 消确 定",
+    "uiWrites": [],
+    "readAfterCancel": 200,
+    "absentId": 2147483647,
+    "absentBefore": 403,
+    "absentDelete": 403,
+    "absentDetail": "拒绝访问: Current owner carrier required"
+  }
+}

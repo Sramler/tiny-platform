@@ -1,0 +1,4 @@
+$kind: collection
+id: dcba65c6-43e7-5401-9141-822d10233c6c
+name: oauth2/introspect
+order: 8000

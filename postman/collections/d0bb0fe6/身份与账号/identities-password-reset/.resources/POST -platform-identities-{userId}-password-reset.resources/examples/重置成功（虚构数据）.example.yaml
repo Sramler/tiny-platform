@@ -1,0 +1,41 @@
+$kind: http-example
+id: e4714897-9ce6-54d4-b9a6-228d4b9f3bf9
+request:
+  url: "{{baseUrl}}/platform/identities/:userId/password-reset"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: userId
+      value: "42"
+      description: 必填 · Java 类型 String
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000053",
+        "expectedCredentialId": "91",
+        "expectedGeneration": "2",
+        "newPassword": "{{newPassword}}",
+        "confirmAccountChange": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "11",
+        "scopeType": "PLATFORM",
+        "tenantId": null,
+        "permissionsVersion": "example-version",
+        "targetUserId": "42",
+        "affectedRealm": "GLOBAL",
+        "targetRequiresRelogin": true
+      }
+order: 1000

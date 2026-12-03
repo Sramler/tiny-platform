@@ -1,0 +1,4 @@
+$kind: collection
+id: 1a44cd2b-14b7-50c5-b2e6-dafd3c995cb1
+name: .well-known/oauth-protected-resource
+order: 2000

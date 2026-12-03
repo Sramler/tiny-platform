@@ -1,0 +1,38 @@
+$kind: http-example
+id: a5798d78-6af6-5e2d-acf9-b88107ea8123
+request:
+  url: "{{baseUrl}}/demo/export-usage/:id/edit"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填，从列表或编辑候选读取目标的正整数十进制 ID。
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "42",
+        "revision": "3",
+        "definition": {
+          "productCode": "DEMO",
+          "description": "导出演示"
+        },
+        "fieldAccess": {
+          "readable": [
+            "productCode",
+            "description"
+          ],
+          "writable": [
+            "description"
+          ]
+        }
+      }
+order: 1000

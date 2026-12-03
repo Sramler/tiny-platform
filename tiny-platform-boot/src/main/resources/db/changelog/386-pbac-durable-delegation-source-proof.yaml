@@ -1,0 +1,301 @@
+databaseChangeLog:
+  - changeSet:
+      id: 386-pbac-durable-delegation-source-proof
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_authorization_source_revision (
+                source_kind VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_id BIGINT NOT NULL,
+                generation BIGINT NOT NULL,
+                PRIMARY KEY(source_kind,source_id), CHECK(generation > 0)
+              );
+              CREATE TABLE pbac_grant_condition (
+                role_permission_id BIGINT NOT NULL PRIMARY KEY,
+                condition_document TEXT NOT NULL,
+                revision BIGINT NOT NULL DEFAULT 0,
+                FOREIGN KEY(role_permission_id) REFERENCES role_permission(id) ON DELETE CASCADE,
+                CHECK(JSON_VALID(condition_document)), CHECK(revision >= 0)
+              );
+              CREATE TABLE pbac_delegation (
+                id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+                command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                parent_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                source_proof MEDIUMTEXT NOT NULL,
+                token_security_version VARCHAR(128) NOT NULL,
+                token_not_before DATETIME(6) NOT NULL,
+                authenticated_until DATETIME(6) NOT NULL,
+                expires_at DATETIME(6) NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                FOREIGN KEY(parent_id) REFERENCES pbac_delegation(id),
+                CHECK(expires_at <= authenticated_until)
+              );
+              CREATE TABLE pbac_delegation_claim (
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                position_no INT NOT NULL,
+                subject_id BIGINT NOT NULL,
+                scope_type VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                scope_id BIGINT NULL,
+                action_code VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                resource_type VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                resource_id VARCHAR(128) NOT NULL,
+                resource_revision VARCHAR(19) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                input_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                PRIMARY KEY(delegation_id,position_no),
+                FOREIGN KEY(delegation_id) REFERENCES pbac_delegation(id),
+                CHECK(position_no >= 0 AND position_no < 2048),
+                CHECK((scope_type='PLATFORM' AND scope_id IS NULL) OR (scope_type='TENANT' AND scope_id > 0))
+              );
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'ASSIGNMENT', id, 1 FROM `role_assignment`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_assignment_insert AFTER INSERT ON `role_assignment` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('ASSIGNMENT',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_assignment_update AFTER UPDATE ON `role_assignment` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.principal_type <=> OLD.principal_type) OR NOT (NEW.principal_id <=> OLD.principal_id) OR NOT (NEW.role_id <=> OLD.role_id) OR NOT (NEW.scope_type <=> OLD.scope_type) OR NOT (NEW.scope_id <=> OLD.scope_id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.status <=> OLD.status) OR NOT (NEW.start_time <=> OLD.start_time) OR NOT (NEW.end_time <=> OLD.end_time) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('ASSIGNMENT',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_assignment_delete AFTER DELETE ON `role_assignment` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('ASSIGNMENT',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'HIERARCHY', id, 1 FROM `role_hierarchy`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_hierarchy_insert AFTER INSERT ON `role_hierarchy` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('HIERARCHY',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_hierarchy_update AFTER UPDATE ON `role_hierarchy` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.parent_role_id <=> OLD.parent_role_id) OR NOT (NEW.child_role_id <=> OLD.child_role_id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('HIERARCHY',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_hierarchy_delete AFTER DELETE ON `role_hierarchy` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('HIERARCHY',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'ROLE_PERMISSION', id, 1 FROM `role_permission`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_permission_insert AFTER INSERT ON `role_permission` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('ROLE_PERMISSION',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_permission_update AFTER UPDATE ON `role_permission` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.role_id <=> OLD.role_id) OR NOT (NEW.permission_id <=> OLD.permission_id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('ROLE_PERMISSION',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_permission_delete AFTER DELETE ON `role_permission` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('ROLE_PERMISSION',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'ROLE', id, 1 FROM `role`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_insert AFTER INSERT ON `role` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('ROLE',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_update AFTER UPDATE ON `role` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.role_level <=> OLD.role_level) OR NOT (NEW.enabled <=> OLD.enabled) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('ROLE',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_role_delete AFTER DELETE ON `role` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('ROLE',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'PERMISSION', id, 1 FROM `permission`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_permission_insert AFTER INSERT ON `permission` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('PERMISSION',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_permission_update AFTER UPDATE ON `permission` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.permission_code <=> OLD.permission_code) OR NOT (NEW.enabled <=> OLD.enabled) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('PERMISSION',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_permission_delete AFTER DELETE ON `permission` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('PERMISSION',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'MEMBERSHIP', id, 1 FROM `tenant_user`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_tenant_user_insert AFTER INSERT ON `tenant_user` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('MEMBERSHIP',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_tenant_user_update AFTER UPDATE ON `tenant_user` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.tenant_id <=> OLD.tenant_id) OR NOT (NEW.user_id <=> OLD.user_id) OR NOT (NEW.status <=> OLD.status) OR NOT (NEW.joined_at <=> OLD.joined_at) OR NOT (NEW.left_at <=> OLD.left_at) OR NOT (NEW.revision <=> OLD.revision) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('MEMBERSHIP',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_tenant_user_delete AFTER DELETE ON `tenant_user` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('MEMBERSHIP',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'TENANT', id, 1 FROM `tenant`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_tenant_insert AFTER INSERT ON `tenant` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('TENANT',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_tenant_update AFTER UPDATE ON `tenant` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.enabled <=> OLD.enabled) OR NOT (NEW.lifecycle_status <=> OLD.lifecycle_status) OR NOT (NEW.expires_at <=> OLD.expires_at) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('TENANT',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_tenant_delete AFTER DELETE ON `tenant` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('TENANT',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'USER', id, 1 FROM `user`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_user_insert AFTER INSERT ON `user` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('USER',NEW.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_user_update AFTER UPDATE ON `user` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.id <=> OLD.id) OR NOT (NEW.enabled <=> OLD.enabled) OR NOT (NEW.account_non_expired <=> OLD.account_non_expired) OR NOT (NEW.account_non_locked <=> OLD.account_non_locked) OR NOT (NEW.credentials_non_expired <=> OLD.credentials_non_expired) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('USER',NEW.id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_user_delete AFTER DELETE ON `user` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('USER',OLD.id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            sql: INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) SELECT 'CONDITION', role_permission_id, 1 FROM `pbac_grant_condition`;
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_pbac_grant_condition_insert AFTER INSERT ON `pbac_grant_condition` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('CONDITION',NEW.role_permission_id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_pbac_grant_condition_update AFTER UPDATE ON `pbac_grant_condition` FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.role_permission_id <=> OLD.role_permission_id) OR NOT (NEW.condition_document <=> OLD.condition_document) OR NOT (NEW.revision <=> OLD.revision) THEN
+                  INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                  VALUES('CONDITION',NEW.role_permission_id,1)
+                  ON DUPLICATE KEY UPDATE generation=generation+1
+                ;
+                END IF;
+              END
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER pbac_rev_pbac_grant_condition_delete AFTER DELETE ON `pbac_grant_condition` FOR EACH ROW
+                INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+                VALUES('CONDITION',OLD.role_permission_id,1)
+                ON DUPLICATE KEY UPDATE generation=generation+1

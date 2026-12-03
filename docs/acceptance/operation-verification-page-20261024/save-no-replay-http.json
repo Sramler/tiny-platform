@@ -1,0 +1,30 @@
+[
+  {
+    "time": "2026-10-24 21:51:16.396",
+    "method": "PUT",
+    "path": "/sys/api-endpoints/{id}/operation-verification",
+    "status": 428,
+    "requestId": "8a2e179ed7a546349a046c5f321233dd"
+  },
+  {
+    "time": "2026-10-24 21:51:16.508",
+    "method": "GET",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "73e29ae7f8a34b6e9e53cb7ed50746e7"
+  },
+  {
+    "time": "2026-10-24 21:51:21.565",
+    "method": "POST",
+    "path": "/self/security/operation-verification",
+    "status": 200,
+    "requestId": "203e85a3a6c145aea2cf6268c7163d78"
+  },
+  {
+    "time": "2026-10-24 21:51:21.628",
+    "method": "DELETE",
+    "path": "/self/security/operation-verification",
+    "status": 204,
+    "requestId": "c510739a418a4682b8083caa8dce2114"
+  }
+]

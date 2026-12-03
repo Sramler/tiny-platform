@@ -1,0 +1,10 @@
+execution_point	action
+api-endpoint.edit-read	access:api-endpoint:edit
+ui-action.edit-read	access:ui-action:edit
+menu.carrier.edit-read	access:menu:update
+identity.global.edit-read	platform:identity:update
+platform-tenant.profile.edit-read	platform:tenant:profile:update
+demo.usage.native.platform.create.result	platform:demo:usage:create
+demo.usage.native.platform.update.result	platform:demo:usage:update
+demo.usage.native.tenant.create.result	tenant:demo:usage:create
+demo.usage.native.tenant.update.result	tenant:demo:usage:update

@@ -1,0 +1,11 @@
+{
+  "routes": 406,
+  "allRouteFieldsAndOrderEqual": true,
+  "sha256": "d146501c481930891dbd1d7947846f7d32ceb5693634b6dd1a8c2842add50ce0",
+  "samePointArgumentsRemoved": 300,
+  "linkageUnchanged": true,
+  "sourceSha256": {
+    "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/ApiResourceDeclarations.java": "3e193cb82dfcefc64e10b45d3062ca2d26a1c8569ab8455c253c5303c8787fc1",
+    "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/pbac/CoreApiResourceDeclarations.java": "bcc0bcdad9a371d77c7813e54de4fdcc0f4525d9688ed9578e309d3762886d7f"
+  }
+}

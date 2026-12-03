@@ -1,0 +1,30 @@
+$kind: http-request
+id: 12056b1c-e232-5b63-a091-607ec7c88c90
+name: GET /sys/organization-affiliations/user/{userId}
+description: |-
+  GET /sys/organization-affiliations/user/{userId}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `userId`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path userId 取租户成员的账号 ID。返回账号的可见组织归属及修订号。 使用当前获准的租户会话。示例数据为虚构。
+
+  实现来源：`tiny-workforce/tiny-workforce-web/src/main/java/com/tiny/platform/application/controller/org/OrganizationAffiliationController.java:12`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/organization-affiliations/user/:userId"
+method: GET
+pathVariables:
+  - key: userId
+    value: "{{userId}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("组织响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-organization-affiliations-user-{userId}.resources/examples
+order: 1000

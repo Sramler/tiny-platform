@@ -1,0 +1,31 @@
+$kind: http-example
+id: 1a783ec4-66cf-58ba-a578-b26cdbd154fb
+request:
+  url: "{{baseUrl}}/sys/scheduling/audits/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "91"
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "record": {
+          "id": "91",
+          "recordTenantId": "3",
+          "objectType": "TASK",
+          "objectId": "86",
+          "action": "UPDATE",
+          "performedBy": "42",
+          "createdAt": "2026-12-02T12:00:00"
+        },
+        "detail": null
+      }
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-example
+id: 3bc5deb2-2477-519b-a652-c637eb15198a
+request:
+  url: "{{baseUrl}}/.well-known/oauth-protected-resource"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "resource": "http://localhost:9000",
+        "bearer_methods_supported": [
+          "header"
+        ],
+        "tls_client_certificate_bound_access_tokens": true
+      }
+order: 1000

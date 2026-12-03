@@ -1,0 +1,45 @@
+$kind: http-request
+id: 7462b9f7-f573-5fee-9c9b-542a660512fe
+name: POST /sys/tenant-memberships/{id}/suspend
+description: |-
+  POST /sys/tenant-memberships/{id}/suspend
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path 使用成员关系 ID。Body 只传 expectedRevision。 成员 ID 和修订号取同一条最新记录。expectedRevision 为非负十进制字符串，最大为有符号 64 位整数。变更后刷新列表并使用新 revision。
+
+  使用获准的同源 Session。提交使用该会话的 CSRF。保存示例中的 ID、修订号和邀请截止时间为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/TenantMembershipController.java:69`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenant-memberships/:id/suspend"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "expectedRevision": "{{membershipRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("成员管理响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body["membershipId"]).to.be.a("string").and.not.empty; });
+    language: text/javascript
+examples: ./.resources/POST -sys-tenant-memberships-{id}-suspend.resources/examples
+order: 1000

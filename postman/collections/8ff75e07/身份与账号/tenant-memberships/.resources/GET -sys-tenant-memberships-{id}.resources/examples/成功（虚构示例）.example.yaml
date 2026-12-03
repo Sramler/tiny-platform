@@ -1,0 +1,26 @@
+$kind: http-example
+id: c32b2ab2-b081-588d-bf37-5b915668f098
+request:
+  url: "{{baseUrl}}/sys/tenant-memberships/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "membershipId": "71",
+        "userId": "42",
+        "tenantId": "3",
+        "status": "ACTIVE",
+        "revision": "4"
+      }
+order: 1000

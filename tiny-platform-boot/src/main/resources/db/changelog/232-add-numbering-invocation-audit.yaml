@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 232-add-numbering-invocation-audit
+      author: codex
+      changes:
+        - addColumn:
+            tableName: document_number_allocation
+            columns:
+              - column:
+                  name: call_entry
+                  type: VARCHAR(32)
+                  defaultValue: LEGACY
+                  constraints: { nullable: false }
+              - column: { name: actor_id, type: VARCHAR(128) }
+              - column: { name: correlation_id, type: VARCHAR(128) }
+              - column:
+                  name: node_id
+                  type: VARCHAR(128)
+                  defaultValue: legacy
+                  constraints: { nullable: false }
+        - createIndex:
+            tableName: document_number_allocation
+            indexName: idx_numbering_allocation_invocation
+            columns:
+              - column: { name: tenant_id }
+              - column: { name: call_entry }
+              - column: { name: created_at }

@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 574-scheduling-executor-reference-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled
+                AND u.page_path IN ('/scheduling/task','/platform/scheduling')
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id <=> u.tenant_id AND BINARY a.resource_level=BINARY u.resource_level AND a.method='GET'
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+                AND BINARY b.route_template=BINARY a.uri AND BINARY b.scope=BINARY u.resource_level
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY CASE u.resource_level WHEN 'PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND d.dependency_purpose='REFERENCE_QUERY'
+                AND u.action_key IN ('scheduling-task-create','scheduling-task-update')
+                AND ((u.page_path='/scheduling/task' AND u.resource_level='TENANT'
+                  AND a.uri='/sys/scheduling/executors' AND e.execution_point='tenant.scheduling.executor.list')
+                OR (u.page_path='/platform/scheduling' AND u.resource_level='PLATFORM'
+                  AND a.uri='/platform/scheduling/executors' AND e.execution_point='platform.scheduling.executor.list'));
+
+              UPDATE ui_action u SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.page_path IN ('/scheduling/task','/platform/scheduling')
+                AND u.action_key IN ('scheduling-task-create','scheduling-task-update')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point IN ('tenant.scheduling.executor.list','platform.scheduling.executor.list'));
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='SCHEDULING_EXECUTOR_REFERENCE_POINTS_574',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.enabled AND u.page_path IN ('/scheduling/task','/platform/scheduling') AND u.tenant_id <=> v.tenant_id AND BINARY u.resource_level=BINARY v.scope_type
+                  AND u.action_key IN ('scheduling-task-create','scheduling-task-update')
+                  AND d.execution_point IN ('tenant.scheduling.executor.list','platform.scheduling.executor.list'));

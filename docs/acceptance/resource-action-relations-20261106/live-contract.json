@@ -1,0 +1,435 @@
+[
+  {
+    "check": "read page definitions",
+    "method": "GET",
+    "path": "/sys/menus?parentId=322&name=export-test-data",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "read existing edit business permission",
+    "method": "GET",
+    "path": "/sys/api-endpoints/22167/requirements",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "role source baseline",
+    "method": "GET",
+    "path": "/sys/roles/1040/navigation-grants",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "confirm no previous test resource",
+    "method": "GET",
+    "path": "/sys/menus?name=rv20261106-action-relation-a",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "create dedicated resource",
+    "method": "POST",
+    "path": "/sys/menus",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "read empty business permission",
+    "method": "GET",
+    "path": "/sys/menus/9432/requirements",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "configure existing action reference without role grant",
+    "method": "PUT",
+    "path": "/sys/menus/9432/requirements",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "read association revision",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "save association",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "read association after command",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "same-action relation save/read",
+    "passed": true
+  },
+  {
+    "check": "same action on distinct resource identifiers",
+    "resource": 9432,
+    "passed": true
+  },
+  {
+    "check": "read association revision",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "save association",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 400,
+    "passed": true,
+    "problem": {
+      "title": "Bad Request",
+      "detail": "关联业务动作与接口实际执行动作不一致"
+    }
+  },
+  {
+    "check": "read association after command",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "mixed invalid relation is atomic",
+    "passed": true
+  },
+  {
+    "check": "read association revision",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "save association",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 409,
+    "passed": true,
+    "problem": {
+      "title": "Conflict",
+      "detail": "关联已变化，请重新加载后编辑"
+    }
+  },
+  {
+    "check": "read association after command",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "stale revision preserves association",
+    "passed": true
+  },
+  {
+    "check": "read association revision",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "save association",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 400,
+    "passed": true,
+    "problem": {
+      "title": "Bad Request",
+      "detail": "关联业务动作与接口实际执行动作不一致"
+    }
+  },
+  {
+    "check": "read association after command",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "view endpoint cannot inherit edit by checkbox",
+    "passed": true
+  },
+  {
+    "check": "read association revision",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "save association",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 400,
+    "passed": true,
+    "problem": {
+      "title": "Bad Request",
+      "detail": "读取、参照和刷新用途仅支持 GET 或 HEAD 接口"
+    }
+  },
+  {
+    "check": "read association after command",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "write endpoint cannot become refresh",
+    "passed": true
+  },
+  {
+    "check": "retired ID-only command rejected",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 400,
+    "passed": true,
+    "problem": {
+      "code": 40001,
+      "title": "参数校验失败",
+      "detail": "请求体格式错误或包含不支持的字段值",
+      "traceId": "a39aa23c4572473c0598a7d72bcf32d1"
+    }
+  },
+  {
+    "check": "resource definition cannot inject business permission",
+    "method": "PUT",
+    "path": "/sys/menus/9432",
+    "status": 400,
+    "passed": true,
+    "problem": {
+      "code": 40001,
+      "title": "参数校验失败",
+      "detail": "请求体格式错误或包含不支持的字段值",
+      "traceId": "10d660f71f1be41de7e8f70172712b4b"
+    }
+  },
+  {
+    "check": "read preserved business permission",
+    "method": "GET",
+    "path": "/sys/menus/9432/requirements",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "business action removal cannot break current-action relation",
+    "method": "PUT",
+    "path": "/sys/menus/9432/requirements",
+    "status": 409,
+    "passed": true,
+    "problem": {
+      "title": "Conflict",
+      "detail": "业务权限变更将破坏现有同动作接口关联，请先调整关联"
+    }
+  },
+  {
+    "check": "read business permission after rejection",
+    "method": "GET",
+    "path": "/sys/menus/9432/requirements",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "rejected permission reference change is atomic",
+    "passed": true
+  },
+  {
+    "check": "read association revision",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "save association",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "read association after command",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "read role composition with independent prerequisite",
+    "method": "GET",
+    "path": "/sys/roles/1040/navigation-grants",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "independent prerequisite remains independently authorized",
+    "passed": true
+  },
+  {
+    "check": "confirm no previous test resource",
+    "method": "GET",
+    "path": "/sys/menus?name=rv20261106-action-relation-b",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "create dedicated resource",
+    "method": "POST",
+    "path": "/sys/menus",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "read empty business permission",
+    "method": "GET",
+    "path": "/sys/menus/9433/requirements",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "configure existing action reference without role grant",
+    "method": "PUT",
+    "path": "/sys/menus/9433/requirements",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "read association revision",
+    "method": "GET",
+    "path": "/sys/menus/9433/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "save association",
+    "method": "PUT",
+    "path": "/sys/menus/9433/api-dependencies",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "read association after command",
+    "method": "GET",
+    "path": "/sys/menus/9433/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "same-action relation save/read",
+    "passed": true
+  },
+  {
+    "check": "same action on distinct resource identifiers",
+    "resource": 9433,
+    "passed": true
+  },
+  {
+    "check": "role source after resource-only writes",
+    "method": "GET",
+    "path": "/sys/roles/1040/navigation-grants",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "role selectedKeys unchanged",
+    "passed": true
+  },
+  {
+    "check": "role businessPermissionIds unchanged",
+    "passed": true
+  },
+  {
+    "check": "role revision unchanged",
+    "passed": true
+  },
+  {
+    "check": "role businessRevision unchanged",
+    "passed": true
+  },
+  {
+    "check": "cleanup read relation",
+    "method": "GET",
+    "path": "/sys/menus/9433/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "cleanup detach test relations",
+    "method": "PUT",
+    "path": "/sys/menus/9433/api-dependencies",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "cleanup read business requirements",
+    "method": "GET",
+    "path": "/sys/menus/9433/requirements",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "cleanup clear test requirements",
+    "method": "PUT",
+    "path": "/sys/menus/9433/requirements",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "cleanup delete test resource",
+    "method": "DELETE",
+    "path": "/sys/menus/9433",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "cleanup read relation",
+    "method": "GET",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "cleanup detach test relations",
+    "method": "PUT",
+    "path": "/sys/menus/9432/api-dependencies",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "cleanup read business requirements",
+    "method": "GET",
+    "path": "/sys/menus/9432/requirements",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "check": "cleanup clear test requirements",
+    "method": "PUT",
+    "path": "/sys/menus/9432/requirements",
+    "status": 204,
+    "passed": true
+  },
+  {
+    "check": "cleanup delete test resource",
+    "method": "DELETE",
+    "path": "/sys/menus/9432",
+    "status": 204,
+    "passed": true
+  }
+]

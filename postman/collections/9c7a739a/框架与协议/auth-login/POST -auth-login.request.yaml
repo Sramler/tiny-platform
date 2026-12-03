@@ -1,0 +1,47 @@
+$kind: http-request
+id: 741d0ba5-4c7e-5443-9233-5fafc2ae2bf2
+name: POST /auth/login
+description: |-
+  使用用户名和密码开始 Web Session 登录。
+
+  请求体使用 application/x-www-form-urlencoded。username、password 必填，仅在本地私有变量填写。tenantCode 可选：租户登录填有效租户编码，平台登录省略该字段。redirect 可选，填站内相对路径，例如 /。
+
+  点击 Send 时，前置脚本自动从同源 GET /csrf 获取 token，并在同一 Cookie 会话中发送响应指定的 CSRF 请求头。登录无需开启 allowWrites。
+
+  此接口通过 Location 导航。302 可能跳转到目标页、TOTP 验证或绑定页，或者 /login?error=true。不能只凭 302 判断登录成功。完成所需 MFA 后，使用同一 Cookie 会话请求 GET /sys/users/current 确认身份。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/DefaultSecurityConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: urlencoded
+  content:
+    - key: username
+      value: "{{username}}"
+      description: 必填，账号名
+    - key: password
+      value: "{{password}}"
+      description: 必填，账号密码，仅保存在私有变量
+    - key: tenantCode
+      value: "{{tenantCode}}"
+      disabled: true
+      description: 租户登录时显式启用；省略表示尝试平台登录，后端仍校验资格。
+    - key: redirect
+      value: /
+      disabled: true
+      description: 可选，站内相对路径
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); });"
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('登录返回导航响应', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.be.a('string').and.not.empty; });
+      pm.test('密码认证未返回登录错误', () => { pm.expect(pm.response.headers.get('Location') || '').not.to.match(/(?:[?&])error=true(?:&|$)/); });
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/POST -auth-login.resources/examples
+order: 1000

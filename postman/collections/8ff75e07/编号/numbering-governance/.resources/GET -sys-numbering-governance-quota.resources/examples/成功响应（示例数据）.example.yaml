@@ -1,0 +1,26 @@
+$kind: http-example
+id: 5165e298-1c4d-5895-be24-24713bbb9521
+request:
+  url: "{{baseUrl}}/sys/numbering/governance/quota"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "tenantId": "42",
+        "planCode": "demo",
+        "ruleLimit": 10,
+        "monthlyAllocationLimit": 1000,
+        "ruleUsage": 2,
+        "monthlyAllocationUsage": 42,
+        "usageMonth": "2026-12"
+      }
+order: 1000

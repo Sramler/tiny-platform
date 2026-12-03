@@ -1,0 +1,11 @@
+{
+  "oldPid": 5335,
+  "pid": 8863,
+  "classpathHash": "f778cd637ea27b0bfab26f67f0d2d7c33c8d0680a939c34f316da89b655934c9",
+  "profile": "dev",
+  "log": "/private/tmp/tiny-disposition-replay-dev.log",
+  "startedAt": "2026-11-10T01:00:01+0800",
+  "readyAt": "2026-11-10T01:00:33.403+08:00",
+  "liquibase": "Database is up to date, no changesets to execute",
+  "logSha256AtRead": "0a7e45e2941e2fcf5055e808bc2bee78eccc70af4f9c7b2ee477b24c663742d5"
+}

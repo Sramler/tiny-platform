@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 417-native-numbering-publication-authorization
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              CREATE TABLE numbering_publication_authorization (
+                schedule_id BIGINT NOT NULL PRIMARY KEY,
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                input_hash CHAR(64) NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                CONSTRAINT fk_numbering_publication_schedule FOREIGN KEY(schedule_id) REFERENCES numbering_rule_publication_schedule(id),
+                CONSTRAINT fk_numbering_publication_delegation FOREIGN KEY(delegation_id) REFERENCES pbac_delegation(id),
+                CONSTRAINT ck_numbering_publication_hash CHECK(input_hash REGEXP '^[a-f0-9]{64}$')
+              ) ENGINE=InnoDB;
+  - changeSet:
+      id: 417-native-numbering-publication-original-proof-immutable
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER tr_numbering_publication_original_guard BEFORE UPDATE ON numbering_publication_authorization FOR EACH ROW
+              BEGIN
+                IF NOT (OLD.schedule_id<=>NEW.schedule_id) OR NOT (OLD.delegation_id<=>NEW.delegation_id)
+                  OR NOT (OLD.input_hash<=>NEW.input_hash) OR NOT (OLD.created_at<=>NEW.created_at) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Original numbering publication authorization is immutable';
+                END IF;
+              END

@@ -1,0 +1,32 @@
+$kind: http-request
+id: ae3b7eb4-8a95-53c2-91c8-497dd42d2c92
+name: GET /sys/roles/{id}/members
+description: |-
+  GET /sys/roles/{id}/members
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为角色 ID。无查询参数，返回当前可见直接成员。assignmentId 用于移除成员。
+
+  使用获准的租户活动作用域。示例角色、成员和权限为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleMemberController.java:16`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id/members"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户角色响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-{id}-members.resources/examples
+order: 1000

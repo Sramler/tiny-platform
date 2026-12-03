@@ -1,0 +1,29 @@
+$kind: http-example
+id: e129adb0-57b9-5c4e-a010-18e0a7482a2f
+request:
+  url: "{{tinyWebBaseUrl}}/.well-known/oauth-authorization-server"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "issuer": "http://localhost:8080",
+        "authorization_endpoint": "http://localhost:8080/oauth2/authorize",
+        "token_endpoint": "http://localhost:8080/oauth2/token",
+        "jwks_uri": "http://localhost:8080/oauth2/jwks",
+        "code_challenge_methods_supported": [
+          "S256"
+        ],
+        "response_types_supported": [
+          "code"
+        ]
+      }
+order: 1000

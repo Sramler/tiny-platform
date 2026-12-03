@@ -1,0 +1,1863 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/audit/authentication",
+      "parentActionKey": null,
+      "actionKey": "audit-authentication-export",
+      "title": "导出审计记录",
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthenticationAudit.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:audit:authentication:export",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authentication/export"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/audit/authorization",
+      "parentActionKey": null,
+      "actionKey": "audit-authorization-export",
+      "title": "导出审计记录",
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:audit:authorization:export",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization/export"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/system/audit/authorization",
+      "parentActionKey": null,
+      "actionKey": "audit-authorization-purge",
+      "title": "清理过期授权审计",
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "audit:authorization:purge",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/platform/audit/authorization/purge"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization"
+        },
+        {
+          "method": "GET",
+          "uri": "/platform/audit/authorization/summary"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-view",
+      "title": "查看导出任务",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:export:task:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/platform/export/tasks/{taskId}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-download",
+      "title": "下载导出文件",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:export:download",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/export/task/{taskId}/download"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-create",
+      "title": "创建导出任务",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTaskExamples.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [],
+      "noApiReason": "仅打开导出示例抽屉；实际同步和异步提交分别登记"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-create",
+      "title": "新增示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:demo:usage:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/create"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/create"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-update",
+      "title": "编辑示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:demo:usage:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/{id}/edit"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/update"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/update"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-delete",
+      "title": "删除示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:demo:usage:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/delete"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-generate",
+      "title": "生成示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:demo:usage:generate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/generate"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/generate"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/generate/{jobId}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-clear",
+      "title": "清理选中示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:demo:usage:clear",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/clear"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/clear"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-view",
+      "title": "查看示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:demo:usage:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/{id}"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-export-sync",
+      "title": "同步导出",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/sync"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/sync"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-export-async",
+      "title": "异步导出",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/async"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/async"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-basic",
+      "actionKey": "self-profile-save",
+      "title": "保存本人资料",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:profile:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "platform:self:profile:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/self/identity/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-password",
+      "actionKey": "self-password-change",
+      "title": "修改本人密码",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:credential:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "platform:self:credential:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/password"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-basic",
+      "actionKey": "self-avatar-write",
+      "title": "上传本人头像",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:avatar:write",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "platform:user:avatar:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/prepare"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-basic",
+      "actionKey": "self-avatar-delete",
+      "title": "删除本人头像",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:avatar:delete",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "platform:user:avatar:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/delete-prepare"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/users/current/avatar"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/audit/authentication",
+      "parentActionKey": null,
+      "actionKey": "audit-authentication-export",
+      "title": "导出审计记录",
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthenticationAudit.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "audit:authentication:export",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authentication/export"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/audit/authorization",
+      "parentActionKey": null,
+      "actionKey": "audit-authorization-export",
+      "title": "导出审计记录",
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "audit:authorization:export",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization/export"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/system/audit/authorization",
+      "parentActionKey": null,
+      "actionKey": "audit-authorization-purge",
+      "title": "清理过期授权审计",
+      "evidence": [
+        "tiny-platform-ui/packages/audit-ui/src/pages/audit/AuthorizationAudit.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "audit:authorization:purge",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "DELETE",
+          "uri": "/sys/audit/authorization/purge"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/audit/authorization/summary"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-view",
+      "title": "查看导出任务",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "export:task:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/export/tasks/{taskId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-download",
+      "title": "下载导出文件",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTask.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:export:download",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/export/task/{taskId}/download"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-create",
+      "title": "创建导出任务",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTaskExamples.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [],
+      "noApiReason": "仅打开导出示例抽屉；实际同步和异步提交分别登记"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-create",
+      "title": "新增示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:demo:usage:create",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/create"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/create"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-update",
+      "title": "编辑示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:demo:usage:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/{id}/edit"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/update"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/update"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-delete",
+      "title": "删除示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:demo:usage:delete",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/delete"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/delete"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-generate",
+      "title": "生成示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:demo:usage:generate",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/generate"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/generate"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/generate/{jobId}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-clear",
+      "title": "清理选中示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:demo:usage:clear",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/prepare/clear"
+        },
+        {
+          "method": "POST",
+          "uri": "/demo/export-usage/commit/clear"
+        },
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-usage-view",
+      "title": "查看示例数据",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:demo:usage:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/demo/export-usage/{id}"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-export-sync",
+      "title": "同步导出",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/sync"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/sync"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/testData",
+      "parentActionKey": null,
+      "actionKey": "demo-export-async",
+      "title": "异步导出",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/async"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/async"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-basic",
+      "actionKey": "self-profile-save",
+      "title": "保存本人资料",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:profile:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "system:self:profile:update",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile"
+        },
+        {
+          "method": "PUT",
+          "uri": "/self/identity/profile"
+        },
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-password",
+      "actionKey": "self-password-change",
+      "title": "修改本人密码",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:credential:read",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "system:self:credential:change",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/password"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-basic",
+      "actionKey": "self-avatar-write",
+      "title": "上传本人头像",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:avatar:write",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "system:user:avatar:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/prepare"
+        },
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-basic",
+      "actionKey": "self-avatar-delete",
+      "title": "删除本人头像",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:avatar:delete",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "system:user:avatar:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/sys/users/current/avatar/delete-prepare"
+        },
+        {
+          "method": "DELETE",
+          "uri": "/sys/users/current/avatar"
+        },
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/profile/setting",
+      "parentActionKey": null,
+      "actionKey": "self-basic",
+      "title": "基本信息",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:profile:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/profile/setting",
+      "parentActionKey": null,
+      "actionKey": "self-password",
+      "title": "修改密码",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:credential:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/profile/setting",
+      "parentActionKey": null,
+      "actionKey": "self-security",
+      "title": "安全设置",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:totp:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-totp-revoke",
+      "title": "撤销本人TOTP",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:self:totp:revoke",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "platform:self:totp:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/totp/revoke"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/profile/setting",
+      "parentActionKey": null,
+      "actionKey": "self-basic",
+      "title": "基本信息",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:profile:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/profile"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/profile/setting",
+      "parentActionKey": null,
+      "actionKey": "self-password",
+      "title": "修改密码",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:credential:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/credential"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/profile/setting",
+      "parentActionKey": null,
+      "actionKey": "self-security",
+      "title": "安全设置",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:totp:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-totp-revoke",
+      "title": "撤销本人TOTP",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "system:self:totp:revoke",
+          "group": 0,
+          "negated": false
+        },
+        {
+          "permissionCode": "system:self:totp:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/self/identity/totp"
+        },
+        {
+          "method": "POST",
+          "uri": "/self/identity/totp/revoke"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-sync",
+      "title": "同步导出示例",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTaskExamples.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/sync"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/sync"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-async",
+      "title": "异步导出示例",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTaskExamples.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "platform:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/async"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/async"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-sync",
+      "title": "同步导出示例",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTaskExamples.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/sync"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/sync"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/export/task",
+      "parentActionKey": null,
+      "actionKey": "export-task-async",
+      "title": "异步导出示例",
+      "evidence": [
+        "tiny-platform-ui/packages/export-ui/src/pages/export/ExportTaskExamples.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "tenant:export:submit",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "uri": "/export/prepare/async"
+        },
+        {
+          "method": "POST",
+          "uri": "/export/async"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/profile/center",
+      "parentActionKey": null,
+      "actionKey": "profile-base",
+      "title": "基本信息",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/profile/center",
+      "parentActionKey": null,
+      "actionKey": "profile-security",
+      "title": "账户安全",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/self/security/status",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        }
+      ],
+      "noApiReason": "Authentication status protocol, no business HTTP call"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "TAB",
+      "pagePath": "/profile/center",
+      "parentActionKey": null,
+      "actionKey": "profile-login-history",
+      "title": "登录历史",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "account:login-history:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/login-history"
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/center",
+      "parentActionKey": "profile-base",
+      "actionKey": "profile-settings",
+      "title": "编辑个人设置",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "Navigation to /profile/setting; destination owns requests"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/center",
+      "parentActionKey": "profile-security",
+      "actionKey": "profile-totp-bind",
+      "title": "绑定两步验证",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "Navigation into existing authentication protocol /self/security/totp-bind; not business authorization"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/profile/center",
+      "parentActionKey": null,
+      "actionKey": "profile-base",
+      "title": "基本信息",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/avatar"
+        }
+      ],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/profile/center",
+      "parentActionKey": null,
+      "actionKey": "profile-security",
+      "title": "账户安全",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "protocols": [
+        {
+          "method": "GET",
+          "uri": "/self/security/status",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+          ]
+        }
+      ],
+      "noApiReason": "Authentication status protocol, no business HTTP call"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "TAB",
+      "pagePath": "/profile/center",
+      "parentActionKey": null,
+      "actionKey": "profile-login-history",
+      "title": "登录历史",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [
+        {
+          "permissionCode": "account:login-history:read",
+          "group": 0,
+          "negated": false
+        }
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "uri": "/sys/users/current/login-history"
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/center",
+      "parentActionKey": "profile-base",
+      "actionKey": "profile-settings",
+      "title": "编辑个人设置",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "Navigation to /profile/setting; destination owns requests"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/center",
+      "parentActionKey": "profile-security",
+      "actionKey": "profile-totp-bind",
+      "title": "绑定两步验证",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Profile.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "Navigation into existing authentication protocol /self/security/totp-bind; not business authorization"
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-session-revoke",
+      "title": "下线指定会话",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "本人认证会话协议或导航，不创建业务权限",
+      "protocols": [
+        {
+          "method": "DELETE",
+          "uri": "/self/security/sessions/{sessionId}",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-sessions-revoke-others",
+      "title": "下线其他会话",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "本人认证会话协议或导航，不创建业务权限",
+      "protocols": [
+        {
+          "method": "POST",
+          "uri": "/self/security/sessions/revoke-others",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "PLATFORM",
+      "tenantId": null,
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-totp-bind",
+      "title": "绑定两步验证",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "本人认证会话协议或导航，不创建业务权限"
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-session-revoke",
+      "title": "下线指定会话",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "本人认证会话协议或导航，不创建业务权限",
+      "protocols": [
+        {
+          "method": "DELETE",
+          "uri": "/self/security/sessions/{sessionId}",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-sessions-revoke-others",
+      "title": "下线其他会话",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "本人认证会话协议或导航，不创建业务权限",
+      "protocols": [
+        {
+          "method": "POST",
+          "uri": "/self/security/sessions/revoke-others",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        },
+        {
+          "method": "GET",
+          "uri": "/self/security/sessions",
+          "evidence": [
+            "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "TENANT",
+      "tenantId": "*",
+      "kind": "UI_ACTION",
+      "pagePath": "/profile/setting",
+      "parentActionKey": "self-security",
+      "actionKey": "self-totp-bind",
+      "title": "绑定两步验证",
+      "evidence": [
+        "tiny-platform-ui/packages/identity-ui/src/pages/Setting.vue"
+      ],
+      "requirements": [],
+      "apis": [],
+      "noApiReason": "本人认证会话协议或导航，不创建业务权限"
+    }
+  ],
+  "notes": [
+    "Authentication-session controls and TOTP challenge navigation remain exact account protocols; they do not become role-granted business permissions. Local layout, refresh and pagination controls are not independent business capabilities.",
+    "Self-service nodes describe account-baseline operations. No role grants or UI-action projection integration are created by this metadata catalogue; account-baseline navigation projection remains a separately unverified boundary."
+  ]
+}

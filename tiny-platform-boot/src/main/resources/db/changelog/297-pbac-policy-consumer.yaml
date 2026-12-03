@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 297-pbac-policy-consumer
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_policy_consumer (
+                consumer_id VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                epoch BIGINT NOT NULL,
+                PRIMARY KEY (consumer_id),
+                CONSTRAINT chk_pbac_consumer_epoch CHECK (epoch >= 0)
+              ) ENGINE=InnoDB;

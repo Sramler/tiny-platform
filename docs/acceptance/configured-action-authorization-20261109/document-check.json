@@ -1,0 +1,21 @@
+{
+  "command": "bash scripts/platform/verify-authorization-doc-current-state-drift.sh",
+  "exitCode": 0,
+  "advisoryOnly": true,
+  "tail": [
+    "",
+    "==> Checklist",
+    "1. 如果命中的是当前态文档，确认是否把历史/桥接期写成了现状；必要时改成当前事实或补真相源链接。",
+    "2. 如果命中的是历史材料，确认首页或邻近段落是否已有“历史 / 快照 / 非当前真相源”标记。",
+    "3. 如果该句必须保留且已人工确认，可加 \"CARD-14I: allow-historical\"，或把正则加入 ignore 文件。",
+    "4. 若命中出现在 schema / 参考 SQL，请优先补头注释与入口指针，不要把历史样例改写成当前 migration。",
+    "",
+    "==> Summary",
+    "current_truth_review=0",
+    "other_review=3",
+    "guarded_context=7",
+    "historical_reference=124",
+    "meta_reference=94",
+    "==> Result: review-needed hits found (heuristic only)."
+  ]
+}

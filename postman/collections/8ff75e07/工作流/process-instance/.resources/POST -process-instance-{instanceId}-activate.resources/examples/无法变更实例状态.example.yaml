@@ -1,0 +1,23 @@
+$kind: http-example
+id: 09f1b64e-b399-5fa8-9d6e-3a89aa315709
+request:
+  url: "{{baseUrl}}/process/instance/:instanceId/activate"
+  method: POST
+  pathVariables:
+    - key: instanceId
+      value: example-instance
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "error": "示例：实例状态不支持此操作"
+      }
+order: 2000

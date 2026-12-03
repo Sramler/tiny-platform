@@ -1,0 +1,17 @@
+{
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "testNames": [
+    "rollingBackTheSubmissionNeverRunsItsAfterCommitDispatchOrDiagnostic",
+    "productionAfterCommitHookDefersDiagnosisButTheIndependentScanBlocksExactlyOnce",
+    "afterCommitRestoresCommittedOuterContextAfterRequiresNewReservationRollback",
+    "anImmediateDispatchWithoutAnOuterTransactionRecordsTheRejectionAfterRollback"
+  ],
+  "sourceSha256": "0938b59fe68c251a2174f9939929bad5b8dc1d5e24091779ef26c4bf8a8dcaa2",
+  "reportSha256": "cf93f7132aa553d6e13f18d543b7616f26cdb1a0e6f1ed3190832d5c3bc7bd66",
+  "log": "dispatch-transaction-lifecycle-tests.log",
+  "boundary": "Real Spring DataSourceTransactionManager/TransactionTemplate lifecycle over mock JDBC connections; no business database or task dispatched",
+  "finding": "Immediate post-commit reservation rollback restores outer committed transaction flag, so diagnostics are deferred; independent production scan records BLOCKED once and subsequent scans do not reserve again. No outer transaction records immediately. Outer rollback never dispatches."
+}

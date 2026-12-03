@@ -1,0 +1,34 @@
+$kind: http-example
+id: 98093fe4-e5b6-5e08-9202-d9f29880b019
+request:
+  url: "{{baseUrl}}/sys/users/current/login-history?page=0&size=20"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "0"
+    - key: size
+      value: "20"
+    - key: sort
+      value: createdAt,desc
+      disabled: true
+      description: 可选，仅接受 createdAt,desc
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "content": [],
+        "totalElements": 0,
+        "totalPages": 0,
+        "number": 0,
+        "size": 20
+      }
+order: 1000

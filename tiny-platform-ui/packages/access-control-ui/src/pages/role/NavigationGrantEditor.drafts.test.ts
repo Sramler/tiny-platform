@@ -1,0 +1,218 @@
+import { mount, flushPromises, type VueWrapper } from '@vue/test-utils'
+import { defineComponent, ref } from 'vue'
+import { beforeEach, expect, it, vi } from 'vitest'
+const mocks = vi.hoisted(() => ({ condition: vi.fn(), catalog: vi.fn(), read: vi.fn(), write: vi.fn(), permissions: vi.fn() }))
+const session = ref({ id: 1, permissionsVersion: '1' })
+vi.mock('../../api/permission', () => ({ getPermissionList: mocks.catalog }))
+vi.mock('../../api/role', () => ({ getRoleNavigationGrants: mocks.read, writeRoleNavigationGrants: mocks.write, getRolePermissions: mocks.permissions, getGrantCondition: mocks.condition }))
+vi.mock('ant-design-vue', () => ({ Modal: { confirm: vi.fn() }, message: { success: vi.fn() } }))
+vi.mock('@tiny-platform/ui-infrastructure/auth/auth', () => ({ useAuth: () => ({ user: session }) }))
+import Editor from './NavigationGrantEditor.vue'
+import ResourceTransfer from './ResourceTransfer.vue'
+// Native controls mirror public props/events; save uses the existing parent toolbar contract.
+const Select = defineComponent({ props: ['value', 'options', 'disabled'], emits: ['change', 'update:value'], template: `<select :value="value" :disabled="disabled" @change="$emit('update:value',$event.target.value);$emit('change',$event.target.value)"><option value=""></option><option v-for="item in options" :value="item.value">{{item.label}}</option></select>` })
+const Button = defineComponent({ props: ['disabled'], emits: ['click'], template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>' })
+const Input = defineComponent({ props: ['value', 'disabled'], emits: ['update:value'], template: '<input :value="value" :disabled="disabled" @input="$emit(\'update:value\',$event.target.value)" />' })
+const Checkbox = defineComponent({ props: ['checked', 'disabled'], emits: ['change'], template: '<label><input type="checkbox" :checked="checked" :disabled="disabled" @change="$emit(\'change\',$event)" /><slot /></label>' })
+const Table = defineComponent({ props: ['dataSource', 'columns'], template: '<div><section v-for="row in dataSource" :key="row.key || row.name || row.id"><div v-for="column in columns"><slot name="bodyCell" :column="column" :record="row" /></div></section></div>' })
+const Box = defineComponent({ template: '<div><slot /></div>' })
+const Alert = defineComponent({ props: ['message'], template: '<div role="alert">{{message}}</div>' })
+const stubs = { NavigationBusinessLinks: true, 'a-select': Select, 'a-button': Button, 'a-input': Input, 'a-checkbox': Checkbox, 'a-table': Table, 'a-tooltip': Box, 'a-space': Box, 'a-spin': Box, 'a-form-item': Box, 'a-empty': Box, 'a-alert': Alert, 'a-tag': Box, 'a-modal': true, 'a-input-search': true }
+const Host = defineComponent({ components: { Editor }, setup() { return { editor: ref(), roleId: ref(7) } }, template: '<Editor ref="editor" :role-id="roleId" section="data" /><button data-save @click="editor.save()">保存</button><button data-role @click="roleId=8">切换角色</button>' })
+const create = () => mount(Host, { global: { stubs } })
+const createDrawer = () => mount(ResourceTransfer, {
+  props: { open: true, roleId: 7 }, global: { stubs: {
+    ...stubs,
+    'a-drawer': { template: '<div><slot /><footer><slot name="footer" /></footer></div>' },
+    'a-radio-group': { props: ['value', 'disabled'], emits: ['update:value'], template: `<div><button :disabled="disabled" @click="$emit('update:value','data')">数据权限</button></div>` },
+    'a-radio-button': true,
+  } },
+})
+const footerSave = (w: VueWrapper) => w.get('footer').findAll('button').find(button => button.text() === '保存本次授权')!
+const condition = (value: string) => ({ kind: 'equal', attribute: { namespace: 'RESOURCE', name: 'amount' }, expected: { kind: 'integer', value } })
+const fields = { readable: ['title'], writable: [] }
+const attributes = [{ namespace: 'RESOURCE', name: 'amount', type: 'INTEGER' }]
+const grant = (id: string, resourceType = 'item') => ({ roleId: '7', permissionId: id, revision: 'rev' + id, conditionDocument: JSON.stringify(condition('7')), resourceType, attributes, fieldRulesDocument: JSON.stringify(fields), readableFields: ['title'], writableFields: ['title'] })
+const node = (key: string, ids: string[]) => ({ key, title: key, parentKey: null, kind: 'MENU', enabled: true, ownPermissionIds: ids, independentPermissionIds: [], requirements: ids.map(permissionId => ({ group: 0, permissionId, negated: false })) })
+const setupNodes = (nodes = [node('a', ['5', '6']), node('b', ['7', '8'])], extra: string[] = []) => {
+  mocks.read.mockResolvedValue({ revision: '1', catalogRevision: '2', businessRevision: 'b'.repeat(64), nodes, selectedKeys: nodes.map(n => n.key), businessPermissionIds: [...nodes.flatMap(n => n.ownPermissionIds), ...extra] })
+}
+const choose = async (w: VueWrapper, value: string) => { await w.get('select[placeholder="选择需要配置数据权限的功能"]').setValue(value); await flushPromises() }
+const selectFunction = (w: VueWrapper, key: string) => choose(w, 'function:' + key)
+const editValue = (w: VueWrapper) => w.get<HTMLInputElement>('input[aria-label="条件值"]')
+const save = async (w: ReturnType<typeof create>) => { await w.get('[data-save]').trigger('click'); await flushPromises() }
+beforeEach(() => {
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} }); vi.clearAllMocks()
+  setupNodes(); mocks.catalog.mockResolvedValue(['5', '6', '7', '8'].map(id => ({ id, permissionCode: 'business:item:read' + id, permissionName: id, enabled: true })))
+  mocks.condition.mockImplementation(async (_role, id) => grant(String(id)))
+  mocks.write.mockRejectedValue(new Error('retain draft for assertion'))
+})
+it('retains incomplete shared input and fields across functions without clearing another function error', async () => {
+  const w = create(); await flushPromises(); await selectFunction(w, 'a')
+  await editValue(w).setValue('-'); await w.get('[aria-label="title：修改"] input').setValue(true)
+  await selectFunction(w, 'b'); await editValue(w).setValue('8'); await save(w)
+  expect(mocks.write).not.toHaveBeenCalled()
+  await selectFunction(w, 'a')
+  expect(editValue(w).element.value).toBe('-')
+  expect(w.get<HTMLInputElement>('[aria-label="title：修改"] input').element.checked).toBe(true)
+  await editValue(w).setValue('9'); await save(w)
+  expect(mocks.write).toHaveBeenCalledTimes(1)
+  const command = mocks.write.mock.calls[0]![1]
+  expect(command.businessConditions).toHaveLength(4)
+  for (const id of ['5', '6']) {
+    const addition = command.businessConditions.find((row: any) => row.permissionId === id)
+    expect(JSON.parse(addition.conditionDocument)).toEqual(condition('9'))
+    expect(JSON.parse(addition.fieldRulesDocument)).toEqual({ readable: ['title'], writable: ['title'] })
+  }
+  expect(command.sharedScopes).toHaveLength(2)
+  w.unmount()
+})
+it('keeps separate object conditions and fields independent and saves them in one atomic command', async () => {
+  setupNodes([node('a', ['5', '6'])]); mocks.condition.mockImplementation(async (_role, id) => grant(id, id === '5' ? 'order' : 'reference'))
+  const w = create(); await flushPromises(); await selectFunction(w, 'a')
+  const order = w.get('[data-scope-permission="5"]'), reference = w.get('[data-scope-permission="6"]')
+  await order.get('input[aria-label="条件值"]').setValue('9'); await order.get('[aria-label="title：修改"] input').setValue(true)
+  await reference.get('input[aria-label="条件值"]').setValue('10'); await save(w)
+  expect(mocks.write).toHaveBeenCalledTimes(1)
+  const command = mocks.write.mock.calls[0]![1]
+  expect(command.sharedScopes).toEqual([])
+  expect(command.businessConditions.map((row: any) => [row.permissionId, JSON.parse(row.conditionDocument).expected.value, JSON.parse(row.fieldRulesDocument).writable])).toEqual([['5', '9', ['title']], ['6', '10', []]])
+  w.unmount()
+})
+it('requires explicit merge confirmation only for the selected same-object function', async () => {
+  mocks.condition.mockImplementation(async (_role, id) => ({ ...grant(id), conditionDocument: JSON.stringify(condition(id === '6' ? '2' : '7')) }))
+  const w = create(); await flushPromises(); await selectFunction(w, 'a')
+  await w.get('[aria-label="条件属性"]').setValue('RESOURCE.amount'); await editValue(w).setValue('9')
+  await selectFunction(w, 'b'); await editValue(w).setValue('8'); await save(w)
+  expect(mocks.write).not.toHaveBeenCalled()
+  await selectFunction(w, 'a'); expect(editValue(w).element.value).toBe('9')
+  const confirm = w.findAll('label').find(label => label.text().includes('确认将以上现有范围'))!
+  await confirm.get('input').setValue(true); await save(w)
+  expect(mocks.write).toHaveBeenCalledTimes(1)
+  expect(mocks.write.mock.calls[0]![1].sharedScopes.find((scope: any) => scope.nodeKey === 'a').replaceDifferentConditions).toBe(true)
+  w.unmount()
+})
+it('retains other function drafts and blocks saving until the failed read is retried', async () => {
+  const w = create(); await flushPromises(); await selectFunction(w, 'b')
+  await editValue(w).setValue('8')
+  mocks.condition.mockRejectedValueOnce(new Error('read unavailable'))
+  await selectFunction(w, 'a')
+  expect(w.text()).toContain('功能范围读取失败，草稿已保留。')
+  await save(w)
+  expect(mocks.write).not.toHaveBeenCalled()
+  await w.findAll('button').find(button => button.text() === '重试读取数据权限')!.trigger('click')
+  await flushPromises()
+  expect(w.text()).not.toContain('功能范围读取失败')
+  await editValue(w).setValue('9'); await save(w)
+  expect(mocks.write).toHaveBeenCalledTimes(1)
+  const saved = mocks.write.mock.calls[0]![1].businessConditions
+  expect(saved).toHaveLength(4)
+  expect(JSON.parse(saved.find((row: any) => row.permissionId === '7').conditionDocument)).toEqual(condition('8'))
+  w.unmount()
+})
+it('preserves partial grant ceilings and field limits across function and mode switches, then clears them on role change', async () => {
+  setupNodes([node('a', ['5'])], ['99'])
+  mocks.catalog.mockResolvedValue([{ id: '99', permissionCode: 'customer:workload:approve', permissionName: '授权治理', enabled: true }, { id: '5', permissionCode: 'business:item:read', permissionName: '读取条目', enabled: true }])
+  const limits = JSON.stringify({ mode: 'BOUNDED', limits: [{ action: 'business:item:read', resourceType: 'item', condition: condition('7'), fieldRules: fields }] })
+  mocks.condition.mockImplementation(async (role, id) => ({ ...grant(id), roleId: String(role), ...(id === '99' ? { grantLimitsRequired: true, readableFields: [], writableFields: [], fieldRulesDocument: undefined, grantLimitsDocument: limits } : {}) }))
+  const w = create(); await flushPromises(); await choose(w, 'permission:99')
+  let limitsEditor = w.get('.grant-limits-editor')
+  await limitsEditor.get('input[aria-label="条件值"]').setValue('-'); await limitsEditor.get('[aria-label="title：修改"] input').setValue(true)
+  await selectFunction(w, 'a'); await editValue(w).setValue('8'); await choose(w, 'permission:99')
+  limitsEditor = w.get('.grant-limits-editor')
+  expect(limitsEditor.get<HTMLInputElement>('input[aria-label="条件值"]').element.value).toBe('-')
+  await limitsEditor.get('[aria-label="授予上限方式"]').setValue('UNRESTRICTED'); await limitsEditor.get('[aria-label="授予上限方式"]').setValue('BOUNDED')
+  expect(limitsEditor.get<HTMLInputElement>('input[aria-label="条件值"]').element.value).toBe('-')
+  await save(w); expect(mocks.write).not.toHaveBeenCalled()
+  await limitsEditor.get('input[aria-label="条件值"]').setValue('12'); await save(w)
+  expect(mocks.write).toHaveBeenCalledTimes(1)
+  const addition = mocks.write.mock.calls[0]![1].businessConditions.find((row: any) => row.permissionId === '99')
+  expect(JSON.parse(addition.grantLimitsDocument).limits[0]).toMatchObject({ condition: condition('12'), fieldRules: { readable: ['title'], writable: ['title'] } })
+  await w.get('[data-role]').trigger('click'); await flushPromises(); await choose(w, 'permission:99')
+  expect(w.get('.grant-limits-editor').get<HTMLInputElement>('input[aria-label="条件值"]').element.value).toBe('7')
+  w.unmount()
+})
+it('ignores a late function read after another function was selected', async () => {
+  const pending = new Map<string, (value: unknown) => void>()
+  mocks.condition.mockImplementation((_role, id) => ['5', '6'].includes(id) ? new Promise(resolve => pending.set(id, resolve)) : Promise.resolve(grant(id)))
+  const w = create(); await flushPromises(); await selectFunction(w, 'a'); await selectFunction(w, 'b')
+  await editValue(w).setValue('8')
+  pending.get('5')!(grant('5')); pending.get('6')!(grant('6')); await flushPromises()
+  expect(w.get('h3').text()).toBe('b'); expect(editValue(w).element.value).toBe('8')
+  await save(w)
+  expect(mocks.write).toHaveBeenCalledTimes(1)
+  expect(mocks.write.mock.calls[0]![1].businessConditions.map((row: any) => row.permissionId)).toEqual(['7', '8'])
+  w.unmount()
+})
+it('cannot bypass a grant ceiling metadata failure by editing another function and preserves fields on retry', async () => {
+  setupNodes([node('a', ['5'])], ['99'])
+  mocks.catalog.mockResolvedValue([{ id: '99', permissionCode: 'customer:workload:approve', permissionName: '授权治理', enabled: true }, { id: '5', permissionCode: 'business:item:read', permissionName: '读取条目', enabled: true }])
+  const limits = JSON.stringify({ mode: 'BOUNDED', limits: [{ action: 'business:item:read', resourceType: 'item', condition: condition('7'), fieldRules: { readable: ['title'], writable: ['title'] } }] })
+  let failOnce = true
+  mocks.condition.mockImplementation(async (_role, id) => {
+    if (id === '5' && failOnce) { failOnce = false; throw new Error('unavailable') }
+    return { ...grant(id), ...(id === '99' ? { grantLimitsRequired: true, readableFields: [], writableFields: [], fieldRulesDocument: undefined, grantLimitsDocument: limits } : {}) }
+  })
+  const w = create(); await flushPromises(); await choose(w, 'permission:99')
+  expect(w.get('.grant-limits-editor').text()).toContain('读取失败')
+  await selectFunction(w, 'a'); await editValue(w).setValue('8'); await save(w)
+  expect(mocks.write).not.toHaveBeenCalled()
+  await choose(w, 'permission:99')
+  await w.get('.grant-limits-editor').findAll('button').find(button => button.text() === '重新读取属性')!.trigger('click'); await flushPromises()
+  expect(w.get('.grant-limits-editor').get<HTMLInputElement>('[aria-label="title：修改"] input').element.checked).toBe(true)
+  await w.get('.grant-limits-editor').get('input[aria-label="条件值"]').setValue('9'); await save(w)
+  expect(mocks.write).toHaveBeenCalledTimes(1)
+  const addition = mocks.write.mock.calls[0]![1].businessConditions.find((row: any) => row.permissionId === '99')
+  expect(JSON.parse(addition.grantLimitsDocument).limits[0].fieldRules).toEqual({ readable: ['title'], writable: ['title'] })
+  w.unmount()
+})
+it('disables the real drawer save for an unfinished bounded grant row and re-enables it after correction', async () => {
+  setupNodes([node('a', ['5'])], ['99'])
+  mocks.catalog.mockResolvedValue([{ id: '99', permissionCode: 'customer:workload:approve', permissionName: '授权治理', enabled: true }, { id: '5', permissionCode: 'business:item:read', permissionName: '读取条目', enabled: true }])
+  mocks.condition.mockImplementation(async (_role, id) => ({ ...grant(id), ...(id === '99' ? { grantLimitsRequired: true, readableFields: [], writableFields: [], fieldRulesDocument: undefined, grantLimitsDocument: JSON.stringify({ mode: 'UNRESTRICTED', limits: [] }) } : {}) }))
+  const w = createDrawer(); await flushPromises()
+  await w.findAll('button').find(button => button.text() === '数据权限')!.trigger('click')
+  await choose(w, 'permission:99')
+  const limits = w.get('.grant-limits-editor')
+  await limits.get('[aria-label="授予上限方式"]').setValue('BOUNDED'); await flushPromises()
+  expect(footerSave(w).attributes('disabled')).toBeUndefined()
+  await limits.findAll('button').find(button => button.text() === '增行')!.trigger('click'); await flushPromises()
+  expect(footerSave(w).attributes('disabled')).toBeDefined()
+  expect(w.get('footer [role="status"]').text()).toMatch(/请.*(?:上限|配置)/)
+  await footerSave(w).trigger('click'); expect(mocks.write).not.toHaveBeenCalled()
+  await selectFunction(w, 'a'); await editValue(w).setValue('8')
+  expect(footerSave(w).attributes('disabled')).toBeDefined()
+  await choose(w, 'permission:99')
+  await w.get('.grant-limits-editor').findAll('button').find(button => button.text() === '删行')!.trigger('click'); await flushPromises()
+  expect(footerSave(w).attributes('disabled')).toBeUndefined()
+  await footerSave(w).trigger('click'); await flushPromises()
+  expect(mocks.write).toHaveBeenCalledOnce()
+  const addition = mocks.write.mock.calls[0]![1].businessConditions.find((entry: any) => entry.permissionId === '99')
+  expect(JSON.parse(addition.grantLimitsDocument)).toEqual({ mode: 'BOUNDED', limits: [] })
+  w.unmount()
+})
+it('disables the real drawer save during scope reads and keeps it blocked after failure until retry succeeds', async () => {
+  const w = createDrawer(); await flushPromises()
+  await w.findAll('button').find(button => button.text() === '数据权限')!.trigger('click')
+  await selectFunction(w, 'a'); await editValue(w).setValue('8'); await flushPromises()
+  expect(footerSave(w).attributes('disabled')).toBeUndefined()
+  let rejectRead!: (reason: Error) => void
+  mocks.condition.mockImplementation((_role, id) => id === '7' ? new Promise((_resolve, reject) => { rejectRead = reject }) : Promise.resolve(grant(id)))
+  await selectFunction(w, 'b')
+  expect(footerSave(w).attributes('disabled')).toBeDefined()
+  expect(w.get('footer [role="status"]').text()).toContain('正在读取数据范围')
+  await footerSave(w).trigger('click'); expect(mocks.write).not.toHaveBeenCalled()
+  rejectRead(new Error('read unavailable')); await flushPromises()
+  expect(footerSave(w).attributes('disabled')).toBeDefined()
+  expect(w.get('footer [role="status"]').text()).toContain('读取失败')
+  await selectFunction(w, 'a')
+  expect(editValue(w).element.value).toBe('8')
+  expect(footerSave(w).attributes('disabled')).toBeDefined()
+  mocks.condition.mockImplementation(async (_role, id) => grant(id))
+  await selectFunction(w, 'b'); await flushPromises()
+  expect(footerSave(w).attributes('disabled')).toBeUndefined()
+  await footerSave(w).trigger('click'); await flushPromises()
+  expect(mocks.write).toHaveBeenCalledOnce()
+  expect(mocks.write.mock.calls[0]![1].businessConditions.map((entry: any) => entry.permissionId)).toEqual(['5', '6'])
+  w.unmount()
+})

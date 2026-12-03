@@ -1,0 +1,41 @@
+$kind: http-example
+id: b7e6eaad-a91f-52fe-b095-9e03d4b9aa9b
+request:
+  url: "{{baseUrl}}/sys/numbering/business-flow/external-numbers"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "aggregateType": "invoice",
+        "aggregateId": "invoice-42",
+        "externalSystem": "demo-erp",
+        "externalType": "bill",
+        "externalNumber": "DEMO-BILL-42",
+        "requestId": "demo-external-42",
+        "metadata": {}
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "aggregateType": "invoice",
+        "aggregateId": "invoice-42",
+        "externalSystem": "demo-erp",
+        "externalType": "bill",
+        "externalNumber": "DEMO-BILL-42",
+        "requestId": "demo-external-42",
+        "id": "ext-42",
+        "metadataJson": "{}",
+        "createdAt": "2026-12-02T05:00:00Z"
+      }
+order: 1000

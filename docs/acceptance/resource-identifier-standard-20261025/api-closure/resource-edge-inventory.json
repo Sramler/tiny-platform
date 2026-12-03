@@ -1,0 +1,4542 @@
+[
+  {
+    "type": "MENU",
+    "ownerId": 323,
+    "apiEndpointId": 31
+  },
+  {
+    "type": "MENU",
+    "ownerId": 323,
+    "apiEndpointId": 40
+  },
+  {
+    "type": "MENU",
+    "ownerId": 653,
+    "apiEndpointId": 69
+  },
+  {
+    "type": "MENU",
+    "ownerId": 22,
+    "apiEndpointId": 498
+  },
+  {
+    "type": "MENU",
+    "ownerId": 23,
+    "apiEndpointId": 503
+  },
+  {
+    "type": "MENU",
+    "ownerId": 24,
+    "apiEndpointId": 506
+  },
+  {
+    "type": "MENU",
+    "ownerId": 23,
+    "apiEndpointId": 511
+  },
+  {
+    "type": "MENU",
+    "ownerId": 21,
+    "apiEndpointId": 514
+  },
+  {
+    "type": "MENU",
+    "ownerId": 646,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "MENU",
+    "ownerId": 647,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "MENU",
+    "ownerId": 308,
+    "apiEndpointId": 575
+  },
+  {
+    "type": "MENU",
+    "ownerId": 313,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "MENU",
+    "ownerId": 566,
+    "apiEndpointId": 671
+  },
+  {
+    "type": "MENU",
+    "ownerId": 566,
+    "apiEndpointId": 675
+  },
+  {
+    "type": "MENU",
+    "ownerId": 569,
+    "apiEndpointId": 685
+  },
+  {
+    "type": "MENU",
+    "ownerId": 569,
+    "apiEndpointId": 693
+  },
+  {
+    "type": "MENU",
+    "ownerId": 43,
+    "apiEndpointId": 993
+  },
+  {
+    "type": "MENU",
+    "ownerId": 43,
+    "apiEndpointId": 1000
+  },
+  {
+    "type": "MENU",
+    "ownerId": 31,
+    "apiEndpointId": 1009
+  },
+  {
+    "type": "MENU",
+    "ownerId": 647,
+    "apiEndpointId": 1019
+  },
+  {
+    "type": "MENU",
+    "ownerId": 647,
+    "apiEndpointId": 1020
+  },
+  {
+    "type": "MENU",
+    "ownerId": 647,
+    "apiEndpointId": 1029
+  },
+  {
+    "type": "MENU",
+    "ownerId": 567,
+    "apiEndpointId": 1039
+  },
+  {
+    "type": "MENU",
+    "ownerId": 8,
+    "apiEndpointId": 1072
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4367,
+    "apiEndpointId": 19732
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4366,
+    "apiEndpointId": 19733
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4366,
+    "apiEndpointId": 19921
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4366,
+    "apiEndpointId": 19927
+  },
+  {
+    "type": "MENU",
+    "ownerId": 306,
+    "apiEndpointId": 20055
+  },
+  {
+    "type": "MENU",
+    "ownerId": 5,
+    "apiEndpointId": 20104
+  },
+  {
+    "type": "MENU",
+    "ownerId": 6,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "MENU",
+    "ownerId": 570,
+    "apiEndpointId": 20139
+  },
+  {
+    "type": "MENU",
+    "ownerId": 41,
+    "apiEndpointId": 20241
+  },
+  {
+    "type": "MENU",
+    "ownerId": 971,
+    "apiEndpointId": 20242
+  },
+  {
+    "type": "MENU",
+    "ownerId": 41,
+    "apiEndpointId": 20505
+  },
+  {
+    "type": "MENU",
+    "ownerId": 971,
+    "apiEndpointId": 20506
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4411,
+    "apiEndpointId": 20706
+  },
+  {
+    "type": "MENU",
+    "ownerId": 648,
+    "apiEndpointId": 20888
+  },
+  {
+    "type": "MENU",
+    "ownerId": 648,
+    "apiEndpointId": 20889
+  },
+  {
+    "type": "MENU",
+    "ownerId": 649,
+    "apiEndpointId": 20894
+  },
+  {
+    "type": "MENU",
+    "ownerId": 649,
+    "apiEndpointId": 20895
+  },
+  {
+    "type": "MENU",
+    "ownerId": 296,
+    "apiEndpointId": 21037
+  },
+  {
+    "type": "MENU",
+    "ownerId": 43,
+    "apiEndpointId": 21115
+  },
+  {
+    "type": "MENU",
+    "ownerId": 6,
+    "apiEndpointId": 21175
+  },
+  {
+    "type": "MENU",
+    "ownerId": 313,
+    "apiEndpointId": 21180
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4538,
+    "apiEndpointId": 21369
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4539,
+    "apiEndpointId": 21370
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4540,
+    "apiEndpointId": 21371
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4541,
+    "apiEndpointId": 21372
+  },
+  {
+    "type": "MENU",
+    "ownerId": 30,
+    "apiEndpointId": 21456
+  },
+  {
+    "type": "MENU",
+    "ownerId": 305,
+    "apiEndpointId": 21470
+  },
+  {
+    "type": "MENU",
+    "ownerId": 42,
+    "apiEndpointId": 21472
+  },
+  {
+    "type": "MENU",
+    "ownerId": 39,
+    "apiEndpointId": 21537
+  },
+  {
+    "type": "MENU",
+    "ownerId": 38,
+    "apiEndpointId": 21577
+  },
+  {
+    "type": "MENU",
+    "ownerId": 41,
+    "apiEndpointId": 21577
+  },
+  {
+    "type": "MENU",
+    "ownerId": 971,
+    "apiEndpointId": 21578
+  },
+  {
+    "type": "MENU",
+    "ownerId": 13,
+    "apiEndpointId": 21802
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4466,
+    "apiEndpointId": 21803
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4465,
+    "apiEndpointId": 21804
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4464,
+    "apiEndpointId": 21805
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4463,
+    "apiEndpointId": 21806
+  },
+  {
+    "type": "MENU",
+    "ownerId": 13,
+    "apiEndpointId": 21816
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4466,
+    "apiEndpointId": 21817
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4465,
+    "apiEndpointId": 21818
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4464,
+    "apiEndpointId": 21819
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4463,
+    "apiEndpointId": 21820
+  },
+  {
+    "type": "MENU",
+    "ownerId": 13,
+    "apiEndpointId": 21830
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4466,
+    "apiEndpointId": 21831
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4465,
+    "apiEndpointId": 21832
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4464,
+    "apiEndpointId": 21833
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4463,
+    "apiEndpointId": 21834
+  },
+  {
+    "type": "MENU",
+    "ownerId": 315,
+    "apiEndpointId": 21857
+  },
+  {
+    "type": "MENU",
+    "ownerId": 315,
+    "apiEndpointId": 21859
+  },
+  {
+    "type": "MENU",
+    "ownerId": 315,
+    "apiEndpointId": 21861
+  },
+  {
+    "type": "MENU",
+    "ownerId": 310,
+    "apiEndpointId": 21918
+  },
+  {
+    "type": "MENU",
+    "ownerId": 315,
+    "apiEndpointId": 21918
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4459,
+    "apiEndpointId": 21919
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4463,
+    "apiEndpointId": 21919
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4460,
+    "apiEndpointId": 21920
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4464,
+    "apiEndpointId": 21920
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4461,
+    "apiEndpointId": 21921
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4465,
+    "apiEndpointId": 21921
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4462,
+    "apiEndpointId": 21922
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4466,
+    "apiEndpointId": 21922
+  },
+  {
+    "type": "MENU",
+    "ownerId": 12,
+    "apiEndpointId": 21923
+  },
+  {
+    "type": "MENU",
+    "ownerId": 13,
+    "apiEndpointId": 21923
+  },
+  {
+    "type": "MENU",
+    "ownerId": 4537,
+    "apiEndpointId": 22143
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9699,
+    "apiEndpointId": 1
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9701,
+    "apiEndpointId": 2
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9703,
+    "apiEndpointId": 3
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9705,
+    "apiEndpointId": 4
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9463,
+    "apiEndpointId": 5
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9699,
+    "apiEndpointId": 5
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9700,
+    "apiEndpointId": 5
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9464,
+    "apiEndpointId": 6
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9701,
+    "apiEndpointId": 6
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9702,
+    "apiEndpointId": 6
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9465,
+    "apiEndpointId": 7
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9703,
+    "apiEndpointId": 7
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9704,
+    "apiEndpointId": 7
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9466,
+    "apiEndpointId": 8
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9705,
+    "apiEndpointId": 8
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9706,
+    "apiEndpointId": 8
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9467,
+    "apiEndpointId": 9
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5793,
+    "apiEndpointId": 10
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5794,
+    "apiEndpointId": 11
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5793,
+    "apiEndpointId": 15
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5752,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5754,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5755,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5757,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5764,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5802,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5804,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5810,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9430,
+    "apiEndpointId": 25
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5753,
+    "apiEndpointId": 27
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9430,
+    "apiEndpointId": 27
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5755,
+    "apiEndpointId": 28
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5760,
+    "apiEndpointId": 29
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5803,
+    "apiEndpointId": 29
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 330,
+    "apiEndpointId": 31
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 332,
+    "apiEndpointId": 31
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9435,
+    "apiEndpointId": 31
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9436,
+    "apiEndpointId": 31
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9437,
+    "apiEndpointId": 31
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9686,
+    "apiEndpointId": 31
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 330,
+    "apiEndpointId": 32
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9686,
+    "apiEndpointId": 34
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 332,
+    "apiEndpointId": 35
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9437,
+    "apiEndpointId": 38
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9688,
+    "apiEndpointId": 39
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 334,
+    "apiEndpointId": 40
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 336,
+    "apiEndpointId": 40
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9436,
+    "apiEndpointId": 40
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9687,
+    "apiEndpointId": 40
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 334,
+    "apiEndpointId": 41
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9687,
+    "apiEndpointId": 43
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 336,
+    "apiEndpointId": 44
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5753,
+    "apiEndpointId": 50
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5756,
+    "apiEndpointId": 50
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5757,
+    "apiEndpointId": 50
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5757,
+    "apiEndpointId": 52
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9430,
+    "apiEndpointId": 52
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9458,
+    "apiEndpointId": 52
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9459,
+    "apiEndpointId": 52
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9460,
+    "apiEndpointId": 52
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9461,
+    "apiEndpointId": 52
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9462,
+    "apiEndpointId": 52
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9691,
+    "apiEndpointId": 53
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9693,
+    "apiEndpointId": 54
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9695,
+    "apiEndpointId": 55
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9697,
+    "apiEndpointId": 56
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9458,
+    "apiEndpointId": 57
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9691,
+    "apiEndpointId": 57
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9692,
+    "apiEndpointId": 57
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9459,
+    "apiEndpointId": 58
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9693,
+    "apiEndpointId": 58
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9694,
+    "apiEndpointId": 58
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9460,
+    "apiEndpointId": 59
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9695,
+    "apiEndpointId": 59
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9696,
+    "apiEndpointId": 59
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9461,
+    "apiEndpointId": 60
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9697,
+    "apiEndpointId": 60
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9698,
+    "apiEndpointId": 60
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9462,
+    "apiEndpointId": 61
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9692,
+    "apiEndpointId": 62
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9694,
+    "apiEndpointId": 63
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9696,
+    "apiEndpointId": 64
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9698,
+    "apiEndpointId": 65
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5753,
+    "apiEndpointId": 69
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5759,
+    "apiEndpointId": 69
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9430,
+    "apiEndpointId": 69
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9432,
+    "apiEndpointId": 69
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9433,
+    "apiEndpointId": 69
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9434,
+    "apiEndpointId": 69
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9430,
+    "apiEndpointId": 70
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9432,
+    "apiEndpointId": 71
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9433,
+    "apiEndpointId": 72
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9434,
+    "apiEndpointId": 73
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9468,
+    "apiEndpointId": 74
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9711,
+    "apiEndpointId": 474
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9468,
+    "apiEndpointId": 475
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9470,
+    "apiEndpointId": 475
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9471,
+    "apiEndpointId": 480
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9717,
+    "apiEndpointId": 481
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9719,
+    "apiEndpointId": 481
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9766,
+    "apiEndpointId": 481
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9716,
+    "apiEndpointId": 482
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9718,
+    "apiEndpointId": 482
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9765,
+    "apiEndpointId": 482
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9472,
+    "apiEndpointId": 483
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9715,
+    "apiEndpointId": 483
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9714,
+    "apiEndpointId": 485
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9764,
+    "apiEndpointId": 485
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9713,
+    "apiEndpointId": 486
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9763,
+    "apiEndpointId": 486
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9712,
+    "apiEndpointId": 487
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9762,
+    "apiEndpointId": 487
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9471,
+    "apiEndpointId": 488
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9757,
+    "apiEndpointId": 489
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9857,
+    "apiEndpointId": 493
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9478,
+    "apiEndpointId": 496
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9557,
+    "apiEndpointId": 496
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9477,
+    "apiEndpointId": 497
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9484,
+    "apiEndpointId": 504
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9486,
+    "apiEndpointId": 504
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9562,
+    "apiEndpointId": 504
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9483,
+    "apiEndpointId": 505
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9485,
+    "apiEndpointId": 505
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9561,
+    "apiEndpointId": 505
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9482,
+    "apiEndpointId": 506
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9481,
+    "apiEndpointId": 508
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9560,
+    "apiEndpointId": 508
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9480,
+    "apiEndpointId": 509
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9559,
+    "apiEndpointId": 509
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9479,
+    "apiEndpointId": 510
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9558,
+    "apiEndpointId": 510
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9546,
+    "apiEndpointId": 512
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9476,
+    "apiEndpointId": 513
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9556,
+    "apiEndpointId": 513
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9475,
+    "apiEndpointId": 516
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9761,
+    "apiEndpointId": 516
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 678,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 680,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 681,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 682,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 683,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5760,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5803,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9468,
+    "apiEndpointId": 563
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 678,
+    "apiEndpointId": 564
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5761,
+    "apiEndpointId": 564
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5762,
+    "apiEndpointId": 564
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9468,
+    "apiEndpointId": 565
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 678,
+    "apiEndpointId": 566
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 681,
+    "apiEndpointId": 568
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 682,
+    "apiEndpointId": 569
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 683,
+    "apiEndpointId": 570
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 680,
+    "apiEndpointId": 571
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5785,
+    "apiEndpointId": 575
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5788,
+    "apiEndpointId": 575
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5791,
+    "apiEndpointId": 575
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5785,
+    "apiEndpointId": 580
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5788,
+    "apiEndpointId": 581
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5791,
+    "apiEndpointId": 582
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9420,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9440,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9441,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9442,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9646,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9647,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9648,
+    "apiEndpointId": 583
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9419,
+    "apiEndpointId": 584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9420,
+    "apiEndpointId": 584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9440,
+    "apiEndpointId": 584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9441,
+    "apiEndpointId": 584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9653,
+    "apiEndpointId": 584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9654,
+    "apiEndpointId": 584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9440,
+    "apiEndpointId": 588
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9646,
+    "apiEndpointId": 588
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9441,
+    "apiEndpointId": 589
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9647,
+    "apiEndpointId": 589
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9442,
+    "apiEndpointId": 591
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9648,
+    "apiEndpointId": 591
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9442,
+    "apiEndpointId": 592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9648,
+    "apiEndpointId": 592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9580,
+    "apiEndpointId": 673
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9582,
+    "apiEndpointId": 685
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9581,
+    "apiEndpointId": 691
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9582,
+    "apiEndpointId": 693
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9582,
+    "apiEndpointId": 722
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9503,
+    "apiEndpointId": 886
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9735,
+    "apiEndpointId": 887
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5818,
+    "apiEndpointId": 990
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5819,
+    "apiEndpointId": 991
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5818,
+    "apiEndpointId": 993
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5819,
+    "apiEndpointId": 993
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9439,
+    "apiEndpointId": 993
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9690,
+    "apiEndpointId": 993
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9707,
+    "apiEndpointId": 993
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9708,
+    "apiEndpointId": 993
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9690,
+    "apiEndpointId": 995
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5820,
+    "apiEndpointId": 997
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5821,
+    "apiEndpointId": 998
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5820,
+    "apiEndpointId": 1000
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5821,
+    "apiEndpointId": 1000
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9438,
+    "apiEndpointId": 1000
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9689,
+    "apiEndpointId": 1000
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9689,
+    "apiEndpointId": 1001
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9587,
+    "apiEndpointId": 1007
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9591,
+    "apiEndpointId": 1007
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9586,
+    "apiEndpointId": 1009
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9587,
+    "apiEndpointId": 1009
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9588,
+    "apiEndpointId": 1009
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9589,
+    "apiEndpointId": 1009
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9590,
+    "apiEndpointId": 1009
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5703,
+    "apiEndpointId": 1035
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5710,
+    "apiEndpointId": 1035
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5702,
+    "apiEndpointId": 1036
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5709,
+    "apiEndpointId": 1036
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5797,
+    "apiEndpointId": 1036
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5706,
+    "apiEndpointId": 1037
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5713,
+    "apiEndpointId": 1037
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9450,
+    "apiEndpointId": 1039
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9451,
+    "apiEndpointId": 1039
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9452,
+    "apiEndpointId": 1039
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9445,
+    "apiEndpointId": 1054
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9449,
+    "apiEndpointId": 1054
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9670,
+    "apiEndpointId": 1054
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9677,
+    "apiEndpointId": 1054
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9682,
+    "apiEndpointId": 1054
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9440,
+    "apiEndpointId": 1055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9444,
+    "apiEndpointId": 1055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9650,
+    "apiEndpointId": 1055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9657,
+    "apiEndpointId": 1055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9662,
+    "apiEndpointId": 1055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5761,
+    "apiEndpointId": 1057
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9706,
+    "apiEndpointId": 1058
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9700,
+    "apiEndpointId": 1059
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9702,
+    "apiEndpointId": 1060
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9704,
+    "apiEndpointId": 1061
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5709,
+    "apiEndpointId": 1071
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5797,
+    "apiEndpointId": 1071
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5702,
+    "apiEndpointId": 1072
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5709,
+    "apiEndpointId": 1072
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5658,
+    "apiEndpointId": 19687
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5652,
+    "apiEndpointId": 19688
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5661,
+    "apiEndpointId": 19703
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5655,
+    "apiEndpointId": 19704
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5660,
+    "apiEndpointId": 19711
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5654,
+    "apiEndpointId": 19712
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5660,
+    "apiEndpointId": 19718
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5654,
+    "apiEndpointId": 19719
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9537,
+    "apiEndpointId": 19725
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9544,
+    "apiEndpointId": 19726
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9535,
+    "apiEndpointId": 19738
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9538,
+    "apiEndpointId": 19738
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9539,
+    "apiEndpointId": 19739
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9545,
+    "apiEndpointId": 19739
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5659,
+    "apiEndpointId": 19747
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5653,
+    "apiEndpointId": 19748
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9542,
+    "apiEndpointId": 19765
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9543,
+    "apiEndpointId": 19765
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5657,
+    "apiEndpointId": 19807
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5651,
+    "apiEndpointId": 19808
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5656,
+    "apiEndpointId": 19813
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5650,
+    "apiEndpointId": 19814
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9755,
+    "apiEndpointId": 19839
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9756,
+    "apiEndpointId": 19839
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9536,
+    "apiEndpointId": 19845
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9540,
+    "apiEndpointId": 19846
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9572,
+    "apiEndpointId": 20055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9573,
+    "apiEndpointId": 20055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9574,
+    "apiEndpointId": 20055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9575,
+    "apiEndpointId": 20055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9576,
+    "apiEndpointId": 20055
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9573,
+    "apiEndpointId": 20056
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9577,
+    "apiEndpointId": 20056
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5784,
+    "apiEndpointId": 20104
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5787,
+    "apiEndpointId": 20104
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5790,
+    "apiEndpointId": 20104
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9424,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9445,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9446,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9447,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9666,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9667,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9668,
+    "apiEndpointId": 20105
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9445,
+    "apiEndpointId": 20107
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9666,
+    "apiEndpointId": 20107
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9447,
+    "apiEndpointId": 20108
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9668,
+    "apiEndpointId": 20108
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9446,
+    "apiEndpointId": 20109
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9667,
+    "apiEndpointId": 20109
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9447,
+    "apiEndpointId": 20111
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9668,
+    "apiEndpointId": 20111
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9423,
+    "apiEndpointId": 20118
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9424,
+    "apiEndpointId": 20118
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9445,
+    "apiEndpointId": 20118
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9446,
+    "apiEndpointId": 20118
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9673,
+    "apiEndpointId": 20118
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9674,
+    "apiEndpointId": 20118
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5784,
+    "apiEndpointId": 20135
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5790,
+    "apiEndpointId": 20136
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5787,
+    "apiEndpointId": 20138
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9463,
+    "apiEndpointId": 20139
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9464,
+    "apiEndpointId": 20139
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9465,
+    "apiEndpointId": 20139
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9466,
+    "apiEndpointId": 20139
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9467,
+    "apiEndpointId": 20139
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9473,
+    "apiEndpointId": 20168
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9709,
+    "apiEndpointId": 20169
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9473,
+    "apiEndpointId": 20170
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9709,
+    "apiEndpointId": 20171
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9474,
+    "apiEndpointId": 20172
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9710,
+    "apiEndpointId": 20173
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9720,
+    "apiEndpointId": 20174
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9848,
+    "apiEndpointId": 20175
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9853,
+    "apiEndpointId": 20175
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9854,
+    "apiEndpointId": 20175
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9855,
+    "apiEndpointId": 20175
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9856,
+    "apiEndpointId": 20175
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9724,
+    "apiEndpointId": 20176
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9852,
+    "apiEndpointId": 20177
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9721,
+    "apiEndpointId": 20178
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9849,
+    "apiEndpointId": 20179
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9854,
+    "apiEndpointId": 20179
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9855,
+    "apiEndpointId": 20179
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9856,
+    "apiEndpointId": 20179
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9722,
+    "apiEndpointId": 20180
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9850,
+    "apiEndpointId": 20181
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9855,
+    "apiEndpointId": 20181
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9856,
+    "apiEndpointId": 20181
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9723,
+    "apiEndpointId": 20182
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9851,
+    "apiEndpointId": 20183
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9500,
+    "apiEndpointId": 20219
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9732,
+    "apiEndpointId": 20220
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9502,
+    "apiEndpointId": 20222
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9734,
+    "apiEndpointId": 20223
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9743,
+    "apiEndpointId": 20238
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9746,
+    "apiEndpointId": 20238
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9747,
+    "apiEndpointId": 20238
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9748,
+    "apiEndpointId": 20238
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9749,
+    "apiEndpointId": 20238
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9513,
+    "apiEndpointId": 20239
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9522,
+    "apiEndpointId": 20239
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9525,
+    "apiEndpointId": 20239
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9528,
+    "apiEndpointId": 20239
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9531,
+    "apiEndpointId": 20239
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9514,
+    "apiEndpointId": 20240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9523,
+    "apiEndpointId": 20240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9526,
+    "apiEndpointId": 20240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9529,
+    "apiEndpointId": 20240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9532,
+    "apiEndpointId": 20240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9510,
+    "apiEndpointId": 20337
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9516,
+    "apiEndpointId": 20337
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9519,
+    "apiEndpointId": 20337
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9522,
+    "apiEndpointId": 20337
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9525,
+    "apiEndpointId": 20337
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9528,
+    "apiEndpointId": 20337
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9531,
+    "apiEndpointId": 20337
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9742,
+    "apiEndpointId": 20338
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9744,
+    "apiEndpointId": 20338
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9745,
+    "apiEndpointId": 20338
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9746,
+    "apiEndpointId": 20338
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9747,
+    "apiEndpointId": 20338
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9748,
+    "apiEndpointId": 20338
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9749,
+    "apiEndpointId": 20338
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9511,
+    "apiEndpointId": 20339
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9517,
+    "apiEndpointId": 20339
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9520,
+    "apiEndpointId": 20339
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9523,
+    "apiEndpointId": 20339
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9526,
+    "apiEndpointId": 20339
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9529,
+    "apiEndpointId": 20339
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9532,
+    "apiEndpointId": 20339
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9563,
+    "apiEndpointId": 20343
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9767,
+    "apiEndpointId": 20344
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9564,
+    "apiEndpointId": 20345
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9528,
+    "apiEndpointId": 20349
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9748,
+    "apiEndpointId": 20350
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9529,
+    "apiEndpointId": 20351
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9531,
+    "apiEndpointId": 20352
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9749,
+    "apiEndpointId": 20353
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9532,
+    "apiEndpointId": 20354
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9525,
+    "apiEndpointId": 20355
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9747,
+    "apiEndpointId": 20356
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9526,
+    "apiEndpointId": 20357
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9522,
+    "apiEndpointId": 20358
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9746,
+    "apiEndpointId": 20359
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9523,
+    "apiEndpointId": 20360
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9519,
+    "apiEndpointId": 20361
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9745,
+    "apiEndpointId": 20362
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9520,
+    "apiEndpointId": 20363
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9516,
+    "apiEndpointId": 20364
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9744,
+    "apiEndpointId": 20365
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9517,
+    "apiEndpointId": 20366
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9496,
+    "apiEndpointId": 20370
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9728,
+    "apiEndpointId": 20371
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9489,
+    "apiEndpointId": 20490
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9513,
+    "apiEndpointId": 20495
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9743,
+    "apiEndpointId": 20496
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9750,
+    "apiEndpointId": 20496
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9514,
+    "apiEndpointId": 20497
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9490,
+    "apiEndpointId": 20504
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9547,
+    "apiEndpointId": 20540
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9548,
+    "apiEndpointId": 20542
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9750,
+    "apiEndpointId": 20592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9751,
+    "apiEndpointId": 20592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9752,
+    "apiEndpointId": 20592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9753,
+    "apiEndpointId": 20592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9751,
+    "apiEndpointId": 20598
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9752,
+    "apiEndpointId": 20598
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9753,
+    "apiEndpointId": 20598
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9541,
+    "apiEndpointId": 20607
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9431,
+    "apiEndpointId": 20613
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9432,
+    "apiEndpointId": 20613
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9433,
+    "apiEndpointId": 20613
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9434,
+    "apiEndpointId": 20613
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9427,
+    "apiEndpointId": 20705
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9427,
+    "apiEndpointId": 20706
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9429,
+    "apiEndpointId": 20706
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9428,
+    "apiEndpointId": 20707
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9429,
+    "apiEndpointId": 20708
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9430,
+    "apiEndpointId": 20803
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5757,
+    "apiEndpointId": 20804
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5757,
+    "apiEndpointId": 20805
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5794,
+    "apiEndpointId": 20833
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9568,
+    "apiEndpointId": 20888
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9568,
+    "apiEndpointId": 20889
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9567,
+    "apiEndpointId": 20892
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9568,
+    "apiEndpointId": 20893
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9566,
+    "apiEndpointId": 20896
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5796,
+    "apiEndpointId": 20897
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5796,
+    "apiEndpointId": 20904
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5796,
+    "apiEndpointId": 20911
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9639,
+    "apiEndpointId": 20918
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9643,
+    "apiEndpointId": 20919
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9642,
+    "apiEndpointId": 20920
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9641,
+    "apiEndpointId": 20921
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9640,
+    "apiEndpointId": 20922
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9624,
+    "apiEndpointId": 20923
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5798,
+    "apiEndpointId": 20925
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5798,
+    "apiEndpointId": 20932
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5798,
+    "apiEndpointId": 20939
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9439,
+    "apiEndpointId": 21115
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9707,
+    "apiEndpointId": 21138
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9707,
+    "apiEndpointId": 21150
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9690,
+    "apiEndpointId": 21156
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9708,
+    "apiEndpointId": 21162
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9448,
+    "apiEndpointId": 21203
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9449,
+    "apiEndpointId": 21203
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9669,
+    "apiEndpointId": 21203
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9670,
+    "apiEndpointId": 21203
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9443,
+    "apiEndpointId": 21208
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9444,
+    "apiEndpointId": 21208
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9649,
+    "apiEndpointId": 21208
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9650,
+    "apiEndpointId": 21208
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9449,
+    "apiEndpointId": 21209
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9670,
+    "apiEndpointId": 21209
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9444,
+    "apiEndpointId": 21214
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9650,
+    "apiEndpointId": 21214
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9419,
+    "apiEndpointId": 21235
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9421,
+    "apiEndpointId": 21235
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9653,
+    "apiEndpointId": 21235
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9654,
+    "apiEndpointId": 21235
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9655,
+    "apiEndpointId": 21235
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9423,
+    "apiEndpointId": 21240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9425,
+    "apiEndpointId": 21240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9673,
+    "apiEndpointId": 21240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9674,
+    "apiEndpointId": 21240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9675,
+    "apiEndpointId": 21240
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9653,
+    "apiEndpointId": 21241
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9673,
+    "apiEndpointId": 21246
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9654,
+    "apiEndpointId": 21247
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9674,
+    "apiEndpointId": 21252
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9654,
+    "apiEndpointId": 21253
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9674,
+    "apiEndpointId": 21258
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9655,
+    "apiEndpointId": 21265
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9675,
+    "apiEndpointId": 21270
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9656,
+    "apiEndpointId": 21271
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9657,
+    "apiEndpointId": 21271
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9676,
+    "apiEndpointId": 21276
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9677,
+    "apiEndpointId": 21276
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9657,
+    "apiEndpointId": 21277
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9677,
+    "apiEndpointId": 21282
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9422,
+    "apiEndpointId": 21283
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9652,
+    "apiEndpointId": 21283
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9658,
+    "apiEndpointId": 21283
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9660,
+    "apiEndpointId": 21283
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9664,
+    "apiEndpointId": 21283
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9426,
+    "apiEndpointId": 21288
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9672,
+    "apiEndpointId": 21288
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9678,
+    "apiEndpointId": 21288
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9680,
+    "apiEndpointId": 21288
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9684,
+    "apiEndpointId": 21288
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9658,
+    "apiEndpointId": 21289
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9678,
+    "apiEndpointId": 21294
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9659,
+    "apiEndpointId": 21295
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9679,
+    "apiEndpointId": 21300
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9659,
+    "apiEndpointId": 21301
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9679,
+    "apiEndpointId": 21306
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9660,
+    "apiEndpointId": 21313
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9680,
+    "apiEndpointId": 21318
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9661,
+    "apiEndpointId": 21319
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9662,
+    "apiEndpointId": 21319
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9681,
+    "apiEndpointId": 21324
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9682,
+    "apiEndpointId": 21324
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9662,
+    "apiEndpointId": 21325
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9682,
+    "apiEndpointId": 21330
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5703,
+    "apiEndpointId": 21369
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5710,
+    "apiEndpointId": 21369
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5704,
+    "apiEndpointId": 21370
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5711,
+    "apiEndpointId": 21370
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5705,
+    "apiEndpointId": 21371
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5712,
+    "apiEndpointId": 21371
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5706,
+    "apiEndpointId": 21372
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5713,
+    "apiEndpointId": 21372
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 680,
+    "apiEndpointId": 21376
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9550,
+    "apiEndpointId": 21433
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9551,
+    "apiEndpointId": 21434
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9553,
+    "apiEndpointId": 21440
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9554,
+    "apiEndpointId": 21441
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5704,
+    "apiEndpointId": 21450
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5711,
+    "apiEndpointId": 21450
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5705,
+    "apiEndpointId": 21451
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5712,
+    "apiEndpointId": 21451
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9583,
+    "apiEndpointId": 21463
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9569,
+    "apiEndpointId": 21471
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9534,
+    "apiEndpointId": 21479
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9491,
+    "apiEndpointId": 21486
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9754,
+    "apiEndpointId": 21487
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9492,
+    "apiEndpointId": 21488
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9497,
+    "apiEndpointId": 21489
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9498,
+    "apiEndpointId": 21489
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9729,
+    "apiEndpointId": 21496
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9730,
+    "apiEndpointId": 21496
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9504,
+    "apiEndpointId": 21537
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9498,
+    "apiEndpointId": 21544
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9500,
+    "apiEndpointId": 21544
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9501,
+    "apiEndpointId": 21544
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9488,
+    "apiEndpointId": 21551
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9736,
+    "apiEndpointId": 21551
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9730,
+    "apiEndpointId": 21552
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9732,
+    "apiEndpointId": 21552
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9733,
+    "apiEndpointId": 21552
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9497,
+    "apiEndpointId": 21553
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9498,
+    "apiEndpointId": 21560
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9499,
+    "apiEndpointId": 21567
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9729,
+    "apiEndpointId": 21574
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9730,
+    "apiEndpointId": 21575
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9731,
+    "apiEndpointId": 21576
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9494,
+    "apiEndpointId": 21584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9496,
+    "apiEndpointId": 21584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9504,
+    "apiEndpointId": 21584
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9487,
+    "apiEndpointId": 21591
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9726,
+    "apiEndpointId": 21592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9728,
+    "apiEndpointId": 21592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9736,
+    "apiEndpointId": 21592
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9493,
+    "apiEndpointId": 21593
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9494,
+    "apiEndpointId": 21600
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9495,
+    "apiEndpointId": 21607
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9725,
+    "apiEndpointId": 21614
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9726,
+    "apiEndpointId": 21615
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9727,
+    "apiEndpointId": 21616
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9496,
+    "apiEndpointId": 21617
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9504,
+    "apiEndpointId": 21617
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9504,
+    "apiEndpointId": 21624
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9513,
+    "apiEndpointId": 21624
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9514,
+    "apiEndpointId": 21625
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9505,
+    "apiEndpointId": 21631
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9506,
+    "apiEndpointId": 21638
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9507,
+    "apiEndpointId": 21645
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9508,
+    "apiEndpointId": 21652
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9509,
+    "apiEndpointId": 21659
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9728,
+    "apiEndpointId": 21673
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9736,
+    "apiEndpointId": 21673
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9736,
+    "apiEndpointId": 21674
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9743,
+    "apiEndpointId": 21674
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9737,
+    "apiEndpointId": 21675
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9738,
+    "apiEndpointId": 21676
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9739,
+    "apiEndpointId": 21677
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9740,
+    "apiEndpointId": 21678
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9741,
+    "apiEndpointId": 21679
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5793,
+    "apiEndpointId": 21681
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9456,
+    "apiEndpointId": 21681
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9457,
+    "apiEndpointId": 21681
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5794,
+    "apiEndpointId": 21688
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5793,
+    "apiEndpointId": 21697
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9457,
+    "apiEndpointId": 21697
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5794,
+    "apiEndpointId": 21704
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9453,
+    "apiEndpointId": 21708
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9454,
+    "apiEndpointId": 21708
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9455,
+    "apiEndpointId": 21708
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5709,
+    "apiEndpointId": 21715
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5797,
+    "apiEndpointId": 21715
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5710,
+    "apiEndpointId": 21716
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5711,
+    "apiEndpointId": 21717
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5712,
+    "apiEndpointId": 21718
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5713,
+    "apiEndpointId": 21719
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9454,
+    "apiEndpointId": 21722
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9455,
+    "apiEndpointId": 21722
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9468,
+    "apiEndpointId": 21729
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9468,
+    "apiEndpointId": 21730
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9451,
+    "apiEndpointId": 21732
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9452,
+    "apiEndpointId": 21732
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9450,
+    "apiEndpointId": 21739
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9451,
+    "apiEndpointId": 21746
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9452,
+    "apiEndpointId": 21753
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5701,
+    "apiEndpointId": 21763
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5702,
+    "apiEndpointId": 21764
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5703,
+    "apiEndpointId": 21765
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5704,
+    "apiEndpointId": 21766
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5705,
+    "apiEndpointId": 21767
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5706,
+    "apiEndpointId": 21768
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5708,
+    "apiEndpointId": 21770
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5709,
+    "apiEndpointId": 21771
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5797,
+    "apiEndpointId": 21771
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5710,
+    "apiEndpointId": 21772
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5711,
+    "apiEndpointId": 21773
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5712,
+    "apiEndpointId": 21774
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5713,
+    "apiEndpointId": 21775
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5708,
+    "apiEndpointId": 21777
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5709,
+    "apiEndpointId": 21778
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5710,
+    "apiEndpointId": 21779
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5711,
+    "apiEndpointId": 21780
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5712,
+    "apiEndpointId": 21781
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5713,
+    "apiEndpointId": 21782
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5763,
+    "apiEndpointId": 21799
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5764,
+    "apiEndpointId": 21799
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5810,
+    "apiEndpointId": 21799
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5764,
+    "apiEndpointId": 21800
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9597,
+    "apiEndpointId": 21802
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9772,
+    "apiEndpointId": 21802
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9601,
+    "apiEndpointId": 21803
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9776,
+    "apiEndpointId": 21803
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9600,
+    "apiEndpointId": 21804
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9775,
+    "apiEndpointId": 21804
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9599,
+    "apiEndpointId": 21805
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9774,
+    "apiEndpointId": 21805
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9598,
+    "apiEndpointId": 21806
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9773,
+    "apiEndpointId": 21806
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9772,
+    "apiEndpointId": 21809
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9776,
+    "apiEndpointId": 21810
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9775,
+    "apiEndpointId": 21811
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9774,
+    "apiEndpointId": 21812
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9773,
+    "apiEndpointId": 21813
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9604,
+    "apiEndpointId": 21816
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9772,
+    "apiEndpointId": 21816
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9779,
+    "apiEndpointId": 21816
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9608,
+    "apiEndpointId": 21817
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9776,
+    "apiEndpointId": 21817
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9783,
+    "apiEndpointId": 21817
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9607,
+    "apiEndpointId": 21818
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9775,
+    "apiEndpointId": 21818
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9782,
+    "apiEndpointId": 21818
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9606,
+    "apiEndpointId": 21819
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9774,
+    "apiEndpointId": 21819
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9781,
+    "apiEndpointId": 21819
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9605,
+    "apiEndpointId": 21820
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9773,
+    "apiEndpointId": 21820
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9780,
+    "apiEndpointId": 21820
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9779,
+    "apiEndpointId": 21823
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9783,
+    "apiEndpointId": 21824
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9782,
+    "apiEndpointId": 21825
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9781,
+    "apiEndpointId": 21826
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9780,
+    "apiEndpointId": 21827
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9611,
+    "apiEndpointId": 21830
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9801,
+    "apiEndpointId": 21830
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9615,
+    "apiEndpointId": 21831
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9805,
+    "apiEndpointId": 21831
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9614,
+    "apiEndpointId": 21832
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9804,
+    "apiEndpointId": 21832
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9613,
+    "apiEndpointId": 21833
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9803,
+    "apiEndpointId": 21833
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9612,
+    "apiEndpointId": 21834
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9802,
+    "apiEndpointId": 21834
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9801,
+    "apiEndpointId": 21851
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9805,
+    "apiEndpointId": 21852
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9804,
+    "apiEndpointId": 21853
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9803,
+    "apiEndpointId": 21854
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9802,
+    "apiEndpointId": 21855
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9594,
+    "apiEndpointId": 21857
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9768,
+    "apiEndpointId": 21857
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9768,
+    "apiEndpointId": 21858
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9595,
+    "apiEndpointId": 21859
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9768,
+    "apiEndpointId": 21859
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9769,
+    "apiEndpointId": 21859
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9769,
+    "apiEndpointId": 21860
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9596,
+    "apiEndpointId": 21861
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9800,
+    "apiEndpointId": 21861
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9800,
+    "apiEndpointId": 21864
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9481,
+    "apiEndpointId": 21865
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9560,
+    "apiEndpointId": 21865
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9714,
+    "apiEndpointId": 21870
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9764,
+    "apiEndpointId": 21870
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9578,
+    "apiEndpointId": 21872
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9618,
+    "apiEndpointId": 21872
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9579,
+    "apiEndpointId": 21873
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9619,
+    "apiEndpointId": 21873
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9578,
+    "apiEndpointId": 21874
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9618,
+    "apiEndpointId": 21874
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9579,
+    "apiEndpointId": 21875
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9619,
+    "apiEndpointId": 21875
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9570,
+    "apiEndpointId": 21876
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9584,
+    "apiEndpointId": 21887
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5801,
+    "apiEndpointId": 21888
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9593,
+    "apiEndpointId": 21888
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9621,
+    "apiEndpointId": 21888
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5800,
+    "apiEndpointId": 21889
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9592,
+    "apiEndpointId": 21889
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9620,
+    "apiEndpointId": 21889
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5801,
+    "apiEndpointId": 21890
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9593,
+    "apiEndpointId": 21890
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9621,
+    "apiEndpointId": 21890
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5800,
+    "apiEndpointId": 21891
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9592,
+    "apiEndpointId": 21891
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9620,
+    "apiEndpointId": 21891
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9622,
+    "apiEndpointId": 21918
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9768,
+    "apiEndpointId": 21918
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9770,
+    "apiEndpointId": 21918
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9771,
+    "apiEndpointId": 21918
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9626,
+    "apiEndpointId": 21919
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9773,
+    "apiEndpointId": 21919
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9787,
+    "apiEndpointId": 21919
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9794,
+    "apiEndpointId": 21919
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9627,
+    "apiEndpointId": 21920
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9774,
+    "apiEndpointId": 21920
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9788,
+    "apiEndpointId": 21920
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9795,
+    "apiEndpointId": 21920
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9628,
+    "apiEndpointId": 21921
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9775,
+    "apiEndpointId": 21921
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9789,
+    "apiEndpointId": 21921
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9796,
+    "apiEndpointId": 21921
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9629,
+    "apiEndpointId": 21922
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9776,
+    "apiEndpointId": 21922
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9790,
+    "apiEndpointId": 21922
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9797,
+    "apiEndpointId": 21922
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9625,
+    "apiEndpointId": 21923
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9772,
+    "apiEndpointId": 21923
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9786,
+    "apiEndpointId": 21923
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9793,
+    "apiEndpointId": 21923
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9770,
+    "apiEndpointId": 21930
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9787,
+    "apiEndpointId": 21931
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9788,
+    "apiEndpointId": 21932
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9789,
+    "apiEndpointId": 21933
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9790,
+    "apiEndpointId": 21934
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9786,
+    "apiEndpointId": 21935
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9771,
+    "apiEndpointId": 21936
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9794,
+    "apiEndpointId": 21937
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9795,
+    "apiEndpointId": 21938
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9796,
+    "apiEndpointId": 21939
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9797,
+    "apiEndpointId": 21940
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9793,
+    "apiEndpointId": 21941
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9770,
+    "apiEndpointId": 21942
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9787,
+    "apiEndpointId": 21943
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9788,
+    "apiEndpointId": 21944
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9789,
+    "apiEndpointId": 21945
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9790,
+    "apiEndpointId": 21946
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9786,
+    "apiEndpointId": 21947
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9771,
+    "apiEndpointId": 21948
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9794,
+    "apiEndpointId": 21949
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9795,
+    "apiEndpointId": 21950
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9796,
+    "apiEndpointId": 21951
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9797,
+    "apiEndpointId": 21952
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9793,
+    "apiEndpointId": 21953
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5754,
+    "apiEndpointId": 21981
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5793,
+    "apiEndpointId": 21982
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5794,
+    "apiEndpointId": 21987
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5793,
+    "apiEndpointId": 21989
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5794,
+    "apiEndpointId": 21994
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5804,
+    "apiEndpointId": 21995
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9665,
+    "apiEndpointId": 21996
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9685,
+    "apiEndpointId": 22001
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5809,
+    "apiEndpointId": 22003
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5809,
+    "apiEndpointId": 22004
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5810,
+    "apiEndpointId": 22005
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9671,
+    "apiEndpointId": 22130
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9672,
+    "apiEndpointId": 22130
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9651,
+    "apiEndpointId": 22131
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9652,
+    "apiEndpointId": 22131
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9672,
+    "apiEndpointId": 22132
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9652,
+    "apiEndpointId": 22133
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9683,
+    "apiEndpointId": 22134
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9684,
+    "apiEndpointId": 22134
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9663,
+    "apiEndpointId": 22135
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9664,
+    "apiEndpointId": 22135
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9684,
+    "apiEndpointId": 22136
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9664,
+    "apiEndpointId": 22137
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5708,
+    "apiEndpointId": 22138
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5710,
+    "apiEndpointId": 22139
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5711,
+    "apiEndpointId": 22140
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5712,
+    "apiEndpointId": 22141
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5713,
+    "apiEndpointId": 22142
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5701,
+    "apiEndpointId": 22143
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5708,
+    "apiEndpointId": 22143
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5701,
+    "apiEndpointId": 22144
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5708,
+    "apiEndpointId": 22144
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 5708,
+    "apiEndpointId": 22145
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9572,
+    "apiEndpointId": 22161
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9586,
+    "apiEndpointId": 22162
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9572,
+    "apiEndpointId": 22163
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9586,
+    "apiEndpointId": 22164
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9573,
+    "apiEndpointId": 22165
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9587,
+    "apiEndpointId": 22166
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9573,
+    "apiEndpointId": 22167
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9587,
+    "apiEndpointId": 22168
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9574,
+    "apiEndpointId": 22169
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9588,
+    "apiEndpointId": 22170
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9574,
+    "apiEndpointId": 22171
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9588,
+    "apiEndpointId": 22172
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9576,
+    "apiEndpointId": 22173
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9590,
+    "apiEndpointId": 22174
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9576,
+    "apiEndpointId": 22175
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9590,
+    "apiEndpointId": 22176
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9575,
+    "apiEndpointId": 22177
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9589,
+    "apiEndpointId": 22178
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9575,
+    "apiEndpointId": 22179
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9589,
+    "apiEndpointId": 22180
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9575,
+    "apiEndpointId": 22181
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9589,
+    "apiEndpointId": 22182
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9758,
+    "apiEndpointId": 22222
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9759,
+    "apiEndpointId": 22223
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9760,
+    "apiEndpointId": 22224
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9858,
+    "apiEndpointId": 22225
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9859,
+    "apiEndpointId": 22230
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9858,
+    "apiEndpointId": 22231
+  },
+  {
+    "type": "UI_ACTION",
+    "ownerId": 9859,
+    "apiEndpointId": 22236
+  }
+]

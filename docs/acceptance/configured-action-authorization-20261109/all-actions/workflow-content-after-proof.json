@@ -1,0 +1,129 @@
+{
+  "capturedAt": "2026-11-09T15:47:03.626804+08:00",
+  "readOnly": true,
+  "baseline": "workflow-content-baseline.json",
+  "liveRequests": "workflow-content-live.json",
+  "rows": [
+    {
+      "at": "2026-11-09 15:47:03.620274",
+      "kind": "capture",
+      "models": 9,
+      "database": "tiny_web",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+      "testModels": 0,
+      "deployments": 10,
+      "testDefinitions": 0
+    },
+    {
+      "at": "2026-11-09 15:44:08",
+      "id": 1781105,
+      "kind": "authorizationDecision",
+      "action": "workflow:content:validate",
+      "detail": {
+        "grantIds": [
+          "assignment:4212:role:1040:permission:20294"
+        ],
+        "policyIds": [
+          "migration:source-authorization:13:51506",
+          "human-finite-source-302"
+        ],
+        "subjectId": "1481",
+        "policyEpoch": "17",
+        "contentSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216"
+      },
+      "reason": "COMPLETE_AUTHORIZATION",
+      "result": "ALLOW",
+      "actorId": 1481,
+      "scopeId": null,
+      "eventType": "PBAC_DECISION",
+      "scopeType": "PLATFORM"
+    },
+    {
+      "at": "2026-11-09 15:44:08",
+      "id": 1781106,
+      "kind": "authorizationDecision",
+      "action": "workflow:content:normalize",
+      "detail": {
+        "grantIds": [
+          "assignment:4212:role:1040:permission:20301"
+        ],
+        "policyIds": [
+          "migration:source-authorization:13:51505",
+          "human-finite-source-301"
+        ],
+        "subjectId": "1481",
+        "policyEpoch": "17",
+        "contentSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216"
+      },
+      "reason": "COMPLETE_AUTHORIZATION",
+      "result": "ALLOW",
+      "actorId": 1481,
+      "scopeId": null,
+      "eventType": "PBAC_DECISION",
+      "scopeType": "PLATFORM"
+    },
+    {
+      "at": "2026-11-09 15:44:08",
+      "id": 332202,
+      "kind": "httpRequest",
+      "path": "/process/validate",
+      "actor": "platform_admin",
+      "method": "POST",
+      "status": 200,
+      "traceId": "c7b9d25ab45fd5768772c5f2dfd45691",
+      "tenantId": null,
+      "requestId": "e7d315898f1445568998ae08eb9a9ed7",
+      "pathTemplate": "/process/validate"
+    },
+    {
+      "at": "2026-11-09 15:44:08",
+      "id": 332204,
+      "kind": "httpRequest",
+      "path": "/process/fix-validation-errors",
+      "actor": "platform_admin",
+      "method": "POST",
+      "status": 200,
+      "traceId": "672499884fe61e3aa2ded56090767581",
+      "tenantId": null,
+      "requestId": "87584fa809c14954a57b5055260a265e",
+      "pathTemplate": "/process/fix-validation-errors"
+    },
+    {
+      "at": "2026-11-09 15:44:29",
+      "id": 332215,
+      "kind": "httpRequest",
+      "path": "/process/validate",
+      "actor": "platform_governance_reviewer",
+      "method": "POST",
+      "status": 403,
+      "traceId": "e7de6643eb0da51d9f98dfe527772b7f",
+      "tenantId": null,
+      "requestId": "d9a969b68c02462d9deba5982b80cc61",
+      "pathTemplate": "/process/validate"
+    },
+    {
+      "at": "2026-11-09 15:44:30",
+      "id": 332217,
+      "kind": "httpRequest",
+      "path": "/process/fix-validation-errors",
+      "actor": "platform_governance_reviewer",
+      "method": "POST",
+      "status": 403,
+      "traceId": "44200f9a087f3986f71df865306ae426",
+      "tenantId": null,
+      "requestId": "6f9483cafc0c47ce99b5ce7c108c7347",
+      "pathTemplate": "/process/fix-validation-errors"
+    }
+  ],
+  "checks": {
+    "sameDatabase": true,
+    "modelCountUnchanged": true,
+    "deploymentCountUnchanged": true,
+    "dedicatedModelAndDefinitionAbsent": true,
+    "allowDecisionsMatchActorActionAndPayload": true,
+    "allFourHttpRequestsRecorded": true,
+    "denialRequestAndTraceIdsMatch": true
+  },
+  "denialAuditBoundary": "The reviewer is rejected by the current-source prerequisite before final PBAC decision recording. No reviewer PBAC_DECISION row was emitted; HTTP request records and ProblemDetail requestId/traceId establish the two authenticated 403 responses, not a fabricated final PDP denial.",
+  "allChecksPassed": true
+}

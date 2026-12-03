@@ -1,0 +1,18 @@
+$kind: http-example
+id: e76fd878-1b76-57d4-8dde-84791a0244f7
+request:
+  url: "{{baseUrl}}/dict/types/code/:dictCode"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: dictCode
+      value: DEMO_MISSING
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

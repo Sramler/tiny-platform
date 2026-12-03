@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 477-page-presentation
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: menu
+            columns:
+              - column:
+                  name: presentation
+                  type: varchar(16)
+                  defaultValue: PAGE
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropColumn:
+            tableName: menu
+            columnName: presentation

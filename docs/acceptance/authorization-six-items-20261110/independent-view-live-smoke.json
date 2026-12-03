@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-11-10T13:48:09.563670+00:00",
+  "kind": "ordinary-live-page-smoke-only",
+  "principalShown": "platform_admin",
+  "scopeShown": "PLATFORM",
+  "url": "http://localhost:5173/export/testData",
+  "observed": [
+    "Normal platform login with existing credentials; optional MFA enrollment skipped using offered control; no factor configuration changed",
+    "List GET200 and count0",
+    "Existing New button opens drawer; Cancel closes it; no Save click",
+    "Owned browser closed"
+  ],
+  "requestIndexSha256": "8ae184e85433497f14e1640a05852bea3595591f8f780736ab31eeca3baf6f75",
+  "businessRequests": [
+    "832. [GET] http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10 => [200] OK"
+  ],
+  "businessWriteRequests": [],
+  "screenshot": "output/playwright/authorization-six-items-20261110/independent-view-ordinary-create-smoke.png",
+  "screenshotSha256": "fa62d598098625a5b04619b262afa892b109adf9f31e5bf46a73f3410cad4096",
+  "sourceSha256": {
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue": "037590118aafed8ab6fd98cd9791414c197f87efa977634fff543fbf6b79182b",
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts": "4b5e2228f305cc59d89f88dd5f2a97ba390c159c7f4c795811e43c238e7bf9d1"
+  },
+  "notExercised": [
+    "No existing business rows; independent detail not opened",
+    "No pending command or network fault injected",
+    "Pending result403/inflight + independent view remains component-tested, not real-browser accepted",
+    "No new finite authorization window or old source reactivated"
+  ]
+}

@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 271-scheduling-chain-audit-types
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              UPDATE scheduling_audit SET object_type = CASE object_type
+                WHEN 'dag' THEN 'chain'
+                WHEN 'dag_version' THEN 'chain_version'
+                WHEN 'dag_node' THEN 'chain_node'
+                WHEN 'dag_edge' THEN 'chain_edge'
+                WHEN 'dag_run' THEN 'chain_run'
+                END
+              WHERE object_type IN ('dag','dag_version','dag_node','dag_edge','dag_run');
+      rollback:
+        - sql:
+            sql: |
+              UPDATE scheduling_audit SET object_type = CASE object_type
+                WHEN 'chain' THEN 'dag'
+                WHEN 'chain_version' THEN 'dag_version'
+                WHEN 'chain_node' THEN 'dag_node'
+                WHEN 'chain_edge' THEN 'dag_edge'
+                WHEN 'chain_run' THEN 'dag_run'
+                END
+              WHERE object_type IN ('chain','chain_version','chain_node','chain_edge','chain_run');

@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 484-grant-authority-limits
+      author: tiny-platform
+      comment: Explicit immutable grant ceilings; preserve existing governance sources without activating or granting anything.
+      changes:
+        - createTable:
+            tableName: pbac_grant_limit_receipt
+            columns:
+              - column:
+                  name: receipt_id
+                  type: varchar(128)
+                  constraints: {primaryKey: true, nullable: false}
+              - column:
+                  name: document
+                  type: text
+                  constraints: {nullable: false}
+              - column:
+                  name: document_sha256
+                  type: char(64)
+                  constraints: {nullable: false}
+              - column:
+                  name: created_at
+                  type: datetime(6)
+                  defaultValueComputed: CURRENT_TIMESTAMP(6)
+                  constraints: {nullable: false}
+        - addForeignKeyConstraint:
+            baseTableName: pbac_grant_limit_receipt
+            baseColumnNames: receipt_id
+            referencedTableName: pbac_source_authorization_receipt
+            referencedColumnNames: receipt_id
+            constraintName: fk_grant_limit_activation_receipt
+            onDelete: RESTRICT
+        - sql:
+            sql: >-
+              INSERT INTO pbac_grant_limit_receipt(receipt_id,document,document_sha256)
+              SELECT receipt_id,'{"mode":"UNRESTRICTED","limits":[]}',SHA2('{"mode":"UNRESTRICTED","limits":[]}',256)
+              FROM pbac_source_authorization_receipt WHERE BINARY action=BINARY 'access:grant-condition:write'
+        - sql:
+            splitStatements: false
+            sql: >-
+              CREATE TRIGGER trg_grant_limit_receipt_no_update BEFORE UPDATE ON pbac_grant_limit_receipt
+              FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Grant limit receipts are immutable'
+        - sql:
+            splitStatements: false
+            sql: >-
+              CREATE TRIGGER trg_grant_limit_receipt_no_delete BEFORE DELETE ON pbac_grant_limit_receipt
+              FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Grant limit receipts are immutable'

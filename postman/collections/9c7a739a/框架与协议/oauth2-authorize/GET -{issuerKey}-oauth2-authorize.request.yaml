@@ -1,0 +1,39 @@
+$kind: http-request
+id: 6f1d5327-187d-5b55-8e43-5156cef2800e
+name: GET /{issuerKey}/oauth2/authorize
+description: |-
+  浏览器授权端点，使用同一发行者的会话。带 issuerKey 的路径须填写发现文档对应的发行者。
+
+  客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。
+
+  无请求体。查询参数 response_type 使用 code，client_id 为已登记客户端，redirect_uri 为其回调。scope 是空格分隔的范围，OIDC 请求包含 openid。state 使用本次请求的随机值。模板按 S256 提供 code_challenge，保存原始 verifier 供令牌交换。
+
+  授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
+url: "{{baseUrl}}/:issuerKey/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256"
+method: GET
+queryParams:
+  response_type: code
+  client_id: "{{clientId}}"
+  redirect_uri: "{{redirectUri}}"
+  scope: openid
+  state: "{{oauthState}}"
+  code_challenge: "{{oauthCodeChallenge}}"
+  code_challenge_method: S256
+pathVariables:
+  - key: issuerKey
+    value: "{{issuerKey}}"
+    description: 必填
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/GET -{issuerKey}-oauth2-authorize.resources/examples
+order: 3000

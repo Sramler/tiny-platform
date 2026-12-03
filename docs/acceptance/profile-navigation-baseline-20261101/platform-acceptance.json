@@ -1,0 +1,36 @@
+{
+  "scope": "PLATFORM",
+  "actor": "1481",
+  "pages": [
+    {
+      "path": "http://localhost:5173/profile/center",
+      "rendered": true
+    },
+    {
+      "path": "http://localhost:5173/profile/setting",
+      "rendered": true
+    }
+  ],
+  "api": [
+    {
+      "path": "/self/identity/profile",
+      "status": 200
+    },
+    {
+      "path": "/self/identity/credential",
+      "status": 200
+    },
+    {
+      "path": "/self/identity/totp",
+      "status": 200
+    }
+  ],
+  "nav": {
+    "status": 200,
+    "paths": [
+      "/profile",
+      "/profile/center",
+      "/profile/setting"
+    ]
+  }
+}

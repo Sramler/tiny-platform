@@ -1,0 +1,9 @@
+[    1085ms] [INFO] [Permission] 菜单权限加载完成: 新增 14 个，跳过 14 个 @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/logger.ts?v=5c8c790d:90
+[    1329ms] [LOG] 发送请求: /sys/navigation/ui-actions get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[    1330ms] [LOG] 发送请求: /sys/users/current get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[    1330ms] [LOG] 发送请求: /sys/scheduling/executors get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[    1597ms] [LOG] 收到响应: /sys/users/current 200 {requestId: 8dbe834ca96e4cb5b14d2423042c69d2, traceId: da92e9581d65b6147a6d5c52cd153630} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[    1626ms] [LOG] 收到响应: /sys/navigation/ui-actions 200 {requestId: 5c884916318a479288a568baae35ffa4, traceId: b7076a4f63943c43e929014beb690d44} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[    1756ms] [LOG] 收到响应: /sys/scheduling/executors 200 {requestId: 3f2daab167db4f148134d7d4b7a3e69b, traceId: dd5ff625bebb79067f4ce04bcff3f606} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174
+[    1760ms] [LOG] 发送请求: /sys/scheduling/tasks get @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:130
+[    2150ms] [LOG] 收到响应: /sys/scheduling/tasks 200 {requestId: 95174e170f5c4829abc0e5512659558b, traceId: 033250079a8ee5dd7e0b764b37a429ed} @ http://localhost:5173/node_modules/@tiny-platform/ui-infrastructure/src/utils/request.ts?v=5c8c790d:174

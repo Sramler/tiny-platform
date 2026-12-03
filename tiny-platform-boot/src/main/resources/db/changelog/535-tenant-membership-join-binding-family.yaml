@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 535-tenant-membership-join-binding-family
+      author: tiny-platform
+      dbms: mysql
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM api_resource_binding
+              WHERE binding_id='TenantMembership' AND http_method='POST'
+                AND route_template='/sys/tenant-memberships/join'
+                AND tenant_execution_point='tenant-membership.join' AND scope='TENANT'
+                AND credential_admission='HTTP_AND_FINAL_PEP'
+      changes:
+        - sql:
+            sql: |
+              UPDATE api_resource_binding SET binding_id='TenantMembershipJoin'
+              WHERE binding_id='TenantMembership' AND http_method='POST'
+                AND route_template='/sys/tenant-memberships/join'
+                AND tenant_execution_point='tenant-membership.join' AND scope='TENANT'
+                AND credential_admission='HTTP_AND_FINAL_PEP';

@@ -1,0 +1,98 @@
+[
+  {
+    "path": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/navigation/ApiDependencyRules.java",
+    "sha256": "d3404c9c27e468ad63cb81f55c4d10bf9bc2c76a79dc4c7647e7d18d4d3578ba"
+  },
+  {
+    "path": "tiny-access-control/src/main/java/com/tiny/platform/accesscontrol/domain/navigation/RoleNavigationCatalog.java",
+    "sha256": "a88d9bed2a6982b6ea75a2cd17a4db37fc0eb8078ba591a4426ec67b3934fc15"
+  },
+  {
+    "path": "tiny-access-control-jpa/src/main/java/com/tiny/platform/accesscontrol/infrastructure/jpa/navigation/JdbcNavigationBusinessRequirements.java",
+    "sha256": "a432be335caa54c15b15e769477f41954f1d1385c6885e0d26a3584a1df4f96c"
+  },
+  {
+    "path": "tiny-access-control-jpa/src/main/java/com/tiny/platform/accesscontrol/infrastructure/jpa/navigation/JdbcRoleNavigationStore.java",
+    "sha256": "9fd6397452345547a2a91235f72ec1106a4c7ffe1e067c552169de5d650dece0"
+  },
+  {
+    "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/ApiDependencyStore.java",
+    "sha256": "38e153cc610008b580dde51a61cc1fa66ec74eb2744426afa8d8cd806acffd39"
+  },
+  {
+    "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/ApiDependencyValidation.java",
+    "sha256": "4e7d6e35924621bc18e72a468ecfafe2462593e5fe75d2560388b92f2fc0fb5b"
+  },
+  {
+    "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/PbacCarrierAdministration.java",
+    "sha256": "780583214f1a541089e6a70fe935a608d25cf60ad6c13bb6a9b99d8833261179"
+  },
+  {
+    "path": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/menu/pbac/PbacMenuAdministration.java",
+    "sha256": "023b66b0b425cd8df135be2064eacc0d1c0a6225e7006b3103afdd615cbc8d46"
+  },
+  {
+    "path": "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/ApiDependencies.java",
+    "sha256": "324e32f5b0e18892fbc45cc81b06f7801e02266cdd920d2aa8bbd5220570cb1d"
+  },
+  {
+    "path": "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/CarrierCommands.java",
+    "sha256": "850d482e620c7682df286e586a65e81b68a3b18b41e2b7e9a0731f79659611a1"
+  },
+  {
+    "path": "tiny-access-control-web-api/src/main/java/com/tiny/platform/accesscontrol/adapter/web/dto/MenuCommands.java",
+    "sha256": "3772c004e3a112c04a61e43526a658b7cd57c7119234adbbee55b6c5fc6c5673"
+  },
+  {
+    "path": "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/RoleNavigationGrants.java",
+    "sha256": "4a05c7db9872fe106a1c704fa10ca264ec24632f2ce36358e2351c4366d924d2"
+  },
+  {
+    "path": "tiny-platform-boot/src/main/resources/db/changelog/505-api-dependency-semantics.json",
+    "sha256": "041501a64d45bc8cbc0ef3b7f4c824fb6d98f4fa68ddc6478f755588237d016e"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/api/apiDependencies.ts",
+    "sha256": "d5da31f937e174c729896964699b95e5152b1c721411c095f2c5673eaf81cb49"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/menu/MenuForm.vue",
+    "sha256": "e64a57b2b827ffef6507f759bae20405a0dc1bc424c0efc8fecd06dd8569e495"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependencyEditor.vue",
+    "sha256": "69188abe3053b2fcf431409b44dc59406aa8053a4c9c77aeae933ebb25d5f3a1"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ApiDependents.vue",
+    "sha256": "a42e5d099e96f0d8d88354b9139e8869fffe96d245bd62542e2bf2e1d584636d"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/PageRelations.vue",
+    "sha256": "af5701b3ec42784d92b246ab45bf5afb681763cf90eab6eb660e756e30fb6e6e"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceBusinessPermissions.vue",
+    "sha256": "b93428e76f2562f433111fb4057a06addcf3fcf5a0eb66ff81c5861bf307d7d7"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/ResourceForm.vue",
+    "sha256": "8c235db99e6a41f9ab00c322bb5660d2b160554254ad03859184cb4d71f78fd9"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/resource/UiActionRelations.vue",
+    "sha256": "07530a413859b0c5d7faaf8da3b53aea843b98a6ef5ba377e67d1fe1bb5fdd2d"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationBusinessLinks.vue",
+    "sha256": "8a4213903c0cad996b29e609bf122ecbbdfb70d5a05fe23204213f074700b6b0"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationGrantEditor.vue",
+    "sha256": "949936ba98a6b0902669fb6aebef4366fe9e66dda4dac44869f7437f5a29d587"
+  },
+  {
+    "path": "tiny-platform-ui/packages/access-control-ui/src/pages/role/navigationBusinessRequirements.ts",
+    "sha256": "d8864c51dfa773e5cf1d344574e01d362aafdd45fd016e8a3b11b6d31f673e8c"
+  }
+]

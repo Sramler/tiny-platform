@@ -1,0 +1,1 @@
+{"stage": "set", "status": 200, "configuration": {"action": "access:api-endpoint:list", "revision": "3", "required": true, "methods": ["PASSWORD", "TOTP"], "maxAgeSeconds": 45}}

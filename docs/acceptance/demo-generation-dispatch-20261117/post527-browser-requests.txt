@@ -1,0 +1,24 @@
+### Result
+359. [GET] http://localhost:5173/sys/users/current => [200] OK
+360. [GET] http://localhost:5173/self/security/status => [200] OK
+364. [GET] http://localhost:5173/self/identity/totp => [200] OK
+365. [GET] http://localhost:5173/self/security/status => [200] OK
+366. [GET] http://localhost:5173/sys/users/current => [200] OK
+367. [GET] http://localhost:5173/self/security/status => [200] OK
+368. [GET] http://localhost:5173/sys/users/current => [200] OK
+369. [GET] http://localhost:5173/self/security/status => [200] OK
+370. [GET] http://localhost:5173/sys/menus/tree => [200] OK
+401. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fexport%2FtestData => [200] OK
+402. [GET] http://localhost:5173/sys/users/current => [200] OK
+403. [GET] http://localhost:5173/sys/users/current => [200] OK
+437. [GET] http://localhost:5173/sys/users/current/avatar => [204] No Content
+438. [GET] http://localhost:5173/demo/export-usage?purpose=view&page=0&size=10 => [200] OK
+439. [GET] http://localhost:5173/sys/users/current => [200] OK
+440. [GET] http://localhost:5173/sys/users/current => [200] OK
+442. [GET] http://localhost:5173/sys/users/current => [200] OK
+443. [GET] http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fexport%2FtestData => [200] OK
+444. [GET] http://localhost:5173/sys/menus/tree => [304] Not Modified
+445. [GET] http://localhost:5173/sys/users/current => [200] OK
+446. [GET] http://localhost:5173/sys/users/current => [200] OK
+
+Note: 183 static requests not shown, run with --static option to see them.

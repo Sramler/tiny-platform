@@ -1,0 +1,46 @@
+$kind: http-request
+id: 62dc0a8a-1a79-5385-8893-87ab77e2fc95
+name: GET /platform/scheduling/chains
+description: |-
+  GET /platform/scheduling/chains
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `code`（String · 可选）。
+
+  查询参数 `name`（String · 可选）。
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 10）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query 可传 code、name；page 从 0 开始，size 默认 10。content[].id 用于详情，totalElements 为十进制字符串。 使用获准的平台活动作用域。示例数据为虚构。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingChainController.java:10`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/scheduling/chains?page=0&size=10"
+method: GET
+queryParams:
+  - key: code
+    value: "{{code}}"
+    disabled: true
+    description: String · 可选
+  - key: name
+    value: "{{name}}"
+    disabled: true
+    description: String · 可选
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "10"
+    description: int · 可选，默认 10
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度链响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); pm.expect(body.totalElements).to.match(/^\d+$/); });
+    language: text/javascript
+examples: ./.resources/GET -platform-scheduling-chains.resources/examples
+order: 1000

@@ -1,0 +1,56 @@
+$kind: http-request
+id: 7cdfae5b-0bce-575f-a1d4-2e10a2da1559
+name: PUT /sys/api-endpoints/{id}/operation-verification
+description: |-
+  PUT /sys/api-endpoints/{id}/operation-verification
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `action`：`String`
+  - `revision`：`String`
+  - `required`：`boolean`
+  - `methods`：`Set<Method>`
+  - `maxAgeSeconds`：`int`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 为同一 API 端点。Body 提交 action、revision、required、methods、maxAgeSeconds。revision 取读取响应，保留为字符串。开启时 methods 至少一项，可用 PASSWORD 或 TOTP，maxAgeSeconds 为 30–1800。关闭时 methods 为空数组且 maxAgeSeconds 为 0。mandatoryChecks 不提交。409 时重新读取配置再决定是否重提。 使用同源会话。 请求需要该会话的 CSRF。 示例仅使用虚构数据和占位符。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:23`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/api-endpoints/:id/operation-verification"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "action": "{{operationAction}}",
+      "revision": "{{operationVerificationRevision}}",
+      "required": true,
+      "methods": [
+        "TOTP"
+      ],
+      "maxAgeSeconds": 120
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("操作验证响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().revision).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-api-endpoints-{id}-operation-verification.resources/examples
+order: 2000

@@ -1,0 +1,71 @@
+{
+  "capturedAt": "2026-11-09T23:51:44.177366+08:00",
+  "meaning": "Incremental regression after physical-control/disposition availability separation; overlaps broad 423-test gate; not added as unique tests",
+  "backend": [
+    {
+      "class": "HandlerResultDispositionTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "path": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.HandlerResultDispositionTest.xml",
+      "sha256": "d8738c23074e31de0f559494c4e06447392148279e045803aa5e010774f9802f"
+    },
+    {
+      "class": "HandlerReconciliationBoundaryTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "path": "tiny-scheduling/tiny-scheduling-runtime/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.service.HandlerReconciliationBoundaryTest.xml",
+      "sha256": "3ce72889453363dbd868f4d351339bb325745a29692470c9637c6afc8e06cfda"
+    },
+    {
+      "class": "HandlerControlControllerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "path": "tiny-platform-boot/target/surefire-reports/TEST-com.tiny.platform.infrastructure.scheduling.controller.HandlerControlControllerTest.xml",
+      "sha256": "567066ae9cc5a31685e5439a623bd397c7e04cbd92f02507f6b0bd7d3dac1bf3"
+    }
+  ],
+  "backendTotal": 43,
+  "frontend": {
+    "tests": 21,
+    "failed": 0,
+    "typeCheckExit": 0
+  },
+  "logs": [
+    {
+      "path": "/private/tmp/tiny-full-goal-disposition-availability-tests.log",
+      "sha256": "ba7e8167b340b124e864d0de9b4efe44347172116812f26b0aa91a8111e35cde"
+    },
+    {
+      "path": "/private/tmp/tiny-administrative-disposition-panel-test.log",
+      "sha256": "f0296de7e729fef1957dfb52916d29ae80496ae229fdc8baeffae910120557e5"
+    },
+    {
+      "path": "/private/tmp/tiny-administrative-disposition-ui-typecheck.log",
+      "sha256": "849f148c301defb30adb7cfd48b0c0fc9dccadb26d80dc1b316ae07fb9977540"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/HandlerControlController.java",
+      "sha256": "0eabb524cf1139dba08c24db0012efb280579989272a0fc1d16bc04f4be16b8b"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/HandlerResultDispositionService.java",
+      "sha256": "1ae3a3cd1d448fc38a93456a5e0f104ece44944988ef22139f3d49557b518f13"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/service/HandlerControlService.java",
+      "sha256": "f6a5d4ce4c29f35a6bf930f2d61741a32f1d7236672e137f909f9e02e4bccc78"
+    },
+    {
+      "path": "tiny-scheduling/tiny-scheduling-ui/src/components/ExecutionControlPanel.vue",
+      "sha256": "9ed2fab97130fd4d249c5b48feda543f94f243c2ce7d30399e77297e8c309a2a"
+    }
+  ]
+}

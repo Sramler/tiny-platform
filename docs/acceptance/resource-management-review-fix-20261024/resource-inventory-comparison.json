@@ -1,0 +1,22 @@
+{
+  "menu": {
+    "identical": true,
+    "beforeSha256": "03dd4c0e022f37ea8d1e6523f52e39cbe5d6b9cdd97bb35a2d33bcb74ae6efc6",
+    "afterSha256": "03dd4c0e022f37ea8d1e6523f52e39cbe5d6b9cdd97bb35a2d33bcb74ae6efc6"
+  },
+  "action": {
+    "identical": true,
+    "beforeSha256": "d61566da967da9010d852f815866f3a87664cae3876a818745040bcb20e65074",
+    "afterSha256": "d61566da967da9010d852f815866f3a87664cae3876a818745040bcb20e65074"
+  },
+  "endpoint": {
+    "identical": true,
+    "beforeSha256": "fd91fbe3fdb884d676e83f6824abe21c2ec2da1fb634634cda9ad104f2e512a3",
+    "afterSha256": "fd91fbe3fdb884d676e83f6824abe21c2ec2da1fb634634cda9ad104f2e512a3"
+  },
+  "edge": {
+    "identical": true,
+    "beforeSha256": "a1e6df1c563641bfd1416ff8ec0dc84a4a744e0ffb709355d92a31f1688b4b38",
+    "afterSha256": "a1e6df1c563641bfd1416ff8ec0dc84a4a744e0ffb709355d92a31f1688b4b38"
+  }
+}

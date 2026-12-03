@@ -1,0 +1,59 @@
+$kind: http-request
+id: 0248f7b2-1b01-5427-a75a-c11abb26d00b
+name: PUT /sys/ui-actions/{id}/api-dependencies
+description: |-
+  PUT /sys/ui-actions/{id}/api-dependencies
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `expectedRevision`：`String`
+  - `declared`：`boolean`
+  - `links`：`List<Link>`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 取菜单或按钮目录中的记录 ID。GET 返回 revision、declared、scope、endpoints、links、optionalGestureEndpointIds 和 executionProvidedByReference。links 的验证字段用于展示。 PUT 的 expectedRevision 取同一对象的 GET revision，declared 必须是布尔值。links 最多 100 项，apiEndpointId 必须是不同的正 JSON 整数。每项提交 purpose、authorizationRelation 和业务动作，适用时带 executionPoint。declared 为 false 时 links 必须为空。 使用同源会话及其 CSRF，成功返回 204，再刷新读取。
+
+  保存示例使用虚构标识。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionController.java:34`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/ui-actions/:id/api-dependencies"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "expectedRevision": "{{apiDependencyRevision}}",
+      "declared": true,
+      "links": [
+        {
+          "apiEndpointId": {{dependencyApiEndpointId}},
+          "purpose": "AUXILIARY_READ",
+          "authorizationRelation": "CURRENT_ACTION",
+          "businessAction": "{{dependencyBusinessAction}}"
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("引用管理响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-ui-actions-{id}-api-dependencies.resources/examples
+order: 2000

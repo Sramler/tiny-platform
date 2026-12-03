@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 380-pbac-chain-command-state
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE scheduling_chain ADD COLUMN revision BIGINT NOT NULL DEFAULT 0;
+              CREATE TABLE scheduling_chain_command (
+                owner_key BIGINT NOT NULL, actor_id BIGINT NOT NULL, command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                request_digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL, action_code VARCHAR(128) NOT NULL, target_id BIGINT NULL,
+                result_id BIGINT NULL, result_revision BIGINT NULL, before_document JSON NULL, after_document JSON NULL, policy_epoch BIGINT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                PRIMARY KEY(owner_key,actor_id,command_id)
+              );
+              CREATE TABLE scheduling_chain_reconcile (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, chain_id BIGINT NOT NULL, definition_revision BIGINT NOT NULL,
+                status VARCHAR(16) NOT NULL DEFAULT 'PENDING', attempts INT NOT NULL DEFAULT 0,
+                next_attempt_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), applied_at DATETIME(6) NULL, last_error VARCHAR(64) NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                INDEX ix_chain_reconcile_due(status,next_attempt_at,id), INDEX ix_chain_reconcile_target(chain_id,id)
+              );
+              ALTER TABLE scheduling_chain_version ADD CONSTRAINT fk_chain_version_root FOREIGN KEY(chain_id) REFERENCES scheduling_chain(id);
+              ALTER TABLE scheduling_chain_run ADD CONSTRAINT fk_chain_run_root FOREIGN KEY(chain_id) REFERENCES scheduling_chain(id);

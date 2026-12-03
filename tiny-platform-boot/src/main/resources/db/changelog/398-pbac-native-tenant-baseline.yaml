@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 398-pbac-native-tenant-baseline
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_tenant_baseline (
+                tenant_id BIGINT NOT NULL PRIMARY KEY,
+                template_id BIGINT NOT NULL,
+                template_version INT NOT NULL,
+                template_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                source_snapshot MEDIUMTEXT NOT NULL,
+                result_snapshot MEDIUMTEXT NOT NULL,
+                issuer_id BIGINT NOT NULL,
+                created_at DATETIME(6) NOT NULL,
+                FOREIGN KEY(tenant_id) REFERENCES tenant(id),
+                FOREIGN KEY(template_id) REFERENCES workflow_governance_asset(id),
+                CHECK(template_version > 0), CHECK(issuer_id > 0),
+                CHECK(JSON_VALID(source_snapshot)), CHECK(JSON_VALID(result_snapshot))
+              );
+      rollback:
+        - dropTable:
+            tableName: pbac_tenant_baseline

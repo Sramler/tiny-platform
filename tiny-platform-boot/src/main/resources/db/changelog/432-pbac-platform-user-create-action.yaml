@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 432-pbac-platform-user-create-action
+      author: codex
+      comment: Forward-only correction of unused platform account action; no compatibility alias or implicit grant.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM permission p JOIN role_permission rp ON rp.permission_id=p.id WHERE p.permission_code='platform:user:provision'
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM pbac_identity_command_receipt WHERE operation_kind='platform:user:provision'
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM pbac_policy_release WHERE document LIKE '%platform:user:provision%'
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM permission p WHERE p.permission_code='platform:user:create' AND p.tenant_id IS NULL AND (p.enabled=TRUE OR EXISTS(SELECT 1 FROM role_permission rp WHERE rp.permission_id=p.id) OR EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.permission_id=p.id) OR EXISTS(SELECT 1 FROM menu_permission_requirement r WHERE r.permission_id=p.id) OR EXISTS(SELECT 1 FROM ui_action_permission_requirement r WHERE r.permission_id=p.id))
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              DELETE FROM permission WHERE tenant_id IS NULL AND permission_code='platform:user:create' AND enabled=FALSE;
+              UPDATE permission SET permission_code='platform:user:create',action_code='create',updated_at=NOW() WHERE tenant_id IS NULL AND permission_code='platform:user:provision';
+              UPDATE api_endpoint SET permission='platform:user:create',updated_at=NOW() WHERE tenant_id IS NULL AND uri='/platform/user-provisions' AND method='POST' AND permission='platform:user:provision';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Forward-only account action correction; do not restore provision alias'

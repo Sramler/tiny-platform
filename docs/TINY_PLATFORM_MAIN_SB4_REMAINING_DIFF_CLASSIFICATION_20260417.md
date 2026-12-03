@@ -41,10 +41,10 @@
 
 路径清单：
 
-- `docs/TINY_OAUTH_SERVER_ITEM05_PROPERTIES_MIGRATOR_CURSOR_TASK_CARD.md`
+- `docs/history/implementation/TINY_OAUTH_SERVER_ITEM05_PROPERTIES_MIGRATOR_TASK_CARD.md`
 - `docs/TINY_OAUTH_SERVER_ITEM05_PROPERTIES_MIGRATOR_REPORT.md`
 - `docs/TINY_OAUTH_SERVER_SPRING_BOOT4_OFFICIAL_UPGRADE_CHECKLIST.md`
-- `docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_CURSOR_TASK_CARD.md`
+- `docs/history/implementation/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_TASK_CARD.md`
 - `docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_IMPLEMENTATION_REPORT.md`
 - `docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05D_IMPLEMENTATION_REPORT.md`
 - `docs/TINY_PLATFORM_CAMUNDA7_SB4_COORDINATE_EXPLICIT_MIGRATION_CARD.md`
@@ -73,7 +73,7 @@
 - `.github/workflows/verify-scheduling-seed-reset.yml`
 - `.github/workflows/verify-webapp-real-e2e.yml`
 - `pom.xml`
-- `tiny-oauth-server/docs/README.md`
+- `docs/legacy-oauth-host/reference/README.md`
 - `tiny-oauth-server/pom.xml`
 - `tiny-oauth-server/src/main/java/com/tiny/platform/OauthServerApplication.java`
 - `tiny-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java`

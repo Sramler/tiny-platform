@@ -1,0 +1,52 @@
+{
+  "requests": {
+    "TEST": {
+      "id": "108",
+      "status": "APPLIED",
+      "reviewedBy": "3289"
+    },
+    "REVOKE_TEST": {
+      "id": "109",
+      "status": "APPLIED",
+      "reviewedBy": "3289"
+    }
+  },
+  "assignments": {
+    "TEST": {
+      "roleId": "4293",
+      "assignmentId": "4341",
+      "expectedRevision": "1"
+    }
+  },
+  "checks": [
+    {
+      "event": "record-created",
+      "rowId": "29",
+      "role": "4293"
+    },
+    {
+      "event": "only-edit-grant-saved",
+      "role": "4293"
+    },
+    {
+      "event": "only-edit-http-saved",
+      "record": "29",
+      "commandId": "6d0267b3-b9e1-47c2-848f-3a66eaf9c517",
+      "revision": "2"
+    },
+    {
+      "event": "old-session-denied",
+      "grant": "108",
+      "revoke": "109",
+      "record": "29"
+    },
+    {
+      "event": "role-cleaned",
+      "id": "4293"
+    },
+    {
+      "event": "row-cleaned",
+      "rowId": "29"
+    }
+  ]
+}

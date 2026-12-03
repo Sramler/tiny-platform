@@ -1,0 +1,47 @@
+$kind: http-request
+id: d3a89615-f60f-5f44-b7dc-679a3c7d18bd
+name: GET /scheduling/chain/{chainId}/run/{runId}/nodes
+description: |-
+  GET /scheduling/chain/{chainId}/run/{runId}/nodes
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  查询参数 `page`（int · 可选，默认 0）。
+
+  查询参数 `size`（int · 可选，默认 200）。
+
+  路径参数
+  - `chainId`（必填 · Java 类型 String）
+  - `runId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path chainId、runId 取所选运行。前端从 page=0 开始，以 size=200 逐页读取。id 与 commandRevision 对应实例命令中的 instanceId 和 expectedInstanceRevision。 使用获准的同源会话，查询由当前活动作用域决定。保存示例中的标识为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingController.java:16`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/chain/:chainId/run/:runId/nodes?page=0&size=200"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+    description: int · 可选，默认 0
+  - key: size
+    value: "200"
+    description: int · 可选，默认 200
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 String
+  - key: runId
+    value: "{{runId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度运行查询响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.content).to.be.an("array"); pm.expect(body.totalElements).to.match(/^\d+$/); });
+    language: text/javascript
+examples: ./.resources/GET -scheduling-chain-{chainId}-run-{runId}-nodes.resources/examples
+order: 11000

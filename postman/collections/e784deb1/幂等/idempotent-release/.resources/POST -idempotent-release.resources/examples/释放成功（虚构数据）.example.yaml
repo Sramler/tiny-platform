@@ -1,0 +1,29 @@
+$kind: http-example
+id: b4ab7407-9ba0-5682-b188-0d70345593a2
+request:
+  url: "{{baseUrl}}/idempotent/release"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "token": "http:default:00000000000040008000000000000056"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "token": "http:default:00000000000040008000000000000056",
+        "message": "Token 已释放"
+      }
+order: 1000

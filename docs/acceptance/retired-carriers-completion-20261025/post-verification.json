@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "unchangedTables": [
+    "permission",
+    "role_permission",
+    "role_assignment",
+    "role_navigation_grant",
+    "pbac_grant_condition",
+    "menu_api_dependency",
+    "ui_action_api_dependency",
+    "api_resource_binding",
+    "pbac_policy_release",
+    "pbac_policy_proposal"
+  ],
+  "livePlusArchiveMatchesOriginal": {
+    "menu_permission_requirement": {
+      "count": 112,
+      "sha256": "aed48173a9dfbc31fd7c52a52ab5630297bda022124a2a07e8fccf815d0db56d"
+    },
+    "api_endpoint": {
+      "count": 1844,
+      "sha256": "5361a7dfd7b63ea50d25304e38db57be08ffa74ed9f173548d6b2a297182bef8"
+    },
+    "menu": {
+      "count": 106,
+      "sha256": "ce14afa847c6db3676e53a16f9cf2964b7c799de45528a625ca50ded3150e0d2"
+    },
+    "ui_action": {
+      "count": 584,
+      "sha256": "ed2aa93aaf4cf4d95c7e178004315b4b05875297827320edb04f898d27615d4e"
+    },
+    "ui_action_permission_requirement": {
+      "count": 647,
+      "sha256": "1b4d72b285c74f98edb19dab2479985b1d9396f31d92ea17f6080c26621ccfa4"
+    },
+    "api_endpoint_permission_requirement": {
+      "count": 1910,
+      "sha256": "bb12287d48c8dc9d8164d4fef2f1ef5212c3db7c6f2b8d090b0e9aa62d82e23d"
+    }
+  },
+  "accountsUnchanged": true,
+  "nonMenuVersionDomainsUnchanged": true
+}

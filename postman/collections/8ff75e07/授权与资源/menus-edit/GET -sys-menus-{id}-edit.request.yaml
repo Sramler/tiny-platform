@@ -1,0 +1,32 @@
+$kind: http-request
+id: 74bd3bbc-c87e-5797-b84e-298b7174041e
+name: GET /sys/menus/{id}/edit
+description: |-
+  GET /sys/menus/{id}/edit
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 取管理页选中的菜单 ID。响应填充编辑表单。
+
+  使用当前同源会话，示例标识为虚构。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:54`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/:id/edit"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("导航响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-menus-{id}-edit.resources/examples
+order: 1000

@@ -114,9 +114,9 @@ const tableSize = ref<'default' | 'small' | 'middle' | 'large'>('middle') // 默
 
 ```bash
 # 检查是否有覆盖 padding 的样式
-grep -r "padding.*!important" tiny-oauth-server/src/main/webapp/src/views/export/testData.vue
-grep -r "ant-table.*td.*padding" tiny-oauth-server/src/main/webapp/src/views/export/testData.vue
-grep -r "ant-table.*th.*padding" tiny-oauth-server/src/main/webapp/src/views/export/testData.vue
+grep -r "padding.*!important" tiny-platform-ui/src/views/export/testData.vue
+grep -r "ant-table.*td.*padding" tiny-platform-ui/src/views/export/testData.vue
+grep -r "ant-table.*th.*padding" tiny-platform-ui/src/views/export/testData.vue
 ```
 
 **结果**：✅ 没有找到覆盖 padding 的样式

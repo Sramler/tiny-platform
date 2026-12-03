@@ -1,0 +1,71 @@
+{
+  "roles": [
+    [
+      "4199",
+      "0"
+    ],
+    [
+      "4200",
+      "0"
+    ]
+  ],
+  "users": [
+    [
+      "3305",
+      "0",
+      "0",
+      "1"
+    ],
+    [
+      "3306",
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "rolePermissions": [
+    [
+      "0"
+    ]
+  ],
+  "navigation": [
+    [
+      "0"
+    ]
+  ],
+  "carrierResidue": [
+    [
+      "0"
+    ]
+  ],
+  "apiDefinitions": [
+    [
+      "11",
+      "permission-management-list-get",
+      "查询权限主数据列表",
+      "GET",
+      "/sys/permissions",
+      "1"
+    ],
+    [
+      "13",
+      "permission-management-detail-get",
+      "读取权限主数据详情",
+      "GET",
+      "/sys/permissions/{id}",
+      "1"
+    ]
+  ],
+  "policy": [
+    [
+      "1",
+      "17"
+    ]
+  ],
+  "operationConfiguration": [
+    [
+      "1",
+      "5"
+    ]
+  ]
+}

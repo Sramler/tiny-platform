@@ -1,0 +1,899 @@
+{
+  "principal": {
+    "id": "1481",
+    "scope": "PLATFORM"
+  },
+  "statuses": {
+    "current": 200,
+    "grants": 200,
+    "permissions": 200,
+    "tree": 200
+  },
+  "grantedPermissions": 190,
+  "selectedKeys": 78,
+  "projection": {
+    "/system/numbering": {
+      "status": 200,
+      "actions": [
+        "numbering-rule-create",
+        "numbering-rule-update",
+        "numbering-rule-preview",
+        "numbering-rule-publish",
+        "numbering-rule-delete",
+        "numbering-rule-retire"
+      ],
+      "actorId": "1481"
+    },
+    "/platform/users/governance": {
+      "status": 200,
+      "actions": [
+        "list-query",
+        "view",
+        "create",
+        "edit",
+        "roles-view",
+        "submit",
+        "approval-list",
+        "identity-view",
+        "identity-edit",
+        "batch-delete",
+        "identity-password-reset",
+        "identity-delete"
+      ],
+      "actorId": "1481"
+    },
+    "/platform/users/tenant-stewardship": {
+      "status": 200,
+      "actions": [
+        "tenant-list-query",
+        "tenant-view",
+        "tenant-directory-view"
+      ],
+      "actorId": "1481"
+    },
+    "/system/role": {
+      "status": 200,
+      "actions": [
+        "create",
+        "edit",
+        "delete",
+        "permissions"
+      ],
+      "actorId": "1481"
+    },
+    "/system/tenant": {
+      "status": 200,
+      "actions": [
+        "tenant-edit",
+        "tenant-delete",
+        "tenant-freeze",
+        "tenant-unfreeze",
+        "tenant-decommission"
+      ],
+      "actorId": "1481"
+    },
+    "/export/testData": {
+      "status": 200,
+      "actions": [
+        "demo-usage-create",
+        "demo-usage-update",
+        "demo-usage-delete",
+        "demo-usage-view"
+      ],
+      "actorId": "1481"
+    },
+    "/system/resource/menus": {
+      "status": 200,
+      "actions": [
+        "menu-create",
+        "menu-edit",
+        "menu-delete",
+        "menu-requirements-read",
+        "menu-api-dependencies-read",
+        "menu-api-dependencies-change"
+      ],
+      "actorId": "1481"
+    },
+    "/system/resource/ui-actions": {
+      "status": 200,
+      "actions": [
+        "ui-action-create",
+        "ui-action-edit",
+        "ui-action-delete",
+        "ui-action-api-dependencies-read",
+        "ui-action-api-dependencies-change"
+      ],
+      "actorId": "1481"
+    },
+    "/system/resource/api-endpoints": {
+      "status": 200,
+      "actions": [
+        "api-endpoint-create",
+        "api-endpoint-edit",
+        "api-endpoint-delete",
+        "api-endpoint-requirements-read",
+        "api-endpoint-dependents",
+        "api-endpoint-operation-verification-change"
+      ],
+      "actorId": "1481"
+    }
+  },
+  "nodes": [
+    {
+      "key": "MENU:295",
+      "parent": "MENU:312",
+      "title": "用户治理",
+      "kind": "MENU",
+      "path": "/platform/users",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:298",
+      "parent": "MENU:322",
+      "title": "平台流程管理",
+      "kind": "MENU",
+      "path": "/platform/process",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:306",
+      "parent": "MENU:322",
+      "title": "导出测试数据",
+      "kind": "MENU",
+      "path": "/export/testData",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:307",
+      "title": "工作台",
+      "kind": "MENU",
+      "path": "/",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:308",
+      "parent": "MENU:312",
+      "title": "角色管理",
+      "kind": "MENU",
+      "path": "/system/role",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:310",
+      "parent": "MENU:317",
+      "title": "个人中心",
+      "kind": "MENU",
+      "path": "/profile/center",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:312",
+      "title": "系统管理",
+      "kind": "DIRECTORY",
+      "path": "/system",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:313",
+      "parent": "MENU:312",
+      "title": "菜单管理",
+      "kind": "MENU",
+      "path": "/system/menu",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:315",
+      "parent": "MENU:317",
+      "title": "个人设置",
+      "kind": "MENU",
+      "path": "/profile/setting",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:317",
+      "title": "个人页",
+      "kind": "DIRECTORY",
+      "path": "/profile",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:318",
+      "parent": "MENU:312",
+      "title": "资源管理",
+      "kind": "MENU",
+      "path": "/system/resource",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:320",
+      "parent": "MENU:322",
+      "title": "平台调度管理",
+      "kind": "MENU",
+      "path": "/platform/scheduling",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:322",
+      "title": "高级工具",
+      "kind": "DIRECTORY",
+      "path": "/monitor",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:323",
+      "parent": "MENU:312",
+      "title": "平台字典管理",
+      "kind": "MENU",
+      "path": "/platform/dicts",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:4367",
+      "parent": "MENU:312",
+      "title": "编号规则",
+      "kind": "MENU",
+      "path": "/system/numbering",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:5752",
+      "parent": "MENU:295",
+      "title": "平台用户",
+      "kind": "MENU",
+      "path": "/platform/users/governance",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:5760",
+      "parent": "MENU:295",
+      "title": "租户用户代管",
+      "kind": "MENU",
+      "path": "/platform/users/tenant-stewardship",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:646",
+      "parent": "MENU:312",
+      "title": "租户管理",
+      "kind": "MENU",
+      "path": "/system/tenant",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:647",
+      "parent": "MENU:312",
+      "title": "幂等治理",
+      "kind": "MENU",
+      "path": "/ops/idempotent",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:648",
+      "parent": "MENU:312",
+      "title": "授权审计",
+      "kind": "MENU",
+      "path": "/system/audit/authorization",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:649",
+      "parent": "MENU:312",
+      "title": "认证审计",
+      "kind": "MENU",
+      "path": "/system/audit/authentication",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:652",
+      "parent": "MENU:312",
+      "title": "平台角色约束",
+      "kind": "MENU",
+      "path": "/platform/role-constraints",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:653",
+      "parent": "MENU:312",
+      "title": "平台角色赋权审批",
+      "kind": "MENU",
+      "path": "/platform/role-assignment-requests",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:9419",
+      "parent": "MENU:318",
+      "title": "资源层级",
+      "kind": "MENU",
+      "path": "/system/resource/tree",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:9420",
+      "parent": "MENU:318",
+      "title": "目录与页面",
+      "kind": "MENU",
+      "path": "/system/resource/menus",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:9421",
+      "parent": "MENU:318",
+      "title": "页签与按钮",
+      "kind": "MENU",
+      "path": "/system/resource/ui-actions",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "MENU:9422",
+      "parent": "MENU:318",
+      "title": "后端 API 接口",
+      "kind": "MENU",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5656",
+      "parent": "MENU:4367",
+      "title": "停用编号规则",
+      "kind": "UI_ACTION",
+      "path": "/system/numbering",
+      "actionKey": "numbering-rule-retire",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5657",
+      "parent": "MENU:4367",
+      "title": "删除编号草稿",
+      "kind": "UI_ACTION",
+      "path": "/system/numbering",
+      "actionKey": "numbering-rule-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5658",
+      "parent": "MENU:4367",
+      "title": "发布编号规则",
+      "kind": "UI_ACTION",
+      "path": "/system/numbering",
+      "actionKey": "numbering-rule-publish",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5659",
+      "parent": "MENU:4367",
+      "title": "预览编号规则",
+      "kind": "UI_ACTION",
+      "path": "/system/numbering",
+      "actionKey": "numbering-rule-preview",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5660",
+      "parent": "MENU:4367",
+      "title": "编辑编号规则",
+      "kind": "UI_ACTION",
+      "path": "/system/numbering",
+      "actionKey": "numbering-rule-update",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5661",
+      "parent": "MENU:4367",
+      "title": "新建编号规则",
+      "kind": "UI_ACTION",
+      "path": "/system/numbering",
+      "actionKey": "numbering-rule-create",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5753",
+      "parent": "MENU:5752",
+      "title": "查看平台用户",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "view",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5754",
+      "parent": "MENU:5752",
+      "title": "新增平台用户",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "create",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5755",
+      "parent": "MENU:5752",
+      "title": "修改平台用户状态",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "edit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5756",
+      "parent": "MENU:5752",
+      "title": "查看角色",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "roles-view",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5758",
+      "parent": "MENU:5752",
+      "title": "申请角色授权",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "submit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5759",
+      "parent": "MENU:5752",
+      "title": "查询角色赋权申请",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "approval-list",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5761",
+      "parent": "MENU:5760",
+      "title": "查看租户成员",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/tenant-stewardship",
+      "actionKey": "tenant-view",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5762",
+      "parent": "MENU:5760",
+      "title": "查看租户",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/tenant-stewardship",
+      "actionKey": "tenant-directory-view",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5763",
+      "parent": "MENU:5752",
+      "title": "查看账号",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "identity-view",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5764",
+      "parent": "MENU:5752",
+      "title": "修改账号",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "identity-edit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5785",
+      "parent": "MENU:308",
+      "title": "新增角色",
+      "kind": "UI_ACTION",
+      "path": "/system/role",
+      "actionKey": "create",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5788",
+      "parent": "MENU:308",
+      "title": "修改角色",
+      "kind": "UI_ACTION",
+      "path": "/system/role",
+      "actionKey": "edit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5791",
+      "parent": "MENU:308",
+      "title": "删除角色",
+      "kind": "UI_ACTION",
+      "path": "/system/role",
+      "actionKey": "delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5794",
+      "parent": "MENU:308",
+      "title": "配置角色权限",
+      "kind": "UI_ACTION",
+      "path": "/system/role",
+      "actionKey": "permissions",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5802",
+      "parent": "MENU:5752",
+      "title": "查询平台用户",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "list-query",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5803",
+      "parent": "MENU:5760",
+      "title": "查询租户用户",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/tenant-stewardship",
+      "actionKey": "tenant-list-query",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5804",
+      "parent": "MENU:5752",
+      "title": "批量删除",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "batch-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5809",
+      "parent": "MENU:5752",
+      "title": "重置密码",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "identity-password-reset",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:5810",
+      "parent": "MENU:5752",
+      "title": "删除统一账号",
+      "kind": "UI_ACTION",
+      "path": "/platform/users/governance",
+      "actionKey": "identity-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:678",
+      "parent": "MENU:646",
+      "title": "租户编辑",
+      "kind": "UI_ACTION",
+      "path": "/system/tenant",
+      "actionKey": "tenant-edit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:680",
+      "parent": "MENU:646",
+      "title": "租户删除",
+      "kind": "UI_ACTION",
+      "path": "/system/tenant",
+      "actionKey": "tenant-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:681",
+      "parent": "MENU:646",
+      "title": "租户冻结",
+      "kind": "UI_ACTION",
+      "path": "/system/tenant",
+      "actionKey": "tenant-freeze",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:682",
+      "parent": "MENU:646",
+      "title": "租户解冻",
+      "kind": "UI_ACTION",
+      "path": "/system/tenant",
+      "actionKey": "tenant-unfreeze",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:683",
+      "parent": "MENU:646",
+      "title": "租户下线",
+      "kind": "UI_ACTION",
+      "path": "/system/tenant",
+      "actionKey": "tenant-decommission",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9572",
+      "parent": "MENU:306",
+      "title": "新增示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-create",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9573",
+      "parent": "MENU:306",
+      "title": "编辑示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-update",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9574",
+      "parent": "MENU:306",
+      "title": "删除示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9577",
+      "parent": "MENU:306",
+      "title": "查看示例数据",
+      "kind": "UI_ACTION",
+      "path": "/export/testData",
+      "actionKey": "demo-usage-view",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9646",
+      "parent": "MENU:9420",
+      "title": "新增目录或页面",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/menus",
+      "actionKey": "menu-create",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9647",
+      "parent": "MENU:9420",
+      "title": "修改目录或页面",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/menus",
+      "actionKey": "menu-edit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9648",
+      "parent": "MENU:9420",
+      "title": "删除目录或页面",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/menus",
+      "actionKey": "menu-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9649",
+      "parent": "MENU:9420",
+      "title": "读取页面访问要求",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/menus",
+      "actionKey": "menu-requirements-read",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9651",
+      "parent": "MENU:9420",
+      "title": "读取页面接口关联",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/menus",
+      "actionKey": "menu-api-dependencies-read",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9652",
+      "parent": "MENU:9420",
+      "title": "保存页面接口关联",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/menus",
+      "actionKey": "menu-api-dependencies-change",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9653",
+      "parent": "MENU:9421",
+      "title": "新增页签或按钮",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/ui-actions",
+      "actionKey": "ui-action-create",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9654",
+      "parent": "MENU:9421",
+      "title": "编辑页签或按钮",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/ui-actions",
+      "actionKey": "ui-action-edit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9655",
+      "parent": "MENU:9421",
+      "title": "删除页签或按钮",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/ui-actions",
+      "actionKey": "ui-action-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9658",
+      "parent": "MENU:9422",
+      "title": "新增后端接口",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-create",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9659",
+      "parent": "MENU:9422",
+      "title": "编辑后端接口",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-edit",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9660",
+      "parent": "MENU:9422",
+      "title": "删除后端接口",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-delete",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9661",
+      "parent": "MENU:9422",
+      "title": "读取后端接口访问要求",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-requirements-read",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9663",
+      "parent": "MENU:9421",
+      "title": "读取按钮接口关联",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/ui-actions",
+      "actionKey": "ui-action-api-dependencies-read",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9664",
+      "parent": "MENU:9421",
+      "title": "保存按钮接口关联",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/ui-actions",
+      "actionKey": "ui-action-api-dependencies-change",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9665",
+      "parent": "MENU:9422",
+      "title": "查看接口关联资源",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-dependents",
+      "projected": true,
+      "issue": ""
+    },
+    {
+      "key": "UI_ACTION:9858",
+      "parent": "MENU:9422",
+      "title": "配置业务操作二次验证",
+      "kind": "UI_ACTION",
+      "path": "/system/resource/api-endpoints",
+      "actionKey": "api-endpoint-operation-verification-change",
+      "projected": true,
+      "issue": ""
+    }
+  ]
+}

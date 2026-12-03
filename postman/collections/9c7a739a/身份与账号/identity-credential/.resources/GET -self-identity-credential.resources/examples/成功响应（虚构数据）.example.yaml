@@ -1,0 +1,34 @@
+$kind: http-example
+id: 7bbeeb55-78bf-575e-8400-994a2834cd5f
+request:
+  url: "{{baseUrl}}/self/identity/credential"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "subjectId": "42",
+        "scopeType": "TENANT",
+        "tenantId": "3",
+        "permissionsVersion": "example-version",
+        "userId": "42",
+        "credentialId": "91",
+        "generation": "2",
+        "realmKey": "GLOBAL",
+        "state": "ACTIVE",
+        "sharedAcrossScopes": true,
+        "canChangePassword": true,
+        "newPasswordRules": {
+          "minLength": 12,
+          "maxUtf8Bytes": 72
+        }
+      }
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-example
+id: 0d70b944-3b15-57e7-864b-87e6cb38d377
+request:
+  url: "{{baseUrl}}/platform/role-assignment-requests/:id/cancel"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "51"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

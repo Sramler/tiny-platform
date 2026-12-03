@@ -1,0 +1,26 @@
+$kind: http-example
+id: 79aaf2aa-8ff0-5b6b-985e-4eb9f4fea27d
+request:
+  url: "{{baseUrl}}/dict/types/current"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": 42,
+          "dictCode": "DEMO_STATUS",
+          "dictName": "演示状态",
+          "enabled": true,
+          "sortOrder": 0
+        }
+      ]
+order: 1000

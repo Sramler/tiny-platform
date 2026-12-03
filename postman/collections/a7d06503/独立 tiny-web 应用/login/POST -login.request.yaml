@@ -1,0 +1,32 @@
+$kind: http-request
+id: 13494cfc-0810-5329-87b7-142245e512f8
+name: POST /login
+description: |-
+  先设置 tinyWebBaseUrl，使用独立应用的同源 Cookie jar。无路径参数。
+
+  无查询参数。用同一 Cookie jar 先打开 GET /login，再以 URL 编码表单提交 _csrf。用户名 username 和密码 password 均必填，使用本地私有变量。临时启用 allowWrites 后发送。成功返回 302，Location 指向 /。
+
+  实现来源：`tiny-web/src/main/java/com/tiny/web/config/SecurityConfig.java:1`。路由登记状态：separate-application。
+url: "{{tinyWebBaseUrl}}/login"
+method: POST
+body:
+  type: urlencoded
+  content:
+    username: "{{tinyWebUsername}}"
+    password: "{{tinyWebPassword}}"
+    _csrf: "{{tinyWebCsrf}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else if (pm.variables.get('csrfToken') && pm.variables.get('csrfHeaderName')) { pm.request.headers.upsert({key: pm.variables.get('csrfHeaderName'), value: pm.variables.get('csrfToken')}); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('独立应用返回会话跳转', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.match(/\/$/); });
+    language: text/javascript
+settings:
+  followRedirects: false
+examples: ./.resources/POST -login.resources/examples
+order: 2000

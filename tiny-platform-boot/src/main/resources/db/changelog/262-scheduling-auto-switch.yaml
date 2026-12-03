@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 262-scheduling-auto-switch
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE scheduling_task ADD COLUMN auto_schedule_enabled BOOLEAN NOT NULL DEFAULT FALSE COMMENT '仅控制自动调度，不影响手动或任务链触发';
+              UPDATE scheduling_task SET auto_schedule_enabled = (schedule_type <> 'NONE');
+              UPDATE scheduling_task SET schedule_type='CRON', schedule_config='', next_trigger_at=NULL WHERE schedule_type='NONE';
+              ALTER TABLE scheduling_task ALTER COLUMN schedule_type SET DEFAULT 'CRON';
+      rollback:
+        - sql:
+            sql: |
+              UPDATE scheduling_task SET schedule_type='NONE', next_trigger_at=NULL WHERE auto_schedule_enabled=FALSE;
+              ALTER TABLE scheduling_task DROP COLUMN auto_schedule_enabled;
+              ALTER TABLE scheduling_task ALTER COLUMN schedule_type SET DEFAULT 'NONE';

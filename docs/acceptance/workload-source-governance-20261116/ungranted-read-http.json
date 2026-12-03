@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-16T16:12:49.751032+00:00",
+  "actorId": "1481",
+  "scope": "PLATFORM",
+  "kind": "FORMAL_HTTP_READ_ONLY",
+  "results": [
+    {
+      "path": "/platform/workload-sources",
+      "status": 500,
+      "code": 50001
+    },
+    {
+      "path": "/platform/workload-sources/workloads",
+      "status": 500,
+      "code": 50001
+    }
+  ]
+}

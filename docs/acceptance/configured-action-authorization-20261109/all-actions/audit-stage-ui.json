@@ -1,0 +1,72 @@
+{
+  "capturedAt": "2026-11-09T10:34:19.516Z",
+  "url": "http://localhost:5173/system/audit/authorization",
+  "query": "?actorUserId=3289&resourcePermission=workflow:content:validate&detailReason=SOURCE_PRECONDITION_REJECTED",
+  "listStatus": 200,
+  "summaryStatus": 200,
+  "list": {
+    "content": [
+      {
+        "id": "1782895",
+        "eventType": "PBAC_SOURCE_PRECONDITION",
+        "actorUserId": "3289",
+        "scopeType": "PLATFORM",
+        "module": "workflow-content",
+        "resourcePermission": "workflow:content:validate",
+        "eventDetail": "{\"actor\": \"3289\", \"scope\": {\"id\": \"platform\", \"kind\": \"PLATFORM\"}, \"action\": \"workflow:content:validate\", \"occurredAt\": \"2026-11-09T08:13:38.157841Z\", \"policyEpoch\": \"17\", \"sourceReason\": \"No current platform authority source\", \"objectDecisionStarted\": false}",
+        "result": "NOT_APPLICABLE",
+        "resultReason": "SOURCE_PRECONDITION_REJECTED",
+        "ipAddress": "0:0:0:0:0:0:0:1",
+        "createdAt": "2026-11-09T16:13:38"
+      }
+    ],
+    "empty": false,
+    "first": true,
+    "last": true,
+    "number": 0,
+    "numberOfElements": 1,
+    "pageable": {
+      "offset": "0",
+      "pageNumber": 0,
+      "pageSize": 10,
+      "paged": true,
+      "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+      },
+      "unpaged": false
+    },
+    "size": 10,
+    "sort": {
+      "empty": false,
+      "sorted": true,
+      "unsorted": false
+    },
+    "totalElements": "1",
+    "totalPages": 1
+  },
+  "summary": {
+    "totalCount": "1",
+    "decisionAllowCount": "0",
+    "decisionDenyCount": "0",
+    "sourceRejectedCount": "1",
+    "mutationSuccessCount": "0",
+    "otherCount": "0",
+    "eventTypeCounts": [
+      {
+        "eventType": "PBAC_SOURCE_PRECONDITION",
+        "count": "1"
+      }
+    ]
+  },
+  "cards": [
+    "审计记录总数1",
+    "最终决策允许0",
+    "最终决策拒绝0",
+    "来源校验拒绝1",
+    "业务提交成功0",
+    "其他记录0"
+  ],
+  "note": "按审计记录统计，同一次操作可能产生多条记录。"
+}

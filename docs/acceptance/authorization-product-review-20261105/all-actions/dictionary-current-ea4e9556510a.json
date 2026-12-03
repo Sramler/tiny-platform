@@ -1,0 +1,16 @@
+{
+  "run": "ea4e9556510a",
+  "code": "INTEGRATION_DICT_EA4E9556510A",
+  "typeId": null,
+  "itemId": null,
+  "events": [
+    {
+      "path": "/platform/dict/types?dictCode=INTEGRATION_DICT_EA4E9556510A&page=0&size=10",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 218
+    }
+  ],
+  "cleanupErrors": [],
+  "unresolved": []
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.PlatformSourceLockScopeTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.007"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDetailLockScopeTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.124"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDependencyQueryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.945"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierRowsPresentationTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.002"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierTransactionFreshnessTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.171"
+  },
+  {
+    "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.LockedRoleGrantLifetimeTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.009"
+  },
+  {
+    "name": "com.tiny.platform.identityaccess.infrastructure.jpa.pbac.RoleGraphLockReadOnlyMySqlIT",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "1.534"
+  },
+  {
+    "name": "com.tiny.platform.infrastructure.auth.resource.pbac.CarrierDetailLockReadOnlyMySqlIT",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.895"
+  }
+]

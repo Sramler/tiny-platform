@@ -1,0 +1,32 @@
+$kind: http-request
+id: 0493e627-56dc-5767-89a7-479097253b09
+name: GET /sys/tenant-memberships/{id}
+description: |-
+  GET /sys/tenant-memberships/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 是成员关系 ID，来自列表 items[].membershipId。响应 revision 用于后续变更。
+
+  使用获准的同源 Session。保存示例中的 ID、修订号和邀请截止时间为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/TenantMembershipController.java:68`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/tenant-memberships/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("成员管理响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body["membershipId"]).to.be.a("string").and.not.empty; });
+    language: text/javascript
+examples: ./.resources/GET -sys-tenant-memberships-{id}.resources/examples
+order: 2000

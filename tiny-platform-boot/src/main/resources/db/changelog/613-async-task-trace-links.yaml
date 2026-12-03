@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 613-native-export-origin-trace
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: pbac_export_job
+            columns:
+              - column:
+                  name: origin_traceparent
+                  type: varchar(55)
+  - changeSet:
+      id: 613-scheduling-origin-trace
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: scheduling_task_instance
+            columns:
+              - column:
+                  name: origin_traceparent
+                  type: varchar(55)
+  - changeSet:
+      id: 613-workflow-async-job-trace
+      author: tiny-platform
+      changes:
+        - createTable:
+            tableName: workflow_async_job_trace
+            columns:
+              - column:
+                  name: job_id
+                  type: varchar(64)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: origin_traceparent
+                  type: varchar(55)
+                  constraints:
+                    nullable: false

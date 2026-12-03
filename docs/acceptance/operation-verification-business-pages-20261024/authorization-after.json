@@ -1,0 +1,18 @@
+{
+  "role_permission": {
+    "count": 930,
+    "sha256": "d2e54ae7113046ef8a67d386f488b2dcad32bc6cf18184a2e6e6255438dd066f"
+  },
+  "role_assignment": {
+    "count": 43,
+    "sha256": "9e47638da83bbb9dd5480ac9a29898f46de479c9646c4b3f2465ade044eda234"
+  },
+  "role_navigation_grant": {
+    "count": 394,
+    "sha256": "82181f908158b1faecdab5f65de3464387eb3c42d946f969cef6dd92dc28fd68"
+  },
+  "pbac_grant_condition": {
+    "count": 930,
+    "sha256": "09cc00b1c2b3f174f84363e44d2aecc03cfba6b26132e947c1937aa84dbacd81"
+  }
+}

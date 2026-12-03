@@ -22,7 +22,7 @@
 - PR 模板
 - GitHub workflow
 
-避免 Cursor / Codex / CI 继续沿用“`main -> sb4` 自动双落地”的旧口径。
+避免 Codex / CI 继续沿用“`main -> sb4` 自动双落地”的旧口径。
 
 ## 2. 当前状态
 
@@ -68,7 +68,7 @@
 
 - 更新 `AGENTS.md`
 - 更新 `.agent/src/rules/**`
-- 重新生成 `.cursor/rules/**`
+- 核对 `AGENTS.md` 与规则源的分支治理口径
 - 更新分支治理文档与任务卡
 
 ### STEP-02 调整 PR 模板

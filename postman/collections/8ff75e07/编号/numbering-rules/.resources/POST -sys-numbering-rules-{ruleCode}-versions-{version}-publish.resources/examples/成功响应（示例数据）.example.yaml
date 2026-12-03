@@ -1,0 +1,36 @@
+$kind: http-example
+id: 9243088c-9d8c-57e3-b4b2-a356d598c3e7
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/publish"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: ruleCode
+      value: SO
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+  body:
+    type: json
+    content: |-
+      {
+        "expectedLockVersion": 0
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "ruleCode": "SO",
+        "version": 1,
+        "lockVersion": 1
+      }
+order: 1000

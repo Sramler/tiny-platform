@@ -1,0 +1,74 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "501-handler-reconciliation-state",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "changes": [
+          {
+            "addColumn": {
+              "tableName": "scheduling_handler_execution",
+              "columns": [
+                {
+                  "column": {
+                    "name": "reconcile_state",
+                    "type": "varchar(16)",
+                    "defaultValue": "READY",
+                    "constraints": {
+                      "nullable": false
+                    }
+                  }
+                },
+                {
+                  "column": {
+                    "name": "reconcile_reason",
+                    "type": "varchar(80)"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "reconcile_attempts",
+                    "type": "int",
+                    "defaultValue": 0,
+                    "constraints": {
+                      "nullable": false
+                    }
+                  }
+                },
+                {
+                  "column": {
+                    "name": "reconcile_next_at",
+                    "type": "datetime(6)"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "reconcile_first_failure_at",
+                    "type": "datetime(6)"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "reconcile_last_failure_at",
+                    "type": "datetime(6)"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "reconcile_revision",
+                    "type": "bigint",
+                    "defaultValueNumeric": 0,
+                    "constraints": {
+                      "nullable": false
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

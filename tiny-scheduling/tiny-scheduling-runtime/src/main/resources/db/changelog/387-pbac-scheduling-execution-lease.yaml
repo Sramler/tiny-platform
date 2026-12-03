@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 387-pbac-scheduling-execution-lease
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE scheduling_task_instance ADD COLUMN authorization_delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                ADD COLUMN authorization_subject_id BIGINT NULL;
+              ALTER TABLE scheduling_handler_execution ADD COLUMN authorization_lease JSON NULL;
+              CREATE TABLE scheduling_task_schedule_authorization (
+                task_id BIGINT NOT NULL PRIMARY KEY,
+                subject_id BIGINT NOT NULL,
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                FOREIGN KEY(task_id) REFERENCES scheduling_task(id),
+                CONSTRAINT ck_scheduling_task_schedule_subject CHECK(subject_id>0)
+              );
+              CREATE TABLE scheduling_execution_lease (
+                instance_id BIGINT NOT NULL,
+                delegation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                workload_principal VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                worker_id VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                epoch BIGINT NOT NULL,
+                valid_until_micros BIGINT NOT NULL,
+                input_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                PRIMARY KEY(instance_id),
+                CONSTRAINT ck_scheduling_execution_lease_epoch CHECK(epoch>0),
+                CONSTRAINT fk_scheduling_execution_lease_instance FOREIGN KEY(instance_id) REFERENCES scheduling_task_instance(id)
+              );

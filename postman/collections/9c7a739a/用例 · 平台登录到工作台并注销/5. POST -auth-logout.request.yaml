@@ -1,0 +1,25 @@
+$kind: http-request
+id: d1f29a7a-604a-50af-93a2-507ae0217b85
+name: 5. POST /auth/logout
+description: |-
+  退出当前 Web 会话。发送同源 Cookie 和该会话的 CSRF 请求头。无路径参数、查询参数或请求体。
+
+  成功时服务端使当前会话失效，并清理 JSESSIONID 和 XSRF-TOKEN。浏览器按 302 Location 导航到登录页。可再次请求 GET /sys/users/current 确认旧会话已被拒绝。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/DefaultSecurityConfig.java:1`。路由登记状态：filter-registered-in-dev。
+
+  此步骤用于结束 Runner 中刚建立的会话，自动获取新的 CSRF。
+url: "{{baseUrl}}/auth/logout"
+method: POST
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); });"
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('退出后导航至登录页', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location') || '').to.match(/(?:^|\/)login\?logout(?:&|$)/); });
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 5000

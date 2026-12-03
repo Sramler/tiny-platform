@@ -1,0 +1,17 @@
+[
+  {
+    "roleId": "4254",
+    "code": "RV_WORKLOAD_ADMIN_19567D399BF1",
+    "name": "\u5de5\u4f5c\u8d1f\u8f7d\u6709\u9650\u9a8c\u6536 admin 19567d399bf1",
+    "description": "One prepared job; no legacy reactivation",
+    "enabled": true,
+    "builtin": false,
+    "riskLevel": "LOW",
+    "approvalMode": "ONE_STEP",
+    "assignmentId": "4315",
+    "assignmentRevision": "1",
+    "assignmentStartTime": "2026-11-17T00:56:02",
+    "assignmentEndTime": "2026-11-17T01:25:28",
+    "assignmentStatus": "ACTIVE"
+  }
+]

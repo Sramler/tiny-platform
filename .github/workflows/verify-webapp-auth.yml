@@ -13,7 +13,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: tiny-oauth-server/src/main/webapp
+        working-directory: tiny-platform-ui
 
     steps:
       - uses: actions/checkout@v6
@@ -29,6 +29,15 @@ jobs:
 
       - name: Verify Vue Web Session-only boundary
         run: npm run verify:session-boundary
+
+      - name: Verify UI module boundaries
+        run: npm run verify:module-boundaries
+
+      - name: Verify optional UI bundle pruning
+        run: npm run verify:optional-module-bundle
+
+      - name: Verify workspace package dependencies
+        run: npm run verify:package-dependencies
 
       - name: Type check
         run: npm run type-check

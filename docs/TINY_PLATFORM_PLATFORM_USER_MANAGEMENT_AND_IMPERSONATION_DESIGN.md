@@ -35,8 +35,8 @@
 - 平台用户控制面：`tiny-oauth-server/src/main/java/com/tiny/platform/application/controller/user/PlatformUserManagementController.java`
 - 平台用户管理档案：`tiny-oauth-server/src/main/java/com/tiny/platform/infrastructure/auth/user/domain/PlatformUserProfile.java`
 - 租户侧用户控制面守卫：`tiny-oauth-server/src/main/java/com/tiny/platform/application/controller/user/security/UserManagementAccessGuard.java`
-- 租户侧用户页平台守卫：`tiny-oauth-server/src/main/webapp/src/views/user/user.vue`
-- 平台用户页：`tiny-oauth-server/src/main/webapp/src/views/platform/users/PlatformUsers.vue`
+- 租户侧用户页平台守卫：`tiny-platform-ui/src/views/user/user.vue`
+- 平台用户页：`tiny-platform-ui/src/views/platform/users/PlatformUsers.vue`
 - scope/tenant 解析主入口：`tiny-oauth-server/src/main/java/com/tiny/platform/core/oauth/tenant/TenantContextFilter.java`
 - token claim 写入入口：`tiny-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/JwtTokenCustomizer.java`
 

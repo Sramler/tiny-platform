@@ -1,0 +1,652 @@
+{
+  "capturedAt": "2026-11-09T23:54:26.273093+08:00",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "pid": 95856,
+  "requests": [
+    {
+      "path": "/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fdicts",
+      "http": 200,
+      "body": {
+        "actorId": "1481",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-09T16:24:26.272Z",
+        "items": [
+          {
+            "id": "9435",
+            "actionKey": "type",
+            "title": "字典类型",
+            "conditional": false
+          },
+          {
+            "id": "9436",
+            "actionKey": "item",
+            "title": "字典项",
+            "conditional": false
+          },
+          {
+            "id": "9437",
+            "actionKey": "overrides",
+            "title": "租户覆盖关系",
+            "conditional": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "/platform/dict/types?page=0&size=10",
+      "http": 200,
+      "body": {
+        "content": [
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:40",
+            "description": "通用启用/禁用状态",
+            "dictCode": "ENABLE_STATUS",
+            "dictName": "启用状态",
+            "enabled": true,
+            "id": "1",
+            "isBuiltin": true,
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:11"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "通用是/否（Y/N）",
+            "dictCode": "YES_NO",
+            "dictName": "是否",
+            "enabled": true,
+            "id": "2",
+            "isBuiltin": true,
+            "sortOrder": 2,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "通用布尔（1/0）",
+            "dictCode": "BOOLEAN_FLAG",
+            "dictName": "布尔标识",
+            "enabled": true,
+            "id": "3",
+            "isBuiltin": true,
+            "sortOrder": 3,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "通用逻辑删除语义",
+            "dictCode": "DELETE_FLAG",
+            "dictName": "逻辑删除标识",
+            "enabled": true,
+            "id": "4",
+            "isBuiltin": true,
+            "sortOrder": 4,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "通用数据生命周期状态",
+            "dictCode": "DATA_STATUS",
+            "dictName": "数据状态",
+            "enabled": true,
+            "id": "5",
+            "isBuiltin": true,
+            "sortOrder": 5,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "通用审核流程状态",
+            "dictCode": "AUDIT_STATUS",
+            "dictName": "审核状态",
+            "enabled": true,
+            "id": "6",
+            "isBuiltin": true,
+            "sortOrder": 6,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "通用用户状态",
+            "dictCode": "USER_STATUS",
+            "dictName": "用户状态",
+            "enabled": true,
+            "id": "7",
+            "isBuiltin": true,
+            "sortOrder": 7,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "通用账号状态",
+            "dictCode": "ACCOUNT_STATUS",
+            "dictName": "账号状态",
+            "enabled": true,
+            "id": "8",
+            "isBuiltin": true,
+            "sortOrder": 8,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "平台/租户用户类型",
+            "dictCode": "USER_TYPE",
+            "dictName": "用户类型",
+            "enabled": true,
+            "id": "9",
+            "isBuiltin": true,
+            "sortOrder": 9,
+            "updatedAt": "2026-04-01T09:31:12"
+          },
+          {
+            "builtinLocked": true,
+            "createdAt": "2025-12-28T18:00:41",
+            "description": "平台/租户角色类型",
+            "dictCode": "ROLE_TYPE",
+            "dictName": "角色类型",
+            "enabled": true,
+            "id": "10",
+            "isBuiltin": true,
+            "sortOrder": 10,
+            "updatedAt": "2026-04-01T09:31:12"
+          }
+        ],
+        "pageNumber": 0,
+        "pageSize": 10,
+        "totalElements": "25",
+        "totalPages": 3
+      }
+    },
+    {
+      "path": "/platform/dict/items?page=0&size=10",
+      "http": 200,
+      "body": {
+        "content": [
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "ENABLE_STATUS",
+            "dictTypeId": "1",
+            "enabled": true,
+            "id": "1",
+            "isBuiltin": true,
+            "label": "启用",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "ENABLED"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "YES_NO",
+            "dictTypeId": "2",
+            "enabled": true,
+            "id": "3",
+            "isBuiltin": true,
+            "label": "是",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "Y"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "BOOLEAN_FLAG",
+            "dictTypeId": "3",
+            "enabled": true,
+            "id": "5",
+            "isBuiltin": true,
+            "label": "是",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "1"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "DELETE_FLAG",
+            "dictTypeId": "4",
+            "enabled": true,
+            "id": "7",
+            "isBuiltin": true,
+            "label": "正常",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "NORMAL"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "DATA_STATUS",
+            "dictTypeId": "5",
+            "enabled": true,
+            "id": "9",
+            "isBuiltin": true,
+            "label": "草稿",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "DRAFT"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "AUDIT_STATUS",
+            "dictTypeId": "6",
+            "enabled": true,
+            "id": "12",
+            "isBuiltin": true,
+            "label": "待审核",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "PENDING"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "USER_STATUS",
+            "dictTypeId": "7",
+            "enabled": true,
+            "id": "15",
+            "isBuiltin": true,
+            "label": "正常",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "ACTIVE"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "ACCOUNT_STATUS",
+            "dictTypeId": "8",
+            "enabled": true,
+            "id": "18",
+            "isBuiltin": true,
+            "label": "正常",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "ACTIVE"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "USER_TYPE",
+            "dictTypeId": "9",
+            "enabled": true,
+            "id": "22",
+            "isBuiltin": true,
+            "label": "平台用户",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "PLATFORM"
+          },
+          {
+            "createdAt": "2025-12-28T18:00:41",
+            "dictCode": "ROLE_TYPE",
+            "dictTypeId": "10",
+            "enabled": true,
+            "id": "26",
+            "isBuiltin": true,
+            "label": "平台管理员",
+            "sortOrder": 1,
+            "updatedAt": "2026-04-01T09:31:12",
+            "value": "PLATFORM_ADMIN"
+          }
+        ],
+        "pageNumber": 0,
+        "pageSize": 10,
+        "totalElements": "97",
+        "totalPages": 10
+      }
+    },
+    {
+      "path": "/platform/dict/types/1/overrides",
+      "http": 200,
+      "body": [
+        {
+          "baselineCount": 2,
+          "inheritedCount": 2,
+          "orphanOverlayCount": 0,
+          "overriddenCount": 0,
+          "tenantCode": "default",
+          "tenantId": "1",
+          "tenantName": "默认租户"
+        },
+        {
+          "baselineCount": 2,
+          "inheritedCount": 2,
+          "orphanOverlayCount": 0,
+          "overriddenCount": 0,
+          "tenantCode": "bench-1m",
+          "tenantId": "3",
+          "tenantName": "压测100w租户"
+        },
+        {
+          "baselineCount": 2,
+          "inheritedCount": 2,
+          "orphanOverlayCount": 0,
+          "overriddenCount": 0,
+          "tenantCode": "gray-mid-tenant",
+          "tenantId": "5",
+          "tenantName": "灰度中复杂租户"
+        },
+        {
+          "baselineCount": 2,
+          "inheritedCount": 2,
+          "orphanOverlayCount": 0,
+          "overriddenCount": 0,
+          "tenantCode": "gray-mid-tenant-b",
+          "tenantId": "6",
+          "tenantName": "灰度中复杂租户B"
+        },
+        {
+          "baselineCount": 2,
+          "inheritedCount": 2,
+          "orphanOverlayCount": 0,
+          "overriddenCount": 0,
+          "tenantCode": "bench-1m2",
+          "tenantId": "7",
+          "tenantName": "E2E tenant (bench-1m2)"
+        }
+      ]
+    },
+    {
+      "path": "/sys/api-endpoints/22004/requirements",
+      "http": 200,
+      "body": {
+        "revision": "1",
+        "values": [
+          {
+            "requiredPermissionId": "21928",
+            "group": 0,
+            "negated": false,
+            "permissionCode": "platform:identity:password:reset",
+            "permissionName": "重置他人账号密码"
+          },
+          {
+            "requiredPermissionId": "21927",
+            "group": 0,
+            "negated": false,
+            "permissionCode": "platform:identity:password:read",
+            "permissionName": "读取账号密码重置状态"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/sys/api-endpoints/31/requirements",
+      "http": 200,
+      "body": {
+        "revision": "0",
+        "values": [
+          {
+            "requiredPermissionId": "20526",
+            "group": 0,
+            "negated": false,
+            "permissionCode": "platform:dict:type:read",
+            "permissionName": "platform:dict:type:read"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/sys/api-endpoints/31",
+      "http": 200,
+      "body": {
+        "id": "31",
+        "kind": "API_ENDPOINT",
+        "name": "platform-dict-types-get",
+        "title": "平台字典类型列表",
+        "uri": "/platform/dict/types",
+        "method": "GET",
+        "enabled": true,
+        "httpResource": {
+          "status": "REGISTERED",
+          "bindingId": "PlatformDictionary",
+          "scope": "PLATFORM",
+          "tenantExecutionPoint": "platform-dict.type.list",
+          "platformExecutionPoint": "platform-dict.type.list",
+          "resourceExpression": "query",
+          "credentialAdmission": "SCOPE_ONLY",
+          "attributesAvailable": true,
+          "variants": [
+            {
+              "bindingId": "PlatformDictionary",
+              "method": "GET",
+              "template": "/platform/dict/types",
+              "scope": "PLATFORM",
+              "tenantExecutionPoint": "platform-dict.type.list",
+              "platformExecutionPoint": "platform-dict.type.list",
+              "resourceExpression": "query",
+              "credentialAdmission": "SCOPE_ONLY",
+              "tenantOperation": {
+                "status": "NOT_APPLICABLE",
+                "executionPoint": "platform-dict.type.list",
+                "attributes": [],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              },
+              "platformOperation": {
+                "status": "REGISTERED",
+                "executionPoint": "platform-dict.type.list",
+                "action": "platform:dict:type:read",
+                "resourceType": "platform-dict-type",
+                "attributes": [
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "totpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedAuthenticationState",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedCredentialRealm",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedOriginalVerificationEpochSecond",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "ENVIRONMENT",
+                    "name": "trustedTotpRecency",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "builtin",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "categoryId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "code",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "creatorId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "description",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "enabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "exists",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "id",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "label",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "locked",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "name",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "ownerLifecycle",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "ownerTenantId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedBuiltin",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedCategoryId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedCode",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedCreatorId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedDescription",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedEnabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedExists",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedLabel",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedLocked",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedName",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedOwnerLifecycle",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedOwnerTenantId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedSortOrder",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedTypeBuiltin",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedTypeEnabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedTypeId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "proposedValue",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "sortOrder",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "typeBuiltin",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "typeEnabled",
+                    "type": "FLAG"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "typeId",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "RESOURCE",
+                    "name": "value",
+                    "type": "TEXT"
+                  },
+                  {
+                    "namespace": "SUBJECT",
+                    "name": "id",
+                    "type": "TEXT"
+                  }
+                ],
+                "coverage": "DIRECT_ENTRY_ONLY"
+              },
+              "executionCommands": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

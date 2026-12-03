@@ -1,0 +1,28 @@
+id	permission_code	enabled	binding_count	source_count
+22031	platform:demo:usage:clear	1	0	0
+22025	platform:demo:usage:create	1	0	0
+22029	platform:demo:usage:delete	1	0	0
+22033	platform:demo:usage:generate	1	0	0
+21721	platform:demo:usage:list	1	0	0
+21722	platform:demo:usage:read	1	0	0
+22027	platform:demo:usage:update	1	0	0
+389	system:export:manage	1	0	0
+20071	system:export:manage	0	0	0
+388	system:export:view	1	0	0
+20072	system:export:view	0	0	0
+22032	tenant:demo:usage:clear	1	0	0
+22026	tenant:demo:usage:create	1	0	0
+22030	tenant:demo:usage:delete	1	0	0
+22034	tenant:demo:usage:generate	1	0	0
+21719	tenant:demo:usage:list	1	0	0
+21720	tenant:demo:usage:read	1	0	0
+22028	tenant:demo:usage:update	1	0	0
+id	filename	dateexecuted
+461-native-demo-api-carrier-closure	db/changelog/461-native-demo-api-carrier-closure.json	2026-10-23 20:30:42
+479-source-authorization-schema	db/changelog/479-source-authorization.yaml	2026-10-27 14:52:39
+479-reviewed-source-authorization-migration	db/changelog/479-source-authorization.yaml	2026-10-27 14:52:40
+479-source-authorization-evidence-immutable	db/changelog/479-source-authorization.yaml	2026-10-27 14:52:40
+480-tenant-policy-initialization-schema	db/changelog/480-tenant-policy-initialization.yaml	2026-10-27 14:52:40
+480-reviewed-existing-tenant-initialization	db/changelog/480-tenant-policy-initialization.yaml	2026-10-27 14:52:40
+480-tenant-policy-initialization-immutable	db/changelog/480-tenant-policy-initialization.yaml	2026-10-27 14:52:40
+

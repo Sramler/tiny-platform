@@ -1,0 +1,127 @@
+{
+  "capturedAt": "2026-11-09T15:43:38.547861+08:00",
+  "target": "http://localhost:9000",
+  "backendPid": 21702,
+  "scope": "PLATFORM",
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:acceptance:workflow-content-20261109\">\n  <process id=\"RV20261109_CONTENT_ONLY\" name=\"专用内存内容验收\" isExecutable=\"true\">\n    <startEvent id=\"start\"/><sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/><endEvent id=\"end\"/>\n  </process>\n</definitions>",
+  "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+  "contentType": "application/xml; charset=UTF-8",
+  "businessPersistence": "NONE: no model save, deployment or process start requested",
+  "baseline": "workflow-content-baseline.json",
+  "events": [
+    {
+      "at": "2026-11-09T15:44:08.211127+08:00",
+      "actorId": 1481,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 1481
+      },
+      "method": "POST",
+      "path": "/process/validate",
+      "executionPoint": "workflow-content.validate",
+      "action": "workflow:content:validate",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 200,
+      "response": {
+        "success": true,
+        "valid": true,
+        "message": "BPMN XML 验证通过",
+        "warnings": [
+          "流程 'RV20261109_CONTENT_ONLY' 缺少 historyTimeToLive 设置"
+        ]
+      },
+      "expectedStatus": 200,
+      "statusAssertionPassed": true
+    },
+    {
+      "at": "2026-11-09T15:44:08.391494+08:00",
+      "actorId": 1481,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 1481
+      },
+      "method": "POST",
+      "path": "/process/fix-validation-errors",
+      "executionPoint": "workflow-content.normalize",
+      "action": "workflow:content:normalize",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 200,
+      "response": {
+        "success": true,
+        "valid": true,
+        "message": "BPMN XML 验证通过",
+        "warnings": [],
+        "fixedBpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:camunda=\"http://camunda.org/schema/1.0/bpmn\" expressionLanguage=\"http://www.w3.org/1999/XPath\" targetNamespace=\"urn:tiny:acceptance:workflow-content-20261109\" typeLanguage=\"http://www.w3.org/2001/XMLSchema\">\n    \n  <process camunda:historyTimeToLive=\"30\" id=\"RV20261109_CONTENT_ONLY\" isClosed=\"false\" isExecutable=\"true\" name=\"专用内存内容验收\" processType=\"None\">\n        \n    <startEvent id=\"start\" isInterrupting=\"true\" parallelMultiple=\"false\"/>\n    <sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/>\n    <endEvent id=\"end\"/>\n      \n  </process>\n  \n</definitions>\n"
+      },
+      "expectedStatus": 200,
+      "statusAssertionPassed": true
+    },
+    {
+      "at": "2026-11-09T15:44:29.439601+08:00",
+      "actorId": 3289,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 3289
+      },
+      "method": "POST",
+      "path": "/process/validate",
+      "executionPoint": "workflow-content.validate",
+      "action": "workflow:content:validate",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 403,
+      "response": {
+        "detail": "拒绝访问: Content operation requires a current authority source",
+        "instance": "/process/validate",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/process/validate",
+        "traceId": "e7de6643eb0da51d9f98dfe527772b7f",
+        "requestId": "d9a969b68c02462d9deba5982b80cc61"
+      },
+      "expectedStatus": 403,
+      "statusAssertionPassed": true
+    },
+    {
+      "at": "2026-11-09T15:44:29.502926+08:00",
+      "actorId": 3289,
+      "scope": "PLATFORM",
+      "activeTenantId": null,
+      "authenticationCheck": {
+        "path": "/sys/users/current",
+        "status": 200,
+        "actorId": 3289
+      },
+      "method": "POST",
+      "path": "/process/fix-validation-errors",
+      "executionPoint": "workflow-content.normalize",
+      "action": "workflow:content:normalize",
+      "payloadSha256": "35324d4f6f8c93954c462575660af3b849e55e63d73f6ef9076939d229f12216",
+      "status": 403,
+      "response": {
+        "detail": "拒绝访问: Content operation requires a current authority source",
+        "instance": "/process/fix-validation-errors",
+        "status": 403,
+        "title": "拒绝访问",
+        "code": 40301,
+        "path": "/process/fix-validation-errors",
+        "traceId": "44200f9a087f3986f71df865306ae426",
+        "requestId": "6f9483cafc0c47ce99b5ce7c108c7347"
+      },
+      "expectedStatus": 403,
+      "statusAssertionPassed": true
+    }
+  ],
+  "evidenceBoundary": "Pure-content authorization allows/denies only. Does not establish deployment, process execution, data scope or revoke behavior.",
+  "allFourExpectedStatuses": true,
+  "validPayloadAcceptedByBothOperations": true
+}

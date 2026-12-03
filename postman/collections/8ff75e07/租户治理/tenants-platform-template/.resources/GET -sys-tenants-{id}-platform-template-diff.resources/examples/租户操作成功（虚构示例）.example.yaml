@@ -1,0 +1,44 @@
+$kind: http-example
+id: 174e9d09-cf2d-5d2b-8de3-2e2018874446
+request:
+  url: "{{baseUrl}}/sys/tenants/:id/platform-template/diff"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "3"
+      description: 必填 · Java 类型 Long
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "tenantId": "3",
+        "summary": {
+          "totalPlatformEntries": 1,
+          "totalTenantEntries": 1,
+          "missingInTenant": 0,
+          "extraInTenant": 0,
+          "changed": 1
+        },
+        "diffs": [
+          {
+            "carrierType": "menu",
+            "key": "example_menu",
+            "platformCarrierId": null,
+            "tenantCarrierId": "32",
+            "diffType": "CHANGED",
+            "fieldDiffs": {
+              "title": {
+                "platformValue": "\"模板菜单\"",
+                "tenantValue": "\"租户菜单\""
+              }
+            }
+          }
+        ]
+      }
+order: 1000

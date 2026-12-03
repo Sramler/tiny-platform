@@ -1,0 +1,20 @@
+{
+  "$kind": "grpc-example",
+  "id": "a2813b69-2d45-5ab5-9227-126b3758d768",
+  "name": "查询成功，结果为空",
+  "request": {
+    "message": {
+      "content": "{\n  \"ledgerBook\": \"demo-book\",\n  \"fiscalPeriod\": \"2026-12\",\n  \"limit\": 20\n}"
+    }
+  },
+  "response": {
+    "code": 0,
+    "messages": [
+      {
+        "id": "c7186a71-7b6b-57aa-9c63-712e41095b79",
+        "type": "incoming",
+        "content": "{\n  \"items\": []\n}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+$kind: http-request
+id: cac9c83e-f590-540e-ada5-fa9e13e6c4d0
+name: POST /demo/export-usage/generate/{jobId}/retry
+description: |-
+  使用有权限的同源会话。路径 jobId 必填，填写生成提交返回的 generation.jobId，格式为小写 UUID。无查询参数。
+
+  先读取该任务，确认 retryEligible 为 true。JSON 中 commandId 为本次命令的小写 UUID，expectedGenerationRevision 和 expectedDispatchRevision 分别来自查询响应的 revision 和 dispatchRevision，均为必填的正整数十进制字符串。启用 allowWrites 后前置脚本获取 CSRF。
+
+  成功返回 200，包含 generationRevision、dispatchRevision 和 dispatchState。若收到 409 RETRY_COMMAND_ALREADY_RECORDED，刷新任务状态再操作。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoGenerationRetryController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/generate/:jobId/retry"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: jobId
+    value: "{{demoGenerationJobId}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{$guid}}",
+      "expectedGenerationRevision": "{{demoGenerationRevision}}",
+      "expectedDispatchRevision": "{{demoDispatchRevision}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('生成任务响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.jobId).to.eql(pm.variables.replaceIn('{{demoGenerationJobId}}')); pm.expect(body.generationRevision).to.be.a('string'); pm.expect(body.dispatchRevision).to.be.a('string'); });
+    language: text/javascript
+examples: ./.resources/POST -demo-export-usage-generate-{jobId}-retry.resources/examples
+order: 6000

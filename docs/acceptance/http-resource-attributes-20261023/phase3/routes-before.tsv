@@ -1,0 +1,406 @@
+Carrier	GET	/sys/ui-actions	{}	ui-action.list	ui-action.list	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	POST	/sys/ui-actions	{}	ui-action.create	ui-action.create	new-carrier	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	POST	/sys/ui-actions/batch/delete	{}	ui-action.batch-delete	ui-action.batch-delete	batch	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/ui-actions/{id}	{id=POSITIVE_LONG}	ui-action.view	ui-action.view	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	PUT	/sys/ui-actions/{id}	{id=POSITIVE_LONG}	ui-action.edit	ui-action.edit	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	DELETE	/sys/ui-actions/{id}	{id=POSITIVE_LONG}	ui-action.delete	ui-action.delete	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/ui-actions/{id}/requirements	{id=POSITIVE_LONG}	ui-action.requirements.view	ui-action.requirements.view	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	PUT	/sys/ui-actions/{id}/requirements	{id=POSITIVE_LONG}	ui-action.requirements.change	ui-action.requirements.change	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/ui-actions/{id}/api-dependencies	{id=POSITIVE_LONG}	ui-action.list	ui-action.list	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	PUT	/sys/ui-actions/{id}/api-dependencies	{id=POSITIVE_LONG}	ui-action.edit	ui-action.edit	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/api-endpoints	{}	api-endpoint.list	api-endpoint.list	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	POST	/sys/api-endpoints	{}	api-endpoint.create	api-endpoint.create	new-carrier	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	POST	/sys/api-endpoints/batch/delete	{}	api-endpoint.batch-delete	api-endpoint.batch-delete	batch	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/api-endpoints/{id}	{id=POSITIVE_LONG}	api-endpoint.view	api-endpoint.view	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	PUT	/sys/api-endpoints/{id}	{id=POSITIVE_LONG}	api-endpoint.edit	api-endpoint.edit	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	DELETE	/sys/api-endpoints/{id}	{id=POSITIVE_LONG}	api-endpoint.delete	api-endpoint.delete	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/api-endpoints/{id}/requirements	{id=POSITIVE_LONG}	api-endpoint.requirements.view	api-endpoint.requirements.view	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	PUT	/sys/api-endpoints/{id}/requirements	{id=POSITIVE_LONG}	api-endpoint.requirements.change	api-endpoint.requirements.change	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/api-endpoints/{id}/dependents	{id=POSITIVE_LONG}	api-endpoint.list	api-endpoint.list	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus	{}	menu.carrier.list	menu.carrier.list	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	POST	/sys/menus	{}	menu.carrier.create	menu.carrier.create	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/tree	{}	menu.navigation.tree	menu.navigation.tree	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/tree/all	{}	menu.carrier.tree-all	menu.carrier.tree-all	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/check-name	{}	menu.carrier.check-name	menu.carrier.check-name	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/check-url	{}	menu.carrier.check-url	menu.carrier.check-url	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	POST	/sys/menus/batch/delete	{}	menu.carrier.batch-delete	menu.carrier.batch-delete	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/parent/{id}	{id=POSITIVE_LONG}	menu.carrier.parent	menu.carrier.parent	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	PUT	/sys/menus/{id}	{id=POSITIVE_LONG}	menu.carrier.update	menu.carrier.update	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	DELETE	/sys/menus/{id}	{id=POSITIVE_LONG}	menu.carrier.delete	menu.carrier.delete	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	PUT	/sys/menus/{id}/sort	{id=POSITIVE_LONG}	menu.carrier.sort	menu.carrier.sort	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/{id}/api-dependencies	{id=POSITIVE_LONG}	menu.carrier.list	menu.carrier.list	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	PUT	/sys/menus/{id}/api-dependencies	{id=POSITIVE_LONG}	menu.carrier.update	menu.carrier.update	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/{id}/requirements	{id=POSITIVE_LONG}	menu.requirement.read	menu.requirement.read	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	PUT	/sys/menus/{id}/requirements	{id=POSITIVE_LONG}	menu.requirement.change	menu.requirement.change	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+TenantBaselineSelection	GET	/platform/tenant-baselines	{}	tenant.baseline.list	tenant.baseline.list	active-scope	PLATFORM	SCOPE_ONLY
+TenantBaselineSelection	GET	/platform/tenant-baselines/{id}	{id=POSITIVE_LONG}	tenant.baseline.read	tenant.baseline.read	{id}	PLATFORM	SCOPE_ONLY
+TokenInspection	POST	/sys/platform/token-debug/decode	{}	platform-token.inspect	platform-token.inspect	diagnostic	PLATFORM	SCOPE_ONLY
+UiActionNavigation	GET	/sys/navigation/ui-actions	{}	ui-action.navigation.read	ui-action.navigation.read	page	PLATFORM_OR_TENANT	SCOPE_ONLY
+TenantNativeEntry	GET	/sys/tenants/{id}/platform-template/diff	{id=POSITIVE_LONG}	tenant.baseline.diff	tenant.baseline.diff	{id}	PLATFORM	SCOPE_ONLY
+TenantNativeEntry	POST	/sys/tenants	{}	workflow-business.platform_tenant_onboarding.start	workflow-business.platform_tenant_onboarding.start	platform_tenant_onboarding	PLATFORM	SCOPE_ONLY
+TenantNativeEntry	POST	/sys/tenants/precheck	{}	workflow-business.platform_tenant_onboarding.start	workflow-business.platform_tenant_onboarding.start	platform_tenant_onboarding	PLATFORM	SCOPE_ONLY
+IdempotentMetrics	GET	/metrics/idempotent	{}	idempotent-metrics.summary	idempotent-metrics.summary	query	PLATFORM	SCOPE_ONLY
+IdempotentMetrics	GET	/metrics/idempotent/top-keys	{}	idempotent-metrics.top-scopes	idempotent-metrics.top-scopes	query	PLATFORM	SCOPE_ONLY
+IdempotentMetrics	GET	/metrics/idempotent/mq	{}	idempotent-metrics.mq	idempotent-metrics.mq	query	PLATFORM	SCOPE_ONLY
+IdempotentConsole	GET	/console/rules	{}	idempotent-console.rule.read	idempotent-console.rule.read	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	POST	/console/rules	{}	idempotent-console.rule.create	idempotent-console.rule.create	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	POST	/console/rules/enable	{}	idempotent-console.rule.status	idempotent-console.rule.status	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	POST	/console/rules/disable	{}	idempotent-console.rule.status	idempotent-console.rule.status	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	GET	/console/records	{}	idempotent-console.record.read	idempotent-console.record.read	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	POST	/console/records/retry	{}	idempotent-console.record.retry	idempotent-console.record.retry	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	GET	/console/blacklist	{}	idempotent-console.blacklist.read	idempotent-console.blacklist.read	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	POST	/console/blacklist	{}	idempotent-console.blacklist.create	idempotent-console.blacklist.create	request	PLATFORM	SCOPE_ONLY
+IdempotentConsole	PUT	/console/rules/{id}	{id=POSITIVE_LONG}	idempotent-console.rule.update	idempotent-console.rule.update	{id}	PLATFORM	SCOPE_ONLY
+IdempotentConsole	DELETE	/console/rules/{id}	{id=POSITIVE_LONG}	idempotent-console.rule.delete	idempotent-console.rule.delete	{id}	PLATFORM	SCOPE_ONLY
+IdempotentConsole	DELETE	/console/blacklist/{id}	{id=POSITIVE_LONG}	idempotent-console.blacklist.delete	idempotent-console.blacklist.delete	{id}	PLATFORM	SCOPE_ONLY
+NativeIdentity	POST	/platform/user-provisions	{}	identity.platform.provision	identity.platform.provision	new	PLATFORM	FINAL_PEP
+NativeIdentity	POST	/sys/user-provisions	{}	identity.tenant.provision	identity.tenant.provision	new	TENANT	FINAL_PEP
+NativeIdentity	GET	/sys/users/{id}/profile	{id=POSITIVE_LONG}	identity.tenant.profile.read	identity.tenant.profile.read	{id}	TENANT	FINAL_PEP
+NativeIdentity	PUT	/sys/users/{id}/profile	{id=POSITIVE_LONG}	identity.tenant.profile.update	identity.tenant.profile.update	{id}	TENANT	FINAL_PEP
+NativeIdentity	GET	/platform/identities/{id}/password-reset	{id=POSITIVE_LONG}	identity.global.password.read	identity.global.password.read	{id}	PLATFORM	FINAL_PEP
+NativeIdentity	POST	/platform/identities/{id}/password-reset	{id=POSITIVE_LONG}	identity.global.password.reset	identity.global.password.reset	{id}	PLATFORM	FINAL_PEP
+NativeIdentity	POST	/platform/identities	{}	identity.global.create	identity.global.create	new	PLATFORM	FINAL_PEP
+NativeIdentity	GET	/platform/identities/{id}	{id=POSITIVE_LONG}	identity.global.read	identity.global.read	{id}	PLATFORM	FINAL_PEP
+NativeIdentity	POST	/platform/identities/{id}/deletion	{id=POSITIVE_LONG}	identity.global.delete	identity.global.delete	{id}	PLATFORM	FINAL_PEP
+NativeIdentity	PUT	/platform/identities/{id}	{id=POSITIVE_LONG}	identity.global.update	identity.global.update	{id}	PLATFORM	FINAL_PEP
+NativeIdentity	GET	/self/identity/profile	{}	identity.self.profile.read	identity.platform.self.profile.read	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeIdentity	PUT	/self/identity/profile	{}	identity.self.profile.update	identity.platform.self.profile.update	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeIdentity	GET	/self/identity/credential	{}	identity.self.password.read	identity.platform.self.password.read	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeIdentity	POST	/self/identity/password	{}	identity.self.password.change	identity.platform.self.password.change	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeIdentity	GET	/self/identity/totp	{}	identity.self.totp.read	identity.platform.self.totp.read	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeIdentity	POST	/self/identity/totp/enrollments	{}	identity.self.totp.setup	identity.platform.self.totp.setup	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeIdentity	POST	/self/identity/totp/enrollments/{enrollment}/activate	{enrollment=UUID}	identity.self.totp.activate	identity.platform.self.totp.activate	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeIdentity	POST	/self/identity/totp/revoke	{}	identity.self.totp.revoke	identity.platform.self.totp.revoke	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeAvatar	GET	/sys/users/current/avatar	{}	avatar.read	platform-avatar.read	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeAvatar	POST	/sys/users/current/avatar	{}	avatar.write	platform-avatar.write	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeAvatar	DELETE	/sys/users/current/avatar	{}	avatar.delete	platform-avatar.delete	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeAvatar	POST	/sys/users/current/avatar/prepare	{}	avatar.write	platform-avatar.write	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeAvatar	POST	/sys/users/current/avatar/delete-prepare	{}	avatar.delete	platform-avatar.delete	self	PLATFORM_OR_TENANT	FINAL_PEP
+NativeAvatar	GET	/sys/users/{id}/avatar	{id=POSITIVE_LONG}	avatar.read	platform-avatar.read	{id}	PLATFORM_OR_TENANT	FINAL_PEP
+NativeExport	POST	/export/sync	{}	export.native.tenant.submit.commit	export.native.platform.submit.commit	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeExport	POST	/export/prepare/sync	{}	export.native.tenant.submit.prepare	export.native.platform.submit.prepare	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeExport	POST	/export/async	{}	export.native.tenant.submit.commit	export.native.platform.submit.commit	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeExport	POST	/export/prepare/async	{}	export.native.tenant.submit.prepare	export.native.platform.submit.prepare	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeExport	GET	/export/task/{task}/download	{task=UUID}	export.native.tenant.download	export.native.platform.download	{task}	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	GET	/demo/export-usage	{}	demo.usage.native.tenant.list	demo.usage.native.platform.list	native-dataset	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	GET	/demo/export-usage/{id}	{id=POSITIVE_LONG}	demo.usage.native.tenant.read	demo.usage.native.platform.read	{id}	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	GET	/demo/export-usage/generate/{job}	{job=UUID}	demo.usage.native.tenant.generate.status	demo.usage.native.platform.generate.status	{job}	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/prepare/create	{}	demo.usage.native.tenant.create.prepare	demo.usage.native.platform.create.prepare	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/prepare/update	{}	demo.usage.native.tenant.update.prepare	demo.usage.native.platform.update.prepare	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/prepare/delete	{}	demo.usage.native.tenant.delete.prepare	demo.usage.native.platform.delete.prepare	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/prepare/clear	{}	demo.usage.native.tenant.clear.prepare	demo.usage.native.platform.clear.prepare	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/prepare/generate	{}	demo.usage.native.tenant.generate.prepare	demo.usage.native.platform.generate.prepare	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/commit/create	{}	demo.usage.native.tenant.create.commit	demo.usage.native.platform.create.commit	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/commit/update	{}	demo.usage.native.tenant.update.commit	demo.usage.native.platform.update.commit	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/commit/delete	{}	demo.usage.native.tenant.delete.commit	demo.usage.native.platform.delete.commit	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/commit/clear	{}	demo.usage.native.tenant.clear.commit	demo.usage.native.platform.clear.commit	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	POST	/demo/export-usage/commit/generate	{}	demo.usage.native.tenant.generate.commit	demo.usage.native.platform.generate.commit	native-command	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NumberingGovernance	GET	/sys/numbering/governance/quota	{}	numbering.governance.quota.read	numbering.governance.quota.read	governance	TENANT	SCOPE_ONLY
+NumberingGovernance	GET	/sys/numbering/governance/template-diff	{}	numbering.governance.template.diff	numbering.governance.template.diff	governance	TENANT	SCOPE_ONLY
+NumberingGovernance	POST	/sys/numbering/governance/derive-missing	{}	numbering.governance.template.derive	numbering.governance.template.derive	governance	TENANT	SCOPE_ONLY
+NumberingAllocation	POST	/sys/numbering/numbers/manual	{}	numbering.allocation.manual	numbering.allocation.manual	new	TENANT	SCOPE_ONLY
+NumberingAllocation	POST	/sys/numbering/numbers/{id}/release	{id=POSITIVE_LONG}	numbering.allocation.release	numbering.allocation.release	{id}	TENANT	SCOPE_ONLY
+NumberingAllocation	POST	/sys/numbering/numbers/{id}/void	{id=POSITIVE_LONG}	numbering.allocation.void	numbering.allocation.void	{id}	TENANT	SCOPE_ONLY
+NumberingAllocation	POST	/sys/numbering/numbers/{id}/replace	{id=POSITIVE_LONG}	numbering.allocation.replace	numbering.allocation.replace	{id}	TENANT	SCOPE_ONLY
+NumberingLedger	GET	/sys/numbering/numbers	{}	numbering.ledger.list	numbering.ledger.list	query	TENANT	SCOPE_ONLY
+NumberingLedger	GET	/sys/numbering/numbers/export	{}	numbering.ledger.export	numbering.ledger.export	query	TENANT	SCOPE_ONLY
+NumberingLedger	GET	/sys/numbering/numbers/sequence-states	{}	numbering.ledger.sequences	numbering.ledger.sequences	query	TENANT	SCOPE_ONLY
+NumberingLedger	GET	/sys/numbering/numbers/{id}/history	{id=POSITIVE_LONG}	numbering.ledger.history	numbering.ledger.history	{id}	TENANT	SCOPE_ONLY
+NumberingRegulatory	GET	/sys/numbering/regulatory/entries	{}	numbering.regulatory.list	numbering.regulatory.list	query	TENANT	SCOPE_ONLY
+NumberingRegulatory	POST	/sys/numbering/regulatory/postings	{}	numbering.regulatory.post	numbering.regulatory.post	new	TENANT	SCOPE_ONLY
+NumberingRegulatory	POST	/sys/numbering/regulatory/actions	{}	numbering.regulatory.request	numbering.regulatory.request	new	TENANT	SCOPE_ONLY
+NumberingRegulatory	POST	/sys/numbering/regulatory/actions/{id}/approve	{id=POSITIVE_LONG}	numbering.regulatory.approve	numbering.regulatory.approve	{id}	TENANT	SCOPE_ONLY
+NumberingRegulatory	POST	/sys/numbering/regulatory/actions/{id}/reject	{id=POSITIVE_LONG}	numbering.regulatory.reject	numbering.regulatory.reject	{id}	TENANT	SCOPE_ONLY
+NumberingBusinessFlow	POST	/sys/numbering/business-flow/external-numbers	{}	numbering.flow.external.register	numbering.flow.external.register	new	TENANT	SCOPE_ONLY
+NumberingBusinessFlow	GET	/sys/numbering/business-flow/{type}/{key}/external-numbers	{key=BUSINESS_ID, type=BUSINESS_TYPE}	numbering.flow.external.list	numbering.flow.external.list	{type}:{key}	TENANT	SCOPE_ONLY
+NumberingBusinessFlow	POST	/sys/numbering/business-flow/relations	{}	numbering.flow.relation.link	numbering.flow.relation.link	new	TENANT	SCOPE_ONLY
+NumberingBusinessFlow	GET	/sys/numbering/business-flow/{type}/{key}/relations	{key=BUSINESS_ID, type=BUSINESS_TYPE}	numbering.flow.relation.list	numbering.flow.relation.list	{type}:{key}	TENANT	SCOPE_ONLY
+NumberingRule	GET	/sys/numbering/rules	{}	numbering.rule.list	numbering.rule.list	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	GET	/sys/numbering/rules/audit	{}	numbering.audit.list	numbering.audit.list	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/drafts	{}	numbering.rule.save	numbering.rule.save	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/structured-drafts	{}	numbering.rule.save-structured	numbering.rule.save-structured	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	GET	/sys/numbering/rules/{rule}/versions	{rule=SEGMENT}	numbering.rule.versions	numbering.rule.versions	{rule}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	DELETE	/sys/numbering/rules/{rule}/versions/{version}	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.delete	numbering.rule.delete	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	GET	/sys/numbering/rules/{rule}/versions/{version}/structured	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.structured	numbering.rule.structured	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	PUT	/sys/numbering/rules/{rule}/versions/{version}/structured	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.update-structured	numbering.rule.update-structured	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/{rule}/versions/{version}/copy-to-draft	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.copy	numbering.rule.copy	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/{rule}/versions/{version}/preview	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.preview	numbering.rule.preview	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/{rule}/versions/{version}/detailed-preview	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.detailed-preview	numbering.rule.detailed-preview	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/{rule}/versions/{version}/publish	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.publish	numbering.rule.publish	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/{rule}/versions/{version}/retire	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.retire	numbering.rule.retire	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NumberingRule	POST	/sys/numbering/rules/{rule}/versions/{version}/schedule-publication	{rule=SEGMENT, version=POSITIVE_INT}	numbering.rule.schedule	numbering.rule.schedule	version:{rule}:{version}	PLATFORM_OR_TENANT	SCOPE_ONLY
+TenantMembership	GET	/sys/tenant-memberships	{}	tenant-membership.list	tenant-membership.list	query	TENANT	SCOPE_ONLY
+TenantMembership	GET	/sys/tenant-memberships/{id}	{id=POSITIVE_LONG}	tenant-membership.read	tenant-membership.read	{id}	TENANT	SCOPE_ONLY
+TenantMembership	POST	/sys/tenant-memberships/{id}/suspend	{id=POSITIVE_LONG}	tenant-membership.suspend	tenant-membership.suspend	{id}	TENANT	SCOPE_ONLY
+TenantMembership	POST	/sys/tenant-memberships/batch/suspend	{}	tenant-membership.suspend	tenant-membership.suspend	batch	TENANT	SCOPE_ONLY
+TenantMembership	POST	/sys/tenant-memberships/{id}/resume	{id=POSITIVE_LONG}	tenant-membership.resume	tenant-membership.resume	{id}	TENANT	SCOPE_ONLY
+TenantMembership	POST	/sys/tenant-memberships/batch/resume	{}	tenant-membership.resume	tenant-membership.resume	batch	TENANT	SCOPE_ONLY
+TenantMembership	POST	/sys/tenant-memberships/{id}/remove	{id=POSITIVE_LONG}	tenant-membership.remove	tenant-membership.remove	{id}	TENANT	SCOPE_ONLY
+TenantMembership	POST	/sys/tenant-memberships/batch/remove	{}	tenant-membership.remove	tenant-membership.remove	batch	TENANT	SCOPE_ONLY
+OrganizationAffiliation	GET	/sys/organization-affiliations/user/{id}	{id=POSITIVE_LONG}	workforce.affiliation.read	workforce.affiliation.read	user:{id}	TENANT	SCOPE_ONLY
+OrganizationAffiliation	GET	/sys/organization-affiliations/unit/{id}	{id=POSITIVE_LONG}	workforce.affiliation.read	workforce.affiliation.read	unit:{id}	TENANT	SCOPE_ONLY
+OrganizationAffiliation	PUT	/sys/organization-affiliations/user/{user}/unit/{unit}	{unit=POSITIVE_LONG, user=POSITIVE_LONG}	workforce.affiliation.write	workforce.affiliation.write	{user}:{unit}	TENANT	SCOPE_ONLY
+PolicyPublication	GET	/platform/policies/proposals	{}	policy-release.read	policy-release.read	proposal-page	PLATFORM	SCOPE_ONLY
+PolicyPublication	POST	/platform/policies/proposals	{}	policy-release.propose	policy-release.propose	new	PLATFORM	SCOPE_ONLY
+PolicyPublication	GET	/platform/policies/proposals/{proposal}	{proposal=UUID}	policy-release.read	policy-release.read	{proposal}	PLATFORM	SCOPE_ONLY
+PolicyPublication	POST	/platform/policies/proposals/{proposal}/approve	{proposal=UUID}	policy-release.approve	policy-release.approve	{proposal}	PLATFORM	SCOPE_ONLY
+ExportTaskQuery	GET	/sys/export/tasks	{}	tenant.export.task.list	tenant.export.task.list	query	TENANT	SCOPE_ONLY
+ExportTaskQuery	GET	/sys/export/tasks/{task}	{task=EXPORT_ID}	tenant.export.task.read	tenant.export.task.read	{task}	TENANT	SCOPE_ONLY
+ChainRunControl	GET	/scheduling/chain/{chain}/run/{run}/control	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	scheduling.run-control.read	scheduling.run-control.read	{run}	TENANT	SCOPE_ONLY
+ChainRunControl	POST	/scheduling/chain/{chain}/run/{run}/control/pause	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	scheduling.run-control.pause	scheduling.run-control.pause	{run}	TENANT	SCOPE_ONLY
+ChainRunControl	POST	/scheduling/chain/{chain}/run/{run}/control/resume	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	scheduling.run-control.resume	scheduling.run-control.resume	{run}	TENANT	SCOPE_ONLY
+SchedulingChainVersion	GET	/sys/scheduling/chains/{chain}/versions	{chain=POSITIVE_LONG}	tenant.scheduling.chain-version.list	tenant.scheduling.chain-version.list	{chain}/query	TENANT	SCOPE_ONLY
+SchedulingChainVersion	POST	/sys/scheduling/chains/{chain}/versions	{chain=POSITIVE_LONG}	tenant.scheduling.chain-version.create	tenant.scheduling.chain-version.create	{chain}/new	TENANT	SCOPE_ONLY
+SchedulingChainVersion	GET	/sys/scheduling/chains/{chain}/versions/{version}	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	tenant.scheduling.chain-version.read	tenant.scheduling.chain-version.read	{version}	TENANT	SCOPE_ONLY
+SchedulingChainVersion	PUT	/sys/scheduling/chains/{chain}/versions/{version}	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	tenant.scheduling.chain-version.update	tenant.scheduling.chain-version.update	{version}	TENANT	SCOPE_ONLY
+SchedulingChainVersion	DELETE	/sys/scheduling/chains/{chain}/versions/{version}	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	tenant.scheduling.chain-version.delete	tenant.scheduling.chain-version.delete	{version}	TENANT	SCOPE_ONLY
+SchedulingChainVersion	POST	/sys/scheduling/chains/{chain}/versions/{version}/publish	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	tenant.scheduling.chain-version.publish	tenant.scheduling.chain-version.publish	{version}	TENANT	SCOPE_ONLY
+SchedulingChainVersion	POST	/sys/scheduling/chains/{chain}/versions/{version}/archive	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	tenant.scheduling.chain-version.archive	tenant.scheduling.chain-version.archive	{version}	TENANT	SCOPE_ONLY
+SchedulingChainVersion	PUT	/sys/scheduling/chains/{chain}/versions/{version}/viewport	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	tenant.scheduling.chain-viewport.update	tenant.scheduling.chain-viewport.update	{version}	TENANT	SCOPE_ONLY
+ExportTaskQuery	GET	/platform/export/tasks	{}	platform.export.task.list	platform.export.task.list	query	PLATFORM	SCOPE_ONLY
+ExportTaskQuery	GET	/platform/export/tasks/{task}	{task=EXPORT_ID}	platform.export.task.read	platform.export.task.read	{task}	PLATFORM	SCOPE_ONLY
+ChainRunControl	GET	/platform/scheduling/chain/{chain}/run/{run}/control	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	platform.scheduling.run-control.read	platform.scheduling.run-control.read	{run}	PLATFORM	SCOPE_ONLY
+ChainRunControl	POST	/platform/scheduling/chain/{chain}/run/{run}/control/pause	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	platform.scheduling.run-control.pause	platform.scheduling.run-control.pause	{run}	PLATFORM	SCOPE_ONLY
+ChainRunControl	POST	/platform/scheduling/chain/{chain}/run/{run}/control/resume	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	platform.scheduling.run-control.resume	platform.scheduling.run-control.resume	{run}	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	GET	/platform/scheduling/chains/{chain}/versions	{chain=POSITIVE_LONG}	platform.scheduling.chain-version.list	platform.scheduling.chain-version.list	{chain}/query	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	POST	/platform/scheduling/chains/{chain}/versions	{chain=POSITIVE_LONG}	platform.scheduling.chain-version.create	platform.scheduling.chain-version.create	{chain}/new	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	GET	/platform/scheduling/chains/{chain}/versions/{version}	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	platform.scheduling.chain-version.read	platform.scheduling.chain-version.read	{version}	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	PUT	/platform/scheduling/chains/{chain}/versions/{version}	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	platform.scheduling.chain-version.update	platform.scheduling.chain-version.update	{version}	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	DELETE	/platform/scheduling/chains/{chain}/versions/{version}	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	platform.scheduling.chain-version.delete	platform.scheduling.chain-version.delete	{version}	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	POST	/platform/scheduling/chains/{chain}/versions/{version}/publish	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	platform.scheduling.chain-version.publish	platform.scheduling.chain-version.publish	{version}	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	POST	/platform/scheduling/chains/{chain}/versions/{version}/archive	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	platform.scheduling.chain-version.archive	platform.scheduling.chain-version.archive	{version}	PLATFORM	SCOPE_ONLY
+SchedulingChainVersion	PUT	/platform/scheduling/chains/{chain}/versions/{version}/viewport	{chain=POSITIVE_LONG, version=POSITIVE_LONG}	platform.scheduling.chain-viewport.update	platform.scheduling.chain-viewport.update	{version}	PLATFORM	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/task/{task}/runs	{task=POSITIVE_LONG}	tenant.scheduling.instance.list	platform.scheduling.instance.list	{task}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/chain/runs	{}	tenant.scheduling.run.list	platform.scheduling.run.list	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/chain/{chain}/runs	{chain=POSITIVE_LONG}	tenant.scheduling.run.list	platform.scheduling.run.list	{chain}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/chain/{chain}/run/{run}	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.run.read	platform.scheduling.run.read	{run}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/chain/{chain}/run/{run}/nodes	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.instance.list	platform.scheduling.instance.list	{run}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/chain/{chain}/run/{run}/node/{node}	{chain=POSITIVE_LONG, node=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.instance.read	platform.scheduling.instance.read	{node}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/chain/{chain}/stats	{chain=POSITIVE_LONG}	tenant.scheduling.stats.read	platform.scheduling.stats.read	{chain}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/execution-log	{}	tenant.scheduling.instance.list	platform.scheduling.instance.list	query	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/execution-log/{log}/control	{log=POSITIVE_LONG}	tenant.scheduling.log.read	platform.scheduling.log.read	{log}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/execution-log/{log}	{log=POSITIVE_LONG}	tenant.scheduling.log.read	platform.scheduling.log.read	{log}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingRuntime	GET	/scheduling/task-instance/{instance}/log	{instance=POSITIVE_LONG}	tenant.scheduling.log.read	platform.scheduling.log.read	{instance}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/execution-log/{log}/control	{log=POSITIVE_LONG}	tenant.scheduling.execution.pause	platform.scheduling.execution.pause	{log}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/task/{task}/trigger	{task=POSITIVE_LONG}	tenant.scheduling.task.execute	platform.scheduling.task.execute	{task}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/chain/{chain}/trigger	{chain=POSITIVE_LONG}	tenant.scheduling.chain.execute	platform.scheduling.chain.execute	{chain}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/chain/{chain}/run/{run}/stop	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.chain.stop	platform.scheduling.chain.stop	{run}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/chain/{chain}/run/{run}/retry	{chain=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.chain.retry	platform.scheduling.chain.retry	{run}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/chain/{chain}/run/{run}/node/{node}/trigger	{chain=POSITIVE_LONG, node=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.node.trigger	platform.scheduling.node.trigger	{node}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/chain/{chain}/run/{run}/node/{node}/retry	{chain=POSITIVE_LONG, node=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.node.retry	platform.scheduling.node.retry	{node}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/chain/{chain}/run/{run}/node/{node}/pause	{chain=POSITIVE_LONG, node=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.node.pause	platform.scheduling.node.pause	{node}	PLATFORM_OR_TENANT	SCOPE_ONLY
+SchedulingDispatch	POST	/scheduling/chain/{chain}/run/{run}/node/{node}/resume	{chain=POSITIVE_LONG, node=POSITIVE_LONG, run=POSITIVE_LONG}	tenant.scheduling.node.resume	platform.scheduling.node.resume	{node}	PLATFORM_OR_TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/types	{}	tenant-dict.type.list	tenant-dict.type.list	query	TENANT	SCOPE_ONLY
+TenantDictionary	POST	/dict/types	{}	tenant-dict.type.create	tenant-dict.type.create	query	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/types/{id}	{id=POSITIVE_LONG}	tenant-dict.type.detail	tenant-dict.type.detail	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	PUT	/dict/types/{id}	{id=POSITIVE_LONG}	tenant-dict.type.update	tenant-dict.type.update	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	DELETE	/dict/types/{id}	{id=POSITIVE_LONG}	tenant-dict.type.delete	tenant-dict.type.delete	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	POST	/dict/types/batch/delete	{}	tenant-dict.type.batch-delete	tenant-dict.type.batch-delete	query	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/types/code/{code}	{code=SEGMENT}	tenant-dict.type.code	tenant-dict.type.code	{code}	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/types/current	{}	tenant-dict.type.current	tenant-dict.type.current	query	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/types/{id}/overlay-candidates	{id=POSITIVE_LONG}	tenant-dict.item.overlay-candidates	tenant-dict.item.overlay-candidates	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/items	{}	tenant-dict.item.list	tenant-dict.item.list	query	TENANT	SCOPE_ONLY
+TenantDictionary	POST	/dict/items	{}	tenant-dict.item.create	tenant-dict.item.create	query	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/items/{id}	{id=POSITIVE_LONG}	tenant-dict.item.detail	tenant-dict.item.detail	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	PUT	/dict/items/{id}	{id=POSITIVE_LONG}	tenant-dict.item.update	tenant-dict.item.update	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	DELETE	/dict/items/{id}	{id=POSITIVE_LONG}	tenant-dict.item.delete	tenant-dict.item.delete	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	POST	/dict/items/batch/delete	{}	tenant-dict.item.batch-delete	tenant-dict.item.batch-delete	query	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/items/code/{code}	{code=SEGMENT}	tenant-dict.item.code	tenant-dict.item.code	{code}	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/items/type/{id}	{id=POSITIVE_LONG}	tenant-dict.item.type	tenant-dict.item.type	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/items/map/{code}	{code=SEGMENT}	tenant-dict.item.map	tenant-dict.item.map	{code}	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/items/label/{code}/{value}	{code=SEGMENT, value=SEGMENT}	tenant-dict.item.label	tenant-dict.item.label	{code}	TENANT	SCOPE_ONLY
+TenantDictionary	POST	/dict/overlays	{}	tenant-dict.overlay.create	tenant-dict.overlay.create	query	TENANT	SCOPE_ONLY
+TenantDictionary	GET	/dict/overlays/{id}	{id=POSITIVE_LONG}	tenant-dict.item.overlay-detail	tenant-dict.item.overlay-detail	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	PUT	/dict/overlays/{id}	{id=POSITIVE_LONG}	tenant-dict.overlay.update	tenant-dict.overlay.update	{id}	TENANT	SCOPE_ONLY
+TenantDictionary	DELETE	/dict/overlays/{id}	{id=POSITIVE_LONG}	tenant-dict.overlay.delete	tenant-dict.overlay.delete	{id}	TENANT	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/types	{}	platform-dict.type.list	platform-dict.type.list	query	PLATFORM	SCOPE_ONLY
+PlatformDictionary	POST	/platform/dict/types	{}	platform-dict.type.create	platform-dict.type.create	query	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/types/{id}	{id=POSITIVE_LONG}	platform-dict.type.detail	platform-dict.type.detail	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	PUT	/platform/dict/types/{id}	{id=POSITIVE_LONG}	platform-dict.type.update	platform-dict.type.update	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	DELETE	/platform/dict/types/{id}	{id=POSITIVE_LONG}	platform-dict.type.delete	platform-dict.type.delete	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	POST	/platform/dict/types/batch/delete	{}	platform-dict.type.batch-delete	platform-dict.type.batch-delete	query	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/types/code/{code}	{code=SEGMENT}	platform-dict.type.code	platform-dict.type.code	{code}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/types/{id}/overrides	{id=POSITIVE_LONG}	platform-dict.override.summary	platform-dict.override.summary	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/types/{id}/overrides/{tenant}	{id=POSITIVE_LONG, tenant=POSITIVE_LONG}	platform-dict.override.read	platform-dict.override.read	{id}:{tenant}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/items	{}	platform-dict.item.list	platform-dict.item.list	query	PLATFORM	SCOPE_ONLY
+PlatformDictionary	POST	/platform/dict/items	{}	platform-dict.item.create	platform-dict.item.create	query	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/items/{id}	{id=POSITIVE_LONG}	platform-dict.item.detail	platform-dict.item.detail	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	PUT	/platform/dict/items/{id}	{id=POSITIVE_LONG}	platform-dict.item.update	platform-dict.item.update	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	DELETE	/platform/dict/items/{id}	{id=POSITIVE_LONG}	platform-dict.item.delete	platform-dict.item.delete	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	POST	/platform/dict/items/batch/delete	{}	platform-dict.item.batch-delete	platform-dict.item.batch-delete	query	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/items/code/{code}	{code=SEGMENT}	platform-dict.item.code	platform-dict.item.code	{code}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/items/type/{id}	{id=POSITIVE_LONG}	platform-dict.item.type	platform-dict.item.type	{id}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/items/map/{code}	{code=SEGMENT}	platform-dict.item.map	platform-dict.item.map	{code}	PLATFORM	SCOPE_ONLY
+PlatformDictionary	GET	/platform/dict/items/label/{code}/{value}	{code=SEGMENT, value=SEGMENT}	platform-dict.item.label	platform-dict.item.label	{code}	PLATFORM	SCOPE_ONLY
+RoleApproval	GET	/platform/roles/options	{}	platform-role-catalog.read	platform-role-catalog.read	platform	PLATFORM	SCOPE_ONLY
+RoleApproval	GET	/platform/role-assignment-requests	{}	role-approval.list	role-approval.list	platform	PLATFORM	SCOPE_ONLY
+RoleApproval	POST	/platform/role-assignment-requests/precheck	{}	role-approval.precheck	role-approval.precheck	proposal	PLATFORM	SCOPE_ONLY
+RoleApproval	POST	/platform/role-assignment-requests	{}	role-approval.submit	role-approval.submit	new	PLATFORM	SCOPE_ONLY
+RoleApproval	GET	/platform/role-assignment-requests/{id}	{id=POSITIVE_LONG}	role-approval.detail	role-approval.detail	{id}	PLATFORM	SCOPE_ONLY
+RoleApproval	POST	/platform/role-assignment-requests/{id}/approve	{id=POSITIVE_LONG}	role-approval.approve	role-approval.approve	{id}	PLATFORM	SCOPE_ONLY
+RoleApproval	POST	/platform/role-assignment-requests/{id}/reject	{id=POSITIVE_LONG}	role-approval.reject	role-approval.reject	{id}	PLATFORM	SCOPE_ONLY
+RoleApproval	POST	/platform/role-assignment-requests/{id}/cancel	{id=POSITIVE_LONG}	role-approval.cancel	role-approval.cancel	{id}	PLATFORM	SCOPE_ONLY
+TenantGovernance	PUT	/sys/tenants/{id}	{id=POSITIVE_LONG}	platform-tenant.profile.update	platform-tenant.profile.update	{id}	PLATFORM	SCOPE_ONLY
+TenantGovernance	GET	/sys/tenants	{}	platform-tenant.list	platform-tenant.list	query	PLATFORM	SCOPE_ONLY
+TenantGovernance	GET	/sys/tenants/{id}	{id=POSITIVE_LONG}	platform-tenant.detail	platform-tenant.detail	{id}	PLATFORM	SCOPE_ONLY
+TenantGovernance	GET	/sys/tenants/{id}/permission-summary	{id=POSITIVE_LONG}	platform-tenant.authorization.summary	platform-tenant.authorization.summary	{id}	PLATFORM	SCOPE_ONLY
+TenantGovernance	DELETE	/sys/tenants/{id}	{id=POSITIVE_LONG}	platform-tenant.lifecycle.delete	platform-tenant.lifecycle.delete	{id}	PLATFORM	SCOPE_ONLY
+TenantGovernance	POST	/sys/tenants/batch-delete	{}	platform-tenant.lifecycle.delete	platform-tenant.lifecycle.delete	batch	PLATFORM	SCOPE_ONLY
+TenantGovernance	GET	/platform/tenants/{tenant}/users	{tenant=POSITIVE_LONG}	platform-tenant-user.list	platform-tenant-user.list	{tenant}:query	PLATFORM	SCOPE_ONLY
+TenantGovernance	GET	/platform/tenants/{tenant}/users/{user}	{tenant=POSITIVE_LONG, user=POSITIVE_LONG}	platform-tenant-user.detail	platform-tenant-user.detail	{tenant}:{user}	PLATFORM	SCOPE_ONLY
+TenantGovernance	POST	/sys/tenants/{id}/freeze	{id=POSITIVE_LONG}	platform-tenant.lifecycle.freeze	platform-tenant.lifecycle.freeze	{id}	PLATFORM	SCOPE_ONLY
+TenantGovernance	POST	/sys/tenants/{id}/unfreeze	{id=POSITIVE_LONG}	platform-tenant.lifecycle.unfreeze	platform-tenant.lifecycle.unfreeze	{id}	PLATFORM	SCOPE_ONLY
+TenantGovernance	POST	/sys/tenants/{id}/decommission	{id=POSITIVE_LONG}	platform-tenant.lifecycle.decommission	platform-tenant.lifecycle.decommission	{id}	PLATFORM	SCOPE_ONLY
+Workflow	POST	/process/models	{}	workflow-model.create	workflow-model.create	requested-draft	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/models/{id}	{id=POSITIVE_LONG}	workflow-model.read-content	workflow-model.read-content	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/models/{id}/validate	{id=POSITIVE_LONG}	workflow-model.validate	workflow-model.validate	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	PUT	/process/models/{id}	{id=POSITIVE_LONG}	workflow-model.update	workflow-model.update	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	DELETE	/process/models/{id}	{id=POSITIVE_LONG}	workflow-model.delete	workflow-model.delete	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/models/{id}/deploy	{id=POSITIVE_LONG}	workflow-model.deploy	workflow-model.deploy	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	DELETE	/process/deployment/{id}	{id=WORKFLOW_ID}	workflow-deployment.delete	workflow-deployment.delete	{id}	TENANT	SCOPE_ONLY
+Workflow	GET	/process/definition/{id}/xml	{id=WORKFLOW_ID}	workflow-definition.read-xml	workflow-definition.read-xml	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	DELETE	/process/definition/{id}	{id=WORKFLOW_ID}	workflow-definition.delete	workflow-definition.delete	{id}	TENANT	SCOPE_ONLY
+Workflow	GET	/process/instance/{id}/cancellation-preview	{id=WORKFLOW_ID}	workflow-instance.delete	workflow-instance.delete	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/engine/info	{}	workflow-engine.read	workflow-engine.read	camunda	PLATFORM	SCOPE_ONLY
+Workflow	GET	/process/models	{}	workflow-model.list	workflow-model.list	active-scope	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/models/groups	{}	workflow-model.groups	workflow-model.groups	active-scope	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/deployments	{}	workflow-deployment.list	workflow-deployment.list	active-tenant	TENANT	SCOPE_ONLY
+Workflow	GET	/process/definitions	{}	workflow-definition.list	workflow-definition.list	active-tenant	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/history/instances	{}	workflow-history-instance.list	workflow-history-instance.list	active-tenant	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/history/tasks	{}	workflow-history-task.list	workflow-history-task.list	active-tenant	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/instances	{}	workflow-instance.list	workflow-instance.list	active-tenant	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	GET	/process/tasks	{}	workflow-task.list	workflow-task.list	active-tenant	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	DELETE	/process/instance/{id}	{id=WORKFLOW_ID}	workflow-instance.delete	workflow-instance.delete	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/validate	{}	workflow-content.validate	workflow-content.validate	requested-content	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/fix-validation-errors	{}	workflow-content.normalize	workflow-content.normalize	requested-content	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/deploy	{}	workflow-deployment.create	workflow-deployment.create	requested-content	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/start	{}	workflow-definition.start	workflow-definition.start	requested-definition	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/instance/{id}/suspend	{id=WORKFLOW_ID}	workflow-instance.suspend	workflow-instance.suspend	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/instance/{id}/activate	{id=WORKFLOW_ID}	workflow-instance.activate	workflow-instance.activate	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/task/{id}/claim	{id=WORKFLOW_ID}	workflow-task.claim	workflow-task.claim	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Workflow	POST	/process/task/{id}/complete	{id=WORKFLOW_ID}	workflow-task.complete	workflow-task.complete	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RoleConstraintRead	GET	/platform/role-constraints/hierarchy	{}	platform-role-constraint.hierarchy	platform-role-constraint.hierarchy	query	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	POST	/platform/role-constraints/hierarchy	{}	platform-role-constraint.hierarchy.upsert	platform-role-constraint.hierarchy.upsert	command	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/platform/role-constraints/hierarchy	{}	platform-role-constraint.hierarchy.delete	platform-role-constraint.hierarchy.delete	command	PLATFORM	SCOPE_ONLY
+RoleConstraintRead	GET	/sys/role-constraints/hierarchy	{}	tenant-role-constraint.hierarchy	tenant-role-constraint.hierarchy	query	TENANT	SCOPE_ONLY
+RoleConstraintMutation	POST	/sys/role-constraints/hierarchy	{}	tenant-role-constraint.hierarchy.upsert	tenant-role-constraint.hierarchy.upsert	command	TENANT	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/sys/role-constraints/hierarchy	{}	tenant-role-constraint.hierarchy.delete	tenant-role-constraint.hierarchy.delete	command	TENANT	SCOPE_ONLY
+RoleConstraintRead	GET	/platform/role-constraints/mutex	{}	platform-role-constraint.mutex	platform-role-constraint.mutex	query	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	POST	/platform/role-constraints/mutex	{}	platform-role-constraint.mutex.upsert	platform-role-constraint.mutex.upsert	command	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/platform/role-constraints/mutex	{}	platform-role-constraint.mutex.delete	platform-role-constraint.mutex.delete	command	PLATFORM	SCOPE_ONLY
+RoleConstraintRead	GET	/sys/role-constraints/mutex	{}	tenant-role-constraint.mutex	tenant-role-constraint.mutex	query	TENANT	SCOPE_ONLY
+RoleConstraintMutation	POST	/sys/role-constraints/mutex	{}	tenant-role-constraint.mutex.upsert	tenant-role-constraint.mutex.upsert	command	TENANT	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/sys/role-constraints/mutex	{}	tenant-role-constraint.mutex.delete	tenant-role-constraint.mutex.delete	command	TENANT	SCOPE_ONLY
+RoleConstraintRead	GET	/platform/role-constraints/prerequisite	{}	platform-role-constraint.prerequisite	platform-role-constraint.prerequisite	query	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	POST	/platform/role-constraints/prerequisite	{}	platform-role-constraint.prerequisite.upsert	platform-role-constraint.prerequisite.upsert	command	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/platform/role-constraints/prerequisite	{}	platform-role-constraint.prerequisite.delete	platform-role-constraint.prerequisite.delete	command	PLATFORM	SCOPE_ONLY
+RoleConstraintRead	GET	/sys/role-constraints/prerequisite	{}	tenant-role-constraint.prerequisite	tenant-role-constraint.prerequisite	query	TENANT	SCOPE_ONLY
+RoleConstraintMutation	POST	/sys/role-constraints/prerequisite	{}	tenant-role-constraint.prerequisite.upsert	tenant-role-constraint.prerequisite.upsert	command	TENANT	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/sys/role-constraints/prerequisite	{}	tenant-role-constraint.prerequisite.delete	tenant-role-constraint.prerequisite.delete	command	TENANT	SCOPE_ONLY
+RoleConstraintRead	GET	/platform/role-constraints/cardinality	{}	platform-role-constraint.cardinality	platform-role-constraint.cardinality	query	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	POST	/platform/role-constraints/cardinality	{}	platform-role-constraint.cardinality.upsert	platform-role-constraint.cardinality.upsert	command	PLATFORM	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/platform/role-constraints/cardinality	{}	platform-role-constraint.cardinality.delete	platform-role-constraint.cardinality.delete	command	PLATFORM	SCOPE_ONLY
+RoleConstraintRead	GET	/sys/role-constraints/cardinality	{}	tenant-role-constraint.cardinality	tenant-role-constraint.cardinality	query	TENANT	SCOPE_ONLY
+RoleConstraintMutation	POST	/sys/role-constraints/cardinality	{}	tenant-role-constraint.cardinality.upsert	tenant-role-constraint.cardinality.upsert	command	TENANT	SCOPE_ONLY
+RoleConstraintMutation	DELETE	/sys/role-constraints/cardinality	{}	tenant-role-constraint.cardinality.delete	tenant-role-constraint.cardinality.delete	command	TENANT	SCOPE_ONLY
+RoleConstraintViolation	GET	/platform/role-constraints/violations	{}	platform-role-constraint.violations	platform-role-constraint.violations	query	PLATFORM	SCOPE_ONLY
+RoleConstraintViolation	GET	/sys/role-constraints/violations	{}	tenant-role-constraint.violations	tenant-role-constraint.violations	query	TENANT	SCOPE_ONLY
+GrantCondition	PUT	/sys/roles/{id1}/permission-grants	{id1=POSITIVE_LONG}	role.grant-condition.write	role.grant-condition.write	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+GrantCondition	GET	/sys/roles/{id1}/permission-grants/{id2}	{id1=POSITIVE_LONG, id2=POSITIVE_LONG}	role.grant-condition.read	role.grant-condition.read	{id1}:{id2}	PLATFORM_OR_TENANT	SCOPE_ONLY
+GrantCondition	PUT	/sys/roles/{id1}/permission-grants/{id2}	{id1=POSITIVE_LONG, id2=POSITIVE_LONG}	role.grant-condition.write	role.grant-condition.write	{id1}:{id2}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RolePermissionRead	GET	/sys/roles/{id1}/permissions	{id1=POSITIVE_LONG}	role.permissions.read	role.permissions.read	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RolePermissionRead	GET	/sys/roles/{id1}/navigation-grants	{id1=POSITIVE_LONG}	role.permissions.read	role.permissions.read	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RoleDefinition	POST	/sys/roles	{}	role.create	role.create	new	PLATFORM_OR_TENANT	SCOPE_ONLY
+RoleDefinition	PUT	/sys/roles/{id1}	{id1=POSITIVE_LONG}	role.update	role.update	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RoleDefinition	DELETE	/sys/roles/{id1}	{id1=POSITIVE_LONG}	role.delete	role.delete	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RolePermissionChange	PATCH	/sys/roles/{id1}/permissions	{id1=POSITIVE_LONG}	role.permissions.change	role.permissions.change	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RolePermissionChange	PUT	/sys/roles/{id1}/navigation-grants	{id1=POSITIVE_LONG}	role.permissions.change	role.permissions.change	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+PermissionStatus	PATCH	/sys/permissions/{id1}/enabled	{id1=POSITIVE_LONG}	permission.status.update	permission.status.update	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+PermissionRead	GET	/sys/permissions	{}	permission.list	permission.list	scope	PLATFORM_OR_TENANT	SCOPE_ONLY
+PermissionRead	GET	/sys/permissions/options	{}	permission.options	permission.options	scope	PLATFORM_OR_TENANT	SCOPE_ONLY
+PermissionRead	GET	/sys/permissions/{id1}	{id1=POSITIVE_LONG}	permission.detail	permission.detail	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+PermissionRead	GET	/sys/permissions/{id1}/roles	{id1=POSITIVE_LONG}	permission.roles.read	permission.roles.read	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+PermissionRead	GET	/sys/permissions/{id1}/workflow-snapshot	{id1=POSITIVE_LONG}	permission.detail	permission.detail	{id1}	PLATFORM	SCOPE_ONLY
+RoleMember	GET	/sys/roles/{id1}/member-candidates	{id1=POSITIVE_LONG}	role.members.candidates	role.members.candidates	{id1}	TENANT	SCOPE_ONLY
+RoleMember	GET	/sys/roles/{id1}/members	{id1=POSITIVE_LONG}	role.members.read	role.members.read	{id1}	TENANT	SCOPE_ONLY
+RoleMember	PATCH	/sys/roles/{id1}/members	{id1=POSITIVE_LONG}	role.members.change	role.members.change	{id1}	TENANT	SCOPE_ONLY
+UserRole	GET	/sys/users/{id1}/role-candidates	{id1=POSITIVE_LONG}	user.roles.candidates	user.roles.candidates	{id1}	TENANT	SCOPE_ONLY
+UserRole	GET	/sys/users/{id1}/role-assignments	{id1=POSITIVE_LONG}	user.roles.read	user.roles.read	{id1}	TENANT	SCOPE_ONLY
+UserRole	PATCH	/sys/users/{id1}/role-assignments	{id1=POSITIVE_LONG}	user.roles.change	user.roles.change	{id1}	TENANT	SCOPE_ONLY
+RoleRead	GET	/sys/roles	{}	role.list	role.list	scope	PLATFORM_OR_TENANT	SCOPE_ONLY
+RoleRead	GET	/sys/roles/all	{}	role.options	role.options	scope	PLATFORM_OR_TENANT	SCOPE_ONLY
+RoleRead	GET	/sys/roles/{id1}	{id1=POSITIVE_LONG}	role.detail	role.detail	{id1}	PLATFORM_OR_TENANT	SCOPE_ONLY
+RoleRead	GET	/sys/roles/{id1}/workflow-snapshot	{id1=POSITIVE_LONG}	role.detail	role.detail	{id1}	PLATFORM	SCOPE_ONLY
+OrganizationQuery	GET	/sys/org/tree	{}	workforce.organization.list	workforce.organization.list	query	TENANT	SCOPE_ONLY
+OrganizationQuery	GET	/sys/org/list	{}	workforce.organization.list	workforce.organization.list	query	TENANT	SCOPE_ONLY
+OrganizationQuery	GET	/sys/org/{id1}	{id1=POSITIVE_LONG}	workforce.organization.read	workforce.organization.read	{id1}	TENANT	SCOPE_ONLY
+OrganizationCommand	POST	/sys/organization-commands	{}	workforce.organization.command.create	workforce.organization.command.create	new	TENANT	SCOPE_ONLY
+OrganizationCommand	GET	/sys/organization-commands/{id1}	{id1=POSITIVE_LONG}	workforce.organization.command.read	workforce.organization.command.read	{id1}	TENANT	SCOPE_ONLY
+OrganizationCommand	PUT	/sys/organization-commands/{id1}	{id1=POSITIVE_LONG}	workforce.organization.command.update	workforce.organization.command.update	{id1}	TENANT	SCOPE_ONLY
+OrganizationCommand	DELETE	/sys/organization-commands/{id1}	{id1=POSITIVE_LONG}	workforce.organization.command.delete	workforce.organization.command.delete	{id1}	TENANT	SCOPE_ONLY
+SchedulingTask	GET	/platform/scheduling/tasks	{}	platform.scheduling.task.list	platform.scheduling.task.list	query	PLATFORM	SCOPE_ONLY
+SchedulingTask	POST	/platform/scheduling/tasks	{}	platform.scheduling.task.create	platform.scheduling.task.create	new	PLATFORM	SCOPE_ONLY
+SchedulingTask	GET	/platform/scheduling/tasks/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.task.read	platform.scheduling.task.read	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingTask	PUT	/platform/scheduling/tasks/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.task.update	platform.scheduling.task.update	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingTask	DELETE	/platform/scheduling/tasks/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.task.delete	platform.scheduling.task.delete	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingTask	GET	/sys/scheduling/tasks	{}	tenant.scheduling.task.list	tenant.scheduling.task.list	query	TENANT	SCOPE_ONLY
+SchedulingTask	POST	/sys/scheduling/tasks	{}	tenant.scheduling.task.create	tenant.scheduling.task.create	new	TENANT	SCOPE_ONLY
+SchedulingTask	GET	/sys/scheduling/tasks/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.task.read	tenant.scheduling.task.read	{id1}	TENANT	SCOPE_ONLY
+SchedulingTask	PUT	/sys/scheduling/tasks/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.task.update	tenant.scheduling.task.update	{id1}	TENANT	SCOPE_ONLY
+SchedulingTask	DELETE	/sys/scheduling/tasks/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.task.delete	tenant.scheduling.task.delete	{id1}	TENANT	SCOPE_ONLY
+SchedulingTaskType	GET	/platform/scheduling/task-types	{}	platform.scheduling.task-type.list	platform.scheduling.task-type.list	query	PLATFORM	SCOPE_ONLY
+SchedulingTaskType	POST	/platform/scheduling/task-types	{}	platform.scheduling.task-type.create	platform.scheduling.task-type.create	new	PLATFORM	SCOPE_ONLY
+SchedulingTaskType	GET	/platform/scheduling/task-types/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.task-type.read	platform.scheduling.task-type.read	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingTaskType	PUT	/platform/scheduling/task-types/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.task-type.update	platform.scheduling.task-type.update	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingTaskType	DELETE	/platform/scheduling/task-types/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.task-type.delete	platform.scheduling.task-type.delete	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingTaskType	GET	/sys/scheduling/task-types	{}	tenant.scheduling.task-type.list	tenant.scheduling.task-type.list	query	TENANT	SCOPE_ONLY
+SchedulingTaskType	POST	/sys/scheduling/task-types	{}	tenant.scheduling.task-type.create	tenant.scheduling.task-type.create	new	TENANT	SCOPE_ONLY
+SchedulingTaskType	GET	/sys/scheduling/task-types/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.task-type.read	tenant.scheduling.task-type.read	{id1}	TENANT	SCOPE_ONLY
+SchedulingTaskType	PUT	/sys/scheduling/task-types/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.task-type.update	tenant.scheduling.task-type.update	{id1}	TENANT	SCOPE_ONLY
+SchedulingTaskType	DELETE	/sys/scheduling/task-types/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.task-type.delete	tenant.scheduling.task-type.delete	{id1}	TENANT	SCOPE_ONLY
+SchedulingChain	GET	/platform/scheduling/chains	{}	platform.scheduling.chain.list	platform.scheduling.chain.list	query	PLATFORM	SCOPE_ONLY
+SchedulingChain	POST	/platform/scheduling/chains	{}	platform.scheduling.chain.create	platform.scheduling.chain.create	new	PLATFORM	SCOPE_ONLY
+SchedulingChain	GET	/platform/scheduling/chains/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.chain.read	platform.scheduling.chain.read	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingChain	PUT	/platform/scheduling/chains/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.chain.update	platform.scheduling.chain.update	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingChain	DELETE	/platform/scheduling/chains/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.chain.delete	platform.scheduling.chain.delete	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingChain	GET	/sys/scheduling/chains	{}	tenant.scheduling.chain.list	tenant.scheduling.chain.list	query	TENANT	SCOPE_ONLY
+SchedulingChain	POST	/sys/scheduling/chains	{}	tenant.scheduling.chain.create	tenant.scheduling.chain.create	new	TENANT	SCOPE_ONLY
+SchedulingChain	GET	/sys/scheduling/chains/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.chain.read	tenant.scheduling.chain.read	{id1}	TENANT	SCOPE_ONLY
+SchedulingChain	PUT	/sys/scheduling/chains/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.chain.update	tenant.scheduling.chain.update	{id1}	TENANT	SCOPE_ONLY
+SchedulingChain	DELETE	/sys/scheduling/chains/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.chain.delete	tenant.scheduling.chain.delete	{id1}	TENANT	SCOPE_ONLY
+SchedulingExecutor	GET	/platform/scheduling/executors	{}	platform.scheduling.executor.list	platform.scheduling.executor.list	catalogue	PLATFORM	SCOPE_ONLY
+SchedulingExecutor	GET	/sys/scheduling/executors	{}	tenant.scheduling.executor.list	tenant.scheduling.executor.list	catalogue	TENANT	SCOPE_ONLY
+SchedulingCluster	GET	/platform/scheduling/cluster	{}	platform.scheduling.cluster.read	platform.scheduling.cluster.read	infrastructure	PLATFORM	SCOPE_ONLY
+SchedulingAudit	GET	/platform/scheduling/audits	{}	platform.scheduling.audit.list	platform.scheduling.audit.list	query	PLATFORM	SCOPE_ONLY
+SchedulingAudit	GET	/platform/scheduling/audits/{id1}	{id1=POSITIVE_LONG}	platform.scheduling.audit.read	platform.scheduling.audit.read	{id1}	PLATFORM	SCOPE_ONLY
+SchedulingAudit	GET	/sys/scheduling/audits	{}	tenant.scheduling.audit.list	tenant.scheduling.audit.list	query	TENANT	SCOPE_ONLY
+SchedulingAudit	GET	/sys/scheduling/audits/{id1}	{id1=POSITIVE_LONG}	tenant.scheduling.audit.read	tenant.scheduling.audit.read	{id1}	TENANT	SCOPE_ONLY
+PlatformUser	POST	/platform/users/batch-delete	{}	platform-user.profile.delete	platform-user.profile.delete	batch	PLATFORM	SCOPE_ONLY
+PlatformUser	POST	/platform/users	{}	platform-user.profile.create	platform-user.profile.create	proposal	PLATFORM	SCOPE_ONLY
+PlatformUser	PATCH	/platform/users/{id1}/status	{id1=POSITIVE_LONG}	platform-user.profile.status	platform-user.profile.status	{id1}	PLATFORM	SCOPE_ONLY
+PlatformUser	PATCH	/platform/users/{id1}/roles	{id1=POSITIVE_LONG}	platform-user.roles.change	platform-user.roles.change	{id1}	PLATFORM	SCOPE_ONLY
+PlatformUser	POST	/platform/users/{id1}/roles/precheck	{id1=POSITIVE_LONG}	platform-user.roles.precheck	platform-user.roles.precheck	{id1}	PLATFORM	SCOPE_ONLY
+PlatformUser	GET	/platform/users	{}	platform-user.list	platform-user.list	platform	PLATFORM	SCOPE_ONLY
+PlatformUser	GET	/platform/users/{id1}	{id1=POSITIVE_LONG}	platform-user.detail	platform-user.detail	{id1}	PLATFORM	SCOPE_ONLY
+PlatformUser	GET	/platform/users/{id1}/roles	{id1=POSITIVE_LONG}	platform-user.roles	platform-user.roles	{id1}	PLATFORM	SCOPE_ONLY
+TenantUser	GET	/sys/users	{}	tenant-user.list	tenant-user.list	query	TENANT	SCOPE_ONLY
+TenantUser	GET	/sys/users/{id1}	{id1=POSITIVE_LONG}	tenant-user.detail	tenant-user.detail	{id1}	TENANT	SCOPE_ONLY
+AuthorizationAuditRead	GET	/platform/audit/authorization	{}	platform-authorization-audit.list	platform-authorization-audit.list	query	PLATFORM	SCOPE_ONLY
+AuthorizationAuditRead	GET	/platform/audit/authorization/summary	{}	platform-authorization-audit.summary	platform-authorization-audit.summary	query	PLATFORM	SCOPE_ONLY
+AuthorizationAuditRead	GET	/platform/audit/authorization/export	{}	platform-authorization-audit.export	platform-authorization-audit.export	query	PLATFORM	SCOPE_ONLY
+AuthorizationAuditRead	GET	/platform/audit/authorization/by-event-type	{}	platform-authorization-audit.by-event	platform-authorization-audit.by-event	query	PLATFORM	SCOPE_ONLY
+AuthorizationAuditRead	GET	/platform/audit/authorization/by-user/{id1}	{id1=POSITIVE_LONG}	platform-authorization-audit.by-user	platform-authorization-audit.by-user	{id1}	PLATFORM	SCOPE_ONLY
+AuthorizationAuditRead	GET	/sys/audit/authorization	{}	tenant-authorization-audit.list	tenant-authorization-audit.list	query	TENANT	SCOPE_ONLY
+AuthorizationAuditRead	GET	/sys/audit/authorization/summary	{}	tenant-authorization-audit.summary	tenant-authorization-audit.summary	query	TENANT	SCOPE_ONLY
+AuthorizationAuditRead	GET	/sys/audit/authorization/export	{}	tenant-authorization-audit.export	tenant-authorization-audit.export	query	TENANT	SCOPE_ONLY
+AuthorizationAuditRead	GET	/sys/audit/authorization/by-event-type	{}	tenant-authorization-audit.by-event	tenant-authorization-audit.by-event	query	TENANT	SCOPE_ONLY
+AuthorizationAuditRead	GET	/sys/audit/authorization/by-user/{id1}	{id1=POSITIVE_LONG}	tenant-authorization-audit.by-user	tenant-authorization-audit.by-user	{id1}	TENANT	SCOPE_ONLY
+AuthenticationAuditRead	GET	/sys/users/current/login-history	{}	self-authentication-audit.list	self-authentication-audit.list	current	PLATFORM_OR_TENANT	SCOPE_ONLY
+AuthenticationAuditRead	GET	/platform/audit/authentication	{}	platform-authentication-audit.list	platform-authentication-audit.list	query	PLATFORM	SCOPE_ONLY
+AuthenticationAuditRead	GET	/platform/audit/authentication/summary	{}	platform-authentication-audit.summary	platform-authentication-audit.summary	query	PLATFORM	SCOPE_ONLY
+AuthenticationAuditRead	GET	/platform/audit/authentication/export	{}	platform-authentication-audit.export	platform-authentication-audit.export	query	PLATFORM	SCOPE_ONLY
+AuthenticationAuditRead	GET	/sys/audit/authentication	{}	tenant-authentication-audit.list	tenant-authentication-audit.list	query	TENANT	SCOPE_ONLY
+AuthenticationAuditRead	GET	/sys/audit/authentication/summary	{}	tenant-authentication-audit.summary	tenant-authentication-audit.summary	query	TENANT	SCOPE_ONLY
+AuthenticationAuditRead	GET	/sys/audit/authentication/export	{}	tenant-authentication-audit.export	tenant-authentication-audit.export	query	TENANT	SCOPE_ONLY
+AuthorizationAuditRetention	DELETE	/platform/audit/authorization/purge	{}	authorization-audit.purge	authorization-audit.purge	current-scope	PLATFORM	SCOPE_ONLY
+AuthorizationAuditRetention	DELETE	/sys/audit/authorization/purge	{}	authorization-audit.purge	authorization-audit.purge	current-scope	TENANT	SCOPE_ONLY

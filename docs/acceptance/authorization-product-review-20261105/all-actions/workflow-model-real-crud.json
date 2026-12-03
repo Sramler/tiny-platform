@@ -1,0 +1,131 @@
+{
+  "capturedAt": "2026-11-05T18:33:53.644549",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "modelKey": "RV20261105MODEL_efbe2af7c2",
+  "events": [
+    {
+      "step": "baseline",
+      "method": "GET",
+      "path": "/process/models?modelKey=RV20261105MODEL_efbe2af7c2&page=0&size=5",
+      "status": 200,
+      "response": {
+        "content": [],
+        "totalElements": "0",
+        "number": 0,
+        "size": 5
+      }
+    },
+    {
+      "step": "create",
+      "method": "POST",
+      "path": "/process/models",
+      "status": 200,
+      "response": {
+        "id": "53",
+        "modelKey": "RV20261105MODEL_efbe2af7c2",
+        "name": "验收专用工作流草稿",
+        "description": "唯一专用草稿；不部署不启动",
+        "scopeType": "PLATFORM",
+        "status": "DRAFT",
+        "runtimeState": "NOT_DEPLOYED",
+        "version": 1,
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:acceptance\"><process id=\"RV20261105MODEL_efbe2af7c2\" name=\"验收草稿\" isExecutable=\"false\"><startEvent id=\"start\"/></process></definitions>",
+        "validationStatus": "NOT_VALIDATED",
+        "createdBy": "platform_admin",
+        "createdAt": "2026-11-05T18:33:53.216152",
+        "updatedBy": "platform_admin",
+        "updatedAt": "2026-11-05T18:33:53.216152",
+        "lockVersion": "0"
+      }
+    },
+    {
+      "step": "read",
+      "method": "GET",
+      "path": "/process/models/53",
+      "status": 200,
+      "response": {
+        "id": "53",
+        "modelKey": "RV20261105MODEL_efbe2af7c2",
+        "name": "验收专用工作流草稿",
+        "description": "唯一专用草稿；不部署不启动",
+        "scopeType": "PLATFORM",
+        "status": "DRAFT",
+        "runtimeState": "NOT_DEPLOYED",
+        "version": 1,
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:acceptance\"><process id=\"RV20261105MODEL_efbe2af7c2\" name=\"验收草稿\" isExecutable=\"false\"><startEvent id=\"start\"/></process></definitions>",
+        "validationStatus": "NOT_VALIDATED",
+        "createdBy": "platform_admin",
+        "createdAt": "2026-11-05T18:33:53",
+        "updatedBy": "platform_admin",
+        "updatedAt": "2026-11-05T18:33:53",
+        "lockVersion": "0"
+      }
+    },
+    {
+      "step": "update",
+      "method": "PUT",
+      "path": "/process/models/53",
+      "status": 200,
+      "response": {
+        "id": "53",
+        "modelKey": "RV20261105MODEL_efbe2af7c2",
+        "name": "验收专用工作流草稿-已修改",
+        "description": "保存回读验收",
+        "scopeType": "PLATFORM",
+        "status": "DRAFT",
+        "runtimeState": "NOT_DEPLOYED",
+        "version": 1,
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:acceptance\"><process id=\"RV20261105MODEL_efbe2af7c2\" name=\"验收草稿\" isExecutable=\"false\"><startEvent id=\"start\"/></process></definitions>",
+        "validationStatus": "NOT_VALIDATED",
+        "createdBy": "platform_admin",
+        "createdAt": "2026-11-05T18:33:53",
+        "updatedBy": "platform_admin",
+        "updatedAt": "2026-11-05T18:33:53.361479",
+        "lockVersion": "1"
+      }
+    },
+    {
+      "step": "readback",
+      "method": "GET",
+      "path": "/process/models/53",
+      "status": 200,
+      "response": {
+        "id": "53",
+        "modelKey": "RV20261105MODEL_efbe2af7c2",
+        "name": "验收专用工作流草稿-已修改",
+        "description": "保存回读验收",
+        "scopeType": "PLATFORM",
+        "status": "DRAFT",
+        "runtimeState": "NOT_DEPLOYED",
+        "version": 1,
+        "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:tiny:acceptance\"><process id=\"RV20261105MODEL_efbe2af7c2\" name=\"验收草稿\" isExecutable=\"false\"><startEvent id=\"start\"/></process></definitions>",
+        "validationStatus": "NOT_VALIDATED",
+        "createdBy": "platform_admin",
+        "createdAt": "2026-11-05T18:33:53",
+        "updatedBy": "platform_admin",
+        "updatedAt": "2026-11-05T18:33:53",
+        "lockVersion": "1"
+      }
+    },
+    {
+      "step": "cleanup-delete",
+      "method": "DELETE",
+      "path": "/process/models/53",
+      "status": 204,
+      "response": null
+    },
+    {
+      "step": "cleanup-list",
+      "method": "GET",
+      "path": "/process/models?modelKey=RV20261105MODEL_efbe2af7c2&page=0&size=5",
+      "status": 200,
+      "response": {
+        "content": [],
+        "totalElements": "0",
+        "number": 0,
+        "size": 5
+      }
+    }
+  ]
+}

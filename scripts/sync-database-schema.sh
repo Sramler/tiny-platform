@@ -8,8 +8,8 @@ set -e
 DB_NAME="tiny_web"
 DB_USER="root"
 DB_PASS="Tianye0903."
-SCHEMA_FILE="tiny-oauth-server/src/main/resources/schema.sql"
-DATA_FILE="tiny-oauth-server/src/main/resources/data.sql"
+SCHEMA_FILE="tiny-platform-boot/src/main/resources/schema.sql"
+DATA_FILE="tiny-platform-boot/src/main/resources/data.sql"
 OUTPUT_DIR="docs/database-sync"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
@@ -101,4 +101,3 @@ echo "下一步:"
 echo "  1. 查看差异报告: cat $OUTPUT_DIR/schema_diff_${TIMESTAMP}.txt"
 echo "  2. 根据差异更新 schema.sql"
 echo "  3. 创建对应的 Liquibase changelog 记录差异"
-

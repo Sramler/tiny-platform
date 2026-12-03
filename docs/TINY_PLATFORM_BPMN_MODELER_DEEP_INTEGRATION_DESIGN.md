@@ -7,7 +7,7 @@
 适用模块：
 
 - 后端：`tiny-oauth-server`
-- 前端：`tiny-oauth-server/src/main/webapp`
+- 前端：`tiny-platform-ui`
 - 工作流引擎：Camunda 7 Engine Only
 - 前端建模器：`bpmn-js` + `bpmn-js-properties-panel`
 
@@ -35,14 +35,14 @@
 
 当前已有能力：
 
-- 前端建模页：`tiny-oauth-server/src/main/webapp/src/views/process/Modeling.vue`
+- 前端建模页：`tiny-platform-ui/src/views/process/Modeling.vue`
   - 已接入 `BpmnModeler`
   - 已接入 `BpmnPropertiesPanelModule`
   - 已接入 `BpmnPropertiesProviderModule`
   - 已接入 `CamundaPlatformPropertiesProviderModule`
   - 已接入 `camunda-bpmn-moddle`
   - 已有导入、导出、部署、SVG 导出入口
-- 前端 API：`tiny-oauth-server/src/main/webapp/src/api/process.ts`
+- 前端 API：`tiny-platform-ui/src/api/process.ts`
   - 已有 `/process/deploy`
   - 已有 `/process/deploy-with-info`
   - 已有 `/process/validate`
@@ -150,7 +150,7 @@
 必须新增：
 
 ```text
-tiny-oauth-server/src/main/webapp/src/utils/bpmn/modeler/
+tiny-platform-ui/src/utils/bpmn/modeler/
 ```
 
 建议文件结构：
@@ -251,7 +251,7 @@ export interface TinyBpmnSelectionContext {
 ### 5.7 建议验证命令
 
 ```bash
-cd tiny-oauth-server/src/main/webapp
+cd tiny-platform-ui
 npm run test:unit -- src/utils/bpmn/modeler
 npm run type-check
 ```
@@ -677,7 +677,7 @@ cd "${REPO_ROOT}"
 前端定向测试：
 
 ```bash
-cd tiny-oauth-server/src/main/webapp
+cd tiny-platform-ui
 npm run test:unit -- src/api/process.test.ts src/views/process/Modeling.test.ts
 npm run type-check
 ```
@@ -686,7 +686,7 @@ npm run type-check
 
 ```bash
 cd "${REPO_ROOT}"
-bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh
+bash scripts/platform/verify-platform-local-dev-stack.sh
 ```
 
 若本地环境缺少数据库变量或 MySQL，退出码 `2` 视为环境前置未满足，不视为代码失败。
@@ -1045,10 +1045,10 @@ API 口径：
   - 权限码发布、角色基线、连接器发布、模板发布、配置变更首版先在 `workflow_business_request` 形成审批发布记录与状态闭环；后续接入各自注册中心/配置中心后，必须把 connector 从“记录闭环”升级为真实业务服务写链。
   - Camunda 变量仍用于驱动流程流转和运行态展示，但业务事实以 `workflow_business_request` 及被调用的领域服务落库结果为准。
 - 本地/CI 验证必须覆盖平台模板业务资产：
-  - 首选入口：`bash tiny-oauth-server/scripts/verify-platform-workflow-template-runtime.sh`。
+  - 首选入口：`bash scripts/platform/verify-platform-workflow-template-runtime.sh`。
   - 该脚本 Tier 1 使用真实 Camunda 内存引擎验证 `platform_tenant_onboarding` 可创建草稿、业务校验、部署为无租户运行态定义，并验证缺少 `tp:startPermission` 时不能启动、有业务发起权限时必须通过业务申请数据校验后才能启动实例、产生候选组任务，且首个审批任务完成后写入标准状态流变量；同时运行申请单持久化与控制器任务拒绝/完成链路单测。
   - 该脚本 Tier 2 在存在 `DB_PASSWORD` 时继续校验本地 dev DB 中的平台工作流业务角色、权限码和绑定行数；若本机 `mysql` 不在 `PATH`，可设置 `MYSQL_BIN=/path/to/mysql`。
-  - `tiny-oauth-server/scripts/verify-platform-template-row-counts.sh` 不只检查平台模板 role / carrier 行数，也检查首批平台工作流模板所需的 `ROLE_PLATFORM_PRODUCT` / `ROLE_PLATFORM_OPS` / `ROLE_PLATFORM_SECURITY`、`workflow:platform:%` 权限码和角色权限绑定。
+  - `scripts/platform/verify-platform-template-row-counts.sh` 不只检查平台模板 role / carrier 行数，也检查首批平台工作流模板所需的 `ROLE_PLATFORM_PRODUCT` / `ROLE_PLATFORM_OPS` / `ROLE_PLATFORM_SECURITY`、`workflow:platform:%` 权限码和角色权限绑定。
   - 设置 `VERIFY_PLATFORM_TEMPLATE_MIN_ROWS=1` 时，工作流模板业务角色、权限码和绑定缺失必须失败。
 
 阶段 3 / 阶段 4 的收口口径：
@@ -1175,7 +1175,7 @@ API 口径：
 前端定向测试：
 
 ```bash
-cd tiny-oauth-server/src/main/webapp
+cd tiny-platform-ui
 npm run test:unit -- src/api/process.test.ts src/views/process/Modeling.test.ts
 npm run type-check
 ```
@@ -1217,7 +1217,7 @@ Camunda 7 原生字段：
 建议新增：
 
 ```text
-tiny-oauth-server/src/main/webapp/src/utils/bpmn/properties/
+tiny-platform-ui/src/utils/bpmn/properties/
 ├── index.ts
 ├── tinyPlatformPropertiesProvider.ts
 ├── entries/
@@ -1260,7 +1260,7 @@ tiny-oauth-server/src/main/webapp/src/utils/bpmn/properties/
 ### 8.7 建议验证命令
 
 ```bash
-cd tiny-oauth-server/src/main/webapp
+cd tiny-platform-ui
 npm run test:unit -- src/utils/bpmn/properties src/views/process/Modeling.test.ts
 npm run type-check
 ```
@@ -1295,7 +1295,7 @@ npm run type-check
 建议新增：
 
 ```text
-tiny-oauth-server/src/main/webapp/src/utils/bpmn/datasource/
+tiny-platform-ui/src/utils/bpmn/datasource/
 ├── index.ts
 ├── bpmnPropertyDataSource.ts
 ├── dataSourceTypes.ts
@@ -1372,7 +1372,7 @@ export interface BpmnPropertyDataSource {
 ### 9.8 建议验证命令
 
 ```bash
-cd tiny-oauth-server/src/main/webapp
+cd tiny-platform-ui
 npm run test:unit -- src/utils/bpmn/datasource src/utils/bpmn/properties src/views/process/Modeling.test.ts
 npm run type-check
 ```
@@ -1494,7 +1494,7 @@ DRAFT -> VALIDATED -> DEPLOYED -> ARCHIVED
 建议新增：
 
 ```text
-tiny-oauth-server/src/main/webapp/src/utils/bpmn/viewer/
+tiny-platform-ui/src/utils/bpmn/viewer/
 ├── index.ts
 ├── createViewer.ts
 ├── viewerOverlays.ts
@@ -1531,7 +1531,7 @@ tiny-oauth-server/src/main/webapp/src/utils/bpmn/viewer/
 前端：
 
 ```bash
-cd tiny-oauth-server/src/main/webapp
+cd tiny-platform-ui
 npm run test:unit -- src/utils/bpmn src/views/process
 npm run type-check
 ```
@@ -1547,7 +1547,7 @@ cd "${REPO_ROOT}"
 
 ```bash
 cd "${REPO_ROOT}"
-bash tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh
+bash scripts/platform/verify-platform-local-dev-stack.sh
 ```
 
 ## 11. 平台扩展字段 schema
@@ -1592,7 +1592,7 @@ xmlns:tp="https://tiny-platform.local/schema/bpmn/tp/1.0"
 推荐新增：
 
 ```text
-tiny-oauth-server/src/main/webapp/src/utils/bpmn/moddle/
+tiny-platform-ui/src/utils/bpmn/moddle/
 ├── tiny-platform.json
 ├── index.ts
 └── tinyPlatformModdle.test.ts

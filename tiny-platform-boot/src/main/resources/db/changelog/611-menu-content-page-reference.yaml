@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 611-menu-content-page-reference
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE menu
+                ADD COLUMN content_page_id BIGINT NULL COMMENT '独立页面内容来源，空值沿用入口自身内容',
+                ADD INDEX idx_menu_content_page (content_page_id, id),
+                ADD CONSTRAINT fk_menu_content_page FOREIGN KEY (content_page_id) REFERENCES menu(id);

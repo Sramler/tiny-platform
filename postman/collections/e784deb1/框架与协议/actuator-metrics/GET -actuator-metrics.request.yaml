@@ -1,0 +1,15 @@
+$kind: http-request
+id: a0c9446e-9360-5049-b65b-f0df7c990440
+name: GET /actuator/metrics
+description: |-
+  查询当前实例已注册的指标名称，详情请求使用该名称。
+
+  无请求体。主应用 dev 实例的匿名请求返回 401 和 Bearer 认证挑战。使用环境认可的管理端点访问凭据后再检查实际响应。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/actuator/metrics"
+method: GET
+auth:
+  type: noauth
+examples: ./.resources/GET -actuator-metrics.resources/examples
+order: 1000

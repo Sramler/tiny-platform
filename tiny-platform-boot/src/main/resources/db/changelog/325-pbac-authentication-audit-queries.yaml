@@ -1,0 +1,86 @@
+databaseChangeLog:
+  - changeSet:
+      id: 325-pbac-authentication-audit-queries
+      author: codex
+      comment: Separate tenant audit reads and platform governance; independent export; no grants copied.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'audit:authentication:read','租户认证审计','audit','read','BUTTON','PBAC independent audit query and export',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code='audit:authentication:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'tenant-authentication-audit-list','租户认证审计','/sys/audit/authentication','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='audit:authentication:read' 
+              AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/audit/authentication' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='audit:authentication:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/sys/audit/authentication' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/audit/authentication' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri='/sys/audit/authentication' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'audit:authentication:read','租户认证审计','audit','read','BUTTON','PBAC independent audit query and export',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code='audit:authentication:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'tenant-authentication-audit-summary','租户认证审计','/sys/audit/authentication/summary','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='audit:authentication:read' 
+              AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/audit/authentication/summary' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='audit:authentication:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/sys/audit/authentication/summary' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/audit/authentication/summary' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri='/sys/audit/authentication/summary' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'audit:authentication:export','租户认证审计','audit','export','BUTTON','PBAC independent audit query and export',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code='audit:authentication:export');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'tenant-authentication-audit-export','租户认证审计','/sys/audit/authentication/export','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='audit:authentication:export' 
+              AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/sys/audit/authentication/export' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='audit:authentication:export'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/sys/audit/authentication/export' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/sys/audit/authentication/export' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri='/sys/audit/authentication/export' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:audit:authentication:read','平台认证审计治理','audit','read','BUTTON','PBAC independent audit query and export',1,0,t.id,NOW(),NOW()
+              FROM (SELECT NULL id) t WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code='platform:audit:authentication:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'platform-authentication-audit-list','平台认证审计治理','/platform/audit/authentication','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='platform:audit:authentication:read' AND p.tenant_id IS NULL
+              AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/platform/audit/authentication' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='platform:audit:authentication:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/platform/audit/authentication' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/platform/audit/authentication' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri='/platform/audit/authentication' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:audit:authentication:read','平台认证审计治理','audit','read','BUTTON','PBAC independent audit query and export',1,0,t.id,NOW(),NOW()
+              FROM (SELECT NULL id) t WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code='platform:audit:authentication:read');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'platform-authentication-audit-summary','平台认证审计治理','/platform/audit/authentication/summary','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='platform:audit:authentication:read' AND p.tenant_id IS NULL
+              AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/platform/audit/authentication/summary' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='platform:audit:authentication:read'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/platform/audit/authentication/summary' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/platform/audit/authentication/summary' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri='/platform/audit/authentication/summary' AND e.method='GET';
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'platform:audit:authentication:export','平台认证审计治理','audit','export','BUTTON','PBAC independent audit query and export',1,0,t.id,NOW(),NOW()
+              FROM (SELECT NULL id) t WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id AND p.permission_code='platform:audit:authentication:export');
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),'platform-authentication-audit-export','平台认证审计治理','/platform/audit/authentication/export','GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='platform:audit:authentication:export' AND p.tenant_id IS NULL
+              AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id AND e.uri='/platform/audit/authentication/export' AND e.method='GET');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id AND p.permission_code='platform:audit:authentication:export'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW() WHERE e.uri='/platform/audit/authentication/export' AND e.method='GET';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id WHERE e.uri='/platform/audit/authentication/export' AND e.method='GET';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,e.required_permission_id,0,NOW(),NOW() FROM api_endpoint e WHERE e.uri='/platform/audit/authentication/export' AND e.method='GET';
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='PBAC cutover rollback requires the matching backup and application artifact; legacy authorization must not be restored implicitly'

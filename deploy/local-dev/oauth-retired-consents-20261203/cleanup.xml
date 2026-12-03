@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <preConditions onFail="HALT" onError="HALT">
+        <dbms type="mysql"/>
+        <sqlCheck expectedResult="1">
+            SELECT IF(DATABASE() = 'tiny_web' AND @@server_uuid = 'dc67ad14-9914-11f0-8286-9863279b9310', 1, 0)
+        </sqlCheck>
+    </preConditions>
+    <changeSet id="dev-retired-oauth-consents-20261203" author="tiny-platform" runInTransaction="true"
+               logicalFilePath="deploy/local-dev/oauth-retired-consents-20261203/cleanup.xml">
+        <customChange class="com.tiny.platform.deployment.RetiredOAuthConsents"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,14 @@
+{
+  "listStatus": 200,
+  "ruleCount": 0,
+  "buttons": [
+    "刷 新",
+    "新建规则"
+  ],
+  "unselectedIndependentVersions": 0,
+  "missingRuleVersions": {
+    "status": 200,
+    "count": 0
+  },
+  "writes": []
+}

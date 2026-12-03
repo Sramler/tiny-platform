@@ -1,0 +1,39 @@
+{
+  "actual_ui": {
+    "independent_button": true,
+    "readonly_details_without_editor": true,
+    "configuration_auto_loaded_off": true,
+    "cancel_leave_preserves_password60_draft": true,
+    "confirm_leave_closes": true,
+    "reopen_auto_compares_revision4_without_overwriting_draft": true,
+    "save_disabled_until_explicit_rebase": true,
+    "explicit_rebase_does_not_submit": true
+  },
+  "scope": "Chrome + existing IDEA dev 9000 / Vite 5173 / tiny_web",
+  "unchanged": {
+    "authorization_digests": true,
+    "configuration_revisions": [
+      10,
+      4,
+      2,
+      5
+    ],
+    "accounts": 16,
+    "identity_revision_sum": 19,
+    "deleted_accounts": 1,
+    "proposals": 4,
+    "release_epoch": 13
+  },
+  "configuration_puts_this_round": 0,
+  "limitations": [
+    "No fresh password challenge or successful configuration PUT was performed in this round; manual resubmit/no replay is covered by shared editor/host tests and earlier operation-verification-page-20261024 live evidence.",
+    "Final independent browser bootstrap encountered existing menu context drift fail-closed gate; no authentication or authorization bypass was applied."
+  ],
+  "final_tests": {
+    "files": 7,
+    "passed": 64,
+    "independent_review": "passed",
+    "typecheck": "passed",
+    "build": "passed"
+  }
+}

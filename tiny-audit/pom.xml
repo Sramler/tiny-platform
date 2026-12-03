@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-platform</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-audit</artifactId><packaging>pom</packaging><name>Tiny Audit</name>
+  <modules><module>tiny-audit-api</module><module>tiny-audit-jpa</module><module>tiny-audit-spring</module><module>tiny-audit-web</module></modules>
+</project>

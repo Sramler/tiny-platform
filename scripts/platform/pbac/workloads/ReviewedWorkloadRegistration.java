@@ -1,0 +1,38 @@
+import java.time.*;import java.util.*;import javax.sql.DataSource;
+import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.transaction.*;import org.springframework.transaction.support.*;
+import com.tiny.platform.accesscontrol.domain.pbac.*;import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.PolicyReleaseCodec;
+
+import jakarta.persistence.EntityManager;
+/** Explicit offline maintenance registration. Call only after root verifies reviewed input SHA and exact tiny_web binding. */
+public final class ReviewedWorkloadRegistration {
+ public record Grant(String scopeType,Long scopeId,String action,String resourceType,String conditionDocument){}
+ public record Principal(String id,String digest,Instant starts,Instant ends,List<Grant> grants){}
+ private final JdbcTemplate jdbc;private final TransactionTemplate tx;private final OperationRegistry registry;private final OfflineWorkloadAudit audit;private final EntityManager entity;private final ZoneId storedZone;
+ public ReviewedWorkloadRegistration(DataSource ds,PlatformTransactionManager tm,OperationRegistry registry,OfflineWorkloadAudit mandatorySameEmfAudit,EntityManager sameEmfEntity,ZoneId zone){if(!(tm instanceof org.springframework.orm.jpa.JpaTransactionManager jpa)||jpa.getDataSource()!=ds||jpa.getEntityManagerFactory()!=sameEmfEntity.getEntityManagerFactory()||!org.springframework.aop.support.AopUtils.isAopProxy(mandatorySameEmfAudit))throw new IllegalArgumentException("Actual same datasource/EMF/JpaTM and MANDATORY audit proxy required");jdbc=new JdbcTemplate(ds);tx=new TransactionTemplate(tm);tx.setIsolationLevel(TransactionDefinition.ISOLATION_REPEATABLE_READ);tx.setTimeout(30);this.registry=registry;this.audit=Objects.requireNonNull(mandatorySameEmfAudit);this.entity=Objects.requireNonNull(sameEmfEntity);storedZone=zone;}
+ public record TargetBinding(String environment,String database,String namespace,String deploymentUid,String serverUuid,long headEpoch,String headDigest,String writerFreezeSha256,String operatorIdentity){}
+ public interface LiveFence { TargetBinding recheck(); }
+ public void register(TargetBinding binding,LiveFence fence,String approvedPlanSha,List<Principal> principals){
+  if(binding==null||fence==null||binding.operatorIdentity()==null||binding.operatorIdentity().isBlank()||!approvedPlanSha.matches("[a-f0-9]{64}")||principals.size()!=5||principals.stream().map(Principal::id).distinct().count()!=5||TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalArgumentException("Independent approved registration batch required");
+  tx.executeWithoutResult(status->{checkBinding(binding,fence);
+   var codec=new PolicyReleaseCodec();for(var p:principals){if(!Set.of("scheduling-worker","camunda-engine","export-worker","numbering-publication-worker","demo-generator").contains(p.id())||!p.digest().matches("[a-f0-9]{64}")||p.grants().isEmpty()||p.grants().size()>128||!p.ends().isAfter(p.starts())||Duration.between(p.starts(),p.ends()).compareTo(Duration.ofDays(30))>0)throw new IllegalArgumentException("Finite reviewed registration required");
+    if(!jdbc.queryForList("SELECT principal_id FROM pbac_workload_principal WHERE principal_id=? FOR UPDATE",p.id()).isEmpty()||!jdbc.queryForList("SELECT id FROM pbac_workload_grant WHERE principal_id=? FOR UPDATE",p.id()).isEmpty())throw new IllegalStateException("Existing registration cannot be overwritten or silently rotated");
+    jdbc.update("INSERT INTO pbac_workload_principal(principal_id,credential_digest,enabled,revision,expires_at) VALUES(?,?,TRUE,1,?)",p.id(),p.digest(),LocalDateTime.ofInstant(p.ends(),storedZone));
+    for(var g:p.grants()){var operation=registry.requireAction(g.action());if(!operation.resourceType().equals(g.resourceType())||!Set.of("TENANT","PLATFORM").contains(g.scopeType())||("PLATFORM".equals(g.scopeType())?g.scopeId()!=null:g.scopeId()==null||g.scopeId()<=0))throw new IllegalArgumentException("Exact registry and scope required");var c=codec.decodeCondition(g.conditionDocument().getBytes(java.nio.charset.StandardCharsets.UTF_8));operation.attributeSchema().validate(c);if(!finite(c))throw new IllegalArgumentException("Positive finite trusted resource/family predicate required");jdbc.update("INSERT INTO pbac_workload_grant(principal_id,scope_type,scope_id,action,resource_type,condition_document,starts_at,ends_at,revision) VALUES(?,?,?,?,?,?,?,?,1)",p.id(),g.scopeType(),g.scopeId(),g.action(),g.resourceType(),new String(codec.encodeCondition(c),java.nio.charset.StandardCharsets.UTF_8),LocalDateTime.ofInstant(p.starts(),storedZone),LocalDateTime.ofInstant(p.ends(),storedZone));}
+   }
+   audit.append(binding.operatorIdentity(),approvedPlanSha,Map.of("database",binding.database(),"namespace",binding.namespace(),"deploymentUid",binding.deploymentUid(),"serverUuid",binding.serverUuid(),"headEpoch",binding.headEpoch(),"headDigest",binding.headDigest(),"writerFreezeSha256",binding.writerFreezeSha256()),principals.stream().mapToInt(p->p.grants().size()).sum());entity.flush();
+   TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization(){public void beforeCommit(boolean readOnly){checkBinding(binding,fence);if(principals.stream().anyMatch(p->!Instant.now().isBefore(p.ends())))throw new IllegalStateException("Registration expired before commit");}});
+  });
+ }
+ private static boolean finite(PolicyModel.Condition c){
+  if(c instanceof PolicyModel.Equal e)return e.expected() instanceof PolicyModel.Text t&&!t.value().isBlank()&&((e.attribute().namespace()==PolicyModel.Namespace.RESOURCE&&Set.of("id","processKey","processDefinitionId","ownerId","dataset","recordTenantId","ruleId","taskId","chainId","jobId","tenantId","ownerTenantId","created_by","workload").contains(e.attribute().name()))||(e.attribute().namespace()==PolicyModel.Namespace.ENVIRONMENT&&e.attribute().name().equals("delegatedWorkflowFamily")));
+  if(c instanceof PolicyModel.All a)return a.conditions().stream().anyMatch(ReviewedWorkloadRegistration::finite);
+  if(c instanceof PolicyModel.Any a)return !a.conditions().isEmpty()&&a.conditions().stream().allMatch(ReviewedWorkloadRegistration::finite);
+  return false;
+ }
+ private void checkBinding(TargetBinding b,LiveFence f){
+  if(!b.equals(f.recheck())||b.namespace()==null||b.namespace().isBlank()||b.deploymentUid()==null||b.deploymentUid().isBlank()||!b.writerFreezeSha256().matches("[a-f0-9]{64}")||!(b.headEpoch()==0?b.headDigest().equals("ABSENT"):b.headDigest().matches("[a-f0-9]{64}"))||b.headEpoch()<0)throw new IllegalStateException("Operational target/operator/writer freeze drift");
+  boolean owned=b.environment().equals("owned-mysql")&&b.database().matches("tp_pbac_[a-f0-9]{32}");if(!owned&&!b.environment().equals("standard_cluster"))throw new IllegalArgumentException("Explicit live or exact owned binding required");
+  if(!b.database().equals(jdbc.queryForObject("SELECT DATABASE()",String.class))||!b.serverUuid().equals(jdbc.queryForObject("SELECT @@server_uuid",String.class)))throw new IllegalStateException("Database/server binding differs");
+  var head=jdbc.queryForList("SELECT h.epoch,r.digest FROM pbac_policy_head h LEFT JOIN pbac_policy_release r ON r.epoch=h.epoch WHERE h.id=1 FOR UPDATE");if(head.size()!=1||((Number)head.getFirst().get("epoch")).longValue()!=b.headEpoch()||!(b.headEpoch()==0?head.getFirst().get("digest")==null:b.headDigest().equals(head.getFirst().get("digest"))))throw new IllegalStateException("Policy head fence changed");if(b.headEpoch()==0&&jdbc.queryForObject("SELECT COUNT(*) FROM pbac_policy_release",Long.class)!=0L)throw new IllegalStateException("Head0 has existing release history");
+ }
+}

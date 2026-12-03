@@ -1,0 +1,43 @@
+$kind: http-request
+id: 775732f7-c393-5f5a-8dee-6326dfcae551
+name: PUT /console/rules/{id}
+description: |-
+  使用有相应权限的平台会话。无查询参数。准备好测试目标和补偿后，临时启用 allowWrites，前置脚本会取得当前会话的 CSRF。
+
+  JSON 中 scope 为必填非空字符串，最多 256 字符。scene 和 bizCode 可省略，各最多 64 字符。enabled 为必填布尔值。ttlSeconds 可省略，提供时须为正整数。路径 id 必填，为对应列表返回的正整数 ID。
+
+  成功返回 204，无响应体。
+
+  实现来源：`tiny-idempotent/tiny-idempotent-web/src/main/java/com/tiny/platform/application/controller/idempotent/controller/IdempotentConsoleController.java:22`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/console/rules/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{consoleRuleId}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "scope": "postman.demo",
+      "scene": "demo",
+      "bizCode": "export",
+      "enabled": false,
+      "ttlSeconds": 60
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('控制台操作响应符合预期', () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/PUT -console-rules-{id}.resources/examples
+order: 6000

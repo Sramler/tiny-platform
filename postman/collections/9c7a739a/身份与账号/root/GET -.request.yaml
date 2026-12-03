@@ -1,0 +1,17 @@
+$kind: http-request
+id: 1426ee5d-f647-5d01-a411-272bffc0dda4
+name: GET /
+description: |-
+  主应用根路径。无路径参数、查询参数或请求体。请求通过安全链并到达控制器时返回 200，无响应体。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/oauth/controller/IndexController.java:11`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('根路径返回空响应', () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/GET -.resources/examples
+order: 1000

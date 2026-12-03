@@ -1,0 +1,27 @@
+$kind: http-request
+id: 6e5e6a6a-21ee-5655-a45f-942dc5739426
+name: GET /dict/types/{id}
+description: |-
+  使用当前租户作用域下有权读取该资源的同源会话。
+
+  id 取相应列表或详情提供的记录 ID。找到时返回对象，找不到时返回 404。
+
+  示例编码及 ID 均为虚构，调用时替换为当前作用域内的实际值。
+
+  实现来源：`tiny-dict/tiny-dict-web/src/main/java/com/tiny/platform/application/controller/dict/DictController.java:51`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/dict/types/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('字典读取返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/GET -dict-types-{id}.resources/examples
+order: 8000

@@ -1,0 +1,24 @@
+$kind: http-example
+id: 29fe45d0-f36c-52bd-b03b-03a52a8cdfb1
+request:
+  url: "{{baseUrl}}/sys/ui-actions/batch/delete"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ids": [
+          31
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

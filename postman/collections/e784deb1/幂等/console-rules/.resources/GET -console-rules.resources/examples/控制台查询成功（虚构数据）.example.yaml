@@ -1,0 +1,50 @@
+$kind: http-example
+id: 7f329d09-c4d8-5da6-9eb4-aedd173de4ff
+request:
+  url: "{{baseUrl}}/console/rules?page=0&size=10"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: scene
+      value: "{{scene}}"
+      disabled: true
+      description: String · 可选
+    - key: bizCode
+      value: "{{bizCode}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "10"
+      description: int · 可选，默认 10
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": 42,
+            "scope": "GLOBAL",
+            "scene": "demo",
+            "bizCode": "export",
+            "enabled": true,
+            "ttlSeconds": 60,
+            "createdAt": "2026-12-01T08:00:00Z",
+            "updatedAt": "2026-12-01T08:00:00Z"
+          }
+        ],
+        "totalElements": 1,
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

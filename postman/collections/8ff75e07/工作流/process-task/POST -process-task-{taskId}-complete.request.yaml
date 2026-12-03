@@ -1,0 +1,49 @@
+$kind: http-request
+id: d480f427-6963-56a5-890f-7870ad60fabb
+name: POST /process/task/{taskId}/complete
+description: |2-
+   完成任务
+
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  JSON 请求体可省略。
+
+  路径参数
+  - `taskId`（必填 · Java 类型 String）
+
+  前端调用契约：Path taskId 取已领取任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。
+
+  使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:253`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/task/:taskId/complete"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: X-Idempotency-Key
+    value: "{{workflowTaskCommandKey}}"
+    description: 同一次提交重试沿用该键
+pathVariables:
+  - key: taskId
+    value: "{{taskId}}"
+    description: 必填 · Java 类型 String
+body:
+  type: json
+  content: "{}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("工作流操作响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); });
+    language: text/javascript
+examples: ./.resources/POST -process-task-{taskId}-complete.resources/examples
+order: 2000

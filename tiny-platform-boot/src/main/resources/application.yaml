@@ -1,0 +1,307 @@
+server:
+  port: 9000
+  servlet:
+    session:
+      timeout: ${TINY_SESSION_TIMEOUT:30m}
+      cookie:
+        name: JSESSIONID
+        path: /
+        http-only: true
+        secure: false
+        same-site: Lax
+  # 平台侧 access token 会携带当前授权快照；默认 8KB 容易在 /userinfo 或 API Bearer 请求进入 CORS 前被 Tomcat 400 拦截。
+  max-http-request-header-size: 64KB
+spring:
+  web:
+    error:
+      # 禁用 Spring Boot 默认的错误页面，使用 ProblemDetail 格式
+      whitelabel:
+        enabled: false
+      # 是否包含异常堆栈信息（开发环境显示，生产环境隐藏）
+      include-stacktrace: on-param
+      # 是否包含异常消息
+      include-message: always
+      # 是否包含异常详情
+      include-binding-errors: always
+    resources:
+      # 禁用静态资源映射，避免与 API 路由冲突
+      add-mappings: false
+  application:
+    name: tiny-platform
+  # JMX 配置：禁用 JMX 以避免 RMI 连接时的 InstanceNotFoundException
+  # 如果不需要 JMX 监控，建议禁用以减少日志噪音
+  jmx:
+    enabled: false
+  quartz:
+    job-store-type: jdbc # 使用数据库存储调度元数据，确保多节点共享
+    jdbc:
+      initialize-schema: never # 由 Flyway/Liquibase 管理 QRTZ_* 表，避免启动时被重建
+    scheduler-name: DagScheduler # Scheduler 名称，可在集群中唯一标识
+    startup-delay: 10s # 应用启动后延迟触发 Quartz 初始化，确保数据源就绪
+    overwrite-existing-jobs: true # 启动时覆盖已存在的 Job 定义，便于自动部署
+    wait-for-jobs-to-complete-on-shutdown: true # 优雅停机：等待任务执行完毕后再关闭
+    properties:
+      # ---------------- Scheduler 基础配置 ----------------
+      org.quartz.scheduler.instanceName: DagScheduler # Quartz Scheduler 名称
+      org.quartz.scheduler.instanceId: AUTO # AUTO 根据主机/时间生成唯一实例 ID
+      org.quartz.scheduler.skipUpdateCheck: true # 关闭官方更新检查，避免外网访问
+      org.quartz.scheduler.batchTriggerAcquisitionMaxCount: 12 # 批量拉取 Trigger 的最大数量
+      org.quartz.scheduler.batchTriggerAcquisitionFireAheadTimeWindow: 60000 # 提前多久加载触发器 (ms)
+
+      # ---------------- JobStore 配置 ----------------
+      org.quartz.jobStore.class: org.springframework.scheduling.quartz.LocalDataSourceJobStore # Spring 托管的 JDBC JobStore
+      org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate # MySQL 通用 Delegate
+      org.quartz.jobStore.tablePrefix: QRTZ_ # Quartz 表前缀
+      org.quartz.jobStore.isClustered: true # 启用集群
+      org.quartz.jobStore.clusterCheckinInterval: 20000 # 集群实例心跳频率 (ms)
+      org.quartz.jobStore.misfireThreshold: 60000 # 触发器误触发阈值 (ms)
+      org.quartz.jobStore.acquireTriggersWithinLock: true # 获取 Trigger 时加锁，避免多节点冲突
+      org.quartz.jobStore.maxMisfiresToHandleAtATime: 20 # 单次处理的最大 misfire 数，平衡恢复速度
+
+      # ---------------- 线程池配置 ----------------
+      org.quartz.threadPool.class: org.quartz.simpl.SimpleThreadPool # 轻量级线程池实现
+      org.quartz.threadPool.threadCount: 10 # 工作线程数量
+      org.quartz.threadPool.threadPriority: 5 # 工作线程优先级，默认 5 (Normal)
+      org.quartz.threadPool.threadsInheritContextClassLoaderOfInitializingThread: true # 继承上下文类加载器，避免类找不到
+
+      # ---------------- Listener / Plugin 示例 ----------------
+      org.quartz.plugin.triggHistory.class: org.quartz.plugins.history.LoggingTriggerHistoryPlugin # 记录 Trigger 执行历史
+      org.quartz.plugin.triggHistory.triggerFiredMessage: "Trigger {1}.{0} fired job {6}.{5} at {4}" # 自定义日志模板
+  datasource:
+    url: >-
+      jdbc:mysql://localhost:3306/tiny_web
+      ?useSSL=false
+      &allowPublicKeyRetrieval=true
+      &useUnicode=true
+      &characterEncoding=UTF-8
+      &serverTimezone=Asia/Shanghai
+      &sessionVariables=transaction_isolation='READ-COMMITTED'
+      &rewriteBatchedStatements=true
+      &cachePrepStmts=true
+      &prepStmtCacheSize=250
+      &prepStmtCacheSqlLimit=2048
+      &useServerPrepStmts=true
+    #url: jdbc:mysql://localhost:3306/tiny_web?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&sessionVariables=transaction_isolation='READ-COMMITTED'
+    username: root
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5 # HikariCP 连接池最小空闲连接数，默认10
+      maximum-pool-size: 20 # HikariCP 连接池最大连接数，默认10
+      idle-timeout: 30000 # HikariCP 连接池中连接最大空闲时间（毫秒），默认600000（10分钟）
+      pool-name: HikariCP # HikariCP 连接池名称，默认HikariPool-1
+      max-lifetime: 1800000 # HikariCP 连接的最大存活时间（毫秒），默认1800000（30分钟）
+      connection-timeout: 30000 # HikariCP 获取连接的最大等待时间（毫秒），默认30000（30秒）
+      auto-commit: true # HikariCP 是否自动提交，默认true
+      # 设置事务隔离级别为 READ_COMMITTED
+      connection-init-sql: "SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED"
+  jpa:
+    # 移除 database-platform 配置，Hibernate 会根据数据库 URL 自动选择正确的方言
+    # 如需显式指定，使用: org.hibernate.dialect.MySQLDialect (MySQL8Dialect 已弃用)
+    open-in-view: false # 避免延迟加载导致的 session 泄露警告
+
+    hibernate:
+      ddl-auto: none # schema 由 Liquibase 统一管理，JPA 不再自动变更表结构
+    show-sql: false # 是否显示SQL语句，开发时建议开启
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+        use_sql_comments: false
+        jdbc:
+          time_zone: Asia/Shanghai
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+  # 数据初始化配置
+  # 注意：已迁移到 Liquibase，禁用 Spring SQL 初始化以避免冲突
+  sql:
+    init:
+      mode: never # 禁用 Spring SQL 初始化，由 Liquibase 统一管理数据库变更
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  profiles:
+    active: dev
+  # Jackson 配置
+  #jackson:
+  #  serialization:
+  #    write-dates-as-timestamps: false # 使用 ISO-8601 格式而不是时间戳
+  #  default-property-inclusion: non_null # 不序列化 null 值
+authentication:
+  jwt:
+    public-key-path: classpath:keys/public.pem
+    private-key-path: classpath:keys/private.pem
+  clients:
+    # 公共 CLI / 移动端：授权码 + PKCE，回调不指向 Vue 管理面。
+    - client-id: tiny-public-client
+      authentication-methods:
+        - none
+      grant-types:
+        - authorization_code
+        - refresh_token
+      redirect-uris:
+        - http://127.0.0.1:8765/callback
+      scopes:
+        - openid
+        - profile
+        - offline_access
+      client-setting:
+        require-authorization-consent: true
+        require-proof-key: true
+    # 服务间调用：独立 client_credentials Bearer 轨；未注入密钥时不注册该客户端。
+    - client-id: tiny-service-client
+      client-secret: ${TINY_SERVICE_CLIENT_SECRET:}
+      authentication-methods:
+        - client_secret_basic
+      grant-types:
+        - client_credentials
+      scopes:
+        - service.read
+        - service.write
+      client-setting:
+        require-authorization-consent: false
+# Camunda BPM 配置
+camunda:
+  bpm:
+    #admin-user:
+    #  id: admin
+    #  password: admin
+    database:
+      type: mysql
+      schema-update: false # 强制重新创建所有表
+    generic-properties:
+      properties:
+        dbIdentityUsed: false # 关键：不使用 ACT_ID_* 身份表
+        tenantCheckEnabled: true
+    webapp:
+      enabled: false # 禁用 Camunda Webapp
+    job-execution:
+      enabled: true # 启用作业执行
+    metrics:
+      enabled: true # 启用指标收集
+    # 历史数据配置
+    history-level: full # 记录完整历史数据
+    default-history-time-to-live: 30 # 默认历史数据生存时间（天）
+    # 历史数据清理配置
+    history-cleanup:
+      enabled: true # 启用历史数据清理
+      batch-window-start-time: "02:00" # 清理开始时间
+      batch-window-end-time: "06:00" # 清理结束时间
+      batch-size: 100 # 清理批次大小
+    # 流程引擎配置
+    process-engine:
+      enforce-history-time-to-live: false # 临时禁用 TTL 强制检查
+# 调度模块 Worker 配置（任务抢占与执行）
+scheduling:
+  dispatcher:
+    enabled: true # 定时派发与启动恢复；独立 Worker profile 关闭
+  worker:
+    enabled: true # 注册、领取、执行与僵尸检查；调度中心 profile 关闭
+    retire-after-sec: 3600 # 超过1小时无心跳且无活动执行时退役注册记录；0关闭，绝不清除执行锁
+    lock-timeout-sec: 300 # 抢占锁超时（秒），超时视为僵尸任务并回收为 PENDING
+    dispatch:
+      pool-size: 4 # 仅负责异步派发 executeTask，避免与真实任务执行线程池互相等待
+    pool:
+      core-size: 4
+      max-size: 16
+      queue-capacity: 200
+
+security:
+  authentication:
+    freshness:
+      authentication: PT30M
+      sensitive-totp: PT5M
+    absolute-lifetime: PT8H
+    totp-enrollment-lifetime: PT10M
+  login:
+    max-failed-attempts: 5 # 密码登录连续失败达到阈值后进入临时锁定
+    lock-minutes: 15 # 密码登录临时锁定时长（分钟）
+  mfa:
+    mode: OPTIONAL # MFA模式: NONE(完全禁用), OPTIONAL(推荐可跳过), REQUIRED(强制必须绑定)
+    totp-max-failed-attempts: 5 # TOTP 验证连续失败达到阈值后触发临时锁定
+    totp-failure-window-minutes: 10 # TOTP 失败计数窗口（分钟）
+    totp-lock-minutes: 10 # TOTP 触发锁定后的锁定时长（分钟）
+
+# HTTP 请求日志与链路追踪补充配置
+http:
+  request-log:
+    # 对大文件导出路径禁用响应体缓存包装，避免 ContentCachingResponseWrapper 导致内存放大
+    response-body-passthrough-path-prefixes:
+      - /export
+
+permission-refactor:
+  authority-diff-log-enabled: true
+  permission-version-debug-enabled: false
+  fail-closed-strict-enabled: true
+  # 为空表示不限制租户灰度范围；建议在环境级配置中按需收敛
+  gray-tenant-allow-list: []
+  # 默认允许 PLATFORM/TENANT/ORG/DEPT 四类桶输出观测日志
+  gray-scope-type-allow-list: [PLATFORM, TENANT, ORG, DEPT]
+  # 1.0 表示全量采样；生产可按需降低减少日志量
+  diff-sample-rate: 1.0
+
+export:
+  writer:
+    type: fesod
+  fesod:
+    batch-size: 64
+    max-rows-per-sheet: 1048576
+  poi:
+    row-access-window-size: 64
+    max-rows-per-sheet: 1048576
+
+management:
+  otlp:
+    metrics:
+      export:
+        # OpenTelemetry starter 同时带入 OTLP 指标注册表；此次不启用新增的指标外发。
+        enabled: false
+  tracing:
+    sampling:
+      probability: 0.1
+    propagation:
+      type: W3C
+    export:
+      otlp:
+        # 默认不向外部发送追踪数据。配置真实 Collector 后显式启用。
+        enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,threaddump,heapdump
+  endpoint:
+    health:
+      show-details: when_authorized
+
+tiny:
+  pbac:
+    # DATETIME facts must use the same explicit storage zone in every PBAC module.
+    stored-time-zone: Asia/Shanghai
+  session:
+    # memory: Tomcat 原生内存 Session；jdbc/redis: Spring Session 多节点共享存储。
+    store-type: ${TINY_SESSION_STORE_TYPE:memory}
+    namespace: ${TINY_SESSION_NAMESPACE:tiny-platform:session}
+    table-name: ${TINY_SESSION_TABLE_NAME:SPRING_SESSION}
+    cookie-secure: ${TINY_SESSION_COOKIE_SECURE:false}
+    same-site: ${TINY_SESSION_SAME_SITE:Lax}
+    # 与容器 Session 共用超时配置；Spring Session 注解配置不自动消费 server.servlet.session.timeout。
+    timeout: ${server.servlet.session.timeout:30m}
+  idempotent:
+    ops:
+      # database: 写入分钟聚合表，适用于多实例；memory: 仅单实例内存窗口
+      metrics-store: database
+      # 治理页默认展示最近 60 分钟内的指标窗口，而不是进程启动以来的累计值
+      metrics-window-minutes: 60
+      # DB 指标聚合默认保留 7 天
+      metrics-retention-days: 7
+      # DB 指标聚合历史清理默认每 10 分钟运行一次
+      metrics-cleanup-fixed-delay-ms: 600000
+
+# 前端页面配置
+# 默认配置为生产环境（forward 到打包后的静态文件）
+# 开发环境请使用 application-dev.yaml 覆盖配置
+#frontend:
+#  login-url: forward:/index.html
+#  totp-bind-url: forward:/index.html
+#  totp-verify-url: forward:/index.html

@@ -1,0 +1,39 @@
+$kind: http-example
+id: b7ee7032-311b-51cf-90fc-1d46abfc2199
+request:
+  url: "{{baseUrl}}/demo/export-usage/commit/:verb"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: verb
+      value: update
+      description: 必填 · Java 类型 String · 路径匹配 create|update|delete|clear|generate
+  body:
+    type: json
+    content: |-
+      {
+        "previewId": "00000000-0000-4000-8000-000000000048",
+        "commandId": "00000000-0000-4000-8000-000000000047"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "mutation": {
+          "commandId": "00000000-0000-4000-8000-000000000047",
+          "resultRevision": "4",
+          "affectedIds": [
+            "42"
+          ]
+        },
+        "generation": null
+      }
+order: 1000

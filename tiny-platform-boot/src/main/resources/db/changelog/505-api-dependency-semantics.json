@@ -1,0 +1,64 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "505-api-dependency-semantics-schema",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "runInTransaction": false,
+        "comment": "Add explicit relation purpose and checked action semantics. No permissions, grants, accounts or execution bindings are changed.",
+        "changes": [
+          {
+            "sql": {
+              "sql": "ALTER TABLE menu_api_dependency\n ADD COLUMN dependency_purpose VARCHAR(32) NOT NULL DEFAULT 'LEGACY',\n ADD COLUMN authorization_relation VARCHAR(32) NOT NULL DEFAULT 'INDEPENDENT_ACTION',\n ADD COLUMN business_action VARCHAR(128) NULL,\n ADD CONSTRAINT ck_menu_api_dependency_purpose CHECK(dependency_purpose IN ('EXECUTE','AUXILIARY_READ','REFERENCE_QUERY','VALIDATION','REFRESH','LEGACY')),\n ADD CONSTRAINT ck_menu_api_dependency_relation CHECK(authorization_relation IN ('CURRENT_ACTION','INDEPENDENT_ACTION')),\n ADD CONSTRAINT ck_menu_api_dependency_action CHECK(dependency_purpose='LEGACY' OR business_action IS NOT NULL)",
+              "splitStatements": true
+            }
+          },
+          {
+            "sql": {
+              "sql": "ALTER TABLE ui_action_api_dependency\n ADD COLUMN dependency_purpose VARCHAR(32) NOT NULL DEFAULT 'LEGACY',\n ADD COLUMN authorization_relation VARCHAR(32) NOT NULL DEFAULT 'INDEPENDENT_ACTION',\n ADD COLUMN business_action VARCHAR(128) NULL,\n ADD CONSTRAINT ck_ui_action_api_dependency_purpose CHECK(dependency_purpose IN ('EXECUTE','AUXILIARY_READ','REFERENCE_QUERY','VALIDATION','REFRESH','LEGACY')),\n ADD CONSTRAINT ck_ui_action_api_dependency_relation CHECK(authorization_relation IN ('CURRENT_ACTION','INDEPENDENT_ACTION')),\n ADD CONSTRAINT ck_ui_action_api_dependency_action CHECK(dependency_purpose='LEGACY' OR business_action IS NOT NULL)",
+              "splitStatements": true
+            }
+          },
+          {
+            "sql": {
+              "sql": "CREATE TABLE api_dependency_semantics_receipt (\n migration_id VARCHAR(96) NOT NULL,\n owner_kind VARCHAR(16) NOT NULL,\n owner_id BIGINT NOT NULL,\n api_endpoint_id BIGINT NOT NULL,\n before_document JSON NOT NULL,\n after_document JSON NOT NULL,\n created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n PRIMARY KEY(migration_id,owner_kind,owner_id,api_endpoint_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+              "splitStatements": true
+            }
+          }
+        ],
+        "rollback": [
+          {
+            "sql": {
+              "sql": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Use reviewed forward repair with api_dependency_semantics_receipt; do not discard current relation semantics'"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "505-api-dependency-semantics-migrate",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "runInTransaction": true,
+        "comment": "Preserve old relation identities/usages and exact authorization closure. Only uniquely registered current-scope actions are recorded; purpose remains explicitly unclassified, unresolved mappings remain unproved.",
+        "changes": [
+          {
+            "sql": {
+              "sql": "INSERT INTO api_dependency_semantics_receipt(migration_id,owner_kind,owner_id,api_endpoint_id,before_document,after_document)\n SELECT '505-api-dependency-semantics','MENU',d.menu_id,d.api_endpoint_id,\n JSON_OBJECT('ownerId',d.menu_id,'apiEndpointId',d.api_endpoint_id,'dependencyUsage','REQUIRED','ownerDependencyRevision',o.dependency_revision,'declared',o.dependency_declared,'tenantId',o.tenant_id,'scope',o.resource_level),\n JSON_OBJECT('purpose',d.dependency_purpose,'authorizationRelation',d.authorization_relation,'businessAction',d.business_action)\n FROM menu_api_dependency d JOIN menu o ON o.id=d.menu_id;\nUPDATE menu_api_dependency d JOIN menu o ON o.id=d.menu_id\n JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.tenant_id <=> o.tenant_id AND BINARY a.resource_level=BINARY o.resource_level\n JOIN (\n   SELECT a2.id,MIN(f.action) action\n   FROM api_endpoint a2 STRAIGHT_JOIN api_resource_binding b\n     ON b.http_method=CONVERT(a2.method USING utf8mb4) COLLATE utf8mb4_bin AND BINARY b.http_method=BINARY a2.method\n     AND BINARY REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=BINARY a2.uri_shape\n     AND BINARY b.scope IN(BINARY a2.resource_level,BINARY 'PLATFORM_OR_TENANT')\n   STRAIGHT_JOIN operation_execution_binding e ON e.execution_point=CASE WHEN a2.resource_level='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END AND BINARY e.execution_point=BINARY CASE WHEN a2.resource_level='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END\n   STRAIGHT_JOIN operation_definition f ON f.action=e.action AND BINARY f.action=BINARY e.action AND f.revision=e.revision\n   STRAIGHT_JOIN operation_configuration_head h ON h.id=1 AND h.enabled=TRUE AND h.revision=f.revision\n   STRAIGHT_JOIN permission p ON BINARY p.permission_code=BINARY f.action AND p.normalized_tenant_id=COALESCE(a2.tenant_id,0) AND p.tenant_id <=> a2.tenant_id AND p.enabled=TRUE\n   WHERE a2.enabled=TRUE AND EXISTS(SELECT 1 FROM menu_api_dependency selected_dependency WHERE selected_dependency.api_endpoint_id=a2.id) GROUP BY a2.id HAVING COUNT(*)=1\n ) actual ON actual.id=a.id\n SET d.business_action=actual.action;\nUPDATE api_dependency_semantics_receipt r JOIN menu_api_dependency d ON d.menu_id=r.owner_id AND d.api_endpoint_id=r.api_endpoint_id\n SET r.after_document=JSON_OBJECT('purpose',d.dependency_purpose,'authorizationRelation',d.authorization_relation,'businessAction',d.business_action,'classification','LEGACY_UNCLASSIFIED','mappingProof',IF(d.business_action IS NULL,'UNRESOLVED','UNIQUE_CURRENT_SCOPE_EXECUTION'))\n WHERE r.migration_id='505-api-dependency-semantics' AND r.owner_kind='MENU' ;\nUPDATE menu o SET o.dependency_revision=o.dependency_revision+1 WHERE EXISTS(SELECT 1 FROM menu_api_dependency d WHERE d.menu_id=o.id);\nINSERT INTO api_dependency_semantics_receipt(migration_id,owner_kind,owner_id,api_endpoint_id,before_document,after_document)\n SELECT '505-api-dependency-semantics','UI_ACTION',d.ui_action_id,d.api_endpoint_id,\n JSON_OBJECT('ownerId',d.ui_action_id,'apiEndpointId',d.api_endpoint_id,'dependencyUsage',d.dependency_usage,'ownerDependencyRevision',o.dependency_revision,'declared',o.dependency_declared,'tenantId',o.tenant_id,'scope',o.resource_level),\n JSON_OBJECT('purpose',d.dependency_purpose,'authorizationRelation',d.authorization_relation,'businessAction',d.business_action)\n FROM ui_action_api_dependency d JOIN ui_action o ON o.id=d.ui_action_id;\nUPDATE ui_action_api_dependency d JOIN ui_action o ON o.id=d.ui_action_id\n JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.tenant_id <=> o.tenant_id AND BINARY a.resource_level=BINARY o.resource_level\n JOIN (\n   SELECT a2.id,MIN(f.action) action\n   FROM api_endpoint a2 STRAIGHT_JOIN api_resource_binding b\n     ON b.http_method=CONVERT(a2.method USING utf8mb4) COLLATE utf8mb4_bin AND BINARY b.http_method=BINARY a2.method\n     AND BINARY REGEXP_REPLACE(b.route_template,'[{][^}]+[}]','{}')=BINARY a2.uri_shape\n     AND BINARY b.scope IN(BINARY a2.resource_level,BINARY 'PLATFORM_OR_TENANT')\n   STRAIGHT_JOIN operation_execution_binding e ON e.execution_point=CASE WHEN a2.resource_level='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END AND BINARY e.execution_point=BINARY CASE WHEN a2.resource_level='PLATFORM' THEN b.platform_execution_point ELSE b.tenant_execution_point END\n   STRAIGHT_JOIN operation_definition f ON f.action=e.action AND BINARY f.action=BINARY e.action AND f.revision=e.revision\n   STRAIGHT_JOIN operation_configuration_head h ON h.id=1 AND h.enabled=TRUE AND h.revision=f.revision\n   STRAIGHT_JOIN permission p ON BINARY p.permission_code=BINARY f.action AND p.normalized_tenant_id=COALESCE(a2.tenant_id,0) AND p.tenant_id <=> a2.tenant_id AND p.enabled=TRUE\n   WHERE a2.enabled=TRUE AND EXISTS(SELECT 1 FROM ui_action_api_dependency selected_dependency WHERE selected_dependency.api_endpoint_id=a2.id) GROUP BY a2.id HAVING COUNT(*)=1\n ) actual ON actual.id=a.id\n SET d.business_action=actual.action;\nUPDATE api_dependency_semantics_receipt r JOIN ui_action_api_dependency d ON d.ui_action_id=r.owner_id AND d.api_endpoint_id=r.api_endpoint_id\n SET r.after_document=JSON_OBJECT('purpose',d.dependency_purpose,'authorizationRelation',d.authorization_relation,'businessAction',d.business_action,'classification','LEGACY_UNCLASSIFIED','mappingProof',IF(d.business_action IS NULL,'UNRESOLVED','UNIQUE_CURRENT_SCOPE_EXECUTION'))\n WHERE r.migration_id='505-api-dependency-semantics' AND r.owner_kind='UI_ACTION' ;\nUPDATE ui_action o SET o.dependency_revision=o.dependency_revision+1 WHERE EXISTS(SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=o.id);\nINSERT INTO runtime_version_signal(version_domain,tenant_id,scope_type,scope_id,version_value,version_seq,reason,created_at,updated_at)\n SELECT 'MENU_CONFIG',s.tenant_id,s.resource_level,s.tenant_id,UUID(),1,'api-dependency-semantics',NOW(),NOW()\n FROM (SELECT DISTINCT o.tenant_id,CONVERT(o.resource_level USING utf8mb4) COLLATE utf8mb4_bin AS resource_level FROM menu o JOIN menu_api_dependency d ON d.menu_id=o.id UNION SELECT DISTINCT o.tenant_id,CONVERT(o.resource_level USING utf8mb4) COLLATE utf8mb4_bin AS resource_level FROM ui_action o JOIN ui_action_api_dependency d ON d.ui_action_id=o.id) s\n ON DUPLICATE KEY UPDATE version_value=UUID(),version_seq=version_seq+1,reason='api-dependency-semantics',updated_at=NOW();",
+              "splitStatements": true
+            }
+          }
+        ],
+        "rollback": [
+          {
+            "sql": {
+              "sql": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Use reviewed forward repair with api_dependency_semantics_receipt; do not discard current relation semantics'"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+$kind: http-example
+id: 449427f6-92c5-5dc3-8ec8-d84e75fbd68d
+request:
+  url: "{{baseUrl}}/sys/audit/authorization/by-event-type?eventType=PBAC_DECISION&page=0&size=20"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: eventType
+      value: PBAC_DECISION
+      description: String · 必填
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "content": [],
+        "number": 0,
+        "size": 20,
+        "totalElements": 0,
+        "totalPages": 0,
+        "first": true,
+        "last": true,
+        "empty": true,
+        "numberOfElements": 0,
+        "sort": {
+          "empty": false,
+          "sorted": true,
+          "unsorted": false
+        },
+        "pageable": {
+          "pageNumber": 0,
+          "pageSize": 20,
+          "offset": 0,
+          "paged": true,
+          "unpaged": false,
+          "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,27 @@
+$kind: http-request
+id: 5fdb53c2-1629-5360-8a0c-5e12ffec43c6
+name: GET /process/engine/info
+description: |-
+  GET /process/engine/info
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "camunda.bpm", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  此请求模板未配置请求体。
+
+  前端调用契约：无路径或查询参数，无请求体。使用有工作流引擎读取权限的会话。engine 是引擎标识，version 是运行版本。
+
+  使用同源会话。示例使用虚构数据。
+
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:310`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/process/engine/info"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流操作响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.instanceId).to.be.a("string"); pm.expect(body.definitionId).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -process-engine-info.resources/examples
+order: 1000

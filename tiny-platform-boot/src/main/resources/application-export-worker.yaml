@@ -1,0 +1,17 @@
+# 原生导出工作节点：持久授权委托和独立技术动作均使用注册工作负载身份。
+# staging-directory/scratch-directory 必须由部署显式提供私有规范路径。
+# 容量遵循原生请求契约，不以独立节点配置扩大总行数或授权期限。
+export:
+  writer:
+    type: fesod
+  fesod:
+    batch-size: 64
+    max-rows-per-sheet: 1048576
+  poi:
+    row-access-window-size: 64
+    max-rows-per-sheet: 1048576
+
+tiny:
+  export:
+    native:
+      worker-pool-size: 1

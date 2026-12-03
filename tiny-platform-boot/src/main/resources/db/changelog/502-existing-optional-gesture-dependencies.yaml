@@ -1,0 +1,94 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "502-existing-optional-gesture-dependencies",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "runInTransaction": true,
+        "comment": "Register the existing tenant1 personal viewport optional gesture only. Preserve role grants, selections, accounts and required feature closure.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "onError": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=38 AND path='/scheduling/chain' AND parent_id =25 AND tenant_id =1 AND resource_level='TENANT' AND type=1 AND enabled=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=25 AND path='/scheduling' AND parent_id =17 AND tenant_id =1 AND resource_level='TENANT' AND type=0 AND enabled=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=17 AND path='/monitor' AND parent_id IS NULL AND tenant_id =1 AND resource_level='TENANT' AND type=0 AND enabled=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE id=9504 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND action_key='scheduling-chain-editor' AND page_path='/scheduling/chain' AND parent_menu_id=38 AND dependency_declared=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=21666 AND tenant_id =1 AND resource_level='TENANT' AND enabled=TRUE AND method='PUT' AND uri='/sys/scheduling/chains/{chainId}/versions/{versionId}/viewport'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM permission WHERE id=21304 AND enabled=TRUE AND permission_code='scheduling:chain-viewport:update' AND tenant_id=1"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=21666"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=21666 AND tenant_id =1 AND permission_id=21304 AND requirement_group=0 AND negated=FALSE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding b JOIN operation_execution_binding e ON e.execution_point=b.tenant_execution_point WHERE b.http_method='PUT' AND b.route_template='/sys/scheduling/chains/{chain}/versions/{version}/viewport' AND e.execution_point='tenant.scheduling.chain-viewport.update' AND e.action='scheduling:chain-viewport:update'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action_api_dependency WHERE ui_action_id=9504 AND api_endpoint_id=21666"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM runtime_version_signal WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "sql": "INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) VALUES(9504,21666,'OPTIONAL_GESTURE');\nUPDATE ui_action SET dependency_revision=dependency_revision+1,updated_at=NOW() WHERE id=9504 AND resource_level='TENANT' AND tenant_id=1;\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='OPTIONAL_GESTURE_DEPENDENCIES_502',updated_at=NOW() WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1;"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "493-role-navigation-lineage-receipt",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "comment": "Immutable migration evidence; intentionally no FK cascade or application update path.",
+        "changes": [
+          {
+            "sql": {
+              "sql": "CREATE TABLE role_navigation_lineage_receipt (\n repair_id VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n role_id BIGINT NOT NULL,\n original_document JSON NOT NULL,\n replacement_document JSON NOT NULL,\n business_fingerprint CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n prior_revision BIGINT NOT NULL,\n result_revision BIGINT NOT NULL,\n created_at DATETIME(6) NOT NULL,\n PRIMARY KEY(repair_id,role_id)\n);"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "493-tenant-dictionary-presentation-lineage",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "runInTransaction": true,
+        "comment": "Explicitly scoped role21 display replacement only. Disabled originals remain disabled; tenant1 business sources, users and assignments are unchanged. Tabs are required UI containers, not fabricated parent_ui_action edges.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "onError": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM role WHERE id=21 AND tenant_id=1 AND role_level='TENANT' AND builtin=TRUE AND enabled=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM tenant WHERE id=1 AND enabled=TRUE AND lifecycle_status='ACTIVE'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "2",
+              "sql": "SELECT COUNT(*) FROM role_assignment a JOIN `user` u ON u.id=a.principal_id JOIN tenant_user m ON m.user_id=u.id AND m.tenant_id=1 WHERE a.role_id=21 AND a.principal_type='USER' AND a.principal_id IN(1,1302) AND a.tenant_id=1 AND a.scope_type='TENANT' AND a.scope_id=1 AND a.status='ACTIVE' AND a.start_time<=NOW() AND a.end_time IS NULL AND u.enabled=TRUE AND u.account_non_expired=TRUE AND u.account_non_locked=TRUE AND u.credentials_non_expired=TRUE AND u.deleted_at IS NULL AND m.status='ACTIVE' AND m.left_at IS NULL"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "2",
+              "sql": "SELECT COUNT(*) FROM role_assignment WHERE role_id=21"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "46",
+              "sql": "SELECT COUNT(*) FROM role_navigation_grant WHERE role_id=21"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "15",
+              "sql": "SELECT revision FROM role_navigation_revision WHERE role_id=21"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "4",
+              "sql": "SELECT COUNT(*) FROM role_navigation_grant WHERE role_id=21 AND carrier_type='UI_ACTION' AND carrier_id IN(64,66,68,70)"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM role_navigation_grant WHERE role_id=21 AND carrier_type='UI_ACTION' AND carrier_id IN(5818,5819,5820,5821,9438,9439)"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "2",
+              "sql": "SELECT COUNT(*) FROM role_navigation_grant g JOIN menu m ON m.id=g.carrier_id WHERE g.role_id=21 AND g.carrier_type='MENU' AND m.tenant_id=1 AND m.resource_level='TENANT' AND m.enabled=TRUE AND ((m.id=2 AND m.path='/system' AND m.parent_id IS NULL) OR (m.id=43 AND m.path='/system/dict' AND m.parent_id=2))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "4",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE id IN(64,66,68,70) AND tenant_id=1 AND resource_level='TENANT' AND enabled=FALSE AND parent_menu_id=2 AND parent_ui_action_id IS NULL AND page_path='/system'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "6",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND parent_menu_id=43 AND parent_ui_action_id IS NULL AND page_path='/system/dict' AND ((id=5818 AND action_key='dict-item-create' AND presentation_kind='UI_ACTION') OR (id=5819 AND action_key='dict-item-delete' AND presentation_kind='UI_ACTION') OR (id=5820 AND action_key='dict-type-create' AND presentation_kind='UI_ACTION') OR (id=5821 AND action_key='dict-type-delete' AND presentation_kind='UI_ACTION') OR (id=9438 AND action_key='type' AND presentation_kind='TAB') OR (id=9439 AND action_key='item' AND presentation_kind='TAB'))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "10",
+              "sql": "SELECT COUNT(*) FROM ui_action_permission_requirement WHERE ui_action_id IN(64,66,68,70,5818,5819,5820,5821,9438,9439)"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "10",
+              "sql": "SELECT COUNT(*) FROM ui_action_permission_requirement WHERE tenant_id=1 AND requirement_group=0 AND negated=FALSE AND ((ui_action_id IN(64,5820) AND permission_id=47 AND sort_order=1) OR (ui_action_id IN(66,5821) AND permission_id=49 AND sort_order=1) OR (ui_action_id IN(68,5818) AND permission_id=51 AND sort_order=1) OR (ui_action_id IN(70,5819) AND permission_id=53 AND sort_order=1) OR (ui_action_id=9438 AND permission_id=20584 AND sort_order=0) OR (ui_action_id=9439 AND permission_id=20546 AND sort_order=0))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action_api_dependency WHERE ui_action_id IN(64,66,68,70)"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "11",
+              "sql": "SELECT COUNT(*) FROM ui_action_api_dependency WHERE ui_action_id IN(5818,5819,5820,5821,9438,9439)"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "11",
+              "sql": "SELECT COUNT(*) FROM ui_action_api_dependency d JOIN api_endpoint a ON a.id=d.api_endpoint_id WHERE d.dependency_usage='REQUIRED' AND a.enabled=TRUE AND a.tenant_id=1 AND a.resource_level='TENANT' AND ((d.ui_action_id=5818 AND d.api_endpoint_id IN(990,993)) OR (d.ui_action_id=5819 AND d.api_endpoint_id IN(991,993)) OR (d.ui_action_id=5820 AND d.api_endpoint_id IN(997,1000)) OR (d.ui_action_id=5821 AND d.api_endpoint_id IN(998,1000)) OR (d.ui_action_id=9438 AND d.api_endpoint_id=1000) OR (d.ui_action_id=9439 AND d.api_endpoint_id IN(993,21115)))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "7",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id IN(990,991,993,997,998,1000,21115)"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "7",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE tenant_id=1 AND requirement_group=0 AND negated=FALSE AND ((api_endpoint_id=990 AND permission_id=51) OR (api_endpoint_id=991 AND permission_id=53) OR (api_endpoint_id=993 AND permission_id=20546) OR (api_endpoint_id=997 AND permission_id=47) OR (api_endpoint_id=998 AND permission_id=49) OR (api_endpoint_id IN(1000,21115) AND permission_id=20584))"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "6",
+              "sql": "SELECT COUNT(*) FROM (SELECT 37 binding_id,47 permission_id,'460ff0b41f39713a9f1c93d46e791e875cfb74a6b3932eb904c462818ace932d' authorization_sha256 UNION ALL SELECT 39 binding_id,49 permission_id,'0238ba09a895efadd17b553add10a41e44344a843928129206d9e100e683939d' authorization_sha256 UNION ALL SELECT 41 binding_id,51 permission_id,'b66cea8b6416fd2a3462b9e26e2d68d0941c0fb17fc7e474f3d5d798108dd602' authorization_sha256 UNION ALL SELECT 43 binding_id,53 permission_id,'1d32d903cfec69e1d01b1fecae03f212c4277600031621f142a1059763f5d336' authorization_sha256 UNION ALL SELECT 51157 binding_id,20584 permission_id,'01abf1e428c0dde48f48e63e0c8748c1f17a4ad93acbd0dcf69dc58442096f79' authorization_sha256 UNION ALL SELECT 51159 binding_id,20546 permission_id,'a463aa344a5f6ed9e4e7ebc6db21fc340b0a2b339b2cbda3c2f9641303aff7dd' authorization_sha256) expected\nJOIN role_permission rp ON rp.id=expected.binding_id AND rp.role_id=21 AND rp.permission_id=expected.permission_id AND rp.tenant_id=1\nJOIN permission p ON p.id=rp.permission_id AND p.enabled=TRUE AND p.tenant_id=1\nJOIN pbac_grant_condition c ON c.role_permission_id=rp.id\nJOIN pbac_authorization_source_revision b ON b.source_kind='ROLE_PERMISSION' AND b.source_id=rp.id\nJOIN pbac_authorization_source_revision g ON g.source_kind='CONDITION' AND g.source_id=rp.id\nJOIN pbac_source_authorization a ON a.role_permission_id=rp.id\nJOIN pbac_source_authorization_receipt t ON t.receipt_id=a.receipt_id\nJOIN operation_definition o ON BINARY o.action=BINARY p.permission_code\nWHERE a.binding_generation=b.generation AND a.condition_generation=g.generation AND a.condition_revision=c.revision\nAND BINARY a.condition_sha256=BINARY SHA2(c.condition_document,256)\nAND BINARY a.authorization_sha256=BINARY SHA2(a.authorization_document,256)\nAND BINARY a.authorization_sha256=BINARY expected.authorization_sha256\nAND a.scope_kind='TENANT' AND a.scope_id='1' AND BINARY a.action=BINARY p.permission_code AND BINARY a.resource_type=BINARY o.resource_type\nAND t.role_permission_id=a.role_permission_id AND t.binding_generation=a.binding_generation AND t.condition_generation=a.condition_generation AND t.condition_revision=a.condition_revision\nAND BINARY t.condition_sha256=BINARY a.condition_sha256 AND BINARY t.scope_kind=BINARY a.scope_kind AND BINARY t.scope_id=BINARY a.scope_id\nAND BINARY t.action=BINARY a.action AND BINARY t.resource_type=BINARY a.resource_type\nAND t.activated_epoch=a.activated_epoch AND BINARY t.provenance_kind=BINARY a.provenance_kind AND BINARY t.provenance_id=BINARY a.provenance_id\nAND BINARY t.authorization_sha256=BINARY a.authorization_sha256 AND BINARY t.authorization_document=BINARY a.authorization_document"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "4",
+              "sql": "SELECT COUNT(*) FROM resource_lineage_repair_receipt WHERE carrier_type='UI_ACTION' AND carrier_id IN(64,66,68,70) AND reason='explicit-presentation-lineage-repair-462'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM role_navigation_lineage_receipt WHERE repair_id='tenant-dictionary-presentation-493' AND role_id=21"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM runtime_version_signal WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1 AND scope_id=1"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "7",
+              "sql": "SELECT COUNT(*) FROM (SELECT 990 id,'POST' method,'/dict/items' uri,'tenant-dict.item.create' execution_point,'dict:item:create' action UNION ALL SELECT 991 id,'DELETE' method,'/dict/items/{id}' uri,'tenant-dict.item.delete' execution_point,'dict:item:delete' action UNION ALL SELECT 993 id,'GET' method,'/dict/items' uri,'tenant-dict.item.list' execution_point,'dict:item:read' action UNION ALL SELECT 997 id,'POST' method,'/dict/types' uri,'tenant-dict.type.create' execution_point,'dict:type:create' action UNION ALL SELECT 998 id,'DELETE' method,'/dict/types/{id}' uri,'tenant-dict.type.delete' execution_point,'dict:type:delete' action UNION ALL SELECT 1000 id,'GET' method,'/dict/types' uri,'tenant-dict.type.list' execution_point,'dict:type:read' action UNION ALL SELECT 21115 id,'GET' method,'/dict/types/current' uri,'tenant-dict.type.current' execution_point,'dict:type:read' action) expected JOIN api_endpoint a ON a.id=expected.id AND a.tenant_id=1 AND a.resource_level='TENANT' AND a.enabled=TRUE AND BINARY a.method=BINARY expected.method AND BINARY a.uri=BINARY expected.uri JOIN api_resource_binding b ON BINARY b.http_method=BINARY expected.method AND BINARY b.route_template=BINARY expected.uri AND BINARY b.tenant_execution_point=BINARY expected.execution_point JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY expected.execution_point AND BINARY e.action=BINARY expected.action"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "sql": "SET SESSION group_concat_max_len=1048576;\nCREATE TEMPORARY TABLE repair493_guard (ok INT NOT NULL CHECK(ok=1));\nCREATE TEMPORARY TABLE repair493_baseline (business_fingerprint CHAR(64) NOT NULL, original_document JSON NOT NULL);\nINSERT INTO repair493_baseline(business_fingerprint,original_document)\nSELECT (SELECT SHA2(GROUP_CONCAT(CONCAT_WS(':',rp.id,rp.permission_id,COALESCE(c.revision,-1),COALESCE(b.generation,-1),COALESCE(g.generation,-1),COALESCE(SHA2(c.condition_document,256),'-'),COALESCE(a.receipt_id,'-'),COALESCE(SHA2(a.authorization_document,256),'-')) ORDER BY rp.id SEPARATOR '|'),256) FROM role_permission rp LEFT JOIN pbac_grant_condition c ON c.role_permission_id=rp.id LEFT JOIN pbac_authorization_source_revision b ON b.source_kind='ROLE_PERMISSION' AND b.source_id=rp.id LEFT JOIN pbac_authorization_source_revision g ON g.source_kind='CONDITION' AND g.source_id=rp.id LEFT JOIN pbac_source_authorization a ON a.role_permission_id=rp.id WHERE rp.role_id=21),JSON_OBJECT('roleId',21,'scope','TENANT','tenantId',1,'revision',15,'selected',\n(SELECT JSON_ARRAYAGG(JSON_OBJECT('carrierType',carrier_type,'carrierId',carrier_id,'createdAt',created_at,'createdBy',created_by)) FROM role_navigation_grant WHERE role_id=21));\nINSERT INTO role_navigation_lineage_receipt(repair_id,role_id,original_document,replacement_document,business_fingerprint,prior_revision,result_revision,created_at)\nSELECT 'tenant-dictionary-presentation-493',21,original_document,\nJSON_OBJECT('replacements',JSON_ARRAY(JSON_OBJECT('oldId',64,'newId',5820),JSON_OBJECT('oldId',66,'newId',5821),JSON_OBJECT('oldId',68,'newId',5818),JSON_OBJECT('oldId',70,'newId',5819)),\n'requiredPresentationContainers',JSON_ARRAY(9438,9439),'preservedMenuAncestors',JSON_ARRAY(2,43),'expectedSelectionCount',48,'reason','Restore the same four dictionary functions under their current explicit views; no business grant or account change'),business_fingerprint,15,16,NOW(6) FROM repair493_baseline;\nINSERT INTO role_navigation_grant(role_id,carrier_type,carrier_id,created_at,created_by)\nSELECT 21,'UI_ACTION',CASE carrier_id WHEN 64 THEN 5820 WHEN 66 THEN 5821 WHEN 68 THEN 5818 WHEN 70 THEN 5819 END,NOW(6),created_by\nFROM role_navigation_grant WHERE role_id=21 AND carrier_type='UI_ACTION' AND carrier_id IN(64,66,68,70);\nINSERT INTO role_navigation_grant(role_id,carrier_type,carrier_id,created_at,created_by) VALUES (21,'UI_ACTION',9438,NOW(6),NULL),(21,'UI_ACTION',9439,NOW(6),NULL);\nDELETE FROM role_navigation_grant WHERE role_id=21 AND carrier_type='UI_ACTION' AND carrier_id IN(64,66,68,70);\nUPDATE role_navigation_revision SET revision=revision+1 WHERE role_id=21 AND revision=15;\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='TENANT_DICTIONARY_PRESENTATION_493',updated_at=NOW(6)\nWHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1 AND scope_id=1;\nINSERT INTO repair493_guard(ok) SELECT IF((SELECT COUNT(*) FROM role_navigation_grant WHERE role_id=21)=48 AND\n(SELECT COUNT(*) FROM role_navigation_grant WHERE role_id=21 AND carrier_type='UI_ACTION' AND carrier_id IN(5818,5819,5820,5821,9438,9439))=6 AND\n(SELECT COUNT(*) FROM role_navigation_grant WHERE role_id=21 AND carrier_type='UI_ACTION' AND carrier_id IN(64,66,68,70))=0 AND\n(SELECT revision FROM role_navigation_revision WHERE role_id=21)=16 AND\n(SELECT COUNT(*) FROM ui_action WHERE id IN(64,66,68,70) AND enabled=FALSE)=4 AND\nBINARY (SELECT business_fingerprint FROM repair493_baseline)=BINARY (SELECT SHA2(GROUP_CONCAT(CONCAT_WS(':',rp.id,rp.permission_id,COALESCE(c.revision,-1),COALESCE(b.generation,-1),COALESCE(g.generation,-1),COALESCE(SHA2(c.condition_document,256),'-'),COALESCE(a.receipt_id,'-'),COALESCE(SHA2(a.authorization_document,256),'-')) ORDER BY rp.id SEPARATOR '|'),256) FROM role_permission rp LEFT JOIN pbac_grant_condition c ON c.role_permission_id=rp.id LEFT JOIN pbac_authorization_source_revision b ON b.source_kind='ROLE_PERMISSION' AND b.source_id=rp.id LEFT JOIN pbac_authorization_source_revision g ON g.source_kind='CONDITION' AND g.source_id=rp.id LEFT JOIN pbac_source_authorization a ON a.role_permission_id=rp.id WHERE rp.role_id=21),1,0);\nDROP TEMPORARY TABLE repair493_baseline;\nDROP TEMPORARY TABLE repair493_guard;\n"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

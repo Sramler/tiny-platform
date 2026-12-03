@@ -1,0 +1,18 @@
+$kind: http-example
+id: a6904fd5-c22b-50e9-aa25-b1acafee29e2
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "71"
+      description: 必填 · Java 类型 long
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

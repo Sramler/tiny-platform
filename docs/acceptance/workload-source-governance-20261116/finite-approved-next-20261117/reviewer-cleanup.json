@@ -1,0 +1,18 @@
+[
+  {
+    "action": "cancel58",
+    "status": 204,
+    "body": null
+  },
+  {
+    "action": "clear4259",
+    "status": 200,
+    "body": {
+      "grants": [],
+      "removedPermissionIds": [
+        "22199",
+        "22201"
+      ]
+    }
+  }
+]

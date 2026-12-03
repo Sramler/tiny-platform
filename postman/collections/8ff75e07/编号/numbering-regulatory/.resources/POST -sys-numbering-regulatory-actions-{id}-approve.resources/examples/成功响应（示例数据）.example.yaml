@@ -1,0 +1,39 @@
+$kind: http-example
+id: 0bee23f5-3350-5d4f-b6fc-dfe73838e668
+request:
+  url: "{{baseUrl}}/sys/numbering/regulatory/actions/:id/approve"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "12"
+      description: 必填 · Java 类型 long
+  body:
+    type: json
+    content: |-
+      {
+        "requestId": "demo-approve-42"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": 12,
+        "ledgerEntryId": 7,
+        "actionType": "VOID",
+        "status": "APPROVED",
+        "reason": "演示作废申请",
+        "requestedBy": "requester-demo",
+        "requestedAt": "2026-12-02T05:00:00Z",
+        "approvedBy": "reviewer-demo",
+        "decidedAt": "2026-12-02T05:01:00Z"
+      }
+order: 1000

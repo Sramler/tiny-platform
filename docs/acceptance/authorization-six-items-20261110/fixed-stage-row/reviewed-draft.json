@@ -1,0 +1,43 @@
+{
+  "roleId": "4203",
+  "command": {
+    "commandId": "7eb325bf-a134-4596-88e6-21854a7ded75",
+    "expectedRevision": "1",
+    "catalogRevision": "3d2fcbf4d886cd99320941e83a21e4e5923ce401e4f23c7d4d6e9c41d350d607",
+    "expectedBusinessRevision": "09553a7c2b57d4d8cba6c8c146402bee0b328b741fdf4619065c89a554456a55",
+    "addKeys": [
+      "UI_ACTION:9573"
+    ],
+    "removeKeys": [
+      "UI_ACTION:9572"
+    ],
+    "businessConditions": [
+      {
+        "permissionId": "21721",
+        "expectedRevision": "0",
+        "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"dataset\"}}"
+      },
+      {
+        "permissionId": "21722",
+        "expectedRevision": "0",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"3307\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"12\"}}]}",
+        "fieldRulesDocument": "{\"readable\":[\"productCode\",\"productName\",\"description\"],\"writable\":[]}"
+      },
+      {
+        "permissionId": "22027",
+        "expectedRevision": "ABSENT",
+        "conditionDocument": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"3307\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"tenantId\"},\"expected\":{\"kind\":\"text\",\"value\":\"PLATFORM\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"productCode\"},\"expected\":{\"kind\":\"text\",\"value\":\"RV20261031DEMOAUTH\"}},{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"12\"}}]}",
+        "fieldRulesDocument": "{\"readable\":[\"productCode\",\"productName\",\"description\"],\"writable\":[\"description\"]}"
+      }
+    ],
+    "removeBusinessPermissionIds": [
+      "22025"
+    ],
+    "explicitBusinessPermissionIds": [
+      "21721",
+      "21722",
+      "22027"
+    ],
+    "sharedScopes": []
+  }
+}

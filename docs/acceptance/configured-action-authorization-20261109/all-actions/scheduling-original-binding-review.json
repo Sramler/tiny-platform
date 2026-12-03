@@ -1,0 +1,66 @@
+{
+  "recordedAt": "2026-11-09T23:59:35.497133+08:00",
+  "mode": "Two read-only MySQL transactions; START TRANSACTION READ ONLY followed by ROLLBACK; no database or code changes",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "targetGuardMatched": true,
+  "rows": [
+    {
+      "instanceId": 916,
+      "currentResourceRevision": "4",
+      "originalClaimResourceRevision": "1",
+      "resourceRevisionMatches": false,
+      "standaloneTaskInstance": true,
+      "originalClaimInputHashMatchesIndependentRecomputation": true,
+      "handlerLeaseInputHashMatchesIndependentRecomputation": true,
+      "persistentLeaseInputHashMatchesHandlerLease": true,
+      "originalClaimSubjectMatchesInstance": true,
+      "originalClaimScopeMatchesInstance": true,
+      "originalClaimResourceIdMatchesInstance": true,
+      "handlerLeaseInstanceIdMatchesInstance": true,
+      "handlerLeaseDelegationMatchesInstanceAndPersistentLease": true,
+      "handlerLeaseEpochMatchesPersistentLease": true,
+      "handlerLeasePrincipalMatchesPersistentLease": true,
+      "handlerLeaseWorkerMatchesPersistentLease": true
+    },
+    {
+      "instanceId": 920,
+      "currentResourceRevision": "2",
+      "originalClaimResourceRevision": "1",
+      "resourceRevisionMatches": false,
+      "standaloneTaskInstance": true,
+      "originalClaimInputHashMatchesIndependentRecomputation": true,
+      "handlerLeaseInputHashMatchesIndependentRecomputation": true,
+      "persistentLeaseInputHashMatchesHandlerLease": true,
+      "originalClaimSubjectMatchesInstance": true,
+      "originalClaimScopeMatchesInstance": true,
+      "originalClaimResourceIdMatchesInstance": true,
+      "handlerLeaseInstanceIdMatchesInstance": true,
+      "handlerLeaseDelegationMatchesInstanceAndPersistentLease": true,
+      "handlerLeaseEpochMatchesPersistentLease": true,
+      "handlerLeasePrincipalMatchesPersistentLease": true,
+      "handlerLeaseWorkerMatchesPersistentLease": true
+    }
+  ],
+  "comparisonMethod": {
+    "resourceRevision": "Independently read COALESCE(scheduling_task.revision,scheduling_chain_version.published_body_revision); never copied from delegation claims",
+    "inputHash": "Independently reconstructed the complete ordered SchedulingInstanceResourceResolver.current input fields, using Java UTF-16 string lengths and UTF-8 SHA-256, then compared with the original claim and both stored lease representations",
+    "instanceId": "Canonical text comparison; persisted handler lease IDs use JSON strings, which are not an identity mismatch"
+  },
+  "conclusion": {
+    "classification": "ORIGINAL_RESOURCE_REVISION_DRIFT",
+    "fullOriginalBindingMatches": false,
+    "proposedExpiryDiagnosticWouldResolveTheseRows": false,
+    "addDiagnosticProtocolForThisGoal": false,
+    "summary": "916 current revision 4 and 920 current revision 2 both differ from their original delegation revision 1. Complete requireBinding must still reject. Matching input hashes and identity fields do not erase this revision drift. Do not reconstruct expected revision from claims, omit the revision check, or introduce a weaker diagnostic protocol for these historical rows."
+  },
+  "boundary": {
+    "credentialOrProofPayloadsStored": false,
+    "databaseWritesPerformed": false,
+    "mavenExecuted": false,
+    "delegationsRenewedOrAuthorized": false,
+    "resultsAcceptedOrConsumed": false,
+    "executionOccupancyReleased": false,
+    "newDiagnosticProtocolImplemented": false
+  }
+}

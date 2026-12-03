@@ -1,0 +1,30 @@
+$kind: http-example
+id: 70f2a077-023f-536c-a4c9-8fd1cef477b3
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/retire"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: ruleCode
+      value: invoice
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+  body:
+    type: json
+    content: |-
+      {
+        "expectedLockVersion": 0,
+        "reason": "演示退役版本"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

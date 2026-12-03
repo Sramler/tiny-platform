@@ -1,0 +1,12 @@
+### Result
+{"status":200,"id":"11","revision":"2","productCode":"RV20261031DEMOAUTH","productName":"E2E_SIX_ITEMS_20261110_1954","description":"E2E_SIX_ITEMS_20261110_1954_after","definitionKeys":["amount","billable","currency","description","planTier","productCode","productName","status","unit","unitPrice","usageDate","usageQty"]}
+### Ran Playwright code
+```js
+await (async page=>{const next=page.waitForResponse(r=>r.request().method()==="GET"&&new URL(r.url()).pathname==="/demo/export-usage/11");await page.getByRole("button",{name:"eye 查看",exact:true}).click();const r=await next;const b=await r.json();return {status:r.status(),id:b.id,revision:b.revision,productCode:b.definition?.productCode,productName:b.definition?.productName,description:b.definition?.description,definitionKeys:Object.keys(b.definition??{})};})(page);
+```
+### Page
+- Page URL: http://localhost:5173/export/testData
+- Page Title: Tiny app
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-10T10-52-17-045Z.log#L852-L853

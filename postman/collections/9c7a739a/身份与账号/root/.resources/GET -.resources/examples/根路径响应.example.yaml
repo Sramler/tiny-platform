@@ -1,0 +1,14 @@
+$kind: http-example
+id: 05001b45-8d31-5288-8d1f-7ea32895c609
+request:
+  url: "{{baseUrl}}/"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

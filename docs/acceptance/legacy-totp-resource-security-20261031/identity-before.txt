@@ -1,0 +1,44 @@
+### Result
+[
+  {
+    "path": "/sys/users/current",
+    "status": 200,
+    "body": {
+      "id": "1481",
+      "username": "platform_admin",
+      "scope": "PLATFORM",
+      "permissionsVersion": "f7b9df416506e21b137770eddb8ed0dfb4ed99062d0aa1e808d7046713797444",
+      "deleteAllowed": true
+    }
+  },
+  {
+    "path": "/platform/identities/3296",
+    "status": 200,
+    "body": {
+      "subjectId": "1481",
+      "scopeType": "PLATFORM",
+      "permissionsVersion": "f7b9df416506e21b137770eddb8ed0dfb4ed99062d0aa1e808d7046713797444",
+      "userId": "3296",
+      "revision": "1",
+      "definition": {
+        "username": "rbac3_dryrun_user_rv",
+        "userCode": "RV20261030ABCFED",
+        "enabled": true,
+        "accountNonExpired": true,
+        "accountNonLocked": true,
+        "credentialsNonExpired": true
+      },
+      "builtin": false,
+      "deleted": false
+    }
+  }
+]
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const paths=["/sys/users/current","/platform/identities/3296"]; const out=[]; for(const path of paths){ const r=await fetch(path,{credentials:"same-origin"}); const b=await r.json(); out.push({path,status:r.status,body:path.endsWith("current")?{id:b.id,username:b.username,scope:b.activeScopeType,permissionsVersion:b.permissionsVersion,deleteAllowed:(b.authorities||[]).includes("platform:identity:delete")}:b}); } return out; }');
+```
+### Page
+- Page URL: http://localhost:5173/platform/users/governance
+- Page Title: Tiny app
+### Events
+- New console entries: .playwright-cli/console-2026-10-30T17-29-43-167Z.log#L5-L45

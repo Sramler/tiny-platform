@@ -1,0 +1,168 @@
+{
+  "capturedAt": "2026-11-09T15:48:04.196701+00:00",
+  "mode": "No database or Maven execution; enumerate compiled OperationContracts with existing Surefire classpath, then compare saved final API and raw HTTP-binding evidence",
+  "counts": {
+    "installed": 523,
+    "reviewedEntryChecks": 454,
+    "distinctRuntimeHttpPoints": 428,
+    "reviewedPointsWithoutDirectRuntimeHttpBinding": 26,
+    "pointsWithoutStandaloneEntryChecks": 69,
+    "runtimeHttpPointsWithoutEntryChecks": 0,
+    "applicableBindingPointsWithoutEntryChecks": 0,
+    "savedBindingRows": 417,
+    "enabledApiRows": 1607,
+    "reviewedApiRows": 1585,
+    "authenticationProtocolRows": 2,
+    "nonRuntimeTemplateRows": 20
+  },
+  "applicableSavedBindingPointsEqualFinalRuntimeApiPoints": true,
+  "groups": [
+    {
+      "category": "workflow-family-and-assets",
+      "count": 26,
+      "reason": "23 family phase checks selected by the locked deployed process plus 3 delegated asset publication checks; reached through reviewed generic workflow entries.",
+      "points": [
+        "workflow-asset.configuration.publish",
+        "workflow-asset.connector.publish",
+        "workflow-asset.template.publish",
+        "workflow-business.platform_config_change.approve",
+        "workflow-business.platform_config_change.manage",
+        "workflow-business.platform_config_change.start",
+        "workflow-business.platform_connector_publish.approve",
+        "workflow-business.platform_connector_publish.manage",
+        "workflow-business.platform_connector_publish.start",
+        "workflow-business.platform_permission_publish.approve",
+        "workflow-business.platform_permission_publish.manage",
+        "workflow-business.platform_permission_publish.start",
+        "workflow-business.platform_role_baseline_change.approve",
+        "workflow-business.platform_role_baseline_change.manage",
+        "workflow-business.platform_role_baseline_change.start",
+        "workflow-business.platform_template_publish.approve",
+        "workflow-business.platform_template_publish.manage",
+        "workflow-business.platform_template_publish.start",
+        "workflow-business.platform_tenant_onboarding.approve",
+        "workflow-business.platform_tenant_onboarding.manage",
+        "workflow-business.platform_tenant_plan_change.approve",
+        "workflow-business.platform_tenant_plan_change.manage",
+        "workflow-business.platform_tenant_plan_change.start",
+        "workflow-business.platform_tenant_suspend_restore.approve",
+        "workflow-business.platform_tenant_suspend_restore.manage",
+        "workflow-business.platform_tenant_suspend_restore.start"
+      ]
+    },
+    {
+      "category": "delegated-domain-operations",
+      "count": 5,
+      "reason": "2 permission-definition and 3 tenant-provision checks reached through the reviewed workflow-task.complete conditional branches and native delegated adapters.",
+      "points": [
+        "permission.definition.create",
+        "permission.definition.update",
+        "tenant.provision.baseline",
+        "tenant.provision.create",
+        "tenant.provision.initial-admin"
+      ]
+    },
+    {
+      "category": "numbering-non-http",
+      "count": 4,
+      "reason": "3 gRPC/internal allocation commands and 1 scheduled publication worker point. This HTTP inventory does not establish gRPC or worker acceptance.",
+      "points": [
+        "numbering.allocation.bind",
+        "numbering.allocation.generate",
+        "numbering.allocation.reserve",
+        "numbering.rule.scheduled-publish"
+      ]
+    },
+    {
+      "category": "demo-base-execution-aliases",
+      "count": 8,
+      "reason": "8 shared base command points; HTTP binds explicit prepare/commit/status entries, with clear/delete and generate/create closures retained.",
+      "points": [
+        "demo.usage.native.platform.clear",
+        "demo.usage.native.platform.create",
+        "demo.usage.native.platform.delete",
+        "demo.usage.native.platform.generate",
+        "demo.usage.native.tenant.clear",
+        "demo.usage.native.tenant.create",
+        "demo.usage.native.tenant.delete",
+        "demo.usage.native.tenant.generate"
+      ]
+    },
+    {
+      "category": "native-export-stages-and-facts",
+      "count": 12,
+      "reason": "12 shared submit, execution/publication, field and dataset-row checks; direct HTTP binds reviewed submit.prepare, submit.commit and download. Dataset and synchronous branches remain conditional.",
+      "points": [
+        "export.native.platform.execute",
+        "export.native.platform.field",
+        "export.native.platform.publish",
+        "export.native.platform.submit",
+        "export.native.platform.usage-row",
+        "export.native.platform.user-row",
+        "export.native.tenant.execute",
+        "export.native.tenant.field",
+        "export.native.tenant.publish",
+        "export.native.tenant.submit",
+        "export.native.tenant.usage-row",
+        "export.native.tenant.user-row"
+      ]
+    },
+    {
+      "category": "technical-lifecycle",
+      "count": 14,
+      "reason": "14 original-proof/workload-driven failure, expiry, retirement and cleanup points; invoked by background lifecycle services, not direct HTTP routes.",
+      "points": [
+        "demo.generation.technical.platform.cleanup",
+        "demo.generation.technical.platform.expire",
+        "demo.generation.technical.platform.fail",
+        "demo.generation.technical.tenant.cleanup",
+        "demo.generation.technical.tenant.expire",
+        "demo.generation.technical.tenant.fail",
+        "export.technical.platform.cleanup",
+        "export.technical.platform.expire",
+        "export.technical.platform.fail",
+        "export.technical.platform.retire",
+        "export.technical.tenant.cleanup",
+        "export.technical.tenant.expire",
+        "export.technical.tenant.fail",
+        "export.technical.tenant.retire"
+      ]
+    }
+  ],
+  "reviewedSupportingPoints": [
+    "menu.carrier.api-dependents",
+    "menu.navigation.structural",
+    "platform.scheduling.chain-edge.create",
+    "platform.scheduling.chain-edge.delete",
+    "platform.scheduling.chain-edge.update",
+    "platform.scheduling.chain-node.create",
+    "platform.scheduling.chain-node.delete",
+    "platform.scheduling.chain-node.update",
+    "platform.scheduling.chain.activate",
+    "platform.scheduling.task.activate",
+    "platform.scheduling.task.cover",
+    "role-delegation.grant",
+    "role-delegation.revoke",
+    "role.members.grant",
+    "role.members.revoke",
+    "role.permission.grant",
+    "role.permission.revoke",
+    "tenant.scheduling.chain-edge.create",
+    "tenant.scheduling.chain-edge.delete",
+    "tenant.scheduling.chain-edge.update",
+    "tenant.scheduling.chain-node.create",
+    "tenant.scheduling.chain-node.delete",
+    "tenant.scheduling.chain-node.update",
+    "tenant.scheduling.chain.activate",
+    "tenant.scheduling.task.activate",
+    "tenant.scheduling.task.cover"
+  ],
+  "evidenceSha256": {
+    "full-entry-contract-final.json": "65dae53c48010a85ce923f302e37755f906cd657e2a50346a97586d8c010cc22",
+    "snapshot.json": "2a67734203c91bfdaa56775988715d8a2043415f1c2e22fc62d2b202d95932a5"
+  },
+  "limits": [
+    "HTTP entry-contract completeness is not a claim that all 523 execution lifecycles, policies, denial paths, gRPC calls or background workers passed live acceptance.",
+    "The raw binding evidence predates final restart; exact applicable point set equals the final API report. No new database query was performed for this review."
+  ]
+}

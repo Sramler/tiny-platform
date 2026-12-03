@@ -1,0 +1,33 @@
+$kind: http-example
+id: 77a6ecf8-56ad-512e-84fb-d6ef2e12dffa
+request:
+  url: "{{baseUrl}}/metrics/idempotent/mq"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: activeTenantId
+      value: "{{activeTenantId}}"
+      disabled: true
+      description: Long · 可选
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "OK",
+        "activeTenantId": null,
+        "windowMinutes": 60,
+        "windowStartEpochMillis": 1741431600000,
+        "windowEndEpochMillis": 1741435200000,
+        "successCount": 11,
+        "failureCount": 1,
+        "duplicateRate": 0.07692307692307693
+      }
+order: 1000

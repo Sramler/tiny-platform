@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 256-scheduling-standalone-task-api
+      author: codex
+      comment: 独立任务执行及运行记录的权限载体，复用调度运行控制和查看权限
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO api_endpoint (
+                tenant_id, resource_level, name, title, uri, method, permission,
+                required_permission_id, enabled, created_at, updated_at
+              )
+              SELECT p.tenant_id, IF(p.tenant_id IS NULL, 'PLATFORM', 'TENANT'),
+                     route.name, route.title, route.uri, route.method, p.permission_code,
+                     p.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM (
+                SELECT 'scheduling-task-trigger' name, '独立执行任务' title,
+                       '/scheduling/task/{id}/trigger' uri, 'POST' method,
+                       'scheduling:run:control' permission_code
+                UNION ALL
+                SELECT 'scheduling-task-runs', '查询独立任务执行记录',
+                       '/scheduling/task/{id}/runs', 'GET', 'scheduling:console:view'
+              ) route
+              JOIN permission p ON p.permission_code = route.permission_code AND p.enabled = 1
+              WHERE NOT EXISTS (
+                SELECT 1 FROM api_endpoint e
+                WHERE e.tenant_id <=> p.tenant_id AND e.uri = route.uri AND e.method = route.method
+              );
+
+              INSERT INTO api_endpoint_permission_requirement (
+                tenant_id, api_endpoint_id, requirement_group, sort_order, permission_id,
+                negated, created_at, updated_at
+              )
+              SELECT e.tenant_id, e.id, 0, 1, e.required_permission_id, 0,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM api_endpoint e
+              WHERE ((e.uri = '/scheduling/task/{id}/trigger' AND e.method = 'POST')
+                  OR (e.uri = '/scheduling/task/{id}/runs' AND e.method = 'GET'))
+                AND e.required_permission_id IS NOT NULL
+                AND NOT EXISTS (
+                  SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id = e.id
+                );

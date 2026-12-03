@@ -1,0 +1,170 @@
+{
+  "capturedAt": "2026-11-09T15:20:12.868602+08:00",
+  "readOnly": true,
+  "databaseCapture": {
+    "at": "2026-11-09 15:20:12.000000",
+    "type": "capture",
+    "database": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "baselineFile": "restricted-api-protected-baseline.json",
+  "api11OriginalTitleRestored": true,
+  "api11AllDefinitionFieldsRestored": true,
+  "api13AllDefinitionFieldsUnchanged": true,
+  "baselineRowsSha256": "66f7afa3aaa51cb9ef9737add36df0d82c85c68cb57add4c58155d2de1260e63",
+  "afterRowsSha256": "66f7afa3aaa51cb9ef9737add36df0d82c85c68cb57add4c58155d2de1260e63",
+  "allPrimaryRowsUnchanged": true,
+  "relations": {
+    "requirement": {
+      "beforeCount": 2,
+      "afterCount": 2,
+      "beforeSha256": "3030ae5a3177d1ff8aa18816e5d43dadc22def82bafeb294dcd012febecb9780",
+      "afterSha256": "3030ae5a3177d1ff8aa18816e5d43dadc22def82bafeb294dcd012febecb9780",
+      "unchanged": true
+    },
+    "menuReference": {
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unchanged": true
+    },
+    "uiReference": {
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeSha256": "84877db8aea6660f3d98cb681babbc7c2a08e06e376c01c29a86f79720efa67c",
+      "afterSha256": "84877db8aea6660f3d98cb681babbc7c2a08e06e376c01c29a86f79720efa67c",
+      "unchanged": true
+    },
+    "binding": {
+      "beforeCount": 2,
+      "afterCount": 2,
+      "beforeSha256": "0f2892d73245248874d9151456f13e8444fb4c83b8e2eb6cb82946ddc518768d",
+      "afterSha256": "0f2892d73245248874d9151456f13e8444fb4c83b8e2eb6cb82946ddc518768d",
+      "unchanged": true
+    }
+  },
+  "projectionRevisionAndCreationIdentityUnchanged": {
+    "11": {
+      "permission": true,
+      "requiredPermissionId": true,
+      "requirementsRevision": true,
+      "uriShape": true,
+      "createdAt": true,
+      "createdBy": true
+    },
+    "13": {
+      "permission": true,
+      "requiredPermissionId": true,
+      "requirementsRevision": true,
+      "uriShape": true,
+      "createdAt": true,
+      "createdBy": true
+    }
+  },
+  "supplementaryReadBoundary": "Projection/revision supplementary baseline was read after the first permitted title write; this comparison proves no later drift, and does not relabel it as a pre-write audit snapshot. API13 audit timestamp and actor are also unchanged. API11 updatedAt/updatedBy legitimately record test and restoration.",
+  "api13AuditFieldsUnchanged": true,
+  "afterRows": [
+    {
+      "at": "2026-11-09 15:20:12.000000",
+      "type": "capture",
+      "database": "tiny_web",
+      "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+    },
+    {
+      "id": 11,
+      "name": "permission-management-list-get",
+      "path": "/sys/permissions",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "查询权限主数据列表",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1
+    },
+    {
+      "id": 13,
+      "name": "permission-management-detail-get",
+      "path": "/sys/permissions/{id}",
+      "type": "api",
+      "scope": "PLATFORM",
+      "title": "读取权限主数据详情",
+      "method": "GET",
+      "tenant": null,
+      "enabled": 1
+    },
+    {
+      "sort": 1,
+      "type": "requirement",
+      "group": 0,
+      "owner": 11,
+      "negated": 0,
+      "permission": 20383
+    },
+    {
+      "sort": 1,
+      "type": "requirement",
+      "group": 0,
+      "owner": 13,
+      "negated": 0,
+      "permission": 20383
+    },
+    {
+      "api": 11,
+      "type": "uiReference",
+      "owner": 5794,
+      "usage": "REQUIRED",
+      "executionPoint": null
+    },
+    {
+      "id": 319,
+      "path": "/sys/permissions",
+      "type": "binding",
+      "scope": "PLATFORM_OR_TENANT",
+      "usage": "",
+      "method": "GET",
+      "target": "scope",
+      "variables": "{}",
+      "tenantPoint": "permission.list",
+      "platformPoint": "permission.list"
+    },
+    {
+      "id": 321,
+      "path": "/sys/permissions/{id1}",
+      "type": "binding",
+      "scope": "PLATFORM_OR_TENANT",
+      "usage": "",
+      "method": "GET",
+      "target": "{id1}",
+      "variables": "{\"id1\":\"POSITIVE_LONG\"}",
+      "tenantPoint": "permission.detail",
+      "platformPoint": "permission.detail"
+    }
+  ],
+  "supplementaryAfterRows": {
+    "11": {
+      "id": 11,
+      "uriShape": "/sys/permissions",
+      "createdAt": "2026-04-14 18:57:39.000000",
+      "createdBy": null,
+      "updatedAt": "2026-11-09 15:17:32.000000",
+      "updatedBy": 1481,
+      "permission": "access:permission:read",
+      "requiredPermissionId": 20383,
+      "requirementsRevision": 0
+    },
+    "13": {
+      "id": 13,
+      "uriShape": "/sys/permissions/{}",
+      "createdAt": "2026-04-14 18:57:39.000000",
+      "createdBy": null,
+      "updatedAt": "2026-10-31 16:29:23.000000",
+      "updatedBy": null,
+      "permission": "access:permission:read",
+      "requiredPermissionId": 20383,
+      "requirementsRevision": 0
+    }
+  },
+  "evidenceBoundary": "Independent database comparison establishes restoration and configuration integrity only; live allow/deny and same-session revocation are in the lifecycle journal and UI evidence.",
+  "allChecksPassed": true
+}

@@ -1,0 +1,30 @@
+$kind: http-example
+id: d2a34fa1-e11b-5d44-b915-433aaa4802ea
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version"
+  method: DELETE
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: ruleCode
+      value: invoice
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+  body:
+    type: json
+    content: |-
+      {
+        "expectedLockVersion": 0,
+        "reason": "演示删除草稿"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Cache-Control: no-store
+  body:
+    type: text
+    content: ""
+order: 1000

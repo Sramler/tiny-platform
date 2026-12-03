@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 374-pbac-task-type-command-state
+      author: tiny-platform
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              ALTER TABLE scheduling_task_type ADD COLUMN revision BIGINT NOT NULL DEFAULT 0;
+              CREATE TABLE scheduling_task_type_command (
+                owner_key BIGINT NOT NULL, actor_id BIGINT NOT NULL, command_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                request_digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL, action_code VARCHAR(128) NOT NULL, target_id BIGINT NULL,
+                result_id BIGINT NULL, result_revision BIGINT NULL, before_document JSON NULL, after_document JSON NULL, policy_epoch BIGINT NULL,
+                created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+                PRIMARY KEY(owner_key,actor_id,command_id)
+              );
+              ALTER TABLE scheduling_task ADD CONSTRAINT fk_scheduling_task_type_reference FOREIGN KEY(type_id) REFERENCES scheduling_task_type(id);

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 274-chain-control-nodes
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE scheduling_chain_node DROP CHECK ck_chain_node_kind;
+              ALTER TABLE scheduling_chain_node MODIFY node_type VARCHAR(16) NOT NULL DEFAULT 'TASK',
+                ADD COLUMN child_version_id BIGINT NULL, ADD COLUMN control_config JSON NULL;
+              ALTER TABLE scheduling_chain_node ADD CONSTRAINT ck_chain_node_kind CHECK (
+                (node_type='TASK' AND task_id IS NOT NULL AND child_version_id IS NULL AND node_code NOT IN ('__chain_start__','__chain_end__')) OR
+                (node_type='SUBCHAIN' AND task_id IS NULL AND child_version_id IS NOT NULL AND node_code NOT IN ('__chain_start__','__chain_end__')) OR
+                (node_type IN ('GATEWAY','JOIN') AND task_id IS NULL AND child_version_id IS NULL AND node_code NOT IN ('__chain_start__','__chain_end__')) OR
+                (node_type='START' AND task_id IS NULL AND node_code='__chain_start__') OR
+                (node_type='END' AND task_id IS NULL AND node_code='__chain_end__'));
+              ALTER TABLE scheduling_task_instance MODIFY task_id BIGINT NULL,
+                ADD COLUMN node_type VARCHAR(16) NOT NULL DEFAULT 'TASK', ADD COLUMN child_run_id BIGINT NULL,
+                ADD INDEX idx_chain_control_pending(node_type,status,dag_run_id);
+              ALTER TABLE scheduling_task_instance ADD CONSTRAINT ck_instance_node_kind CHECK (
+                (node_type='TASK' AND task_id IS NOT NULL) OR
+                (node_type IN ('SUBCHAIN','GATEWAY','JOIN') AND task_id IS NULL AND dag_run_id IS NOT NULL));
+              ALTER TABLE scheduling_chain_run ADD COLUMN parent_instance_id BIGINT NULL,
+                ADD INDEX idx_chain_run_parent(parent_instance_id);

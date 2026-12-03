@@ -1,0 +1,78 @@
+$kind: http-request
+id: f9569be8-023a-5b01-9c5b-70784b373539
+name: GET /sys/role-constraints/violations
+description: |-
+  GET /sys/role-constraints/violations
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `principalType`（String · 可选）。
+
+  查询参数 `principalId`（Long · 可选）。
+
+  查询参数 `scopeType`（String · 可选）。
+
+  查询参数 `scopeId`（Long · 可选）。
+
+  查询参数 `violationType`（String · 可选）。
+
+  查询参数 `violationCode`（String · 可选）。
+
+  查询参数 `createdAtFrom`（LocalDateTime · 可选）。
+
+  查询参数 `createdAtTo`（LocalDateTime · 可选）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：使用当前租户活动作用域，会话确定租户。Query：前端发送 page（从 0 开始）与 size（后端上限 200）。可选过滤项与类型见 Query 表。createdAtFrom、createdAtTo 使用 ISO 本地日期时间。响应返回 content 和分页字段。
+
+  示例标识为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleConstraintRuleController.java:152`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/role-constraints/violations?page=0&size=10"
+method: GET
+queryParams:
+  - key: principalType
+    value: "{{principalType}}"
+    disabled: true
+    description: String · 可选
+  - key: principalId
+    value: "{{principalId}}"
+    disabled: true
+    description: Long · 可选
+  - key: scopeType
+    value: "{{scopeType}}"
+    disabled: true
+    description: String · 可选
+  - key: scopeId
+    value: "{{scopeId}}"
+    disabled: true
+    description: Long · 可选
+  - key: violationType
+    value: "{{violationType}}"
+    disabled: true
+    description: String · 可选
+  - key: violationCode
+    value: "{{violationCode}}"
+    disabled: true
+    description: String · 可选
+  - key: createdAtFrom
+    value: "{{createdAtFrom}}"
+    disabled: true
+    description: LocalDateTime · 可选
+  - key: createdAtTo
+    value: "{{createdAtTo}}"
+    disabled: true
+    description: LocalDateTime · 可选
+  - key: page
+    value: "0"
+  - key: size
+    value: "10"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("角色规则或选项响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().content).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-role-constraints-violations.resources/examples
+order: 1000

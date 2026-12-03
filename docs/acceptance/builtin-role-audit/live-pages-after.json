@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/process/deployment",
+    "url": "http://localhost:5173/process/deployment",
+    "text": "Tiny app\n工作台\n系统管理\n个人页\n高级工具\n流程管理\n流程建模\n流程部署\n流程定义\n流程实例\n流程任务\n调度管理\nadmin\nTENANT\n工作台\n流程部署\n部署名称\n搜 索重 置\n部署记录列表\n\t序号\t\nID\n\t\n部署名称\n\t\n部署时间\n\t部署来源\t记录所属租户ID\t操作\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\n\n\n暂无数据\n\n共 0 条\n1\n10 条/页",
+    "requests": [
+      {
+        "url": "http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fprocess%2Fdeployment",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/users/current",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/process/deployments?page=0&size=10",
+        "status": 200,
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "path": "/scheduling/task",
+    "url": "http://localhost:5173/bootstrap?redirect=/scheduling/task",
+    "text": "TINY PLATFORM\n\n正在检查登录状态\n\n正在读取本地 OIDC 登录态\n\n启动批次 #1 · 目标 /scheduling/task\n\n检查登录状态",
+    "requests": []
+  },
+  {
+    "path": "/system/numbering",
+    "url": "http://localhost:5173/system/numbering",
+    "text": "Tiny app\n工作台\n系统管理\n用户管理\n角色管理\n菜单管理\n资源管理\n字典管理\n认证审计\n组织管理\n数据范围\n授权审计\n角色约束\n编号规则\n个人页\n高级工具\nadmin\nTENANT\n工作台\n编号规则\n套餐与配额\n无法取得有效订阅或无配额读取权限\n平台模板差异\n缺失 0\n已修改 0\n租户新增 0\n来源冲突 0\n\t规则编码\t差异\t模板版本\t租户版本\n\n\n暂无数据\n\n编号规则\n刷 新\n新建规则\n无法取得有效订阅或无配额读取权限，创建、复制和派生暂不可用\n规则编码\t状态\t当前版本\t更新时间\t操作\n\n\n暂无数据",
+    "requests": [
+      {
+        "url": "http://localhost:5173/sys/users/current",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/numbering/governance/quota",
+        "status": 403,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/numbering/governance/template-diff",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/numbering/rules?offset=0&limit=50",
+        "status": 200,
+        "method": "GET"
+      },
+      {
+        "url": "http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fsystem%2Fnumbering",
+        "status": 200,
+        "method": "GET"
+      }
+    ]
+  }
+]

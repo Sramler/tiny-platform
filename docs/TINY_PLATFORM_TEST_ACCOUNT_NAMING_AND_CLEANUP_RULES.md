@@ -8,7 +8,7 @@
 - 本文中的“测试数据”不是只指账号或角色，而是指**整个数据库模型中由测试写入的所有数据**：包括主体表、关联表、中间表、约束表、membership、权限绑定、运行态实例、历史表、审计日志、派生配置与其它模块实例数据。
 
 统一治理入口：
-- 基线脚本：`tiny-oauth-server/scripts/verify-test-db-residuals.sh`
+- 基线脚本：`scripts/platform/verify-test-db-residuals.sh`
 - 作用：编排模块级 cleanup / verify 脚本，统一执行 dry-run、`--apply`、`--fail-on-stale`
 - 要求：共享真库/real-link 的测试残留治理应优先从该基线入口触发，而不是要求使用者手工逐个执行专名脚本
 
@@ -37,7 +37,7 @@
 ### 3.2 E2E 账号（真实链路登录凭证）
 
 定义来源：
-- 环境变量注入（请参照 `tiny-oauth-server/docs/E2E_AUTOMATION_IDENTITIES.md`）。
+- 环境变量注入（请参照 `docs/legacy-oauth-host/reference/E2E_AUTOMATION_IDENTITIES.md`）。
 
 示例：
 `E2E_USERNAME` / `E2E_PASSWORD`，`E2E_USERNAME_B` / `E2E_PASSWORD_B`，`E2E_USERNAME_READONLY` / `E2E_PASSWORD_READONLY`，`E2E_USERNAME_BIND` / `E2E_PASSWORD_BIND`
@@ -174,8 +174,8 @@ uniqueSuffix 示例（仅示意）：
 ### 5.2 共享库兜底清理（cleanup 脚本）
 
 脚本：
-- `tiny-oauth-server/scripts/cleanup-rbac3-test-residual-users.sh`
-- `tiny-oauth-server/scripts/cleanup-rbac3-test-residual-roles.sh`
+- `scripts/platform/cleanup-rbac3-test-residual-users.sh`
+- `scripts/platform/cleanup-rbac3-test-residual-roles.sh`
 
 默认行为（安全模式，不含 ACTIVE membership）：
 - 仅匹配用户名以“受控前缀白名单”之一开头的临时测试账号（脚本侧等价于 `username LIKE 'rbac3_*_user_%'` 强前缀匹配；前缀本身已包含 `_user_` 结构）。
@@ -194,9 +194,9 @@ uniqueSuffix 示例（仅示意）：
 
 它们的治理入口应与 RBAC3 cleanup 分开，避免误把固定 E2E 登录身份当作可回收资产：
 
-- 审计脚本：`tiny-oauth-server/scripts/verify-real-e2e-derived-assets.sh`
-- 自动清理：`bash tiny-oauth-server/scripts/verify-real-e2e-derived-assets.sh --apply`
-- 当前 run 派生租户定向清理：`bash tiny-oauth-server/scripts/verify-real-e2e-derived-assets.sh --apply --target-generated-tenant-codes <csv>`
+- 审计脚本：`scripts/platform/verify-real-e2e-derived-assets.sh`
+- 自动清理：`bash scripts/platform/verify-real-e2e-derived-assets.sh --apply`
+- 当前 run 派生租户定向清理：`bash scripts/platform/verify-real-e2e-derived-assets.sh --apply --target-generated-tenant-codes <csv>`
 
 脚本口径：
 
@@ -224,23 +224,23 @@ uniqueSuffix 示例（仅示意）：
 常用执行方式：
 
 1. 先跑统一基线 dry-run：
-   `bash tiny-oauth-server/scripts/verify-test-db-residuals.sh`
+   `bash scripts/platform/verify-test-db-residuals.sh`
 2. 统一基线执行治理并在仍有残留时报错：
-   `bash tiny-oauth-server/scripts/verify-test-db-residuals.sh --apply --fail-on-stale`
+   `bash scripts/platform/verify-test-db-residuals.sh --apply --fail-on-stale`
 3. 审计 RBAC3 临时测试用户：
-   `bash tiny-oauth-server/scripts/cleanup-rbac3-test-residual-users.sh`
+   `bash scripts/platform/cleanup-rbac3-test-residual-users.sh`
 4. 执行 RBAC3 临时测试用户清理（安全模式）：
-   `bash tiny-oauth-server/scripts/cleanup-rbac3-test-residual-users.sh --apply`
+   `bash scripts/platform/cleanup-rbac3-test-residual-users.sh --apply`
 5. 执行 RBAC3 临时测试用户清理（包含 ACTIVE）：
-   `bash tiny-oauth-server/scripts/cleanup-rbac3-test-residual-users.sh --apply --include-active`
+   `bash scripts/platform/cleanup-rbac3-test-residual-users.sh --apply --include-active`
 6. 审计 RBAC3 孤儿测试角色：
-   `bash tiny-oauth-server/scripts/cleanup-rbac3-test-residual-roles.sh`
+   `bash scripts/platform/cleanup-rbac3-test-residual-roles.sh`
 7. 执行 RBAC3 孤儿测试角色清理：
-   `bash tiny-oauth-server/scripts/cleanup-rbac3-test-residual-roles.sh --apply`
+   `bash scripts/platform/cleanup-rbac3-test-residual-roles.sh --apply`
 
 ### 6.4 日志与失败处理建议
 日志与失败处理建议：
-1. 建议把输出落盘便于定位失败原因：`bash tiny-oauth-server/scripts/cleanup-rbac3-test-residual-users.sh --apply > /tmp/rbac3-cleanup.log 2>&1`
+1. 建议把输出落盘便于定位失败原因：`bash scripts/platform/cleanup-rbac3-test-residual-users.sh --apply > /tmp/rbac3-cleanup.log 2>&1`
 2. 若删除失败或仍有残留，优先检查：是否命中“受控前缀白名单”（dry-run 候选数是否>0）、账号是否仍为 ACTIVE membership（是否需要谨慎使用 `--include-active`）、以及是否遗漏同步扩展白名单/清理口径。
 
 ### 6.5 数据库选择

@@ -1,0 +1,4 @@
+{
+  "scope": "exact production FQCN imports only; reactor compilation checks remaining references",
+  "references": []
+}

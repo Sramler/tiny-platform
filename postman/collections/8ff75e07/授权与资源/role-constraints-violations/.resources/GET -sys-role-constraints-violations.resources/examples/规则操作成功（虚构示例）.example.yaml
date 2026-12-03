@@ -1,0 +1,59 @@
+$kind: http-example
+id: 35e66b32-9e13-5e6c-9350-d47fc78ed63b
+request:
+  url: "{{baseUrl}}/sys/role-constraints/violations?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: principalType
+      value: "{{principalType}}"
+      disabled: true
+      description: String · 可选
+    - key: principalId
+      value: "{{principalId}}"
+      disabled: true
+      description: Long · 可选
+    - key: scopeType
+      value: "{{scopeType}}"
+      disabled: true
+      description: String · 可选
+    - key: scopeId
+      value: "{{scopeId}}"
+      disabled: true
+      description: Long · 可选
+    - key: violationType
+      value: "{{violationType}}"
+      disabled: true
+      description: String · 可选
+    - key: violationCode
+      value: "{{violationCode}}"
+      disabled: true
+      description: String · 可选
+    - key: createdAtFrom
+      value: "{{createdAtFrom}}"
+      disabled: true
+      description: LocalDateTime · 可选
+    - key: createdAtTo
+      value: "{{createdAtTo}}"
+      disabled: true
+      description: LocalDateTime · 可选
+    - key: page
+      value: "0"
+    - key: size
+      value: "10"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [],
+        "totalElements": "0",
+        "totalPages": 0,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

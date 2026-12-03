@@ -1,0 +1,73 @@
+{
+  "tests": 145,
+  "passed": 145,
+  "failed": 0,
+  "pending": 0,
+  "testFiles": 3,
+  "runStartedAtUtc": "2026-11-10T11:49:53.859Z",
+  "lastTestEndedAtUtc": "2026-11-10T11:50:02.266Z",
+  "runTimezoneForConsole": "Asia/Shanghai",
+  "files": [
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts",
+      "tests": 17,
+      "passed": 17,
+      "status": "passed"
+    },
+    {
+      "path": "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts",
+      "tests": 20,
+      "passed": 20,
+      "status": "passed"
+    },
+    {
+      "path": "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts",
+      "tests": 108,
+      "passed": 108,
+      "status": "passed"
+    }
+  ],
+  "sourceSha256": {
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue": "cf5db3e826e748996ba5c9cbf5d57b2cc16e0f9907c2dfaa43ca1d1f4869b59b",
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts": "00d51b3029b166074f7dcec920264c110ed8abe3bcb33c8b3d22f938e79d903b",
+    "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.ts": "31d41a47b70ea327800d05130fcfeb407309ca5399b63dbd9cc1fa2c44f8630d",
+    "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts": "06fb76e92f579af99cfeb2b6f51a8d983ef69505e26e9ee45b068836dd9a5e0e",
+    "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.ts": "283c4d954cf37b4304037d7a8c5efa8c992c54a0979df7d3b05350a24c5a9166",
+    "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts": "d0f46467901d06d787e8c030b3615b5a63e08acff56faea79e44a223819d419e"
+  },
+  "sourceMtimeUtc": {
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue": "2026-11-10T11:48:51.519Z",
+    "tiny-platform-ui/packages/export-ui/src/pages/export/testData.test.ts": "2026-11-10T11:49:33.608Z",
+    "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.ts": "2026-11-10T11:48:51.475Z",
+    "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.test.ts": "2026-11-10T11:48:51.561Z",
+    "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.ts": "2026-11-10T11:47:36.358Z",
+    "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts": "2026-11-10T11:49:33.396Z"
+  },
+  "sourceVerification": {
+    "observedAtUtc": "2026-11-10T11:55:33Z",
+    "allTargetSourcesModifiedBeforeRunStart": true,
+    "method": "Current file SHA-256 plus filesystem modification times checked against raw Vitest report start; no tests rerun during archiving."
+  },
+  "command": "npm run test:unit -- packages/export-ui/src/pages/export/testData.test.ts packages/export-ui/src/api/demoExportUsage.test.ts packages/ui-infrastructure/src/utils/request.test.ts --reporter=default --reporter=json --outputFile.json=/private/tmp/tiny-six-items-demo-draft-final.json",
+  "artifactsSha256": {
+    "demo-draft-final-tests.log": "f2195d007de853d2d99c979e54a5389f36c75cb8b5138161a9ad2c3a033a5949",
+    "demo-draft-final-vitest.json": "301a469f95d6d691ce89682168fe69825ab1f89ad2d6d39a518dd3cbe994718a",
+    "demo-draft-final-typecheck.log": "849f148c301defb30adb7cfd48b0c0fc9dccadb26d80dc1b316ae07fb9977540"
+  },
+  "typecheck": {
+    "command": "npm run type-check (vue-tsc --build)",
+    "log": "demo-draft-final-typecheck.log",
+    "status": "PASSED",
+    "exitCode": 0,
+    "originalLogMtimeUtc": "2026-11-10T11:49:53.177Z",
+    "note": "Exit code 0 is recorded from the execution agent receipt relayed by the primary agent; the archived log has no compiler diagnostics, but success is not inferred from the log alone.",
+    "executionResultSource": {
+      "executor": "/root/workflow_query_lock_finish",
+      "reportedResult": "type-check exit0; diff-check exit0; 145/145 tests",
+      "independentCrosscheck": "/root/lock_safety_crosscheck confirmed report timing and current-file match",
+      "confirmedBy": "/root",
+      "inferredFromLog": false
+    }
+  },
+  "boundary": "145 mock component/API/interceptor tests. Live existing-admin CRUD and 403 draft evidence is separately recorded in demo-live-evidence.json; restricted T/R/R2, natural expiry and background execution remain unverified."
+}

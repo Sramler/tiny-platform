@@ -1,0 +1,8 @@
+id	name	uri	method	enabled
+21918	current-avatar-read	/sys/users/current/avatar	GET	1
+21924	scoped-avatar-read	/sys/users/{id}/avatar	GET	1
+21930	current-avatar-write	/sys/users/current/avatar	POST	1
+21936	current-avatar-delete	/sys/users/current/avatar	DELETE	1
+21942	current-avatar-write-prepare	/sys/users/current/avatar/prepare	POST	1
+21948	current-avatar-delete-prepare	/sys/users/current/avatar/delete-prepare	POST	1
+

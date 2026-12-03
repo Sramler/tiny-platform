@@ -1,0 +1,32 @@
+$kind: http-request
+id: 899de92a-4937-58ad-a880-371549b365d1
+name: GET /sys/users/{id}
+description: |-
+  GET /sys/users/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path：id 取用户列表的 content[].id。查不到可读成员时返回 404。无查询参数或请求体。
+
+  使用获准的租户活动作用域，示例标识为虚构值。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/UserController.java:82`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("租户用户响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a("string"); pm.expect(body.membershipId).to.be.a("string"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-users-{id}.resources/examples
+order: 2000

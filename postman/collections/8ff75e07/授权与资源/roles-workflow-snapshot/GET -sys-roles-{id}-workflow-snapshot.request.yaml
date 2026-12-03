@@ -1,0 +1,32 @@
+$kind: http-request
+id: de18f27f-c794-5b33-b136-a2378ac3f8d6
+name: GET /sys/roles/{id}/workflow-snapshot
+description: |-
+  GET /sys/roles/{id}/workflow-snapshot
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path id 为正十进制字符串，取待申请变更的平台角色标识。无 Query 或 Body。使用获准的平台会话。读取响应后，前端将标识、expectedRevision 和定义字段带入该业务申请。 expectedBindingsSha256 随角色申请提交。bindings 用于展示当前关系；变更通过 addPermissionGrants 和 removePermissionGrants 提交。
+
+  示例数据为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/WorkflowAccessSnapshotController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/roles/:id/workflow-snapshot"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("工作流授权快照符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.roleId).to.match(/^[1-9][0-9]*$/); pm.expect(body.expectedRevision).to.be.a("string"); pm.expect(body.bindings).to.be.an("array"); pm.expect(body.expectedBindingsSha256).to.match(/^[0-9a-f]{64}$/); });
+    language: text/javascript
+examples: ./.resources/GET -sys-roles-{id}-workflow-snapshot.resources/examples
+order: 1000

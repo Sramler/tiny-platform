@@ -1,0 +1,12 @@
+{
+  "commandId": "c2d0da2b-458a-4634-b3a0-20ce6580cf86",
+  "result": {
+    "mutation": {
+      "commandId": "c2d0da2b-458a-4634-b3a0-20ce6580cf86",
+      "resultRevision": "3",
+      "affectedIds": [
+        "17"
+      ]
+    }
+  }
+}

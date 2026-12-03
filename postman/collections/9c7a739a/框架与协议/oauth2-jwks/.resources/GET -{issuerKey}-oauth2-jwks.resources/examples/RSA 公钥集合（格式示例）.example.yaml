@@ -1,0 +1,31 @@
+$kind: http-example
+id: 48f3ca8a-1563-5981-ac5f-762f26fbc8e4
+request:
+  url: "{{baseUrl}}/:issuerKey/oauth2/jwks"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: issuerKey
+      value: example
+      description: 必填
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "keys": [
+          {
+            "kty": "RSA",
+            "kid": "example-key",
+            "n": "exampleModulus",
+            "e": "AQAB"
+          }
+        ]
+      }
+order: 1000

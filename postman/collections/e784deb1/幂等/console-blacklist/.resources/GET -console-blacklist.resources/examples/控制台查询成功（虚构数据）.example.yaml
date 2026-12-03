@@ -1,0 +1,38 @@
+$kind: http-example
+id: e683798b-e74a-5b24-bc61-1118f1ea425a
+request:
+  url: "{{baseUrl}}/console/blacklist?page=0&size=10"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "10"
+      description: int · 可选，默认 10
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": 42,
+            "keyPattern": "demo:export:blocked",
+            "reason": "演示规则",
+            "createdAt": "2026-12-01T08:00:00Z"
+          }
+        ],
+        "totalElements": 1,
+        "totalPages": 1,
+        "pageNumber": 0,
+        "pageSize": 10
+      }
+order: 1000

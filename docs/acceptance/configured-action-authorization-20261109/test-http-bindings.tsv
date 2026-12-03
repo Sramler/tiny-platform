@@ -1,0 +1,7 @@
+Carrier	GET	/sys/ui-actions/{id}/edit	{id=POSITIVE_LONG}	ui-action.edit-read	ui-action.edit-read	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Carrier	GET	/sys/api-endpoints/{id}/edit	{id=POSITIVE_LONG}	api-endpoint.edit-read	api-endpoint.edit-read	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+Menu	GET	/sys/menus/{id}/edit	{id=POSITIVE_LONG}	menu.carrier.edit-read	menu.carrier.edit-read	{id}	PLATFORM_OR_TENANT	SCOPE_ONLY
+NativeIdentity	GET	/platform/identities/{id}/edit	{id=POSITIVE_LONG}	identity.global.edit-read	identity.global.edit-read	{id}	PLATFORM	FINAL_PEP
+TenantGovernance	GET	/sys/tenants/{id}/edit	{id=POSITIVE_LONG}	platform-tenant.profile.edit-read	platform-tenant.profile.edit-read	{id}	PLATFORM	SCOPE_ONLY
+NativeDemoUsage	GET	/demo/export-usage/commands/create/{commandId}/result	{commandId=UUID}	demo.usage.native.tenant.create.result	demo.usage.native.platform.create.result	{commandId}	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP
+NativeDemoUsage	GET	/demo/export-usage/commands/update/{commandId}/result	{commandId=UUID}	demo.usage.native.tenant.update.result	demo.usage.native.platform.update.result	{commandId}	PLATFORM_OR_TENANT	HTTP_AND_FINAL_PEP

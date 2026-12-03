@@ -1,0 +1,13 @@
+{
+  "tests": 34,
+  "viewIcon": "passed",
+  "tooltipKeyboardFocus": "passed",
+  "moreMenu": "passed",
+  "readonlyDetail": "passed",
+  "verificationDrawer": "passed",
+  "draftCloseGuard": "passed",
+  "dependentsDrawer": "passed",
+  "savedConfiguration": false,
+  "actualDeletion": false,
+  "sameAsPreviousProtectedBaseline": true
+}

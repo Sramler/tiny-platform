@@ -1,0 +1,43 @@
+$kind: http-example
+id: aa4172df-e22d-5ba1-ade3-26c1a882857f
+request:
+  url: "{{baseUrl}}/platform/scheduling/chains"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000115",
+        "definition": {
+          "code": "example_chain",
+          "name": "演示调度链",
+          "description": null,
+          "enabled": true,
+          "cronExpression": null,
+          "cronTimezone": "UTC",
+          "fixedRateSeconds": null,
+          "executionStrategy": "NEW",
+          "misfireStrategy": "DO_NOTHING",
+          "failureScheduleStrategy": "STOP",
+          "chainParams": "{}",
+          "parameterStrategy": "MERGE",
+          "batchDateOffset": 0,
+          "executionAuthorityUntil": null
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "81",
+        "revision": "0"
+      }
+order: 1000

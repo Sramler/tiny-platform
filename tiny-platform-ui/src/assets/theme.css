@@ -1,0 +1,45 @@
+/**
+ * @file 全局主题配置文件 (theme.css)
+ * @description 在这里定义整个应用可复用的 CSS 变量，便于统一管理和修改主题。
+ * 使用 :root 伪类来声明全局变量。
+ */
+
+:root {
+  /*
+   * ==========================================================================
+   *   布局相关尺寸 (Layout Dimensions)
+   * ==========================================================================
+   */
+
+  /** @type {length} 侧边栏展开时的宽度 */
+  --sider-width-expanded: 200px;
+
+  /** @type {length} 侧边栏折叠时的宽度 */
+  --sider-width-collapsed: 48px;
+
+  /** @type {length} 顶部栏的高度 */
+  --header-height: 50px;
+
+  /** @type {length} 标签页导航栏的高度 */
+  --tag-tabs-height: 40px;
+
+  /** @type {length} 内容区的内边距 */
+  --content-padding: 16px;
+
+  /* The application and Ant surfaces use a light palette in both OS appearances. */
+  color-scheme: light;
+  --color-background: #fff;
+  --color-background-soft: #f8f8f8;
+  --color-background-mute: #f2f2f2;
+  --color-text: rgba(0, 0, 0, 0.88);
+  --color-heading: var(--color-text);
+  --color-text-secondary: #595959;
+  --color-border: rgba(60, 60, 60, 0.12);
+  --color-border-hover: rgba(60, 60, 60, 0.29);
+  --color-link: #0958d9;
+  --color-link-hover: #003eb3;
+  --color-link-active: #002c8c;
+  --color-success-text: #237804;
+  --color-warning-text: #874d00;
+  --color-danger-text: #a8071a;
+}

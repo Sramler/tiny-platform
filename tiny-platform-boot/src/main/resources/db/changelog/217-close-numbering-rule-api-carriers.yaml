@@ -1,0 +1,187 @@
+databaseChangeLog:
+  - changeSet:
+      id: 217-create-numbering-core-schema
+      author: codex
+      comment: All-in-One 嵌入模式建立编号中心业务表；独立服务使用自身 master 执行同一资源
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            tableExists:
+              tableName: document_number_rule
+      changes:
+        - sqlFile:
+            dbms: mysql
+            path: db/tiny-numbering-schema.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: false
+
+  - changeSet:
+      id: 217-close-numbering-rule-api-carriers
+      author: codex
+      comment: 为编号规则草稿、预览和发布控制面补齐模板、存量租户权限及 API requirement 闭包
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - dbms:
+            type: mysql
+        - and:
+            - tableExists:
+                tableName: tenant
+            - tableExists:
+                tableName: permission
+            - tableExists:
+                tableName: role
+            - tableExists:
+                tableName: role_permission
+            - tableExists:
+                tableName: api_endpoint
+            - tableExists:
+                tableName: api_endpoint_permission_requirement
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            stripComments: false
+            sql: |
+              DROP TEMPORARY TABLE IF EXISTS tmp_numbering_rule_route;
+
+              CREATE TEMPORARY TABLE tmp_numbering_rule_route (
+                route_key VARCHAR(64) NOT NULL,
+                permission_code VARCHAR(128) NOT NULL,
+                permission_name VARCHAR(255) NOT NULL,
+                action_code VARCHAR(64) NOT NULL,
+                endpoint_title VARCHAR(100) NOT NULL,
+                uri VARCHAR(200) NOT NULL,
+                method VARCHAR(10) NOT NULL,
+                PRIMARY KEY (route_key),
+                UNIQUE KEY uk_tmp_numbering_rule_route (method, uri)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+              INSERT INTO tmp_numbering_rule_route (
+                route_key, permission_code, permission_name, action_code,
+                endpoint_title, uri, method
+              ) VALUES
+                ('draft-create', 'numbering:rule:create', '创建编号规则草稿', 'rule:create',
+                 '创建编号规则草稿', '/sys/numbering/rules/drafts', 'POST'),
+                ('version-preview', 'numbering:rule:preview', '预览编号规则版本', 'rule:preview',
+                 '预览编号规则版本', '/sys/numbering/rules/{ruleCode}/versions/{version}/preview', 'POST'),
+                ('version-publish', 'numbering:rule:publish', '发布编号规则版本', 'rule:publish',
+                 '发布编号规则版本', '/sys/numbering/rules/{ruleCode}/versions/{version}/publish', 'POST');
+
+              -- tenant_id IS NULL 是新租户派生模板；不代表把租户控制面授权给平台运行 scope。
+              INSERT INTO permission (
+                permission_code, permission_name, module_code, action_code, permission_type,
+                description, enabled, built_in_flag, tenant_id, created_at, updated_at
+              )
+              SELECT route.permission_code, route.permission_name, 'numbering', route.action_code,
+                     'OTHER', CONCAT(route.permission_name, '（租户派生模板）'), 1, 1, NULL,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM tmp_numbering_rule_route route
+              WHERE NOT EXISTS (
+                SELECT 1 FROM permission existing_permission
+                WHERE existing_permission.tenant_id IS NULL
+                  AND existing_permission.permission_code = route.permission_code
+              );
+
+              INSERT INTO permission (
+                permission_code, permission_name, module_code, action_code, permission_type,
+                description, enabled, built_in_flag, tenant_id, created_at, updated_at
+              )
+              SELECT route.permission_code, route.permission_name, 'numbering', route.action_code,
+                     'OTHER', route.permission_name, 1, 1, tenant.id,
+                     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM tenant tenant
+              CROSS JOIN tmp_numbering_rule_route route
+              WHERE NOT EXISTS (
+                SELECT 1 FROM permission existing_permission
+                WHERE existing_permission.tenant_id = tenant.id
+                  AND existing_permission.permission_code = route.permission_code
+              );
+
+              -- 平台模板 ROLE_TENANT_ADMIN 与存量租户管理员均按同 scope 获得规则治理权限。
+              INSERT INTO role_permission (
+                tenant_id, role_id, permission_id, created_at, created_by
+              )
+              SELECT role_entity.tenant_id, role_entity.id, permission_entity.id,
+                     CURRENT_TIMESTAMP, NULL
+              FROM role role_entity
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id <=> role_entity.tenant_id
+               AND permission_entity.permission_code IN (
+                 'numbering:rule:create',
+                 'numbering:rule:preview',
+                 'numbering:rule:publish'
+               )
+               AND permission_entity.enabled = 1
+              WHERE role_entity.code = 'ROLE_TENANT_ADMIN'
+                AND role_entity.enabled = 1
+                AND NOT EXISTS (
+                  SELECT 1 FROM role_permission existing_binding
+                  WHERE existing_binding.role_id = role_entity.id
+                    AND existing_binding.permission_id = permission_entity.id
+                );
+
+              INSERT INTO api_endpoint (
+                tenant_id, resource_level, name, title, uri, method, permission,
+                required_permission_id, enabled, created_at, updated_at
+              )
+              SELECT NULL, 'PLATFORM', CONCAT('numbering-rule-', route.route_key),
+                     route.endpoint_title, route.uri, route.method, route.permission_code,
+                     permission_entity.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM tmp_numbering_rule_route route
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id IS NULL
+               AND permission_entity.permission_code = route.permission_code
+               AND permission_entity.enabled = 1
+              WHERE NOT EXISTS (
+                SELECT 1 FROM api_endpoint existing_endpoint
+                WHERE existing_endpoint.tenant_id IS NULL
+                  AND UPPER(TRIM(existing_endpoint.method)) = route.method
+                  AND TRIM(TRAILING '/' FROM existing_endpoint.uri) = route.uri
+              );
+
+              INSERT INTO api_endpoint (
+                tenant_id, resource_level, name, title, uri, method, permission,
+                required_permission_id, enabled, created_at, updated_at
+              )
+              SELECT tenant.id, 'TENANT', CONCAT('numbering-rule-', route.route_key),
+                     route.endpoint_title, route.uri, route.method, route.permission_code,
+                     permission_entity.id, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              FROM tenant tenant
+              CROSS JOIN tmp_numbering_rule_route route
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id = tenant.id
+               AND permission_entity.permission_code = route.permission_code
+               AND permission_entity.enabled = 1
+              WHERE NOT EXISTS (
+                SELECT 1 FROM api_endpoint existing_endpoint
+                WHERE existing_endpoint.tenant_id = tenant.id
+                  AND UPPER(TRIM(existing_endpoint.method)) = route.method
+                  AND TRIM(TRAILING '/' FROM existing_endpoint.uri) = route.uri
+              );
+
+              INSERT INTO api_endpoint_permission_requirement (
+                tenant_id, api_endpoint_id, requirement_group, sort_order,
+                permission_id, negated, created_at, created_by, updated_at, updated_by
+              )
+              SELECT endpoint.tenant_id, endpoint.id, 0, 1, permission_entity.id, 0,
+                     CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP, NULL
+              FROM api_endpoint endpoint
+              JOIN tmp_numbering_rule_route route
+                ON UPPER(TRIM(endpoint.method)) = route.method
+               AND TRIM(TRAILING '/' FROM endpoint.uri) = route.uri
+              JOIN permission permission_entity
+                ON permission_entity.tenant_id <=> endpoint.tenant_id
+               AND permission_entity.permission_code = route.permission_code
+               AND permission_entity.enabled = 1
+              WHERE NOT EXISTS (
+                SELECT 1 FROM api_endpoint_permission_requirement existing_requirement
+                WHERE existing_requirement.api_endpoint_id = endpoint.id
+                  AND existing_requirement.requirement_group = 0
+                  AND existing_requirement.permission_id = permission_entity.id
+                  AND existing_requirement.negated = 0
+              );
+
+              DROP TEMPORARY TABLE tmp_numbering_rule_route;

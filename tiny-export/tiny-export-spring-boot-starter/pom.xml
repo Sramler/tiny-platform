@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.tiny</groupId><artifactId>tiny-export</artifactId><version>1.0.0</version></parent>
+  <artifactId>tiny-export-spring-boot-starter</artifactId><dependencies>
+    <dependency><groupId>io.micrometer</groupId><artifactId>micrometer-tracing</artifactId></dependency>
+    <dependency><groupId>io.micrometer</groupId><artifactId>context-propagation</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-export-jpa</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-export-writer-poi</artifactId></dependency>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-export-writer-fesod</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-autoconfigure</artifactId></dependency>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-context</artifactId></dependency>
+  </dependencies>
+</project>

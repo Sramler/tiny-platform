@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 495-operation-field-capabilities-column
+      author: tiny
+      changes:
+        - addColumn:
+            tableName: operation_definition
+            columns:
+              - column:
+                  name: field_capabilities_document
+                  type: JSON
+  - changeSet:
+      id: 495-explicit-field-authorization
+      author: tiny
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.FieldAuthorizationMigration

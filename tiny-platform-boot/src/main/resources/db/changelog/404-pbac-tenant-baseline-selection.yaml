@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 404-pbac-tenant-baseline-selection-actions
+      author: tiny-platform
+      comment: Native immutable baseline list/read are independent from publication and tenant provisioning; no role grants.
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO permission(permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT x.code,x.title,'platform',x.verb,'API','PBAC native tenant baseline selection',1,0,NULL,NOW(),NOW()
+              FROM (
+                SELECT 'platform:tenant:baseline-list' code,'查询已发布租户基线摘要' title,'baseline-list' verb
+                UNION ALL SELECT 'platform:tenant:baseline-read','读取指定已发布租户基线完整定义','baseline-read'
+              ) x WHERE NOT EXISTS(SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND BINARY p.permission_code=BINARY x.code);
+              INSERT INTO api_endpoint(tenant_id,resource_level,name,title,uri,method,permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT NULL,'PLATFORM',x.name,x.title,x.uri,'GET',p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p JOIN (
+                SELECT 'platform:tenant:baseline-list' code,'tenant-baseline-list' name,'租户基线摘要选择' title,'/platform/tenant-baselines' uri
+                UNION ALL SELECT 'platform:tenant:baseline-read','tenant-baseline-read','租户基线完整定义','/platform/tenant-baselines/{id}'
+              ) x ON BINARY p.permission_code=BINARY x.code
+              WHERE p.tenant_id IS NULL AND NOT EXISTS(SELECT 1 FROM api_endpoint e WHERE e.tenant_id IS NULL AND BINARY e.uri=BINARY x.uri AND e.method='GET');
+              INSERT INTO api_endpoint_permission_requirement(tenant_id,api_endpoint_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,e.id,0,1,e.required_permission_id,0,NOW(),NOW()
+              FROM api_endpoint e WHERE e.tenant_id IS NULL AND e.uri IN('/platform/tenant-baselines','/platform/tenant-baselines/{id}') AND e.method='GET'
+              AND NOT EXISTS(SELECT 1 FROM api_endpoint_permission_requirement r WHERE r.api_endpoint_id=e.id);

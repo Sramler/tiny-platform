@@ -1,0 +1,33 @@
+$kind: http-request
+id: 5a01d65b-37b1-5e3a-94b3-eef54f182c56
+name: GET /metrics/idempotent/top-keys
+description: |-
+  使用有权限的平台会话 Cookie，按当前授权策略完成必要的验证。无请求体。
+
+  查询参数 activeTenantId 可选，填写租户列表中的正整数 ID；省略时请求平台汇总。
+
+  limit 为可选整数，范围 1–100。HTTP 默认 10，前端默认发 5。topKeys 中每项包含 key 和 count。
+
+  成功返回 200，activeTenantId 表示筛选目标，平台汇总时为 null。窗口起止时间为 Unix 毫秒。
+
+  实现来源：`tiny-idempotent/tiny-idempotent-web/src/main/java/com/tiny/platform/application/controller/idempotent/controller/IdempotentMetricsController.java:63`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/metrics/idempotent/top-keys?limit=5"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "5"
+    description: int · 可选，默认 10
+  - key: activeTenantId
+    value: "{{activeTenantId}}"
+    disabled: true
+    description: Long · 可选
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('幂等指标响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.windowMinutes).to.be.a('number'); pm.expect(body).to.have.property('topKeys'); });
+    language: text/javascript
+examples: ./.resources/GET -metrics-idempotent-top-keys.resources/examples
+order: 3000

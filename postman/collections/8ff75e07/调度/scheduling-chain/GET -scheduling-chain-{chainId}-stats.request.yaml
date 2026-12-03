@@ -1,0 +1,32 @@
+$kind: http-request
+id: 1bdc8959-17a4-5de0-b6dc-287a3094cd65
+name: GET /scheduling/chain/{chainId}/stats
+description: |-
+  GET /scheduling/chain/{chainId}/stats
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  启用条件：`[{"name": "ConditionalOnProperty", "args": {"prefix": "tiny.scheduling", "name": "enabled", "havingValue": "true", "matchIfMissing": true}}]`
+
+  路径参数
+  - `chainId`（必填 · Java 类型 String）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path chainId 取调度链 ID。响应 total、success、failed 为十进制字符串，没有可统计的时长时平均和分位时长为 null。 使用获准的同源会话，查询由当前活动作用域决定。保存示例中的标识为虚构值。
+
+  实现来源：`tiny-scheduling/tiny-scheduling-runtime/src/main/java/com/tiny/platform/infrastructure/scheduling/controller/SchedulingController.java:18`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/scheduling/chain/:chainId/stats"
+method: GET
+pathVariables:
+  - key: chainId
+    value: "{{chainId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("调度运行查询响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.total).to.match(/^\d+$/); });
+    language: text/javascript
+examples: ./.resources/GET -scheduling-chain-{chainId}-stats.resources/examples
+order: 15000

@@ -1,0 +1,22 @@
+{
+  "name": "@tiny-platform/runtime-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./module": "./src/module.ts",
+    "./api/*": "./src/api/*.ts",
+    "./pages/*.vue": "./src/pages/*.vue",
+    "./pages/*": "./src/pages/*.ts",
+    "./routes": "./src/routes.ts"
+  },
+  "peerDependencies": {
+    "@tiny-platform/access-control-ui": "^0.1.0",
+    "@tiny-platform/scheduling-ui": "^1.0.0",
+    "@tiny-platform/ui-contracts": "^0.1.0",
+    "@tiny-platform/ui-infrastructure": "^0.1.0",
+    "@tiny-platform/workflow-ui": "^1.0.0",
+    "vue": "^3.5.43",
+    "vue-router": "^5.3.1"
+  }
+}

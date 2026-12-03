@@ -1,0 +1,56 @@
+$kind: http-request
+id: bd810072-d9c2-5834-befa-15330be32f00
+name: PUT /sys/menus/{id}/requirements
+description: |-
+  PUT /sys/menus/{id}/requirements
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `expectedRevision`：`String`
+  - `values`：`List<Requirement>`
+
+  路径参数
+  - `id`（必填 · Java 类型 long）
+
+  前端调用契约：Path id 取菜单列表或创建响应。Body expectedRevision 取同一菜单 requirements 读回的 revision，保留字符串。values 为完整替换列表，最多 64 项，每项传正整数 requiredPermissionId、0–15 整数 group、布尔 negated，可选 JSON 文档字符串 fixedGrantCondition。相同分组不能重复权限；固定条件只允许在单一分组且该条不得取反。权限 ID 取目录选项，权限名称和编码不提交。 使用当前会话及其 CSRF。
+
+  示例数据为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:74`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/menus/:id/requirements"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填 · Java 类型 long
+body:
+  type: json
+  content: |-
+    {
+      "expectedRevision": "{{menuRequirementsRevision}}",
+      "values": [
+        {
+          "requiredPermissionId": {{menuPermissionId}},
+          "group": 0,
+          "negated": false
+        }
+      ]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("菜单响应符合契约", () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+examples: ./.resources/PUT -sys-menus-{id}-requirements.resources/examples
+order: 2000

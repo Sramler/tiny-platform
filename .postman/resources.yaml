@@ -1,0 +1,12 @@
+cloudResources:
+  collections:
+    ../postman/collections/8ff75e07: 5197044-21a9dbfd-8d62-43fd-be88-16878a1ae578
+    ../postman/collections/9c7a739a: 5197044-bac7c58c-f15c-40b1-a7c6-f1a0cb50e58b
+    ../postman/collections/a7d06503: 5197044-80002844-baab-4ce6-bd7b-2f354d2ed961
+    ../postman/collections/d0bb0fe6: 5197044-68057240-fe96-4449-b048-4d7d3d65656d
+    ../postman/collections/e784deb1: 5197044-8b9e5b97-b2fc-4881-896b-1f1478431d43
+    ../postman/collections/grpc: 6b0fa32851ecbf74ff4a9641
+  environments:
+    ../postman/environments/dev.environment.yaml: 5197044-a3093fad-7103-4451-a487-28bfbf294623
+workspace:
+  id: 27a95f80-a054-4a84-ae20-521cd44b7776

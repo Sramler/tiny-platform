@@ -1,0 +1,78 @@
+$kind: http-request
+id: 5a35bc7d-e530-5556-92e2-a1f41a8b4427
+name: GET /sys/numbering/numbers
+description: |-
+  GET /sys/numbering/numbers
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `ruleCode`（String · 可选）。
+
+  查询参数 `status`（String · 可选）。
+
+  查询参数 `documentNumber`（String · 可选）。
+
+  查询参数 `businessType`（String · 可选）。
+
+  查询参数 `businessId`（String · 可选）。
+
+  查询参数 `createdFrom`（java.time.Instant · 可选）。
+
+  查询参数 `createdTo`（java.time.Instant · 可选）。
+
+  查询参数 `limit`（int · 可选，默认 50）。
+
+  查询参数 `afterId`（long · 可选，默认 0）。
+
+  此请求模板未配置请求体。
+
+  limit 取 1–200，默认 50。afterId 默认为 0，下一页使用上一页最后一条记录的分配 ID。createdFrom 含边界，createdTo 不含边界，使用 ISO 日期时间。 使用具备相应编号读取权限的会话。保存的示例展示成功且没有匹配记录的情况。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingOperationController.java:22`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/numbers?limit=50&afterId=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: ruleCode
+    value: "{{ruleCode}}"
+    disabled: true
+    description: String · 可选
+  - key: status
+    value: "{{status}}"
+    disabled: true
+    description: String · 可选
+  - key: documentNumber
+    value: "{{documentNumber}}"
+    disabled: true
+    description: String · 可选
+  - key: businessType
+    value: "{{businessType}}"
+    disabled: true
+    description: String · 可选
+  - key: businessId
+    value: "{{businessId}}"
+    disabled: true
+    description: String · 可选
+  - key: createdFrom
+    value: "{{createdFrom}}"
+    disabled: true
+    description: java.time.Instant · 可选
+  - key: createdTo
+    value: "{{createdTo}}"
+    disabled: true
+    description: java.time.Instant · 可选
+  - key: limit
+    value: "50"
+    description: int · 可选，默认 50
+  - key: afterId
+    value: "0"
+    description: long · 可选，默认 0
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('编号查询返回 JSON 数组', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/GET -sys-numbering-numbers.resources/examples
+order: 1000

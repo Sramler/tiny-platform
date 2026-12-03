@@ -1,0 +1,20 @@
+{
+  "actions": 409,
+  "executionPoints": 523,
+  "sourceFiles": 33,
+  "responseCandidates": 1043,
+  "attributedCurrentResponses": 139,
+  "attributedHistoricalResponses": 458,
+  "unresolvedResponses": 446,
+  "unresolvedReasons": {
+    "SCOPE_AMBIGUOUS": 231,
+    "NO_CURRENT_BINDING": 180,
+    "MISSING_REQUEST_METHOD": 35
+  },
+  "actionsWithCurrentSuccessfulHttp": 24,
+  "actionsWithCurrentRejectedHttp": 9,
+  "currentSuccessfulExecutionPointsObserved": 27,
+  "limitedScenariosVerified": 2,
+  "fullyAcceptedActions": 0,
+  "warning": "Counts are observations, not pass coverage. Shared commands require request command evidence, both scopes require actual scope proof, status-only records are not HTTP requests. Historical observations are not current reruns."
+}

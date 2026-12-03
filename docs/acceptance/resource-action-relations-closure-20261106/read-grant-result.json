@@ -1,0 +1,1012 @@
+{
+  "roleId": 1040,
+  "permissionId": 20703,
+  "action": "access:ui-action:requirements:view",
+  "authorizedSubject": "1481",
+  "command": {
+    "commandId": "7d81085b-551b-428f-9e18-6c1aa3af5fd7",
+    "expectedRevision": "ABSENT",
+    "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}}"
+  },
+  "before": {
+    "roleId": "1040",
+    "permissionId": "20703",
+    "revision": "ABSENT",
+    "attributes": [
+      {
+        "namespace": "ENVIRONMENT",
+        "name": "trustedAuthenticationState",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "ENVIRONMENT",
+        "name": "trustedCredentialRealm",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "ENVIRONMENT",
+        "name": "trustedOriginalVerificationEpochSecond",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "ENVIRONMENT",
+        "name": "trustedTotpRecency",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "actionKey",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "creatorId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "enabled",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "exists",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "group",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "groupCount",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "hasNegated",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "id",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "method",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "name",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "negated",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "ownerTenantId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "pagePath",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "parentMenuId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "parentUiActionId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "permissionCode",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "permissionEnabled",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "presentationKind",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "projectionKind",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedActionKey",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedCreatorId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedEnabled",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedExists",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedGroup",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedGroupCount",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedHasNegated",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedMethod",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedName",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedNegated",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedOwnerTenantId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedPagePath",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedParentMenuId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedParentUiActionId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedPermissionCode",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedPermissionEnabled",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedPresentationKind",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedProjectionKind",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedRequiredPermissionId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedRequirementCount",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedSortOrder",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedTitle",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedUri",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedVerificationAction",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedVerificationMaxAgeSeconds",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedVerificationMethods",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedVerificationRequired",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "proposedVerificationRevision",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "requiredPermissionId",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "requirementCount",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "sortOrder",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "title",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "uri",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "verificationAction",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "verificationMaxAgeSeconds",
+        "type": "INTEGER"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "verificationMethods",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "verificationRequired",
+        "type": "FLAG"
+      },
+      {
+        "namespace": "RESOURCE",
+        "name": "verificationRevision",
+        "type": "TEXT"
+      },
+      {
+        "namespace": "SUBJECT",
+        "name": "id",
+        "type": "TEXT"
+      }
+    ],
+    "resourceType": "ui-action-requirement",
+    "readableFields": [],
+    "writableFields": [],
+    "fieldLabels": {}
+  },
+  "save": {
+    "status": 200,
+    "body": {
+      "roleId": "1040",
+      "permissionId": "20703",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "actionKey",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "creatorId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "enabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "exists",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "group",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "groupCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "hasNegated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "method",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "negated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "ownerTenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "pagePath",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "parentMenuId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "parentUiActionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionEnabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "presentationKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "projectionKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedActionKey",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedCreatorId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedEnabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedExists",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedGroup",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedGroupCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedHasNegated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedMethod",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedName",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedNegated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedOwnerTenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPagePath",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedParentMenuId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedParentUiActionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPermissionCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPermissionEnabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPresentationKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedProjectionKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRequiredPermissionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRequirementCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedSortOrder",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedTitle",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedUri",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationAction",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationMaxAgeSeconds",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationMethods",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationRequired",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "requiredPermissionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "requirementCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "sortOrder",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "uri",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationAction",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationMaxAgeSeconds",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationMethods",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationRequired",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "ui-action-requirement",
+      "readableFields": [],
+      "writableFields": [],
+      "fieldLabels": {}
+    }
+  },
+  "/sys/roles/1040/permission-grants/20703": {
+    "status": 200,
+    "body": {
+      "roleId": "1040",
+      "permissionId": "20703",
+      "revision": "0",
+      "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}}",
+      "attributes": [
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedAuthenticationState",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedCredentialRealm",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedOriginalVerificationEpochSecond",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "ENVIRONMENT",
+          "name": "trustedTotpRecency",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "actionKey",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "creatorId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "enabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "exists",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "group",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "groupCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "hasNegated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "method",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "negated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "ownerTenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "pagePath",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "parentMenuId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "parentUiActionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "permissionEnabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "presentationKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "projectionKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedActionKey",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedCreatorId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedEnabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedExists",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedGroup",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedGroupCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedHasNegated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedMethod",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedName",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedNegated",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedOwnerTenantId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPagePath",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedParentMenuId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedParentUiActionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPermissionCode",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPermissionEnabled",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedPresentationKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedProjectionKind",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRequiredPermissionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedRequirementCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedSortOrder",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedTitle",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedUri",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationAction",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationMaxAgeSeconds",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationMethods",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationRequired",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "proposedVerificationRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "requiredPermissionId",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "requirementCount",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "sortOrder",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "uri",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationAction",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationMaxAgeSeconds",
+          "type": "INTEGER"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationMethods",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationRequired",
+          "type": "FLAG"
+        },
+        {
+          "namespace": "RESOURCE",
+          "name": "verificationRevision",
+          "type": "TEXT"
+        },
+        {
+          "namespace": "SUBJECT",
+          "name": "id",
+          "type": "TEXT"
+        }
+      ],
+      "resourceType": "ui-action-requirement",
+      "readableFields": [],
+      "writableFields": [],
+      "fieldLabels": {}
+    }
+  },
+  "/sys/ui-actions/9573/requirements": {
+    "status": 200,
+    "body": {
+      "revision": "0",
+      "values": [
+        {
+          "requiredPermissionId": "22027",
+          "group": 0,
+          "negated": false,
+          "permissionCode": "platform:demo:usage:update",
+          "permissionName": "示例数据：update"
+        }
+      ]
+    }
+  }
+}

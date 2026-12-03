@@ -1,0 +1,9 @@
+{
+  "commandId": "763d7c08-a6f8-463a-875f-1e2becc4d279",
+  "preparedRows": 0,
+  "generationRows": 0,
+  "origin": "READ_ONLY_DATABASE",
+  "database": "tiny_web",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "capturedAt": "2026-11-16T17:00:32.150561+00:00"
+}

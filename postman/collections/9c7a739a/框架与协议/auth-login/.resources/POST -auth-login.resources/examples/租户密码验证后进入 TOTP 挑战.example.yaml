@@ -1,0 +1,30 @@
+$kind: http-example
+id: 66a14ba2-4043-507a-b9a3-72fdc3489096
+request:
+  url: "{{baseUrl}}/auth/login"
+  method: POST
+  body:
+    type: urlencoded
+    content:
+      - key: username
+        value: "{{username}}"
+        description: 必填，账号名
+      - key: password
+        value: "{{password}}"
+        description: 必填，账号密码，仅保存在私有变量
+      - key: tenantCode
+        value: "{{tenantCode}}"
+        description: 租户登录时显式启用；省略表示尝试平台登录，后端仍校验资格。
+      - key: redirect
+        value: /
+        disabled: true
+        description: 可选，站内相对路径
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: /self/security/totp-verify?redirect=%2F
+  body:
+    type: text
+    content: ""
+order: 3000

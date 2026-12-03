@@ -1,0 +1,26 @@
+$kind: http-example
+id: 82f6d333-8b6a-5783-8194-24f1727723b8
+request:
+  url: "{{baseUrl}}/self/security/sessions/:sessionId"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: sessionId
+      value: demo-missing-session
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "error": "未找到可下线的活跃会话",
+        "activeScopeType": "PLATFORM"
+      }
+order: 3000

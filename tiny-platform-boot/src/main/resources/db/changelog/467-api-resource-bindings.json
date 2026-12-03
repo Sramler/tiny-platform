@@ -1,0 +1,107 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "467-api-resource-binding-schema",
+        "author": "tiny-platform",
+        "comment": "Deployed API resource attributes shared by HTTP admission and resource management; does not grant any business or navigation rights.",
+        "changes": [
+          {
+            "sql": {
+              "dbms": "mysql",
+              "sql": "CREATE TABLE api_resource_binding (\n id BIGINT NOT NULL PRIMARY KEY,\n binding_id VARCHAR(100) NOT NULL,\n http_method VARCHAR(10) NOT NULL,\n route_template VARCHAR(255) NOT NULL,\n variable_types VARCHAR(1000) NOT NULL,\n tenant_execution_point VARCHAR(150) NOT NULL,\n platform_execution_point VARCHAR(150) NOT NULL,\n resource_expression VARCHAR(255) NOT NULL,\n scope VARCHAR(32) NOT NULL,\n credential_admission VARCHAR(32) NOT NULL,\n UNIQUE KEY uk_api_resource_binding_route (http_method,route_template)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "467-api-resource-binding-registration",
+        "author": "tiny-platform",
+        "changes": [
+          {
+            "loadData": {
+              "tableName": "api_resource_binding",
+              "file": "467-api-resource-bindings.csv",
+              "relativeToChangelogFile": true,
+              "encoding": "UTF-8",
+              "columns": [
+                {
+                  "column": {
+                    "header": "id",
+                    "name": "id",
+                    "type": "NUMERIC"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "binding_id",
+                    "name": "binding_id",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "http_method",
+                    "name": "http_method",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "route_template",
+                    "name": "route_template",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "variable_types",
+                    "name": "variable_types",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "tenant_execution_point",
+                    "name": "tenant_execution_point",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "platform_execution_point",
+                    "name": "platform_execution_point",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "resource_expression",
+                    "name": "resource_expression",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "scope",
+                    "name": "scope",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "column": {
+                    "header": "credential_admission",
+                    "name": "credential_admission",
+                    "type": "STRING"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

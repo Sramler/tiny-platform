@@ -1,0 +1,40 @@
+# LOCAL standard_cluster acceptance only. Keep prod security; explicit profile exception is gated in Java.
+# Roll back the recorded Deployment revision, not the persistent database/PVC/Secrets.
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          image: tiny-platform-app:local-20260921-mysql-1
+          env:
+            - {name: SPRING_PROFILES_ACTIVE, value: 'prod,all-in-one,standard-extend,scheduling-mysql-acceptance'}
+            - {name: TINY_SCHEDULING_MYSQL_EXAMPLE_ENABLED, value: 'true'}
+            - {name: TINY_SCHEDULING_MYSQL_EXAMPLE_SSH_ENABLED, value: 'true'}
+            - {name: TINY_SCHEDULING_MYSQL_EXAMPLE_DELIVERY_ENABLED, value: 'true'}
+            - {name: TINY_SCHEDULING_MYSQL_EXAMPLE_CALLBACK_ENABLED, value: 'true'}
+            - {name: TINY_SCHEDULING_MYSQL_EXAMPLE_SSH_HOST, value: mysql-business-example-ssh}
+            - {name: TINY_SCHEDULING_MYSQL_EXAMPLE_SSH_PORT, value: '2222'}
+            - {name: TINY_SCHEDULING_MYSQL_EXAMPLE_SSH_PRIVATE_KEY, value: /run/mysql-example/ssh-client.pem}
+            - name: TINY_SCHEDULING_MYSQL_EXAMPLE_JDBC_URL
+              valueFrom: {secretKeyRef: {name: mysql-business-example, key: TINY_SCHEDULING_MYSQL_EXAMPLE_JDBC_URL}}
+            - name: TINY_SCHEDULING_MYSQL_EXAMPLE_USERNAME
+              valueFrom: {secretKeyRef: {name: mysql-business-example, key: TINY_SCHEDULING_MYSQL_EXAMPLE_USERNAME}}
+            - name: TINY_SCHEDULING_MYSQL_EXAMPLE_PASSWORD
+              valueFrom: {secretKeyRef: {name: mysql-business-example, key: TINY_SCHEDULING_MYSQL_EXAMPLE_PASSWORD}}
+            - name: TINY_SCHEDULING_MYSQL_EXAMPLE_SERVICE_SECRET
+              valueFrom: {secretKeyRef: {name: mysql-business-example, key: TINY_SCHEDULING_MYSQL_EXAMPLE_SERVICE_SECRET}}
+            - name: TINY_SCHEDULING_MYSQL_EXAMPLE_DELIVERY_SECRET
+              valueFrom: {secretKeyRef: {name: mysql-business-example, key: TINY_SCHEDULING_MYSQL_EXAMPLE_DELIVERY_SECRET}}
+            - name: TINY_SCHEDULING_MYSQL_EXAMPLE_CALLBACK_KEY
+              valueFrom: {secretKeyRef: {name: mysql-business-example, key: TINY_SCHEDULING_MYSQL_EXAMPLE_CALLBACK_KEY}}
+            - name: TINY_SCHEDULING_MYSQL_EXAMPLE_SSH_FINGERPRINT
+              valueFrom: {secretKeyRef: {name: mysql-business-example, key: TINY_SCHEDULING_MYSQL_EXAMPLE_SSH_FINGERPRINT}}
+          volumeMounts:
+            - {name: mysql-example-key, mountPath: /run/mysql-example, readOnly: true}
+      volumes:
+        - name: mysql-example-key
+          secret:
+            secretName: mysql-business-example
+            defaultMode: 0440
+            items:
+              - {key: ssh-client.pem, path: ssh-client.pem}

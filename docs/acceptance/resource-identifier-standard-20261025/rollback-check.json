@@ -1,0 +1,40 @@
+{
+  "collisions": 0,
+  "before": [
+    [
+      "menu",
+      "84",
+      "b6d9821f27efe38d04305fabb55c0ca6729b6e6bd7f43390db2c290a37bb0564"
+    ],
+    [
+      "ui_action",
+      "470",
+      "9b97cbd509ab08be2842522be71ce45c647244cf5f0c4a32d31a84fa88a61383"
+    ],
+    [
+      "api_endpoint",
+      "1580",
+      "5404069444bbb873a7b683aef1607bb4df1eb2a415a2a0a4b02bf17ae33cecb6"
+    ]
+  ],
+  "badNamesAfter": 0,
+  "restored": [
+    [
+      "menu",
+      "84",
+      "b6d9821f27efe38d04305fabb55c0ca6729b6e6bd7f43390db2c290a37bb0564"
+    ],
+    [
+      "ui_action",
+      "470",
+      "9b97cbd509ab08be2842522be71ce45c647244cf5f0c4a32d31a84fa88a61383"
+    ],
+    [
+      "api_endpoint",
+      "1580",
+      "5404069444bbb873a7b683aef1607bb4df1eb2a415a2a0a4b02bf17ae33cecb6"
+    ]
+  ],
+  "lastAction": "ROLLBACK",
+  "status": "passed"
+}

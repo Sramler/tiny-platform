@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "id": "1481",
+    "username": "platform_admin"
+  },
+  "read": [
+    {
+      "path": "/sys/api-endpoints/11",
+      "status": 200,
+      "id": "11",
+      "bindingStatus": "REGISTERED",
+      "action": "access:permission:read",
+      "attributeCount": 10
+    },
+    {
+      "path": "/sys/ui-actions/330",
+      "status": 200,
+      "id": "330"
+    },
+    {
+      "path": "/sys/navigation/ui-actions?pagePath=%2Fsystem%2Fresource%2Fapi-endpoints",
+      "status": 200,
+      "policyEpoch": "15"
+    }
+  ]
+}

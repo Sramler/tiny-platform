@@ -1,0 +1,11 @@
+操作	入口ID	API主键	方法	路由	执行点
+删除旧关系	9648	592	POST	/sys/menus/batch/delete	menu.carrier.batch-delete
+删除旧关系	9655	21265	POST	/sys/ui-actions/batch/delete	ui-action.batch-delete
+删除旧关系	9660	21313	POST	/sys/api-endpoints/batch/delete	api-endpoint.batch-delete
+登记现行关系	5656	19738	GET	/sys/numbering/rules/{ruleCode}/versions	numbering.rule.versions
+登记现行关系	5657	19738	GET	/sys/numbering/rules/{ruleCode}/versions	numbering.rule.versions
+登记现行关系	5658	19738	GET	/sys/numbering/rules/{ruleCode}/versions	numbering.rule.versions
+登记现行关系	5659	19738	GET	/sys/numbering/rules/{ruleCode}/versions	numbering.rule.versions
+登记现行关系	5660	19738	GET	/sys/numbering/rules/{ruleCode}/versions	numbering.rule.versions
+登记现行关系	9655	21259	DELETE	/sys/ui-actions/{id}	ui-action.delete
+登记现行关系	9660	21307	DELETE	/sys/api-endpoints/{id}	api-endpoint.delete

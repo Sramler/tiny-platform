@@ -1,0 +1,1 @@
+{"stage": "read", "status": 200, "configuration": {"action": "access:api-endpoint:list", "revision": "5", "required": false, "methods": [], "maxAgeSeconds": 0, "mandatoryChecks": []}}

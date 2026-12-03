@@ -1,0 +1,1534 @@
+{
+  "menus": [
+    {
+      "id": "2",
+      "tenant_id": "1",
+      "resource_level": "TENANT",
+      "name": "system",
+      "title": "系统管理",
+      "path": "/system",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "system:entry:view",
+      "required_permission_id": "NULL",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "3",
+      "tenant_id": "1",
+      "resource_level": "TENANT",
+      "name": "profile",
+      "title": "个人页",
+      "path": "/profile",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "profile:entry:view",
+      "required_permission_id": "NULL",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "4",
+      "tenant_id": "1",
+      "resource_level": "TENANT",
+      "name": "exception",
+      "title": "异常页",
+      "path": "/exception",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0001",
+      "permission": "exception:entry:view",
+      "required_permission_id": "NULL",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "17",
+      "tenant_id": "1",
+      "resource_level": "TENANT",
+      "name": "monitor",
+      "title": "高级工具",
+      "path": "/monitor",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "monitor:view",
+      "required_permission_id": "NULL",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "20",
+      "tenant_id": "1",
+      "resource_level": "TENANT",
+      "name": "process",
+      "title": "流程管理",
+      "path": "/process",
+      "type": "0",
+      "parent_id": "17",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "workflow:console:view",
+      "required_permission_id": "NULL",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "25",
+      "tenant_id": "1",
+      "resource_level": "TENANT",
+      "name": "scheduling",
+      "title": "调度管理",
+      "path": "/scheduling",
+      "type": "0",
+      "parent_id": "17",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "scheduling:entry:view",
+      "required_permission_id": "NULL",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "312",
+      "tenant_id": "NULL",
+      "resource_level": "PLATFORM",
+      "name": "system",
+      "title": "系统管理",
+      "path": "/system",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "system:tenant:list",
+      "required_permission_id": "191",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "317",
+      "tenant_id": "NULL",
+      "resource_level": "PLATFORM",
+      "name": "profile",
+      "title": "个人页",
+      "path": "/profile",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "profile:entry:view",
+      "required_permission_id": "79",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "321",
+      "tenant_id": "NULL",
+      "resource_level": "PLATFORM",
+      "name": "exception",
+      "title": "异常页",
+      "path": "/exception",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0001",
+      "permission": "exception:entry:view",
+      "required_permission_id": "83",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "322",
+      "tenant_id": "NULL",
+      "resource_level": "PLATFORM",
+      "name": "monitor",
+      "title": "高级工具",
+      "path": "/monitor",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "monitor:view",
+      "required_permission_id": "84",
+      "requirements_revision": "0"
+    },
+    {
+      "id": "970",
+      "tenant_id": "3",
+      "resource_level": "TENANT",
+      "name": "scheduling",
+      "title": "调度中心",
+      "path": "/scheduling",
+      "type": "0",
+      "parent_id": "NULL",
+      "enabled": "1",
+      "hidden": "\u0000",
+      "permission": "scheduling:entry:view",
+      "required_permission_id": "NULL",
+      "requirements_revision": "0"
+    }
+  ],
+  "children": [
+    {
+      "id": "5",
+      "tenant_id": "1",
+      "name": "role",
+      "path": "/system/role",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "6",
+      "tenant_id": "1",
+      "name": "menu",
+      "path": "/system/menu",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "7",
+      "tenant_id": "1",
+      "name": "resource",
+      "path": "/system/resource",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "8",
+      "tenant_id": "1",
+      "name": "user",
+      "path": "/system/user",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "43",
+      "tenant_id": "1",
+      "name": "dict",
+      "path": "/system/dict",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "44",
+      "tenant_id": "1",
+      "name": "idempotentOps",
+      "path": "/ops/idempotent",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "564",
+      "tenant_id": "1",
+      "name": "tenant",
+      "path": "/system/tenant",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "566",
+      "tenant_id": "1",
+      "name": "authenticationAudit",
+      "path": "/system/audit/authentication",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "567",
+      "tenant_id": "1",
+      "name": "organization",
+      "path": "/system/org",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "568",
+      "tenant_id": "1",
+      "name": "dataScope",
+      "path": "/system/datascope",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "569",
+      "tenant_id": "1",
+      "name": "authorizationAudit",
+      "path": "/system/audit/authorization",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "570",
+      "tenant_id": "1",
+      "name": "roleConstraint",
+      "path": "/system/role/constraint",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "4366",
+      "tenant_id": "1",
+      "name": "numbering-rule",
+      "path": "/system/numbering",
+      "type": "1",
+      "parent_id": "2",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "12",
+      "tenant_id": "1",
+      "name": "profile-center",
+      "path": "/profile/center",
+      "type": "1",
+      "parent_id": "3",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "13",
+      "tenant_id": "1",
+      "name": "profile-setting",
+      "path": "/profile/setting",
+      "type": "1",
+      "parent_id": "3",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "9",
+      "tenant_id": "1",
+      "name": "exception-403",
+      "path": "/exception/403",
+      "type": "1",
+      "parent_id": "4",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "10",
+      "tenant_id": "1",
+      "name": "exception-404",
+      "path": "/exception/404",
+      "type": "1",
+      "parent_id": "4",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "11",
+      "tenant_id": "1",
+      "name": "exception-500",
+      "path": "/exception/500",
+      "type": "1",
+      "parent_id": "4",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "18",
+      "tenant_id": "1",
+      "name": "platform-token-debug",
+      "path": "/platform/token-debug",
+      "type": "1",
+      "parent_id": "17",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "20",
+      "tenant_id": "1",
+      "name": "process",
+      "path": "/process",
+      "type": "0",
+      "parent_id": "17",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "25",
+      "tenant_id": "1",
+      "name": "scheduling",
+      "path": "/scheduling",
+      "type": "0",
+      "parent_id": "17",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "30",
+      "tenant_id": "1",
+      "name": "exportTask",
+      "path": "/export/task",
+      "type": "1",
+      "parent_id": "17",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "31",
+      "tenant_id": "1",
+      "name": "exportTestData",
+      "path": "/export/testData",
+      "type": "1",
+      "parent_id": "17",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "19",
+      "tenant_id": "1",
+      "name": "modeling",
+      "path": "/process/modeling",
+      "type": "1",
+      "parent_id": "20",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "21",
+      "tenant_id": "1",
+      "name": "deployment",
+      "path": "/process/deployment",
+      "type": "1",
+      "parent_id": "20",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "22",
+      "tenant_id": "1",
+      "name": "definition",
+      "path": "/process/definition",
+      "type": "1",
+      "parent_id": "20",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "23",
+      "tenant_id": "1",
+      "name": "instance",
+      "path": "/process/instance",
+      "type": "1",
+      "parent_id": "20",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "24",
+      "tenant_id": "1",
+      "name": "task",
+      "path": "/process/task",
+      "type": "1",
+      "parent_id": "20",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "38",
+      "tenant_id": "1",
+      "name": "schedulingDag",
+      "path": "/scheduling/chain",
+      "type": "1",
+      "parent_id": "25",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "39",
+      "tenant_id": "1",
+      "name": "schedulingTask",
+      "path": "/scheduling/task",
+      "type": "1",
+      "parent_id": "25",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "40",
+      "tenant_id": "1",
+      "name": "schedulingTaskType",
+      "path": "/scheduling/task-type",
+      "type": "1",
+      "parent_id": "25",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "41",
+      "tenant_id": "1",
+      "name": "schedulingDagHistory",
+      "path": "/scheduling/chain/history",
+      "type": "1",
+      "parent_id": "25",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "42",
+      "tenant_id": "1",
+      "name": "schedulingAudit",
+      "path": "/scheduling/audit",
+      "type": "1",
+      "parent_id": "25",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "295",
+      "tenant_id": "NULL",
+      "name": "platformUsers",
+      "path": "/platform/users",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "308",
+      "tenant_id": "NULL",
+      "name": "role",
+      "path": "/system/role",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "313",
+      "tenant_id": "NULL",
+      "name": "menu",
+      "path": "/system/menu",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "318",
+      "tenant_id": "NULL",
+      "name": "resource",
+      "path": "/system/resource",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "323",
+      "tenant_id": "NULL",
+      "name": "platformDicts",
+      "path": "/platform/dicts",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "645",
+      "tenant_id": "NULL",
+      "name": "organization",
+      "path": "/system/org",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "646",
+      "tenant_id": "NULL",
+      "name": "tenant",
+      "path": "/system/tenant",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "647",
+      "tenant_id": "NULL",
+      "name": "idempotentOps",
+      "path": "/ops/idempotent",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "648",
+      "tenant_id": "NULL",
+      "name": "authorizationAudit",
+      "path": "/system/audit/authorization",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "649",
+      "tenant_id": "NULL",
+      "name": "authenticationAudit",
+      "path": "/system/audit/authentication",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "650",
+      "tenant_id": "NULL",
+      "name": "dataScope",
+      "path": "/system/datascope",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "652",
+      "tenant_id": "NULL",
+      "name": "platformRoleConstraints",
+      "path": "/platform/role-constraints",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "653",
+      "tenant_id": "NULL",
+      "name": "platformRoleAssignmentRequests",
+      "path": "/platform/role-assignment-requests",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "4367",
+      "tenant_id": "NULL",
+      "name": "numbering-rule",
+      "path": "/system/numbering",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "4411",
+      "tenant_id": "NULL",
+      "name": "platformPolicyProposals",
+      "path": "/platform/policies",
+      "type": "1",
+      "parent_id": "312",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "310",
+      "tenant_id": "NULL",
+      "name": "profile-center",
+      "path": "/profile/center",
+      "type": "1",
+      "parent_id": "317",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "315",
+      "tenant_id": "NULL",
+      "name": "profile-setting",
+      "path": "/profile/setting",
+      "type": "1",
+      "parent_id": "317",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "309",
+      "tenant_id": "NULL",
+      "name": "exception-403",
+      "path": "/exception/403",
+      "type": "1",
+      "parent_id": "321",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "314",
+      "tenant_id": "NULL",
+      "name": "exception-404",
+      "path": "/exception/404",
+      "type": "1",
+      "parent_id": "321",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "319",
+      "tenant_id": "NULL",
+      "name": "exception-500",
+      "path": "/exception/500",
+      "type": "1",
+      "parent_id": "321",
+      "enabled": "0",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "296",
+      "tenant_id": "NULL",
+      "name": "platform-token-debug",
+      "path": "/platform/token-debug",
+      "type": "1",
+      "parent_id": "322",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "298",
+      "tenant_id": "NULL",
+      "name": "process",
+      "path": "/platform/process",
+      "type": "1",
+      "parent_id": "322",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "305",
+      "tenant_id": "NULL",
+      "name": "exportTask",
+      "path": "/export/task",
+      "type": "1",
+      "parent_id": "322",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "306",
+      "tenant_id": "NULL",
+      "name": "exportTestData",
+      "path": "/export/testData",
+      "type": "1",
+      "parent_id": "322",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "320",
+      "tenant_id": "NULL",
+      "name": "scheduling",
+      "path": "/platform/scheduling",
+      "type": "1",
+      "parent_id": "322",
+      "enabled": "1",
+      "hidden": "\u0000"
+    },
+    {
+      "id": "971",
+      "tenant_id": "3",
+      "name": "schedulingDagHistory",
+      "path": "/scheduling/chain/history",
+      "type": "1",
+      "parent_id": "970",
+      "enabled": "1",
+      "hidden": "\u0000"
+    }
+  ],
+  "grants": [
+    {
+      "role_id": "21",
+      "carrier_type": "MENU",
+      "carrier_id": "2",
+      "created_at": "2026-10-16 18:11:51.939866",
+      "created_by": "1"
+    },
+    {
+      "role_id": "5",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "6",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "16",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "17",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "18",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "19",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "21",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "23",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "25",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4075",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4077",
+      "carrier_type": "MENU",
+      "carrier_id": "3",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "5",
+      "carrier_type": "MENU",
+      "carrier_id": "17",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "21",
+      "carrier_type": "MENU",
+      "carrier_id": "17",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "5",
+      "carrier_type": "MENU",
+      "carrier_id": "20",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "21",
+      "carrier_type": "MENU",
+      "carrier_id": "20",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "5",
+      "carrier_type": "MENU",
+      "carrier_id": "25",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "21",
+      "carrier_type": "MENU",
+      "carrier_id": "25",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1040",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1050",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1396",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4083",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4084",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4091",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4092",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4093",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4164",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-21 18:27:21.853161",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4165",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-21 18:27:21.893152",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4170",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-21 21:40:31.357039",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4171",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-21 21:40:31.368477",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4172",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-21 23:34:44.234127",
+      "created_by": "1481"
+    },
+    {
+      "role_id": "4177",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-21 23:42:26.487260",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4178",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-21 23:42:26.499154",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4181",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-22 12:28:21.068693",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4182",
+      "carrier_type": "MENU",
+      "carrier_id": "312",
+      "created_at": "2026-10-22 12:28:21.102380",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1040",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1050",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1378",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1396",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "2018",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "2019",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "2020",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4076",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4078",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4080",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4081",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4083",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4084",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4089",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4091",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4092",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4093",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-18 15:48:43.800959",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "4172",
+      "carrier_type": "MENU",
+      "carrier_id": "317",
+      "created_at": "2026-10-21 23:32:52.059231",
+      "created_by": "1481"
+    },
+    {
+      "role_id": "1040",
+      "carrier_type": "MENU",
+      "carrier_id": "322",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1050",
+      "carrier_type": "MENU",
+      "carrier_id": "322",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "1396",
+      "carrier_type": "MENU",
+      "carrier_id": "322",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    },
+    {
+      "role_id": "683",
+      "carrier_type": "MENU",
+      "carrier_id": "970",
+      "created_at": "2026-10-16 09:33:17.081853",
+      "created_by": "NULL"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "2",
+      "tenant_id": "1",
+      "menu_id": "2",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "2",
+      "negated": "0",
+      "created_at": "2025-06-27 13:40:46",
+      "created_by": "1",
+      "updated_at": "2025-06-27 13:40:46",
+      "updated_by": "NULL",
+      "permission_code": "system:entry:view",
+      "enabled": "0"
+    },
+    {
+      "id": "3",
+      "tenant_id": "1",
+      "menu_id": "3",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "3",
+      "negated": "0",
+      "created_at": "2025-06-27 13:40:46",
+      "created_by": "1",
+      "updated_at": "2025-06-27 13:40:46",
+      "updated_by": "NULL",
+      "permission_code": "profile:entry:view",
+      "enabled": "0"
+    },
+    {
+      "id": "4",
+      "tenant_id": "1",
+      "menu_id": "4",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "4",
+      "negated": "0",
+      "created_at": "2025-06-27 13:40:46",
+      "created_by": "1",
+      "updated_at": "2025-12-27 16:06:21",
+      "updated_by": "NULL",
+      "permission_code": "exception:entry:view",
+      "enabled": "0"
+    },
+    {
+      "id": "14",
+      "tenant_id": "1",
+      "menu_id": "17",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "14",
+      "negated": "0",
+      "created_at": "2025-06-30 17:10:49",
+      "created_by": "1",
+      "updated_at": "2025-12-15 21:59:20",
+      "updated_by": "NULL",
+      "permission_code": "monitor:view",
+      "enabled": "0"
+    },
+    {
+      "id": "219",
+      "tenant_id": "1",
+      "menu_id": "20",
+      "requirement_group": "2",
+      "sort_order": "1",
+      "permission_id": "377",
+      "negated": "0",
+      "created_at": "2025-08-31 22:21:03",
+      "created_by": "1",
+      "updated_at": "2026-04-21 12:46:40",
+      "updated_by": "NULL",
+      "permission_code": "workflow:instance:control",
+      "enabled": "0"
+    },
+    {
+      "id": "220",
+      "tenant_id": "1",
+      "menu_id": "20",
+      "requirement_group": "1",
+      "sort_order": "1",
+      "permission_id": "376",
+      "negated": "0",
+      "created_at": "2025-08-31 22:21:03",
+      "created_by": "1",
+      "updated_at": "2026-04-21 12:46:40",
+      "updated_by": "NULL",
+      "permission_code": "workflow:console:config",
+      "enabled": "0"
+    },
+    {
+      "id": "221",
+      "tenant_id": "1",
+      "menu_id": "20",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "375",
+      "negated": "0",
+      "created_at": "2025-08-31 22:21:03",
+      "created_by": "1",
+      "updated_at": "2026-04-21 12:46:40",
+      "updated_by": "NULL",
+      "permission_code": "workflow:console:view",
+      "enabled": "0"
+    },
+    {
+      "id": "4979",
+      "tenant_id": "1",
+      "menu_id": "25",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "1856",
+      "negated": "0",
+      "created_at": "2026-08-29 23:39:56",
+      "created_by": "NULL",
+      "updated_at": "2026-08-29 23:39:56",
+      "updated_by": "NULL",
+      "permission_code": "scheduling:entry:view",
+      "enabled": "0"
+    },
+    {
+      "id": "1449",
+      "tenant_id": "NULL",
+      "menu_id": "312",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "191",
+      "negated": "0",
+      "created_at": "2026-08-01 21:17:12",
+      "created_by": "NULL",
+      "updated_at": "2026-08-01 21:17:12",
+      "updated_by": "NULL",
+      "permission_code": "system:tenant:list",
+      "enabled": "0"
+    },
+    {
+      "id": "57",
+      "tenant_id": "NULL",
+      "menu_id": "317",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "79",
+      "negated": "0",
+      "created_at": "2026-03-22 12:49:05",
+      "created_by": "NULL",
+      "updated_at": "2026-03-22 12:49:05",
+      "updated_by": "NULL",
+      "permission_code": "profile:entry:view",
+      "enabled": "0"
+    },
+    {
+      "id": "61",
+      "tenant_id": "NULL",
+      "menu_id": "321",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "83",
+      "negated": "0",
+      "created_at": "2026-03-22 12:49:05",
+      "created_by": "NULL",
+      "updated_at": "2026-03-22 12:49:05",
+      "updated_by": "NULL",
+      "permission_code": "exception:entry:view",
+      "enabled": "0"
+    },
+    {
+      "id": "62",
+      "tenant_id": "NULL",
+      "menu_id": "322",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "84",
+      "negated": "0",
+      "created_at": "2026-03-22 12:49:05",
+      "created_by": "NULL",
+      "updated_at": "2026-03-22 12:49:05",
+      "updated_by": "NULL",
+      "permission_code": "monitor:view",
+      "enabled": "0"
+    },
+    {
+      "id": "4977",
+      "tenant_id": "3",
+      "menu_id": "970",
+      "requirement_group": "0",
+      "sort_order": "1",
+      "permission_id": "2575",
+      "negated": "0",
+      "created_at": "2026-08-29 23:39:56",
+      "created_by": "NULL",
+      "updated_at": "2026-08-29 23:39:56",
+      "updated_by": "NULL",
+      "permission_code": "scheduling:entry:view",
+      "enabled": "0"
+    }
+  ],
+  "receipt_tables": [
+    {
+      "Tables_in_tiny_web (%conversion%receipt%)": "organization_affiliation_conversion_receipt"
+    },
+    {
+      "Tables_in_tiny_web (%conversion%receipt%)": "pbac_conversion_batch_receipt"
+    },
+    {
+      "Tables_in_tiny_web (%conversion%receipt%)": "pbac_conversion_carrier_receipt"
+    },
+    {
+      "Tables_in_tiny_web (%conversion%receipt%)": "pbac_conversion_navigation_receipt"
+    },
+    {
+      "Tables_in_tiny_web (%conversion%receipt%)": "pbac_conversion_retirement_receipt"
+    }
+  ],
+  "replacements": [
+    {
+      "id": "20671",
+      "tenant_id": "NULL",
+      "permission_code": "navigation:menu:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20666",
+      "tenant_id": "1",
+      "permission_code": "navigation:menu:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20667",
+      "tenant_id": "3",
+      "permission_code": "navigation:menu:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20668",
+      "tenant_id": "5",
+      "permission_code": "navigation:menu:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20669",
+      "tenant_id": "6",
+      "permission_code": "navigation:menu:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20670",
+      "tenant_id": "7",
+      "permission_code": "navigation:menu:read",
+      "enabled": "1"
+    },
+    {
+      "id": "21131",
+      "tenant_id": "NULL",
+      "permission_code": "platform:scheduling:task:list",
+      "enabled": "1"
+    },
+    {
+      "id": "20817",
+      "tenant_id": "NULL",
+      "permission_code": "platform:tenant:list",
+      "enabled": "1"
+    },
+    {
+      "id": "21117",
+      "tenant_id": "1",
+      "permission_code": "scheduling:task:list",
+      "enabled": "1"
+    },
+    {
+      "id": "21118",
+      "tenant_id": "3",
+      "permission_code": "scheduling:task:list",
+      "enabled": "1"
+    },
+    {
+      "id": "21119",
+      "tenant_id": "5",
+      "permission_code": "scheduling:task:list",
+      "enabled": "1"
+    },
+    {
+      "id": "21120",
+      "tenant_id": "6",
+      "permission_code": "scheduling:task:list",
+      "enabled": "1"
+    },
+    {
+      "id": "21121",
+      "tenant_id": "7",
+      "permission_code": "scheduling:task:list",
+      "enabled": "1"
+    },
+    {
+      "id": "20303",
+      "tenant_id": "NULL",
+      "permission_code": "workflow:engine:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20165",
+      "tenant_id": "NULL",
+      "permission_code": "workflow:instance:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20160",
+      "tenant_id": "1",
+      "permission_code": "workflow:instance:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20161",
+      "tenant_id": "3",
+      "permission_code": "workflow:instance:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20162",
+      "tenant_id": "5",
+      "permission_code": "workflow:instance:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20163",
+      "tenant_id": "6",
+      "permission_code": "workflow:instance:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20164",
+      "tenant_id": "7",
+      "permission_code": "workflow:instance:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20259",
+      "tenant_id": "NULL",
+      "permission_code": "workflow:model:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20254",
+      "tenant_id": "1",
+      "permission_code": "workflow:model:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20255",
+      "tenant_id": "3",
+      "permission_code": "workflow:model:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20256",
+      "tenant_id": "5",
+      "permission_code": "workflow:model:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20257",
+      "tenant_id": "6",
+      "permission_code": "workflow:model:read",
+      "enabled": "1"
+    },
+    {
+      "id": "20258",
+      "tenant_id": "7",
+      "permission_code": "workflow:model:read",
+      "enabled": "1"
+    }
+  ]
+}

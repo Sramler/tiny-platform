@@ -1,0 +1,42 @@
+[
+  {
+    "requestId": "35850.14557",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14579",
+    "url": "http://localhost:5173/sys/roles?name=&code=&page=0&size=10",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14578",
+    "url": "http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fsystem%2Frole",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14580",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14581",
+    "url": "http://localhost:5173/sys/roles?name=&code=&page=0&size=10",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14583",
+    "url": "http://localhost:5173/sys/roles/1050/permissions",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14584",
+    "url": "http://localhost:5173/sys/permissions",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14582",
+    "url": "http://localhost:5173/sys/roles/1050/navigation-grants",
+    "status": 200
+  }
+]

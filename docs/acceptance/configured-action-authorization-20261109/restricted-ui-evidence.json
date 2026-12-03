@@ -1,0 +1,32 @@
+{
+  "actorId": 3305,
+  "roleId": 4199,
+  "targets": {
+    "A": 9891,
+    "B": 9892
+  },
+  "save": {
+    "operation": "restricted-ui-save",
+    "target": 9891,
+    "method": "PUT",
+    "status": 204
+  },
+  "readBack": {
+    "operation": "restricted-ui-read-back",
+    "status": 200,
+    "title": "专用编辑验收页面保存 A"
+  },
+  "afterRevocation": {
+    "operation": "same-browser-after-revocation",
+    "editButtons": 0,
+    "viewDrawer": 1,
+    "current": 200,
+    "view": 200,
+    "edit": 403
+  },
+  "screenshots": [
+    "output/playwright/configured-action-20261109/restricted-edit-readback.png",
+    "output/playwright/configured-action-20261109/restricted-revoked-view.png"
+  ],
+  "note": "Readonly drawer renders the authorized list definition. Independent API read status is separately verified; API_ENDPOINT restricted lifecycle is not implied."
+}

@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 236-numbering-reservation-expiry-cluster-lease
+      author: codex
+      changes:
+        - createTable:
+            tableName: numbering_reservation_expiry_lease
+            columns:
+              - column: { name: tenant_id, type: VARCHAR(64), constraints: { primaryKey: true, nullable: false } }
+              - column: { name: lease_version, type: BIGINT, defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: lease_until, type: DATETIME(6) }
+              - column: { name: next_scan_at, type: DATETIME(6), constraints: { nullable: false } }
+              - column: { name: attempts, type: BIGINT, defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: last_error, type: VARCHAR(500) }
+              - column: { name: created_at, type: DATETIME(6), constraints: { nullable: false } }
+              - column: { name: updated_at, type: DATETIME(6), constraints: { nullable: false } }
+        - createIndex:
+            tableName: numbering_reservation_expiry_lease
+            indexName: idx_numbering_expiry_lease_due
+            columns:
+              - column: { name: next_scan_at }
+              - column: { name: lease_until }

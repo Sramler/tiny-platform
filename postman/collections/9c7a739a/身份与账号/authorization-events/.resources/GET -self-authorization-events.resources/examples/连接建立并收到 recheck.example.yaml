@@ -1,0 +1,21 @@
+$kind: http-example
+id: c0a4129e-8299-558e-949e-6cf7358b03fb
+request:
+  url: "{{baseUrl}}/self/authorization/events"
+  method: GET
+  headers:
+    Accept: text/event-stream
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Cache-Control: no-store
+    Content-Type: text/event-stream
+    X-Accel-Buffering: no
+  body:
+    type: text
+    content: |+
+      event:recheck
+      data:{}
+
+order: 1000

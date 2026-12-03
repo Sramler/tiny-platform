@@ -1,0 +1,30 @@
+$kind: http-request
+id: aaf0655d-ae52-59e4-b63c-8738f61138cb
+name: GET /csrf
+description: |-
+  取得同源 Web 请求使用的 CSRF token。
+
+  请求：GET /csrf。无需路径参数、查询参数、请求体或 CSRF 请求头。浏览器在同源请求中处理 Cookie。
+
+  成功响应：200，JSON 对象。
+  - token（字符串）：后续写请求中的 CSRF 值。
+  - headerName（字符串）：发送 token 时使用的请求头名，例如 X-XSRF-TOKEN。
+  - parameterName（字符串）：表单字段名，例如 _csrf。
+
+  调用顺序：先请求 /csrf，再在同源 POST、PUT、PATCH 或 DELETE 中设置响应指定的请求头。例如 fetch(url, { method: "POST", headers: { [headerName]: token } })。业务接口所需的会话、权限及请求体仍按各自契约提供。
+
+  保存的响应示例使用占位 token，实际请求须从服务端获取。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/CsrfController.java:15`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/csrf"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('CSRF endpoint returns token and header name', function () { pm.response.to.have.status(200); const b = pm.response.json(); pm.expect(b.token).to.be.a('string').and.not.empty; pm.expect(b.headerName).to.be.a('string').and.not.empty; });
+      if (pm.response.code === 200) { const b = pm.response.json(); pm.variables.set('csrfToken', b.token); pm.variables.set('csrfHeaderName', b.headerName); }
+    language: text/javascript
+examples: ./.resources/GET -csrf.resources/examples
+order: 1000

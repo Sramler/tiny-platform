@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "prepare-create",
+    "status": 403
+  },
+  {
+    "stage": "prepare-create",
+    "status": 200
+  },
+  {
+    "stage": "commit-create",
+    "status": 200
+  },
+  {
+    "stage": "read-created",
+    "status": 200,
+    "id": "9",
+    "revision": "1"
+  },
+  {
+    "stage": "prepare-update",
+    "status": 200
+  },
+  {
+    "stage": "commit-update",
+    "status": 200
+  },
+  {
+    "stage": "prepare-update",
+    "status": 403
+  },
+  {
+    "stage": "denial-readback-unchanged",
+    "status": 200,
+    "revision": "2"
+  },
+  {
+    "stage": "prepare-delete",
+    "status": 200
+  },
+  {
+    "stage": "commit-delete",
+    "status": 200
+  },
+  {
+    "stage": "cleanup",
+    "status": 200,
+    "remainingOriginalIdsUnchanged": true
+  }
+]

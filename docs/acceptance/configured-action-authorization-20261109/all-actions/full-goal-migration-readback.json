@@ -1,0 +1,254 @@
+{
+  "capturedAt": "2026-11-09T15:33:27.925628+00:00",
+  "mode": "read-only; consistent-snapshot SQL then protected-row hash cross-check; no data writes",
+  "deployment": {
+    "database": "tiny_web",
+    "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310"
+  },
+  "liquibase": [
+    {
+      "id": "511-handler-result-disposition",
+      "kind": "changelog",
+      "type": "EXECUTED",
+      "order": 704,
+      "author": "tiny-platform",
+      "checksum": "9:f7247743096a12007a8c002ac345e3a3",
+      "executed": "2026-11-09 23:19:18.000000"
+    },
+    {
+      "id": "512-api-composite-execution-requirements",
+      "kind": "changelog",
+      "type": "EXECUTED",
+      "order": 705,
+      "author": "tiny-platform",
+      "checksum": "9:e263e857bcf95fc34f768bc3f96d6b7f",
+      "executed": "2026-11-09 23:19:19.000000"
+    }
+  ],
+  "heads": {
+    "policyEpoch": 17,
+    "configurationDigest": "81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886",
+    "configurationRevision": 5
+  },
+  "migration512": {
+    "receiptCreatedAt": "2026-11-09 23:19:19.494179",
+    "receiptSha256": "658212017b1f4d9f2946dfc3513b9879e42cb2b7b8d7b60a60f168d83af1f594",
+    "sqlAndPythonShaMatch": true,
+    "endpointCount": 72,
+    "beforeRequirementCount": 72,
+    "afterRequirementCount": 192,
+    "addedRequirementCount": 120,
+    "originalRequirementIdsPreserved": true,
+    "primaryReferencesPreserved": true,
+    "requirementRevisionsAdvancedOnce": true,
+    "liveRequirementIdsMatchReceipt": true,
+    "groupAndNegationPreserved": true
+  },
+  "migration511": {
+    "table": "scheduling_handler_result_disposition",
+    "rowCount": 0,
+    "engine": "InnoDB",
+    "indexes": [
+      {
+        "kind": "index",
+        "name": "PRIMARY",
+        "column": "control_id",
+        "sequence": 1,
+        "nonUnique": 0
+      },
+      {
+        "kind": "index",
+        "name": "uk_handler_result_disposition",
+        "column": "scope_id",
+        "sequence": 1,
+        "nonUnique": 0
+      },
+      {
+        "kind": "index",
+        "name": "uk_handler_result_disposition",
+        "column": "instance_id",
+        "sequence": 2,
+        "nonUnique": 0
+      },
+      {
+        "kind": "index",
+        "name": "uk_handler_result_disposition",
+        "column": "attempt_no",
+        "sequence": 3,
+        "nonUnique": 0
+      },
+      {
+        "kind": "index",
+        "name": "uk_handler_result_disposition",
+        "column": "execution_epoch",
+        "sequence": 4,
+        "nonUnique": 0
+      }
+    ],
+    "constraints": [
+      {
+        "kind": "constraint",
+        "name": "ck_handler_result_disposition_document",
+        "type": "CHECK"
+      },
+      {
+        "kind": "constraint",
+        "name": "fk_handler_result_disposition_control",
+        "type": "FOREIGN KEY"
+      },
+      {
+        "kind": "constraint",
+        "name": "PRIMARY",
+        "type": "PRIMARY KEY"
+      },
+      {
+        "kind": "constraint",
+        "name": "uk_handler_result_disposition",
+        "type": "UNIQUE"
+      }
+    ],
+    "scopeColumn": {
+      "kind": "scopeColumn",
+      "extra": "STORED GENERATED",
+      "expression": "coalesce(`tenant_id`,0)"
+    },
+    "immutableTriggers": [
+      {
+        "kind": "trigger",
+        "name": "scheduling_handler_result_disposition_immutable_delete",
+        "event": "DELETE",
+        "timing": "BEFORE",
+        "statement": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Handler result disposition receipt is immutable'"
+      },
+      {
+        "kind": "trigger",
+        "name": "scheduling_handler_result_disposition_immutable_update",
+        "event": "UPDATE",
+        "timing": "BEFORE",
+        "statement": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Handler result disposition receipt is immutable'"
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_operation_configuration_receipt_no_delete",
+        "event": "DELETE",
+        "timing": "BEFORE",
+        "statement": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Operation configuration migration receipts are immutable'"
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_operation_configuration_receipt_no_update",
+        "event": "UPDATE",
+        "timing": "BEFORE",
+        "statement": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Operation configuration migration receipts are immutable'"
+      }
+    ]
+  },
+  "protectedRows": {
+    "role": {
+      "beforeRows": 122,
+      "afterRows": 122,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    },
+    "role_permission": {
+      "beforeRows": 941,
+      "afterRows": 941,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    },
+    "role_navigation_grant": {
+      "beforeRows": 418,
+      "afterRows": 421,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 3
+    },
+    "pbac_grant_condition": {
+      "beforeRows": 941,
+      "afterRows": 941,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    },
+    "pbac_source_authorization": {
+      "beforeRows": 876,
+      "afterRows": 876,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    },
+    "pbac_source_authorization_receipt": {
+      "beforeRows": 950,
+      "afterRows": 950,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    },
+    "permission": {
+      "beforeRows": 1597,
+      "afterRows": 1597,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    },
+    "role_assignment": {
+      "beforeRows": 43,
+      "afterRows": 43,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    },
+    "user": {
+      "beforeRows": 27,
+      "afterRows": 27,
+      "changedOrMissingPreexistingRows": 0,
+      "newRows": 0
+    }
+  },
+  "expectedNavigationOnlyException": {
+    "newRows": [
+      {
+        "role": 1040,
+        "carrierType": "UI_ACTION",
+        "carrierId": 9435
+      },
+      {
+        "role": 1040,
+        "carrierType": "UI_ACTION",
+        "carrierId": 9436
+      },
+      {
+        "role": 1040,
+        "carrierType": "UI_ACTION",
+        "carrierId": 9437
+      }
+    ],
+    "formalCommandReceipt": {
+      "kind": "navigationReceipt",
+      "role": 1040,
+      "actor": 1481,
+      "revision": 26,
+      "commandId": "99bdc194-cf1b-461d-8ac8-47afb6021646"
+    },
+    "attribution": "Earlier dictionary UI navigation save; not 511/512; no business permissions added",
+    "evidence": "dictionary-display-repair.json"
+  },
+  "apiContractGate": {
+    "capturedAt": "2026-11-09T15:20:26.229294Z",
+    "installedPoints": 523,
+    "reviewedPoints": 454,
+    "endpointCount": 1607,
+    "invalidCount": 0,
+    "unreviewedEndpointCount": 0,
+    "classificationCounts": {
+      "AUTHENTICATION_PROTOCOL": 2,
+      "REVIEWED": 1585,
+      "TEMPLATE_NOT_RUNTIME": 20
+    },
+    "configurationFingerprint": "5:81bbf7a09ff32aa6b199ff865fdc6a978f952b4d0f372d7549098bc57996a886"
+  },
+  "evidenceFiles": {
+    "full-entry-contract-final.json": "65dae53c48010a85ce923f302e37755f906cd657e2a50346a97586d8c010cc22",
+    "full-goal-protected-before.json.gz": "0262a8a1633664055abc882a4044f50df16cb9d686d7f991738cefc5003cc281",
+    "full-goal-protected-after.json": "20307498d8f780c04e09f83eb897a7afc5c213dab11f7754accbbd2928bc11ad",
+    "dictionary-display-repair.json": "520621d7aa3934968c07db28ae808db4b35b6756f7e08e7dfafc72f2a5b836ea"
+  },
+  "limitations": [
+    "Validates formal migration persistence and protected data; does not prove disposition execution or all business authorization paths.",
+    "Three explicitly authorized dictionary navigation grants precede migration; all preexisting protected rows and all business permission bindings remain unchanged."
+  ]
+}

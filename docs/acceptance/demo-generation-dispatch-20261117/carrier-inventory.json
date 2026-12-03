@@ -1,0 +1,44 @@
+{
+  "origin": "READ_ONLY_DATABASE",
+  "identity": [
+    "tiny_web",
+    "dc67ad14-9914-11f0-8286-9863279b9310"
+  ],
+  "capturedAt": "2026-11-17T02:26:45.826990+00:00",
+  "results": {
+    "carriers": [
+      [
+        "22179",
+        "NULL",
+        "PLATFORM",
+        "native-demo-generate-commit"
+      ],
+      [
+        "22180",
+        "1",
+        "TENANT",
+        "native-demo-generate-commit"
+      ]
+    ],
+    "owners": [
+      [
+        "9575",
+        "NULL",
+        "PLATFORM",
+        "demo-usage-generate",
+        "/export/testData",
+        "306",
+        "NULL"
+      ],
+      [
+        "9589",
+        "1",
+        "TENANT",
+        "demo-usage-generate",
+        "/export/testData",
+        "31",
+        "NULL"
+      ]
+    ]
+  }
+}

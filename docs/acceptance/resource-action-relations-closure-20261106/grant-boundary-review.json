@@ -1,0 +1,186 @@
+{
+  "proof": {
+    "id": "migration:source-authorization:13:52043",
+    "scope": {
+      "id": "platform",
+      "kind": "PLATFORM"
+    },
+    "action": "access:ui-action:requirements:change",
+    "resourceType": "ui-action-requirement",
+    "allowPolicies": [
+      {
+        "id": "human-finite-source-330",
+        "scope": {
+          "id": "platform",
+          "kind": "PLATFORM"
+        },
+        "action": "access:ui-action:requirements:change",
+        "effect": "ALLOW",
+        "condition": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "any",
+              "conditions": [
+                {
+                  "kind": "equal",
+                  "expected": {
+                    "kind": "text",
+                    "value": "1301"
+                  },
+                  "attribute": {
+                    "name": "id",
+                    "namespace": "SUBJECT"
+                  }
+                },
+                {
+                  "kind": "equal",
+                  "expected": {
+                    "kind": "text",
+                    "value": "1304"
+                  },
+                  "attribute": {
+                    "name": "id",
+                    "namespace": "SUBJECT"
+                  }
+                },
+                {
+                  "kind": "equal",
+                  "expected": {
+                    "kind": "text",
+                    "value": "1481"
+                  },
+                  "attribute": {
+                    "name": "id",
+                    "namespace": "SUBJECT"
+                  }
+                },
+                {
+                  "kind": "equal",
+                  "expected": {
+                    "kind": "text",
+                    "value": "1495"
+                  },
+                  "attribute": {
+                    "name": "id",
+                    "namespace": "SUBJECT"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "any",
+                  "conditions": [
+                    {
+                      "kind": "not",
+                      "condition": {
+                        "kind": "constant",
+                        "value": true
+                      }
+                    },
+                    {
+                      "kind": "constant",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "constant",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [],
+        "resourceType": "ui-action-requirement"
+      }
+    ]
+  },
+  "database": "tiny_web",
+  "revision": 1,
+  "condition": {
+    "kind": "all",
+    "conditions": [
+      {
+        "kind": "equal",
+        "expected": {
+          "kind": "text",
+          "value": "1481"
+        },
+        "attribute": {
+          "name": "id",
+          "namespace": "SUBJECT"
+        }
+      },
+      {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "not",
+                "condition": {
+                  "kind": "constant",
+                  "value": true
+                }
+              },
+              {
+                "kind": "constant",
+                "value": true
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "capturedAt": "2026-11-06 11:49:05.000000",
+  "serverUuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+  "assignments": [
+    {
+      "id": 4212,
+      "end": null,
+      "start": "2026-10-14 22:35:04.000000",
+      "status": "ACTIVE",
+      "scopeType": "PLATFORM",
+      "principalId": 1481,
+      "principalType": "USER"
+    },
+    {
+      "id": 4214,
+      "end": null,
+      "start": "2026-10-14 23:14:37.000000",
+      "status": "ACTIVE",
+      "scopeType": "PLATFORM",
+      "principalId": 3287,
+      "principalType": "USER"
+    }
+  ],
+  "schemasEqual": 1,
+  "hierarchyEdges": 0,
+  "mode": "READ_ONLY",
+  "proposedPermissionId": 20703,
+  "proposedCondition": {
+    "kind": "equal",
+    "attribute": {
+      "namespace": "SUBJECT",
+      "name": "id"
+    },
+    "expected": {
+      "kind": "text",
+      "value": "1481"
+    }
+  },
+  "reason": "Existing native condition restricts subject to 1481; historical allow permits 1301/1304/1481/1495 and otherwise tautological conditions, so intersection is exactly SUBJECT.id=1481. No object predicates or obligations. Do not grant constant true to both role recipients.",
+  "conditionDocument": "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}}",
+  "writesToDatabase": false
+}

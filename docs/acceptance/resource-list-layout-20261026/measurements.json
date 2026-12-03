@@ -1,0 +1,200 @@
+{
+  "role": [
+    {
+      "class": "content-container",
+      "h": 750,
+      "padding": "0px",
+      "w": 1448,
+      "x": 216,
+      "y": 106
+    },
+    {
+      "class": "form-container",
+      "h": 81,
+      "padding": "24px",
+      "w": 1448,
+      "x": 216,
+      "y": 106
+    },
+    {
+      "class": "toolbar-container",
+      "h": 51,
+      "padding": "8px 24px",
+      "w": 1448,
+      "x": 216,
+      "y": 187
+    },
+    {
+      "class": "table-scroll-container",
+      "h": 561,
+      "padding": "0px 0px 12px",
+      "w": 1448,
+      "x": 216,
+      "y": 238
+    },
+    {
+      "class": "ant-table-header",
+      "h": 49,
+      "padding": "0px",
+      "w": 1447,
+      "x": 217,
+      "y": 238
+    },
+    {
+      "class": "ant-table-body",
+      "h": 513,
+      "padding": "0px",
+      "w": 1447,
+      "x": 217,
+      "y": 287
+    },
+    {
+      "class": "pagination-container",
+      "h": 57,
+      "padding": "12px 24px",
+      "w": 1448,
+      "x": 216,
+      "y": 799
+    },
+    {
+      "class": "ant-pagination css-dev-only-do-not-override-1p3hq3p",
+      "h": 32,
+      "padding": "0px",
+      "w": 401.4140625,
+      "x": 1238.5859375,
+      "y": 812
+    }
+  ],
+  "api": [
+    {
+      "class": "carrier-management",
+      "h": 704,
+      "padding": "0px",
+      "w": 1448,
+      "x": 216,
+      "y": 152
+    },
+    {
+      "class": "form-container",
+      "h": 81,
+      "padding": "24px",
+      "w": 1448,
+      "x": 216,
+      "y": 152
+    },
+    {
+      "class": "toolbar-container",
+      "h": 51,
+      "padding": "8px 24px",
+      "w": 1448,
+      "x": 216,
+      "y": 233
+    },
+    {
+      "class": "resource-data-region",
+      "h": 515,
+      "padding": "0px 0px 12px",
+      "w": 1448,
+      "x": 216,
+      "y": 284
+    },
+    {
+      "class": "ant-table-header",
+      "h": 49,
+      "padding": "0px",
+      "w": 1447,
+      "x": 217,
+      "y": 284
+    },
+    {
+      "class": "ant-table-body",
+      "h": 454,
+      "padding": "0px",
+      "w": 1447,
+      "x": 217,
+      "y": 333
+    },
+    {
+      "class": "pagination-container",
+      "h": 57,
+      "padding": "12px 24px",
+      "w": 1448,
+      "x": 216,
+      "y": 799
+    },
+    {
+      "class": "ant-pagination css-dev-only-do-not-override-1p3hq3p",
+      "h": 32,
+      "padding": "0px",
+      "w": 532.2109375,
+      "x": 1107.7890625,
+      "y": 812
+    }
+  ],
+  "uiActions": [
+    {
+      "class": "carrier-management",
+      "h": 704,
+      "padding": "0px",
+      "w": 1448,
+      "x": 216,
+      "y": 152
+    },
+    {
+      "class": "form-container",
+      "h": 81,
+      "padding": "24px",
+      "w": 1448,
+      "x": 216,
+      "y": 152
+    },
+    {
+      "class": "toolbar-container",
+      "h": 51,
+      "padding": "8px 24px",
+      "w": 1448,
+      "x": 216,
+      "y": 233
+    },
+    {
+      "class": "resource-data-region",
+      "h": 515,
+      "padding": "0px 0px 12px",
+      "w": 1448,
+      "x": 216,
+      "y": 284
+    },
+    {
+      "class": "ant-table-header",
+      "h": 49,
+      "padding": "0px",
+      "w": 1447,
+      "x": 217,
+      "y": 284
+    },
+    {
+      "class": "ant-table-body",
+      "h": 454,
+      "padding": "0px",
+      "w": 1447,
+      "x": 217,
+      "y": 333
+    },
+    {
+      "class": "pagination-container",
+      "h": 57,
+      "padding": "12px 24px",
+      "w": 1448,
+      "x": 216,
+      "y": 799
+    },
+    {
+      "class": "ant-pagination css-dev-only-do-not-override-1p3hq3p",
+      "h": 32,
+      "padding": "0px",
+      "w": 531.71875,
+      "x": 1108.28125,
+      "y": 812
+    }
+  ]
+}

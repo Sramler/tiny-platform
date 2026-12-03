@@ -1,0 +1,96 @@
+{
+  "mode": "READ_ONLY_DATABASE_AND_CODE",
+  "request": {
+    "method": "GET",
+    "path": "/sys/ui-actions/9573/requirements",
+    "status": 403,
+    "reason": "Current carrier source required",
+    "traceId": "6b6d4a5a3764ec2bd42838c572aa9c19"
+  },
+  "sourceIdentityMatchesAcceptanceBaseline": true,
+  "actor": 1481,
+  "role": 1040,
+  "requiredPermission": {
+    "id": 20703,
+    "action": "access:ui-action:requirements:view",
+    "enabled": true,
+    "scope": "PLATFORM",
+    "rolePermissionId": null
+  },
+  "beforeSnapshotRolePermissions": [
+    {
+      "role": 1040,
+      "type": "rolePermission",
+      "binding": 51987,
+      "permission": 20673,
+      "action": "access:ui-action:list"
+    },
+    {
+      "role": 1040,
+      "type": "rolePermission",
+      "binding": 52037,
+      "permission": 20697,
+      "action": "access:ui-action:delete"
+    },
+    {
+      "role": 1040,
+      "type": "rolePermission",
+      "binding": 52040,
+      "permission": 20685,
+      "action": "access:ui-action:create"
+    },
+    {
+      "role": 1040,
+      "type": "rolePermission",
+      "binding": 52043,
+      "permission": 20709,
+      "action": "access:ui-action:requirements:change"
+    },
+    {
+      "role": 1040,
+      "type": "rolePermission",
+      "binding": 52046,
+      "permission": 20691,
+      "action": "access:ui-action:edit"
+    },
+    {
+      "role": 1040,
+      "type": "rolePermission",
+      "binding": 52153,
+      "permission": 20679,
+      "action": "access:ui-action:view"
+    }
+  ],
+  "liveReadConclusion": {
+    "role1040HasRequiredBinding": false,
+    "activeActorRoleAndInheritanceClosureHasRequiredAction": false,
+    "hasChangePermission": 20709,
+    "changeBinding": 52043,
+    "changeActivatedAction": "access:ui-action:requirements:change",
+    "changeSourceProvenance": "LEGACY_INTERSECTION",
+    "hasCarrierDetailPermission": 20679,
+    "detailBinding": 52153,
+    "detailSourceProvenance": "GRANT_COMMAND"
+  },
+  "executionMapping": {
+    "bindingId": 7,
+    "scope": "PLATFORM_OR_TENANT",
+    "executionPoint": "ui-action.requirements.view",
+    "action": "access:ui-action:requirements:view",
+    "resourceType": "ui-action-requirement",
+    "operationRevision": 4,
+    "mappingConsistent": true
+  },
+  "sourceRejectionLocation": {
+    "caller": "tiny-access-control-spring/src/main/java/com/tiny/platform/infrastructure/auth/resource/pbac/CarrierTransaction.java:62",
+    "requiredActionFence": "tiny-identity-access-jpa/src/main/java/com/tiny/platform/identityaccess/infrastructure/jpa/pbac/JdbcPlatformRoleGrantFence.java:100"
+  },
+  "conclusion": "The dedicated requirements-read source is absent, including before this change. The rejection precedes object PEP. Existing requirements-change and ordinary carrier-view sources do not imply this action.",
+  "minimumBoundary": "An explicit formal source for access:ui-action:requirements:view over the allowed ui-action-requirement objects is required to read. Saving additionally requires access:ui-action:requirements:change. No grants were added or activated in this investigation.",
+  "writes": {
+    "account": false,
+    "roleGrant": false,
+    "businessPermission": false,
+    "authorizationSource": false
+  }
+}

@@ -1,0 +1,14 @@
+# Local-only base, verified before build: sha256:f1c52a066f22cffea6b1de4fa11ee8ccf6f046e63b92ad37187e3a1d46e0db0f
+# Apple Container resolves tag@digest via Docker Hub even for an unpublished local image.
+FROM tiny-mysql-export:local-20260921-e3-2
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-server=1:9.2p1-2+deb12u10 openssh-client=1:9.2p1-2+deb12u10 openssh-sftp-server=1:9.2p1-2+deb12u10 \
+    && dpkg-query -W openssh-server openssh-client > /ssh-dependencies.txt \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /etc/ssh/ssh_host_rsa_key /etc/ssh/ssh_host_rsa_key.pub /etc/ssh/ssh_host_ecdsa_key /etc/ssh/ssh_host_ecdsa_key.pub /etc/ssh/ssh_host_ed25519_key /etc/ssh/ssh_host_ed25519_key.pub \
+    && useradd -u 10001 -m -s /bin/sh -p x exporter && mkdir -p /run/sshd
+COPY scripts/ssh-runner.pl scripts/checkpoint-runner.pl scripts/start-sshd.pl scripts/sshd_config /opt/tiny-export/
+RUN perl -c /opt/tiny-export/ssh-runner.pl && perl -c /opt/tiny-export/checkpoint-runner.pl && perl -c /opt/tiny-export/start-sshd.pl
+USER 10001:10001
+EXPOSE 2222
+ENTRYPOINT ["perl", "/opt/tiny-export/start-sshd.pl"]

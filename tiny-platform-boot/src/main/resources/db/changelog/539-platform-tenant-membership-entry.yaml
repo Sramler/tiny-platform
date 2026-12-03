@@ -1,0 +1,50 @@
+databaseChangeLog:
+  - changeSet:
+      id: 539-platform-tenant-membership-entry
+      author: tiny-platform
+      dbms: mysql
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM ui_action
+              WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND enabled
+                AND action_key='tenant-list-query' AND page_path='/platform/users/tenant-stewardship'
+        - sqlCheck:
+            expectedResult: "2"
+            sql: |
+              SELECT COUNT(*) FROM api_endpoint
+              WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND enabled AND method='POST'
+                AND name IN ('platform-tenant-membership-join','platform-tenant-membership-remove')
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action(tenant_id,resource_level,name,title,action_key,page_path,parent_menu_id,
+                sort,enabled,presentation_kind,dependency_revision,dependency_declared,requirements_revision,required_permission_id)
+              SELECT NULL,'PLATFORM',a.name,a.title,a.name,u.page_path,u.parent_menu_id,
+                IF(a.name='platform-tenant-membership-join',91,92),TRUE,'UI_ACTION',1,TRUE,1,a.required_permission_id
+              FROM ui_action u CROSS JOIN api_endpoint a
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.enabled
+                AND u.action_key='tenant-list-query' AND u.page_path='/platform/users/tenant-stewardship'
+                AND a.tenant_id IS NULL AND a.resource_level='PLATFORM' AND a.enabled AND a.method='POST'
+                AND a.name IN ('platform-tenant-membership-join','platform-tenant-membership-remove');
+
+              INSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,permission_id,negated)
+              SELECT NULL,id,0,0,required_permission_id,FALSE FROM ui_action
+              WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND page_path='/platform/users/tenant-stewardship'
+                AND name IN ('platform-tenant-membership-join','platform-tenant-membership-remove');
+
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,
+                dependency_purpose,authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'REQUIRED','EXECUTE','CURRENT_ACTION',p.permission_code,
+                IF(u.name='platform-tenant-membership-join','platform-tenant-membership.join','platform-tenant-membership.remove')
+              FROM ui_action u JOIN api_endpoint a ON a.name=u.name AND a.required_permission_id=u.required_permission_id
+              JOIN permission p ON p.id=u.required_permission_id
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='/platform/users/tenant-stewardship'
+                AND a.tenant_id IS NULL AND a.resource_level='PLATFORM' AND a.method='POST'
+                AND u.name IN ('platform-tenant-membership-join','platform-tenant-membership-remove');
+
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='PLATFORM_TENANT_MEMBERSHIP_ENTRY_539',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL;

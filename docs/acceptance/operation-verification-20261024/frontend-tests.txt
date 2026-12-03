@@ -1,0 +1,18 @@
+npm warn Unknown user config "home". This will stop working in the next major version of npm.
+
+> @tiny-platform/platform-ui@0.0.0 test:unit
+> vitest run packages/access-control-ui/src/pages/resource/OperationVerificationEditor.test.ts packages/ui-infrastructure/src/components/OperationVerificationHost.test.ts packages/access-control-ui/src/pages/resource/OperationResourceAttributesPanel.test.ts packages/access-control-ui/src/pages/resource/HttpResourceAttributesPanel.test.ts
+
+
+ RUN  v5.0.2 /Users/bliu/code/tiny-platform/tiny-platform-ui
+
+
+ Test Files  4 passed (4)
+      Tests  12 passed (12)
+   Start at  13:15:25
+   Duration  58.44s (transform 74%, import 17%, environment 7%, tests 2%)
+
+  Transform  transforming modules took 164.84s · 74% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

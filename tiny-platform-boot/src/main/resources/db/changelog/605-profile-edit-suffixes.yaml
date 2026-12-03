@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 605-profile-edit-suffixes
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.ProfileEditSuffixMigration

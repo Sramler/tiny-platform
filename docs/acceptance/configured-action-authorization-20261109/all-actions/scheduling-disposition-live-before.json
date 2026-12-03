@@ -1,0 +1,53 @@
+{
+  "capturedAt": "2026-11-09T23:23:27.720170+08:00",
+  "actor": "1481",
+  "scope": "PLATFORM",
+  "status": {
+    "916": {
+      "http": 200,
+      "body": {
+        "enabled": false,
+        "supported": false,
+        "version": "0",
+        "phase": "NONE",
+        "executionEpoch": "0",
+        "attemptNo": 0,
+        "executionPhase": "NONE",
+        "localExited": false,
+        "capabilities": {
+          "protocolVersion": 1,
+          "pauseMode": "NONE",
+          "checkpointResumable": false,
+          "terminationMode": "NONE",
+          "confirmationMode": "NONE",
+          "checkpointPortable": false
+        },
+        "allowedActions": [],
+        "blockedReason": "执行控制未启用"
+      }
+    },
+    "920": {
+      "http": 200,
+      "body": {
+        "enabled": false,
+        "supported": false,
+        "version": "0",
+        "phase": "NONE",
+        "executionEpoch": "0",
+        "attemptNo": 0,
+        "executionPhase": "NONE",
+        "localExited": false,
+        "capabilities": {
+          "protocolVersion": 1,
+          "pauseMode": "NONE",
+          "checkpointResumable": false,
+          "terminationMode": "NONE",
+          "confirmationMode": "NONE",
+          "checkpointPortable": false
+        },
+        "allowedActions": [],
+        "blockedReason": "执行控制未启用"
+      }
+    }
+  }
+}

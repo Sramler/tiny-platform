@@ -1,0 +1,72 @@
+[
+  {
+    "requestId": "35850.14443",
+    "url": "http://localhost:5173/self/security/status",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14444",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14445",
+    "url": "http://localhost:5173/self/security/status",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14446",
+    "url": "http://localhost:5173/sys/menus/tree",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14508",
+    "url": "http://localhost:5173/self/authorization/events",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14515",
+    "url": "http://localhost:5173/sys/menus?name=&title=",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14514",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14513",
+    "url": "http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fsystem%2Fmenu",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14549",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14553",
+    "url": "http://localhost:5173/sys/navigation/ui-actions?pagePath=%2Fsystem%2Fmenu",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14552",
+    "url": "http://localhost:5173/sys/users/current/avatar",
+    "status": 204
+  },
+  {
+    "requestId": "35850.14554",
+    "url": "http://localhost:5173/sys/menus/tree",
+    "status": 304
+  },
+  {
+    "requestId": "35850.14555",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "requestId": "35850.14556",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  }
+]

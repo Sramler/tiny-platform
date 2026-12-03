@@ -1,0 +1,19 @@
+$kind: http-example
+id: 5d5eea5e-984c-587f-870a-1f1eb76512d7
+request:
+  url: "{{baseUrl}}/sys/menus/tree"
+  method: GET
+  headers:
+    - key: If-None-Match
+      value: '"example-menu-version"'
+      description: String · 可选
+response:
+  statusCode: 304
+  statusText: Not Modified
+  headers:
+    Cache-Control: no-store
+    ETag: '"example-menu-version"'
+  body:
+    type: text
+    content: ""
+order: 2000

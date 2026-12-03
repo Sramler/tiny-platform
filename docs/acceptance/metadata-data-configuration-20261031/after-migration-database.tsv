@@ -1,0 +1,24 @@
+server_uuid	database_name
+dc67ad14-9914-11f0-8286-9863279b9310	tiny_web
+epoch
+15
+operation_count
+411
+execution_point_count
+520
+family	scope_type	revision	digest	enabled
+NAVIGATION	PLATFORM	1	118f3351ab8a1dffee03e9667fdd3c1a627dddf24a253a06b23923608fafb253	1
+NAVIGATION	TENANT	1	118f3351ab8a1dffee03e9667fdd3c1a627dddf24a253a06b23923608fafb253	1
+SELF_SERVICE	PLATFORM	1	2dbb72c3b46fbf84bf14f8b605417818dfbb9522089c71abdc11e35e04b71d47	1
+SELF_SERVICE	TENANT	1	a2fb01d601fbbcc6a4568456a7bfc8d4ba3a6c1c4c82b7a08f93aa0d956d8aaa	1
+baseline_rule_count
+24
+role_permission_count
+940
+account_count
+18
+source_authorization_count
+875
+migration_id	document_sha256
+485-metadata-data-configuration	1c38fb5bb41e7b7243a4010320135d101792aea971a5438272e72584235a16aa
+

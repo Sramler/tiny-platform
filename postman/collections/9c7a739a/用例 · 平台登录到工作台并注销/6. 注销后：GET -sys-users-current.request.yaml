@@ -1,0 +1,17 @@
+$kind: http-request
+id: 233a0329-3cad-508e-9758-0dd6894bdbf8
+name: 6. 注销后：GET /sys/users/current
+description: 复用本次运行的 Cookie jar，确认注销后接口返回 401。
+url: "{{baseUrl}}/sys/users/current"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('注销后同一 Cookie jar 请求返回 401', () => { pm.response.to.have.status(401); });
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 6000

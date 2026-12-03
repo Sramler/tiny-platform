@@ -1,0 +1,14 @@
+{
+  "commandId": "7cfede17-0349-410a-9990-03d92724ee1c",
+  "status": 403,
+  "response": {
+    "detail": "拒绝访问: Current native demo authorization source required",
+    "instance": "/demo/export-usage/prepare/generate",
+    "status": 403,
+    "title": "拒绝访问",
+    "code": 40301,
+    "path": "/demo/export-usage/prepare/generate",
+    "traceId": "b1403f77a855c82df342bfaf0166e390",
+    "requestId": "90607adeb05e414aa689baaf62573c8c"
+  }
+}

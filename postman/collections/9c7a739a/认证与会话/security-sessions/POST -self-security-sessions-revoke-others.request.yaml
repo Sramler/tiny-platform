@@ -1,0 +1,28 @@
+$kind: http-request
+id: 560ea3c4-d887-57de-8db5-294f34120dbd
+name: POST /self/security/sessions/revoke-others
+description: |-
+  使用有效的同源会话 Cookie及该会话的 CSRF 请求头。
+
+  无路径参数、查询参数或请求体。下线同一活动作用域下自己的其他活跃会话，保留当前会话。revokedCount 为本次下线数量；0 仍是成功。
+
+  示例为平台会话，标识均为虚构。租户会话也会返回活动租户与作用域标识。
+
+  实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/controller/SecurityController.java:164`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/sessions/revoke-others"
+method: POST
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('会话接口返回预期结果', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.revokedCount).to.be.a('number').and.at.least(0); });
+    language: text/javascript
+examples: ./.resources/POST -self-security-sessions-revoke-others.resources/examples
+order: 2000

@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 429-pbac-platform-role-delegation-catalog
+      author: codex
+      comment: Register existing native delegation actions; no role grants or policy publication are inferred.
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT x.code,x.title,'platform',x.verb,'BUTTON','Native PBAC per-role delegation; requires explicit source conditions and published policy',1,0,NULL,NOW(),NOW()
+              FROM (SELECT 'platform:role:delegation:grant' code,'授予平台角色' title,'grant' verb
+                UNION ALL SELECT 'platform:role:delegation:revoke','撤销平台角色','revoke') x
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id IS NULL AND p.permission_code=x.code);
+      rollback:
+        - sql:
+            dbms: mysql
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Reconcile native role delegation sources and policies before catalog rollback'

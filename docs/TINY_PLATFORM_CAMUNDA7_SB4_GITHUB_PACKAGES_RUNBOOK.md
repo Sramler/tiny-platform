@@ -115,7 +115,7 @@
 排查入口：
 
 - 优先使用脱敏诊断脚本：
-  - `bash tiny-oauth-server/scripts/diagnose-sb4-maven-repository-chain.sh`
+  - `bash scripts/platform/diagnose-sb4-maven-repository-chain.sh`
 - 参考审计记录：
   - [TINY_PLATFORM_SB4_MAVEN_REPOSITORY_CHAIN_AUDIT_20260417.md](/Users/bliu/code/tiny-platform/docs/TINY_PLATFORM_SB4_MAVEN_REPOSITORY_CHAIN_AUDIT_20260417.md:1)
 
@@ -214,8 +214,8 @@
     - `CARD-C7-05B` 主路径保持现有 cache 语义不变
   - 最小验证口径：
     - fork install 与 `tiny-oauth-server test-compile` 复用同一个 `MAVEN_REPO_LOCAL`
-  - Cursor 执行卡：
-    - `docs/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_CURSOR_TASK_CARD.md`
+  - 历史实施任务卡：
+    - `docs/history/implementation/TINY_PLATFORM_CAMUNDA7_SB4_CARD_C7_05C_TASK_CARD.md`
 - `CARD-C7-05D`
   - 已完成：
     - 主线版本从 `7.24.0-tiny-sb4-01-SNAPSHOT` 收敛到 `7.24.0-tiny-sb4-01`

@@ -33,7 +33,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: tiny-oauth-server/src/main/webapp
+        working-directory: tiny-platform-ui
 
     env:
       E2E_FRONTEND_PORT: 5173
@@ -170,15 +170,18 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          mvn -pl tiny-oauth-server -DskipTests test-compile
+          mvn -pl tiny-platform-boot -am -DskipTests package
 
       - name: Verify Controller and api_endpoint closure
         shell: bash
         working-directory: ${{ github.workspace }}
-        run: bash tiny-oauth-server/scripts/verify-api-endpoint-controller-drift.sh
+        run: bash scripts/platform/verify-api-endpoint-controller-drift.sh
 
       - name: Start backend
         env:
+          TINY_EXPORT_NATIVE_STAGING_DIRECTORY: ${{ runner.temp }}/tiny-export/staging
+          TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY: ${{ runner.temp }}/tiny-export/scratch
+          TINY_SCHEDULING_WORKLOAD_PRINCIPAL: scheduling-worker
           SPRING_PROFILES_ACTIVE: ${{ env.E2E_BACKEND_PROFILE }}
           E2E_DB_HOST: ${{ env.E2E_DB_HOST }}
           E2E_DB_PORT: ${{ env.E2E_DB_PORT }}
@@ -191,7 +194,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/tiny-platform-scheduling-real-e2e-cross-tenant
-          mvn -pl tiny-oauth-server spring-boot:run \
+          install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
+          java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar \
             > /tmp/tiny-platform-scheduling-real-e2e-cross-tenant/backend.log 2>&1 &
           echo $! > /tmp/tiny-platform-scheduling-real-e2e-cross-tenant/backend.pid
 
@@ -286,9 +290,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
           path: |
-            tiny-oauth-server/src/main/webapp/playwright-report
-            tiny-oauth-server/src/main/webapp/test-results
-            tiny-oauth-server/src/main/webapp/e2e-artifacts
+            tiny-platform-ui/playwright-report
+            tiny-platform-ui/test-results
+            tiny-platform-ui/e2e-artifacts
 
       - name: Stop started servers
         if: always()

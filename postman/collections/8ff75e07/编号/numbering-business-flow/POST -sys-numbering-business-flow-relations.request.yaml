@@ -1,0 +1,52 @@
+$kind: http-request
+id: bd0f1560-10bc-5d5a-a308-85d1576b8a96
+name: POST /sys/numbering/business-flow/relations
+description: |-
+  POST /sys/numbering/business-flow/relations
+
+  Web 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。
+
+  JSON 请求体必填。
+
+  JSON 字段（Java 类型及源码声明）
+  - `relationType`：`BusinessNumberRelationType`
+  - `sourceType`：`String`
+  - `sourceId`：`String`
+  - `targetType`：`String`
+  - `targetId`：`String`
+  - `metadata`：`Map<String, String>`
+  - `requestId`：`String`
+
+  使用实际来源与目标对象。两者均需获授权，relationType 使用枚举名称，例如 PUSH。 需要有相关权限的租户会话和同一会话的 CSRF token。示例业务值需替换。
+
+  实现来源：`tiny-numbering/tiny-numbering-web/src/main/java/com/tiny/platform/numbering/web/NumberingBusinessFlowController.java:19`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/numbering/business-flow/relations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "relationType": "PUSH",
+      "sourceType": "{{sourceType}}",
+      "sourceId": "{{sourceId}}",
+      "targetType": "{{targetType}}",
+      "targetId": "{{targetId}}",
+      "metadata": {},
+      "requestId": "{{requestId}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('编号接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); const input = JSON.parse(pm.variables.replaceIn(pm.request.body.raw)); pm.expect(body.sourceId).to.eql(input.sourceId); pm.expect(body.targetId).to.eql(input.targetId); pm.expect(body.relationType).to.eql(input.relationType); });
+    language: text/javascript
+examples: ./.resources/POST -sys-numbering-business-flow-relations.resources/examples
+order: 2000

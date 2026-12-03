@@ -1,0 +1,155 @@
+{
+  "sampledAt": "2026-11-09T15:35:38.018050+08:00",
+  "mode": "read-only",
+  "deployment": [
+    {
+      "db": "tiny_web",
+      "server_uuid": "dc67ad14-9914-11f0-8286-9863279b9310",
+      "sampled_at": "2026-11-09 15:35:38.052926"
+    }
+  ],
+  "instances": [
+    {
+      "id": "916",
+      "task_id": "860",
+      "tenant_id": "NULL",
+      "status": "RUNNING",
+      "attempt_no": "1",
+      "execution_active": "1",
+      "error_message": "WAITING_RESULT: SUCCESS",
+      "updated_at": "2026-11-05 21:51:11"
+    },
+    {
+      "id": "920",
+      "task_id": "864",
+      "tenant_id": "NULL",
+      "status": "RUNNING",
+      "attempt_no": "1",
+      "execution_active": "1",
+      "error_message": "WAITING_RESULT: SUCCESS",
+      "updated_at": "2026-11-05 21:51:23"
+    },
+    {
+      "id": "924",
+      "task_id": "860",
+      "tenant_id": "NULL",
+      "status": "CANCELLED",
+      "attempt_no": "1",
+      "execution_active": "0",
+      "error_message": "DISPATCH_TARGET_UNAVAILABLE",
+      "updated_at": "2026-11-07 16:54:38"
+    }
+  ],
+  "handlers": [
+    {
+      "instance_id": "916",
+      "attempt_no": "1",
+      "tenant_id": "NULL",
+      "handler_id": "grpc:demoGrpcAsync",
+      "phase": "SUCCESS",
+      "local_exited": "1",
+      "consumed": "0",
+      "reconcile_state": "RETRY",
+      "reconcile_reason": "RECONCILIATION_RETRY_REQUIRED",
+      "reconcile_attempts": "648",
+      "reconcile_next_at": "2026-11-09 15:36:16.161964",
+      "reconcile_last_failure_at": "2026-11-09 15:31:16.161964"
+    },
+    {
+      "instance_id": "920",
+      "attempt_no": "1",
+      "tenant_id": "NULL",
+      "handler_id": "shell:demoShellAsync",
+      "phase": "SUCCESS",
+      "local_exited": "1",
+      "consumed": "0",
+      "reconcile_state": "RETRY",
+      "reconcile_reason": "RECONCILIATION_RETRY_REQUIRED",
+      "reconcile_attempts": "648",
+      "reconcile_next_at": "2026-11-09 15:36:16.175061",
+      "reconcile_last_failure_at": "2026-11-09 15:31:16.175061"
+    }
+  ],
+  "test_tasks": [
+    {
+      "id": "858",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "859",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "860",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "861",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "862",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "863",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "864",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "865",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "866",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "867",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "868",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "869",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "870",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "871",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "872",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    },
+    {
+      "id": "873",
+      "enabled": "0",
+      "auto_schedule_enabled": "0"
+    }
+  ]
+}

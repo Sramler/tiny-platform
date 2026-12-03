@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metrics-server
+  namespace: kube-system
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: metrics-server
+          args:
+            - --secure-port=10250
+            - --tls-cert-file=/serving-tls/tls.crt
+            - --tls-private-key-file=/serving-tls/tls.key
+            - --kubelet-preferred-address-types=Hostname
+            - --kubelet-certificate-authority=/kubelet-ca/ca.crt
+            - --kubelet-use-node-status-port
+            - --metric-resolution=15s
+          volumeMounts:
+            - name: kubelet-ca
+              mountPath: /kubelet-ca
+              readOnly: true
+            - name: serving-tls
+              mountPath: /serving-tls
+              readOnly: true
+      volumes:
+        - name: kubelet-ca
+          configMap:
+            name: metrics-server-kubelet-ca
+        - name: serving-tls
+          secret:
+            secretName: metrics-server-serving-tls

@@ -1,0 +1,11 @@
+{
+  "tiny-identity-access-management/src/main/java/com/tiny/platform/infrastructure/auth/role/pbac/JdbcRolePermissionChanges.java": "87135621a85a52d14167c2e3cb860662d2bd3909a67b940dfffcc3a20f9009d7",
+  "tiny-identity-access-management/src/test/java/com/tiny/platform/infrastructure/auth/role/pbac/NavigationAuthenticationPolicyTest.java": "fe8b7cba7310a1999fa2261c5ba866062bbbf5853680c241e8db0c52b318054d",
+  "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.vue": "c9759fa6daff91c494762036682327560a2cb9bdc02c673ddd6531ffffa29eda",
+  "tiny-platform-ui/packages/access-control-ui/src/pages/role/role.test.ts": "c5aa0fbf0b6ab30bf60c9f2d5b28d965f50a6307934478e3a8f737e13dd1698d",
+  "tiny-platform-ui/packages/access-control-ui/src/pages/role/ResourceTransfer.vue": "a82988abd55741ab91c3bc0c749c66b7f76cd6f6ca56ff70720c81d6a223469e",
+  "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.vue": "0847e135113983203a1ed9aa66f452a938c2462a7a6c09f40440ce51f755952d",
+  "tiny-platform-ui/packages/access-control-ui/src/pages/resource/resource.test.ts": "2fd3e9e4eea450076af79819957dfd3dd91ab1fd9af5022805fa2a1e9ffc8049",
+  "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.ts": "96795370a9412aa1844e3f8999d9f930468a12fc5109ac620f15c1a03366dbee",
+  "tiny-platform-ui/packages/ui-infrastructure/src/utils/request.test.ts": "6f476c9808224a16ad865f732bc9ce52bedb9f73e61883331b8e21b99c663856"
+}

@@ -1,0 +1,13 @@
+epoch	business_policies_unchanged	constraints_unchanged
+15	1	1
+preserved_original_receipts
+14
+authentication_type	realm_key	credential_generation	activated
+TOTP	GLOBAL	3	false
+scope_owner_id	action	revision	verification_required	accepted_methods	max_age_seconds
+0	access:api-endpoint:list	10	0		0
+0	access:api-endpoint:requirements:change	8	0		0
+0	platform:identity:update	2	0		0
+0	platform:policy:propose	5	0		0
+
+

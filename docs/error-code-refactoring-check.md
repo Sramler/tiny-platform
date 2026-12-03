@@ -2,7 +2,7 @@
 
 ## 检查范围
 - 后端：`tiny-oauth-server/src/main/java`
-- 前端：`tiny-oauth-server/src/main/webapp/src`
+- 前端：`tiny-platform-ui/src`
 
 ## 检查结果
 

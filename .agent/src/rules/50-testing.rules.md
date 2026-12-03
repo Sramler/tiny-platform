@@ -7,6 +7,15 @@
 
 ## 总体策略
 
+### tiny-platform 本地 dev 验收（优先于历史自举/隔离库说明）
+
+- 本地业务验收使用 IDEA DEBUG 启动的 dev 后端、`tiny-platform-ui npm run dev` 前端及 dev 实际配置的本机 `tiny_web`。先核验运行进程、profile、数据库名与服务器标识，不得只按脚本变量推定目标。
+- 禁止默认创建 `tiny_web_*`、`tiny_ci_*`、`tp_example_*`、`tp_pbac_*` 等库替代 dev 验收；禁止另起 JAR/9010/5175 验收服务替代 IDEA 与正常前端。既有服务由唯一生命周期拥有者管理。
+- 测试前记录本轮数据标识、原值、预期变更和恢复方式；已有业务数据不作为可随意清空的夹具。事务内测试使用事务回滚；HTTP/UI、跨事务、异步写入必须通过业务接口补偿恢复、清理本轮新增数据并查询核验，不能声称测试线程回滚覆盖已提交请求。
+- 必要的安全/业务审计保留并标注测试来源；正式 Liquibase 结构迁移不作为测试数据回滚。并发修改导致基线漂移时停止恢复，禁止覆盖他人修改；恢复失败即验收未闭环，不得只因 finally 已运行而报告清理成功。
+- 禁止将会建库/删库、清表、Hibernate create-drop、故障注入的独立 MySQL 测试直接改为连接 `tiny_web`。确需隔离环境的破坏性验证须先说明并取得针对性确认；CI 隔离测试必须明确独立环境，不能作为本地业务验收结果。
+- 禁止默认保留诊断库或使用无限期 KEEP/RETAIN 开关规避收尾；例外须有明确范围、期限和精确清理回执。不得为执行清理脚本而重建已删除的旧测试库。
+
 1. **分层测试**：按目标拆分单元、组件、集成、契约、端到端测试，避免所有验证堆在同一层。
 2. **快速反馈优先**：默认本地和 PR 快速链路只跑可自举、可重复、定位清晰的测试。
 3. **风险驱动自动化**：安全、权限、多租户、数据库迁移、插件边界等高风险变更优先自动化回归。
@@ -28,7 +37,7 @@
 - ❌ 测试依赖当前时间、随机数、系统时区、系统语言、端口占用、共享外部状态而不做控制。
 - ❌ 测试用例之间相互依赖（执行顺序影响结果）。
 - ❌ 异步测试没有超时上限、结束条件或重试边界。
-- ❌ 对同一 Maven 模块（如 `tiny-oauth-server`）并发执行 `compile`、`test`、`package` 等会共享 `target/` 的命令；这类 `NoSuchFileException` / 半写入 `.class` 属执行噪声，不得直接当作代码回归结论。
+- ❌ 对同一 Maven 模块（如 `tiny-platform-boot`）并发执行 `compile`、`test`、`package` 等会共享 `target/` 的命令；这类 `NoSuchFileException` / 半写入 `.class` 属执行噪声，不得直接当作代码回归结论。
 - ❌ 为了读取本地测试凭证或启动路径，直接 `cat ~/.zprofile`、`cat ~/.zshrc`、`cat ~/.bashrc` 或把 shell 初始化文件内容打印到日志。
 
 ### 3) 实现质量
@@ -98,13 +107,13 @@
 - ✅ 测试数据清理是**必要步骤**，不是可选收尾；凡测试、setup、seed、fixture、auth-state 生成器或辅助脚本向真实数据库、共享库、共享租户、对象存储、队列或本地共享状态写入数据，都必须提供对称清理，并把清理路径纳入测试实现或受控脚本。
 - ✅ 清理必须自动化且可重复：优先在 `finally`、`@AfterEach`/`@AfterAll`、suite teardown、`globalTeardown` 或幂等 cleanup 脚本中完成；不能把“测试结束后人工清库”当作默认流程。
 - ✅ 数据清理的范围必须覆盖**整个数据库模型中的测试副产物**，而不只是用户、角色或租户主表；凡测试写入的关联表、约束表、membership、权限绑定、运行态实例、历史表、审计日志、中间表、字典/配置投影或模块实例数据，都必须按外键依赖顺序纳入对称清理。
-- ✅ 对共享真库/real-link 的残留治理，必须提供统一入口脚本用于审计与门禁；当前 tiny-platform 基线入口是 `tiny-oauth-server/scripts/verify-test-db-residuals.sh`，它负责编排模块级 cleanup/verify 脚本，而不是要求使用者手工逐个脚本拼装。
+- ✅ 对共享真库/real-link 的残留治理，必须提供统一入口脚本用于审计与门禁；当前 tiny-platform 基线入口是 `scripts/platform/verify-test-db-residuals.sh`，它负责编排模块级 cleanup/verify 脚本，而不是要求使用者手工逐个脚本拼装。
 - ✅ 长期保留的自动化身份必须显式进入 keep-set / allowlist（来自环境变量、受控配置或文档声明）；残留审计脚本不得把“当前仓库已知长期自动化身份”误报成 stale 数据，也不得因为本地未显式导出该身份就默认将其视为可回收。
 - ✅ 只有在明确需要保留现场排查问题时，才允许通过显式开关跳过自动清理；默认必须清理，且跳过清理时必须在日志/输出中说明原因与保留范围。
 - ✅ 默认快速测试链路必须可在干净工作区自举运行，不依赖开发者本地手工准备的数据库状态。
 - ✅ 慢测试、外部依赖测试、真实基础设施测试必须通过 tag、profile、独立任务或独立 CI job 隔离。
 - ✅ 数据库行为确实依赖 MySQL 方言时，必须使用真实 MySQL、Testcontainers 或 CI 提供的等价服务验证；H2 仅可用于方言无关场景。
-- ✅ tiny-platform 本地验证若依赖 MySQL/后端/前端，**默认入口**必须是 `tiny-oauth-server/scripts/verify-platform-local-dev-stack.sh`；只有在明确说明“本轮只验证后端/数据库、不需要前端”时，才允许降级使用 `tiny-oauth-server/scripts/verify-platform-dev-bootstrap.sh`；仅 Maven 编译/定向测试门禁时再使用 `tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh`。不要让 AI 先口头要求人工逐个启动服务，再开始验证。
+- ✅ dev 验收与自举遵循本文件首节。后台编译和测试不得与 IDEA 同时改写共享 `target`。
 - ✅ 需要读取本机已导出的凭证或路径时，只允许通过**白名单环境变量**读取（例如 `DB_PASSWORD`、`DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USER`、兼容别名 `E2E_DB_*`、`MYSQL_BIN`、`MYSQL_START_CMD`、`FRONTEND_START_CMD` 等）；读取方式应为 login shell 子进程中的 `printenv` 或等价白名单提取，不得打印 shell 配置全文。
 - ✅ `verify-platform-dev-bootstrap.sh` / `verify-platform-local-dev-stack.sh` 的结果语义必须按退出码区分：
   - `0`：验证通过
@@ -112,7 +121,7 @@
   - `2`：环境前置未满足（非代码失败）
   - 未执行：脚本未运行，不得写成“已验证”
 - ✅ 若通过直接启动 `target/classes` / jar / IDE run configuration 验证 Liquibase，必须确认运行产物实际包含最新 changelog 资源；只改 `src/main/resources` 但未同步到启动产物，不得写成“已验证启动通过”。
-- ✅ 对 `tiny-oauth-server` 同模块的 Maven 本地门禁，必须顺序执行；优先使用 `tiny-oauth-server/scripts/mvn-tiny-oauth-server-gate-sequential.sh`，需要可信 JaCoCo 报告时再加 `GATE_CLEAN_FIRST=1` 或直接 `mvn clean test`。
+- ✅ 同模块 Maven 门禁顺序执行；`scripts/platform/mvn-platform-boot-gate-sequential.sh` 针对 `tiny-platform-boot`。其他模块明确选择实际 Maven 模块。需重新生成覆盖率证据时，只清理本轮受管产物。
 
 ### 5) 测试身份与账号
 
@@ -149,7 +158,7 @@
 - ✅ Token -> Session/Cookie、认证守卫或 endpoint requirement 改动的真实 E2E 必须覆盖：真实登录（含需要时的 MFA）→ `HttpOnly` Session Cookie → `/sys/users/current`/菜单 → 目标业务页全部关键请求 → 至少一个业务结果 → logout 后旧 Session 拒绝；同时断言业务请求无 `Authorization`、storageState 无 access/refresh token、unsafe method 有 CSRF。
 - ✅ 真实页面权限回归必须在网络层先断言没有预期外 401/403 和 `/exception/403` 跳转，再断言表格、弹窗或业务结果；Ant Design Table 行定位必须排除 `tr.ant-table-measure-row`、`[aria-hidden=true]` 等测量/隐藏行，但不得用该排除规则绕过空数据或接口失败。
 - ✅ 403 回归必须保留并关联三类证据：浏览器失败 method/path 与 trace/截图、后端同一 `traceId` 的守卫 reason/candidate 信息、数据库中对应 `api_endpoint`/requirement/permission/role binding 记录；没有这些证据不得猜测是 token、路由或缓存问题。
-- ✅ 新增或修改受 `ApiEndpointRequirementFilter` 保护的 Controller mapping、`api_endpoint` 或 requirement 时，必须运行 `bash tiny-oauth-server/scripts/verify-api-endpoint-controller-drift.sh`；未登记映射、同 scope 运行时等价重复、缺主 permission/requirement 均须 fail-closed，精确基础设施豁免必须锁定 method + path，禁止扩大为目录通配。
+- ✅ 新增或修改受 `ApiEndpointRequirementFilter` 保护的 Controller mapping、`api_endpoint` 或 requirement 时，必须运行 `bash scripts/platform/verify-api-endpoint-controller-drift.sh`；未登记映射、同 scope 运行时等价重复、缺主 permission/requirement 均须 fail-closed，精确基础设施豁免必须锁定 method + path，禁止扩大为目录通配。
 - ✅ 数据库迁移、权限 seed 或 endpoint carrier 在应用启动后发生变化时，必须重启后端或执行受控缓存失效，并确认当前进程使用预期 commit、profile、配置与最新 changelog；旧进程/旧 `target/classes` 的结果不得作为当前代码结论。
 - ✅ 本地 full-chain 与 GitHub Nightly/fresh DB 是两份独立证据：本地必须证明开发拓扑真实可用，CI 必须证明干净环境可自举；任一未执行、exit 2、被 skip 或红灯时都不得报告“全量真实 E2E 全绿”。
 

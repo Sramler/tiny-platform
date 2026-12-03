@@ -1,0 +1,37 @@
+$kind: http-request
+id: 4b093803-5755-5de5-9e43-5ebfce99d284
+name: GET /sys/permissions/options
+description: |-
+  GET /sys/permissions/options
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `keyword`（String · 可选）。
+
+  查询参数 `limit`（Integer · 可选，默认 50）。
+
+  此请求模板未配置请求体。
+
+  调用契约：Query：keyword 可省略，limit 默认 50。响应为权限选项数组，只包含 id、permissionCode、permissionName。选项 id 供角色或导航授权界面使用。
+
+  示例 ID 和编码为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/PermissionLookupController.java:24`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/permissions/options?limit=50"
+method: GET
+queryParams:
+  - key: keyword
+    value: "{{keyword}}"
+    disabled: true
+    description: String · 可选
+  - key: limit
+    value: "50"
+    description: Integer · 可选，默认 50
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("权限目录响应符合契约", () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an("array"); });
+    language: text/javascript
+examples: ./.resources/GET -sys-permissions-options.resources/examples
+order: 1000

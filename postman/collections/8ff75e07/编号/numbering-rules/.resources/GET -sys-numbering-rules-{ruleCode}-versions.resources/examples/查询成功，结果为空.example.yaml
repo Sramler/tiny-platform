@@ -1,0 +1,21 @@
+$kind: http-example
+id: 672c4657-bac2-5cef-8e9f-9cf1426cfcf6
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: ruleCode
+      value: invoice
+      description: 必填 · Java 类型 String
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: "[]"
+order: 1000

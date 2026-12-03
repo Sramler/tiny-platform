@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 492-ui-action-api-dependency-usage
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE ui_action_api_dependency
+                ADD COLUMN dependency_usage VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'REQUIRED',
+                ADD CONSTRAINT ck_ui_action_api_dependency_usage CHECK (dependency_usage IN ('REQUIRED','OPTIONAL_GESTURE'));
+  - changeSet:
+      id: 492-platform-viewport-optional-dependency
+      author: tiny-platform
+      dbms: mysql
+      comment: The scheduling graph may remember the user's viewport when its independently authorized gesture is used.
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM ui_action u JOIN menu m ON m.id=u.parent_menu_id
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.enabled AND u.dependency_declared
+                AND u.page_path='/platform/scheduling' AND u.action_key='scheduling-chain-editor'
+                AND m.tenant_id IS NULL AND m.resource_level='PLATFORM' AND m.enabled AND BINARY m.path=BINARY u.page_path;
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM api_endpoint a JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.platform_execution_point
+              WHERE a.tenant_id IS NULL AND a.resource_level='PLATFORM' AND a.enabled AND a.method='PUT'
+                AND a.uri='/platform/scheduling/chains/{chainId}/versions/{versionId}/viewport'
+                AND b.route_template='/platform/scheduling/chains/{chain}/versions/{version}/viewport'
+                AND e.action='platform:scheduling:chain-viewport:update';
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage)
+              SELECT u.id,a.id,'OPTIONAL_GESTURE' FROM ui_action u JOIN api_endpoint a ON a.tenant_id IS NULL AND a.resource_level='PLATFORM' AND a.enabled
+                AND a.method='PUT' AND a.uri='/platform/scheduling/chains/{chainId}/versions/{versionId}/viewport'
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.enabled AND u.page_path='/platform/scheduling' AND u.action_key='scheduling-chain-editor';
+              UPDATE ui_action SET dependency_revision=dependency_revision+1,updated_at=NOW()
+              WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND enabled AND page_path='/platform/scheduling' AND action_key='scheduling-chain-editor';
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='OPTIONAL_VIEWPORT_492',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM';

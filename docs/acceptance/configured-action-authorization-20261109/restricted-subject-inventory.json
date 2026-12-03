@@ -1,0 +1,647 @@
+[
+  {
+    "type": "capture",
+    "database": "tiny_web",
+    "capturedAt": "2026-11-09 14:26:03.000000"
+  },
+  {
+    "id": 1301,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": false,
+    "enabled": 1,
+    "username": "e2e_admin",
+    "accountValid": 1
+  },
+  {
+    "id": 1302,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": false,
+    "enabled": 1,
+    "username": "e2e_bind_user",
+    "accountValid": 1
+  },
+  {
+    "id": 1304,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": false,
+    "enabled": 1,
+    "username": "e2e_admin_b",
+    "accountValid": 1
+  },
+  {
+    "id": 1495,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": false,
+    "enabled": 1,
+    "username": "e2e_platform_admin",
+    "accountValid": 1
+  },
+  {
+    "id": 1784,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": false,
+    "enabled": 1,
+    "username": "e2e_scheduling_readonly",
+    "accountValid": 1
+  },
+  {
+    "id": 3290,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": false,
+    "enabled": 1,
+    "username": "e2e_platform_user_viewer",
+    "accountValid": 1
+  },
+  {
+    "id": 3291,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": false,
+    "enabled": 1,
+    "username": "e2e_platform_tenant_user_viewer",
+    "accountValid": 1
+  },
+  {
+    "id": 3295,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "identity_accept_user_delete_1021_2a5499",
+    "accountValid": 0
+  },
+  {
+    "id": 3296,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "rbac3_dryrun_user_rv",
+    "accountValid": 0
+  },
+  {
+    "id": 3297,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "rbac3_enforce_user_grant_20261031",
+    "accountValid": 0
+  },
+  {
+    "id": 3298,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "test-edit-function-nov",
+    "accountValid": 0
+  },
+  {
+    "id": 3299,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "test-resource-lifecycle-nov",
+    "accountValid": 0
+  },
+  {
+    "id": 3300,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "integration_field_3c9ab3af18",
+    "accountValid": 0
+  },
+  {
+    "id": 3301,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "integration_sched_user_981191b9",
+    "accountValid": 0
+  },
+  {
+    "id": 3302,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "integration_sched_user_afce564a",
+    "accountValid": 0
+  },
+  {
+    "id": 3303,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "integration_sched_user_4aecff14",
+    "accountValid": 0
+  },
+  {
+    "id": 3304,
+    "type": "testAccount",
+    "builtin": 0,
+    "deleted": true,
+    "enabled": 0,
+    "username": "integration_sched_user_dfec81d3",
+    "accountValid": 0
+  },
+  {
+    "id": 4186,
+    "code": "RV20261031_GRANTOR",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "id": 4191,
+    "code": "TEST_EDIT_FUNCTION_NOV",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "id": 4192,
+    "code": "TEST_RESOURCE_LIFECYCLE_NOV",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "id": 4193,
+    "code": "ROLE_INTEGRATION_FIELD_3C9AB3AF18",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "id": 4195,
+    "code": "ROLE_INTEGRATION_SCHED_981191B9",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "id": 4196,
+    "code": "ROLE_INTEGRATION_SCHED_AFCE564A",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "id": 4197,
+    "code": "ROLE_INTEGRATION_SCHED_4AECFF14",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "id": 4198,
+    "code": "ROLE_INTEGRATION_SCHED_DFEC81D3",
+    "type": "testRole",
+    "scope": "PLATFORM",
+    "tenant": null,
+    "builtin": 0,
+    "enabled": 0,
+    "approval": "ONE_STEP"
+  },
+  {
+    "code": "ROLE_TENANT_ADMIN",
+    "role": 21,
+    "type": "apiGrant",
+    "scope": "TENANT",
+    "action": "access:api-endpoint:edit",
+    "tenant": 1,
+    "binding": 51359,
+    "builtin": 1,
+    "enabled": 1,
+    "condition": "{\"kind\":\"constant\",\"value\":true}",
+    "sourceScope": "TENANT",
+    "receiptExists": true,
+    "sourceReceipt": "migration:source-authorization:13:51359",
+    "sourceScopeId": "1",
+    "permissionEnabled": 1,
+    "sourceGenerationMatches": true
+  },
+  {
+    "code": "ROLE_SUPER_ADMIN",
+    "role": 1040,
+    "type": "apiGrant",
+    "scope": "PLATFORM",
+    "action": "access:api-endpoint:edit",
+    "tenant": null,
+    "binding": 52047,
+    "builtin": 1,
+    "enabled": 1,
+    "condition": "{\"kind\":\"all\",\"conditions\":[{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"SUBJECT\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"1481\"}},{\"kind\":\"constant\",\"value\":true}]}",
+    "sourceScope": "PLATFORM",
+    "receiptExists": true,
+    "sourceReceipt": "migration:source-authorization:13:52047",
+    "sourceScopeId": "platform",
+    "permissionEnabled": 1,
+    "sourceGenerationMatches": true
+  },
+  {
+    "code": "ROLE_SUPER_ADMIN",
+    "role": 1040,
+    "type": "apiGrant",
+    "scope": "PLATFORM",
+    "action": "access:api-endpoint:view",
+    "tenant": null,
+    "binding": 52150,
+    "builtin": 1,
+    "enabled": 1,
+    "condition": "{\"kind\":\"constant\",\"value\":true}",
+    "sourceScope": "PLATFORM",
+    "receiptExists": true,
+    "sourceReceipt": "migration:source-authorization:13:52150",
+    "sourceScopeId": "platform",
+    "permissionEnabled": 1,
+    "sourceGenerationMatches": true
+  },
+  {
+    "code": "ROLE_PLATFORM_ADMIN",
+    "role": 1050,
+    "type": "apiGrant",
+    "scope": "PLATFORM",
+    "action": "access:api-endpoint:edit",
+    "tenant": null,
+    "binding": 51593,
+    "builtin": 1,
+    "enabled": 1,
+    "condition": "{\"kind\":\"constant\",\"value\":true}",
+    "sourceScope": "PLATFORM",
+    "receiptExists": true,
+    "sourceReceipt": "migration:source-authorization:13:51593",
+    "sourceScopeId": "platform",
+    "permissionEnabled": 1,
+    "sourceGenerationMatches": true
+  },
+  {
+    "code": "ROLE_TENANT_ADMIN",
+    "role": 1396,
+    "type": "apiGrant",
+    "scope": "PLATFORM",
+    "action": "access:api-endpoint:edit",
+    "tenant": null,
+    "binding": 51385,
+    "builtin": 1,
+    "enabled": 1,
+    "condition": "{\"kind\":\"constant\",\"value\":true}",
+    "sourceScope": "PLATFORM",
+    "receiptExists": true,
+    "sourceReceipt": "migration:source-authorization:13:51385",
+    "sourceScopeId": "platform",
+    "permissionEnabled": 1,
+    "sourceGenerationMatches": true
+  },
+  {
+    "id": 335,
+    "end": null,
+    "role": 21,
+    "type": "apiRoleAssignment",
+    "start": "2026-03-13 23:20:59.000000",
+    "status": "ACTIVE",
+    "tenant": 1,
+    "scopeId": 1,
+    "principal": 1,
+    "scopeType": "TENANT",
+    "principalType": "USER"
+  },
+  {
+    "id": 336,
+    "end": null,
+    "role": 21,
+    "type": "apiRoleAssignment",
+    "start": "2026-03-13 23:20:59.000000",
+    "status": "ACTIVE",
+    "tenant": 1,
+    "scopeId": 1,
+    "principal": 1302,
+    "scopeType": "TENANT",
+    "principalType": "USER"
+  },
+  {
+    "id": 338,
+    "end": null,
+    "role": 1040,
+    "type": "apiRoleAssignment",
+    "start": "2026-03-13 23:20:59.000000",
+    "status": "ACTIVE",
+    "tenant": 1,
+    "scopeId": 1,
+    "principal": 1,
+    "scopeType": "TENANT",
+    "principalType": "USER"
+  },
+  {
+    "id": 339,
+    "end": null,
+    "role": 1040,
+    "type": "apiRoleAssignment",
+    "start": "2026-03-13 23:20:59.000000",
+    "status": "ACTIVE",
+    "tenant": 1,
+    "scopeId": 1,
+    "principal": 1299,
+    "scopeType": "TENANT",
+    "principalType": "USER"
+  },
+  {
+    "id": 486,
+    "end": null,
+    "role": 1050,
+    "type": "apiRoleAssignment",
+    "start": "2026-03-25 20:25:49.000000",
+    "status": "ACTIVE",
+    "tenant": null,
+    "scopeId": null,
+    "principal": 1304,
+    "scopeType": "PLATFORM",
+    "principalType": "USER"
+  },
+  {
+    "id": 574,
+    "end": null,
+    "role": 1050,
+    "type": "apiRoleAssignment",
+    "start": "2026-03-26 00:23:26.000000",
+    "status": "ACTIVE",
+    "tenant": null,
+    "scopeId": null,
+    "principal": 1495,
+    "scopeType": "PLATFORM",
+    "principalType": "USER"
+  },
+  {
+    "id": 1077,
+    "end": "2026-10-14 22:35:04.000000",
+    "role": 1050,
+    "type": "apiRoleAssignment",
+    "start": "2026-04-20 17:58:07.000000",
+    "status": "REVOKED",
+    "tenant": null,
+    "scopeId": null,
+    "principal": 1481,
+    "scopeType": "PLATFORM",
+    "principalType": "USER"
+  },
+  {
+    "id": 4145,
+    "end": null,
+    "role": 1050,
+    "type": "apiRoleAssignment",
+    "start": "2026-09-07 17:22:49.000000",
+    "status": "ACTIVE",
+    "tenant": null,
+    "scopeId": null,
+    "principal": 1301,
+    "scopeType": "PLATFORM",
+    "principalType": "USER"
+  },
+  {
+    "id": 4212,
+    "end": null,
+    "role": 1040,
+    "type": "apiRoleAssignment",
+    "start": "2026-10-14 22:35:04.000000",
+    "status": "ACTIVE",
+    "tenant": null,
+    "scopeId": null,
+    "principal": 1481,
+    "scopeType": "PLATFORM",
+    "principalType": "USER"
+  },
+  {
+    "id": 4213,
+    "end": null,
+    "role": 1050,
+    "type": "apiRoleAssignment",
+    "start": "2026-10-14 23:13:59.000000",
+    "status": "ACTIVE",
+    "tenant": null,
+    "scopeId": null,
+    "principal": 3288,
+    "scopeType": "PLATFORM",
+    "principalType": "USER"
+  },
+  {
+    "id": 4214,
+    "end": null,
+    "role": 1040,
+    "type": "apiRoleAssignment",
+    "start": "2026-10-14 23:14:37.000000",
+    "status": "ACTIVE",
+    "tenant": null,
+    "scopeId": null,
+    "principal": 3287,
+    "scopeType": "PLATFORM",
+    "principalType": "USER"
+  },
+  {
+    "type": "hierarchy",
+    "child": 20,
+    "parent": 99,
+    "tenant": 1
+  },
+  {
+    "type": "hierarchy",
+    "child": 1927,
+    "parent": 1928,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1928,
+    "parent": 1929,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1943,
+    "parent": 1944,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1944,
+    "parent": 1945,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1955,
+    "parent": 1956,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1956,
+    "parent": 1957,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1967,
+    "parent": 1968,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1968,
+    "parent": 1969,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1979,
+    "parent": 1980,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1980,
+    "parent": 1981,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1991,
+    "parent": 1992,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 1992,
+    "parent": 1993,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2044,
+    "parent": 2045,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2045,
+    "parent": 2046,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2072,
+    "parent": 2073,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2073,
+    "parent": 2074,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2321,
+    "parent": 2322,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2322,
+    "parent": 2323,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2553,
+    "parent": 2554,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 2554,
+    "parent": 2555,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3318,
+    "parent": 3319,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3319,
+    "parent": 3320,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3369,
+    "parent": 3370,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3370,
+    "parent": 3371,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3420,
+    "parent": 3421,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3421,
+    "parent": 3422,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3471,
+    "parent": 3472,
+    "tenant": null
+  },
+  {
+    "type": "hierarchy",
+    "child": 3472,
+    "parent": 3473,
+    "tenant": null
+  }
+]

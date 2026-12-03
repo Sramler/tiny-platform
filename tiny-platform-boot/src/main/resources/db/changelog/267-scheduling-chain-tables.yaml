@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 267-scheduling-chain-tables
+      author: codex
+      comment: Rename physical chain tables without copying rows; retain legacy script views.
+      preConditions:
+        - onFail: HALT
+        - dbms:
+            type: mysql
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM scheduling_dag_run WHERE status = 'RUNNING'
+      changes:
+        - sql:
+            sql: |
+              RENAME TABLE scheduling_dag TO scheduling_chain,
+                scheduling_dag_version TO scheduling_chain_version,
+                scheduling_dag_task TO scheduling_chain_node,
+                scheduling_dag_edge TO scheduling_chain_edge,
+                scheduling_dag_run TO scheduling_chain_run;
+        - sql:
+            sql: |
+              CREATE SQL SECURITY INVOKER VIEW scheduling_dag AS SELECT * FROM scheduling_chain;
+              CREATE SQL SECURITY INVOKER VIEW scheduling_dag_version AS SELECT * FROM scheduling_chain_version;
+              CREATE SQL SECURITY INVOKER VIEW scheduling_dag_task AS SELECT * FROM scheduling_chain_node;
+              CREATE SQL SECURITY INVOKER VIEW scheduling_dag_edge AS SELECT * FROM scheduling_chain_edge;
+              CREATE SQL SECURITY INVOKER VIEW scheduling_dag_run AS SELECT * FROM scheduling_chain_run;
+      rollback:
+        - sql:
+            sql: |
+              DROP VIEW scheduling_dag, scheduling_dag_version, scheduling_dag_task, scheduling_dag_edge, scheduling_dag_run;
+              RENAME TABLE scheduling_chain TO scheduling_dag,
+                scheduling_chain_version TO scheduling_dag_version,
+                scheduling_chain_node TO scheduling_dag_task,
+                scheduling_chain_edge TO scheduling_dag_edge,
+                scheduling_chain_run TO scheduling_dag_run;

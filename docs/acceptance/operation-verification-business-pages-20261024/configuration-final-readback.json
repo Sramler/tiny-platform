@@ -1,0 +1,54 @@
+{
+  "platform:policy:propose": {
+    "action": "platform:policy:propose",
+    "revision": "5",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": []
+  },
+  "platform:policy:approve": {
+    "action": "platform:policy:approve",
+    "revision": "0",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": []
+  },
+  "platform:identity:update": {
+    "action": "platform:identity:update",
+    "revision": "2",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": []
+  },
+  "platform:identity:create": {
+    "action": "platform:identity:create",
+    "revision": "0",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": []
+  },
+  "platform:identity:password:reset": {
+    "action": "platform:identity:password:reset",
+    "revision": "0",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": [
+      "独立重置权限、目标凭据世代及全账号会话失效继续校验。"
+    ]
+  },
+  "platform:identity:delete": {
+    "action": "platform:identity:delete",
+    "revision": "0",
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "mandatoryChecks": [
+      "禁止删除本人或内置账号，删除后全账号会话失效。"
+    ]
+  }
+}

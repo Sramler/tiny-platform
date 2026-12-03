@@ -1,0 +1,14 @@
+{
+  "oldPid": 93024,
+  "pid": 95856,
+  "profile": "dev",
+  "classpathHash": "f778cd637ea27b0bfab26f67f0d2d7c33c8d0680a939c34f316da89b655934c9",
+  "log": "/private/tmp/tiny-full-goal-disposition-dev.log",
+  "startedBy": "same verified original CLI dev command",
+  "startedAt": "2026-11-09T23:40:16.296115+08:00",
+  "observedStartup": {
+    "time": "23:40:45.680",
+    "liquibaseRan": 0,
+    "totalChangeSets": 593
+  }
+}

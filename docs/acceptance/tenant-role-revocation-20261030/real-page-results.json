@@ -1,0 +1,97 @@
+{
+  "status": "VERIFICATION_PASSED_ACCOUNT_CLEANUP_BLOCKED",
+  "environment": {
+    "database": "tiny_web",
+    "tenant": 1,
+    "policyEpoch": 14,
+    "maxUsers": null,
+    "tenantProfileRevision": 0,
+    "backend": "IDEA dev DEBUG",
+    "backendPid": 47052
+  },
+  "fixes": [
+    "NULL maxUsers means unlimited per rule94",
+    "quota state error separated from authorization denial",
+    "strict numeric role relationship IDs",
+    "controlled role-transfer draft without recursive watches"
+  ],
+  "checks": {
+    "provision": {
+      "status": 201,
+      "userId": 3296,
+      "membershipId": 3715,
+      "traceId": "426a1b84f46f058607049a084f58bc62"
+    },
+    "noRevokeAuthority": {
+      "principalStatus": 200,
+      "subject": 3296,
+      "hasRevoke": false,
+      "status": 403,
+      "reason": "Current user role source required",
+      "traceId": "f6b498a94bfcdcaf3af39b37cd4d1414"
+    },
+    "mixed": {
+      "request": {
+        "addRoleIds": [
+          4185
+        ],
+        "removeAssignmentIds": [
+          4251
+        ]
+      },
+      "status": 403,
+      "traceId": "98ca6d5998690a5559308ae028370c37",
+      "oldAssignmentRetained": 4251,
+      "newAssignmentCreated": false
+    },
+    "pureRevoke": {
+      "request": {
+        "addRoleIds": [],
+        "removeAssignmentIds": [
+          4251
+        ]
+      },
+      "approvalMode": "ONE_STEP",
+      "status": 204,
+      "traceId": "b32aeb238fbc68fdf1f2db73cb931960",
+      "readStatus": 200,
+      "readAssignments": []
+    }
+  },
+  "cleanup": {
+    "roles": [
+      4184,
+      4185
+    ],
+    "grantRevokeStatuses": [
+      200,
+      200
+    ],
+    "roleDeleteStatuses": [
+      204,
+      204
+    ],
+    "remainingRoleSources": 0,
+    "membership": {
+      "id": 3715,
+      "status": "LEFT",
+      "revision": 1
+    },
+    "activeTenantMembers": 4,
+    "oldSessionStatus": 401,
+    "oldSessionCode": "token_revoked",
+    "passwordLoginRejected": true,
+    "globalIdentityDeleted": false,
+    "globalIdentityDisabled": false,
+    "deleteStatus": 403,
+    "disableStatus": 403,
+    "disableReason": "NO_COMPLETE_AUTHORIZATION",
+    "remainingIdentityId": 3296,
+    "noPrivilegeExpansion": true
+  },
+  "tests": {
+    "backend": 22,
+    "frontend": 50,
+    "typecheck": "PASS"
+  }
+}

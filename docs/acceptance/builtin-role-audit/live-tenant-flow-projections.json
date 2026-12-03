@@ -1,0 +1,77 @@
+[
+  {
+    "path": "/process/deployment",
+    "url": "http://localhost:5173/bootstrap?redirect=/process/deployment",
+    "text": "TINY PLATFORM\n\n正在加载菜单和权限\n\n正在读取 /sys/menus/tree\n\n启动批次 #1 · 目标 /process/deployment\n\n检查登录状态\n1478ms\n检查安全状态\n1677ms\n加载菜单权限",
+    "projection": {
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T04:06:42.246Z",
+        "items": []
+      }
+    }
+  },
+  {
+    "path": "/process/definition",
+    "url": "http://localhost:5173/bootstrap?redirect=/process/definition",
+    "text": "TINY PLATFORM\n\n正在检查登录状态\n\n正在读取本地 OIDC 登录态\n\n启动批次 #1 · 目标 /process/definition\n\n检查登录状态",
+    "projection": {
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T04:06:48.048Z",
+        "items": []
+      }
+    }
+  },
+  {
+    "path": "/process/instance",
+    "url": "http://localhost:5173/bootstrap?redirect=/process/instance",
+    "text": "TINY PLATFORM\n\n正在检查登录状态\n\n正在读取本地 OIDC 登录态\n\n启动批次 #1 · 目标 /process/instance\n\n检查登录状态",
+    "projection": {
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T04:06:49.612Z",
+        "items": []
+      }
+    }
+  },
+  {
+    "path": "/process/task",
+    "url": "http://localhost:5173/bootstrap?redirect=/process/task",
+    "text": "TINY PLATFORM\n\n正在检查安全状态\n\n正在确认 TOTP / MFA 策略\n\n启动批次 #1 · 目标 /process/task\n\n检查登录状态\n5931ms\n检查安全状态",
+    "projection": {
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T04:06:56.966Z",
+        "items": []
+      }
+    }
+  },
+  {
+    "path": "/scheduling/task",
+    "url": "http://localhost:5173/bootstrap?redirect=/scheduling/task",
+    "text": "TINY PLATFORM\n\n认证状态检查超时，请重试。\n\n正在准备运行环境，请稍候\n\n启动批次 #1 · 目标 /scheduling/task\n\n检查登录状态\n8003ms\nunknown\n\n认证状态检查超时，请重试。\n\n重新尝试\n返回登录",
+    "projection": {
+      "status": 200,
+      "body": {
+        "actorId": "1",
+        "tenantId": "1",
+        "policyEpoch": "17",
+        "validUntil": "2026-11-04T04:07:02.828Z",
+        "items": []
+      }
+    }
+  }
+]

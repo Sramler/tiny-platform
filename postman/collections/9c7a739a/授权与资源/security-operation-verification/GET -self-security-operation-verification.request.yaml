@@ -1,0 +1,32 @@
+$kind: http-request
+id: 5630dab2-8a59-5511-888b-dbee0bfde546
+name: GET /self/security/operation-verification
+description: |-
+  GET /self/security/operation-verification
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  查询参数 `action`（String · 必填）。
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Query action 必填，取触发二次验证的原操作动作。服务端为当前会话创建短时单次挑战。响应 nonce 用于验证或取消，availableMethods 决定可用验证方式，expiresAt 为挑战过期时间。 使用同源会话。 示例仅使用虚构数据和占位符。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/OperationVerificationController.java:18`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/self/security/operation-verification?action={{operationAction}}"
+method: GET
+queryParams:
+  - key: action
+    value: "{{operationAction}}"
+    description: String · 必填
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("操作验证响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.nonce).to.be.a("string"); pm.expect(body.availableMethods).to.be.an("array"); pm.variables.set("operationVerificationNonce",body.nonce); });
+    language: text/javascript
+examples: ./.resources/GET -self-security-operation-verification.resources/examples
+order: 2000

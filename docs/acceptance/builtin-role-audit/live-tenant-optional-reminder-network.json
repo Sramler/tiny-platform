@@ -1,0 +1,52 @@
+[
+  {
+    "id": "8545.767",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "id": "8545.768",
+    "url": "http://localhost:5173/self/authorization/events",
+    "status": 200
+  },
+  {
+    "id": "8545.769",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "id": "76469F8E6D9E07CA9E79D67E6E39ADF0",
+    "url": "http://localhost:5173/self/security/totp-bind?redirect=/system/dict",
+    "status": 200
+  },
+  {
+    "id": "8545.894",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "id": "8545.901",
+    "url": "http://localhost:5173/self/authorization/events",
+    "status": 200
+  },
+  {
+    "id": "8545.900",
+    "url": "http://localhost:5173/self/identity/totp",
+    "status": 200
+  },
+  {
+    "id": "8545.902",
+    "url": "http://localhost:5173/self/security/status",
+    "status": 200
+  },
+  {
+    "id": "8545.903",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  },
+  {
+    "id": "8545.904",
+    "url": "http://localhost:5173/sys/users/current",
+    "status": 200
+  }
+]

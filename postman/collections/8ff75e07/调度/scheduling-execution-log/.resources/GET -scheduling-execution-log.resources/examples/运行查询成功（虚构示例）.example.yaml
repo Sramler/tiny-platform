@@ -1,0 +1,76 @@
+$kind: http-example
+id: b31c1bd8-efe1-5d7b-beb6-32d864aeafed
+request:
+  url: "{{baseUrl}}/scheduling/execution-log?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: taskId
+      value: "{{taskId}}"
+      disabled: true
+      description: String · 可选
+    - key: chainId
+      value: "{{chainId}}"
+      disabled: true
+      description: String · 可选
+    - key: status
+      value: "{{status}}"
+      disabled: true
+      description: String · 可选
+    - key: mode
+      value: "{{mode}}"
+      disabled: true
+      description: String · 可选
+    - key: worker
+      value: "{{worker}}"
+      disabled: true
+      description: String · 可选
+    - key: source
+      value: "{{source}}"
+      disabled: true
+      description: String · 可选
+    - key: from
+      value: "{{from}}"
+      disabled: true
+      description: String · 可选
+    - key: to
+      value: "{{to}}"
+      disabled: true
+      description: String · 可选
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "content": [
+          {
+            "id": "83",
+            "taskId": "86",
+            "chainId": "81",
+            "runId": "82",
+            "chainRunId": "82",
+            "recordTenantId": "3",
+            "status": "RUNNING",
+            "dispatchStatus": "RUNNING",
+            "source": "CHAIN",
+            "attemptNo": 1,
+            "attempt": 1,
+            "revision": "2",
+            "commandRevision": "2"
+          }
+        ],
+        "totalElements": "1",
+        "number": 0,
+        "size": 20
+      }
+order: 1000

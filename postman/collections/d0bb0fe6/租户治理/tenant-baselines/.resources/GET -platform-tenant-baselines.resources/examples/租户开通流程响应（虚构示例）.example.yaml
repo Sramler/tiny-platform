@@ -1,0 +1,35 @@
+$kind: http-example
+id: 992e469f-99fd-57c6-8a75-97a430fc87d6
+request:
+  url: "{{baseUrl}}/platform/tenant-baselines?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      description: int · 可选，默认 0
+    - key: size
+      value: "20"
+      description: int · 可选，默认 20
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "total": "1",
+        "page": 0,
+        "size": 20,
+        "items": [
+          {
+            "templateAssetId": "12",
+            "templateVersion": "1",
+            "templateKey": "example",
+            "templateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      }
+order: 1000

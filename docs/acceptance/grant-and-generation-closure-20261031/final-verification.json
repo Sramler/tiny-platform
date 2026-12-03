@@ -1,0 +1,27 @@
+{
+  "allPreexistingAccountDefinitionsUnchanged": true,
+  "policyEpoch": 15,
+  "rolePermissionsBeforeAndAfter": 940,
+  "sourceRecordsBeforeAndAfter": 875,
+  "unactivatedSourcesBeforeAndAfter": 65,
+  "testAccount": "3297",
+  "testAccountSoftDeleted": true,
+  "oldSessionStatus": 401,
+  "testRole": "4186",
+  "testRoleDisabled": true,
+  "targetRole4187Deleted": true,
+  "testRoleBindings": 0,
+  "activeTestAssignments": 0,
+  "testDataRows": 0,
+  "testChallenges": 0,
+  "activeTestGenerationJobs": 0,
+  "retainedPublishedGenerationHistory": 3,
+  "verificationRestored": {
+    "required": false,
+    "methods": [],
+    "maxAgeSeconds": 0,
+    "revision": "5"
+  },
+  "finalRuntimeStarted": "2026-10-31 20:03:03.521",
+  "realRoleAssignmentNaturalExpiryTested": false
+}

@@ -1,0 +1,31 @@
+$kind: http-example
+id: 9b23834b-7a4d-5847-8ad4-b5d400cc3fac
+request:
+  url: "{{baseUrl}}/platform/scheduling/cluster"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "observedAt": "2026-12-02 12:00:00.000",
+        "schedulerNodes": [],
+        "workerNodes": [],
+        "runtimeNodes": [],
+        "platformBacklog": {
+          "dueSchedules": "0",
+          "oldestDueSeconds": "0",
+          "pendingExecutions": "0"
+        },
+        "failureAlerts": [],
+        "blockedAlerts": [],
+        "workerHeartbeatTimeoutSeconds": 60,
+        "notificationMode": "DASHBOARD_ONLY",
+        "legacyTaskPolicyCount": "0"
+      }
+order: 1000

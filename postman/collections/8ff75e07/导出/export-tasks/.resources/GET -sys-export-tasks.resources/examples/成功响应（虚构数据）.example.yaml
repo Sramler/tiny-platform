@@ -1,0 +1,32 @@
+$kind: http-example
+id: 4c607708-96d9-5ca1-a505-40834e13bcc5
+request:
+  url: "{{baseUrl}}/sys/export/tasks"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": "00000000-0000-4000-8000-000000000047",
+          "taskId": "00000000-0000-4000-8000-000000000047",
+          "recordedRequester": "demo-user",
+          "status": "PENDING",
+          "progress": 0,
+          "totalRows": "0",
+          "processedRows": "0",
+          "sheetCount": 1,
+          "createdAt": "2026-12-02T13:00:00",
+          "updatedAt": "2026-12-02T13:00:00",
+          "tenantId": "3"
+        }
+      ]
+order: 1000

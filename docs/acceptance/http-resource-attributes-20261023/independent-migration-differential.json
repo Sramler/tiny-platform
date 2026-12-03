@@ -1,0 +1,34 @@
+{
+  "verification": "independent old resolver versus resource declaration migration differential",
+  "declarationGroups": 31,
+  "newDeclaredRoutes": 281,
+  "comparisons": 182574,
+  "differences": 0,
+  "coverage": [
+    "TENANT / PLATFORM / UNKNOWN scope",
+    "GET POST PUT PATCH DELETE HEAD OPTIONS",
+    "application relative path / context path",
+    "canonical positive ID boundaries and overflow",
+    "UUID, malformed path, semicolon, encoded slash, whitespace, variable interpolation and length limits",
+    "resolveBinding scope equality for original scope-bearing resolvers"
+  ],
+  "runtimeCatalog": {
+    "bindings": 56,
+    "routes": 406,
+    "projectionChecks": 812,
+    "missingAttributes": 0,
+    "mismatches": 0
+  },
+  "snapshotSha256": {
+    "/tmp/all-http-metadata.txt": "c760edaa5df8fb2db5229269e81cea60c08e9b655ccb33ee1720cbd4bacacfee",
+    "/tmp/remaining-http-bindings-original.txt": "8df5b05165835d6a3eaa9c3e79bfd345a2691644eac5d9aa96ea7f1974ca2218"
+  },
+  "harnessSha256": {
+    "/tmp/old-http-metadata/HttpResourceMigrationDiff.java": "eea04e48d3e3ffc868fbaefe48ec08963b5750e39e7625dd740e084fe9e32261",
+    "/tmp/old-http-metadata/CatalogAttributeInventory.java": "790637c2bb060a8ebb942234857d5c8aac5ad1c2725e500568c6f16669be22e8"
+  },
+  "limitations": [
+    "Differential checks are resolver/resource-attribute checks; not real HTTP security-chain or final business PEP acceptance.",
+    "No database, authorization or account mutations."
+  ]
+}

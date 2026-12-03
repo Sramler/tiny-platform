@@ -1,0 +1,100 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "498-membership-entry-dependency",
+        "author": "tiny-platform",
+        "dbms": "mysql",
+        "runInTransaction": true,
+        "comment": "Complete verified /system/user memberships link to tenant membership list. Existing identical permission requirement and carrier IDs retained; no role, permission, navigation grant or account mutation. Other unregistered features are not guessed.",
+        "preConditions": [
+          {
+            "onFail": "HALT"
+          },
+          {
+            "onError": "HALT"
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM ui_action WHERE id=5799 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND action_key='memberships' AND page_path='/system/user' AND parent_menu_id=8 AND dependency_declared=TRUE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=8 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND path='/system/user' AND parent_id=2 AND type=1"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM menu WHERE id=2 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND path='/system' AND type=0"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint WHERE id=21405 AND tenant_id=1 AND resource_level='TENANT' AND enabled=TRUE AND method='GET' AND uri='/sys/tenant-memberships'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM permission WHERE id=20994 AND tenant_id=1 AND enabled=TRUE AND permission_code='identity:membership:list'"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM ui_action_permission_requirement WHERE ui_action_id=5799"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM ui_action_permission_requirement WHERE ui_action_id=5799 AND tenant_id=1 AND permission_id=20994 AND requirement_group=0 AND negated=FALSE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=21405"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_endpoint_permission_requirement WHERE api_endpoint_id=21405 AND tenant_id=1 AND permission_id=20994 AND requirement_group=0 AND negated=FALSE"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "0",
+              "sql": "SELECT COUNT(*) FROM ui_action_api_dependency WHERE ui_action_id=5799"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM runtime_version_signal WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1"
+            }
+          },
+          {
+            "sqlCheck": {
+              "expectedResult": "1",
+              "sql": "SELECT COUNT(*) FROM api_resource_binding b JOIN operation_execution_binding e ON e.execution_point=b.tenant_execution_point WHERE b.http_method='GET' AND b.route_template='/sys/tenant-memberships' AND e.action='identity:membership:list'"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sql": {
+              "sql": "INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage) VALUES(5799,21405,'REQUIRED');\nUPDATE ui_action SET dependency_revision=dependency_revision+1,updated_at=NOW() WHERE id=5799 AND resource_level='TENANT' AND tenant_id=1;\nUPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),reason='MEMBERSHIP_ENTRY_DEPENDENCY_498',updated_at=NOW() WHERE version_domain='MENU_CONFIG' AND scope_type='TENANT' AND tenant_id=1;"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

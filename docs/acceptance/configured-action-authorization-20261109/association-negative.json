@@ -1,0 +1,35 @@
+[
+  {
+    "case": "missing",
+    "status": 400,
+    "body": {
+      "detail": "接口缺少当前作用域的唯一业务执行映射",
+      "instance": "/sys/ui-actions/9752/api-dependencies",
+      "status": 400,
+      "title": "Bad Request"
+    },
+    "unchanged": true
+  },
+  {
+    "case": "wrong-action",
+    "status": 400,
+    "body": {
+      "detail": "关联业务动作与接口实际执行动作不一致",
+      "instance": "/sys/ui-actions/9752/api-dependencies",
+      "status": 400,
+      "title": "Bad Request"
+    },
+    "unchanged": true
+  },
+  {
+    "case": "wrong-scope",
+    "status": 400,
+    "body": {
+      "detail": "接口缺少当前作用域的唯一业务执行映射",
+      "instance": "/sys/ui-actions/9752/api-dependencies",
+      "status": 400,
+      "title": "Bad Request"
+    },
+    "unchanged": true
+  }
+]

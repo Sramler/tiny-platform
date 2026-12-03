@@ -1,0 +1,53 @@
+$kind: http-example
+id: b5c31ddd-4082-5454-ba2d-88884b58f74f
+request:
+  url: "{{baseUrl}}/sys/numbering/rules/:ruleCode/versions/:version/structured"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: ruleCode
+      value: SO
+      description: 必填 · Java 类型 String
+    - key: version
+      value: "1"
+      description: 必填 · Java 类型 int
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "ruleCode": "SO",
+        "encodingMode": "AUTO",
+        "duplicatePolicy": "REJECT",
+        "gapPolicy": "ALLOW_WITH_AUDIT",
+        "synchronizationPolicy": "SNAPSHOT_ON_GENERATE",
+        "identifier": true,
+        "resetCycle": "DAY",
+        "timezone": "UTC",
+        "initialValue": 1,
+        "step": 1,
+        "elements": [
+          {
+            "elementId": "sequence",
+            "order": 0,
+            "type": "SEQUENCE",
+            "length": 6,
+            "paddingDirection": "LEFT",
+            "paddingChar": "0",
+            "overflowPolicy": "REJECT",
+            "includedInSequencePartition": false
+          }
+        ],
+        "version": 1,
+        "lockVersion": 0,
+        "versionLock": 0,
+        "status": "DRAFT",
+        "compiledPattern": "{seq:6}"
+      }
+order: 1000

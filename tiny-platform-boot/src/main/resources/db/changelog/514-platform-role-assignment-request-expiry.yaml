@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 514-platform-role-assignment-request-expiry
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: platform_role_assignment_request
+            columns:
+              - column:
+                  name: requested_end_time
+                  type: DATETIME
+                  remarks: Immutable requested grant expiry in the configured stored time zone; null preserves an unbounded request
+        - sql:
+            sql: |
+              ALTER TABLE platform_role_assignment_request
+                ADD CONSTRAINT ck_platform_role_request_expiry
+                CHECK (requested_end_time IS NULL OR
+                  (BINARY action_type=BINARY 'GRANT' AND requested_end_time>requested_at))
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE TRIGGER platform_role_request_expiry_immutable
+              BEFORE UPDATE ON platform_role_assignment_request FOR EACH ROW
+              BEGIN
+                IF NOT (NEW.requested_end_time <=> OLD.requested_end_time) THEN
+                  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Requested platform role expiry is immutable';
+                END IF;
+              END

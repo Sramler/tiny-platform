@@ -1,0 +1,15 @@
+$kind: http-request
+id: 60a0020a-579d-5e27-8647-e626e54cf38e
+name: GET /actuator
+description: |-
+  列出当前环境暴露的管理端点。
+
+  无请求体。主应用 dev 实例的匿名请求返回 401 和 Bearer 认证挑战。使用环境认可的管理端点访问凭据后再检查实际响应。
+
+  实现来源：`postman/inventory/runtime-routes.json:1`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/actuator"
+method: GET
+auth:
+  type: noauth
+examples: ./.resources/GET -actuator.resources/examples
+order: 1000

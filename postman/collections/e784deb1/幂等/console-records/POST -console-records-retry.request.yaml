@@ -1,0 +1,35 @@
+$kind: http-request
+id: 25d5eb6a-a3ad-543f-a74b-9673a00268de
+name: POST /console/records/retry
+description: |-
+  使用有相应权限的平台会话。无查询参数。准备好测试目标和补偿后，临时启用 allowWrites，前置脚本会取得当前会话的 CSRF。
+
+  JSON 中 key 为必填非空字符串，最多 512 字符。从执行记录列表选取 state 为 FAILED 的记录并复制完整 key。此操作移除失败记录，使原业务请求可以再次提交。
+
+  成功返回 204，无响应体。
+
+  实现来源：`tiny-idempotent/tiny-idempotent-web/src/main/java/com/tiny/platform/application/controller/idempotent/controller/IdempotentConsoleController.java:28`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/console/records/retry"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "key": "postman:demo:failed"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('控制台操作响应符合预期', () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+examples: ./.resources/POST -console-records-retry.resources/examples
+order: 2000

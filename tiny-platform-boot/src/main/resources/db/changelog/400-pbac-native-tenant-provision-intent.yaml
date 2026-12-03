@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 400-pbac-native-tenant-provision-intent
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE pbac_tenant_provision_intent (
+                request_id BIGINT NOT NULL PRIMARY KEY,
+                subject_id BIGINT NOT NULL,
+                definition_id VARCHAR(255) NOT NULL,
+                input_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                tenant_code VARCHAR(64) NOT NULL,
+                template_id BIGINT NOT NULL,
+                template_version INT NOT NULL,
+                template_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                revision BIGINT NOT NULL DEFAULT 0,
+                result_tenant_id BIGINT NULL,
+                result_json MEDIUMTEXT NULL,
+                created_at DATETIME(6) NOT NULL,
+                FOREIGN KEY(request_id) REFERENCES workflow_business_request(id),
+                FOREIGN KEY(template_id) REFERENCES workflow_governance_asset(id),
+                FOREIGN KEY(result_tenant_id) REFERENCES tenant(id),
+                CHECK(subject_id > 0), CHECK(template_version > 0), CHECK(revision >= 0),
+                CHECK((result_tenant_id IS NULL AND result_json IS NULL AND revision=0) OR
+                      (result_tenant_id IS NOT NULL AND result_json IS NOT NULL AND revision=1)),
+                CHECK(result_json IS NULL OR JSON_VALID(result_json)),
+                KEY pbac_tenant_provision_code(tenant_code)
+              );
+      rollback:
+        - dropTable:
+            tableName: pbac_tenant_provision_intent

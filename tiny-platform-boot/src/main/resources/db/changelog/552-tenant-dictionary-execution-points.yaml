@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 552-tenant-dictionary-execution-points
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE ui_action_api_dependency d
+              JOIN ui_action u ON u.id=d.ui_action_id AND u.enabled
+                AND u.resource_level='TENANT' AND u.page_path='/system/dict'
+              JOIN api_endpoint a ON a.id=d.api_endpoint_id AND a.enabled
+                AND a.tenant_id=u.tenant_id AND a.resource_level='TENANT'
+              JOIN api_resource_binding b ON BINARY b.http_method=BINARY a.method AND b.scope='TENANT'
+                AND BINARY b.route_template=BINARY REPLACE(a.uri,'{dictTypeId}','{id}')
+              JOIN operation_execution_binding e ON BINARY e.execution_point=BINARY b.tenant_execution_point
+              JOIN operation_configuration_head h ON h.id=1 AND h.enabled AND h.revision=e.revision
+              SET d.business_action=e.action,d.execution_point=e.execution_point
+              WHERE d.execution_point IS NULL AND (d.business_action IS NULL OR BINARY d.business_action=BINARY e.action)
+                AND e.execution_point LIKE 'tenant-dict.%'
+                AND u.action_key IN ('type','item','dict-type-create','dict-type-update','dict-type-delete',
+                  'dict-item-create','dict-item-update','dict-item-delete','dict-overlay-create','dict-overlay-delete');
+
+              UPDATE ui_action u
+              SET u.dependency_revision=u.dependency_revision+1,u.updated_at=NOW()
+              WHERE u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/dict'
+                AND u.action_key IN ('type','item','dict-type-create','dict-type-update','dict-type-delete',
+                  'dict-item-create','dict-item-update','dict-item-delete','dict-overlay-create','dict-overlay-delete')
+                AND EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id
+                  AND d.execution_point LIKE 'tenant-dict.%');
+
+              UPDATE runtime_version_signal v
+              SET v.version_seq=v.version_seq+1,v.version_value=UUID(),v.reason='TENANT_DICTIONARY_EXECUTION_POINTS_552',v.updated_at=NOW()
+              WHERE v.version_domain='MENU_CONFIG' AND v.scope_type='TENANT' AND EXISTS (
+                SELECT 1 FROM ui_action u JOIN ui_action_api_dependency d ON d.ui_action_id=u.id
+                WHERE u.tenant_id=v.tenant_id AND u.enabled AND u.resource_level='TENANT' AND u.page_path='/system/dict'
+                  AND u.action_key IN ('type','item','dict-type-create','dict-type-update','dict-type-delete',
+                    'dict-item-create','dict-item-update','dict-item-delete','dict-overlay-create','dict-overlay-delete')
+                  AND d.execution_point LIKE 'tenant-dict.%');

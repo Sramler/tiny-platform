@@ -1,0 +1,15 @@
+### Result
+{
+  "manualReadStatus": 204,
+  "observedAt": "2026-10-31T02:35:27.411Z"
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => {const r=await fetch("/sys/users/current/avatar");return {manualReadStatus:r.status,observedAt:new Date().toISOString()};}');
+```
+### Page
+- Page URL: http://localhost:5173/exception/503
+- Page Title: Tiny app
+- Console: 3 errors, 2 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-10-31T02-34-22-357Z.log#L60

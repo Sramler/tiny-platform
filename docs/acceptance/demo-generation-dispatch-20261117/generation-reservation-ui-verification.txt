@@ -1,0 +1,32 @@
+2026-11-17 fixed generation plan frontend integration
+No database or authorization writes performed by these checks.
+
+Implemented:
+- Existing test-data generation drawer now uses GenerationPlanSubmission.
+- Separate explicit reserve, current-authority prepare and final commit actions.
+- Retired generateDemoExportUsage automatic prepare-and-commit helper.
+- Fixed task/row IDs, requested plan deadline and original preparation deadline displayed separately.
+- Inputs become read-only after reservation starts; new plan requires explicit terminal/cancel handling.
+- Original command/input persists per actor and scope for unknown-result recovery. Refresh reads do not replay writes.
+- Read-only reservation recovery may restore only the server's original preparation. An expired preview is not renewed.
+- Same-owner authorization changes are reevaluated at preparation; final commit retains the captured preparation context.
+- Unknown commit remains pending until exact original task readback. 403 readback does not discard it.
+- Submission deadline is not confused with the independent execution delegation authorityUntil.
+- Structured verification remains manual; completion events do not trigger requests.
+- Invalid/empty deadline input is a form error. Old-session completion cannot clear a newer session's busy state.
+- Resource catalogue source status is shown in Chinese.
+
+Executed command:
+/Users/bliu/.nvm/versions/node/v22.22.1/bin/node tiny-platform-ui/node_modules/vitest/vitest.mjs run --root tiny-platform-ui packages/export-ui/src/api/demoGeneration.test.ts packages/export-ui/src/api/demoExportUsage.test.ts packages/export-ui/src/pages/export/GenerationPlanSubmission.test.ts packages/export-ui/src/pages/export/testData.test.ts packages/ui-infrastructure/src/utils/request.test.ts
+Observed exit: 0
+Test Files 5 passed (5)
+Tests 239 passed (239)
+Start at 12:19:11
+Duration 16.99s
+
+Executed (cwd tiny-platform-ui):
+/Users/bliu/.nvm/versions/node/v22.22.1/bin/node node_modules/vue-tsc/bin/vue-tsc.js --build --pretty false
+Observed exit: 0; no TypeScript diagnostics.
+The shell emitted an unrelated pyenv rehash permissions warning before execution.
+
+Evidence boundary: API tests use request mocks, component tests use component stubs. These prove client state/transport behavior, not live source provisioning, independent approval, background execution or cleanup. Those still require current-backend and actual browser acceptance.

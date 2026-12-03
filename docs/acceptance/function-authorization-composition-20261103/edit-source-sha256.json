@@ -1,0 +1,10 @@
+{
+  "tiny-export/tiny-export-api/src/main/java/com/tiny/platform/infrastructure/export/core/NativeDemoUsageCommands.java": "08082dbbdd97eb56c079779f97c00ef2496c7a4fdbf5b96eb316eddf20b998f3",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/JdbcNativeDemoUsageRows.java": "f302d476e1e8fa840c4a3112e411196144bb78615e8b599aafd16f0564a40d83",
+  "tiny-export/tiny-export-spring/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageReadFacade.java": "afedd4767bacd75762e8f2ff82634c6bf624cde84c7652d315b2d74a30a3ea2b",
+  "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java": "00f606c4aa509bb91ec0f897fdfba345480d7b0af67c4ba0cde359d225559c1f",
+  "tiny-platform-ui/packages/export-ui/src/api/demoExportUsage.ts": "9d8fb6b8b8e571eadfe3bbf8ee476b7006b13b37423b6b5c33943ff7bb579bae",
+  "tiny-platform-ui/packages/export-ui/src/pages/export/testData.vue": "b0b1f005f7f060069816d2e5eb1bf6a4f67ed888b60ee045570da6cdac7de3e2",
+  "tiny-platform-ui/packages/access-control-ui/src/pages/role/NavigationBusinessLinks.vue": "623731c36e545231fef417ae0706389e93a80c53bbeb4ded5aca727912f1cd8f",
+  "tiny-platform-boot/src/main/resources/db/changelog/487-demo-edit-function.json": "bf383ffcbdb3068a078485e47e58137c20f864be6479c0c07b519be55b4f8f3c"
+}

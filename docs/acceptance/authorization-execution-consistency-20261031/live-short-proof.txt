@@ -1,0 +1,10 @@
+### Result
+{
+  "saved": 200,
+  "verified": 200,
+  "result": {
+    "manualResubmitRequired": true,
+    "verified": true
+  },
+  "observedAt": "2026-10-31T02:36:38.940Z"
+}

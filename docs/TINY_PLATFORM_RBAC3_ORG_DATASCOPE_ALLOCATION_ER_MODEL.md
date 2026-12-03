@@ -1,5 +1,9 @@
 # Tiny Platform 多租户 SaaS 平台基于 RBAC3 的组织权限、数据权限与数据划拨一体化 ER 图及字段说明
 
+> 文档治理状态：专题设计，受 PBAC 目标约束；适用分支：`sb4`；校准日期：2026-09-20。
+> 本文保留领域事实、数据归属与治理职责；其中授权合并、默认行为及失效语义以 PBAC 目标设计为准，不独立定义通用策略引擎。目标设计不代表运行态已实现。
+> 统一入口：[权限文档地图](./TINY_PLATFORM_AUTHORIZATION_DOC_MAP.md)；最终演进目标：[PBAC 目标设计](./TINY_PLATFORM_PBAC_TARGET_DESIGN.md)。
+
 > 状态：定型稿（当前工程审计 + 目标态裁决）  
 > 审计基线：2026-03-26 当前仓库 `docs/`、Liquibase changelog、领域实体与运行时实现  
 > 关联文档：

@@ -1,0 +1,31 @@
+{
+  "run": "aa43baf3a5",
+  "role": null,
+  "roleCode": "integration-field-aa43baf3a5",
+  "user": null,
+  "username": "integration_field_aa43baf3a5",
+  "records": [],
+  "pending": [],
+  "inflight": null,
+  "unresolved": [],
+  "cleanupErrors": [],
+  "evidence": [
+    {
+      "path": "/sys/permissions/options?keyword=platform%3Ademo%3Ausage&limit=50",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/sys/roles",
+      "method": "POST",
+      "status": 500
+    },
+    {
+      "cleanup": "complete-for-known-resources",
+      "user": null,
+      "role": null,
+      "records": [],
+      "acceptanceFailed": true
+    }
+  ]
+}

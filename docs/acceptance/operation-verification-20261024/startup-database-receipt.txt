@@ -1,0 +1,13 @@
+id	dateexecuted	exectype	md5sum
+469-operation-verification	2026-10-24 13:02:57	EXECUTED	9:5a8da548d5e1c80af8d1fbf9e9ac5414
+configured_operations
+0
+challenges
+0
+id	method	uri	required_permission_id
+22225	GET	/sys/api-endpoints/{id}/operation-verification	20715
+22231	PUT	/sys/api-endpoints/{id}/operation-verification	20751
+JSON_KEYS(CONVERT(document USING utf8mb4))
+["release", "schemaVersion"]
+
+
