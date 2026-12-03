@@ -1,4 +1,12 @@
 databaseChangeLog:
+  - preConditions:
+      - onFail: HALT
+      - onError: HALT
+      - onFailMessage: This database was initialized through the fresh-install changelog; use the fresh-install profile.
+      - not:
+          - tableExists:
+              tableName: platform_fresh_install
+
   # 表结构创建（包含所有业务表和 Quartz 表）
   - include:
       file: 002-create-schema.yaml

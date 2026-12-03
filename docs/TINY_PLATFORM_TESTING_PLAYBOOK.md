@@ -48,6 +48,16 @@ IDEA 日常 DEBUG 关闭 Settings → Build Tools → Maven → Runner 的 **Del
 - **正式边界**：无活动租户（`getActiveTenantId()` 为空）时，租户数据控制面**不得**因 `active-scope-changed` 重拉；判定统一用 `shouldReloadTenantControlPlaneOnActiveScopeChange()`（`activeScopeEvents.ts`），单测见 `activeScopeEvents.test.ts` 与租户字典 `dictType.test.ts` / `dictItem.test.ts`。
 - **文档**：`TINY_PLATFORM_DATASCOPE_EXPANSION_GUIDE.md` §10–§11；构建链技术债全文 `TINY_PLATFORM_BUILD_TECH_DEBT_LEDGER.md`。
 
+### 全新 MySQL 安装入口
+
+从未初始化的 MySQL schema 使用 `SPRING_PROFILES_ACTIVE=<部署 profile>,fresh-install`。将 `fresh-install` 放在其他 profile 之后，使 SpringLiquibase 选用 `db/bootstrap/db.changelog-fresh-install.yaml`。此实例后续启动也使用该 profile。已有数据库继续使用原主 changelog。两个入口都会拒绝误切到另一条路径。
+
+基线对应平台迁移 614。表定义对照同版已升级 dev 实例导出，去除了存量行、自增计数、Camunda 持有的表以及 Liquibase 记录。契约种子只包含操作定义、执行点、HTTP 绑定及命令分支、账号自助与导航基线定义，以及 default 租户、epoch 0 的策略头和初始 OIDC 用户水位 0。空库不会导入账号、凭据、角色分配、业务数据、已发布策略或历史迁移回执。初始账号和业务授权按正式部署流程另行建立。
+
+使用 Camunda 的部署先在隔离的新库完成一次 engine schema 初始化。CI 首次启动显式设置 `CAMUNDA_BPM_DATABASE_SCHEMA_UPDATE=true` 和 `CAMUNDA_BPM_JOB_EXECUTION_ENABLED=false`，随后关闭自动建表并验证重启。两个启动都要求 `GET /csrf` 返回 200。
+
+614 之后需要两条路径执行的 changeset 放入同一个稳定路径，从两个主 changelog 引用。重新发布基线前验证结构、契约目录、全新库、重启及既有库升级行为。历史迁移的正文、标识及校验和按原样保留。
+
 ### 1.2 `verify-platform-dev-bootstrap.sh`：环境前置与退出码（2026-03-30）
 
 **前置条件（正式契约）**：

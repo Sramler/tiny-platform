@@ -1,4 +1,4 @@
-name: Verify migration smoke (real MySQL)
+name: Verify fresh installation (real MySQL)
 
 on:
   push:
@@ -54,11 +54,6 @@ jobs:
     env:
       MYSQL_ROOT_PASSWORD: ci
       MYSQL_PORT: 3306
-      SCHEDULING_VERIFY_DB_HOST: 127.0.0.1
-      SCHEDULING_VERIFY_DB_PORT: 3306
-      SCHEDULING_VERIFY_DB_USER: root
-      SCHEDULING_VERIFY_DB_PASSWORD: ci
-      SCHEDULING_VERIFY_DB_NAME: tiny_web
       CAMUNDA_FORK_LOCAL_INSTALL_ENABLED: ${{ vars.CAMUNDA_FORK_LOCAL_INSTALL_ENABLED || 'false' }}
       CAMUNDA_FORK_REPOSITORY: Sramler/camunda-bpm-platform
       CAMUNDA_FORK_REF: ${{ vars.CAMUNDA_FORK_REF || '' }}
@@ -132,7 +127,7 @@ jobs:
       - name: Build backend (skip tests)
         run: mvn -q -DskipTests package -pl tiny-platform-boot -am
 
-      - name: Start backend (Liquibase smoke) and wait ready
+      - name: Start Boot with the fresh-install changelog and restart
         shell: bash
         run: |
           set -euo pipefail
@@ -140,39 +135,63 @@ jobs:
           export TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY="$RUNNER_TEMP/tiny-export/scratch"
           export TINY_SCHEDULING_WORKLOAD_PRINCIPAL=scheduling-worker
           install -d -m 0700 "$TINY_EXPORT_NATIVE_SCRATCH_DIRECTORY"
-          SPRING_PROFILES_ACTIVE=ci java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar > /tmp/migration-smoke-backend.log 2>&1 &
-          APP_PID=$!
-          trap "kill $APP_PID 2>/dev/null || true" EXIT
+          export SPRING_PROFILES_ACTIVE=ci,fresh-install
+          export CAMUNDA_BPM_JOB_EXECUTION_ENABLED=false
+          app_pid=
+          trap 'if [[ -n "$app_pid" ]]; then kill "$app_pid" 2>/dev/null || true; fi' EXIT
 
-          for _ in $(seq 1 120); do
-            if curl -fsS "http://127.0.0.1:9000/csrf" >/dev/null 2>&1; then
-              echo "Backend ready. Liquibase migration should have completed."
-              exit 0
-            fi
-            if ! kill -0 "$APP_PID" 2>/dev/null; then
-              echo "Backend exited before becoming ready."
-              tail -n 200 /tmp/migration-smoke-backend.log || true
-              exit 1
-            fi
-            sleep 2
-          done
+          start() {
+            CAMUNDA_BPM_DATABASE_SCHEMA_UPDATE="$1" java -jar tiny-platform-boot/target/tiny-platform-boot-1.0.0.jar > "$2" 2>&1 &
+            app_pid=$!
+            for _ in $(seq 1 120); do
+              if ! kill -0 "$app_pid" 2>/dev/null; then break; fi
+              if curl -fsS "http://127.0.0.1:9000/csrf" >/dev/null 2>&1; then return 0; fi
+              sleep 2
+            done
+            tail -n 200 "$2"
+            return 1
+          }
 
-          echo "Backend did not become ready in time."
-          tail -n 200 /tmp/migration-smoke-backend.log || true
-          exit 1
+          start true "$RUNNER_TEMP/fresh-install-first.log"
+          kill "$app_pid"
+          wait "$app_pid" || true
+          app_pid=
+          start false "$RUNNER_TEMP/fresh-install-restart.log"
 
-      - name: Verify scheduling migration artifacts
-        shell: bash
-        run: bash ./scripts/platform/verify-scheduling-migration-smoke.sh
-
-      - name: "Verify auth migration: user_role_legacy dropped"
+      - name: Check fresh-install schema, contracts and authorization state
         shell: bash
         run: |
           set -euo pipefail
-          echo "Checking that user_role_legacy table has been dropped (047-drop-user-role-legacy)..."
-          COUNT=$(mysql -h 127.0.0.1 -P "$MYSQL_PORT" -uroot -p"$MYSQL_ROOT_PASSWORD" -D tiny_web -N -e "SHOW TABLES LIKE 'user_role_legacy';" | wc -l)
-          if [ "$COUNT" -ne 0 ]; then
-            echo "Expected user_role_legacy to be dropped, but table still exists."
-            exit 1
-          fi
-          echo "user_role_legacy table not found, auth migration is consistent."
+          export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"
+          mysql_ci=(mysql -h 127.0.0.1 -P "$MYSQL_PORT" -uroot -D tiny_web -sN)
+          check() {
+            local expected="$1" query="$2" actual
+            actual=$("${mysql_ci[@]}" -e "$query")
+            if [[ "$actual" != "$expected" ]]; then
+              echo "::error::Expected $expected, got $actual for $query"
+              return 1
+            fi
+          }
+
+          check 2 "SELECT COUNT(*) FROM DATABASECHANGELOG WHERE ID IN ('fresh-install-614-schema','fresh-install-614-contracts') AND EXECTYPE = 'EXECUTED'"
+          check 0 "SELECT COUNT(*) FROM DATABASECHANGELOG WHERE ID LIKE '462-%'"
+          check 1 "SELECT COUNT(*) FROM platform_fresh_install WHERE baseline_version = '614'"
+          check 1 "SELECT COUNT(*) FROM tenant WHERE code = 'default' AND enabled = TRUE"
+          check 1 "SELECT COUNT(*) FROM operation_configuration_head WHERE id = 1 AND enabled = TRUE"
+          check 1 "SELECT COUNT(*) FROM pbac_policy_head WHERE id = 1 AND epoch = 0"
+          check 0 "SELECT COUNT(*) FROM pbac_policy_release"
+          check 0 "SELECT COUNT(*) FROM role_assignment"
+          check 0 "SELECT COUNT(*) FROM role_permission"
+          check 0 "SELECT COUNT(*) FROM user_auth_credential"
+          check 1 "SELECT COUNT(*) FROM oidc_subject_cutover WHERE id = 1 AND existing_user_through = 0"
+          check 0 "SELECT COUNT(*) FROM oidc_subject_binding"
+          check 0 "SELECT COUNT(*) FROM oidc_subject_new_issuer"
+          check 0 "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'user_role_legacy'"
+          check 1 "SELECT COUNT(DISTINCT index_name) FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'scheduling_chain_version' AND index_name = 'uk_scheduling_chain_version_chain_version' AND non_unique = 0"
+
+      - name: Upload Boot logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-install-boot-logs
+          path: ${{ runner.temp }}/fresh-install-*.log

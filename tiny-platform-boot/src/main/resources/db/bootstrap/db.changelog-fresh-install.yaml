@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: fresh-install-614-schema
+      author: tiny-platform
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - onFailMessage: The fresh installation changelog requires an empty MySQL database.
+        - dbms:
+            type: mysql
+        - sqlCheck:
+            expectedResult: '0'
+            sql: >-
+              SELECT COUNT(*) FROM information_schema.tables
+              WHERE table_schema = DATABASE()
+              AND UPPER(table_name) NOT IN ('DATABASECHANGELOG', 'DATABASECHANGELOGLOCK')
+      changes:
+        - createTable:
+            tableName: platform_fresh_install
+            columns:
+              - column:
+                  name: baseline_version
+                  type: varchar(16)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+        - insert:
+            tableName: platform_fresh_install
+            columns:
+              - column:
+                  name: baseline_version
+                  value: '614'
+        - sqlFile:
+            path: schema-v614.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: fresh-install-614-contracts
+      author: tiny-platform
+      changes:
+        - sqlFile:
+            path: contracts-v614.sql
+            relativeToChangelogFile: true
