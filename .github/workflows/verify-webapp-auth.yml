@@ -27,6 +27,10 @@ jobs:
       - name: Install webapp dependencies
         run: npm install
 
+      - name: Install numbering UI build dependencies
+        working-directory: tiny-numbering/tiny-numbering-ui
+        run: npm install
+
       - name: Verify Vue Web Session-only boundary
         run: npm run verify:session-boundary
 
