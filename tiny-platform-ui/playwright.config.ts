@@ -13,7 +13,7 @@ export default defineConfig({
   // 真实链路请使用 playwright.real.config.ts + npm run test:e2e:real。
   testDir: './e2e',
   // 显式排除 real-link 套件，避免 `npm run test:e2e` 误跑真实链路用例。
-  testIgnore: [/e2e\/real\/.*\.spec\.ts/, '**/startup-recovery.spec.ts', '**/startup-production.spec.ts'],
+  testIgnore: [/e2e\/(?:real|cluster)\/.*\.spec\.ts/, '**/startup-recovery.spec.ts', '**/startup-production.spec.ts'],
   // mock-assisted 套件共享一个 Vite dev server；并发冷转换会挤占浏览器内服务请求的超时预算。
   workers: 1,
   // Vite 8 首轮按需转换仍可能超过 30 秒；业务断言使用较短 expect 超时。

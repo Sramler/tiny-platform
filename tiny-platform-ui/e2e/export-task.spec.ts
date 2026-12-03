@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
+import type { ExportTask } from '@tiny-platform/export-ui/api/export'
 
 const TENANT_CODE = 'tiny'
-
-import type { ExportTask } from '@tiny-platform/export-ui/api/export'
+const firstTask = '2e321243-0ce2-4cf1-a45e-4ef213280922'
+const secondTask = '503a6df4-a3db-457a-8ce3-7bf3615f8f13'
+const submittedTask = '6ed799ae-cc7d-45cd-b787-21cdb7fa4d93'
 
 function buildMenuTreeResponse() {
   return [
@@ -26,60 +28,6 @@ async function seedAuthenticatedSession(page: Page) {
       window.localStorage.setItem('app_tenant_code', tenantCode)
       window.localStorage.setItem('app_active_tenant_id', '1')
       window.localStorage.setItem('sider-collapsed', 'false')
-      ;(
-        window as Window & {
-          __openedUrls__?: Array<{ url: string; target: string | null }>
-          __anchorDownloads__?: Array<{ href: string; download: string }>
-        }
-      ).__openedUrls__ = []
-      ;(
-        window as Window & {
-          __openedUrls__?: Array<{ url: string; target: string | null }>
-          __anchorDownloads__?: Array<{ href: string; download: string }>
-        }
-      ).__anchorDownloads__ = []
-      window.open = ((url?: string | URL, target?: string) => {
-        ;(
-          window as Window & {
-            __openedUrls__?: Array<{ url: string; target: string | null }>
-            __anchorDownloads__?: Array<{ href: string; download: string }>
-          }
-        )
-          .__openedUrls__?.push({
-            url: String(url ?? ''),
-            target: target ?? null,
-          })
-        return null
-      }) as typeof window.open
-
-      const createObjectURL = URL.createObjectURL.bind(URL)
-      URL.createObjectURL = ((object: Blob | MediaSource) => {
-        const href = createObjectURL(object)
-        ;(
-          window as Window & {
-            __openedUrls__?: Array<{ url: string; target: string | null }>
-            __anchorDownloads__?: Array<{ href: string; download: string }>
-          }
-        ).__anchorDownloads__?.push({
-          href,
-          download: '',
-        })
-        return href
-      }) as typeof URL.createObjectURL
-
-      const originalAnchorClick = HTMLAnchorElement.prototype.click
-      HTMLAnchorElement.prototype.click = function patchedAnchorClick() {
-        ;(
-          window as Window & {
-            __openedUrls__?: Array<{ url: string; target: string | null }>
-            __anchorDownloads__?: Array<{ href: string; download: string }>
-          }
-        ).__anchorDownloads__?.push({
-          href: this.href,
-          download: this.download,
-        })
-        return originalAnchorClick.call(this)
-      }
     },
     {
       tenantCode: TENANT_CODE,
@@ -121,7 +69,7 @@ async function mockAuthenticatedApis(page: Page, tasks: ExportTask[]) {
         activeScopeId: 1,
         permissionsVersion: 'export-pbac-test-v1',
         authenticationMethods: ['password'],
-        authorities: ['export:task:list', 'export:task:read', 'system:export:view'],
+        authorities: ['export:task:list', 'export:task:read', 'tenant:export:submit', 'tenant:export:download'],
       }),
     })
   })
@@ -133,6 +81,15 @@ async function mockAuthenticatedApis(page: Page, tasks: ExportTask[]) {
       body: JSON.stringify({ totpBound: true, totpActivated: true, requireTotp: false }),
     })
   })
+
+  await page.route('**/sys/users/current/avatar', route => route.fulfill({
+    status: 204,
+    headers: {
+      'X-Avatar-Scope': 'TENANT:1', 'X-Avatar-User-Id': '1',
+      'X-Avatar-Revision': '0', 'X-Avatar-Profile-Revision': '1',
+    },
+  }))
+  await page.route('**/self/authorization/events', route => route.fulfill({ status: 204 }))
 
   await page.route('**/sys/export/tasks', async (route) => {
     if (route.request().resourceType() === 'document') {
@@ -154,38 +111,9 @@ async function mockAuthenticatedApis(page: Page, tasks: ExportTask[]) {
 }
 
 async function openExportTaskPage(page: Page) {
-  const taskIdInput = page.getByPlaceholder('请输入任务ID')
-  const waitForMenuReady = async () => {
-    await page.goto('/')
-    await page
-      .getByText('菜单路由加载中...')
-      .waitFor({ state: 'detached', timeout: 15_000 })
-      .catch(() => {})
-
-    const exportMenu = page
-      .locator('.menu-item, .submenu-item')
-      .filter({ hasText: '导出任务' })
-      .first()
-
-    await exportMenu.waitFor({ state: 'visible', timeout: 20_000 })
-    return exportMenu
-  }
-  const waitForTaskPage = async (timeout: number) =>
-    taskIdInput
-      .waitFor({ state: 'visible', timeout })
-      .then(() => true)
-      .catch(() => false)
-
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    const exportMenu = await waitForMenuReady()
-    await exportMenu.click()
-    const rendered = await waitForTaskPage(20_000)
-    if (rendered && !page.url().includes('/exception/404')) {
-      return
-    }
-  }
-
-  throw new Error(`导出任务页面未完成渲染，当前 URL=${page.url()}`)
+  await page.goto('/export/task', { waitUntil: 'domcontentloaded' })
+  await expect(page).toHaveURL(/\/export\/task$/)
+  await expect(page.getByPlaceholder('请输入任务ID')).toBeVisible()
 }
 
 test.describe('export task page', () => {
@@ -195,15 +123,15 @@ test.describe('export task page', () => {
     await seedAuthenticatedSession(page)
     await mockAuthenticatedApis(page, [
       {
-        taskId: 'task-1',
+        taskId: firstTask,
         id: '26',
         tenantId: '1',
         recordedRequester: 'u-1',
-        status: 'SUCCESS',
+        status: 'PUBLISHED',
         progress: 100,
       },
       {
-        taskId: 'task-2',
+        taskId: secondTask,
         id: '26',
         tenantId: '1',
         recordedRequester: 'u-2',
@@ -213,24 +141,25 @@ test.describe('export task page', () => {
     ])
 
     await openExportTaskPage(page)
-    await page.getByPlaceholder('请输入任务ID').fill('task-2')
+    await page.getByPlaceholder('请输入任务ID').fill(secondTask)
+    await page.getByRole('button', { name: /搜\s*索/ }).click()
 
-    await expect(page.getByText('task-2')).toBeVisible()
-    await expect(page.getByText('task-1')).toHaveCount(0)
+    await expect(page.getByText(secondTask)).toBeVisible()
+    await expect(page.getByText(firstTask)).toHaveCount(0)
     await expect(page.getByRole('button', { name: '下载' })).toBeDisabled()
   })
 
-  test('successful task can open detail drawer and trigger browser download url', async ({
+  test('published task opens its detail and downloads the authorized file', async ({
     page,
   }) => {
     await seedAuthenticatedSession(page)
     await mockAuthenticatedApis(page, [
       {
-        taskId: 'task-1',
+        taskId: firstTask,
         id: '26',
         tenantId: '1',
         recordedRequester: 'u-1',
-        status: 'SUCCESS',
+        status: 'PUBLISHED',
         progress: 100,
         totalRows: '1000',
         processedRows: '1000',
@@ -241,35 +170,25 @@ test.describe('export task page', () => {
       },
     ])
 
+    await page.route(`**/export/task/${firstTask}/download`, route => route.fulfill({
+      contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      body: 'published-xlsx',
+    }))
     await openExportTaskPage(page)
 
-    const row = page.locator('tbody tr').filter({ hasText: 'task-1' })
+    const row = page.locator('tbody tr').filter({ hasText: firstTask })
     await expect(row).toHaveCount(1)
 
     await row.getByRole('button', { name: '详情' }).click()
     const drawer = page.locator('.ant-drawer').filter({ hasText: '任务详情' })
     await expect(drawer.getByText('u-1').first()).toBeVisible()
     await expect(drawer.getByText('worker-a')).toHaveCount(0)
-    await expect(drawer.getByText('/export/task/task-1/download')).toHaveCount(0)
+    await expect(drawer.getByText(`/export/task/${firstTask}/download`)).toHaveCount(0)
     await drawer.getByRole('button', { name: 'Close' }).click()
 
+    const download = page.waitForEvent('download')
     await row.getByRole('button', { name: '下载' }).click()
-
-    const openedUrls = await page.evaluate(
-      () =>
-        (
-          window as Window & {
-            __openedUrls__?: Array<{ url: string; target: string | null }>
-          }
-        ).__openedUrls__ ?? [],
-    )
-
-    expect(openedUrls).toEqual([
-      expect.objectContaining({
-        url: expect.stringMatching(/\/export\/task\/task-1\/download$/),
-        target: '_blank',
-      }),
-    ])
+    expect((await download).suggestedFilename()).toBe(`export-${firstTask}.xlsx`)
   })
 
   test('example drawer can trigger sync blob download and async task creation', async ({
@@ -278,6 +197,15 @@ test.describe('export task page', () => {
     await seedAuthenticatedSession(page)
     await mockAuthenticatedApis(page, [])
 
+    await page.route('**/export/prepare/*', route => route.fulfill({
+      json: {
+        previewId: '71b70bb1-1ad2-4cdd-af12-4f5adedce903',
+        commandId: route.request().postDataJSON().commandId,
+        mode: route.request().url().endsWith('/sync') ? 'SYNC' : 'ASYNC',
+        inputHash: 'a'.repeat(64), sourceHash: 'b'.repeat(64), releaseEpoch: '1',
+        expiresAt: new Date(Date.now() + 120_000).toISOString(),
+      },
+    }))
     await page.route('**/export/sync', async (route) => {
       await route.fulfill({
         status: 200,
@@ -291,7 +219,7 @@ test.describe('export task page', () => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ taskId: 'task-example-1' }),
+        body: JSON.stringify({ taskId: submittedTask, subjectId: '1', scopeType: 'TENANT', scopeId: '1' }),
       })
     })
 
@@ -302,30 +230,13 @@ test.describe('export task page', () => {
     await expect(drawer.getByText('同步导出（小数据量）')).toBeVisible()
     await expect(drawer.getByText('异步导出（大数据量）')).toBeVisible()
 
+    const download = page.waitForEvent('download')
     await drawer.getByRole('button', { name: /发起同步导出/ }).click()
-    await expect(page.getByText('已发起同步导出（demo_export_usage），请查看下载的文件')).toBeVisible()
-
-    const anchorDownloads = await page.evaluate(
-      () =>
-        (
-          window as Window & {
-            __anchorDownloads__?: Array<{ href: string; download: string }>
-          }
-        ).__anchorDownloads__ ?? [],
-    )
-
-    expect(anchorDownloads).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          href: expect.stringMatching(/^blob:/),
-          download: 'demo_export_usage.xlsx',
-        }),
-      ]),
-    )
+    expect((await download).suggestedFilename()).toBe('demo_export_usage.xlsx')
 
     await drawer.getByRole('button', { name: /发起异步导出任务/ }).click()
     await expect(
-      page.getByText('异步导出任务已创建，taskId=task-example-1，可在列表中刷新查看'),
+      page.getByText(`异步导出任务已创建，taskId=${submittedTask}，可在列表中刷新查看`),
     ).toBeVisible()
   })
 })

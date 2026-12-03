@@ -13,7 +13,8 @@ test('build-selected module route survives bootstrap and deep-link refresh', asy
       username: 'platform_admin',
       activeTenantId: null,
       activeScopeType: 'PLATFORM',
-      authorities: [],
+      authorities: ['platform:dict:type:read'],
+      permissionsVersion: 'module-route-e2e',
       authenticationMethods: ['password'],
       roles: ['ROLE_PLATFORM_ADMIN'],
     }),
@@ -31,12 +32,26 @@ test('build-selected module route survives bootstrap and deep-link refresh', asy
       id: 1,
       name: 'dicts',
       title: '字典管理',
-      url: null,
-      component: null,
+      url: '/platform/dicts',
+      component: '/views/platform/dicts/index.vue',
       hidden: false,
       enabled: true,
       children: [],
     }]),
+  }))
+  await page.route('**/sys/users/current/avatar', route => route.fulfill({
+    status: 204,
+    headers: {
+      'X-Avatar-Scope': 'PLATFORM:PLATFORM', 'X-Avatar-User-Id': '1',
+      'X-Avatar-Revision': '0', 'X-Avatar-Profile-Revision': '1',
+    },
+  }))
+  await page.route('**/sys/navigation/ui-actions?**', (route) => route.fulfill({
+    json: {
+      actorId: 1, tenantId: null, policyEpoch: 1,
+      validUntil: new Date(Date.now() + 120_000).toISOString(),
+      items: [{ id: 1, actionKey: 'type', title: '平台字典类型', conditional: false }],
+    },
   }))
   await page.route(/\/csrf(?:\?.*)?$/, (route) => route.fulfill({
     status: 200,

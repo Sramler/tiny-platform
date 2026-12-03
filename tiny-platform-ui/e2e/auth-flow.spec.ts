@@ -121,57 +121,50 @@ test.describe('auth flow pages', () => {
     await expect(page.locator('input[name="redirect"]')).toHaveValue('/dashboard?tab=security')
   })
 
-  test('totp bind page renders secret and skip submit keeps redirect internal', async ({ page }) => {
-    let posted: URLSearchParams | null = null
+  test('optional TOTP setup renders its secret and keeps the redirect on the same origin', async ({ page, baseURL }) => {
+    const identity = { subjectId: '1', scopeType: 'TENANT', tenantId: '1', permissionsVersion: 'totp-e2e' }
+    const credential = { userId: '1', state: 'ABSENT', generation: '0', realmKey: 'GLOBAL', sharedAcrossScopes: true }
+    const enrollment = { state: 'ABSENT', revision: '0', baseCredentialGeneration: '0' }
 
-    await page.route('**/csrf', async (route) => {
-      await route.fulfill(buildCsrfResponse())
-    })
-
-    await page.route('**/self/security/status', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          disableMfa: false,
-          forceMfa: false,
-        }),
-      })
-    })
-
-    await page.route('**/self/security/totp/pre-bind', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          success: true,
-          secretKey: 'ABC123',
-          qrCodeDataUrl: 'data:image/png;base64,totp',
-        }),
-      })
-    })
-
-    await page.route('**/self/security/totp/skip', async (route) => {
-      posted = new URLSearchParams(route.request().postData() ?? '')
-      await route.fulfill({
-        status: 302,
-        headers: {
-          location: '/login?message=已跳过',
-        },
-        body: '',
-      })
-    })
-
+    await page.route('**/csrf', route => route.fulfill(buildCsrfResponse()))
+    await page.route('**/sys/users/current', route => route.fulfill({
+      json: {
+        id: '1', username: 'alice', activeScopeType: 'TENANT', activeScopeId: '1', activeTenantId: '1',
+        permissionsVersion: identity.permissionsVersion, authenticationMethods: ['password'], authorities: [],
+      },
+    }))
+    await page.route('**/self/security/status', route => route.fulfill({
+      json: { disableMfa: false, forceMfa: false, totpActivated: false, requireTotp: false },
+    }))
+    await page.route('**/self/identity/totp', route => route.fulfill({
+      json: { ...identity, credential, enrollment },
+    }))
+    await page.route('**/self/identity/totp/enrollments', route => route.fulfill({
+      json: {
+        ...identity,
+        view: { credential, enrollment: {
+          ...enrollment, state: 'PENDING', revision: '1',
+          enrollmentId: '605d6b57-a6cf-4303-9b63-28e5fc25bb49',
+          expiresAt: new Date(Date.now() + 120_000).toISOString(),
+        } },
+        otpauthUri: 'otpauth://totp/TinyPlatform:alice?secret=JBSWY3DPEHPK3PXP&issuer=TinyPlatform',
+      },
+    }))
+    await page.route('**/sys/users/current/avatar', route => route.fulfill({
+      status: 204,
+      headers: {
+        'X-Avatar-Scope': 'TENANT:1', 'X-Avatar-User-Id': '1',
+        'X-Avatar-Revision': '0', 'X-Avatar-Profile-Revision': '1',
+      },
+    }))
+    await page.route('**/sys/menus/tree**', route => route.fulfill({ json: [] }))
     await page.goto('/self/security/totp-bind?redirect=https%3A%2F%2Fevil.com%2Fnext')
-
-    await expect(page.locator('.secret-value')).toHaveText('ABC123')
-    await expect(page.locator('.qrcode-img')).toHaveAttribute('src', 'data:image/png;base64,totp')
-
-    await page.getByRole('button', { name: '跳过' }).click()
-    await page.waitForURL('**/login?message=*')
-
-    expect(posted?.get('redirect')).toBe('/')
-    expect(posted?.get('_csrf')).toBe('csrf-token')
+    await page.getByTestId('setup').click()
+    await expect(page.getByTestId('setup-secret')).toHaveText('JBSWY3DPEHPK3PXP')
+    const target = page.waitForURL(url => url.pathname !== '/self/security/totp-bind')
+    await page.getByTestId('skip').click()
+    await target
+    expect(new URL(page.url()).origin).toBe(new URL(baseURL!).origin)
   })
 
   test('totp verify page keeps redirect internal when posting code', async ({ page }) => {
