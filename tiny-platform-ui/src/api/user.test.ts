@@ -62,8 +62,8 @@ describe('user.ts', () => {
     const result = await getCurrentUser()
 
     expect(mocks.get).toHaveBeenCalledWith('/sys/users/current')
-    expect(mocks.syncTenantContextFromClaims).toHaveBeenCalledWith(payload)
-    expect(result.activeTenantId).toBe(9)
+    expect(result).toEqual({ ...payload, authorities: [], roles: [], authenticationMethods: [] })
+    expect(mocks.syncTenantContextFromClaims).toHaveBeenCalledWith(result)
   })
 
   it('should switch active scope and return POST body without implicit getCurrentUser', async () => {

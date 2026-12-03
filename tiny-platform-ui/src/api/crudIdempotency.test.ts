@@ -21,7 +21,8 @@ vi.mock('@tiny-platform/ui-infrastructure/utils/request', () => ({
 describe('role/resource/menu API idempotency', () => {
   beforeEach(() => {
     vi.resetModules()
-    vi.clearAllMocks()
+    vi.resetAllMocks()
+    mocks.patch.mockResolvedValue(undefined)
   })
 
   it('keeps PBAC role definitions and permission deltas out of response caching', async () => {
@@ -46,6 +47,8 @@ describe('role/resource/menu API idempotency', () => {
     expect(mocks.patch).toHaveBeenCalledWith('/sys/roles/9/permissions', rolePermissionPayload)
   })
 
+  const localWriteErrors = { resourceWriteErrorsLocally: true }
+
   it('executes carrier mutations without cached authorization responses', async () => {
     const { createCarrier, editCarrier, deleteCarrier, deleteCarriers } = await import('@tiny-platform/access-control-ui/api/carrier')
     const definition = { name: 'endpoint', title: 'Endpoint', uri: '/fixture', method: 'GET', enabled: true }
@@ -54,9 +57,9 @@ describe('role/resource/menu API idempotency', () => {
     await editCarrier('API_ENDPOINT', 7, definition)
     await deleteCarrier('API_ENDPOINT', 7)
     await deleteCarriers('UI_ACTION', [7, 8])
-    expect(mocks.post).toHaveBeenCalledWith('/sys/api-endpoints', definition)
-    expect(mocks.put).toHaveBeenCalledWith('/sys/api-endpoints/7', definition)
-    expect(mocks.delete).toHaveBeenCalledWith('/sys/api-endpoints/7')
+    expect(mocks.post).toHaveBeenCalledWith('/sys/api-endpoints', definition, localWriteErrors)
+    expect(mocks.put).toHaveBeenCalledWith('/sys/api-endpoints/7', definition, localWriteErrors)
+    expect(mocks.delete).toHaveBeenCalledWith('/sys/api-endpoints/7', localWriteErrors)
     expect(mocks.post).toHaveBeenCalledWith('/sys/ui-actions/batch/delete', { ids: [7, 8] })
   })
 
@@ -70,15 +73,15 @@ describe('role/resource/menu API idempotency', () => {
     await deleteMenu(5)
     await batchDeleteMenus([5, 6])
     await updateMenuSort(5, 8)
-    expect(mocks.post).toHaveBeenCalledWith('/sys/menus', command)
-    expect(mocks.put).toHaveBeenCalledWith('/sys/menus/5', command)
-    expect(mocks.delete).toHaveBeenCalledWith('/sys/menus/5')
+    expect(mocks.post).toHaveBeenCalledWith('/sys/menus', command, localWriteErrors)
+    expect(mocks.put).toHaveBeenCalledWith('/sys/menus/5', command, localWriteErrors)
+    expect(mocks.delete).toHaveBeenCalledWith('/sys/menus/5', localWriteErrors)
     expect(mocks.post).toHaveBeenCalledWith('/sys/menus/batch/delete', { ids: [5, 6] })
-    expect(mocks.put).toHaveBeenCalledWith('/sys/menus/5/sort', { sort: 8 })
+    expect(mocks.put).toHaveBeenCalledWith('/sys/menus/5/sort', { sort: 8 }, localWriteErrors)
     expect(() => batchDeleteMenus(['not-an-id'])).toThrow()
     mocks.get.mockResolvedValue({revision:'3',values:[]})
     await getMenuRequirements(5)
     await replaceMenuRequirements(5, { expectedRevision:'3', values: [] })
-    expect(mocks.put).toHaveBeenCalledWith('/sys/menus/5/requirements', { expectedRevision:'3', values: [] })
+    expect(mocks.put).toHaveBeenCalledWith('/sys/menus/5/requirements', { expectedRevision:'3', values: [] }, localWriteErrors)
   })
 })
