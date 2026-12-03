@@ -2,6 +2,15 @@
 
 tiny-platform 是一个面向业务应用的多租户平台。它采用模块化单体架构，由 Spring Boot 装配后端模块，Vue 管理端通过同源 Session 访问平台。项目包含身份与租户治理、策略授权（PBAC）、审计，以及可组合的调度、工作流、编号、字典、导出和幂等能力。
 
+## 功能与状态
+
+- **Web 登录与 Session｜已验证** · 前端授权和后端认证矩阵通过 CI，覆盖登录页面、同源 Session 与 OAuth 客户端边界。[验证范围](docs/GITHUB_ACTIONS_REAL_E2E_GUIDE.md)
+- **调度任务链与运行历史｜示例已验证** · MySQL 上的调度示例门禁检查任务、链版本、节点依赖、运行记录和任务历史。[调度示例门禁](.github/workflows/verify-scheduling-demo.yml)
+- **MySQL 8.4 空库安装｜已验证** · `fresh-install` 通过首次启动、重启及初始授权状态检查。[空库安装门禁](.github/workflows/verify-migration-smoke-mysql.yml)
+- **既有数据库升级｜部分验证** · 授权历史门禁覆盖到迁移 `461`。`462` 及之后的完整升级仍待验收。[历史授权门禁](.github/workflows/verify-auth-db-residuals.yml)
+
+其他能力的实现、验收与待办见[文档总入口](docs/README.md)和[授权状态与验收索引](docs/TINY_PLATFORM_AUTHORIZATION_TASK_LIST.md)。
+
 ## 仓库入口
 
 - [tiny-platform-boot](tiny-platform-boot/) 是后端启动模块，负责运行配置、模块装配和 Liquibase 迁移。
