@@ -10,10 +10,14 @@ import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import io.grpc.*;
 import io.grpc.stub.MetadataUtils;
+import com.tiny.platform.migration.TenantUserListActionMigration;
 import java.nio.file.*;
 import java.time.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import liquibase.database.core.MySQLDatabase;
+import liquibase.database.jvm.JdbcConnection;
+import liquibase.exception.CustomChangeException;
 import liquibase.integration.spring.SpringLiquibase;
 import org.junit.jupiter.api.*;
 import org.springframework.boot.builder.SpringApplicationBuilder;
@@ -22,6 +26,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import org.springframework.security.oauth2.jwt.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,6 +46,10 @@ class StandaloneNumberingApplicationMySqlIT {
         String base="jdbc:mysql://"+env("DB_HOST","127.0.0.1")+":"+env("DB_PORT","3306")+"/",options="?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";user=env("DB_USER","root");
         admin=new JdbcTemplate(new DriverManagerDataSource(base+options,user,password));database="tp_pbac_"+UUID.randomUUID().toString().replace("-","");admin.execute("CREATE DATABASE `"+database+"`");url=base+database+options;
         var source=new DriverManagerDataSource(url,user,password);jdbc=new JdbcTemplate(source);key=new RSAKeyGenerator(2048).keyID("owned-startup-key").generate();
+        if ("true".equals(System.getenv("VERIFY_HISTORICAL_MYSQL_84"))) {
+            String version = jdbc.queryForObject("SELECT VERSION()", String.class);
+            assertTrue(version != null && version.startsWith("8.4."), "Expected MySQL 8.4, got " + version);
+        }
         Path root=Path.of("").toAbsolutePath();while(root!=null&&!Files.isRegularFile(root.resolve("tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml")))root=root.getParent();if(root==null)throw new IllegalStateException("Actual platform migration master required");final Path resources=root.resolve("tiny-platform-boot/src/main/resources");
         final Path fixtureRoot=root;
         // Resolve the complete authoritative master from real source resources, including optional modules
@@ -148,6 +157,26 @@ class StandaloneNumberingApplicationMySqlIT {
                             if("532-platform-governance-requester-retire-old-guard".equals(change.getId()) && result==liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
                                 NumberingHistorical493Fixture.seedDemoEditCandidatesPrerequisites(jdbc,fixtureRoot);
                             }
+                            if ("590-crud-edit-action-identities".equals(change.getId())
+                                    && result == liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
+                                preparePlatformUserReadSplit();
+                            }
+                            if ("593-crud-subresource-action-identities".equals(change.getId())
+                                    && result == liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
+                                verify594RejectsUnreviewedReferences(source);
+                            }
+                            if ("594-tenant-user-list-identity".equals(change.getId())
+                                    && result == liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
+                                verify594Success();
+                            }
+                            if ("601-audit-list-suffixes".equals(change.getId())
+                                    && result == liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
+                                prepareDictionaryEditPredecessor();
+                            }
+                            if ("608-managed-reviewer-approve-presentation".equals(change.getId())
+                                    && result == liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
+                                prepareRoleApprovalFunctionProvider();
+                            }
                             if("506-reviewed-api-dependency-semantics".equals(change.getId()) && result==liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
                                 assertEquals(dependencyFixture.reviewedRows(),jdbc.queryForObject("""
                                         SELECT COUNT(*) FROM api_dependency_semantics_receipt
@@ -159,7 +188,27 @@ class StandaloneNumberingApplicationMySqlIT {
                     super.performUpdate(runner);
                 }
             };
-            migration.setDataSource(source);migration.setResourceLoader(new DefaultResourceLoader(authorityResources));migration.setChangeLog("classpath:db/changelog/db.changelog-master.yaml");migration.afterPropertiesSet();
+            var loader = new DefaultResourceLoader(authorityResources);
+            var checkpoint = new SpringLiquibase();
+            configureMigration(checkpoint, source, loader);
+            checkpoint.setTag("authorization-rollout-before-lineage");
+            checkpoint.afterPropertiesSet();
+            assertExecuted("authorization-rollout-verification-checkpoint");
+            assertEquals(0, jdbc.queryForObject("""
+                SELECT COUNT(*) FROM DATABASECHANGELOG WHERE ID='462-resource-presentation-lineage-repair'
+                """, Integer.class));
+
+            configureMigration(migration, source, loader);
+            migration.afterPropertiesSet();
+            for (String id : List.of("462-resource-presentation-lineage-repair", "591-crud-read-action-split",
+                    "594-tenant-user-list-identity", "614-oidc-freeze-issued-subjects")) {
+                assertExecuted(id);
+            }
+            var applied = migrationLedger();
+            var restart = new SpringLiquibase();
+            configureMigration(restart, source, loader);
+            restart.afterPropertiesSet();
+            assertEquals(applied, migrationLedger(), "Reopening the upgraded schema must preserve the migration ledger");
         }
         jdbc.update("INSERT INTO tenant(id,code,name,enabled,lifecycle_status) VALUES(?,'pbac_grpc_owned','PBAC owned startup',TRUE,'ACTIVE')",ID);
         seedActor(ID);
@@ -431,6 +480,173 @@ class StandaloneNumberingApplicationMySqlIT {
                 WHERE NOT EXISTS (SELECT 1 FROM api_endpoint WHERE id=?)
                 """,id,"fixture-numbering-"+id,method,path,id);
     }
+    private void verify594RejectsUnreviewedReferences(DriverManagerDataSource source) {
+        assert594Rejected(source, """
+            INSERT INTO role_permission(tenant_id,role_id,permission_id,created_at)
+            SELECT p.tenant_id,r.id,p.id,NOW() FROM permission p JOIN role r ON r.tenant_id=p.tenant_id
+            WHERE p.permission_code='system:user:list' AND p.tenant_id=1
+            ORDER BY r.id LIMIT 1
+            """, "has authorization sources");
+        assert594Rejected(source, """
+            INSERT INTO menu_permission_requirement(tenant_id,menu_id,requirement_group,sort_order,permission_id,negated)
+            SELECT m.tenant_id,m.id,99,0,p.id,FALSE FROM menu m JOIN permission p
+            WHERE m.tenant_id=3 AND m.path='/system/user' AND p.tenant_id=1 AND p.permission_code='system:user:list'
+            """, "is still referenced");
+    }
+
+    private void assert594Rejected(DriverManagerDataSource source, String insert, String cause) {
+        assertDoesNotThrow(() -> {
+            try (var connection = source.getConnection()) {
+                connection.setAutoCommit(false);
+                try {
+                    var isolated = new JdbcTemplate(new SingleConnectionDataSource(connection, true));
+                    assertEquals(1, isolated.update(insert));
+                    var mysql = new MySQLDatabase();
+                    mysql.setConnection(new JdbcConnection(connection));
+                    var failure = assertThrows(CustomChangeException.class,
+                        () -> new TenantUserListActionMigration().execute(mysql));
+                    assertTrue(failure.getCause().getMessage().contains(cause), failure.toString());
+                } finally {
+                    connection.rollback();
+                }
+            }
+        });
+    }
+
+    private void verify594Success() {
+        for (Long tenant : Arrays.asList(1L, null)) {
+            assertEquals(1, jdbc.queryForObject("""
+                SELECT COUNT(*) FROM menu m JOIN menu_permission_requirement q ON q.menu_id=m.id
+                JOIN permission p ON p.id=q.permission_id AND p.tenant_id <=> m.tenant_id
+                WHERE m.tenant_id <=> ? AND m.path='/system/user' AND m.resource_level='TENANT'
+                  AND NOT q.negated AND p.permission_code='system:user:list' AND p.enabled
+                """, Integer.class, tenant), "Tenant menu list requirement " + tenant);
+        }
+        assertEquals(1, jdbc.queryForObject("""
+            SELECT COUNT(*) FROM api_endpoint e JOIN permission p ON p.id=e.required_permission_id
+            JOIN api_endpoint_permission_requirement q ON q.api_endpoint_id=e.id AND q.permission_id=p.id
+            WHERE e.tenant_id=1 AND e.resource_level='TENANT' AND p.tenant_id=e.tenant_id
+              AND e.method='GET' AND e.uri_shape='/sys/users/{}'
+              AND e.permission='system:user:view' AND p.permission_code='system:user:view' AND NOT q.negated
+            """, Integer.class));
+        assertEquals(2, jdbc.queryForObject("""
+            SELECT COUNT(*) FROM resource_lineage_repair_receipt r
+            JOIN ui_action u ON u.id=r.carrier_id AND NOT u.enabled AND u.required_permission_id IS NULL
+            WHERE r.carrier_type='UI_ACTION' AND r.reason='retired-legacy-tenant-user-read-authority-594'
+            """, Integer.class));
+        assertEquals(0, jdbc.queryForObject("""
+            SELECT COUNT(*) FROM role_permission rp JOIN permission p ON p.id=rp.permission_id
+            JOIN role r ON r.id=rp.role_id
+            WHERE p.tenant_id IS NULL AND p.permission_code='system:user:list' AND r.code='ROLE_PLATFORM_ADMIN'
+            """, Integer.class));
+    }
+
+    private void prepareDictionaryEditPredecessor() {
+        // The 602 replay uses dormant dictionary targets, as documented in its historical
+        // acceptance. Retire only the residual ungranted display seeds from migration 109.
+        for (String kind : List.of("type", "item")) {
+            String code = "dict:" + kind + ":edit";
+            var seed = jdbc.queryForMap("""
+                SELECT p.id AS permission_id,u.id AS button_id
+                FROM permission p
+                JOIN ui_action u ON u.required_permission_id=p.id AND u.tenant_id=p.tenant_id
+                WHERE p.tenant_id=1 AND p.permission_code=? AND p.enabled
+                  AND u.resource_level='TENANT' AND u.page_path='/system' AND u.action_key=? AND u.permission=?
+                  AND NOT EXISTS (SELECT 1 FROM role_permission rp WHERE rp.permission_id=p.id)
+                  AND NOT EXISTS (SELECT 1 FROM role_navigation_grant g WHERE g.carrier_type='UI_ACTION' AND g.carrier_id=u.id)
+                  AND NOT EXISTS (SELECT 1 FROM ui_action_api_dependency d WHERE d.ui_action_id=u.id)
+                  AND NOT EXISTS (SELECT 1 FROM ui_action c WHERE c.parent_ui_action_id=u.id)
+                  AND NOT EXISTS (SELECT 1 FROM ui_action_permission_requirement q WHERE q.ui_action_id=u.id
+                      AND (q.permission_id<>p.id OR q.negated OR q.tenant_id<>p.tenant_id))
+                """, code, "dict-" + kind + "-edit-authority", code);
+            assertEquals(1, jdbc.update("""
+                DELETE FROM ui_action_permission_requirement WHERE ui_action_id=? AND permission_id=?
+                """, seed.get("button_id"), seed.get("permission_id")));
+            assertEquals(1, jdbc.update("""
+                UPDATE ui_action SET enabled=FALSE,permission=NULL,required_permission_id=NULL WHERE id=?
+                """, seed.get("button_id")));
+            assertEquals(1, jdbc.update("UPDATE permission SET enabled=FALSE WHERE id=?", seed.get("permission_id")));
+        }
+    }
+
+    private void prepareRoleApprovalFunctionProvider() {
+        // Complete the reconstructed predecessor's presentation provider for the 609 edge.
+        // The action, endpoint and scope must already be registered; no grants are created.
+        var provider = jdbc.queryForMap("""
+            SELECT u.id AS button_id,e.id AS endpoint_id,p.id AS permission_id,x.execution_point
+            FROM ui_action u JOIN menu m ON m.id=u.parent_menu_id
+            JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='platform:role:approval:submit' AND p.enabled
+            JOIN api_endpoint e ON e.tenant_id IS NULL AND e.resource_level='PLATFORM' AND e.method='POST'
+              AND e.uri='/platform/role-assignment-requests' AND e.enabled
+            JOIN api_resource_binding b ON b.http_method=e.method AND b.route_template=e.uri
+              AND b.scope='PLATFORM' AND b.platform_execution_point='role-approval.submit'
+            JOIN operation_execution_binding x ON x.execution_point=b.platform_execution_point
+              AND x.action=p.permission_code
+            WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.action_key='submit'
+              AND u.page_path='/platform/role-assignment-requests' AND u.presentation_kind='UI_ACTION'
+              AND m.tenant_id IS NULL AND m.resource_level='PLATFORM' AND m.path=u.page_path AND m.type=1
+            """);
+        Object button = provider.get("button_id");
+        Object permission = provider.get("permission_id");
+        Object endpoint = provider.get("endpoint_id");
+        jdbc.update("""
+            INSERT INTO ui_action_permission_requirement(tenant_id,ui_action_id,requirement_group,sort_order,
+                permission_id,negated,created_at,updated_at)
+            SELECT NULL,?,0,0,?,FALSE,NOW(),NOW()
+            WHERE NOT EXISTS (SELECT 1 FROM ui_action_permission_requirement WHERE ui_action_id=?)
+            """, button, permission, button);
+        jdbc.update("""
+            INSERT INTO ui_action_api_dependency(ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,
+                authorization_relation,business_action,execution_point)
+            VALUES (?,?,'REQUIRED','EXECUTE','CURRENT_ACTION','platform:role:approval:submit',?)
+            ON DUPLICATE KEY UPDATE dependency_usage='REQUIRED',dependency_purpose='EXECUTE',
+              authorization_relation='CURRENT_ACTION',business_action='platform:role:approval:submit',execution_point=?
+            """, button, endpoint, provider.get("execution_point"), provider.get("execution_point"));
+        assertEquals(1, jdbc.queryForObject("""
+            SELECT COUNT(*) FROM ui_action_api_dependency WHERE ui_action_id=? AND api_endpoint_id=?
+              AND dependency_purpose='EXECUTE' AND authorization_relation='CURRENT_ACTION'
+              AND business_action='platform:role:approval:submit'
+            """, Integer.class, button, endpoint));
+    }
+
+    private static void configureMigration(SpringLiquibase migration, DriverManagerDataSource source,
+                                           DefaultResourceLoader loader) {
+        migration.setDataSource(source);
+        migration.setResourceLoader(loader);
+        migration.setChangeLog("classpath:db/changelog/db.changelog-master.yaml");
+        migration.setContexts("authorization-rollout-ci");
+    }
+
+    private List<Map<String, Object>> migrationLedger() {
+        return jdbc.queryForList("""
+            SELECT ID,AUTHOR,FILENAME,EXECTYPE,MD5SUM,ORDEREXECUTED
+            FROM DATABASECHANGELOG ORDER BY ORDEREXECUTED,ID,AUTHOR,FILENAME
+            """);
+    }
+
+    private void assertExecuted(String id) {
+        assertEquals("EXECUTED", jdbc.queryForObject(
+            "SELECT EXECTYPE FROM DATABASECHANGELOG WHERE ID=?", String.class, id), id);
+    }
+
+    private void preparePlatformUserReadSplit() {
+        // 143 seeded these two built-in permission definitions before PBAC owned the actions.
+        // Reconstruct the reviewed predecessor for 591 without retiring any scoped source.
+        for (String code : List.of("platform:user:view", "platform:user:list")) {
+            long id = jdbc.queryForObject("""
+                SELECT id FROM permission WHERE tenant_id IS NULL AND permission_code=? AND enabled
+                """, Long.class, code);
+            assertEquals(1, jdbc.update("""
+                DELETE rp FROM role_permission rp JOIN role r ON r.id=rp.role_id
+                WHERE rp.permission_id=? AND rp.tenant_id IS NULL AND r.tenant_id IS NULL
+                  AND r.code='ROLE_PLATFORM_ADMIN' AND rp.created_by IS NULL
+                  AND NOT EXISTS (SELECT 1 FROM pbac_source_authorization a WHERE a.role_permission_id=rp.id)
+                  AND NOT EXISTS (SELECT 1 FROM pbac_grant_condition c WHERE c.role_permission_id=rp.id)
+                """, id));
+            assertEquals(1, jdbc.update("UPDATE permission SET enabled=FALSE WHERE id=? AND enabled", id));
+        }
+    }
+
     @AfterEach void cleanup(){if(database!=null&&database.matches("tp_pbac_[a-f0-9]{32}"))admin.execute("DROP DATABASE `"+database+"`");}
     @Test void actualStandaloneApplicationStartsWithNativeCompositionAndExecutesSignedTcpCall()throws Exception {
         try(var context=new SpringApplicationBuilder(TinyNumberingServerApplication.class,OwnedJwtDecoder.class).initializers(application->application.getBeanFactory().registerSingleton("ownedJwtKey",key)).properties(

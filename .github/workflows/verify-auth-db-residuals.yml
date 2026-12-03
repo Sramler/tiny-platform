@@ -10,6 +10,7 @@ on:
       - '!tiny-platform-ui/**'
       - '!tiny-ui-contracts/**'
       - 'scripts/platform/**'
+      - 'docs/acceptance/builtin-role-audit/**'
       - '.github/actions/**'
       - '.github/workflows/verify-auth-db-residuals.yml'
       - 'pom.xml'
@@ -20,6 +21,7 @@ on:
       - '!tiny-platform-ui/**'
       - '!tiny-ui-contracts/**'
       - 'scripts/platform/**'
+      - 'docs/acceptance/builtin-role-audit/**'
       - '.github/actions/**'
       - '.github/workflows/verify-auth-db-residuals.yml'
       - 'pom.xml'
@@ -132,3 +134,12 @@ jobs:
 
       - name: Verify historical authorization rollout data
         run: bash scripts/platform/verify-authorization-model-rollout.sh
+
+      - name: Replay the historical upgrade from the checkpoint through 614
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: root
+          DB_PASSWORD: ci
+          VERIFY_HISTORICAL_MYSQL_84: "true"
+        run: mvn -B -pl tiny-numbering/tiny-numbering-server -am -Dsurefire.failIfNoSpecifiedTests=false -Dtest=StandaloneNumberingApplicationMySqlIT test

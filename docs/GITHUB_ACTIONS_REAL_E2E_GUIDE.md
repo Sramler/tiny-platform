@@ -5,11 +5,10 @@
 - [前端授权](../.github/workflows/verify-webapp-auth.yml)覆盖模块检查、类型检查、单测和 mock 浏览器用例。
 - [后端授权矩阵](../.github/workflows/verify-auth-backend.yml)覆盖认证、角色解析、OAuth 客户端与运行时边界。
 - [MySQL 空库安装](../.github/workflows/verify-migration-smoke-mysql.yml)使用 `fresh-install` 验证首次启动、重启和初始授权状态。[调度示例](../.github/workflows/verify-scheduling-demo.yml)在空库安装后加载隔离夹具。
-- [授权历史一致性](../.github/workflows/verify-auth-db-residuals.yml)使用原主 changelog 重放至 `461` 后的 CI 检查点，再运行只读断言。此结果覆盖该检查点。
-  - 本地使用隔离 MySQL 26.10.0 和编号模块的历史夹具，从 `461` 检查点继续执行原主 changelog。`462–590` 已执行，`591` 遇到 `143` 留下的 `platform:user:view`、`platform:user:list` 及平台管理员种子绑定。
-  - 实验中仅在隔离夹具内停用这两条权限并移除对应的无 PBAC 来源种子绑定后，`591–593` 执行成功。`594` 随后拒绝了仍启用的 `system:user:list`。
-  - 复核 `593` 后的隔离夹具发现，租户旧权限仍被 `/system/user` 菜单、`GET /sys/users/{id}` 和 `user-view-authority`、`system-user-list-authority` 两个按钮引用。平台旧权限仍被平台作用域的 `/system/user` 菜单要求及一条 `ROLE_PLATFORM_ADMIN` 绑定引用。该绑定无 PBAC 来源和授权条件。
-  - [594 的历史验收](acceptance/crud-read-action-split-20261122/README.md#2026-11-23-租户用户列表与详情标识-594)使用的是两条已停用且无权限 ID 引用的旧定义。当前夹具中的列表、详情和平台菜单要求需要分别核对。完整升级仍需与目标部署相符的隔离基线，并在 MySQL 8.4 上验收。
+- [授权历史一致性](../.github/workflows/verify-auth-db-residuals.yml)在 MySQL 8.4 运行两项检查。
+  - 在 `tiny_rollout_ci` 重放至 `461` 检查点并执行只读授权断言。
+  - 用编号模块的历史夹具在独立随机库从 `461` 继续重放至 `614`，再次打开数据库核对迁移记录，并启动编号服务验证签名 TCP 调用。夹具提供 `462` 后需要的版本化历史输入，并重建 `591`、`602`、`609` 的历史前置配置。每个部署仍需使用与自身版本和数据相符的隔离副本验收。
+  - `594` 将旧用户菜单要求迁移到同作用域的列表动作，将详情接口对齐到执行目录中的详情动作，并记录退役按钮的回执。门禁同时检查正常迁移、未知授权绑定拒绝和跨租户引用拒绝。
 - [Web 真实链路](../.github/workflows/verify-webapp-real-e2e.yml)、[调度真实链路](../.github/workflows/verify-scheduling-real-e2e.yml)和[调度跨租户链路](../.github/workflows/verify-scheduling-real-e2e-cross-tenant.yml)通过手动或定时触发。各工作流文件定义自己的服务、凭据和前置数据。
 - [BFF 与共享 Session](../.github/workflows/verify-bff-production-baseline.yml)包含独立的代理契约及 MySQL/JDBC、Redis Session 集群用例。
 

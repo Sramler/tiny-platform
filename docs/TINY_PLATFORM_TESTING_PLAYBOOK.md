@@ -60,7 +60,7 @@ IDEA 日常 DEBUG 关闭 Settings → Build Tools → Maven → Runner 的 **Del
 
 调度示例门禁在全新安装完成后，从 `.github/scripts/fixtures/scheduling-demo.sql` 加载只用于展示检查的已结束运行。示例链、任务和任务类型均禁用，由 runner 销毁数据库。
 
-授权历史一致性门禁使用独立的 `tiny_rollout_ci` 数据库。SpringLiquibase 显式启用 `authorization-rollout-ci` context，运行历史主 changelog 至 461 后的检查点，再执行现有只读数据断言。该检查点只在 CI context 生效，覆盖可从仓库重放的历史回填。462 及之后依赖特定历史部署的升级仍需用对应版本的隔离夹具验证。
+授权历史一致性门禁使用独立的 `tiny_rollout_ci` 数据库。SpringLiquibase 显式启用 `authorization-rollout-ci` context，运行历史主 changelog 至 461 后的检查点，再执行现有只读数据断言。该检查点只在 CI context 生效，覆盖可从仓库重放的历史回填。同一门禁还在独立随机库用历史夹具重放 `461→614`，核对重启时迁移记录保持一致，并启动编号服务执行签名 TCP 验证。具体部署升级使用与该部署版本和数据相符的隔离副本验收。
 
 ### 1.2 `verify-platform-dev-bootstrap.sh`：环境前置与退出码（2026-03-30）
 
