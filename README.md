@@ -27,6 +27,8 @@ tiny-platform 是一个面向业务应用的多租户平台。它采用模块化
 
 ## 验证与协作
 
+从[文档总入口](docs/README.md)查阅架构、开发、测试和部署指南。
+
 ```sh
 bash scripts/verify-ddd-module-boundaries.sh
 bash scripts/platform/mvn-platform-boot-gate-sequential.sh
