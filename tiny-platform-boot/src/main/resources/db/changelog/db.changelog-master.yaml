@@ -2249,6 +2249,11 @@ databaseChangeLog:
       file: 589-crud-permission-display-names.yaml
       relativeToChangelogFile: true
 
+  # A full replay needs the owner fact before the historical CRUD migrations validate the current executable schema.
+  - include:
+      file: 622-export-task-owner-attribute.yaml
+      relativeToChangelogFile: true
+
   - include:
       file: 590-crud-edit-action-identities.yaml
       relativeToChangelogFile: true
@@ -2347,4 +2352,63 @@ databaseChangeLog:
 
   - include:
       file: 614-oidc-public-subject-binding.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 615-oauth-client-identifier.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 616-issuer-subject-oauth-consent.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 617-demo-generation-capacity.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 618-export-row-revision-lookup-index.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 619-demo-generation-standing-source.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 620-platform-export-standing-source.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 621-native-export-delivery-lifecycle.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 623-platform-scheduling-tab-selection.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 624-platform-process-tab-selection.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 625-demo-usage-logical-deletion.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 626-demo-usage-document.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 627-demo-document-workflow-link.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 628-workflow-task-id-attribute.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 629-platform-inbox-entry.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 630-platform-workflow-deployment-scope.yaml
       relativeToChangelogFile: true

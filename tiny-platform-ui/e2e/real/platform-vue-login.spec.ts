@@ -4,7 +4,7 @@ import { expect, request as playwrightRequest, test, type Page } from '@playwrig
 /**
  * real-link：从 /login 的「平台登录」页签走完整 Session 登录（无 tenantCode）
  *
- * 覆盖 Login.vue 平台模式与后端 TenantContextFilter 对无租户 POST /auth/login 的语义；
+ * 覆盖 Login.vue 平台模式与后端 TenantContextFilter 对无租户 POST /login 的语义；
  * Vitest 单测无法替代本链路。
  *
  * 依赖：与 global setup 一致，使用 E2E_PLATFORM_USERNAME / E2E_PLATFORM_PASSWORD /

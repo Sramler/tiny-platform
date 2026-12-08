@@ -8,6 +8,13 @@ export interface CarrierRequirementsChange { expectedRevision: string; values: C
 export interface UiActionDefinition { presentationKind: 'TAB' | 'UI_ACTION'; name: string; title: string; actionKey: string; pagePath: string; parentMenuId: number | null; parentUiActionId?: number | null; sort: number; enabled: boolean }
 export interface ApiEndpointDefinition { name: string; title: string; uri: string; method: string; enabled: boolean }
 export type CarrierDefinition = UiActionDefinition | ApiEndpointDefinition
+/** A deployed execution dependency read from the catalog, independent of service grant state. */
+export interface WorkloadDependency {
+  executionPoint: string
+  workloadCode: string
+  displayName: string
+  phase: 'SUBMIT'
+}
 export interface OperationResourceAttributes {
   status: 'REGISTERED' | 'UNREGISTERED' | 'NOT_APPLICABLE'
   executionPoint: string
@@ -15,6 +22,7 @@ export interface OperationResourceAttributes {
   resourceType: string | null
   attributes: { namespace: string; name: string; type: string }[]
   coverage: 'DIRECT_ENTRY_ONLY'
+  workloadDependencies?: WorkloadDependency[]
 }
 export interface HttpResourceAttributes {
   status: 'REGISTERED' | 'UNREGISTERED' | 'AMBIGUOUS'; bindingId: string | null; scope: string | null

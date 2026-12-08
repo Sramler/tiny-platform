@@ -21,7 +21,8 @@ public final class NativeJwtCredentialAdmission {
     public Boundary bind(Jwt jwt){
         clearContexts();
         try{
-            if(!"RS256".equals(jwt.getHeaders().get("alg"))||jwt.getIssuer()==null||!issuer.equals(jwt.getIssuer().toString()))throw rejected();
+            if(!"RS256".equals(jwt.getHeaders().get("alg"))||jwt.getIssuer()==null||!issuer.equals(jwt.getIssuer().toString())
+                    || !NativeAccessTokenAudience.isFor(jwt, NativeAccessTokenAudience.NUMBERING))throw rejected();
             Instant now=clock.instant();if(jwt.getIssuedAt()==null||jwt.getExpiresAt()==null||!now.isBefore(jwt.getExpiresAt())||jwt.getIssuedAt().isAfter(now))throw rejected();
             long actor=id(jwt.getClaim("userId"));Object scopeClaim=jwt.getClaim("activeScopeType");if(!(scopeClaim instanceof String scope)||!(scope.equals("TENANT")||scope.equals("PLATFORM")))throw rejected();
             Long tenant=null,scopeId=null;

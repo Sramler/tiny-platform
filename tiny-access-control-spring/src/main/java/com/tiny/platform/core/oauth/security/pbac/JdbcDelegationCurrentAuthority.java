@@ -1,6 +1,7 @@
 package com.tiny.platform.core.oauth.security.pbac;
 
 import com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService;
+import com.tiny.platform.accesscontrol.application.pbac.PolicyFactDependencies;
 import com.tiny.platform.accesscontrol.domain.pbac.*;
 import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.*;
 import com.tiny.platform.core.oauth.security.*;
@@ -16,6 +17,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import javax.sql.DataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.ConnectionHolder;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.transaction.support.*;
@@ -39,6 +41,9 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
     private final Consumer<List<PbacExecutionService.AuditRecord>> audit;
     private final com.tiny.platform.accesscontrol.application.pbac.TrustedRiskFactsPort riskFacts;
     private final PolicyReleaseCodec codec=new PolicyReleaseCodec();
+    private static final Duration DEFAULT_EXECUTION_BUDGET = Duration.ofSeconds(1);
+    private static final PolicyModel.Attribute RECENT_TOTP = attribute(PolicyModel.Namespace.ENVIRONMENT,"recentTotp");
+    private static final PolicyModel.Attribute TOTP_RECENCY = attribute(PolicyModel.Namespace.ENVIRONMENT,"totpRecency");
     public record ActionProof(String action,List<AuthorizationSourceProofReader.Proof> sources) {}
     public record Document(int schemaVersion,List<ActionProof> actions,String totpState,Instant totpUntil,String boundWorkload,List<CredentialRealmProof> originalFactors,Map<String,com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification.Receipt> operationReceipts,JdbcWorkloadSourceStore.Proof workloadSource) {
         public Document { originalFactors=List.copyOf(originalFactors); actions=List.copyOf(actions);operationReceipts=operationReceipts==null?Map.of():Map.copyOf(operationReceipts);
@@ -74,26 +79,30 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         return Map.copyOf(collected);
     }
     @Override public DelegationAuthority.Evidence capture(List<DelegationAuthority.Binding> input,String workload){
+        return capture(input, workload, true);
+    }
+
+    private DelegationAuthority.Evidence capture(List<DelegationAuthority.Binding> input, String workload, boolean interactive) {
         if(workload==null || !workload.matches("[a-z][a-z0-9-]{0,127}"))throw denied("Explicit registered workload required");
         var bindings=DelegationAuthority.checkedBindings(input);requireSubmissionIdentity(bindings.getFirst());
-        requireOriginalRequestCredential(bindings.getFirst());
+        boolean useAdmittedLifetime = interactive && usesAdmittedCredentialLifetime(bindings, currentResolvers(), workload);
+        var admitted = requireOriginalRequestCredential(bindings.getFirst(), useAdmittedLifetime);
         return fenced(bindings,()->{
             var first=bindings.getFirst();var now=clock.instant();
             var serviceSource=workloadSources.readCurrent(workload,now);
             var auth=SecurityContextHolder.getContext().getAuthentication();
-            var password=RecentAuthenticationFacts.evaluate(auth,MultiFactorAuthenticationToken.AuthenticationFactorType.PASSWORD,now,freshness.authentication());
-            var oauth=RecentAuthenticationFacts.evaluate(auth,MultiFactorAuthenticationToken.AuthenticationFactorType.OAUTH2,now,freshness.authentication());
-            Instant until=password.state()==RecentAuthenticationFacts.State.RECENT?password.validUntil():oauth.state()==RecentAuthenticationFacts.State.RECENT?oauth.validUntil():null;
-            if(until==null)throw denied("Trusted authentication timestamp required for delegation");
-            var admitted=VerifiedCredentialContext.current();
-            if(admitted.authenticationUntil().isBefore(until))until=admitted.authenticationUntil();
-            if(admitted.authorityUntil().isBefore(until))until=admitted.authorityUntil();
+            Instant until = admitted.authorityUntil();
+            if (!useAdmittedLifetime) {
+                Instant recentUntil = recentAuthenticationUntil(auth, now);
+                if (recentUntil == null) throw denied("Recent original authentication required for delegation");
+                if (recentUntil.isBefore(until)) until = recentUntil;
+            }
             var totp=RecentAuthenticationFacts.evaluate(auth,MultiFactorAuthenticationToken.AuthenticationFactorType.TOTP,now,freshness.sensitiveTotp());
 
             var resolved=resolveOwnedBatch(bindings,DelegationAuthority.Stage.DISPATCH);
             var all=readSources(bindings,now,resolved);var selected=new LinkedHashMap<String,Set<String>>();
-            evaluate(bindings,all,totp.state().name(),workload,selected,resolved,Map.of(),serviceSource.proof(),until);
-            if(serviceSource.proof().endsAt().isBefore(until))until=serviceSource.proof().endsAt();
+            evaluate(bindings,all,totp.state().name(),totp.validUntil(),workload,selected,resolved,Map.of(),serviceSource.proof(),until);
+            if(serviceSource.proof().authorityBoundary().isBefore(until))until=serviceSource.proof().authorityBoundary();
             var actions=new ArrayList<ActionProof>();
             for(var entry:all.entrySet()){
                 var chosen=entry.getValue().stream().filter(p->selected.getOrDefault(entry.getKey(),Set.of()).contains(key(p))).toList();
@@ -104,9 +113,8 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
             for(var binding:bindings){var scope=new PolicyModel.Scope(PolicyModel.ScopeKind.valueOf(binding.scopeType()),binding.scopeId()==null?"platform":binding.scopeId().toString());
                 until=verification.check(new PolicyModel.Request(Long.toString(binding.subjectId()),scope,scope,binding.action(),binding.resourceType(),true,Map.of(),now),until);
             }
-            var state=lockToken(first);requireAuthenticatedTokenState(state);
+            var state=lockToken(first);requireAuthenticatedTokenState(state, useAdmittedLifetime);
             String document=mapper.writeValueAsString(new Document(4,List.copyOf(actions),totp.state().name(),totp.validUntil(),workload,VerifiedCredentialContext.current().originalFactors(),currentOperationReceipts(all.keySet()),serviceSource.proof()));
-            if(document.getBytes(StandardCharsets.UTF_8).length>65536)throw denied("Delegation proof budget exceeded");
             requireBeforeCommit(until);
             return new DelegationAuthority.Evidence(document,state.tokenSecurityVersion(),state.tokenNotBefore().toInstant(ZoneOffset.UTC),admitted.authenticationUntil(),until);
         });
@@ -114,14 +122,14 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
     @Override public DelegationAuthority.Evidence captureSchedule(List<DelegationAuthority.Binding> input,Instant consentUntil,String workload) {
         var bindings=DelegationAuthority.checkedBindings(input);requireSubmissionIdentity(bindings.getFirst());
         requireScheduleOwner(bindings,consentUntil,workload);requireFreshSubmissionAuthentication();
-        var original=capture(bindings,workload);var document=readDocument(original.sourceProof());
-        if(consentUntil.isAfter(document.workloadSource().endsAt()))throw denied("Schedule consent exceeds original workload source validity");
+        var original=capture(bindings,workload,false);var document=readDocument(original.sourceProof());
+        if(consentUntil.isAfter(document.workloadSource().authorityBoundary()))throw denied("Schedule consent exceeds original workload source validity");
         var sources=new LinkedHashMap<String,List<AuthorizationSourceProofReader.Proof>>();
         for(var action:document.actions()){
             for(var source:action.sources())if(consentUntil.isAfter(source.endsAt()))throw denied("Schedule consent exceeds original source validity");
             sources.put(action.action(),action.sources());
         }
-        fenced(bindings,()->{evaluate(bindings,sources,document.totpState(),workload,new HashMap<>(),resolveOwnedBatch(bindings,DelegationAuthority.Stage.DISPATCH),document.operationReceipts(),document.workloadSource(),original.expiresAt());return Boolean.TRUE;});
+        fenced(bindings,()->{evaluate(bindings,sources,document.totpState(),document.totpUntil(),workload,new HashMap<>(),resolveOwnedBatch(bindings,DelegationAuthority.Stage.DISPATCH),document.operationReceipts(),document.workloadSource(),original.expiresAt());return Boolean.TRUE;});
         String proof=mapper.writeValueAsString(new Document(4,document.actions(),document.totpState(),document.totpUntil(),workload,document.originalFactors(),document.operationReceipts(),document.workloadSource()));
         return new DelegationAuthority.Evidence(proof,original.tokenSecurityVersion(),original.tokenNotBefore(),original.authenticatedUntil(),consentUntil,DelegationAuthority.Purpose.AUTO_SCHEDULE,consentUntil);
     }
@@ -131,7 +139,7 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         var document=readDocument(original.sourceProof());
         if(document.schemaVersion()!=4 || !Objects.equals(document.boundWorkload(),workload))throw denied("Schedule workload binding changed");
         requireScheduleOwner(bindings,original.consentUntil(),workload);requireFreshSubmissionAuthentication();
-        requireOriginalRequestCredential(bindings.getFirst());
+        requireOriginalRequestCredential(bindings.getFirst(), false);
         validateCurrent(bindings,original,workload,DelegationAuthority.Stage.DISPATCH);
     }
     private void requireScheduleOwner(List<DelegationAuthority.Binding> bindings,Instant until,String workload) {
@@ -144,17 +152,56 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
             throw denied("Complete native automatic activation consent required");
     }
     private void requireFreshSubmissionAuthentication() {
-        var now=clock.instant();var auth=SecurityContextHolder.getContext().getAuthentication();
-        var password=RecentAuthenticationFacts.evaluate(auth,MultiFactorAuthenticationToken.AuthenticationFactorType.PASSWORD,now,freshness.authentication());
-        var oauth=RecentAuthenticationFacts.evaluate(auth,MultiFactorAuthenticationToken.AuthenticationFactorType.OAUTH2,now,freshness.authentication());
-        Instant until=password.state()==RecentAuthenticationFacts.State.RECENT?password.validUntil():oauth.state()==RecentAuthenticationFacts.State.RECENT?oauth.validUntil():null;
+        Instant until=recentAuthenticationUntil(SecurityContextHolder.getContext().getAuthentication(),clock.instant());
         if(until==null)throw denied("Fresh original interaction required to issue or retry schedule consent");
         requireBeforeCommit(until);
     }
-    @Override public void validateSubmission(List<DelegationAuthority.Binding> bindings,DelegationAuthority.Evidence original,String workload){
+    @Override public void validateSubmission(List<DelegationAuthority.Binding> input,DelegationAuthority.Evidence original,String workload){
         if(original.purpose()!=DelegationAuthority.Purpose.INTERACTIVE)throw denied("Interactive submission cannot replay automatic consent");
-        requireSubmissionIdentity(DelegationAuthority.checkedBindings(bindings).getFirst());requireOriginalRequestCredential(bindings.getFirst());validateCurrent(bindings,original,workload,DelegationAuthority.Stage.DISPATCH);
+        var bindings = DelegationAuthority.checkedBindings(input);
+        requireSubmissionIdentity(bindings.getFirst());
+        requireOriginalRequestCredential(bindings.getFirst(), usesAdmittedCredentialLifetime(bindings, currentResolvers(), workload));
+        validateCurrent(bindings,original,workload,DelegationAuthority.Stage.DISPATCH);
     }
+    @Override public boolean coversFixedPlan(List<DelegationAuthority.Binding> bindings, DelegationAuthority.Evidence original, String workload) {
+        // Keep the normal interactive credential, original-source, release and workload checks
+        // and all their commit fences. A range proof only replaces the additional per-row visits.
+        validateSubmission(bindings,original,workload);
+        var owners = currentResolvers();
+        var owner = owners.get(bindings.getFirst().action());
+        if (owner == null || bindings.stream().anyMatch(binding -> owners.get(binding.action()) != owner)) return false;
+        var proposed = owner.fixedPlanRange(bindings);
+        if (proposed.isEmpty()) return false;
+        var range = proposed.get();
+        var target = bindings.stream().filter(binding -> binding.action().equals(range.action())).findFirst().orElseThrow();
+        var operation = registry.requireAction(range.action());
+        if (!operation.resourceType().equals(target.resourceType())) throw denied("Fixed plan target changed");
+        operation.attributeSchema().validate(range.proposed());
+        var scope = new PolicyModel.Scope(PolicyModel.ScopeKind.valueOf(target.scopeType()),
+                target.scopeId() == null ? "platform" : target.scopeId().toString());
+        var document = readDocument(original.sourceProof());
+        var sources = document.actions().stream().filter(a -> a.action().equals(range.action())).findFirst().orElseThrow().sources();
+        String actor = Long.toString(target.subjectId());
+        var userGrants = sources.stream().map(p -> new PolicyModel.Grant(key(p),"original-source:" + p.assignmentId(),actor,
+                scope,range.action(),target.resourceType(),codec.decodeCondition(p.conditionDocument().getBytes(StandardCharsets.UTF_8)),
+                p.startsAt(),p.endsAt(),GrantSourceConditions.authorization(p.authorizationDocument()))).toList();
+        var now = clock.instant();
+        var service = new WorkloadBatch(workload,now,document.workloadSource());
+        var serviceGrants = service.decoded(target.scopeType(),target.scopeId(),target.action(),target.resourceType(),scope);
+        var release = releases.readActiveForExecution();
+        return coversFixedRows(range,target.resourceType(),scope,release,actor,userGrants,now)
+                && coversFixedRows(range,target.resourceType(),scope,release,"workload:" + workload,serviceGrants,now);
+    }
+
+    static boolean coversFixedRows(DelegationResourceResolver.SourceRange range, String resource, PolicyModel.Scope scope,
+            PolicyRelease release, String subject, List<PolicyModel.Grant> grants, Instant now) {
+        var current = grants.stream().filter(g -> subject.equals(g.subjectId()) && !now.isBefore(g.startsAt())
+                && now.isBefore(g.endsAt())).toList();
+        var limits = GrantRangeLimits.effectiveGrants(scope,range.action(),resource,current,release);
+        return GrantConditionContainment.covered(range.proposed(),limits,
+                Map.of(attribute(PolicyModel.Namespace.SUBJECT,"id"),new PolicyModel.Text(subject)));
+    }
+
     @Override public void validate(List<DelegationAuthority.Binding> bindings,DelegationAuthority.Evidence original,String workload,DelegationAuthority.Stage stage){
         if(workload==null || stage==null)throw denied("Authenticated workload and execution stage required");
         validateCurrent(bindings,original,workload,stage);
@@ -200,8 +247,7 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
                 if(kept.putIfAbsent(entry.action(),entry.sources())!=null)throw denied("Duplicate delegation source proof");
             }
             if(!kept.keySet().equals(current.keySet()))throw denied("Delegation action binding changed");
-            String totp="RECENT".equals(document.totpState()) && document.totpUntil()!=null && !now.isBefore(document.totpUntil())?"EXPIRED":document.totpState();
-            evaluate(bindings,kept,totp,workload,new HashMap<>(),resolved,document.operationReceipts(),document.workloadSource(),effectiveDeadline);
+            evaluate(bindings,kept,document.totpState(),document.totpUntil(),workload,new HashMap<>(),resolved,document.operationReceipts(),document.workloadSource(),effectiveDeadline);
             return Boolean.TRUE;
         });
         }
@@ -215,7 +261,7 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         Instant authority=evidence.purpose()==DelegationAuthority.Purpose.AUTO_SCHEDULE?evidence.consentUntil():evidence.authenticatedUntil();
         if(authority==null)throw denied("Original authority deadline required");
         if(evidence.expiresAt().isBefore(authority))authority=evidence.expiresAt();
-        String totp="RECENT".equals(original.totpState()) && original.totpUntil()!=null && !clock.instant().isBefore(original.totpUntil())?"EXPIRED":original.totpState();
+        String totp=currentTotpState(original.totpState(),original.totpUntil(),clock.instant());
         return new DelegatedExecutionFacts.Facts(first.subjectId(),first.scopeType(),first.scopeId(),totp,
                 evidence.authenticatedUntil(),authority,original.originalFactors());
     }
@@ -240,8 +286,12 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         }
         return result;
     }
-    private void evaluate(List<DelegationAuthority.Binding> bindings,Map<String,List<AuthorizationSourceProofReader.Proof>> sourceProofs,String totp,String workload,Map<String,Set<String>> selected,Map<DelegationAuthority.Binding,DelegationResourceResolver.Resolved> resolved,Map<String,com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification.Receipt> receipts,JdbcWorkloadSourceStore.Proof workloadProof, Instant authorityUntil){
-        var release=releases.readActiveForExecution();var bundle=release.compile(registry,Set.of());var observed=clock.instant();var deadline=observed.plusSeconds(1);
+    private void evaluate(List<DelegationAuthority.Binding> bindings,Map<String,List<AuthorizationSourceProofReader.Proof>> sourceProofs,String originalTotp,Instant totpUntil,String workload,Map<String,Set<String>> selected,Map<DelegationAuthority.Binding,DelegationResourceResolver.Resolved> resolved,Map<String,com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification.Receipt> receipts,JdbcWorkloadSourceStore.Proof workloadProof, Instant authorityUntil){
+        var release=releases.readActiveForExecution();var bundle=release.compile(registry,Set.of());var observed=clock.instant();
+        var owners=currentResolvers();
+        var deadline=executionDeadline(bindings,owners,jdbc.getDataSource(),observed);
+        var totp=currentTotpState(originalTotp,totpUntil,observed);
+        var recentTotpUntil="RECENT".equals(totp)?totpUntil:null;
         if (!observed.isBefore(authorityUntil)) throw denied("Delegated authentication or source period expired");
         var records=new ArrayList<PbacExecutionService.AuditRecord>();
         var workloadBatch=new WorkloadBatch(workload,observed,workloadProof);
@@ -255,7 +305,7 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         try(var heldRisk=com.tiny.platform.accesscontrol.application.pbac.TrustedRiskFactsPip.bind(localRisk)){
             for(var binding:bindings){
                 requireExecutionBudget(deadline);
-                var resolver=currentResolvers().get(binding.action());if(resolver==null)throw denied("Registered delegation resource resolver required");
+                if(!owners.containsKey(binding.action()))throw denied("Registered delegation resource resolver required");
                 var resource=resolved.get(binding).resource();
                 if(!binding.resourceId().equals(resource.resourceId()) || !binding.resourceRevision().equals(resource.revision()) || !binding.inputHash().equals(resource.inputHash()))throw denied("Delegated object binding changed");
                 var operation=registry.requireExecutionPoint(resource.executionPoint());
@@ -263,7 +313,9 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
                 var scope=new PolicyModel.Scope("PLATFORM".equals(binding.scopeType())?PolicyModel.ScopeKind.PLATFORM:PolicyModel.ScopeKind.TENANT,binding.scopeId()==null?"platform":binding.scopeId().toString());
                 var facts=trustedFacts(resource.facts(),operation.attributeSchema(),Long.toString(binding.subjectId()),totp);
                 var grants=decodedSources.computeIfAbsent(binding.action(),ignored->sourceProofs.get(binding.action()).stream().map(p->{var condition=codec.decodeCondition(p.conditionDocument().getBytes(StandardCharsets.UTF_8));operation.attributeSchema().validate(condition);return new PolicyModel.Grant(key(p),"original-source:"+p.assignmentId(),Long.toString(binding.subjectId()),scope,binding.action(),binding.resourceType(),condition,p.startsAt(),p.endsAt(),com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.GrantSourceConditions.authorization(p.authorizationDocument()));}).toList());
-                var snapshot=new PbacExecutionService.Snapshot(binding.resourceId(),new PolicyModel.Request(Long.toString(binding.subjectId()),scope,scope,binding.action(),binding.resourceType(),true,facts,observed),grants,bundle,release.epoch(),observed,authorityUntil);
+                var request=new PolicyModel.Request(Long.toString(binding.subjectId()),scope,scope,binding.action(),binding.resourceType(),true,facts,observed);
+                var decisionUntil=guardTotpDeadline(request,grants,bundle,recentTotpUntil,authorityUntil);
+                var snapshot=new PbacExecutionService.Snapshot(binding.resourceId(),request,grants,bundle,release.epoch(),observed,decisionUntil);
                 var pep=new PbacExecutionService(registry,ignored->snapshot,clock,record->{records.add(record);if(record.decision().outcome()==PolicyModel.Outcome.ALLOW)selected.computeIfAbsent(binding.action(),ignored->new HashSet<>()).addAll(record.decision().grantIds());},Map.of());
                 pep.execute(new PbacExecutionService.Invocation(resource.executionPoint(),binding.resourceId()),()->Boolean.TRUE);
                 requireExecutionBudget(deadline);
@@ -292,6 +344,35 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
             });
         }finally{if(!records.isEmpty())audit.accept(List.copyOf(records));}
     }
+    static String currentTotpState(String original, Instant until, Instant now) {
+        if (!"RECENT".equals(original)) return original;
+        if (until == null) throw denied("Original TOTP validity deadline required");
+        return now.isBefore(until) ? "RECENT" : "EXPIRED";
+    }
+
+    Instant guardTotpDeadline(PolicyModel.Request request, List<PolicyModel.Grant> grants,
+                              PolicyBundle bundle, Instant recentUntil, Instant authorityUntil) {
+        if (recentUntil == null || !recentUntil.isBefore(authorityUntil)) return authorityUntil;
+        var until = PolicyFactDependencies.constrainDeadline(request, grants, bundle,
+                Map.of(RECENT_TOTP, recentUntil, TOTP_RECENCY, recentUntil), authorityUntil);
+        if (until.isBefore(authorityUntil)) requireBeforeCommit(until);
+        return until;
+    }
+
+    static Instant executionDeadline(List<DelegationAuthority.Binding> bindings,
+            Map<String,DelegationResourceResolver> owners, DataSource source, Instant observed) {
+        var fallback = observed.plus(DEFAULT_EXECUTION_BUDGET);
+        if (!TransactionSynchronizationManager.isActualTransactionActive() || bindings.isEmpty()
+                || !(TransactionSynchronizationManager.getResource(source) instanceof ConnectionHolder holder)
+                || !holder.hasTimeout()) return fallback;
+        for (var binding : bindings) {
+            var owner = owners.get(binding.action());
+            if (owner == null || !owner.usesOwningTransactionTimeout()) return fallback;
+        }
+        // Spring measures the holder with the system clock. Transfer only its remaining time to the policy clock.
+        return observed.plusMillis(holder.getTimeToLiveInMillis());
+    }
+
     private void requireExecutionBudget(Instant deadline) {
         if (!clock.instant().isBefore(deadline)) {
             throw new org.springframework.transaction.TransactionTimedOutException("Delegated execution exceeded its transaction budget");
@@ -317,7 +398,7 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         Instant principalUntil(){
             if(until!=null)return until;
             workloads.authenticate(workload,source.proof().credentialDigest());
-            until=source.proof().endsAt();if(!observed.isBefore(until))throw denied("Workload source expired");requireBeforeCommit(until);return until;
+            until=source.proof().authorityBoundary();if(!observed.isBefore(until))throw denied("Workload source expired");requireBeforeCommit(until);return until;
         }
         List<PolicyModel.Grant> decoded(String scopeType,Long scopeId,String action,String resourceType,PolicyModel.Scope scope){
             principalUntil();
@@ -330,13 +411,40 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         }
 
     }
-    private void requireAuthenticatedTokenState(com.tiny.platform.identityaccess.domain.security.TokenSecurityState state) {
+    static boolean usesAdmittedCredentialLifetime(
+            List<DelegationAuthority.Binding> bindings, Map<String, DelegationResourceResolver> owners, String workload) {
+        if (workload == null || bindings.isEmpty()) return false;
+        var owner = owners.get(bindings.getFirst().action());
+        return owner != null && owner.usesAdmittedCredentialLifetime(workload)
+                && bindings.stream().allMatch(binding -> owners.get(binding.action()) == owner);
+    }
+
+    private Instant recentAuthenticationUntil(org.springframework.security.core.Authentication authentication, Instant now) {
+        var password = RecentAuthenticationFacts.evaluate(authentication, MultiFactorAuthenticationToken.AuthenticationFactorType.PASSWORD, now, freshness.authentication());
+        if (password.state() == RecentAuthenticationFacts.State.RECENT) return password.validUntil();
+        var oauth = RecentAuthenticationFacts.evaluate(authentication, MultiFactorAuthenticationToken.AuthenticationFactorType.OAUTH2, now, freshness.authentication());
+        return oauth.state() == RecentAuthenticationFacts.State.RECENT ? oauth.validUntil() : null;
+    }
+
+    static Instant authenticatedAt(RecentAuthenticationFacts.Evidence password, RecentAuthenticationFacts.Evidence oauth,
+            boolean useAdmittedLifetime) {
+        if (password.state() == RecentAuthenticationFacts.State.RECENT) return password.verifiedAt();
+        if (oauth.state() == RecentAuthenticationFacts.State.RECENT) return oauth.verifiedAt();
+        if (!useAdmittedLifetime) return null;
+        var passwordAt = password.state() == RecentAuthenticationFacts.State.EXPIRED ? password.verifiedAt() : null;
+        var oauthAt = oauth.state() == RecentAuthenticationFacts.State.EXPIRED ? oauth.verifiedAt() : null;
+        return passwordAt == null || oauthAt != null && oauthAt.isAfter(passwordAt) ? oauthAt : passwordAt;
+    }
+
+    private void requireAuthenticatedTokenState(com.tiny.platform.identityaccess.domain.security.TokenSecurityState state, boolean useAdmittedLifetime) {
         var authentication=SecurityContextHolder.getContext().getAuthentication();var now=clock.instant();
         Instant notBefore=state.tokenNotBefore().toInstant(ZoneOffset.UTC);
         var password=RecentAuthenticationFacts.evaluate(authentication,MultiFactorAuthenticationToken.AuthenticationFactorType.PASSWORD,now,freshness.authentication());
         var oauth=RecentAuthenticationFacts.evaluate(authentication,MultiFactorAuthenticationToken.AuthenticationFactorType.OAUTH2,now,freshness.authentication());
-        Instant verified=password.state()==RecentAuthenticationFacts.State.RECENT?password.verifiedAt():oauth.state()==RecentAuthenticationFacts.State.RECENT?oauth.verifiedAt():null;
-        if(verified==null || verified.isBefore(notBefore))throw denied("Authenticated factor predates current strong token state");
+        Instant verified = authenticatedAt(password, oauth, useAdmittedLifetime);
+        if (verified == null) throw denied(useAdmittedLifetime
+                ? "Trusted original authentication required for delegation" : "Recent original authentication required for delegation");
+        if (verified.isBefore(notBefore)) throw denied("Authenticated factor predates current strong token state");
         var totp=RecentAuthenticationFacts.evaluate(authentication,MultiFactorAuthenticationToken.AuthenticationFactorType.TOTP,now,freshness.sensitiveTotp());
         if(totp.state()==RecentAuthenticationFacts.State.RECENT && totp.verifiedAt().isBefore(notBefore))throw denied("Step-up factor predates current strong token state");
         if(authentication instanceof org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken jwt
@@ -352,18 +460,20 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
         }
     }
     /** Request evidence already came from verified admission; never lock strong state before the graph/source fence. */
-    private void requireOriginalRequestCredential(DelegationAuthority.Binding binding) {
+    private VerifiedCredentialContext.Snapshot requireOriginalRequestCredential(DelegationAuthority.Binding binding, boolean useAdmittedLifetime) {
         var admitted=VerifiedCredentialContext.current();
         if(admitted==null || admitted.kind()!=VerifiedCredentialContext.Kind.REQUEST
                 || admitted.subjectId()!=binding.subjectId() || !admitted.scopeType().equals(binding.scopeType())
-                || !Objects.equals(admitted.tenantId(),binding.scopeId()) || !Objects.equals(admitted.scopeId(),binding.scopeId()))
+                || !Objects.equals(admitted.tenantId(),binding.scopeId()) || !Objects.equals(admitted.scopeId(),binding.scopeId())
+                || !clock.instant().isBefore(admitted.authorityUntil()))
             throw new VerifiedCredentialContext.Rejected("Original verified request credential required for submission");
         // Compare the original authentication anchor now; the source fence will compare locked current rows later.
         // global/scope counters are not used by authentication verification; this object represents admitted evidence.
         var evidence=new com.tiny.platform.identityaccess.domain.security.TokenSecurityState(binding.subjectId(),binding.scopeId(),
                 binding.scopeType(),binding.scopeId(),admitted.tokenSecurityVersion(),
                 LocalDateTime.ofInstant(admitted.tokenNotBefore(),ZoneOffset.UTC),0,0);
-        requireAuthenticatedTokenState(evidence);
+        requireAuthenticatedTokenState(evidence, useAdmittedLifetime);
+        return admitted;
     }
 
     private com.tiny.platform.identityaccess.domain.security.TokenSecurityState lockToken(DelegationAuthority.Binding binding){
@@ -379,7 +489,8 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
     }
     private Map<DelegationAuthority.Binding,DelegationResourceResolver.Resolved> resolveOwnedBatch(List<DelegationAuthority.Binding> bindings,DelegationAuthority.Stage stage) {
         var groups=new LinkedHashMap<DelegationResourceResolver,List<DelegationAuthority.Binding>>();
-        for(var binding:bindings){var owner=currentResolvers().get(binding.action());if(owner==null)throw denied("Registered delegation resource resolver required");groups.computeIfAbsent(owner,ignored->new ArrayList<>()).add(binding);}
+        var owners=currentResolvers();
+        for(var binding:bindings){var owner=owners.get(binding.action());if(owner==null)throw denied("Registered delegation resource resolver required");groups.computeIfAbsent(owner,ignored->new ArrayList<>()).add(binding);}
         var result=new LinkedHashMap<DelegationAuthority.Binding,DelegationResourceResolver.Resolved>();
         for(var group:groups.entrySet()){
             var expected=List.copyOf(group.getValue());var current=group.getKey().resolveBatch(expected,stage);
@@ -391,8 +502,9 @@ public final class JdbcDelegationCurrentAuthority implements DelegationAuthority
     private Set<String> requiredActions(List<DelegationAuthority.Binding> bindings) {return requiredActions(bindings,resolveOwnedBatch(bindings,DelegationAuthority.Stage.DISPATCH));}
     private Set<String> requiredActions(List<DelegationAuthority.Binding> bindings,Map<DelegationAuthority.Binding,DelegationResourceResolver.Resolved> resolved) {
         var actions=new TreeSet<String>();
+        var owners=currentResolvers();
         for(var binding:bindings){
-            actions.add(binding.action());var resolver=currentResolvers().get(binding.action());
+            actions.add(binding.action());var resolver=owners.get(binding.action());
             if(resolver==null)throw denied("Registered delegation resource resolver required");
             for(var range:resolved.get(binding).sourceRanges()){
                 registry.requireAction(range.action()).attributeSchema().validate(range.proposed());actions.add(range.action());

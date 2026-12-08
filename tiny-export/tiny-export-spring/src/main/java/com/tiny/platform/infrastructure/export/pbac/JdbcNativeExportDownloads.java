@@ -43,6 +43,27 @@ final class JdbcNativeExportDownloads {
     boolean firstOutput(Certificate value){
         transaction();return jdbc.update("UPDATE pbac_export_download SET first_output_at=:now WHERE id=:id AND delegation_id=:delegate AND status='VERIFIED' AND first_output_at IS NULL",Map.of("now",LocalDateTime.ofInstant(clock.instant(),zone),"id",value.id().toString(),"delegate",value.delegationId().toString()))==1;
     }
+    Optional<Long> close(JdbcNativeExportJobs.Job job, UUID id, boolean delivered) {
+        transaction();
+        var parameters = new org.springframework.jdbc.core.namedparam.MapSqlParameterSource()
+            .addValue("id", id.toString()).addValue("job", job.id().toString())
+            .addValue("scope", job.scopeType()).addValue("scopeId", job.scopeId())
+            .addValue("hash", job.fileSha256());
+        String exact = """
+            WHERE id=:id AND job_id=:job AND scope_type=:scope AND scope_id <=> :scopeId
+            AND artifact_sha256=:hash AND delegation_id IS NOT NULL
+            """;
+        String eligible = delivered
+            ? " AND status='VERIFIED' AND first_output_at IS NOT NULL"
+            : " AND status IN ('READY','VERIFIED')";
+        var actors = jdbc.query("SELECT subject_id FROM pbac_export_download " + exact + eligible
+            + " FOR UPDATE", parameters, (rs, n) -> rs.getLong(1));
+        if (actors.isEmpty()) return Optional.empty();
+        one(jdbc.update("""
+            UPDATE pbac_export_download SET status='EXPIRED',verification_document=NULL,verified_until=NULL
+            """ + exact + eligible, parameters));
+        return Optional.of(actors.getFirst());
+    }
     private static boolean sha(String value){return value!=null&&value.matches("[a-f0-9]{64}");}
     private static void one(int rows){if(rows!=1)throw new IllegalStateException("Native response certificate CAS lost");}
     private static void transaction(){if(!TransactionSynchronizationManager.isActualTransactionActive() || TransactionSynchronizationManager.isCurrentTransactionReadOnly() || !Objects.equals(TransactionSynchronizationManager.getCurrentTransactionIsolationLevel(),TransactionDefinition.ISOLATION_REPEATABLE_READ))throw new IllegalStateException("Native response certificate requires owned repeatable-read transaction");}

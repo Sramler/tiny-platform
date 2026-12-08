@@ -27,7 +27,7 @@ class BoundedCarrierOwnershipMySqlIT extends PlatformApprovalPbacExecutionMySqlI
   var factory=new org.springframework.beans.factory.support.DefaultListableBeanFactory();factory.registerSingleton("mapping",mappings);
   return new PbacCarrierAdministration((javax.sql.DataSource)field("source"),(org.springframework.transaction.PlatformTransactionManager)field("manager"),
    (com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore)field("policies"),(com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry)field("registry"),
-   (java.time.Clock)field("clock"),java.time.ZoneOffset.UTC,java.time.Duration.ofMinutes(5),new tools.jackson.databind.ObjectMapper(),a->{},(a,b,c,d,e,f,g)->{},(a,b,c)->{},new CodeOwnedCarrierHttpBindingOwnership(factory.getBeanProvider(RequestMappingHandlerMapping.class),com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceBindingFixture.STANDARD,com.tiny.platform.testsupport.OperationConfigurationFixture::load));
+   (java.time.Clock)field("clock"),java.time.ZoneOffset.UTC,java.time.Duration.ofMinutes(5),new tools.jackson.databind.ObjectMapper(),a->{},(a,b,c,d,e,f,g)->{},(a,b,c)->{},new CodeOwnedCarrierHttpBindingOwnership(factory.getBeanProvider(RequestMappingHandlerMapping.class),com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceBindingFixture.STANDARD,() -> HISTORICAL_OPERATIONS));
  }
  private long count()throws Exception{return((org.springframework.jdbc.core.JdbcTemplate)field("jdbc")).queryForObject("SELECT COUNT(*) FROM api_endpoint",Long.class);}
  @Test void numericStringAndUuidStringUseActualSelectedHandler()throws Exception{

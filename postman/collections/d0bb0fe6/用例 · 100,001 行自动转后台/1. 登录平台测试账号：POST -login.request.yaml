@@ -1,0 +1,54 @@
+$kind: http-request
+id: 49b70afb-c411-567a-be19-ed9074a3c0e0
+name: 1. 登录平台测试账号：POST /login
+description: 登录平台测试账号。在《用例运行指南》打开本用例，选用 tiny-platform dev 后开始运行。沿用原环境的平台账号。用例自动准备 AUTO 导出，读取实际下载并比对本机验收快照的 ID、产品编码和状态。
+url: "{{baseUrl}}/login"
+method: POST
+body:
+  type: urlencoded
+  content:
+    - key: username
+      value: "{{username}}"
+      description: 必填，账号名
+    - key: password
+      value: "{{password}}"
+      description: 必填，账号密码，仅保存在私有变量
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      for (const key of Object.keys(run)) delete run[key];
+      run.phase = "start";
+      run.boundaryEnabled = pm.environment.name === 'tiny-platform dev' &&
+        /^http:\/\/(?:localhost|127\.0\.0\.1):9000$/.test(pm.variables.replaceIn('{{baseUrl}}'));
+      save();
+      pm.test('选中本机 tiny-platform dev 环境', () => pm.expect(run.boundaryEnabled).to.eql(true));
+      if (run.boundaryEnabled !== true || !(run.phase === "start")) { pm.execution.skipRequest(); } else {
+      try { Object.assign(run, {"phase":"login","filters":{},"page":1,"expectedRows":100001,"mode":"ASYNC","verifyAll":true,"expectedValuesSha256":"56e83bf80f4c35d96e84ae7733647163ca6541b71a48363e88ea6c7d238c365c"}); save(); } catch (error) { pm.test("迭代数据有效", () => { throw error; }); pm.execution.skipRequest(); throw error; }
+      pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); });
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("登录平台测试账号", () => {
+      (() => {
+            if (run.verifyAll && pm.response.code === 200) {
+              pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\/html/i);
+            } else {
+              pm.response.to.have.status(302);
+              pm.expect(pm.response.headers.get('Location')).to.match(/^(?:https?:\/\/[^/]+)?\/$/);
+            }
+            run.opened = true;
+          })();
+      run.phase = "identity";
+      save();
+      });
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 1000

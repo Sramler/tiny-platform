@@ -38,12 +38,6 @@ public class EmbeddedUiConfiguration {
         return document && PAGES.matcher(path).matches() ? "static/index.html" : null;
     }
 
-    static String pageRedirect(String method, String path) {
-        return ("GET".equals(method) || "HEAD".equals(method)) && "/auth/login".equals(path)
-            ? "/login"
-            : null;
-    }
-
     @Bean
     FilterRegistrationBean<Filter> embeddedUi() {
         if (!new ClassPathResource("static/index.html").exists()) {
@@ -52,11 +46,6 @@ public class EmbeddedUiConfiguration {
         Filter filter = (request, response, chain) -> {
             HttpServletRequest req = (HttpServletRequest) request;
             HttpServletResponse res = (HttpServletResponse) response;
-            String redirect = pageRedirect(req.getMethod(), req.getRequestURI());
-            if (redirect != null) {
-                res.sendRedirect(redirect);
-                return;
-            }
             String resource = resourcePath(req.getMethod(), req.getRequestURI(),
                 req.getHeader("Sec-Fetch-Dest"), req.getHeader("Sec-Fetch-Mode"), req.getHeader("Accept"));
             if (resource == null) { chain.doFilter(request, response); return; }

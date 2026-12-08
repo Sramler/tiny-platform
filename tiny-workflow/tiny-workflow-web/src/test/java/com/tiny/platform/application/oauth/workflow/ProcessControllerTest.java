@@ -226,6 +226,18 @@ class ProcessControllerTest {
     class CompleteTask {
 
         @Test
+        void completeTask_whenAuthorizedTaskAlreadyEnded_returnsConflict() {
+            doThrow(new com.tiny.platform.workflow.api.WorkflowTaskEnded())
+                .when(processEngineService).executeTaskCompletion(eq("ended-task"), any());
+
+            var response = controller.completeTask("ended-task", Map.of("result", "approved"), null);
+
+            assertThat(response.getStatusCode().value()).isEqualTo(409);
+            assertThat(response.getBody()).containsEntry("code", "WORKFLOW_TASK_ENDED");
+            org.mockito.Mockito.verifyNoInteractions(completion);
+        }
+
+        @Test
         void completeTask_whenSuccess_passesValidatedVariablesToEngine() {
             Authentication authentication = auth("workflow:platform:tenant-onboarding:approve");
             WorkflowTaskContext taskContext = new WorkflowTaskContext(

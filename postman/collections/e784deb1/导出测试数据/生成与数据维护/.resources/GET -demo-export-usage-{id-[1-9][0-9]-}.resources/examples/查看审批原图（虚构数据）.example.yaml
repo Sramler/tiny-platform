@@ -1,0 +1,28 @@
+$kind: http-example
+id: 00978baa-f1cc-5c3c-a986-a211f3203558
+request:
+  url: "{{baseUrl}}/demo/export-usage/:id?approvalInstanceId=demo-approval-instance"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    approvalInstanceId: demo-approval-instance
+  pathVariables:
+    - key: id
+      value: "42"
+      description: 必填，从列表或编辑候选读取目标的正整数十进制 ID。
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "processDefinitionId": "tiny_demo_usage_approval:1:example",
+        "version": 1,
+        "bpmnXml": "<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:example\"><process id=\"tiny_demo_usage_approval\"><startEvent id=\"submitted\" /></process></definitions>"
+      }
+order: 2000

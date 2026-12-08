@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
-import { repairGuideLinks, syncGuideLinks } from './guide-links.mjs';
+import { exportGuideFlowLabel, exportGuideFlowName, repairExportGuideLinks, repairGuideLinks, syncGuideLinks } from './guide-links.mjs';
 
 const requests = [
-  ['POST','/auth/login'],['GET','/sys/users/current'],['GET','/self/security/status'],
+  ['POST','/login'],['GET','/sys/users/current'],['GET','/self/security/status'],
   ['GET','/sys/menus/tree'],['POST','/auth/logout'],['GET','/sys/users/current'],
 ];
 const cloud = {id:'a-10',items:[{name:'用例 · 平台登录到工作台并注销',id:'a-20',
@@ -23,7 +23,8 @@ const markdown = [
 
 test('repairs the original eight links and adds two links for the parallel scenario', () => {
   const result = repairGuideLinks(markdown,cloud,'a-40','a-50');
-  assert.equal(result.changed,10);
+  assert.equal(result.changed,11);
+  assert.match(result.markdown,/原 \*\*POST \/auth\/login\*\* 已移除/);
   assert.match(result.markdown,/\/folder\/a-20\?active-environment=a-50/);
   assert.match(result.markdown,/\/run\/create\?folder=a-20&collection=a-10/);
   assert.match(result.markdown,/^2\. \[GET \/sys\/users\/current\]\([^)]*\/http-request\/a-31\?[^)]*\) → keep this note$/m);
@@ -41,6 +42,76 @@ test('rebinds only the parallel folder and Runner links after the parallel folde
   const result = repairGuideLinks(original,moved,'a-40','a-50');
   assert.equal(result.changed,2);
   assert.equal(result.markdown,original.replace('/folder/a-21?','/folder/a-22?').replace('folder=a-21&','folder=a-22&'));
+});
+
+const exportNames = ['用例 · 100,000 行同步导出','用例 · 100,001 行自动转后台'];
+const platform = {id:'a-81',items:exportNames.map((name,index) => ({id:'a-9'+index,name,items:[{}]}))};
+const exportLinks = (text,collection=platform) => repairExportGuideLinks(text,collection,'a-40',exportNames);
+
+test('adds two direct export Runners using the platform collection and keeps the original guide intact', () => {
+  const previous = repairGuideLinks(markdown,cloud,'a-40','a-50').markdown;
+  const first = exportLinks(previous);
+  assert.equal(first.linksVerified,2);
+  assert.equal(first.changed,2);
+  assert.ok(first.markdown.startsWith(previous));
+  assert.match(first.markdown,/\[打开 100,000 行同步下载 Runner\]\([^)]*\/run\/create\?folder=a-90&collection=a-81\)/);
+  assert.match(first.markdown,/\[打开 100,001 行自动转后台 Runner\]\([^)]*\/run\/create\?folder=a-91&collection=a-81\)/);
+  const latest = first.markdown + '\n### Other team notes\n\nKeep exactly.\n';
+  const moved = structuredClone(platform);
+  moved.items[1].id = 'a-97';
+  const after = exportLinks(latest,moved);
+  assert.equal(after.changed,1);
+  assert.equal(after.markdown,latest.replace('folder=a-91&','folder=a-97&'));
+  assert.deepEqual(exportLinks(after.markdown,moved),{markdown:after.markdown,changed:0,linksVerified:2});
+});
+
+test('requires two distinct nonempty export folders from the platform collection', () => {
+  const incomplete = structuredClone(platform);
+  incomplete.items[1].items = [];
+  assert.throws(() => exportLinks(markdown,incomplete),/empty export folder/);
+  incomplete.items.pop();
+  assert.throws(() => exportLinks(markdown,incomplete),/exactly one cloud folder/);
+  const duplicate = structuredClone(platform);
+  duplicate.items[1].id = duplicate.items[0].id;
+  assert.throws(() => exportLinks(markdown,duplicate),/distinct folders/);
+});
+
+test('adds a native export Flow link only from its verified workspace identity', () => {
+  const original = exportLinks(markdown).markdown;
+  const flow = {id:'a-10f12',name:exportGuideFlowName};
+  const linked = repairExportGuideLinks(original,platform,'a-40',exportNames,flow);
+  assert.equal(linked.changed,1);
+  assert.match(linked.markdown,new RegExp('\\['+exportGuideFlowLabel+'\\]\\(https://eatme0\\.postman\\.co/workspace/tiny-platform~a-40/flow/a-10f12\\)'));
+  assert.ok(linked.markdown.indexOf(exportGuideFlowLabel) < linked.markdown.indexOf('打开 100,000 行同步下载 Runner'));
+  assert.match(linked.markdown,/Postman Free.*100 行 · 同步下载.*101 行 · 自动转后台/);
+  assert.deepEqual(repairExportGuideLinks(linked.markdown,platform,'a-40',exportNames,flow),
+    {markdown:linked.markdown,changed:0,linksVerified:3});
+  const moved = {...flow,id:'a-10f13'};
+  const rebound = repairExportGuideLinks(linked.markdown,platform,'a-40',exportNames,moved);
+  assert.equal(rebound.changed,1);
+  assert.ok(rebound.markdown.includes('/flow/a-10f13'));
+  assert.throws(()=>repairExportGuideLinks(original,platform,'a-40',exportNames,{...flow,id:'not a flow'}),/Invalid export Flow binding/);
+  assert.throws(()=>repairExportGuideLinks(original,platform,'a-40',exportNames,{...flow,name:'unverified'}),/Unexpected export Flow name/);
+});
+
+test('keeps the two Runner repairs working while the native Flow is not yet available', () => {
+  const result = exportLinks(markdown);
+  assert.equal(result.changed,2);
+  assert.equal(result.markdown.includes(exportGuideFlowLabel),false);
+});
+
+test('reads back the whole updated guide and skips another upload when the export links match', () => {
+  let document = markdown;
+  let writes = 0;
+  const context = {documentId:'guide',cloud:platform,workspace:'a-40',repairLinks:exportLinks,
+    readGuide:() => document,updateGuide:(_id,text) => { document = text; writes++; }};
+  assert.deepEqual(syncGuideLinks(context),{linksVerified:2,linksUpdated:2});
+  assert.deepEqual(syncGuideLinks(context),{linksVerified:2,linksUpdated:0});
+  assert.equal(writes,1);
+  document = markdown;
+  assert.throws(() => syncGuideLinks({...context,updateGuide:(_id,text) => {
+    document = text.replace('Keep this paragraph.','');
+  }}),/readback differs/);
 });
 
 test('refuses to guess when the two current-user steps are swapped', () => {
@@ -174,4 +245,20 @@ test('exits nonzero without pushing or reporting success when the guide preview 
     ['read',documentId,'before'],
     ['preview',documentId],
   ]);
+});
+
+test('adds six OAuth folder and Runner links once and preserves the session links', () => {
+  const oauthCloud = structuredClone(cloud);
+  const names = ['OAuth 资源受众隔离','OAuth 机密客户端续签','OAuth 改名后主体与续签校验'];
+  oauthCloud.items.push(...names.map((name,index)=>({name:'用例 · '+name,id:'a-6'+index,items:[]})));
+  const first = repairGuideLinks(markdown,oauthCloud,'a-40','a-50');
+  assert.equal(first.additionalLinks,6);
+  assert.match(first.markdown,/\/http-request\/a-35\?/);
+  for (const index of names.keys()) {
+    assert.ok(first.markdown.includes('/folder/a-6'+index+'?active-environment=a-50'));
+    assert.ok(first.markdown.includes('/run/create?folder=a-6'+index+'&collection=a-10'));
+  }
+  const second = repairGuideLinks(first.markdown,oauthCloud,'a-40','a-50');
+  assert.equal(second.changed,0);
+  assert.equal(second.markdown,first.markdown);
 });

@@ -13,9 +13,12 @@ import java.util.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
+import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.endpoint.OidcParameterNames;
 import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
+import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AuthorizationGrantAuthenticationToken;
 import org.springframework.security.oauth2.server.authorization.token.*;
 
 /** Token claims use one current runtime authorization snapshot and immutable original authentication provenance. */
@@ -85,6 +88,8 @@ public final class JwtTokenCustomizer implements OAuth2TokenCustomizer<JwtEncodi
                 return;
             }
 
+            claims.audience(new ArrayList<>(List.of(resourceAudience(context))));
+            context.getJwsHeader().type(NativeAccessTokenAudience.JWT_TYPE);
             var authorities = scoped.getAuthorities().stream()
                 .map(org.springframework.security.core.GrantedAuthority::getAuthority)
                 .filter(BusinessAuthorities::isBusinessAction)
@@ -102,6 +107,25 @@ public final class JwtTokenCustomizer implements OAuth2TokenCustomizer<JwtEncodi
             claims.claim("roles", new ArrayList<>(IdentityRoles.fromRoleCodes(scoped.getRoleCodes())));
             claims.claim("tokenSecurityVersion",original.tokenSecurityVersion());claims.claim("tokenNotBefore",original.tokenNotBefore().toString());claims.claim(JwtVerifiedFactors.CLAIM,signedFactors);claims.claim("client_id",context.getRegisteredClient().getClientId());
         }finally{TenantContext.setActiveTenantId(oldTenant);TenantContext.setActiveScopeType(oldType);TenantContext.setActiveScopeId(oldScope);TenantContext.setTenantSource(oldSource);}
+    }
+
+    private static String resourceAudience(JwtEncodingContext context) {
+        var authorization = context.getAuthorization();
+        OAuth2AuthorizationRequest request = authorization == null ? null
+            : authorization.getAttribute(OAuth2AuthorizationRequest.class.getName());
+        Object resource = request == null ? null
+            : request.getAdditionalParameters().get(NativeAccessTokenAudience.RESOURCE_PARAMETER);
+        String audience = resource == null ? NativeAccessTokenAudience.PLATFORM
+            : resource instanceof String value ? value : "";
+        if (!NativeAccessTokenAudience.isSupported(audience)) {
+            throw new OAuth2AuthenticationException("invalid_target");
+        }
+        if (context.getAuthorizationGrant() instanceof OAuth2AuthorizationGrantAuthenticationToken grant
+                && grant.getAdditionalParameters().containsKey(NativeAccessTokenAudience.RESOURCE_PARAMETER)
+                && !audience.equals(grant.getAdditionalParameters().get(NativeAccessTokenAudience.RESOURCE_PARAMETER))) {
+            throw new OAuth2AuthenticationException("invalid_target");
+        }
+        return audience;
     }
     private static String previousSubject(org.springframework.security.oauth2.server.authorization.OAuth2Authorization authorization, String issuer) {
         var access = authorization.getAccessToken();

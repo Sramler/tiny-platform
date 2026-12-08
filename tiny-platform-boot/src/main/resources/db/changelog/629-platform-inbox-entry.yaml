@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 629-platform-inbox-entry
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM menu m
+              JOIN menu_permission_requirement r ON r.menu_id=m.id AND r.tenant_id IS NULL
+              JOIN permission p ON p.id=r.permission_id AND p.tenant_id IS NULL
+              WHERE m.path='/platform/process' AND m.tenant_id IS NULL AND m.resource_level='PLATFORM'
+                AND r.negated=FALSE AND p.permission_code='workflow:definition:list'
+                AND NOT EXISTS (SELECT 1 FROM menu_permission_requirement existing
+                  WHERE existing.menu_id=m.id AND existing.requirement_group=2)
+        - sqlCheck:
+            expectedResult: "1"
+            sql: SELECT COUNT(*) FROM permission WHERE tenant_id IS NULL AND enabled=1 AND permission_code='workflow:task:list'
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO menu_permission_requirement
+                (tenant_id,menu_id,requirement_group,sort_order,permission_id,negated,created_at,updated_at)
+              SELECT NULL,m.id,2,0,p.id,FALSE,NOW(),NOW()
+              FROM menu m JOIN permission p ON p.tenant_id IS NULL AND p.permission_code='workflow:task:list' AND p.enabled=1
+              WHERE m.path='/platform/process' AND m.tenant_id IS NULL AND m.resource_level='PLATFORM';
+              UPDATE menu SET requirements_revision=requirements_revision+1,updated_at=NOW()
+              WHERE path='/platform/process' AND tenant_id IS NULL AND resource_level='PLATFORM';
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='629-platform-inbox-entry',updated_at=NOW()
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL AND scope_id IS NULL;

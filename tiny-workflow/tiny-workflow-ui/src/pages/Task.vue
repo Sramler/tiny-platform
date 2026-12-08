@@ -8,13 +8,13 @@
           <a-form-item label="任务名称">
             <a-input v-model:value="query.name" placeholder="请输入任务名称" />
           </a-form-item>
-          <a-form-item label="流程实例ID">
+          <a-form-item v-if="!inbox" label="流程实例ID">
             <a-input v-model:value="query.processInstanceId" placeholder="请输入流程实例ID" />
           </a-form-item>
-          <a-form-item label="指派人">
+          <a-form-item v-if="!inbox" label="指派人">
             <a-input v-model:value="query.assignee" placeholder="请输入指派人" />
           </a-form-item>
-          <a-form-item label="状态">
+          <a-form-item v-if="!inbox" label="状态">
             <a-select
               v-model:value="query.status"
               placeholder="选择状态"
@@ -34,7 +34,7 @@
       </div>
 
       <div class="toolbar-container">
-        <div class="table-title">任务列表</div>
+        <div class="table-title">{{ inbox ? '我的待办' : '任务列表' }}</div>
         <div class="table-actions">
           <div v-if="selectedRowKeys.length > 0" class="batch-actions">
             <a-button type="primary" v-if="mayShow('batch-claim')" :disabled="!canBatchClaim" @click="throttledBatchClaim" class="toolbar-btn">
@@ -74,7 +74,7 @@
       <div class="table-container" ref="tableContentRef">
         <div class="table-scroll-container" ref="tableScrollContainerRef">
           <a-table
-            :columns="columns"
+            :columns="visibleColumns"
             :data-source="dataSource"
             :loading="loading"
             :pagination="false"
@@ -144,10 +144,10 @@
                   <a-button
                     type="link"
                     size="small"
-                    @click="completeTask(record)"
+                    @click="inbox ? viewTaskDetail(record) : completeTask(record)"
                     v-if="hasTaskAction(record, 'complete')"
                   >
-                    完成
+                    {{ inbox ? '办理' : '完成' }}
                   </a-button>
 
                   <!-- 查看详情 -->
@@ -156,7 +156,7 @@
                   </a-button>
 
                   <!-- 查看流程实例 -->
-                  <a-button type="link" size="small" @click="viewProcessInstance(record)">
+                  <a-button v-if="!inbox" type="link" size="small" @click="viewProcessInstance(record)">
                     流程
                   </a-button>
                 </a-space>
@@ -181,28 +181,28 @@
     </div>
 
     <!-- 任务详情弹窗 -->
-    <a-modal v-model:open="showTaskDetail" title="任务详情" :footer="null" width="800px">
+    <a-modal v-model:open="showTaskDetail" title="任务详情" :footer="null" :mask-closable="!inbox" width="800px">
       <div v-if="currentTask">
         <a-descriptions :column="2" bordered>
-          <a-descriptions-item label="任务ID">{{ currentTask.id }}</a-descriptions-item>
+          <a-descriptions-item v-if="!inbox" label="任务ID">{{ currentTask.id }}</a-descriptions-item>
           <a-descriptions-item label="任务名称">{{ currentTask.name }}</a-descriptions-item>
-          <a-descriptions-item label="流程实例ID">{{
+          <a-descriptions-item v-if="!inbox" label="流程实例ID">{{
             currentTask.processInstanceId
           }}</a-descriptions-item>
-          <a-descriptions-item label="指派人">{{
+          <a-descriptions-item v-if="!inbox" label="指派人">{{
             currentTask.assignee || '未分配'
           }}</a-descriptions-item>
           <a-descriptions-item label="创建时间">{{
             formatDateTime(currentTask.createTime)
           }}</a-descriptions-item>
-          <a-descriptions-item label="记录所属租户ID">{{
+          <a-descriptions-item v-if="!inbox" label="记录所属租户ID">{{
             currentTask.recordTenantId || '-'
           }}</a-descriptions-item>
         </a-descriptions>
 
         <!-- 任务表单 -->
-        <div class="mt-4">
-          <h4>任务表单</h4>
+        <div v-if="!inbox || hasTaskAction(currentTask, 'complete')" class="mt-4">
+          <h4>{{ inbox ? '办理意见' : '任务表单' }}</h4>
           <a-form
             :model="taskForm"
             :label-col="{ span: 6 }"
@@ -215,7 +215,7 @@
             <a-form-item label="审批结果">
               <a-radio-group v-model:value="taskForm.result">
                 <a-radio value="approved">同意</a-radio>
-                <a-radio value="rejected">拒绝</a-radio>
+                <a-radio value="rejected">{{ inbox ? '驳回' : '拒绝' }}</a-radio>
                 <a-radio value="returned">退回</a-radio>
               </a-radio-group>
             </a-form-item>
@@ -344,7 +344,10 @@ const taskForm = reactive({
 })
 
 const presentation = useWorkflowHost().usePresentation?.(() => useWorkflowHost().getCurrentPrincipal()?.activeScopeType === 'PLATFORM' ? '/platform/process' : '/process/task') ?? { visible: () => false }
-const mayShow = (action: string) => presentation.visible(`process-task-${action}`)
+const props = defineProps<{ inbox?: boolean }>()
+const mayShow = (action: string) => props.inbox
+  ? action === 'complete'
+  : presentation.visible(`process-task-${action}`)
 
 // 获取认证状态
 const user = computed(() => useWorkflowHost().getCurrentPrincipal())
@@ -443,6 +446,10 @@ const columns: ColumnsType<Task> = [
   },
 ]
 
+const visibleColumns = computed(() => props.inbox
+  ? columns.filter(column => ['name', 'priority', 'createTime', 'dueDate', 'action'].includes(String(column.key)))
+  : columns)
+
 // 行选择配置
 const rowSelection = computed(() => ({
   selectedRowKeys: selectedRowKeys.value,
@@ -459,6 +466,8 @@ let taskRequestGeneration = 0
 let disposed = false
 async function fetchTasks() {
   if (disposed) return
+  const assignee = props.inbox ? (user.value?.id ?? user.value?.userId) : query.assignee
+  if (props.inbox && assignee == null) return
   const generation = ++taskRequestGeneration
   loading.value = true
   dataSource.value = []
@@ -467,9 +476,9 @@ async function fetchTasks() {
   try {
     const result = await taskApi.getTasks({
       name: query.name || undefined,
-      processInstanceId: query.processInstanceId || undefined,
-      assignee: query.assignee || undefined,
-      status: query.status === 'assigned' || query.status === 'unassigned' ? query.status : undefined,
+      processInstanceId: props.inbox ? undefined : query.processInstanceId || undefined,
+      assignee: assignee ? String(assignee) : undefined,
+      status: props.inbox ? 'assigned' : query.status === 'assigned' || query.status === 'unassigned' ? query.status : undefined,
       page: pagination.value.current - 1,
       size: pagination.value.pageSize,
     })
@@ -682,6 +691,15 @@ async function submitTaskForm() {
     showTaskDetail.value = false
     await fetchTasks()
   } catch (error) {
+    if (disposed || generation !== taskRequestGeneration) return
+    const response = (error as { response?: { status?: number; data?: { code?: string } } })?.response
+    if (response?.status === 409 && response.data?.code === 'WORKFLOW_TASK_ENDED') {
+      showTaskDetail.value = false
+      currentTask.value = null
+      message.warning('该待办已结束，列表已刷新')
+      await fetchTasks()
+      return
+    }
     console.error('提交任务失败:', error)
     message.error('提交任务失败')
   }
@@ -763,6 +781,7 @@ let autoRefreshTimer: ReturnType<typeof globalThis.setInterval> | null = null
 function startAutoRefresh() {
   if (autoRefreshTimer) return
   autoRefreshTimer = globalThis.setInterval(() => {
+    if (props.inbox && showTaskDetail.value) return
     console.log('自动刷新任务列表...')
     fetchTasks()
   }, 30000) // 30秒自动刷新一次
@@ -801,7 +820,14 @@ onBeforeUnmount(() => {
 })
 
 watch(
-  () => [user.value?.id, user.value?.activeScopeType, user.value?.activeTenantId, user.value?.permissionsVersion, resolveCurrentActiveTenant()],
+  [
+    () => props.inbox,
+    () => user.value?.id ?? user.value?.userId,
+    () => user.value?.activeScopeType,
+    () => user.value?.activeTenantId,
+    () => user.value?.permissionsVersion,
+    resolveCurrentActiveTenant,
+  ],
   () => {
     showTaskDetail.value = false
     currentTask.value = null

@@ -4,7 +4,7 @@ name: GET /.well-known/oauth-protected-resource
 description: |-
   公开发现请求，无查询参数及请求体。无需填写路径参数。
 
-  成功返回 200 和 JSON。resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。
+  成功返回 200 和 JSON。resource 标识资源地址，bearer_methods_supported 描述访问令牌传递方式。主平台通过 Bearer 请求头接收令牌，tls_client_certificate_bound_access_tokens 为 false。授权请求的 resource 参数使用已登记的资源 URN。
 
   实现来源：`tiny-identity-access-oauth-server/src/main/java/com/tiny/platform/core/oauth/config/AuthorizationServerConfig.java:1`。路由登记状态：filter-registered-in-dev。
 url: "{{baseUrl}}/.well-known/oauth-protected-resource"
@@ -15,7 +15,9 @@ auth:
   type: noauth
 scripts:
   - type: afterResponse
-    code: pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().resource).to.be.a('string'); });
+    code: |-
+      pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().resource).to.be.a('string'); });
+      pm.test('资源元数据声明 Bearer 令牌能力', () => { const body = pm.response.json(); pm.expect(body.bearer_methods_supported).to.include('header'); pm.expect(body.tls_client_certificate_bound_access_tokens).to.equal(false); });
     language: text/javascript
 examples: ./.resources/GET -.well-known-oauth-protected-resource.resources/examples
 order: 1000

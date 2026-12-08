@@ -1,0 +1,255 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "导出测试数据生成", "version": "1.1.0", "description": "页面一次提交。客户端用同一命令依次准备和提交，后台执行各批；需要恢复时按原命令读取回执。"},
+  "paths": {
+    "/demo/export-usage": {"get": {"summary": "查询单据列表", "security": [{"webSession": []}], "parameters": [{"name": "documentStatus", "in": "query", "schema": {"$ref": "#/components/schemas/DocumentStatus"}}], "responses": {"200": {"description": "成功", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DocumentPage"}}}}, "403": {"description": "当前对象、作用域或操作不可访问"}}}},
+    "/demo/export-usage/edit-candidates": {"get": {"summary": "查询可编辑单据", "security": [{"webSession": []}], "parameters": [{"name": "documentStatus", "in": "query", "schema": {"$ref": "#/components/schemas/DocumentStatus"}}], "responses": {"200": {"description": "成功", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DocumentPage"}}}}, "403": {"description": "当前对象、作用域或操作不可访问"}}}},
+    "/demo/export-usage/{id}": {"get": {"summary": "查询单据详情", "security": [{"webSession": []}], "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[1-9][0-9]*$"}}], "responses": {"200": {"description": "成功", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DocumentRow"}}}}, "403": {"description": "当前对象、作用域或操作不可访问"}}}},
+    "/demo/export-usage/{id}/edit": {"get": {"summary": "查询单据详情", "security": [{"webSession": []}], "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[1-9][0-9]*$"}}], "responses": {"200": {"description": "成功", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DocumentRow"}}}}, "403": {"description": "当前对象、作用域或操作不可访问"}}}},
+    "/demo/export-usage/prepare/update": {"post": {"summary": "预检字段更新或单据流转", "description": "字段更新沿用原 definition 输入。单据流转通过独立的 transition 输入，使用当前修订号与同一作用域的更新功能权限。提交创建本轮审批实例并把待办直接指派给当前作用域配置的审核人。待审核的申请人可撤回，审核人按自己的待办权限直接办理。流程终点回写单据状态。", "security": [{"webSession": [], "csrfHeader": []}], "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "additionalProperties": false, "required": ["commandId", "expectedActorId", "expectedScopeType", "expectedScopeId", "input"], "properties": {"commandId": {"type": "string", "format": "uuid"}, "expectedActorId": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "expectedScopeType": {"enum": ["PLATFORM", "TENANT"]}, "expectedScopeId": {"oneOf": [{"type": "string", "pattern": "^[1-9][0-9]*$"}, {"type": "null"}]}, "input": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["id", "expectedRevision", "definition"], "properties": {"id": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "expectedRevision": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "definition": {"type": "object"}}}, {"$ref": "#/components/schemas/DocumentTransitionInput"}]}}}}}}, "responses": {"200": {"description": "预览已固定"}, "403": {"description": "权限、当前修订或单据状态不允许"}}}},
+    "/demo/export-usage/commit/update": {"post": {"summary": "提交已固定的字段更新或审批命令", "security": [{"webSession": [], "csrfHeader": []}], "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "additionalProperties": false, "required": ["commandId", "previewId"], "properties": {"commandId": {"type": "string", "format": "uuid"}, "previewId": {"type": "string", "format": "uuid"}}}}}}, "responses": {"200": {"description": "返回变更回执"}, "403": {"description": "权限、当前修订或单据状态不允许"}}}},
+    "/demo/export-usage/prepare/bulk-delete": {
+      "post": {
+        "operationId": "prepareBulkDeleteDemoUsage",
+        "summary": "预检批量删除已选记录",
+        "security": [
+          {
+            "webSession": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "commandId",
+                  "expectedActorId",
+                  "expectedScopeType",
+                  "input"
+                ],
+                "properties": {
+                  "commandId": {
+                    "$ref": "#/components/schemas/Uuid"
+                  },
+                  "expectedActorId": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "expectedScopeType": {
+                    "enum": [
+                      "PLATFORM",
+                      "TENANT"
+                    ]
+                  },
+                  "expectedScopeId": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "targets"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "targets": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 64,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "revision"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[1-9][0-9]*$"
+                            },
+                            "revision": {
+                              "type": "string",
+                              "pattern": "^[1-9][0-9]*$"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回固定的预览 ID 和 bulk-delete 动作。预检不修改记录。"
+          },
+          "403": {
+            "description": "会话、作用域或目标记录校验失败，整批不写入。"
+          }
+        }
+      }
+    },
+    "/demo/export-usage/commit/bulk-delete": {
+      "post": {
+        "operationId": "commitBulkDeleteDemoUsage",
+        "summary": "提交批量删除已选记录",
+        "security": [
+          {
+            "webSession": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "commandId",
+                  "previewId"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "commandId": {
+                    "$ref": "#/components/schemas/Uuid"
+                  },
+                  "previewId": {
+                    "$ref": "#/components/schemas/Uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "在同一事务中标记所选记录已删除，普通列表和导出排除这些记录。未选记录保留。返回本次变更回执。"
+          },
+          "403": {
+            "description": "会话、作用域或目标记录校验失败，整批不写入。"
+          }
+        }
+      }
+    },
+    "/demo/export-usage/reserve/generate": {
+      "post": {
+        "operationId": "reserveDemoGeneration",
+        "summary": "显式预留生成输入与记录编号（供已有调用方使用）",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "allOf": [{"$ref": "#/components/schemas/Prepare"}, {"type": "object", "required": ["expiresAt"], "properties": {"expiresAt": {"type": "string", "format": "date-time"}}}]
+        }}}},
+        "responses": {
+          "200": {"description": "plan.expectedRows 为本命令的精确行数，预留阶段没有写入业务记录。"},
+          "403": {"description": "当前会话无权预留此生成计划。"}
+        }
+      }
+    },
+    "/demo/export-usage/reserve/generate/{commandId}": {
+      "get": {
+        "operationId": "getDemoGenerationReceipt",
+        "summary": "读取本人在当前作用域提交的原命令",
+        "security": [{"webSession": []}],
+        "parameters": [{"name": "commandId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Uuid"}}],
+        "responses": {
+          "200": {"description": "兼容显式预留，也可恢复直接 prepare 的固定回执。preparation 包含已有准备信息时，用其 previewId 和原 commandId 恢复提交。结果尚未确认时继续使用原命令。"},
+          "403": {"description": "当前作用域或授权不允许读取此命令。"}
+        }
+      }
+    },
+    "/demo/export-usage/prepare/generate": {
+      "post": {
+        "operationId": "prepareDemoGeneration",
+        "summary": "按当前授权直接准备生成命令，无需先调用预留接口",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Prepare"}}}},
+        "responses": {
+          "200": {"description": "返回当前命令的 previewId、expiresAt 和 generationPlan。"},
+          "403": {"description": "当前会话或授权无法准备此次生成。"}
+        }
+      }
+    },
+    "/demo/export-usage/commit/generate": {
+      "post": {
+        "operationId": "commitDemoGeneration",
+        "summary": "确认原命令并提交后台生成",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "required": ["commandId", "previewId"], "properties": {"commandId": {"$ref": "#/components/schemas/Uuid"}, "previewId": {"$ref": "#/components/schemas/Uuid"}}
+        }}}},
+        "responses": {
+          "202": {"description": "已受理，generation.jobId 标识该任务，后台负责分批执行。"},
+          "403": {"description": "当前授权或原后台服务授权无法执行此次生成。"}
+        }
+      }
+    },
+    "/demo/export-usage/generate/{jobId}": {
+      "get": {
+        "operationId": "getDemoGenerationProgress",
+        "summary": "读取原任务的分批进度和发布状态",
+        "security": [{"webSession": []}],
+        "parameters": [{"name": "jobId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Uuid"}}],
+        "responses": {
+          "200": {"description": "status 为 PUBLISHED 且 stagedRows 等于 expectedRows 时，本次请求生成的数据已全部发布。"},
+          "403": {"description": "当前会话无权查看此任务。"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "webSession": {"type": "apiKey", "in": "cookie", "name": "JSESSIONID"},
+      "csrfHeader": {"type": "apiKey", "in": "header", "name": "X-XSRF-TOKEN"}
+    },
+    "schemas": {
+      "DocumentStatus": {"type": "string", "enum": ["OPEN", "PENDING_REVIEW", "APPROVED", "RETURNED"]},
+      "DocumentTransition": {"type": "string", "enum": ["SUBMIT", "WITHDRAW", "APPROVE", "RETURN"]},
+      "DocumentTransitionInput": {"type": "object", "additionalProperties": false, "required": ["id", "expectedRevision", "transition"], "properties": {"id": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "expectedRevision": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "transition": {"enum": ["SUBMIT", "WITHDRAW", "APPROVE"]}}},
+      "DocumentEvent": {"type": "object", "additionalProperties": false, "required": ["transition", "actorId", "occurredAt", "reason"], "properties": {"workflowInstanceId": {"type": "string", "description": "本轮审批流程实例 ID。旧的手工流转记录可能省略。"}, "transition": {"type": "string", "enum": ["SUBMIT", "WITHDRAW", "APPROVE", "RETURN"]}, "actorId": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "occurredAt": {"type": "string"}, "reason": {"type": ["string", "null"]}}},
+      "DocumentRow": {"type": "object", "required": ["id", "revision", "definition", "fieldAccess", "documentStatus", "documentTransitions", "documentHistory"], "properties": {"id": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "revision": {"type": "string", "pattern": "^[1-9][0-9]*$"}, "definition": {"type": "object"}, "fieldAccess": {"type": "object"}, "documentStatus": {"$ref": "#/components/schemas/DocumentStatus"}, "documentTransitions": {"type": "array", "items": {"type": "string", "enum": ["SUBMIT", "WITHDRAW", "APPROVE", "RETURN"]}}, "documentHistory": {"type": "array", "items": {"$ref": "#/components/schemas/DocumentEvent"}}}},
+      "DocumentPage": {"type": "object", "additionalProperties": false, "required": ["total", "rows"], "properties": {"total": {"type": "integer", "minimum": 0}, "rows": {"type": "array", "items": {"$ref": "#/components/schemas/DocumentRow"}}}},
+      "Uuid": {"type": "string", "format": "uuid"},
+      "Prepare": {
+        "type": "object", "required": ["commandId", "expectedActorId", "expectedScopeType", "expectedScopeId", "input"],
+        "properties": {
+          "commandId": {"$ref": "#/components/schemas/Uuid"},
+          "expectedActorId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+          "expectedScopeType": {"type": "string", "enum": ["PLATFORM", "TENANT"]},
+          "expectedScopeId": {"type": ["string", "null"], "pattern": "^[1-9][0-9]*$", "description": "平台传 null，租户传本次会话的租户 ID。"},
+          "input": {"$ref": "#/components/schemas/GenerationInput"}
+        }
+      },
+      "GenerationInput": {
+        "type": "object", "additionalProperties": false,
+        "required": ["firstDate", "days", "rowsPerDay"],
+        "description": "targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。",
+        "properties": {
+          "firstDate": {"type": "string", "format": "date"},
+          "days": {"type": "integer", "minimum": 1, "maximum": 366},
+          "rowsPerDay": {"type": "integer", "minimum": 1, "maximum": 10000},
+          "productCode": {"type": "string", "minLength": 1, "maxLength": 64, "deprecated": true, "description": "供已有调用兼容。省略时服务端按命令标识生成稳定的样本产品编码。"},
+          "targetRows": {"type": "integer", "minimum": 0, "maximum": 100000},
+          "clearExisting": {"type": "boolean", "default": false, "description": "平台生成可选项。新批次成功发布时，清除本账号较早已发布批次中未经修改的自动生成记录。"}
+        },
+        "examples": [
+          {"firstDate": "2026-12-02", "days": 1, "rowsPerDay": 2},
+          {"firstDate": "2026-12-02", "days": 7, "rowsPerDay": 2000, "targetRows": 100000}
+        ]
+      }
+    }
+  }
+}

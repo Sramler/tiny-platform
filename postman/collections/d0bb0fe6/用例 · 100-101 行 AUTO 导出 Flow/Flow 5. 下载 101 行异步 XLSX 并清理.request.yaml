@@ -1,0 +1,1362 @@
+$kind: http-request
+id: e8ecdf41-cbbe-5179-adee-1b37ab0da440
+description: "Flow block request for the 101-row branch. Inputs: taskId from Flow 3 and the export commandId from Flow 1. Verifies the XLSX has exactly 101 unique rows matching the generation fixture and the selected three columns; then logically deletes the fixture rows and logs out."
+url: "{{baseUrl}}/export/task/{{taskId}}/download"
+method: GET
+headers:
+  - key: Accept
+    value: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  - key: X-Flow-Command-Id
+    value: "{{commandId}}"
+    description: "Postman Flow input port: body.commandId from Flow 1"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      
+      const FLOW_ORIGIN = pm.variables.replaceIn('{{baseUrl}}').replace(/\/$/, '');
+      const FLOW_ENVIRONMENT = pm.environment.name;
+      const FLOW_EXPECTED_ENVIRONMENT = 'tiny-platform dev';
+      const FLOW_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+      function flowCheck(condition, message) { if (!condition) throw new Error(message); }
+      function flowIsApprovedLocation(value,path) {
+        if (typeof value !== 'string' || !value) return false;
+        try {
+          const target = new URL(value,FLOW_ORIGIN);
+          const approvedOrigin = target.origin === FLOW_ORIGIN
+            || target.protocol === 'http:' && ['localhost','127.0.0.1'].includes(target.hostname) && target.port === '5173';
+          return approvedOrigin && target.pathname === path;
+        } catch { return false; }
+      }
+      function flowTarget() {
+        flowCheck(FLOW_ENVIRONMENT === FLOW_EXPECTED_ENVIRONMENT, 'Select the tiny-platform dev environment.');
+        let url;
+        try { url = new URL(FLOW_ORIGIN); } catch { throw new Error('Invalid baseUrl.'); }
+        flowCheck(url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)
+          && url.port === '9000' && url.pathname === '/' && !url.username && !url.password && !url.search && !url.hash,
+          'Export Flow writes are restricted to http://localhost:9000.');
+      }
+      function flowCookie(session) {
+        return ['postmanExportFlow=1', ...Object.entries(session.cookies).map(([key,value]) => key + '=' + value)].join('; ');
+      }
+      function flowRemember(session, response) {
+        for (const header of response.headers.all()) {
+          if (header.key.toLowerCase() !== 'set-cookie') continue;
+          const pair = header.value.split(';',1)[0];
+          const index = pair.indexOf('=');
+          if (index < 1) continue;
+          const key = pair.slice(0,index), value = pair.slice(index+1);
+          if (value) session.cookies[key] = value; else delete session.cookies[key];
+        }
+      }
+      function flowHeaders(session, headers = {}) {
+        return {Accept:'application/json', Cookie:flowCookie(session), ...headers};
+      }
+      async function flowSend(session, method, path, {body,form,headers = {},followRedirects} = {}) {
+        const options = {url:FLOW_ORIGIN + path,method,header:flowHeaders(session,headers)};
+        if (body !== undefined) {
+          options.header['Content-Type'] = options.header['Content-Type'] || 'application/json';
+          options.body = {mode:'raw',raw:JSON.stringify(body)};
+        }
+        if (form !== undefined) options.body = {mode:'urlencoded',urlencoded:Object.entries(form).map(([key,value]) => ({key,value}))};
+        if (followRedirects === false) options.followRedirects = false;
+        const response = await pm.sendRequest(options);
+        flowRemember(session,response);
+        return response;
+      }
+      function flowFormToken(response) {
+        flowCheck(response.code === 200, 'Could not obtain CSRF for the local platform session.');
+        const csrf = response.json();
+        flowCheck(typeof csrf.headerName === 'string' && typeof csrf.token === 'string' && csrf.token,
+          'The local CSRF response is invalid.');
+        return {[csrf.headerName]:csrf.token};
+      }
+      async function flowOpenSession() {
+        flowTarget();
+        const username = pm.environment.get('username'), password = pm.environment.get('password');
+        flowCheck(typeof username === 'string' && username.length > 0 && typeof password === 'string' && password.length > 0,
+          'Fill the local username and password environment values.');
+        const session = {cookies:{}};
+        let opened = false;
+        try {
+          const initialCsrf = flowFormToken(await flowSend(session,'GET','/csrf'));
+          const login = await flowSend(session,'POST','/login',{
+            form:{username,password}, headers:{...initialCsrf,'Content-Type':'application/x-www-form-urlencoded',
+              Accept:'text/html','Sec-Fetch-Dest':'document'}, followRedirects:false,
+          });
+          opened = login.code >= 200 && login.code < 400;
+          const location = login.headers.get('Location') || '';
+          const home = flowIsApprovedLocation(location,'/');
+          const html = login.code === 200 && /text\/html/i.test(login.headers.get('Content-Type') || '');
+          flowCheck(login.code === 302 && home || html, 'Platform login did not complete.');
+          const current = await flowSend(session,'GET','/sys/users/current');
+          flowCheck(current.code === 200, 'Could not read the authenticated platform identity.');
+          const user = current.json();
+          const actorId = String(user.userId ?? user.id ?? '');
+          flowCheck(user.username === username && /^[1-9][0-9]*$/.test(actorId)
+            && user.activeScopeType === 'PLATFORM' && user.activeScopeId == null,
+            'The configured account is not an active PLATFORM identity.');
+          const csrf = flowFormToken(await flowSend(session,'GET','/csrf'));
+          return {origin:FLOW_ORIGIN,session,actorId,scopeType:'PLATFORM',scopeId:null,csrf};
+        } catch (error) {
+          let failure = error;
+          if (opened) { try { await flowFinish({origin:FLOW_ORIGIN,session}); }
+            catch (logoutError) { failure = new Error((error.message || 'login failed') + '; logout failed: ' + logoutError.message); } }
+          throw failure;
+        }
+      }
+      function flowAttachSession(context) {
+        pm.request.headers.upsert({key:'Cookie',value:flowCookie(context.session)});
+        for (const [key,value] of Object.entries(context.csrf)) pm.request.headers.upsert({key,value});
+      }
+      function flowSessionFromRequest() {
+        const cookie = pm.request.headers.get('Cookie') || '';
+        const session = {cookies:{}};
+        for (const pair of cookie.split(';').map(value => value.trim())) {
+          const index = pair.indexOf('=');
+          if (index > 0 && pair.slice(0,index) !== 'postmanExportFlow') session.cookies[pair.slice(0,index)] = pair.slice(index+1);
+        }
+        flowCheck(Object.keys(session.cookies).length > 0, 'The request session cookie is unavailable for cleanup.');
+        return {origin:FLOW_ORIGIN,session};
+      }
+      async function flowCurrent(context) {
+        const response = await flowSend(context.session,'GET','/sys/users/current');
+        flowCheck(response.code === 200, 'Could not recheck the platform identity.');
+        const user = response.json();
+        const actorId = String(user.userId ?? user.id ?? '');
+        flowCheck(/^[1-9][0-9]*$/.test(actorId) && user.activeScopeType === 'PLATFORM' && user.activeScopeId == null,
+          'The request session is not PLATFORM scoped.');
+        return {actorId,scopeType:'PLATFORM',scopeId:null};
+      }
+      async function flowLogout(context) {
+        const originalSessionCookie = flowCookie(context.session);
+        const csrf = flowFormToken(await flowSend(context.session,'GET','/csrf'));
+        const result = await flowSend(context.session,'POST','/auth/logout',{
+          headers:{...csrf,Accept:'text/html','Sec-Fetch-Dest':'document'},followRedirects:false,
+        });
+        const location = result.headers.get('Location') || '';
+        const loggedOut = flowIsApprovedLocation(location,'/login') && new URL(location,FLOW_ORIGIN).search === '?logout';
+        const html = result.code === 200 && /text\/html/i.test(result.headers.get('Content-Type') || '');
+        flowCheck(result.code === 302 && loggedOut || html,'Could not formally log out the temporary Flow session.');
+        const protectedRead = await pm.sendRequest({url:FLOW_ORIGIN + '/sys/users/current',method:'GET',header:{
+          Accept:'application/json',Cookie:originalSessionCookie,
+        },followRedirects:false});
+        flowCheck(protectedRead.code === 401,'Logged-out session can still access the protected current-user endpoint.');
+      }
+      async function flowFixtureRequest(context, request) {
+        const url = new URL(request.url);
+        flowCheck(url.origin === context.origin, 'Fixture helper attempted a non-same-origin request.');
+        const response = await flowSend(context.session,request.method,url.pathname + url.search,{
+          headers:request.headers || {}, body:request.body,
+        });
+        let body;
+        try { body = response.json(); } catch { body = response.text(); }
+        return {status:response.code,body};
+      }
+      async function flowCleanupFixture(context, exportCommandId, rowCount, fixture, requireAllRows = false) {
+        const commandId = flowGenerationCommandId(exportCommandId);
+        const reservationResponse = await flowFixtureRequest(context,{
+          method:'GET',url:context.origin + '/demo/export-usage/reserve/generate/' + commandId,
+        });
+        flowCheck(reservationResponse.status === 200 && reservationResponse.body?.plan,
+          'Could not read this run’s generation reservation for cleanup.');
+        const plan = reservationResponse.body.plan;
+        flowCheck(plan.commandId === commandId && plan.productCode === 'DEMO-' + commandId
+          && String(plan.expectedRows) === String(rowCount), 'Generation plan does not match the Flow run.');
+        const reservedFixture = {commandId,jobId:plan.jobId,productCode:plan.productCode,rowCount:Number(plan.expectedRows),
+          firstRowId:plan.firstRowId,lastRowId:plan.lastRowId};
+        if (fixture) {
+          for (const key of ['commandId','jobId','productCode','rowCount','firstRowId','lastRowId']) {
+            if (fixture[key] !== undefined && String(fixture[key]) !== String(reservedFixture[key])) {
+              throw new Error('Fixture cleanup identity differs from its server reservation: ' + key);
+            }
+          }
+        }
+        fixture = reservedFixture;
+        const result = await exportFlowFixtureRuntime('cleanup',{
+          baseUrl:context.origin,environmentName:FLOW_ENVIRONMENT,allowWrites:true,actorId:context.actorId,
+          scopeType:context.scopeType,scopeId:context.scopeId,commandId,rowCount:Number(rowCount),fixture,
+          request:request => flowFixtureRequest(context,request),
+        });
+        flowCheck(result.remainingRows === 0, 'Fixture cleanup did not verify zero remaining rows.');
+        if (requireAllRows) flowCheck(result.deletedRows === Number(rowCount),
+          'Batch deletion did not remove exactly the rows exported by this run.');
+        return result;
+      }
+      async function flowFinish(context) { await flowLogout(context); }
+      async function flowCloseRequest() {
+        const context = flowSessionFromRequest();
+        await flowFinish(context);
+      }
+      function flowGuid() { return pm.variables.replaceIn('{{$guid}}').toLowerCase(); }
+      function flowJsonInput(name) {
+        const value = pm.variables.replaceIn('{{' + name + '}}');
+        flowCheck(value !== '{{' + name + '}}' && value !== '', 'Connect the Flow input ' + name + '.');
+        return value;
+      }
+      function flowCheckUuid(value,name) { flowCheck(FLOW_UUID.test(value || ''),name + ' must be a lowercase UUID.'); }
+      function flowGenerationCommandId(exportCommandId) {
+        flowCheckUuid(exportCommandId,'Export commandId');
+        // The Flow passes only the export ID between steps. Derive a distinct UUID
+        // for generation because both operations persist delegated command IDs.
+        const lastDigit = Number.parseInt(exportCommandId.slice(-1),16);
+        return exportCommandId.slice(0,-1) + (lastDigit ^ 1).toString(16);
+      }
+      async function flowReadFixture(context,exportCommandId,rowCount) {
+        const commandId = flowGenerationCommandId(exportCommandId);
+        const response = await flowFixtureRequest(context,{
+          method:'GET',url:context.origin + '/demo/export-usage/reserve/generate/' + commandId,
+        });
+        const plan = response.body?.plan;
+        flowCheck(response.status === 200 && plan?.commandId === commandId
+          && plan.productCode === 'DEMO-' + commandId && Number(plan.expectedRows) === Number(rowCount)
+          && FLOW_UUID.test(plan.jobId || '') && /^[1-9][0-9]*$/.test(plan.firstRowId || '')
+          && /^[1-9][0-9]*$/.test(plan.lastRowId || '')
+          && BigInt(plan.lastRowId)-BigInt(plan.firstRowId)+1n === BigInt(rowCount),
+          'Generation reservation does not match this Flow command and row count.');
+        const fixture = {commandId,jobId:plan.jobId,productCode:plan.productCode,rowCount:Number(rowCount),
+          firstRowId:plan.firstRowId,lastRowId:plan.lastRowId};
+        const sample = [], seen = new Set();
+        for (let page = 0; page < Math.ceil(rowCount / 100); page++) {
+          const url = context.origin + '/demo/export-usage?page=' + page + '&size=100&productCode=' + encodeURIComponent(fixture.productCode);
+          const listed = await flowFixtureRequest(context,{method:'GET',url});
+          flowCheck(listed.status === 200 && Number(listed.body.total) === Number(rowCount)
+            && Array.isArray(listed.body.rows) && listed.body.rows.length === Math.min(100,rowCount-page*100),
+            'Generated fixture list is incomplete or has an unexpected total (HTTP ' + listed.status + ').');
+          for (const row of listed.body.rows) {
+            const id = String(row.id);
+            flowCheck(/^[1-9][0-9]*$/.test(id) && !seen.has(id)
+              && BigInt(id) >= BigInt(fixture.firstRowId) && BigInt(id) <= BigInt(fixture.lastRowId)
+              && row.definition?.productCode === fixture.productCode && row.definition?.status === 'OK'
+              && row.recordTenantId == null,'Generated fixture row is outside its reserved PLATFORM range.');
+            seen.add(id); sample.push({id,productCode:row.definition.productCode,status:row.definition.status});
+          }
+        }
+        flowCheck(sample.length === Number(rowCount),'Generated fixture sample does not contain every expected row.');
+        return {fixture,sample};
+      }
+      function flowCheckWorkbook(rowCount,productCode,mode,commandId,taskId,sample) {
+        const keepAlive = setInterval(() => {},1000);
+        return verifyExportWorkbook({expectedRows:Number(rowCount),filters:{productCode},sample,verifyAll:false,
+          mode,command:commandId,task:taskId}).finally(() => clearInterval(keepAlive));
+      }
+      async function flowAwaitDelivered(context,taskId) {
+        for (let attempt = 0; attempt < 10; attempt++) {
+          const response = await flowSend(context.session,'GET','/platform/export/tasks/' + taskId);
+          flowCheck(response.code === 200,'Could not read the delivered export task.');
+          const task = response.json();
+          flowCheck(task.taskId === taskId && task.id === taskId,'Delivered task ID changed.');
+          if (task.status === 'DELIVERED') return task;
+          flowCheck(task.status === 'PUBLISHED','Export task left PUBLISHED before delivery was recorded.');
+          await new Promise(resolve => setTimeout(resolve,1000));
+        }
+        throw new Error('The downloaded async task did not reach DELIVERED within ten reads.');
+      }
+
+      async function exportFlowFixtureRuntime(action, args) {
+        const fail = message => { throw new Error('Export flow fixture: ' + message); };
+        const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+        const positive = value => typeof value === 'string' && /^[1-9][0-9]*$/.test(value);
+        const digest = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+        const nowMs = () => {
+          const value = typeof args.now === 'function' ? args.now() : Date.now();
+          return value instanceof Date ? value.getTime() : value;
+        };
+        const asCount = value => {
+          if (typeof value === 'string' && /^(0|[1-9][0-9]*)$/.test(value)) value = Number(value);
+          return Number.isSafeInteger(value) ? value : NaN;
+        };
+        const readBody = response => {
+          if (!response || !Number.isInteger(response.status)) fail('request adapter must return {status, body}');
+          let body = response.body;
+          if (typeof body === 'string') {
+            try { body = JSON.parse(body); } catch { fail('server returned a non-JSON response'); }
+          }
+          return body;
+        };
+        const checked = async (method, path, body, acceptedStatuses) => {
+          const response = await args.request({
+            method,
+            url: args.baseUrl.replace(/\/$/, '') + path,
+            headers: body === undefined ? { Accept: 'application/json' } : { Accept: 'application/json' },
+            ...(body === undefined ? {} : { body })
+          });
+          const value = readBody(response);
+          if (!acceptedStatuses.includes(response.status)) return { status: response.status, body: value };
+          return { status: response.status, body: value };
+        };
+        const validateTarget = () => {
+          if (!args || typeof args !== 'object' || typeof args.request !== 'function') fail('request adapter is required');
+          if (args.environmentName !== 'tiny-platform dev' || args.allowWrites !== true) fail('writes require tiny-platform dev and allowWrites=true');
+          let parsed;
+          try { parsed = new URL(args.baseUrl); } catch { fail('invalid baseUrl'); }
+          if (parsed.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(parsed.hostname)
+              || parsed.username || parsed.password || parsed.search || parsed.hash || parsed.pathname !== '/') {
+            fail('only a bare loopback HTTP dev baseUrl is allowed');
+          }
+          if (args.scopeType !== 'PLATFORM' || args.scopeId != null) fail('fixture operations require PLATFORM scope');
+          if (!positive(String(args.actorId ?? ''))) fail('actorId must be a positive string');
+        };
+        const assertPlatformSession = async () => {
+          const current = await checked('GET', '/sys/users/current', undefined, [200]);
+          if (current.status !== 200 || !current.body || typeof current.body !== 'object') fail('cannot verify the current platform session');
+          const actor = current.body.userId ?? current.body.id;
+          if (String(actor) !== String(args.actorId) || current.body.activeScopeType !== 'PLATFORM' || current.body.activeScopeId != null) {
+            fail('current session actor or scope changed; no further writes were sent');
+          }
+        };
+        const post = async (path, body) => {
+          await assertPlatformSession();
+          const csrfResponse = await checked('GET', '/csrf', undefined, [200]);
+          if (csrfResponse.status !== 200 || !csrfResponse.body || typeof csrfResponse.body.headerName !== 'string'
+              || !/^[A-Za-z][A-Za-z0-9-]{0,63}$/.test(csrfResponse.body.headerName)
+              || typeof csrfResponse.body.token !== 'string' || !csrfResponse.body.token) fail('could not obtain a same-origin CSRF token');
+          const response = await args.request({
+            method: 'POST',
+            url: args.baseUrl.replace(/\/$/, '') + path,
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', [csrfResponse.body.headerName]: csrfResponse.body.token },
+            body
+          });
+          const value = readBody(response);
+          return { status: response.status, body: value };
+        };
+        const expectStatus = (response, expected, stage) => {
+          if (response.status !== expected) fail(stage + ' failed with HTTP ' + response.status);
+          if (!response.body || typeof response.body !== 'object') fail(stage + ' returned an invalid JSON body');
+          return response.body;
+        };
+        const validatePlan = (plan, commandId, rowCount) => {
+          if (!plan || plan.commandId !== commandId || plan.productCode !== 'DEMO-' + commandId
+              || !uuidPattern.test(plan.jobId ?? '') || asCount(plan.expectedRows) !== rowCount
+              || !positive(plan.firstRowId) || !positive(plan.lastRowId)
+              || BigInt(plan.lastRowId) - BigInt(plan.firstRowId) + 1n !== BigInt(rowCount)
+              || !digest(plan.inputHash) || !digest(plan.definitionHash)) fail('server generation plan differs from this fixture');
+          return {
+            commandId,
+            jobId: plan.jobId,
+            productCode: plan.productCode,
+            rowCount,
+            firstRowId: plan.firstRowId,
+            lastRowId: plan.lastRowId
+          };
+        };
+        const validatePrepared = (prepared, commandId, fixture) => {
+          if (!prepared || prepared.commandId !== commandId || prepared.verb !== 'generate'
+              || !uuidPattern.test(prepared.previewId ?? '') || !digest(prepared.inputHash)
+              || !digest(prepared.sourceHash) || !/^[1-9][0-9]*$/.test(prepared.releaseEpoch ?? '')) fail('generation preparation did not match this command');
+          validatePlan(prepared.generationPlan, commandId, fixture.rowCount);
+          if (prepared.generationPlan.jobId !== fixture.jobId || prepared.generationPlan.firstRowId !== fixture.firstRowId
+              || prepared.generationPlan.lastRowId !== fixture.lastRowId || prepared.generationPlan.productCode !== fixture.productCode) {
+            fail('generation preparation changed the reserved row range');
+          }
+          const expiry = Date.parse(prepared.expiresAt);
+          if (!Number.isFinite(expiry) || expiry <= nowMs()) fail('generation preparation has expired');
+        };
+        const readGeneration = async fixture => {
+          const response = await checked('GET', '/demo/export-usage/generate/' + fixture.jobId, undefined, [200]);
+          const body = expectStatus(response, 200, 'generation status read');
+          if (body.jobId !== fixture.jobId || asCount(body.expectedRows) !== fixture.rowCount
+              || !['PENDING', 'RUNNING', 'PUBLISHED', 'FAILED', 'EXPIRED'].includes(body.status)) fail('generation status does not match this fixture');
+          const staged = asCount(body.stagedRows);
+          if (!Number.isSafeInteger(staged) || staged < 0 || staged > fixture.rowCount
+              || body.status === 'PUBLISHED' && staged !== fixture.rowCount) fail('generation progress does not match this fixture');
+          return body;
+        };
+        const pause = args.pause ?? (milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)));
+        const pollGeneration = async (fixture, maxPolls = 120) => {
+          for (let attempt = 0; attempt < maxPolls; attempt++) {
+            const current = await readGeneration(fixture);
+            if (current.status === 'PUBLISHED') return current;
+            if (current.status === 'FAILED' || current.status === 'EXPIRED') fail('generation ended as ' + current.status + '; use cleanup with the original commandId');
+            await pause(1000);
+          }
+          fail('generation did not publish within the bounded polling window');
+        };
+        const listOwnedRows = async fixture => {
+          const all = [];
+          let total = null;
+          for (let page = 0; page < 2; page++) {
+            const query = '?page=' + page + '&size=100&productCode=' + encodeURIComponent(fixture.productCode);
+            const response = await checked('GET', '/demo/export-usage' + query, undefined, [200]);
+            const body = expectStatus(response, 200, 'owned fixture row read');
+            const count = asCount(body.total);
+            if (!Number.isSafeInteger(count) || count > fixture.rowCount || !Array.isArray(body.rows)) fail('owned fixture row count is outside its reserved generation');
+            if (total == null) total = count;
+            if (count !== total) fail('fixture row count changed while it was being read');
+            const expectedPageSize = Math.max(0, Math.min(100, count - page * 100));
+            if (body.rows.length !== expectedPageSize) fail('fixture row page is incomplete');
+            all.push(...body.rows);
+            if ((page + 1) * 100 >= count) break;
+          }
+          if (all.length !== total) fail('fixture row listing did not cover the complete result');
+          const seen = new Set();
+          for (const row of all) {
+            if (!row || !positive(row.id) || !positive(row.revision) || seen.has(row.id)
+                || BigInt(row.id) < BigInt(fixture.firstRowId) || BigInt(row.id) > BigInt(fixture.lastRowId)
+                || row.recordTenantId != null
+                || !row.definition || row.definition.productCode !== fixture.productCode || row.definition.status !== 'OK') {
+              fail('a listed row is outside the exact PLATFORM generation range');
+            }
+            seen.add(row.id);
+          }
+          return all.sort((left, right) => BigInt(left.id) < BigInt(right.id) ? -1 : 1);
+        };
+        const clearCommandId = (commandId, batchIndex) => {
+          const source = commandId + ':export-flow-clear:' + batchIndex;
+          const seeds = [2166136261, 2246822519, 3266489917, 668265263];
+          const primes = [16777619, 3266489917, 668265263, 374761393];
+          for (let index = 0; index < source.length; index++) {
+            const code = source.charCodeAt(index);
+            for (let lane = 0; lane < 4; lane++) seeds[lane] = Math.imul(seeds[lane] ^ (code + lane * 37), primes[lane]) >>> 0;
+          }
+          let hex = seeds.map(value => value.toString(16).padStart(8, '0')).join('');
+          hex = hex.slice(0, 12) + '4' + hex.slice(13, 16) + ((parseInt(hex[16], 16) & 3) | 8).toString(16) + hex.slice(17);
+          return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+        };
+        const clearRows = async (fixture, rows) => {
+          const batches = new Map();
+          for (const row of rows) {
+            const batchIndex = Number((BigInt(row.id) - BigInt(fixture.firstRowId)) / 64n);
+            if (!batches.has(batchIndex)) batches.set(batchIndex, []);
+            batches.get(batchIndex).push(row);
+          }
+          for (let index = 0; index < Math.ceil(fixture.rowCount / 64); index++) {
+            const expected = Math.min(64, fixture.rowCount - index * 64);
+            const actual = batches.get(index)?.length ?? 0;
+            if (actual !== 0 && actual !== expected) fail('a clear batch is partially present; refusing to change its immutable target set');
+          }
+          for (const batchIndex of [...batches.keys()].sort((a, b) => a - b)) {
+            const batch = batches.get(batchIndex);
+            if (batch.length < 1 || batch.length > 64) fail('clear batch exceeds the server limit');
+            const commandId = clearCommandId(fixture.commandId, batchIndex);
+            const input = { targets: batch.map(row => ({ id: row.id, revision: row.revision })) };
+            const preparedResponse = await post('/demo/export-usage/prepare/bulk-delete', {
+              commandId, input, expectedActorId: String(args.actorId), expectedScopeType: 'PLATFORM', expectedScopeId: null
+            });
+            const prepared = expectStatus(preparedResponse, 200, 'clear preparation');
+            if (prepared.commandId !== commandId || prepared.verb !== 'bulk-delete' || !uuidPattern.test(prepared.previewId ?? '')
+                || !digest(prepared.inputHash) || !digest(prepared.sourceHash) || !/^[1-9][0-9]*$/.test(prepared.releaseEpoch ?? '')) {
+              fail('clear preparation did not match the exact row batch');
+            }
+            const committedResponse = await post('/demo/export-usage/commit/bulk-delete', { commandId, previewId: prepared.previewId });
+            const committed = expectStatus(committedResponse, 200, 'clear commit');
+            const receipt = committed.mutation;
+            const expectedIds = batch.map(row => row.id).sort((left, right) => BigInt(left) < BigInt(right) ? -1 : 1);
+            if (committed.generation != null || !receipt || receipt.commandId !== commandId
+                || !Array.isArray(receipt.affectedIds) || receipt.affectedIds.length !== expectedIds.length
+                || [...receipt.affectedIds].sort((left, right) => BigInt(left) < BigInt(right) ? -1 : 1).some((id, index) => id !== expectedIds[index])) {
+              fail('clear receipt does not match the exact row batch');
+            }
+          }
+        };
+        const finalCount = async fixture => {
+          const rows = await listOwnedRows(fixture);
+          return rows.length;
+        };
+
+        validateTarget();
+        await assertPlatformSession();
+
+        if (action === 'create') {
+          if (![100, 101].includes(args.rowCount)) fail('rowCount must be exactly 100 or 101');
+          if (!uuidPattern.test(args.commandId ?? '')) fail('a stable lowercase commandId is required');
+          const expiryMs = Date.parse(args.expiresAt);
+          if (!Number.isFinite(expiryMs) || expiryMs <= nowMs() || expiryMs > nowMs() + 15 * 60 * 1000) {
+            fail('expiresAt must be the caller-owned future deadline, no more than 15 minutes away');
+          }
+          const firstDate = args.firstDate;
+          const dateMs = typeof firstDate === 'string' ? Date.parse(firstDate + 'T00:00:00Z') : NaN;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(firstDate ?? '') || !Number.isFinite(dateMs)
+              || new Date(dateMs).toISOString().slice(0, 10) !== firstDate) fail('firstDate must be a stable YYYY-MM-DD value');
+          const fixtureInput = { firstDate, days: 1, rowsPerDay: args.rowCount, targetRows: args.rowCount, clearExisting: false };
+          const reservationPath = '/demo/export-usage/reserve/generate/' + args.commandId;
+          let reservationResponse = await checked('GET', reservationPath, undefined, [200]);
+          if (reservationResponse.status === 403 || reservationResponse.status === 404) {
+            reservationResponse = await post('/demo/export-usage/reserve/generate', {
+              commandId: args.commandId, input: fixtureInput, expiresAt: new Date(expiryMs).toISOString(),
+              expectedActorId: String(args.actorId), expectedScopeType: 'PLATFORM', expectedScopeId: null
+            });
+            expectStatus(reservationResponse, 200, 'generation reservation');
+          } else expectStatus(reservationResponse, 200, 'generation reservation read');
+          const reservation = reservationResponse.body;
+          if (!['RESERVED', 'SUBMITTED'].includes(reservation.status)) fail('generation reservation is not active');
+          const fixture = validatePlan(reservation.plan, args.commandId, args.rowCount);
+          if (!Number.isFinite(Date.parse(reservation.expiresAt)) || Date.parse(reservation.expiresAt) !== expiryMs) {
+            fail('reservation expiry differs from the caller-owned command deadline');
+          }
+          fixture.expiresAt = reservation.expiresAt;
+          fixture.firstDate = firstDate;
+          if (reservation.status === 'SUBMITTED') {
+            await pollGeneration(fixture);
+            return fixture;
+          }
+          let prepared = reservation.preparation ?? null;
+          if (prepared) validatePrepared(prepared, args.commandId, fixture);
+          else {
+            const preparedResponse = await post('/demo/export-usage/prepare/generate', {
+              commandId: args.commandId, input: fixtureInput, expectedActorId: String(args.actorId),
+              expectedScopeType: 'PLATFORM', expectedScopeId: null
+            });
+            prepared = expectStatus(preparedResponse, 200, 'generation preparation');
+            validatePrepared(prepared, args.commandId, fixture);
+          }
+          if (Date.parse(prepared.expiresAt) <= nowMs()) fail('generation preparation expired before commit');
+          const committedResponse = await post('/demo/export-usage/commit/generate', {
+            commandId: args.commandId, previewId: prepared.previewId
+          });
+          if (committedResponse.status !== 202) fail('generation commit failed with HTTP ' + committedResponse.status);
+          if (!committedResponse.body || !committedResponse.body.generation) fail('generation commit returned no generation receipt');
+          await pollGeneration(fixture);
+          return fixture;
+        }
+
+        if (action === 'cleanup') {
+          const supplied = args.fixture ?? {};
+          const commandId = supplied.commandId ?? args.commandId;
+          const rowCount = supplied.rowCount ?? args.rowCount;
+          if (!uuidPattern.test(commandId ?? '') || ![100, 101].includes(rowCount)) fail('cleanup requires the original commandId and rowCount');
+          const productCode = 'DEMO-' + commandId;
+          if (supplied.productCode != null && supplied.productCode !== productCode) fail('fixture productCode is not owned by its commandId');
+          const reservationResult = await checked('GET', '/demo/export-usage/reserve/generate/' + commandId, undefined, [200]);
+          let fixture;
+          let generationStatus = null;
+          if (reservationResult.status === 200) {
+            const reservation = reservationResult.body;
+            fixture = validatePlan(reservation?.plan, commandId, rowCount);
+            if (fixture.productCode !== productCode) fail('server reservation is not owned by this commandId');
+            if (supplied.jobId != null && supplied.jobId !== fixture.jobId
+                || supplied.firstRowId != null && supplied.firstRowId !== fixture.firstRowId
+                || supplied.lastRowId != null && supplied.lastRowId !== fixture.lastRowId) fail('cleanup fixture range differs from the server plan');
+            if (reservation.status === 'RESERVED' || reservation.status === 'EXPIRED') {
+              const cancelledResponse = await post('/demo/export-usage/reservations/generate/' + fixture.jobId + '/cancel', {
+                commandId, expectedActorId: String(args.actorId), expectedScopeType: 'PLATFORM', expectedScopeId: null
+              });
+              const cancelled = expectStatus(cancelledResponse, 200, 'reservation cancellation');
+              if (cancelled.status !== 'CANCELLED' || cancelled.plan?.jobId !== fixture.jobId
+                  || cancelled.plan?.commandId !== commandId) fail('reservation cancellation did not match the owned generation');
+            } else if (reservation.status === 'SUBMITTED') {
+              generationStatus = await readGeneration(fixture);
+              let polls = 0;
+              while (generationStatus.status === 'PENDING' || generationStatus.status === 'RUNNING') {
+                if (++polls > 120) fail('submitted generation is still active; retry cleanup later');
+                await pause(1000);
+                generationStatus = await readGeneration(fixture);
+              }
+              if (generationStatus.status === 'FAILED' || generationStatus.status === 'EXPIRED') {
+                let privateRemaining = asCount(generationStatus.privateRowsRemaining);
+                if (!Number.isSafeInteger(privateRemaining) || privateRemaining < 0) fail('failed generation cleanup count is missing');
+                while (privateRemaining > 0) {
+                  if (++polls > 120) fail('failed generation rows are awaiting the server cleanup worker');
+                  await pause(1000);
+                  generationStatus = await readGeneration(fixture);
+                  privateRemaining = asCount(generationStatus.privateRowsRemaining);
+                  if (!Number.isSafeInteger(privateRemaining) || privateRemaining < 0) fail('failed generation cleanup count is missing');
+                }
+              }
+              if (!['PUBLISHED', 'FAILED', 'EXPIRED'].includes(generationStatus.status)) fail('generation cannot be safely cleaned in its current state');
+            } else if (reservation.status !== 'CANCELLED') fail('reservation is not in a cleanable state');
+          } else if (![403, 404].includes(reservationResult.status)) {
+            fail('generation ownership lookup failed with HTTP ' + reservationResult.status);
+          }
+
+          if (fixture) {
+            const rows = await listOwnedRows(fixture);
+            const deletedRows = rows.length;
+            await clearRows(fixture, rows);
+            const remainingRows = await finalCount(fixture);
+            if (remainingRows !== 0) fail('fixture still has ' + remainingRows + ' visible rows after cleanup');
+            return { commandId, productCode, deletedRows, remainingRows, generationStatus: generationStatus?.status ?? null };
+          } else {
+            const candidate = { commandId, jobId: supplied.jobId, productCode, rowCount, firstRowId: supplied.firstRowId, lastRowId: supplied.lastRowId };
+            if (candidate.jobId && positive(candidate.firstRowId) && positive(candidate.lastRowId)) {
+              if (BigInt(candidate.lastRowId) - BigInt(candidate.firstRowId) + 1n !== BigInt(rowCount)) fail('unverified cleanup range is invalid');
+              const remainingRows = await finalCount(candidate);
+              if (remainingRows !== 0) fail('rows exist without a verified server generation plan; refusing to delete');
+            } else {
+              const response = await checked('GET', '/demo/export-usage?page=0&size=100&productCode=' + encodeURIComponent(productCode), undefined, [200]);
+              const body = expectStatus(response, 200, 'unreserved fixture count read');
+              if (asCount(body.total) !== 0 || !Array.isArray(body.rows) || body.rows.length !== 0) fail('rows exist without a verified server generation plan; refusing to delete');
+            }
+          }
+          return { commandId, productCode, deletedRows: 0, remainingRows: 0, generationStatus: generationStatus?.status ?? null };
+        }
+        fail('action must be create or cleanup');
+      }
+      (async () => {
+        let context;
+        let fixture;
+        try {
+          context = await flowOpenSession();
+          flowAttachSession(context);
+          
+          const taskId = flowJsonInput('taskId'), commandId = flowJsonInput('commandId');
+          flowCheckUuid(taskId,'Export taskId'); flowCheckUuid(commandId,'Export commandId');
+          fixture = (await flowReadFixture(context,commandId,101)).fixture;
+          pm.request.url.update(FLOW_ORIGIN + '/export/task/' + taskId + '/download');
+          
+        } catch (error) {
+          let failure = error;
+          if (fixture && context) { try { await exportFlowFixtureRuntime('cleanup',{
+            baseUrl:context.origin,environmentName:FLOW_ENVIRONMENT,allowWrites:true,actorId:context.actorId,
+            scopeType:context.scopeType,scopeId:null,commandId:fixture.commandId,rowCount:fixture.rowCount,fixture,
+            request:request => flowFixtureRequest(context,request),
+          }); } catch (cleanupError) { failure = new Error((error.message || 'setup failed') + '; fixture cleanup failed: ' + cleanupError.message); } }
+          if (context) { try { await flowFinish(context); } catch (logoutError) { failure = new Error((failure.message || 'setup failed') + '; logout failed: ' + logoutError.message); } }
+          pm.execution.skipRequest();
+          throw new Error('Flow request preparation failed: ' + (failure && failure.message ? failure.message : 'unknown error'));
+        }
+      })();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      
+      const FLOW_ORIGIN = pm.variables.replaceIn('{{baseUrl}}').replace(/\/$/, '');
+      const FLOW_ENVIRONMENT = pm.environment.name;
+      const FLOW_EXPECTED_ENVIRONMENT = 'tiny-platform dev';
+      const FLOW_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+      function flowCheck(condition, message) { if (!condition) throw new Error(message); }
+      function flowIsApprovedLocation(value,path) {
+        if (typeof value !== 'string' || !value) return false;
+        try {
+          const target = new URL(value,FLOW_ORIGIN);
+          const approvedOrigin = target.origin === FLOW_ORIGIN
+            || target.protocol === 'http:' && ['localhost','127.0.0.1'].includes(target.hostname) && target.port === '5173';
+          return approvedOrigin && target.pathname === path;
+        } catch { return false; }
+      }
+      function flowTarget() {
+        flowCheck(FLOW_ENVIRONMENT === FLOW_EXPECTED_ENVIRONMENT, 'Select the tiny-platform dev environment.');
+        let url;
+        try { url = new URL(FLOW_ORIGIN); } catch { throw new Error('Invalid baseUrl.'); }
+        flowCheck(url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)
+          && url.port === '9000' && url.pathname === '/' && !url.username && !url.password && !url.search && !url.hash,
+          'Export Flow writes are restricted to http://localhost:9000.');
+      }
+      function flowCookie(session) {
+        return ['postmanExportFlow=1', ...Object.entries(session.cookies).map(([key,value]) => key + '=' + value)].join('; ');
+      }
+      function flowRemember(session, response) {
+        for (const header of response.headers.all()) {
+          if (header.key.toLowerCase() !== 'set-cookie') continue;
+          const pair = header.value.split(';',1)[0];
+          const index = pair.indexOf('=');
+          if (index < 1) continue;
+          const key = pair.slice(0,index), value = pair.slice(index+1);
+          if (value) session.cookies[key] = value; else delete session.cookies[key];
+        }
+      }
+      function flowHeaders(session, headers = {}) {
+        return {Accept:'application/json', Cookie:flowCookie(session), ...headers};
+      }
+      async function flowSend(session, method, path, {body,form,headers = {},followRedirects} = {}) {
+        const options = {url:FLOW_ORIGIN + path,method,header:flowHeaders(session,headers)};
+        if (body !== undefined) {
+          options.header['Content-Type'] = options.header['Content-Type'] || 'application/json';
+          options.body = {mode:'raw',raw:JSON.stringify(body)};
+        }
+        if (form !== undefined) options.body = {mode:'urlencoded',urlencoded:Object.entries(form).map(([key,value]) => ({key,value}))};
+        if (followRedirects === false) options.followRedirects = false;
+        const response = await pm.sendRequest(options);
+        flowRemember(session,response);
+        return response;
+      }
+      function flowFormToken(response) {
+        flowCheck(response.code === 200, 'Could not obtain CSRF for the local platform session.');
+        const csrf = response.json();
+        flowCheck(typeof csrf.headerName === 'string' && typeof csrf.token === 'string' && csrf.token,
+          'The local CSRF response is invalid.');
+        return {[csrf.headerName]:csrf.token};
+      }
+      async function flowOpenSession() {
+        flowTarget();
+        const username = pm.environment.get('username'), password = pm.environment.get('password');
+        flowCheck(typeof username === 'string' && username.length > 0 && typeof password === 'string' && password.length > 0,
+          'Fill the local username and password environment values.');
+        const session = {cookies:{}};
+        let opened = false;
+        try {
+          const initialCsrf = flowFormToken(await flowSend(session,'GET','/csrf'));
+          const login = await flowSend(session,'POST','/login',{
+            form:{username,password}, headers:{...initialCsrf,'Content-Type':'application/x-www-form-urlencoded',
+              Accept:'text/html','Sec-Fetch-Dest':'document'}, followRedirects:false,
+          });
+          opened = login.code >= 200 && login.code < 400;
+          const location = login.headers.get('Location') || '';
+          const home = flowIsApprovedLocation(location,'/');
+          const html = login.code === 200 && /text\/html/i.test(login.headers.get('Content-Type') || '');
+          flowCheck(login.code === 302 && home || html, 'Platform login did not complete.');
+          const current = await flowSend(session,'GET','/sys/users/current');
+          flowCheck(current.code === 200, 'Could not read the authenticated platform identity.');
+          const user = current.json();
+          const actorId = String(user.userId ?? user.id ?? '');
+          flowCheck(user.username === username && /^[1-9][0-9]*$/.test(actorId)
+            && user.activeScopeType === 'PLATFORM' && user.activeScopeId == null,
+            'The configured account is not an active PLATFORM identity.');
+          const csrf = flowFormToken(await flowSend(session,'GET','/csrf'));
+          return {origin:FLOW_ORIGIN,session,actorId,scopeType:'PLATFORM',scopeId:null,csrf};
+        } catch (error) {
+          let failure = error;
+          if (opened) { try { await flowFinish({origin:FLOW_ORIGIN,session}); }
+            catch (logoutError) { failure = new Error((error.message || 'login failed') + '; logout failed: ' + logoutError.message); } }
+          throw failure;
+        }
+      }
+      function flowAttachSession(context) {
+        pm.request.headers.upsert({key:'Cookie',value:flowCookie(context.session)});
+        for (const [key,value] of Object.entries(context.csrf)) pm.request.headers.upsert({key,value});
+      }
+      function flowSessionFromRequest() {
+        const cookie = pm.request.headers.get('Cookie') || '';
+        const session = {cookies:{}};
+        for (const pair of cookie.split(';').map(value => value.trim())) {
+          const index = pair.indexOf('=');
+          if (index > 0 && pair.slice(0,index) !== 'postmanExportFlow') session.cookies[pair.slice(0,index)] = pair.slice(index+1);
+        }
+        flowCheck(Object.keys(session.cookies).length > 0, 'The request session cookie is unavailable for cleanup.');
+        return {origin:FLOW_ORIGIN,session};
+      }
+      async function flowCurrent(context) {
+        const response = await flowSend(context.session,'GET','/sys/users/current');
+        flowCheck(response.code === 200, 'Could not recheck the platform identity.');
+        const user = response.json();
+        const actorId = String(user.userId ?? user.id ?? '');
+        flowCheck(/^[1-9][0-9]*$/.test(actorId) && user.activeScopeType === 'PLATFORM' && user.activeScopeId == null,
+          'The request session is not PLATFORM scoped.');
+        return {actorId,scopeType:'PLATFORM',scopeId:null};
+      }
+      async function flowLogout(context) {
+        const originalSessionCookie = flowCookie(context.session);
+        const csrf = flowFormToken(await flowSend(context.session,'GET','/csrf'));
+        const result = await flowSend(context.session,'POST','/auth/logout',{
+          headers:{...csrf,Accept:'text/html','Sec-Fetch-Dest':'document'},followRedirects:false,
+        });
+        const location = result.headers.get('Location') || '';
+        const loggedOut = flowIsApprovedLocation(location,'/login') && new URL(location,FLOW_ORIGIN).search === '?logout';
+        const html = result.code === 200 && /text\/html/i.test(result.headers.get('Content-Type') || '');
+        flowCheck(result.code === 302 && loggedOut || html,'Could not formally log out the temporary Flow session.');
+        const protectedRead = await pm.sendRequest({url:FLOW_ORIGIN + '/sys/users/current',method:'GET',header:{
+          Accept:'application/json',Cookie:originalSessionCookie,
+        },followRedirects:false});
+        flowCheck(protectedRead.code === 401,'Logged-out session can still access the protected current-user endpoint.');
+      }
+      async function flowFixtureRequest(context, request) {
+        const url = new URL(request.url);
+        flowCheck(url.origin === context.origin, 'Fixture helper attempted a non-same-origin request.');
+        const response = await flowSend(context.session,request.method,url.pathname + url.search,{
+          headers:request.headers || {}, body:request.body,
+        });
+        let body;
+        try { body = response.json(); } catch { body = response.text(); }
+        return {status:response.code,body};
+      }
+      async function flowCleanupFixture(context, exportCommandId, rowCount, fixture, requireAllRows = false) {
+        const commandId = flowGenerationCommandId(exportCommandId);
+        const reservationResponse = await flowFixtureRequest(context,{
+          method:'GET',url:context.origin + '/demo/export-usage/reserve/generate/' + commandId,
+        });
+        flowCheck(reservationResponse.status === 200 && reservationResponse.body?.plan,
+          'Could not read this run’s generation reservation for cleanup.');
+        const plan = reservationResponse.body.plan;
+        flowCheck(plan.commandId === commandId && plan.productCode === 'DEMO-' + commandId
+          && String(plan.expectedRows) === String(rowCount), 'Generation plan does not match the Flow run.');
+        const reservedFixture = {commandId,jobId:plan.jobId,productCode:plan.productCode,rowCount:Number(plan.expectedRows),
+          firstRowId:plan.firstRowId,lastRowId:plan.lastRowId};
+        if (fixture) {
+          for (const key of ['commandId','jobId','productCode','rowCount','firstRowId','lastRowId']) {
+            if (fixture[key] !== undefined && String(fixture[key]) !== String(reservedFixture[key])) {
+              throw new Error('Fixture cleanup identity differs from its server reservation: ' + key);
+            }
+          }
+        }
+        fixture = reservedFixture;
+        const result = await exportFlowFixtureRuntime('cleanup',{
+          baseUrl:context.origin,environmentName:FLOW_ENVIRONMENT,allowWrites:true,actorId:context.actorId,
+          scopeType:context.scopeType,scopeId:context.scopeId,commandId,rowCount:Number(rowCount),fixture,
+          request:request => flowFixtureRequest(context,request),
+        });
+        flowCheck(result.remainingRows === 0, 'Fixture cleanup did not verify zero remaining rows.');
+        if (requireAllRows) flowCheck(result.deletedRows === Number(rowCount),
+          'Batch deletion did not remove exactly the rows exported by this run.');
+        return result;
+      }
+      async function flowFinish(context) { await flowLogout(context); }
+      async function flowCloseRequest() {
+        const context = flowSessionFromRequest();
+        await flowFinish(context);
+      }
+      function flowGuid() { return pm.variables.replaceIn('{{$guid}}').toLowerCase(); }
+      function flowJsonInput(name) {
+        const value = pm.variables.replaceIn('{{' + name + '}}');
+        flowCheck(value !== '{{' + name + '}}' && value !== '', 'Connect the Flow input ' + name + '.');
+        return value;
+      }
+      function flowCheckUuid(value,name) { flowCheck(FLOW_UUID.test(value || ''),name + ' must be a lowercase UUID.'); }
+      function flowGenerationCommandId(exportCommandId) {
+        flowCheckUuid(exportCommandId,'Export commandId');
+        // The Flow passes only the export ID between steps. Derive a distinct UUID
+        // for generation because both operations persist delegated command IDs.
+        const lastDigit = Number.parseInt(exportCommandId.slice(-1),16);
+        return exportCommandId.slice(0,-1) + (lastDigit ^ 1).toString(16);
+      }
+      async function flowReadFixture(context,exportCommandId,rowCount) {
+        const commandId = flowGenerationCommandId(exportCommandId);
+        const response = await flowFixtureRequest(context,{
+          method:'GET',url:context.origin + '/demo/export-usage/reserve/generate/' + commandId,
+        });
+        const plan = response.body?.plan;
+        flowCheck(response.status === 200 && plan?.commandId === commandId
+          && plan.productCode === 'DEMO-' + commandId && Number(plan.expectedRows) === Number(rowCount)
+          && FLOW_UUID.test(plan.jobId || '') && /^[1-9][0-9]*$/.test(plan.firstRowId || '')
+          && /^[1-9][0-9]*$/.test(plan.lastRowId || '')
+          && BigInt(plan.lastRowId)-BigInt(plan.firstRowId)+1n === BigInt(rowCount),
+          'Generation reservation does not match this Flow command and row count.');
+        const fixture = {commandId,jobId:plan.jobId,productCode:plan.productCode,rowCount:Number(rowCount),
+          firstRowId:plan.firstRowId,lastRowId:plan.lastRowId};
+        const sample = [], seen = new Set();
+        for (let page = 0; page < Math.ceil(rowCount / 100); page++) {
+          const url = context.origin + '/demo/export-usage?page=' + page + '&size=100&productCode=' + encodeURIComponent(fixture.productCode);
+          const listed = await flowFixtureRequest(context,{method:'GET',url});
+          flowCheck(listed.status === 200 && Number(listed.body.total) === Number(rowCount)
+            && Array.isArray(listed.body.rows) && listed.body.rows.length === Math.min(100,rowCount-page*100),
+            'Generated fixture list is incomplete or has an unexpected total (HTTP ' + listed.status + ').');
+          for (const row of listed.body.rows) {
+            const id = String(row.id);
+            flowCheck(/^[1-9][0-9]*$/.test(id) && !seen.has(id)
+              && BigInt(id) >= BigInt(fixture.firstRowId) && BigInt(id) <= BigInt(fixture.lastRowId)
+              && row.definition?.productCode === fixture.productCode && row.definition?.status === 'OK'
+              && row.recordTenantId == null,'Generated fixture row is outside its reserved PLATFORM range.');
+            seen.add(id); sample.push({id,productCode:row.definition.productCode,status:row.definition.status});
+          }
+        }
+        flowCheck(sample.length === Number(rowCount),'Generated fixture sample does not contain every expected row.');
+        return {fixture,sample};
+      }
+      function flowCheckWorkbook(rowCount,productCode,mode,commandId,taskId,sample) {
+        const keepAlive = setInterval(() => {},1000);
+        return verifyExportWorkbook({expectedRows:Number(rowCount),filters:{productCode},sample,verifyAll:false,
+          mode,command:commandId,task:taskId}).finally(() => clearInterval(keepAlive));
+      }
+      async function flowAwaitDelivered(context,taskId) {
+        for (let attempt = 0; attempt < 10; attempt++) {
+          const response = await flowSend(context.session,'GET','/platform/export/tasks/' + taskId);
+          flowCheck(response.code === 200,'Could not read the delivered export task.');
+          const task = response.json();
+          flowCheck(task.taskId === taskId && task.id === taskId,'Delivered task ID changed.');
+          if (task.status === 'DELIVERED') return task;
+          flowCheck(task.status === 'PUBLISHED','Export task left PUBLISHED before delivery was recorded.');
+          await new Promise(resolve => setTimeout(resolve,1000));
+        }
+        throw new Error('The downloaded async task did not reach DELIVERED within ten reads.');
+      }
+
+      async function exportFlowFixtureRuntime(action, args) {
+        const fail = message => { throw new Error('Export flow fixture: ' + message); };
+        const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+        const positive = value => typeof value === 'string' && /^[1-9][0-9]*$/.test(value);
+        const digest = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+        const nowMs = () => {
+          const value = typeof args.now === 'function' ? args.now() : Date.now();
+          return value instanceof Date ? value.getTime() : value;
+        };
+        const asCount = value => {
+          if (typeof value === 'string' && /^(0|[1-9][0-9]*)$/.test(value)) value = Number(value);
+          return Number.isSafeInteger(value) ? value : NaN;
+        };
+        const readBody = response => {
+          if (!response || !Number.isInteger(response.status)) fail('request adapter must return {status, body}');
+          let body = response.body;
+          if (typeof body === 'string') {
+            try { body = JSON.parse(body); } catch { fail('server returned a non-JSON response'); }
+          }
+          return body;
+        };
+        const checked = async (method, path, body, acceptedStatuses) => {
+          const response = await args.request({
+            method,
+            url: args.baseUrl.replace(/\/$/, '') + path,
+            headers: body === undefined ? { Accept: 'application/json' } : { Accept: 'application/json' },
+            ...(body === undefined ? {} : { body })
+          });
+          const value = readBody(response);
+          if (!acceptedStatuses.includes(response.status)) return { status: response.status, body: value };
+          return { status: response.status, body: value };
+        };
+        const validateTarget = () => {
+          if (!args || typeof args !== 'object' || typeof args.request !== 'function') fail('request adapter is required');
+          if (args.environmentName !== 'tiny-platform dev' || args.allowWrites !== true) fail('writes require tiny-platform dev and allowWrites=true');
+          let parsed;
+          try { parsed = new URL(args.baseUrl); } catch { fail('invalid baseUrl'); }
+          if (parsed.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(parsed.hostname)
+              || parsed.username || parsed.password || parsed.search || parsed.hash || parsed.pathname !== '/') {
+            fail('only a bare loopback HTTP dev baseUrl is allowed');
+          }
+          if (args.scopeType !== 'PLATFORM' || args.scopeId != null) fail('fixture operations require PLATFORM scope');
+          if (!positive(String(args.actorId ?? ''))) fail('actorId must be a positive string');
+        };
+        const assertPlatformSession = async () => {
+          const current = await checked('GET', '/sys/users/current', undefined, [200]);
+          if (current.status !== 200 || !current.body || typeof current.body !== 'object') fail('cannot verify the current platform session');
+          const actor = current.body.userId ?? current.body.id;
+          if (String(actor) !== String(args.actorId) || current.body.activeScopeType !== 'PLATFORM' || current.body.activeScopeId != null) {
+            fail('current session actor or scope changed; no further writes were sent');
+          }
+        };
+        const post = async (path, body) => {
+          await assertPlatformSession();
+          const csrfResponse = await checked('GET', '/csrf', undefined, [200]);
+          if (csrfResponse.status !== 200 || !csrfResponse.body || typeof csrfResponse.body.headerName !== 'string'
+              || !/^[A-Za-z][A-Za-z0-9-]{0,63}$/.test(csrfResponse.body.headerName)
+              || typeof csrfResponse.body.token !== 'string' || !csrfResponse.body.token) fail('could not obtain a same-origin CSRF token');
+          const response = await args.request({
+            method: 'POST',
+            url: args.baseUrl.replace(/\/$/, '') + path,
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', [csrfResponse.body.headerName]: csrfResponse.body.token },
+            body
+          });
+          const value = readBody(response);
+          return { status: response.status, body: value };
+        };
+        const expectStatus = (response, expected, stage) => {
+          if (response.status !== expected) fail(stage + ' failed with HTTP ' + response.status);
+          if (!response.body || typeof response.body !== 'object') fail(stage + ' returned an invalid JSON body');
+          return response.body;
+        };
+        const validatePlan = (plan, commandId, rowCount) => {
+          if (!plan || plan.commandId !== commandId || plan.productCode !== 'DEMO-' + commandId
+              || !uuidPattern.test(plan.jobId ?? '') || asCount(plan.expectedRows) !== rowCount
+              || !positive(plan.firstRowId) || !positive(plan.lastRowId)
+              || BigInt(plan.lastRowId) - BigInt(plan.firstRowId) + 1n !== BigInt(rowCount)
+              || !digest(plan.inputHash) || !digest(plan.definitionHash)) fail('server generation plan differs from this fixture');
+          return {
+            commandId,
+            jobId: plan.jobId,
+            productCode: plan.productCode,
+            rowCount,
+            firstRowId: plan.firstRowId,
+            lastRowId: plan.lastRowId
+          };
+        };
+        const validatePrepared = (prepared, commandId, fixture) => {
+          if (!prepared || prepared.commandId !== commandId || prepared.verb !== 'generate'
+              || !uuidPattern.test(prepared.previewId ?? '') || !digest(prepared.inputHash)
+              || !digest(prepared.sourceHash) || !/^[1-9][0-9]*$/.test(prepared.releaseEpoch ?? '')) fail('generation preparation did not match this command');
+          validatePlan(prepared.generationPlan, commandId, fixture.rowCount);
+          if (prepared.generationPlan.jobId !== fixture.jobId || prepared.generationPlan.firstRowId !== fixture.firstRowId
+              || prepared.generationPlan.lastRowId !== fixture.lastRowId || prepared.generationPlan.productCode !== fixture.productCode) {
+            fail('generation preparation changed the reserved row range');
+          }
+          const expiry = Date.parse(prepared.expiresAt);
+          if (!Number.isFinite(expiry) || expiry <= nowMs()) fail('generation preparation has expired');
+        };
+        const readGeneration = async fixture => {
+          const response = await checked('GET', '/demo/export-usage/generate/' + fixture.jobId, undefined, [200]);
+          const body = expectStatus(response, 200, 'generation status read');
+          if (body.jobId !== fixture.jobId || asCount(body.expectedRows) !== fixture.rowCount
+              || !['PENDING', 'RUNNING', 'PUBLISHED', 'FAILED', 'EXPIRED'].includes(body.status)) fail('generation status does not match this fixture');
+          const staged = asCount(body.stagedRows);
+          if (!Number.isSafeInteger(staged) || staged < 0 || staged > fixture.rowCount
+              || body.status === 'PUBLISHED' && staged !== fixture.rowCount) fail('generation progress does not match this fixture');
+          return body;
+        };
+        const pause = args.pause ?? (milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)));
+        const pollGeneration = async (fixture, maxPolls = 120) => {
+          for (let attempt = 0; attempt < maxPolls; attempt++) {
+            const current = await readGeneration(fixture);
+            if (current.status === 'PUBLISHED') return current;
+            if (current.status === 'FAILED' || current.status === 'EXPIRED') fail('generation ended as ' + current.status + '; use cleanup with the original commandId');
+            await pause(1000);
+          }
+          fail('generation did not publish within the bounded polling window');
+        };
+        const listOwnedRows = async fixture => {
+          const all = [];
+          let total = null;
+          for (let page = 0; page < 2; page++) {
+            const query = '?page=' + page + '&size=100&productCode=' + encodeURIComponent(fixture.productCode);
+            const response = await checked('GET', '/demo/export-usage' + query, undefined, [200]);
+            const body = expectStatus(response, 200, 'owned fixture row read');
+            const count = asCount(body.total);
+            if (!Number.isSafeInteger(count) || count > fixture.rowCount || !Array.isArray(body.rows)) fail('owned fixture row count is outside its reserved generation');
+            if (total == null) total = count;
+            if (count !== total) fail('fixture row count changed while it was being read');
+            const expectedPageSize = Math.max(0, Math.min(100, count - page * 100));
+            if (body.rows.length !== expectedPageSize) fail('fixture row page is incomplete');
+            all.push(...body.rows);
+            if ((page + 1) * 100 >= count) break;
+          }
+          if (all.length !== total) fail('fixture row listing did not cover the complete result');
+          const seen = new Set();
+          for (const row of all) {
+            if (!row || !positive(row.id) || !positive(row.revision) || seen.has(row.id)
+                || BigInt(row.id) < BigInt(fixture.firstRowId) || BigInt(row.id) > BigInt(fixture.lastRowId)
+                || row.recordTenantId != null
+                || !row.definition || row.definition.productCode !== fixture.productCode || row.definition.status !== 'OK') {
+              fail('a listed row is outside the exact PLATFORM generation range');
+            }
+            seen.add(row.id);
+          }
+          return all.sort((left, right) => BigInt(left.id) < BigInt(right.id) ? -1 : 1);
+        };
+        const clearCommandId = (commandId, batchIndex) => {
+          const source = commandId + ':export-flow-clear:' + batchIndex;
+          const seeds = [2166136261, 2246822519, 3266489917, 668265263];
+          const primes = [16777619, 3266489917, 668265263, 374761393];
+          for (let index = 0; index < source.length; index++) {
+            const code = source.charCodeAt(index);
+            for (let lane = 0; lane < 4; lane++) seeds[lane] = Math.imul(seeds[lane] ^ (code + lane * 37), primes[lane]) >>> 0;
+          }
+          let hex = seeds.map(value => value.toString(16).padStart(8, '0')).join('');
+          hex = hex.slice(0, 12) + '4' + hex.slice(13, 16) + ((parseInt(hex[16], 16) & 3) | 8).toString(16) + hex.slice(17);
+          return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+        };
+        const clearRows = async (fixture, rows) => {
+          const batches = new Map();
+          for (const row of rows) {
+            const batchIndex = Number((BigInt(row.id) - BigInt(fixture.firstRowId)) / 64n);
+            if (!batches.has(batchIndex)) batches.set(batchIndex, []);
+            batches.get(batchIndex).push(row);
+          }
+          for (let index = 0; index < Math.ceil(fixture.rowCount / 64); index++) {
+            const expected = Math.min(64, fixture.rowCount - index * 64);
+            const actual = batches.get(index)?.length ?? 0;
+            if (actual !== 0 && actual !== expected) fail('a clear batch is partially present; refusing to change its immutable target set');
+          }
+          for (const batchIndex of [...batches.keys()].sort((a, b) => a - b)) {
+            const batch = batches.get(batchIndex);
+            if (batch.length < 1 || batch.length > 64) fail('clear batch exceeds the server limit');
+            const commandId = clearCommandId(fixture.commandId, batchIndex);
+            const input = { targets: batch.map(row => ({ id: row.id, revision: row.revision })) };
+            const preparedResponse = await post('/demo/export-usage/prepare/bulk-delete', {
+              commandId, input, expectedActorId: String(args.actorId), expectedScopeType: 'PLATFORM', expectedScopeId: null
+            });
+            const prepared = expectStatus(preparedResponse, 200, 'clear preparation');
+            if (prepared.commandId !== commandId || prepared.verb !== 'bulk-delete' || !uuidPattern.test(prepared.previewId ?? '')
+                || !digest(prepared.inputHash) || !digest(prepared.sourceHash) || !/^[1-9][0-9]*$/.test(prepared.releaseEpoch ?? '')) {
+              fail('clear preparation did not match the exact row batch');
+            }
+            const committedResponse = await post('/demo/export-usage/commit/bulk-delete', { commandId, previewId: prepared.previewId });
+            const committed = expectStatus(committedResponse, 200, 'clear commit');
+            const receipt = committed.mutation;
+            const expectedIds = batch.map(row => row.id).sort((left, right) => BigInt(left) < BigInt(right) ? -1 : 1);
+            if (committed.generation != null || !receipt || receipt.commandId !== commandId
+                || !Array.isArray(receipt.affectedIds) || receipt.affectedIds.length !== expectedIds.length
+                || [...receipt.affectedIds].sort((left, right) => BigInt(left) < BigInt(right) ? -1 : 1).some((id, index) => id !== expectedIds[index])) {
+              fail('clear receipt does not match the exact row batch');
+            }
+          }
+        };
+        const finalCount = async fixture => {
+          const rows = await listOwnedRows(fixture);
+          return rows.length;
+        };
+
+        validateTarget();
+        await assertPlatformSession();
+
+        if (action === 'create') {
+          if (![100, 101].includes(args.rowCount)) fail('rowCount must be exactly 100 or 101');
+          if (!uuidPattern.test(args.commandId ?? '')) fail('a stable lowercase commandId is required');
+          const expiryMs = Date.parse(args.expiresAt);
+          if (!Number.isFinite(expiryMs) || expiryMs <= nowMs() || expiryMs > nowMs() + 15 * 60 * 1000) {
+            fail('expiresAt must be the caller-owned future deadline, no more than 15 minutes away');
+          }
+          const firstDate = args.firstDate;
+          const dateMs = typeof firstDate === 'string' ? Date.parse(firstDate + 'T00:00:00Z') : NaN;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(firstDate ?? '') || !Number.isFinite(dateMs)
+              || new Date(dateMs).toISOString().slice(0, 10) !== firstDate) fail('firstDate must be a stable YYYY-MM-DD value');
+          const fixtureInput = { firstDate, days: 1, rowsPerDay: args.rowCount, targetRows: args.rowCount, clearExisting: false };
+          const reservationPath = '/demo/export-usage/reserve/generate/' + args.commandId;
+          let reservationResponse = await checked('GET', reservationPath, undefined, [200]);
+          if (reservationResponse.status === 403 || reservationResponse.status === 404) {
+            reservationResponse = await post('/demo/export-usage/reserve/generate', {
+              commandId: args.commandId, input: fixtureInput, expiresAt: new Date(expiryMs).toISOString(),
+              expectedActorId: String(args.actorId), expectedScopeType: 'PLATFORM', expectedScopeId: null
+            });
+            expectStatus(reservationResponse, 200, 'generation reservation');
+          } else expectStatus(reservationResponse, 200, 'generation reservation read');
+          const reservation = reservationResponse.body;
+          if (!['RESERVED', 'SUBMITTED'].includes(reservation.status)) fail('generation reservation is not active');
+          const fixture = validatePlan(reservation.plan, args.commandId, args.rowCount);
+          if (!Number.isFinite(Date.parse(reservation.expiresAt)) || Date.parse(reservation.expiresAt) !== expiryMs) {
+            fail('reservation expiry differs from the caller-owned command deadline');
+          }
+          fixture.expiresAt = reservation.expiresAt;
+          fixture.firstDate = firstDate;
+          if (reservation.status === 'SUBMITTED') {
+            await pollGeneration(fixture);
+            return fixture;
+          }
+          let prepared = reservation.preparation ?? null;
+          if (prepared) validatePrepared(prepared, args.commandId, fixture);
+          else {
+            const preparedResponse = await post('/demo/export-usage/prepare/generate', {
+              commandId: args.commandId, input: fixtureInput, expectedActorId: String(args.actorId),
+              expectedScopeType: 'PLATFORM', expectedScopeId: null
+            });
+            prepared = expectStatus(preparedResponse, 200, 'generation preparation');
+            validatePrepared(prepared, args.commandId, fixture);
+          }
+          if (Date.parse(prepared.expiresAt) <= nowMs()) fail('generation preparation expired before commit');
+          const committedResponse = await post('/demo/export-usage/commit/generate', {
+            commandId: args.commandId, previewId: prepared.previewId
+          });
+          if (committedResponse.status !== 202) fail('generation commit failed with HTTP ' + committedResponse.status);
+          if (!committedResponse.body || !committedResponse.body.generation) fail('generation commit returned no generation receipt');
+          await pollGeneration(fixture);
+          return fixture;
+        }
+
+        if (action === 'cleanup') {
+          const supplied = args.fixture ?? {};
+          const commandId = supplied.commandId ?? args.commandId;
+          const rowCount = supplied.rowCount ?? args.rowCount;
+          if (!uuidPattern.test(commandId ?? '') || ![100, 101].includes(rowCount)) fail('cleanup requires the original commandId and rowCount');
+          const productCode = 'DEMO-' + commandId;
+          if (supplied.productCode != null && supplied.productCode !== productCode) fail('fixture productCode is not owned by its commandId');
+          const reservationResult = await checked('GET', '/demo/export-usage/reserve/generate/' + commandId, undefined, [200]);
+          let fixture;
+          let generationStatus = null;
+          if (reservationResult.status === 200) {
+            const reservation = reservationResult.body;
+            fixture = validatePlan(reservation?.plan, commandId, rowCount);
+            if (fixture.productCode !== productCode) fail('server reservation is not owned by this commandId');
+            if (supplied.jobId != null && supplied.jobId !== fixture.jobId
+                || supplied.firstRowId != null && supplied.firstRowId !== fixture.firstRowId
+                || supplied.lastRowId != null && supplied.lastRowId !== fixture.lastRowId) fail('cleanup fixture range differs from the server plan');
+            if (reservation.status === 'RESERVED' || reservation.status === 'EXPIRED') {
+              const cancelledResponse = await post('/demo/export-usage/reservations/generate/' + fixture.jobId + '/cancel', {
+                commandId, expectedActorId: String(args.actorId), expectedScopeType: 'PLATFORM', expectedScopeId: null
+              });
+              const cancelled = expectStatus(cancelledResponse, 200, 'reservation cancellation');
+              if (cancelled.status !== 'CANCELLED' || cancelled.plan?.jobId !== fixture.jobId
+                  || cancelled.plan?.commandId !== commandId) fail('reservation cancellation did not match the owned generation');
+            } else if (reservation.status === 'SUBMITTED') {
+              generationStatus = await readGeneration(fixture);
+              let polls = 0;
+              while (generationStatus.status === 'PENDING' || generationStatus.status === 'RUNNING') {
+                if (++polls > 120) fail('submitted generation is still active; retry cleanup later');
+                await pause(1000);
+                generationStatus = await readGeneration(fixture);
+              }
+              if (generationStatus.status === 'FAILED' || generationStatus.status === 'EXPIRED') {
+                let privateRemaining = asCount(generationStatus.privateRowsRemaining);
+                if (!Number.isSafeInteger(privateRemaining) || privateRemaining < 0) fail('failed generation cleanup count is missing');
+                while (privateRemaining > 0) {
+                  if (++polls > 120) fail('failed generation rows are awaiting the server cleanup worker');
+                  await pause(1000);
+                  generationStatus = await readGeneration(fixture);
+                  privateRemaining = asCount(generationStatus.privateRowsRemaining);
+                  if (!Number.isSafeInteger(privateRemaining) || privateRemaining < 0) fail('failed generation cleanup count is missing');
+                }
+              }
+              if (!['PUBLISHED', 'FAILED', 'EXPIRED'].includes(generationStatus.status)) fail('generation cannot be safely cleaned in its current state');
+            } else if (reservation.status !== 'CANCELLED') fail('reservation is not in a cleanable state');
+          } else if (![403, 404].includes(reservationResult.status)) {
+            fail('generation ownership lookup failed with HTTP ' + reservationResult.status);
+          }
+
+          if (fixture) {
+            const rows = await listOwnedRows(fixture);
+            const deletedRows = rows.length;
+            await clearRows(fixture, rows);
+            const remainingRows = await finalCount(fixture);
+            if (remainingRows !== 0) fail('fixture still has ' + remainingRows + ' visible rows after cleanup');
+            return { commandId, productCode, deletedRows, remainingRows, generationStatus: generationStatus?.status ?? null };
+          } else {
+            const candidate = { commandId, jobId: supplied.jobId, productCode, rowCount, firstRowId: supplied.firstRowId, lastRowId: supplied.lastRowId };
+            if (candidate.jobId && positive(candidate.firstRowId) && positive(candidate.lastRowId)) {
+              if (BigInt(candidate.lastRowId) - BigInt(candidate.firstRowId) + 1n !== BigInt(rowCount)) fail('unverified cleanup range is invalid');
+              const remainingRows = await finalCount(candidate);
+              if (remainingRows !== 0) fail('rows exist without a verified server generation plan; refusing to delete');
+            } else {
+              const response = await checked('GET', '/demo/export-usage?page=0&size=100&productCode=' + encodeURIComponent(productCode), undefined, [200]);
+              const body = expectStatus(response, 200, 'unreserved fixture count read');
+              if (asCount(body.total) !== 0 || !Array.isArray(body.rows) || body.rows.length !== 0) fail('rows exist without a verified server generation plan; refusing to delete');
+            }
+          }
+          return { commandId, productCode, deletedRows: 0, remainingRows: 0, generationStatus: generationStatus?.status ?? null };
+        }
+        fail('action must be create or cleanup');
+      }
+      async function verifyExportWorkbook(run) {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet(?:;|$)/i);
+        pm.expect(pm.response.headers.get('Content-Disposition')).to.match(/^attachment\s*;.*filename/i);
+        const bytes = pm.response.stream;
+        const u16 = i => bytes[i] + bytes[i+1] * 256;
+        const u32 = i => u16(i) + u16(i+2) * 65536;
+        const u64 = i => u32(i) + u32(i+4) * 4294967296;
+
+        pm.expect(bytes.length).to.be.greaterThan(22);
+        pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(bytes.length));
+        pm.expect(u32(0)).to.eql(0x04034b50);
+        let end = bytes.length - 22;
+        const minimum = Math.max(0, end - 65535);
+        while (end >= minimum && (u32(end) !== 0x06054b50 || end + 22 + u16(end+20) !== bytes.length)) --end;
+        if (end < minimum) throw new Error('缺少完整 ZIP 文件尾');
+
+        const parts = new Map();
+        let offset = u32(end+16);
+        const directoryEnd = offset + u32(end+12);
+        if (directoryEnd > end) throw new Error('ZIP 中央目录超出文件');
+        for (let i = 0; i < u16(end+10); ++i) {
+          if (u32(offset) !== 0x02014b50) throw new Error('损坏的 ZIP 中央目录项');
+          const nameEnd = offset + 46 + u16(offset+28);
+          const extraEnd = nameEnd + u16(offset+30);
+          const name = new TextDecoder().decode(bytes.slice(offset+46,nameEnd));
+          let size = u32(offset+24), compressed = u32(offset+20), local = u32(offset+42);
+          for (let extra = nameEnd; extra + 4 <= extraEnd; extra += 4 + u16(extra+2)) {
+            if (u16(extra) !== 1) continue;
+            // POI may write ZIP64 even when the file fits in 32 bits.
+            let field = extra + 4;
+            if (size === 0xffffffff) { size = u64(field); field += 8; }
+            if (compressed === 0xffffffff) { compressed = u64(field); field += 8; }
+            if (local === 0xffffffff) local = u64(field);
+            break;
+          }
+          if (u32(local) !== 0x04034b50) throw new Error('损坏的 ZIP 本地文件头');
+          const start = local + 30 + u16(local+26) + u16(local+28);
+          if (start + compressed > bytes.length) throw new Error('ZIP 成员超出文件');
+          parts.set(name,{start,compressed,method:u16(offset+10)});
+          offset = extraEnd + u16(offset+32);
+        }
+        if (offset !== directoryEnd) throw new Error('ZIP 中央目录长度不匹配');
+        for (const name of ['[Content_Types].xml','xl/workbook.xml','xl/worksheets/sheet1.xml']) {
+          if (!parts.has(name)) throw new Error('缺少 XLSX 成员 ' + name);
+        }
+        const sheetCount = Array.from(parts.keys()).filter(name => /^xl\/worksheets\/sheet\d+\.xml$/.test(name)).length;
+        if (sheetCount !== 1) throw new Error('预期一个工作表');
+
+        async function elements(part, tag, visit) {
+          const entry = parts.get(part);
+          const content = new Uint8Array(bytes.slice(entry.start,entry.start + entry.compressed));
+          let stream = new ReadableStream({start(controller) { controller.enqueue(content); controller.close(); }});
+          if (entry.method === 8) stream = stream.pipeThrough(new DecompressionStream('deflate-raw'));
+          else if (entry.method !== 0) throw new Error('不支持的 ZIP 压缩方法');
+          const reader = stream.getReader(), decoder = new TextDecoder();
+          let pending = '';
+          const open = '<' + tag, close = '</' + tag + '>';
+          while (true) {
+            const {done,value} = await reader.read();
+            pending += done ? decoder.decode() : decoder.decode(value,{stream:true});
+            let scanned = 0;
+            while (true) {
+              const start = pending.indexOf(open,scanned);
+              if (start < 0) { pending = pending.slice(Math.max(scanned,pending.length-open.length)); break; }
+              const delimiter = pending[start+open.length];
+              if (delimiter === undefined) { pending = pending.slice(start); break; }
+              if (delimiter !== '>' && delimiter !== '/' && !/\s/.test(delimiter)) { scanned = start+open.length; continue; }
+              const head = pending.indexOf('>',start+open.length);
+              if (head < 0) { pending = pending.slice(start); break; }
+              const stop = pending[head-1] === '/' ? head+1 : pending.indexOf(close,head+1);
+              if (stop < 0) { pending = pending.slice(start); break; }
+              scanned = stop === head+1 && pending[head-1] === '/' ? stop : stop+close.length;
+              visit(pending.slice(start,scanned));
+            }
+            if (done) break;
+          }
+          if (pending.startsWith(open)) throw new Error('工作表 XML 元素未完整结束');
+        }
+
+        function unescapeText(text) {
+          return text.replace(/&(amp|lt|gt|apos|quot|#\d+|#x[0-9a-f]+);/gi, (_,entity) => {
+            if (entity[0] === '#') return String.fromCodePoint(entity[1].toLowerCase() === 'x'
+              ? parseInt(entity.slice(2),16) : Number(entity.slice(1)));
+            return {amp:'&',lt:'<',gt:'>',apos:"'",quot:'"'}[entity];
+          });
+        }
+        function texts(xml) {
+          return Array.from(xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g), m => unescapeText(m[1])).join('');
+        }
+        const shared = [];
+        if (parts.has('xl/sharedStrings.xml')) await elements('xl/sharedStrings.xml','si',xml => shared.push(texts(xml)));
+        const documentLabels = {OPEN:'开立', PENDING_REVIEW:'待审核', APPROVED:'已审核', RETURNED:'退回'};
+        const documentLabel = documentLabels[run.filters.documentStatus];
+        const allowedColumns = documentLabel ? ['A','B','C','D'] : ['A','B','C'];
+        const seen = new Set(), sample = new Map(run.sample.map(row => [row.id,row]));
+        const snapshotRows = run.verifyAll ? [] : null;
+        let rows = 0;
+        await elements('xl/worksheets/sheet1.xml','row',xml => {
+          const cells = {};
+          for (const match of xml.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+            const column = /\br="([A-Z]+)\d+"/.exec(match[1])?.[1];
+            if (!allowedColumns.includes(column) || Object.hasOwn(cells,column)) {
+              throw new Error('XLSX 含未选择或重复的列');
+            }
+            const type = /\bt="([^"]+)"/.exec(match[1])?.[1];
+            const cell = match[2] || '';
+            if (snapshotRows && /<f(?:\s|\/?>)/.test(cell)) throw new Error('导出值单元格中出现公式');
+            const value = /<v(?:\s[^>]*)?>([\s\S]*?)<\/v>/.exec(cell)?.[1] ?? '';
+            if (type === 's' && (!/^\d+$/.test(value) || Number(value) >= shared.length)) {
+              throw new Error('XLSX 含无效的共享字符串索引');
+            }
+            cells[column] = type === 's' ? shared[Number(value)] : type === 'inlineStr' ? texts(cell) : unescapeText(value);
+          }
+          if (rows++ === 0) {
+            if (cells.A !== 'ID' || cells.B !== '产品编码' || cells.C !== '状态' || (documentLabel && cells.D !== '单据状态')) throw new Error('XLSX 表头不匹配');
+            return;
+          }
+          const id = cells.A, product = cells.B ?? '', status = cells.C ?? '';
+          if (!/^[1-9][0-9]*$/.test(id) || seen.has(id)) throw new Error('XLSX 含重复或无效记录 ID');
+          seen.add(id);
+          if (documentLabel && cells.D !== documentLabel) throw new Error('XLSX 单据状态不符合筛选');
+          if (snapshotRows) {
+            if (!Object.hasOwn(cells, 'B') || !Object.hasOwn(cells, 'C')) throw new Error('XLSX 缺少所选字段的单元格');
+            snapshotRows.push([id, product, status]);
+          }
+          if ((run.filters.productCode && product !== run.filters.productCode) ||
+              (run.filters.status && status !== run.filters.status)) throw new Error('XLSX 含不符合已应用筛选的记录');
+          const expected = sample.get(id);
+          if (expected && (product !== expected.productCode || status !== expected.status)) {
+            throw new Error('XLSX 记录与提交前列表快照不一致');
+          }
+        });
+        pm.expect(rows-1, 'XLSX 实际数据行数').to.eql(run.expectedRows);
+        if (run.expectedDocumentId) {
+          pm.expect([...seen]).to.eql([run.expectedDocumentId]);
+          pm.expect(seen.has(run.excludedDocumentId)).to.eql(false);
+        }
+        for (const id of sample.keys()) if (!seen.has(id)) throw new Error('XLSX 缺少列表样本中的记录');
+        if (snapshotRows) {
+          // IDs are decimal strings. Retain all 64 bits and canonicalize independently of workbook order.
+          snapshotRows.sort(([left], [right]) => left.length - right.length || (left < right ? -1 : left > right ? 1 : 0));
+          const jsonLines = snapshotRows.map(row => JSON.stringify(row) + '\n').join('');
+          async function sha256(data) {
+            const digest = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+          }
+          const valuesSha256 = await sha256(new TextEncoder().encode(jsonLines));
+          pm.expect(valuesSha256, '全部 ID、产品编码、状态与独立快照一致').to.eql(run.expectedValuesSha256);
+          run.workbookEvidence = {
+            rows: snapshotRows.length, cells: snapshotRows.length * 3, bytes: bytes.length,
+            valuesSha256, fileSha256: await sha256(new Uint8Array(bytes)),
+            mode: run.mode, commandId: run.command, taskId: run.task ?? null,
+          };
+          console.info('XLSX 全量校验通过', JSON.stringify(run.workbookEvidence));
+        }
+      }
+      pm.test('Flow request assertions and cleanup', done => {
+        (async () => {
+          let failure;
+          try {
+            
+            const context = flowSessionFromRequest();
+            const taskId = flowJsonInput('taskId'), commandId = flowJsonInput('commandId');
+            const identity = await flowCurrent(context);
+            const inspected = await flowReadFixture({...context,...identity},commandId,101);
+            await flowCheckWorkbook(101,inspected.fixture.productCode,'ASYNC',commandId,taskId,inspected.sample);
+            await flowAwaitDelivered(context,taskId);
+            await flowCleanupFixture({...context,...identity},commandId,101,inspected.fixture,true);
+            
+          } catch (error) { failure = error; }
+          try { await flowCloseRequest(); } catch (error) { failure = failure ? new Error(failure.message + '; logout failed: ' + error.message) : error; }
+          if (failure) done(failure); else done();
+        })();
+      });
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 5000

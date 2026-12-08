@@ -2,7 +2,6 @@ package com.tiny.platform.migration;
 
 import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfiguration;
 import com.tiny.platform.migration.SchedulingResultDiscardConfigurationMigration.*;
-import java.nio.file.*;
 import java.sql.Connection;
 import java.util.*;
 import liquibase.database.Database;
@@ -86,17 +85,16 @@ class SchedulingResultDiscardConfigurationMigrationTest {
         String fault = "", receipt; long lastId = 30000;
         Rows() throws Exception {
             var frozen = FrozenOperationConfiguration.registry();
-            var current = com.tiny.platform.testsupport.OperationConfigurationFixture.load();
+            var historical = Migration517OperationFixture.load();
             for (var operation : frozen.operations()) {
                 if (Set.of("system:user:credential:read", "system:user:credential:replace").contains(operation.action())) continue;
-                var fields = current.requireAction(operation.action()).fieldCapabilities();
+                var saved = historical.requireAction(operation.action());
                 definitions.add(row("action",operation.action(),"resource_type",operation.resourceType(),"attribute_document",FrozenOperationConfiguration.attributes(operation),
-                    "tenant_template_allowed",frozen.allowsTenantTemplate(operation.action()),"revision",5L,"field_capabilities_document",JdbcOperationConfiguration.fields(fields)));
-                for (String point : operation.executionPoints()) bindings.add(row("execution_point",point,"action",operation.action(),"revision",5L));
-            }
-            Path root = Path.of("").toAbsolutePath(); while (!Files.isDirectory(root.resolve(".agent"))) root = root.getParent();
-            for (String line : Files.readAllLines(root.resolve("docs/acceptance/configured-action-authorization-20261109/test-execution-bindings.tsv")).subList(1,6)) {
-                var parts = line.split("\t"); bindings.add(row("execution_point",parts[0],"action",parts[1],"revision",5L));
+                    "tenant_template_allowed",frozen.allowsTenantTemplate(operation.action()),"revision",5L,"field_capabilities_document",JdbcOperationConfiguration.fields(saved.fieldCapabilities())));
+                // The edit reads already existed at revision 5. Command-result reads were added by 517.
+                var points = new TreeSet<>(operation.executionPoints());
+                saved.executionPoints().stream().filter(point -> point.endsWith(".edit-read")).forEach(points::add);
+                for (String point : points) bindings.add(row("execution_point",point,"action",operation.action(),"revision",5L));
             }
             assertEquals(SchedulingResultDiscardConfigurationMigration.BEFORE_DIGEST, SchedulingResultDiscardConfigurationMigration.digest(definitions,bindings,5));
             for (String action : List.of("PAUSE","RESUME","TERMINATE")) commands.add(row("binding_row_id",184L,"command_key",action,"tenant_execution_point","tenant.scheduling.execution."+action.toLowerCase(Locale.ROOT),"platform_execution_point","platform.scheduling.execution."+action.toLowerCase(Locale.ROOT)));

@@ -1,0 +1,114 @@
+databaseChangeLog:
+  - changeSet:
+      id: 630-platform-workflow-deployment-scope
+      author: tiny-platform
+      dbms: mysql
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "2"
+            sql: |
+              SELECT COUNT(*) FROM api_resource_binding
+              WHERE binding_id='Workflow' AND scope='TENANT' AND credential_admission='SCOPE_ONLY'
+                AND tenant_execution_point=platform_execution_point
+                AND ((http_method='GET' AND route_template='/process/deployments'
+                        AND tenant_execution_point='workflow-deployment.list')
+                  OR (http_method='DELETE' AND route_template='/process/deployment/{id}'
+                        AND tenant_execution_point='workflow-deployment.delete'));
+        - sqlCheck:
+            expectedResult: "3"
+            sql: |
+              SELECT COUNT(*) FROM permission WHERE tenant_id IS NULL AND enabled
+                AND permission_code IN ('workflow:deployment:list','workflow:deployment:create','workflow:deployment:delete');
+        - sqlCheck:
+            expectedResult: "0"
+            sql: |
+              SELECT COUNT(*) FROM ui_action WHERE tenant_id IS NULL AND page_path='/platform/process'
+                AND action_key IN ('process-deployment','process-deployment-create','process-deployment-delete','process-deployment-batch-delete');
+      changes:
+        - sql:
+            sql: |
+              UPDATE api_resource_binding SET scope='PLATFORM_OR_TENANT'
+              WHERE (http_method='GET' AND route_template='/process/deployments')
+                 OR (http_method='DELETE' AND route_template='/process/deployment/{id}');
+              INSERT INTO api_endpoint
+                (resource_level,name,title,uri,uri_shape,method,permission,required_permission_id,requirements_revision)
+              SELECT 'PLATFORM', spec.name, spec.title, spec.uri, spec.shape, spec.method, p.permission_code, p.id, 1
+              FROM (
+                SELECT 'platform-workflow-deployment-list' AS name,'查询平台流程部署' AS title,
+                  '/process/deployments' AS uri,'/process/deployments' AS shape,'GET' AS method,
+                  'workflow:deployment:list' AS action
+                UNION ALL SELECT 'platform-workflow-deployment-delete','删除平台流程部署',
+                  '/process/deployment/{id}','/process/deployment/{}','DELETE','workflow:deployment:delete'
+              ) spec
+              JOIN permission p ON p.tenant_id IS NULL AND p.enabled AND p.permission_code=spec.action;
+              INSERT INTO api_endpoint_permission_requirement
+                (api_endpoint_id,requirement_group,sort_order,permission_id,negated)
+              SELECT id,0,1,required_permission_id,FALSE FROM api_endpoint
+              WHERE tenant_id IS NULL AND name IN ('platform-workflow-deployment-list','platform-workflow-deployment-delete');
+
+              INSERT INTO ui_action
+                (resource_level,name,title,action_key,page_path,parent_menu_id,sort,enabled,
+                 presentation_kind,dependency_revision,dependency_declared,requirements_revision)
+              SELECT 'PLATFORM','process-deployment','流程部署','process-deployment',m.path,m.id,1,TRUE,'TAB',1,TRUE,1
+              FROM menu m WHERE m.tenant_id IS NULL AND m.resource_level='PLATFORM'
+                AND m.enabled AND m.path='/platform/process';
+
+              INSERT INTO ui_action
+                (resource_level,name,title,action_key,page_path,parent_menu_id,parent_ui_action_id,sort,enabled,
+                 presentation_kind,dependency_revision,dependency_declared,requirements_revision)
+              SELECT 'PLATFORM',spec.action_key,spec.title,spec.action_key,tab.page_path,tab.parent_menu_id,tab.id,spec.sort,
+                TRUE,'UI_ACTION',1,TRUE,1
+              FROM ui_action tab CROSS JOIN (
+                SELECT 'process-deployment-create' AS action_key,'部署流程文件' AS title,1 AS sort
+                UNION ALL SELECT 'process-deployment-delete','删除流程部署',2
+                UNION ALL SELECT 'process-deployment-batch-delete','批量删除流程部署',3
+              ) spec
+              WHERE tab.tenant_id IS NULL AND tab.resource_level='PLATFORM'
+                AND tab.page_path='/platform/process' AND tab.action_key='process-deployment';
+
+              INSERT INTO ui_action_permission_requirement
+                (ui_action_id,requirement_group,sort_order,permission_id,negated)
+              SELECT u.id,0,1,p.id,FALSE FROM ui_action u
+              JOIN permission p ON p.tenant_id IS NULL AND p.enabled AND p.permission_code=CASE u.action_key
+                WHEN 'process-deployment' THEN 'workflow:deployment:list'
+                WHEN 'process-deployment-create' THEN 'workflow:deployment:create'
+                ELSE 'workflow:deployment:delete' END
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='/platform/process'
+                AND u.action_key IN ('process-deployment','process-deployment-create','process-deployment-delete','process-deployment-batch-delete');
+
+              INSERT INTO ui_action_api_dependency
+                (ui_action_id,api_endpoint_id,dependency_usage,dependency_purpose,authorization_relation,business_action,execution_point)
+              SELECT u.id,a.id,'REQUIRED','EXECUTE','CURRENT_ACTION',a.permission, b.platform_execution_point
+              FROM ui_action u
+              JOIN api_endpoint a ON a.tenant_id IS NULL AND a.resource_level='PLATFORM' AND a.enabled AND a.name=CASE u.action_key
+                WHEN 'process-deployment' THEN 'platform-workflow-deployment-list'
+                WHEN 'process-deployment-create' THEN 'process-deploy-post'
+                ELSE 'platform-workflow-deployment-delete' END
+              JOIN api_resource_binding b ON b.http_method=a.method AND b.route_template=a.uri
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='/platform/process'
+                AND u.action_key IN ('process-deployment','process-deployment-create','process-deployment-delete','process-deployment-batch-delete');
+
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='630-platform-workflow-deployment-scope',updated_at=NOW(6)
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL AND scope_id IS NULL;
+      rollback:
+        - sql:
+            sql: |
+              DELETE d FROM ui_action_api_dependency d JOIN ui_action u ON u.id=d.ui_action_id
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='/platform/process'
+                AND u.action_key IN ('process-deployment','process-deployment-create','process-deployment-delete','process-deployment-batch-delete');
+              DELETE r FROM ui_action_permission_requirement r JOIN ui_action u ON u.id=r.ui_action_id
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM' AND u.page_path='/platform/process'
+                AND u.action_key IN ('process-deployment','process-deployment-create','process-deployment-delete','process-deployment-batch-delete');
+              DELETE FROM ui_action WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND page_path='/platform/process'
+                AND action_key IN ('process-deployment-create','process-deployment-delete','process-deployment-batch-delete');
+              DELETE FROM ui_action WHERE tenant_id IS NULL AND resource_level='PLATFORM' AND page_path='/platform/process'
+                AND action_key='process-deployment';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint a ON a.id=r.api_endpoint_id
+              WHERE a.tenant_id IS NULL AND a.name IN ('platform-workflow-deployment-list','platform-workflow-deployment-delete');
+              DELETE FROM api_endpoint WHERE tenant_id IS NULL
+                AND name IN ('platform-workflow-deployment-list','platform-workflow-deployment-delete');
+              UPDATE api_resource_binding SET scope='TENANT'
+              WHERE (http_method='GET' AND route_template='/process/deployments')
+                 OR (http_method='DELETE' AND route_template='/process/deployment/{id}');

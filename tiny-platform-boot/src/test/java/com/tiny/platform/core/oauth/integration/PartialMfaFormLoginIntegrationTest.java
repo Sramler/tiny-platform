@@ -166,7 +166,7 @@ class PartialMfaFormLoginIntegrationTest {
         loginFilter.setAuthenticationFailureHandler(new CustomLoginFailureHandler(authenticationAuditService));
         loginFilter.setAuthenticationDetailsSource(new CustomWebAuthenticationDetailsSource());
         loginFilter.setSecurityContextRepository(securityContextRepository);
-        loginFilter.setFilterProcessesUrl("/auth/login");
+        loginFilter.setFilterProcessesUrl("/login");
         loginFilter.afterPropertiesSet();
 
         mockMvc = MockMvcBuilders.standaloneSetup(new CsrfController(), securityController)
@@ -191,7 +191,7 @@ class PartialMfaFormLoginIntegrationTest {
     void loginShouldRejectPostWithoutCsrfToken_whenTenantCodeProvided() throws Exception {
         when(tenantRepository.findByCode("acme")).thenReturn(Optional.of(activeTenant(1L, "acme")));
 
-        mockMvc.perform(post("/auth/login").session(finiteNewSession())
+        mockMvc.perform(post("/login").session(finiteNewSession())
                         .param("username", "admin")
                         .param("password", "raw-password")
                         .param("tenantCode", "acme")
@@ -220,7 +220,7 @@ class PartialMfaFormLoginIntegrationTest {
         ));
         var csrf = fetchCsrf();
 
-        var loginResult = mockMvc.perform(post("/auth/login").session(finiteNewSession())
+        var loginResult = mockMvc.perform(post("/login").session(finiteNewSession())
                         .cookie(csrf.cookie())
                         .param("username", "admin")
                         .param("password", "raw-password")
@@ -261,7 +261,7 @@ class PartialMfaFormLoginIntegrationTest {
     }
 
     /**
-     * 登录成功路径（MFA 关闭）：POST /auth/login 后会话为完整认证且含 activeTenantId，用于授权模型验证。
+     * 登录成功路径（MFA 关闭）：POST /login 后会话为完整认证且含 activeTenantId，用于授权模型验证。
      * 与 AuthenticationFlowE2ERegressionTest、UserControllerRbacIntegrationTest、JwtTokenCustomizerTest 一起构成完整验证矩阵。
      */
     @Test
@@ -296,7 +296,7 @@ class PartialMfaFormLoginIntegrationTest {
         ));
         var csrf = fetchCsrf();
 
-        var loginResult = mockMvc.perform(post("/auth/login").session(finiteNewSession())
+        var loginResult = mockMvc.perform(post("/login").session(finiteNewSession())
                         .cookie(csrf.cookie())
                         .param("username", "admin")
                         .param("password", "raw-password")

@@ -1,0 +1,56 @@
+$kind: http-example
+id: 6b3ca1e3-08d0-5f16-b3e2-70d89547173a
+request:
+  url: "{{baseUrl}}/export/prepare/async"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000048",
+        "expectedActorId": "42",
+        "expectedScopeType": "TENANT",
+        "expectedScopeId": "3",
+        "request": {
+          "fileName": "owned",
+          "pageSize": 16,
+          "sheets": [
+            {
+              "name": "users",
+              "dataset": "user",
+              "filters": {},
+              "columns": [
+                {
+                  "title": "Username",
+                  "field": "username",
+                  "children": [],
+                  "metadata": {}
+                }
+              ],
+              "aggregate": null,
+              "options": {}
+            }
+          ]
+        },
+        "delivery": "AUTO"
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Content
+  headers:
+    Content-Type: application/problem+json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "status": 422,
+        "error": "export_capacity_exceeded",
+        "detail": "本次导出最多支持 1,000,000 行、25,000,000 个数据单元格，请缩小导出范围后重试。",
+        "maxTotalRows": 1000000,
+        "maxValueCells": 25000000
+      }
+order: 4000

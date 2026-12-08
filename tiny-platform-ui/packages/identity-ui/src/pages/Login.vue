@@ -134,7 +134,7 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || ''
 // 确保 URL 以 / 结尾
 const baseUrl = apiBaseUrl.endsWith('/') ? apiBaseUrl.slice(0, -1) : apiBaseUrl
 // 构建登录表单提交的完整 URL
-const loginActionUrl = `${baseUrl}/auth/login`
+const loginActionUrl = `${baseUrl}/login`
 
 const errorText = computed(() => {
   const raw = route.query.error ?? route.query.message

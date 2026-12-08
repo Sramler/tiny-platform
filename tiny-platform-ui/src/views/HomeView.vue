@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ReloadOutlined } from '@ant-design/icons-vue'
-import { computed, onBeforeUnmount, ref, shallowReactive, watch } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, ref, shallowReactive, watch, type Component } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '@tiny-platform/ui-infrastructure/auth/auth'
 import { usePlatformScope } from '@tiny-platform/ui-infrastructure/composables/usePlatformScope'
@@ -14,9 +14,14 @@ import { runtimeAuthorities } from '@tiny-platform/ui-infrastructure/auth/runtim
 import { IDEMPOTENT_METRICS_READ } from '@tiny-platform/ui-infrastructure/constants/permission'
 import { classifyServiceThrownError } from '@tiny-platform/ui-infrastructure/utils/serviceRequestError'
 import { getActiveTenantId, withActiveTenantQuery } from '@tiny-platform/ui-infrastructure/utils/tenant'
+import { resolveTinyUiPage } from '@/modules/registry'
 
+const taskPage = resolveTinyUiPage('process/task.vue')
+const MyTaskInbox = taskPage ? defineAsyncComponent(async () => (await taskPage() as { default: Component }).default) : undefined
 const router = useRouter()
 const { user } = useAuth()
+const canViewTaskInbox = computed(() => Boolean(user.value?.userId ?? user.value?.id)
+  && (user.value?.activeScopeType === 'PLATFORM' || user.value?.activeScopeType === 'TENANT'))
 const authorizationContext = computed(() => JSON.stringify([
   user.value?.userId ?? user.value?.id,
   user.value?.activeTenantId,
@@ -151,6 +156,10 @@ watch([canViewIdempotentOps, authorizationContext], ([enabled]) => {
           刷新指标
         </a-button>
       </a-space>
+    </section>
+
+    <section v-if="MyTaskInbox && canViewTaskInbox" aria-label="我的待办">
+      <MyTaskInbox :key="authorizationContext" :inbox="true" />
     </section>
 
     <a-row v-if="canViewIdempotentOps && metrics" :gutter="[16, 16]">

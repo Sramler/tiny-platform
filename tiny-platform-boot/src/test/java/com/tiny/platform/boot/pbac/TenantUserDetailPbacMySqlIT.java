@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /** Explicit real-MySQL SQL contract test with a minimal owned schema, not a migration test. */
 class TenantUserDetailPbacMySqlIT {
     private static final Instant NOW = Instant.parse("2026-09-20T00:00:00Z");
-    private static final String ACTION = "system:user:read";
+    private static final String ACTION = "system:user:view";
     private String database;
     private JdbcTemplate admin;
     private JdbcTemplate jdbc;

@@ -23,7 +23,7 @@ description: |2-
 
   在获准的会话中调用。租户向导使用平台活动作用域。保存示例使用虚构数据。
 
-  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:332`。路由登记状态：registered-in-dev。
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:336`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/process/definitions?page=0&size=20"
 method: GET
 queryParams:

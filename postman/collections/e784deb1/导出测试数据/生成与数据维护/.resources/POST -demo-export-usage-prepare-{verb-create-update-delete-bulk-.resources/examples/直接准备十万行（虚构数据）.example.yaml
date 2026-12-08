@@ -1,0 +1,52 @@
+$kind: http-example
+id: 0df72021-af36-5685-8ab9-0f8ecf7af801
+request:
+  url: "{{baseUrl}}/demo/export-usage/prepare/generate"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000047",
+        "input": {
+          "firstDate": "2026-12-02",
+          "days": 7,
+          "rowsPerDay": 2000,
+          "targetRows": 100000
+        },
+        "expectedActorId": "7",
+        "expectedScopeType": "TENANT",
+        "expectedScopeId": "11"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "previewId": "00000000-0000-4000-8000-000000000048",
+        "commandId": "00000000-0000-4000-8000-000000000047",
+        "verb": "generate",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "releaseEpoch": "1",
+        "expiresAt": "2026-12-02T12:05:00Z",
+        "generationPlan": {
+          "jobId": "00000000-0000-4000-8000-000000000052",
+          "commandId": "00000000-0000-4000-8000-000000000047",
+          "productCode": "DEMO-00000000-0000-4000-8000-000000000047",
+          "expectedRows": "100000",
+          "firstRowId": "42",
+          "lastRowId": "100041",
+          "inputHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "definitionHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      }
+order: 3000

@@ -1,12 +1,24 @@
 package com.tiny.platform.infrastructure.export.demo;
 import com.tiny.platform.infrastructure.export.core.NativeDemoUsageCommands;
+import com.tiny.platform.infrastructure.export.core.DemoUsageApprovalWorkflow;
+import org.springframework.beans.factory.ObjectProvider;
 import com.tiny.platform.accesscontrol.domain.pbac.PolicyModel;
 import java.util.*;
 import org.springframework.security.access.AccessDeniedException;
 /** Read/status authority is independent from the opaque prepare/commit write port. */
 final class NativeDemoUsageReadFacade implements NativeDemoUsageCommands {
  private final JdbcNativeDemoUsageRows rows;private final JdbcNativeDemoGenerationStore generations;private final NativeDemoUsageAuthority authority;
- NativeDemoUsageReadFacade(JdbcNativeDemoUsageRows rows,JdbcNativeDemoGenerationStore generations,NativeDemoUsageAuthority authority){this.rows=Objects.requireNonNull(rows);this.generations=Objects.requireNonNull(generations);this.authority=Objects.requireNonNull(authority);}
+ private final ObjectProvider<DemoUsageApprovalWorkflow> workflow;
+ NativeDemoUsageReadFacade(JdbcNativeDemoUsageRows rows,JdbcNativeDemoGenerationStore generations,NativeDemoUsageAuthority authority,
+                           ObjectProvider<DemoUsageApprovalWorkflow> workflow){
+  this.rows=Objects.requireNonNull(rows);
+  this.generations=Objects.requireNonNull(generations);
+  this.authority=Objects.requireNonNull(authority);
+  this.workflow=Objects.requireNonNull(workflow);
+ }
+ public Optional<DemoUsageApprovalWorkflow.Diagram> approvalDiagram(String id,String instanceId){
+  return rows.approvalDiagram(id,instanceId,workflow::getIfAvailable);
+ }
  public Page editCandidates(Map<String,Object> filters,int page,int size){return rows.editCandidates(filters,page,size);}
  public Page listForEdit(Map<String,Object> filters,int page,int size){return rows.listForEdit(filters,page,size);}
  public Page list(Map<String,Object> filters,int page,int size){return rows.list(filters,page,size);}

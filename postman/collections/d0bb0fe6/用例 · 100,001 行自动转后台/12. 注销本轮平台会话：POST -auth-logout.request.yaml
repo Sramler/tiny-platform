@@ -1,0 +1,40 @@
+$kind: http-request
+id: f85b18ef-639b-5961-a20a-eb2c71dcc602
+name: 12. 注销本轮平台会话：POST /auth/logout
+description: 注销本轮平台会话。在《用例运行指南》打开本用例，选用 tiny-platform dev 后开始运行。沿用原环境的平台账号。用例自动准备 AUTO 导出，读取实际下载并比对本机验收快照的 ID、产品编码和状态。
+url: "{{baseUrl}}/auth/logout"
+method: POST
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (run.boundaryEnabled !== true || !(run.opened)) { pm.execution.skipRequest(); } else {
+      if (run.boundaryEnabled !== true) { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("注销本轮平台会话", () => {
+      (() => {
+            if (run.verifyAll && pm.response.code === 200) {
+              pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\/html/i);
+            } else {
+              pm.response.to.have.status(302);
+              pm.expect(pm.response.headers.get('Location')).to.match(/\/login\?logout$/);
+            }
+            run.exportCompleted = run.phase === 'finished';
+            run.opened = false;
+          })();
+      run.phase = "closed";
+      save();
+      });
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 12000

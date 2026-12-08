@@ -87,9 +87,12 @@ public class WorkflowTaskPbacConfiguration {
             @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone) {
         Clock clock = Clock.systemUTC();
         return new WorkflowDeploymentDeletionExecutor(dataSource,transactionManager,releases,
-            new JdbcTenantRoleGrantFence(dataSource,ZoneId.of(storedTimeZone),clock),registry,clock,
-            record -> audit.log("PBAC_DECISION",Long.valueOf(record.scope().id()),null,null,
-                "TENANT",Long.valueOf(record.scope().id()),registry.requireExecutionPoint(record.invocation().executionPoint()).resourceType(),
+            new JdbcTenantRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcAuthorizationSourceProofReader(dataSource, ZoneId.of(storedTimeZone)),
+            registry, clock,
+            record -> audit.log("PBAC_DECISION",record.scope().kind() == com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM ? null : Long.valueOf(record.scope().id()),null,null,
+                record.scope().kind().name(),record.scope().kind() == com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM ? null : Long.valueOf(record.scope().id()),registry.requireExecutionPoint(record.invocation().executionPoint()).resourceType(),
                 registry.requireExecutionPoint(record.invocation().executionPoint()).action(),
                 mapper.writeValueAsString(Map.of("policyEpoch",record.policyEpoch(),"resourceId",record.invocation().resourceId(),
                     "subjectId",record.subjectId(),"grantIds",record.decision().grantIds(),"policyIds",record.decision().policyIds())),
@@ -103,9 +106,15 @@ public class WorkflowTaskPbacConfiguration {
             @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone) {
         Clock clock = Clock.systemUTC();
         return new WorkflowDefinitionExecutor(dataSource,transactionManager,releases,
-            new JdbcTenantRoleGrantFence(dataSource,ZoneId.of(storedTimeZone),clock),registry,clock,
-            record -> audit.log("PBAC_DECISION",Long.valueOf(record.scope().id()),null,null,
-                "TENANT",Long.valueOf(record.scope().id()),registry.requireExecutionPoint(record.invocation().executionPoint()).resourceType(),
+            new JdbcTenantRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcAuthorizationSourceProofReader(dataSource, ZoneId.of(storedTimeZone)),
+            registry, clock,
+            record -> audit.log("PBAC_DECISION",
+                record.scope().kind() == com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM ? null : Long.valueOf(record.scope().id()),
+                null, null, record.scope().kind().name(),
+                record.scope().kind() == com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM ? null : Long.valueOf(record.scope().id()),
+                registry.requireExecutionPoint(record.invocation().executionPoint()).resourceType(),
                 registry.requireExecutionPoint(record.invocation().executionPoint()).action(),
                 mapper.writeValueAsString(Map.of("policyEpoch",record.policyEpoch(),"resourceId",record.invocation().resourceId(),
                     "subjectId",record.subjectId(),"grantIds",record.decision().grantIds(),"policyIds",record.decision().policyIds())),
@@ -194,9 +203,12 @@ public class WorkflowTaskPbacConfiguration {
             @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone) {
         Clock clock = Clock.systemUTC();
         return new WorkflowDeploymentQueryExecutor(dataSource, transactionManager, releases,
-            new JdbcTenantRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock), registry, clock,
-            record -> audit.log("PBAC_DECISION", Long.valueOf(record.scope().id()), null, null,
-                "TENANT", Long.valueOf(record.scope().id()), "workflow-deployment", ((registry).requireExecutionPoints(Set.of("workflow-deployment.list")).action()),
+            new JdbcTenantRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcAuthorizationSourceProofReader(dataSource, ZoneId.of(storedTimeZone)),
+            registry, clock,
+            record -> audit.log("PBAC_DECISION", record.scope().kind() == com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM ? null : Long.valueOf(record.scope().id()), null, null,
+                record.scope().kind().name(), record.scope().kind() == com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM ? null : Long.valueOf(record.scope().id()), "workflow-deployment", ((registry).requireExecutionPoints(Set.of("workflow-deployment.list")).action()),
                 mapper.writeValueAsString(Map.of("policyEpoch", record.policyEpoch(), "subjectId", record.subjectId(),
                     "executionPoint", record.invocation().executionPoint(), "decidedAt", record.at())),
                 record.decision().outcome().name(), record.decision().reason()));
@@ -223,7 +235,8 @@ public class WorkflowTaskPbacConfiguration {
     public WorkflowTaskQueryExecutor workflowTaskQueryExecutor(DataSource dataSource,
             PlatformTransactionManager transactionManager, JdbcPolicyReleaseStore releases,
             OperationRegistry registry, AuthorizationAuditService audit, ObjectMapper mapper,
-            @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone) {
+            @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone,
+            java.util.List<com.tiny.platform.workflow.api.WorkflowDirectAssignment> directWorkflows) {
         Clock clock = Clock.systemUTC();
         return new WorkflowTaskQueryExecutor(dataSource, transactionManager, releases,
             new JdbcTenantRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
@@ -233,14 +246,15 @@ public class WorkflowTaskPbacConfiguration {
                 record.scope().kind().name(), record.scope().kind()==com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM?null:Long.valueOf(record.scope().id()), "workflow-task", ((registry).requireExecutionPoints(Set.of("workflow-task.list")).action()),
                 mapper.writeValueAsString(Map.of("policyEpoch", record.policyEpoch(), "subjectId", record.subjectId(),
                     "executionPoint", record.invocation().executionPoint(), "decidedAt", record.at())),
-                record.decision().outcome().name(), record.decision().reason()));
+                record.decision().outcome().name(), record.decision().reason()), new DirectAssignmentAuthority(directWorkflows, ZoneId.of(storedTimeZone)));
     }
 
     @Bean
     public WorkflowTaskCompletionExecutor workflowTaskCompletionExecutor(DataSource dataSource,
             PlatformTransactionManager transactionManager, JdbcPolicyReleaseStore releases,
             OperationRegistry registry, AuthorizationAuditService audit, ObjectMapper mapper, TaskService tasks, WorkflowInstanceStateExecutor instances,
-            @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone) {
+            @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone,
+            java.util.List<com.tiny.platform.workflow.api.WorkflowDirectAssignment> directWorkflows) {
         Clock clock = Clock.systemUTC();
         return new WorkflowTaskCompletionExecutor(dataSource, transactionManager, releases,
             new JdbcTenantRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
@@ -251,6 +265,6 @@ public class WorkflowTaskPbacConfiguration {
                 mapper.writeValueAsString(Map.of("policyEpoch", record.policyEpoch(), "resourceId", record.invocation().resourceId(),
                     "subjectId", record.subjectId(), "grantIds", record.decision().grantIds(),
                     "policyIds", record.decision().policyIds(), "decidedAt", record.at())),
-                record.decision().outcome().name(), record.decision().reason()), tasks, instances);
+                record.decision().outcome().name(), record.decision().reason()), tasks, instances, new DirectAssignmentAuthority(directWorkflows, ZoneId.of(storedTimeZone)));
     }
 }

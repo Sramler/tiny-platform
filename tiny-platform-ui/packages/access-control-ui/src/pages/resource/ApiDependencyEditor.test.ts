@@ -1,4 +1,5 @@
 import { resourcePresentationKey } from '../../composables/resourcePresentation'
+import type { HttpResourceAttributes, OperationResourceAttributes } from '../../api/carrier'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref, nextTick } from 'vue'
 import { beforeEach, expect, it, vi } from 'vitest'
@@ -93,6 +94,55 @@ it('exposes deployment execution attributes for an associated API without anothe
  }}})
  await flushPromises();expect(wrapper.findComponent({name:'HttpResourceAttributesPanel'}).props('attributes')).toEqual(attributes)
  expect(api.listCarriers).toHaveBeenCalledWith('API_ENDPOINT',expect.objectContaining({limit:50,offset:0}));wrapper.unmount()
+})
+
+it('shows only the verified execution dependency for this button and scope, without governance access', async () => {
+  writeAllowed.value = false
+  const platformPoint = 'demo.usage.native.platform.generate.commit'
+  const tenantPoint = 'demo.usage.native.tenant.generate.commit'
+  const action = 'platform:demo:generate'
+  const operation = (executionPoint: string, workloadCode: string): OperationResourceAttributes => ({
+    status: 'REGISTERED', executionPoint, action, attributes: [], resourceType: 'job', coverage: 'DIRECT_ENTRY_ONLY', workloadDependencies: [
+      { executionPoint, workloadCode, displayName: '测试数据生成服务', phase: 'SUBMIT' },
+    ],
+  })
+  const variant = { bindingId: 'generate', scope: 'PLATFORM_OR_TENANT', method: 'POST', template: '/demo/commit',
+    platformExecutionPoint: platformPoint, tenantExecutionPoint: tenantPoint, resourceExpression: 'job', credentialAdmission: 'FINAL_PEP',
+    platformOperation: operation(platformPoint, 'demo-generator'), tenantOperation: operation(tenantPoint, 'tenant-service') }
+  const link = { apiEndpointId: 7, purpose: 'EXECUTE', authorizationRelation: 'CURRENT_ACTION', businessAction: action,
+    actualAction: action, validationStatus: 'VALID' }
+  const setView = (validationStatus: string, variants: HttpResourceAttributes['variants'] = [variant], executionPoint: string | null = null) => {
+    api.getApiDependencies.mockResolvedValue(dependencyView({ revision: '1', declared: true, links: [{ ...link, executionPoint, validationStatus }],
+      endpoints: [{ id: 7, enabled: true, httpResource: { status: 'REGISTERED', attributesAvailable: true, variants } }] }))
+  }
+  setView('VALID')
+  const wrapper = mount(Editor, { props: { owner: 'UI_ACTION', ownerId: 9 }, global: { stubs: { ...stubs,
+    'a-table': { props: ['dataSource'], template: '<div><slot v-for="record in dataSource" name="expandedRowRender" :record="record" /></div>' },
+  } } })
+  await flushPromises()
+  expect(wrapper.text()).toContain('测试数据生成服务（demo-generator）')
+  expect(wrapper.text()).not.toContain('tenant-service')
+  setView('UNRESOLVED')
+  await wrapper.setProps({ ownerId: 10 })
+  await flushPromises()
+  expect(wrapper.text()).toContain('后台服务依赖声明未提供')
+  expect(wrapper.text()).not.toContain('demo-generator')
+  setView('VALID', [variant, { ...variant, bindingId: 'another' }])
+  await wrapper.setProps({ ownerId: 11 })
+  await flushPromises()
+  expect(wrapper.text()).not.toContain('demo-generator')
+  const commands = [{ commandKey: 'GENERATE', platformOperation: variant.platformOperation }]
+  setView('VALID', [{ ...variant, executionCommands: commands }])
+  await wrapper.setProps({ ownerId: 12 })
+  await flushPromises()
+  expect(wrapper.text()).not.toContain('demo-generator')
+  setView('VALID', [{ ...variant, executionCommands: commands }], platformPoint)
+  await wrapper.setProps({ ownerId: 13 })
+  await flushPromises()
+  expect(wrapper.text()).toContain('demo-generator')
+  expect(api.listCarriers).not.toHaveBeenCalled()
+  expect(api.saveApiDependencies).not.toHaveBeenCalled()
+  wrapper.unmount()
 })
 
 it('allows the dedicated association action without attribute-edit presentation and stops an open draft after withdrawal',async()=>{

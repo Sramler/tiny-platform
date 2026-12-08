@@ -8,6 +8,21 @@ export const requestScripts = item => (item.event ?? []).map(event => ({
   code: event.script.exec.join('\n'), language: 'text/javascript'
 }));
 
+export function verifyExportBoundaryRedirects(cloud, folderNames) {
+  assert.equal(folderNames.length,2,'Expected the synchronous and asynchronous export cases');
+  assert.notEqual(folderNames[0],folderNames[1],'Export cases must use distinct folders');
+  for (const name of folderNames) {
+    const folders = cloud.items.filter(item => item.name === name && Array.isArray(item.items));
+    assert.equal(folders.length,1,'Expected exactly one export folder: ' + name);
+    for (const path of ['/login','/auth/logout']) {
+      const label = name + ' / POST ' + path;
+      const requests = folders[0].items.filter(item => item.method === 'POST' && item.url === '{{baseUrl}}' + path);
+      assert.equal(requests.length,1,'Expected exactly one request: ' + label);
+      assert.equal(requests[0].settings?.followRedirects,false,label + ' requires settings.followRedirects=false');
+    }
+  }
+}
+
 function pendingRenames(expected, actual, path) {
   assert.equal(actual.length,expected.length,path + ' item count');
   const changes = [];

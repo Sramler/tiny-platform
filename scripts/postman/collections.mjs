@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { annotation, compare } from './inventory.mjs';
+import { oauthRenameSteps } from './oauth-rename.mjs';
+import { approvalLifecycleSteps } from './approval-lifecycle.mjs';
+import { exportTestDataScenarios } from './export-test-data.mjs';
+import { createExportFlowRequests, exportFlowRequestFolderName } from './export-flow-requests.mjs';
 
 const namespace = Buffer.from('3daf588a80504c2ba222969119132a3a', 'hex');
 export function uuid(name) {
@@ -22,6 +26,9 @@ const ends = (s, list) => list.some(suffix => s.endsWith(suffix));
 const variable = key => '{{' + key + '}}';
 const pair = (key, value) => ({ key, value });
 const identitySpec = JSON.parse(readFileSync(new URL('../../postman/specs/identity-projections.openapi.json', import.meta.url), 'utf8'));
+const exportDeliverySpec = JSON.parse(readFileSync(new URL('../../postman/specs/export-delivery.openapi.json', import.meta.url), 'utf8'));
+const demoGenerationSpec = JSON.parse(readFileSync(new URL('../../postman/specs/demo-generation.openapi.json', import.meta.url), 'utf8'));
+const generationInputSchema = demoGenerationSpec.components.schemas.GenerationInput;
 
 function addIdentityResponse(route, item, add, exampleName) {
   const operation = identitySpec.paths[route.path][route.method.toLowerCase()];
@@ -53,6 +60,9 @@ function group({ path, module, protocol }) {
   else if (starts(path, ['/self/', '/auth/']) || ['/csrf', '/login', '/'].includes(path)) scope = '认证与本人会话';
   else if (starts(path, ['/demo/', '/console', '/metrics/', '/idempotent']) || path.includes('token-debug')) scope = '运维与条件接口';
   if (!(module in domains)) throw new Error('Unknown API module: ' + module);
+  if (module === 'tiny-export' && (path === '/demo/export-usage' || path.startsWith('/demo/export-usage/'))) {
+    return [scope, '导出测试数据', '生成与数据维护'];
+  }
   const segments = path.split('/').filter(p => p && !p.startsWith('{'));
   if (['platform', 'sys', 'self'].includes(segments[0])) segments.shift();
   return [scope, domains[module], segments.slice(0,2).join('/') || 'root'];
@@ -111,9 +121,9 @@ function types(classes) {
 function protocolBody(route, request) {
   const { path, method } = route;
   let fields;
-  if (['/auth/login', '/login'].includes(path) && method === 'POST') {
+  if (path === '/login' && method === 'POST') {
     fields = [pair('username', variable('username')), pair('password', variable('password'))];
-    if (path === '/auth/login') fields.push({ ...pair('tenantCode', variable('tenantCode')), disabled: true,
+    if (route.module !== 'tiny-web') fields.push({ ...pair('tenantCode', variable('tenantCode')), disabled: true,
       description: '租户登录时显式启用；省略表示尝试平台登录，后端仍校验资格。' });
   } else if (ends(path, ['/oauth2/token', '/oauth2/introspect', '/oauth2/revoke'])) {
     fields = path.endsWith('/token') ? [pair('grant_type',variable('grantType')), pair('code',variable('authorizationCode')),
@@ -428,6 +438,7 @@ function sessionManagementContract(route, item, add) {
 function exportContract(route, item, add) {
   const task = route.method === 'GET' && route.path.match(/^\/(sys|platform)\/export\/tasks(\/\{taskId\})?$/);
   const prepare = route.method === 'POST' && route.path.match(/^\/export\/prepare\/(async|sync)$/);
+  const deliveryOperation = exportDeliverySpec.paths[route.path]?.[route.method.toLowerCase()];
   const submit = route.method === 'POST' && route.path === '/export/async';
   const download = route.method === 'GET' && route.path === '/export/task/{taskId}/download';
   const sync = route.method === 'POST' && route.path === '/export/sync';
@@ -442,13 +453,13 @@ function exportContract(route, item, add) {
   let body, input, notes, assertion, accept = 'application/json';
   const code = submit ? 202 : 200;
   if (task) {
-    const row = {id,taskId:id,recordedRequester:'demo-user',status:'PENDING',progress:0,
-      totalRows:'0',processedRows:'0',sheetCount:1,createdAt:'2026-12-02T13:00:00',updatedAt:'2026-12-02T13:00:00'};
+    const row = {id,taskId:id,recordedRequester:'demo-user',status:'DELIVERED',progress:100,
+      totalRows:'1',processedRows:'1',sheetCount:1,createdAt:'2026-12-02T13:00:00',updatedAt:'2026-12-02T13:00:00'};
     if (task[1] === 'sys') row.tenantId = '3';
     body = task[2] ? row : [row];
     notes = '使用' + (task[1] === 'sys' ? '租户' : '平台') + '活动作用域，无查询参数或请求体。'
       + (task[2] ? 'taskId 必填，取异步提交返回的 UUID 或 Location 末段。' : '返回当前权限和作用域可见的任务数组。')
-      + 'status 和 progress 表示任务状态和进度。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。';
+      + 'status 为 DELIVERED 时表示文件已完整交付，后台清理后任务仍可查询并保留进度与行数。PUBLISHED 表示文件已发布，可按权限下载。EXPIRED 表示到期。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。';
     assertion = task[2] ? "pm.expect(body.taskId).to.be.a('string').and.not.empty; pm.expect(body.status).to.be.a('string');"
       : "pm.expect(body).to.be.an('array');";
   } else if (prepare) {
@@ -463,6 +474,15 @@ function exportContract(route, item, add) {
       + 'request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。'
       + '将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。';
     assertion = "pm.expect(body.previewId).to.be.a('string').and.not.empty; pm.expect(body.mode).to.eql('" + body.mode + "'); pm.expect(body.inputHash).to.match(/^[0-9a-f]{64}$/);";
+    if (deliveryOperation) {
+      input.delivery = 'AUTO';
+      notes = deliveryOperation.description + ' 使用当前会话的 exportActorId 和活动租户的 exportScopeId。平台会话传 PLATFORM 和 null。确认时只提交同一次准备返回的 previewId 和 commandId。';
+      const modes = exportDeliverySpec.components.schemas.Prepared.properties.mode.enum;
+      assertion = "const sent = JSON.parse(pm.variables.replaceIn(pm.request.body.raw)); pm.expect(body.commandId).to.eql(sent.commandId); pm.expect(body.previewId).to.be.a('string').and.not.empty; pm.expect(body.mode).to.be.oneOf(sent.delivery === 'AUTO' ? "
+        + JSON.stringify(modes) + " : ['ASYNC']); pm.expect(body.inputHash).to.match(/^[0-9a-f]{64}$/);";
+    } else {
+      notes += ' 显式同步导出最多支持 100,000 行和 2,500,000 个值单元格。超限时返回 422，自动交付请使用 delivery=AUTO 的准备请求。';
+    }
   } else if (submit) {
     input = commit;
     body = {taskId:id,scopeType:'TENANT',scopeId:'3',subjectId:'42',status:'PENDING',authorityUntil:'2026-12-02T05:10:00Z'};
@@ -475,6 +495,7 @@ function exportContract(route, item, add) {
       : 'taskId 必填，取已完成、未过期且仍有权下载的任务 UUID。无查询参数或请求体。';
     notes += ' 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。';
   }
+  if (submit || sync) notes += ' ' + exportDeliverySpec.paths[submit ? '/export/async' : '/export/sync'].post.description;
   request.description = '使用获准的同源会话 Cookie' + (route.method === 'POST' ? '及同一会话的 CSRF。' : '。')
     + '\n\n' + notes + '\n\n示例标识为虚构，执行前替换。';
   request.header.push(pair('Accept',accept));
@@ -489,6 +510,22 @@ function exportContract(route, item, add) {
   const example = item.response.at(-1);
   for (const parameter of example.originalRequest.url.variable) parameter.value = id;
   if (submit) example.header.push(pair('Location',taskPath));
+  if (prepare && deliveryOperation) {
+    saveExample(route, item, '自动选择直接下载（虚构数据）', 200, 'OK', {...body, mode:'SYNC'}, input);
+    const {delivery, ...legacy} = input;
+    saveExample(route, item, '兼容既有异步准备（虚构数据）', 200, 'OK', body, legacy);
+    const capacity = deliveryOperation.responses['422'].content['application/problem+json'].example;
+    saveExample(route, item, '导出范围超过后台容量（虚构数据）', 422, 'Unprocessable Content', capacity, input);
+    item.response.at(-1).header.find(header => header.key === 'Content-Type').value = 'application/problem+json';
+  }
+  if (submit || sync) {
+    const retention = exportDeliverySpec.components.responses.RetentionCapacityExhausted.content['application/problem+json'].example;
+    saveExample(route, item, '导出保留空间不足（虚构数据）', 429, 'Too Many Requests', retention, input);
+    item.response.at(-1).header.find(header => header.key === 'Content-Type').value = 'application/problem+json';
+    const failure = exportDeliverySpec.components.responses.DelegationProofTooLarge.content['application/problem+json'].example;
+    saveExample(route, item, '导出授权凭证超出容量（虚构数据）', 500, 'Internal Server Error', failure, input);
+    item.response.at(-1).header.find(header => header.key === 'Content-Type').value = 'application/problem+json';
+  }
   if (accept === xlsx) {
     example.header.push(pair('Content-Type',xlsx),pair('Content-Disposition','attachment; filename="owned.xlsx"'),
       pair('X-Content-Type-Options','nosniff'));
@@ -998,7 +1035,7 @@ function sessionContract(route, item, add) {
     const binding = route.path.endsWith('/totp-bind');
     request.description = (loginPage ? '打开登录页面。' : '使用已通过密码校验的同源会话，打开' + (binding ? 'TOTP 绑定' : 'TOTP 验证') + '页面。')
       + '无路径参数和请求体。查询参数 redirect 可选，传入同源站内路径，默认 /。';
-    if (loginPage) request.description += 'error 和 message 是可选的页面提示字符串。登录凭据通过 POST /auth/login 提交。';
+    if (loginPage) request.description += 'error 和 message 是可选的页面提示字符串。登录凭据通过 POST /login 提交。';
     request.description += '\n\n开发配置返回 302，Location 指向配置的 Vite 页面并携带处理后的查询参数。生产配置转发到 SPA，返回 200 和 HTML。页面操作继续通过浏览器完成。';
     request.header.push(pair('Accept','text/html'));
     if (loginPage) {
@@ -1067,9 +1104,9 @@ function sessionContract(route, item, add) {
     add('test', ["pm.test('表单验证后进入启动页', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location') || '').to.match(/(?:^|\\/)bootstrap(?:[?]|$)/); });"]);
     return;
   }
-  if (token === 'POST /auth/login') {
+  if (token === 'POST /login' && route.module !== 'tiny-web') {
     request.description = [
-      '使用用户名和密码开始 Web Session 登录。',
+      '主应用使用 GET /login 打开登录页，通过本请求 POST /login 提交凭据并建立 Web 会话。原 POST /auth/login 已移除。',
       '请求体使用 application/x-www-form-urlencoded。username、password 必填，仅在本地私有变量填写。tenantCode 可选：租户登录填有效租户编码，平台登录省略该字段。redirect 可选，填站内相对路径，例如 /。',
       '点击 Send 时，前置脚本自动从同源 GET /csrf 获取 token，并在同一 Cookie 会话中发送响应指定的 CSRF 请求头。登录无需开启 allowWrites。',
       '此接口通过 Location 导航。302 可能跳转到目标页、TOTP 验证或绑定页，或者 /login?error=true。不能只凭 302 判断登录成功。完成所需 MFA 后，使用同一 Cookie 会话请求 GET /sys/users/current 确认身份。',
@@ -1090,7 +1127,7 @@ function sessionContract(route, item, add) {
       code:302, status:'Found', originalRequest:tenantRequest,
       header:[pair('Location','/self/security/totp-verify?redirect=%2F')], body:''});
     saveExample(route, item, '未携带 CSRF 请求头', 403, 'Forbidden',
-      {timestamp:'2026-12-02T06:32:49Z', status:403, error:'Forbidden', message:'Forbidden', path:'/auth/login'});
+      {timestamp:'2026-12-02T06:32:49Z', status:403, error:'Forbidden', message:'Forbidden', path:'/login'});
     item.response.at(-1).header = [pair('Content-Type','application/json')];
     item.response.at(-1).originalRequest.header.push(pair('Accept','application/json'));
     add('test', ["pm.test('登录返回导航响应', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.be.a('string').and.not.empty; });",
@@ -1332,7 +1369,7 @@ function platformRoleApprovalContract(route, item, add) {
     requestedAt:'2026-12-02T11:00:00',requestedEndTime:null,reason,allowedActions:['cancel']};
   const reviewed = status => ({...row,status,reviewedBy:'44',reviewedAt:'2026-12-02T11:10:00',
     reviewComment:comment,allowedActions:[],...(status === 'APPLIED' ? {appliedAt:'2026-12-02T11:10:00'} : {})});
-  const submitNotes = 'Body：targetUserId 从账号搜索结果取得，roleIds 取选中的角色 ID，actionType 为 GRANT 或 REVOKE。reason 可用于说明申请。'
+  const submitNotes = 'Body：targetUserId 从账号搜索结果取得，roleIds 取选中的角色 ID，actionType 为 GRANT 或 REVOKE。reason 可用于说明申请。仅用于流程候选的角色会在预校验的 workflowCandidates 中显示流程用途；核对后按返回摘要确认。'
     + ' GRANT 可传 requestedEndTime，使用带 Z 或偏移、秒精度的绝对时间。REVOKE 须对每个 roleId 提供 assignmentTargets 中的一条确切关系，assignmentId 和 expectedRevision 均为字符串。需要激活审查时传 activationReviewDigest。';
   const contract = {
     'GET ': ['Query：page 从 0 开始，size 默认 20，targetUserId 和 status 可省略。返回分页 content。记录 id 用于详情和后续决定操作。', {content:[row],totalElements:'1',totalPages:1,pageNumber:0,pageSize:20}],
@@ -1772,6 +1809,68 @@ function carrierDirectoryContract(route,item,add) {
   add('test',['pm.test("资源目录响应符合契约", () => { pm.response.to.have.status(' + status + '); ' + check + ' });']);
 }
 
+function workloadDependencyContract(route, item) {
+  const role = route.path === '/sys/roles/{id}/navigation-grants';
+  const endpoints = new Map([
+    ['/sys/api-endpoints', 'Array.isArray(body) ? body : body.content'],
+    ['/sys/api-endpoints/{id}', '[body]'],
+    ['/sys/api-endpoints/{id}/edit', '[body]'],
+    ['/sys/ui-actions/{id}/api-dependencies', 'body.endpoints'],
+    ['/sys/menus/{id}/api-dependencies', 'body.endpoints'],
+    ['/sys/menus/{id}/usage-references', 'body.endpoints'],
+  ]);
+  if (!(role && ['GET', 'PUT'].includes(route.method)) && !(route.method === 'GET' && endpoints.has(route.path))) return;
+  const source = role ? 'nodes[].workloadDependencies' : 'httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies';
+  item.request.description += '\n\n后台执行依赖：' + source
+    + ' 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。';
+  if (route.path.startsWith('/sys/api-endpoints')) {
+    for (const example of item.response) {
+      const body = JSON.parse(example.body);
+      for (const entry of Array.isArray(body) ? body : body.content ?? [body]) {
+        entry.httpResource = {status:'UNREGISTERED', attributesAvailable:false, variants:[]};
+      }
+      example.body = JSON.stringify(body, null, 2);
+    }
+  }
+  const test = item.event.find(event => event.listen === 'test').script.exec;
+  test.push(
+    'pm.test("后台依赖按执行点返回只读声明", () => {',
+    '  const body = pm.response.json();',
+    '  function check(owner, point) {',
+    '    pm.expect(owner.workloadDependencies).to.be.an("array");',
+    '    for (const dependency of owner.workloadDependencies) {',
+    '      for (const key of ["executionPoint", "workloadCode", "displayName"]) pm.expect(dependency[key], key).to.be.a("string").and.not.empty;',
+    '      pm.expect(dependency.phase).to.eql("SUBMIT");',
+    '      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);',
+    '    }',
+    '  }',
+    ...(role ? ['  for (const node of body.nodes) check(node);'] : [
+      '  const endpoints = ' + endpoints.get(route.path) + ';',
+      '  for (const endpoint of endpoints) {',
+      '    for (const variant of endpoint.httpResource.variants) {',
+      '      for (const group of [variant, ...variant.executionCommands]) {',
+      '        for (const operation of [group.tenantOperation, group.platformOperation]) if (operation) check(operation, operation.executionPoint);',
+      '      }',
+      '    }',
+      '  }',
+    ]),
+    '});'
+  );
+  if (route.method !== 'GET' || !(role || route.path === '/sys/api-endpoints/{id}')) return;
+  const executionPoint = 'demo.usage.native.platform.generate.commit';
+  const workloadDependencies = [{executionPoint, workloadCode:'demo-generator', displayName:'测试数据生成服务', phase:'SUBMIT'}];
+  const body = role
+    ? {...JSON.parse(item.response[0].body), nodes:[{key:'UI_ACTION:31', title:'生成测试数据', workloadDependencies}]}
+    : {id:'71', kind:'API_ENDPOINT', method:'POST', uri:'/demo/export-usage/commit/generate', httpResource:{variants:[{
+      method:'POST', template:'/demo/export-usage/commit/generate', platformOperation:{executionPoint, workloadDependencies}, executionCommands:[]}]}};
+  saveExample(route, item, '提交生成所需服务（响应字段节选，虚构 ID）', 200, 'OK', body);
+  const url = item.response.at(-1).originalRequest.url;
+  const id = role ? '7' : '71';
+  url.raw = url.raw.replace('/:id', '/' + id);
+  url.path = url.path.map(part => part === ':id' ? id : part);
+  url.variable = [];
+}
+
 function operationVerificationContract(route,item,add) {
   const config = route.path === '/sys/api-endpoints/{id}/operation-verification';
   const self = route.path === '/self/security/operation-verification';
@@ -1952,10 +2051,10 @@ function workflowDefinitionContract(route,item,add) {
   const contract = {
     'GET /process/definition/{processDefinitionId}/xml': ['Path processDefinitionId 取流程定义列表 content[].id。响应 bpmnXml 是 XML 字符串，用于查看定义。',{success:true,bpmnXml:xml}],
     'DELETE /process/definition/{processDefinitionId}': ['Path processDefinitionId 取所选定义，使用租户活动作用域。无请求体。删除不会级联删除运行中的实例或同部署的其他定义。',{success:true,message:'流程定义删除成功'}],
-    'GET /process/deployments': ['Query name、source 可省略，page 从 0 开始，size 默认 20。使用当前租户作用域，响应 content[].id 用于部署操作。',
+    'GET /process/deployments': ['Query name、source 可省略，page 从 0 开始，size 默认 20。平台会话仅查询平台部署，租户会话仅查询当前租户部署。响应 content[].id 用于部署操作。',
       {content:[deployment],totalElements:'1',number:0,size:20}],
     'POST /process/deploy': ['Body 是 JSON，只提交 name 和 bpmnXml，其中 bpmnXml 为完整 XML 字符串。成功返回 deploymentId。',{success:true,deploymentId:deployment.id,message:'流程部署成功'},{name:deployment.name,bpmnXml:xml}],
-    'DELETE /process/deployment/{deploymentId}': ['Path deploymentId 取部署列表 content[].id。无请求体。仅删除获准且没有实例或业务历史的部署。',{success:true,message:'部署删除成功'}],
+    'DELETE /process/deployment/{deploymentId}': ['Path deploymentId 取部署列表 content[].id。无请求体。仅删除当前作用域内通过授权的部署。存在实例、业务历史，或仍关联平台流程模型的部署返回 409。',{success:true,message:'部署删除成功'}],
     'POST /process/validate': ['Body 为原始 BPMN XML，Content-Type 为 application/xml，与前端校验调用一致。通过 valid 判断是否通过，warnings 提供附加信息。',result],
     'POST /process/fix-validation-errors': ['Body 为原始 BPMN XML。读取 fixedBpmnXml 获取规范化结果；此请求只处理内容。',{...result,fixedBpmnXml:xml}],
     'POST /process/instance/{instanceId}/suspend': ['Path instanceId 取实例列表 ID。无请求体。成功后刷新实例状态。',{success:true,message:'流程实例已挂起'}],
@@ -2019,10 +2118,10 @@ function workflowRuntimeContract(route,item,add) {
     'GET /process/instances': ['Query 可选 instanceId、processKey、state。page 从 0 开始，size 默认 20。content[].id 用于实例操作。allowedActions 用于展示。',
       page([{id:instanceId,processDefinitionId:definitionId,processKey:'example_process',processDefinitionName:'演示流程',
         recordTenantId:'3',suspended:false,state:'ACTIVE',allowedActions:[]}])],
-    'GET /process/tasks': ['Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。content[].id 为任务 ID。',
+    'GET /process/tasks': ['Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。查询本人已指派待办时使用当前登录人的 assignee 和 status=assigned，已启用指派授权的流程返回本人被直接指派的有效任务，以及当前平台角色有资格办理的共享候选任务。content[].id 为任务 ID。',
       page([{id:taskId,name:'演示任务',assignee:'',createTime:'',dueDate:'',priority:50,processInstanceId:instanceId,recordTenantId:'3',allowedActions:[]}])],
     'POST /process/task/{taskId}/claim': ['Path taskId 取任务列表，无请求体。领取后重新查询任务。',{success:true,message:'任务已领取'}],
-    'POST /process/task/{taskId}/complete': ['Path taskId 取已领取任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。',{success:true,message:'任务完成'},{}],
+    'POST /process/task/{taskId}/complete': ['Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=approved 或 rejected，批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。',{success:true,message:'任务完成'},{}],
     'GET /process/history/instances': ['Query 可选 processInstanceId、processKey、ended；page 从 0 开始，size 默认 20。响应 content 为历史实例摘要。',page([])],
     'GET /process/history/tasks': ['Query processInstanceId 必填，取实例或历史实例列表的 id。ended 可选，page 从 0 开始，size 默认 20。',page([])],
     'GET /process/instance/{instanceId}/cancellation-preview': ['Path instanceId 取待取消实例。返回 definitionId、engineRevision、requestRevision、authorityStamp 和 authorityUntil，提交取消前需检查此预览。',preview],
@@ -2549,7 +2648,7 @@ function workloadSourceContract(route,item,add) {
     'GET ': ['无 Query 或 Body。返回可见提案数组，proposalId 用于读取提案。',[proposal]],
     'GET /workloads': ['Query targetScopeType 必填。PLATFORM 省略 targetScopeId，TENANT 同时传正整数 targetScopeId。响应 items 供选择，actions 提供可选动作和字段；headRevision 用于提案，currentSource 用于撤销。',
       {items:[{principalId,headRevision:'4',currentSource:{sourceId,generation:'1',revision:'3',status:'ACTIVE',...dates},allowedActions:[],conditionalActions:[]}],actions:[]}],
-    'POST /proposals': ['Body：principalId 和 expectedHeadRevision 取同一候选记录。startsAt、endsAt 为带时区的时间。grants 中的 action、resourceType 取目录，按所选目标作用域填 scopeType 和 scopeId，conditionDocument 为 JSON 文档字符串。',proposal,draft],
+    'POST /proposals': ['Body：principalId 和 expectedHeadRevision 取同一候选记录。startsAt、endsAt 为带时区的时间。demo-generator 的单项平台生成授权和 export-worker 沿用既有范围的平台导出授权可显式提交 untilRevoked=true、endsAt=null，仍须独立审批。grants 中的 action、resourceType 取目录，按所选目标作用域填 scopeType 和 scopeId，conditionDocument 为 JSON 文档字符串。',proposal,draft],
     'GET /proposals/{id}': ['Path id 取列表中的 proposalId。审阅定义后，使用同一提案响应中的 definitionSha256 与 expectedHeadRevision。',proposal],
     'POST /proposals/{id}/approve': ['Path id 取已审阅提案的 proposalId。Body 只传审阅过的 definitionSha256 和 expectedHeadRevision。由获准审批人在其会话中提交。',receipt,{definitionSha256:digest,expectedHeadRevision:'4'}],
     'POST /revoke': ['Body sourceId、generation、expectedRevision 来自同一个 currentSource，其中 expectedRevision 对应 revision。reason 为撤销理由。提交后重新读取目录。',receipt,{sourceId,generation:'1',expectedRevision:'3',reason:'演示撤销'}],
@@ -2576,7 +2675,7 @@ function workloadSourceContract(route,item,add) {
   add('test',['pm.test("工作负载来源响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); ' + check + ' });']);
 }
 
-function demoExportUsageReservationContract(route, item) {
+function demoExportUsageReservationContract(route, item, add) {
   const base = '/demo/export-usage/reserve/generate';
   const reserve = route.method === 'POST' && route.path === base;
   const read = route.method === 'GET' && route.path === base + '/{commandId}';
@@ -2586,21 +2685,22 @@ function demoExportUsageReservationContract(route, item) {
   const commandId = '00000000-0000-4000-8000-000000000051';
   const jobId = '00000000-0000-4000-8000-000000000052';
   const expiresAt = '2026-12-02T12:05:00Z';
-  const input = {firstDate:'2026-12-02',days:1,rowsPerDay:2,productCode:'DEMO'};
+  const [input, targetInput] = generationInputSchema.examples;
   const scope = {expectedActorId:'7',expectedScopeType:'TENANT',expectedScopeId:'11'};
   request.header.push(pair('Accept','application/json'));
   request.description = '使用有权限的同源会话。无查询参数。';
   let exampleInput;
   if (read) {
     request.url.variable[0].value = variable('demoCommandId');
-    request.description += '\n\n路径 commandId 必填，为原预留请求的小写 UUID。无请求体。预留响应丢失时用原 UUID 查询。';
+    request.description += '\n\n路径 commandId 必填，为本人的原命令小写 UUID。无请求体。显式预留和直接 prepare 的命令都可在原作用域读取。响应丢失时用原 UUID 查询 preparation，按其中的 previewId 和原 commandId 恢复提交。结果未确认时继续使用原命令。';
   } else {
     request.description += '\n\nJSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）和 expectedScopeId（租户 ID 字符串，平台传 null）。启用 allowWrites 后前置脚本取得 CSRF。';
     exampleInput = {commandId,...scope};
     const template = {commandId:variable('demoCommandId'),...scope,
       expectedActorId:variable('demoActorId'),expectedScopeId:variable('demoScopeId')};
     if (reserve) {
-      request.description += '\n\n首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）、rowsPerDay（整数 1–2000）和 productCode（非空字符串，最多 64 字符）。总行数最多 10000。expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。';
+      request.description += '\n\n首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）和 rowsPerDay（整数 1–10000）。产品编码由服务端按命令生成。'
+        + generationInputSchema.description + 'expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。';
       Object.assign(exampleInput,{input,expiresAt});
       Object.assign(template,{input,expiresAt:variable('demoReservationExpiresAt')});
     } else {
@@ -2611,10 +2711,26 @@ function demoExportUsageReservationContract(route, item) {
   }
   request.description += '\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。';
   saveExample(route,item,cancel?'预留已取消（虚构数据）':'读取预留（虚构数据）',200,'OK',
-    {plan:{jobId,commandId,productCode:input.productCode,expectedRows:2,firstRowId:'42',lastRowId:'43',
+    {plan:{jobId,commandId,productCode:input.productCode ?? ('DEMO-' + commandId),expectedRows:'2',firstRowId:'42',lastRowId:'43',
       inputHash:'a'.repeat(64),definitionHash:'b'.repeat(64)},status:cancel?'CANCELLED':'RESERVED',
       expiresAt,sourceHash:'c'.repeat(64),releaseEpoch:'1',preparation:null},exampleInput);
   if (!reserve) item.response.at(-1).originalRequest.url.variable[0].value = read ? commandId : jobId;
+  if (reserve) {
+    const targetPlan = {jobId,commandId,productCode:targetInput.productCode ?? ('DEMO-' + commandId),expectedRows:String(targetInput.targetRows),
+      firstRowId:'42',lastRowId:String(42 + targetInput.targetRows - 1),inputHash:'d'.repeat(64),definitionHash:'e'.repeat(64)};
+    saveExample(route,item,'指定十万行的预留（虚构数据）',200,'OK',
+      {plan:targetPlan,status:'RESERVED',expiresAt,sourceHash:'c'.repeat(64),releaseEpoch:'1',preparation:null},
+      {...exampleInput,input:targetInput});
+    add('test', [
+      "pm.test('预留命令和行数与本次输入一致', () => {",
+      "  pm.response.to.have.status(200);",
+      "  const request = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+      "  const input = request.input, plan = pm.response.json().plan;",
+      "  pm.expect(plan.commandId).to.eql(request.commandId);",
+      "  pm.expect(String(plan.expectedRows)).to.eql(String(input.targetRows || input.days * input.rowsPerDay));",
+      "});"
+    ]);
+  }
 }
 
 function demoExportUsageGenerationContract(route, item, add) {
@@ -2649,13 +2765,14 @@ function demoExportUsageGenerationContract(route, item, add) {
       : "pm.expect(body.generationRevision).to.be.a('string'); pm.expect(body.dispatchRevision).to.be.a('string');") + " });"]);
 }
 
-function demoExportUsageConfirmationContract(route, item) {
+function demoExportUsageConfirmationContract(route, item, add) {
   const operation = route.method + ' ' + route.path;
-  const prepare = 'POST /demo/export-usage/prepare/{verb:create|update|delete|clear|generate}';
-  const commit = 'POST /demo/export-usage/commit/{verb:create|update|delete|clear|generate}';
+  const prepare = 'POST /demo/export-usage/prepare/{verb:create|update|delete|bulk-delete|generate}';
+  const commit = 'POST /demo/export-usage/commit/{verb:create|update|delete|bulk-delete|generate}';
   const result = 'GET /demo/export-usage/commands/{verb:create|update}/{commandId}/result';
   if (![prepare,commit,result].includes(operation)) return;
   const request = item.request;
+  request.url.variable.find(param => param.key === 'verb').value = 'update';
   request.header.push(pair('Accept','application/json'));
   request.description = '使用当前有授权的同源会话。无查询参数。';
   const commandId = '00000000-0000-4000-8000-000000000047';
@@ -2664,10 +2781,12 @@ function demoExportUsageConfirmationContract(route, item) {
   const updateInput = {id:'42',expectedRevision:'3',definition:{description:'导出演示更新'}};
   let input;
   if (operation === prepare) {
-    request.description += '\n\n路径 verb 必填，取 create、update、delete、clear 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。'
+    request.description += '\n\n路径 verb 必填，取 create、update、delete、bulk-delete 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。'
       + '\n\ninput 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。'
       + 'update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。'
-      + 'delete 或 clear 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，clear 为 1–64 个不同目标。generate 传 firstDate（YYYY-MM-DD）、days（1–366）、rowsPerDay（1–2000）和 productCode（非空，最多 64 字符），计划总行数最多 10000。'
+      + '\n\n单据流转也使用 update。input 传 id、expectedRevision、transition。transition 为 SUBMIT 或 WITHDRAW。使用同一作用域的更新权限。提交创建本轮审批实例，并将待办直接指派给当前作用域配置的审核人。待审核时申请人可撤回，审核人按待办权限直接办理，由流程结果回写单据状态。'
+      + 'delete 或 bulk-delete 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，bulk-delete 为 1–64 个不同目标。generate 直接传 firstDate、days、rowsPerDay 和可选的 targetRows，产品编码由服务端按命令生成，无需先调用预留接口。'
+      + generationInputSchema.description
       + '\n\n返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。';
     input = {commandId,input:updateInput,expectedActorId:'7',expectedScopeType:'TENANT',expectedScopeId:'11'};
     request.body.raw = JSON.stringify({...input,commandId:variable('demoCommandId'),
@@ -2676,9 +2795,37 @@ function demoExportUsageConfirmationContract(route, item) {
     saveExample(route,item,'更新预览成功（虚构数据）',200,'OK',
       {previewId,commandId,verb:'update',inputHash:'a'.repeat(64),sourceHash:'b'.repeat(64),
         releaseEpoch:'1',expiresAt:'2026-12-02T12:05:00Z',generationPlan:null},input);
+    saveExample(route,item,'提交审核预览成功（虚构数据）',200,'OK',
+      {previewId,commandId,verb:'update',inputHash:'a'.repeat(64),sourceHash:'b'.repeat(64),
+        releaseEpoch:'1',expiresAt:'2026-12-02T12:05:00Z',generationPlan:null},
+      {...input,input:{id:'42',expectedRevision:'3',transition:'SUBMIT'}});
+    const target = generationInputSchema.examples[1];
+    saveExample(route,item,'直接准备十万行（虚构数据）',200,'OK',
+      {previewId,commandId,verb:'generate',inputHash:'a'.repeat(64),sourceHash:'b'.repeat(64),
+        releaseEpoch:'1',expiresAt:'2026-12-02T12:05:00Z',generationPlan:{
+          jobId:'00000000-0000-4000-8000-000000000052',commandId,productCode:target.productCode ?? ('DEMO-' + commandId),
+          expectedRows:String(target.targetRows),firstRowId:'42',lastRowId:String(42 + target.targetRows - 1),
+          inputHash:'d'.repeat(64),definitionHash:'e'.repeat(64)}},{...input,input:target});
+    const targetUrl = item.response.at(-1).originalRequest.url;
+    targetUrl.raw = targetUrl.raw.replace(':verb','generate');
+    targetUrl.path[targetUrl.path.length - 1] = 'generate';
+    targetUrl.variable = [];
+    add('test', [
+      "const request = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+      "if (request.input.firstDate !== undefined) {",
+      "  pm.test('直接准备返回本命令和确切的生成总数', () => {",
+      "    pm.response.to.have.status(200);",
+      "    const prepared = pm.response.json();",
+      "    pm.expect(prepared.verb).to.eql('generate');",
+      "    pm.expect(prepared.commandId).to.eql(request.commandId);",
+      "    pm.expect(prepared.generationPlan.commandId).to.eql(request.commandId);",
+      "    pm.expect(String(prepared.generationPlan.expectedRows)).to.eql(String(request.input.targetRows || request.input.days * request.input.rowsPerDay));",
+      "  });",
+      "}"
+    ]);
   } else if (operation === commit) {
     request.description += '\n\n路径 verb 与预览一致。JSON 仅包含 previewId 和 commandId，均为预览返回的 UUID。保持同一会话和作用域，启用 allowWrites 后自动获取 CSRF。'
-      + '\n\ncreate、update、delete、clear 成功返回 200 及 mutation（commandId、resultRevision、affectedIds）。generate 成功接受任务时返回 202 及 generation。';
+      + '\n\ncreate、update、delete、bulk-delete 成功返回 200 及 mutation（commandId、resultRevision、affectedIds）。generate 成功接受任务时返回 202 及 generation。';
     request.body.raw = JSON.stringify({previewId:variable('demoPreviewId'),commandId:variable('demoCommandId')},null,2);
     saveExample(route,item,'更新提交成功（虚构数据）',200,'OK',{mutation,generation:null},{previewId,commandId});
   } else {
@@ -2687,9 +2834,6 @@ function demoExportUsageConfirmationContract(route, item) {
     saveExample(route,item,'确认更新已应用（虚构数据）',200,'OK',{commandId,verb:'update',status:'APPLIED',mutation});
     request.url.variable.find(param=>param.key==='commandId').value = variable('demoCommandId');
     item.response.at(-1).originalRequest.url.variable.find(param=>param.key==='commandId').value = commandId;
-  }
-  for (const url of [request.url,item.response.at(-1).originalRequest.url]) {
-    url.variable.find(param=>param.key==='verb').value = 'update';
   }
 }
 
@@ -2704,13 +2848,15 @@ function demoExportUsageReadContract(route, item, add) {
   request.header.push(pair('Accept','application/json'));
   request.description = '使用有权访问导出演示数据的同源会话 Cookie。无请求体。';
   const row = {id:'42',revision:'3',definition:{productCode:'DEMO',description:'导出演示'},
+    documentStatus:'OPEN',documentTransitions:['SUBMIT'],documentHistory:[],
     fieldAccess:{readable:['productCode','description'],writable:editing?['description']:[]}};
   if (list) {
     const fields = [
       ['page','0','可选整数，零基页码，范围 0–100000，默认 0。'],
       ['size','10','可选整数，每页行数 1–100，默认 10。'],
       ['productCode','DEMO','可选字符串，产品编码，最多 64 字符。'],
-      ['status',variable('demoUsageStatus'),'可选字符串，记录状态，最多 20 字符。'],
+      ['status',variable('demoUsageStatus'),'可选字符串，数据状态，最多 20 字符。'],
+      ['documentStatus','APPROVED','可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。'],
       ['startDate','2026-12-01','可选日期，YYYY-MM-DD。'],
       ['endDate','2026-12-31','可选日期，YYYY-MM-DD。'],
     ];
@@ -2722,15 +2868,36 @@ function demoExportUsageReadContract(route, item, add) {
       + '\n\n返回 total 和当前页 rows。' + (editing?'仅返回可进入编辑流程的候选。':'筛选先于分页。');
   } else {
     request.url.variable[0].description = '必填，从列表或编辑候选读取目标的正整数十进制 ID。';
-    request.description += '\n\n路径参数 id 必填，从列表取得正整数 ID。无查询参数。未找到目标时可返回 404。'
-      + (editing?'保存时使用返回的 revision 和可写字段。':'');
+    request.description += '\n\n路径参数 id 必填，从列表取得正整数 ID。'
+      + (editing ? '无查询参数。保存时使用返回的 revision 和可写字段。' : '可选 approvalInstanceId，填写本单据 OPEN_DOCUMENT 或 SUBMIT 事件绑定的实例 ID。传入时返回该实例部署的原始 BPMN 模型和流程版本，仍按同一单据查看权限校验。实例未绑定或模型已不可用时返回 404。');
   }
-  request.description += '\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。';
+  request.description += '\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。';
+  const instanceId = 'demo-approval-instance';
+  const diagramRequest = !list && !editing;
+  if (diagramRequest) {
+    request.url.query = [{key:'approvalInstanceId',value:instanceId,disabled:true,
+      description:'可选。填写从实际单据 SUBMIT 历史取得的实例 ID 后启用。'}];
+    row.documentHistory = [{transition:'SUBMIT',actorId:'7',actorDisplayName:'样例申请人',
+      occurredAt:'2026-12-08T10:00:00',reason:null,workflowInstanceId:instanceId}];
+    row.documentStatus = 'PENDING_REVIEW';
+    row.documentTransitions = ['WITHDRAW'];
+  }
   saveExample(route,item,'查询成功（虚构数据）',200,'OK',list?{total:1,rows:[row]}:row);
   if (!list) item.response.at(-1).originalRequest.url.variable[0].value = row.id;
+  if (diagramRequest) {
+    saveExample(route,item,'查看审批原图（虚构数据）',200,'OK',{
+      processDefinitionId:'tiny_demo_usage_approval:1:example',version:1,
+      bpmnXml:'<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" targetNamespace="urn:example"><process id="tiny_demo_usage_approval"><startEvent id="submitted" /></process></definitions>',
+    });
+    const exampleUrl = item.response.at(-1).originalRequest.url;
+    exampleUrl.variable[0].value = row.id;
+    exampleUrl.query = [{key:'approvalInstanceId',value:instanceId}];
+    exampleUrl.raw += '?approvalInstanceId=' + instanceId;
+  }
   add('test', ["pm.test('导出演示查询响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); "
-    + (list?"pm.expect(body.total).to.be.a('number'); pm.expect(body.rows).to.be.an('array');"
-      :"pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object');") + " });"]);
+    + (list ? "pm.expect(body.total).to.be.a('number'); pm.expect(body.rows).to.be.an('array');"
+      : diagramRequest ? "if (pm.request.url.query.all().some(param => param.key === 'approvalInstanceId' && !param.disabled)) { pm.expect(body.bpmnXml).to.be.a('string'); pm.expect(body.processDefinitionId).to.be.a('string'); pm.expect(body.version).to.be.a('number'); } else { pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); }"
+      : "pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object');") + " });"]);
 }
 
 function authorizationEventsContract(route, item) {
@@ -3016,11 +3183,16 @@ function oauthAuthorizationContract(route, item) {
   const scope = pair('scope','openid');
   request.description = '浏览器授权端点，使用同一发行者的会话。带 issuerKey 的路径须填写发现文档对应的发行者。'
     + '\n\n客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。';
+  if (route.module !== 'tiny-web') request.description += '\n\n平台按完整 issuer、注册客户端和稳定账号保存同意。历史同意记录缺少发行方与账号归属时，按客户端配置重新征求同意。';
   item.protocolProfileBehavior = {followRedirects:false};
   if (start) {
     request.url.query = [pair('response_type','code'),client,pair('redirect_uri',variable('redirectUri')),scope,
       pair('state',variable('oauthState')),pair('code_challenge',variable('oauthCodeChallenge')),pair('code_challenge_method','S256')];
     request.url.raw += '?' + request.url.query.map(({key,value})=>key+'='+value).join('&');
+    if (route.module !== 'tiny-web') {
+      request.url.query.push({...pair('resource','urn:tiny-platform:resource:numbering-api'),disabled:true});
+      request.description += '\n\nresource 可选。省略时用户 Access Token 面向平台 HTTP API。调用编号服务时启用此参数，令牌将面向编号 API。一次授权选择一个资源。未知、空值或重复的 resource 在授权端点返回 invalid_target，有效回调通过 Location 接收错误及 state。';
+    }
     request.description += '\n\n无请求体。查询参数 response_type 使用 code，client_id 为已登记客户端，redirect_uri 为其回调。scope 是空格分隔的范围，OIDC 请求包含 openid。state 使用本次请求的随机值。模板按 S256 提供 code_challenge，保存原始 verifier 供令牌交换。';
   } else {
     request.body = {mode:'urlencoded',urlencoded:[client,pair('state',variable('oauthConsentState')),scope]};
@@ -3029,6 +3201,15 @@ function oauthAuthorizationContract(route, item) {
   request.description += '\n\n授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。';
   saveExample(route,item,'授权完成后跳转回调（占位数据）',302,'Found');
   item.response.at(-1).header = [pair('Location','https://client.example.invalid/callback?code=example-code&state=example-state')];
+  if (start && route.module !== 'tiny-web') {
+    saveExample(route,item,'资源参数无效（占位数据）',302,'Found');
+    const example = item.response.at(-1);
+    example.header = [pair('Location','https://client.example.invalid/callback?error=invalid_target&state=example-state')];
+    const resource = example.originalRequest.url.query.find(parameter => parameter.key === 'resource');
+    resource.value = 'urn:tiny-platform:resource:unknown';
+    delete resource.disabled;
+    example.originalRequest.url.raw += '&resource=' + resource.value;
+  }
 }
 
 function oauthCodeExchangeContract(route, item, add) {
@@ -3037,12 +3218,20 @@ function oauthCodeExchangeContract(route, item, add) {
   request.header.push(pair('Accept','application/json'));
   const fields = request.body.urlencoded;
   fields.find(field=>field.key==='grant_type').value = 'authorization_code';
+  if (route.module !== 'tiny-web') {
+    fields.push(
+      {...pair('client_id',variable('clientId')),disabled:true},
+      {...pair('resource','urn:tiny-platform:resource:numbering-api'),disabled:true}
+    );
+  }
   request.description = '从发行者发现文档获取 token_endpoint。无查询参数。'
     + (request.url.variable.length ? '路径参数 issuerKey 必填，使用同一发行者的路径段。' : '')
     + '\n\n模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。'
     + '\n\n模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。'
+    + (route.module === 'tiny-web' ? '' : '\n\n平台端的 OAuth client_id 按注册值精确匹配，包括大小写。填写协议 client_id，内部注册记录主键用于服务端关联。公开客户端使用 No Auth，在表单启用 client_id 并提供 PKCE verifier。当前授权服务器对公开客户端的授权码交换不返回 refresh_token，到期后重新授权。')
     + '\n\n成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。'
-    + '\n\nID Token 向客户端证明登录身份。业务 API 使用访问令牌。项目新签发的用户访问令牌以 authorities 表达业务权限、roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。';
+    + '\n\nID Token 向发起认证的客户端证明登录身份。RP 验证完整 iss、签名、有效期、包含自身 client_id 的 aud，以及本次请求携带的 nonce。业务 API 使用 access_token。'
+    + (route.module === 'tiny-web' ? '' : '用户 JWT Access Token 的 JOSE typ 为 at+jwt，aud 指向授权请求选定的资源，client_id 表示注册客户端。平台 API 和编号 API 分别验证自己的受众。令牌交换或续签时如提供 resource，必须与原授权一致。authorities 表达业务权限，roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。');
   saveExample(route,item,'授权码交换成功（占位令牌）',200,'OK',
     {access_token:'example-access-token',token_type:'Bearer',expires_in:300});
   item.response.at(-1).header.push(pair('Pragma','no-cache'));
@@ -3109,16 +3298,18 @@ function oauthDiscoveryContract(route, item, add) {
   request.description = '公开发现请求，无查询参数及请求体。' + (segment
     ? '路径参数 ' + segment.key + ' 必填。用于发现指定' + (resource?'资源':'发行者') + '路径的元数据。'
     : '无需填写路径参数。') + '\n\n成功返回 200 和 JSON。' + (resource
-    ? 'resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。'
+    ? 'resource 标识资源地址，bearer_methods_supported 描述访问令牌传递方式。'
+      + (standalone ? '' : '主平台通过 Bearer 请求头接收令牌，tls_client_certificate_bound_access_tokens 为 false。授权请求的 resource 参数使用已登记的资源 URN。')
     : 'issuer 标识发行者。authorization_endpoint、token_endpoint 和 jwks_uri 指向当前环境的协议端点。');
-  const response = resource ? {resource:base,bearer_methods_supported:['header'],tls_client_certificate_bound_access_tokens:true}
+  const response = resource ? {resource:base,bearer_methods_supported:['header'],tls_client_certificate_bound_access_tokens:standalone}
     : {issuer:base,authorization_endpoint:base+'/oauth2/authorize',token_endpoint:base+'/oauth2/token',
       jwks_uri:base+'/oauth2/jwks',code_challenge_methods_supported:['S256'],response_types_supported:['code'],
       ...(oidc?{userinfo_endpoint:base+'/userinfo',end_session_endpoint:base+'/connect/logout',scopes_supported:['openid']}: {})};
   if (standalone) request.description += '\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。';
   saveExample(route,item,standalone?'独立应用发现响应（主要字段）':'本地发现响应（主要字段）',200,'OK',response);
   add('test', ["pm.test('发现端点返回元数据', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()."
-    + (resource?'resource':'issuer') + ").to.be.a('string'); });"]);
+    + (resource?'resource':'issuer') + ").to.be.a('string'); });",
+    ...(resource && !standalone ? ["pm.test('资源元数据声明 Bearer 令牌能力', () => { const body = pm.response.json(); pm.expect(body.bearer_methods_supported).to.include('header'); pm.expect(body.tls_client_certificate_bound_access_tokens).to.equal(false); });"] : [])]);
 }
 
 function requestItem(route, model) {
@@ -3212,7 +3403,7 @@ function requestItem(route, model) {
   request.description = description.join('\n\n');
   const item = { id: uuid(route.id), name: route.method + ' ' + route.path, request, response: [] };
   const add = (listen, exec) => (item.event ??= []).push({ listen, script: { type: 'text/javascript', exec } });
-  if (route.method === 'POST' && route.path === '/auth/login') {
+  if (route.method === 'POST' && route.path === '/login' && route.module !== 'tiny-web') {
     add('prerequest', [csrfBefore]);
   } else if (!['GET','HEAD','OPTIONS'].includes(route.method) || route.requiresOptIn) {
     const web = route.module !== 'tiny-web' && (!route.protocol || route.path.startsWith('/auth/'));
@@ -3244,6 +3435,7 @@ function requestItem(route, model) {
   menuWriteContract(route, item, add);
   resourceReferenceContract(route, item, add);
   carrierDirectoryContract(route, item, add);
+  workloadDependencyContract(route, item);
   operationVerificationContract(route, item, add);
   tenantDirectoryContract(route, item, add);
   tenantProvisionContract(route, item, add);
@@ -3287,9 +3479,9 @@ function requestItem(route, model) {
   idempotentExecuteContract(route, item, add);
   authorizationEventsContract(route, item);
   demoExportUsageReadContract(route, item, add);
-  demoExportUsageConfirmationContract(route, item);
+  demoExportUsageConfirmationContract(route, item, add);
   demoExportUsageGenerationContract(route, item, add);
-  demoExportUsageReservationContract(route, item);
+  demoExportUsageReservationContract(route, item, add);
   sessionManagementContract(route, item, add);
   numberingInterventionContract(route, item, add);
   numberingReadContract(route, item, add);
@@ -3303,20 +3495,56 @@ function requestItem(route, model) {
 export function httpCollections(inventory, classes) {
   const model = types(classes);
   const tree = {}, coverage = [], scenarioSources = new Map();
-  const scenarioKeys = new Set(sessionScenarios.flatMap(({steps}) => steps.map(({key}) => key)));
+  const demoMaintenance = [], demoDelivery = [];
+  const demoFolderPath = '平台控制面/导出测试数据';
+  const demoAlias = (item, label = item.name) => ({ ...structuredClone(item),
+    id: uuid(demoFolderPath + '/' + item.id + '/' + label), name: label, response: [] });
+  const sessionScope = '认证与本人会话';
+  const scenarioDefinitions = [
+    ...sessionScenarios, ...oauthScenarios,
+    ...exportTestDataScenarios.map(scenario => ({...scenario, scope:'平台控制面'})),
+  ];
+  const scenarioKeys = new Set(scenarioDefinitions.flatMap(({steps}) => steps.map(({key}) => key)));
   for (const route of inventory.routes) {
     const [scope, domain, resource] = group(route);
     const item = requestItem(route, model);
     const key = route.method + ' ' + route.path;
+    if (route.module === 'tiny-export') {
+      if (route.path === '/demo/export-usage' || route.path.startsWith('/demo/export-usage/')) {
+        const target = /^\/demo\/export-usage\/(reserve|reservations|generate)(?:\/|$)/.test(route.path)
+          ? demoDelivery : demoMaintenance;
+        target.push(demoAlias(item));
+        if (route.path.startsWith('/demo/export-usage/prepare/{verb:') || route.path.startsWith('/demo/export-usage/commit/{verb:')) {
+          const preparing = route.path.includes('/prepare/');
+          for (const [verb, title, items] of [['generate', '生成测试数据', demoDelivery], ['bulk-delete', '批量删除已选记录', demoMaintenance]]) {
+            const operation = demoAlias(item, title + (preparing ? ' · 预检' : ' · 提交'));
+            const url = operation.request.url;
+            url.raw = url.raw.replace(':verb', verb);
+            url.path[url.path.length - 1] = verb;
+            url.variable = url.variable.filter(param => param.key !== 'verb');
+            if (preparing) {
+              const input = verb === 'generate' ? {...generationInputSchema.examples[0],clearExisting:false}
+                : {targets:[{id:variable('demoUsageId'),revision:variable('demoUsageRevision')}]};
+              operation.request.body.raw = JSON.stringify({commandId:variable('demoCommandId'),
+                expectedActorId:variable('demoActorId'),expectedScopeType:'PLATFORM',expectedScopeId:null,input},null,2);
+            }
+            operation.request.description = title + (preparing ? '。预检后记录 commandId 和 previewId，使用同一会话提交。' : '。输入对应预检返回的 commandId 和 previewId。');
+            items.push(operation);
+          }
+        }
+      } else if (route.path.startsWith('/export/') || route.path.startsWith('/platform/export/tasks')) {
+        demoDelivery.push(demoAlias(item));
+      }
+    }
     if (scenarioKeys.has(key) && route.module !== 'tiny-web') scenarioSources.set(key, item);
     (((tree[scope] ??= {})[domain] ??= {})[resource] ??= []).push(item);
     coverage.push({ routeId: route.id, requestId: item.id, collection: scope, folder: domain + '/' + resource });
   }
   const folder = (name, path, item) => ({ id: uuid(path), name, item });
   const sorted = object => Object.entries(object).sort(([a],[b]) => compare(a,b));
-  const sessionScope = '认证与本人会话';
-  const scenarios = sessionScenarios.map(({name, description, steps}) => ({
-    ...folder(name, sessionScope + '/' + name, steps.map(({key, idSuffix, label, checks = [], mode}, index) => {
+  const scenarioFolders = new Map();
+  for (const {scope = sessionScope, name, description, steps} of scenarioDefinitions) {
+    const items = steps.map(({key, idSuffix, label, checks = [], mode, configure}, index) => {
       const item = structuredClone(scenarioSources.get(key));
       item.id = uuid(name + '/' + key + (idSuffix ?? ''));
       item.name = (index + 1) + '. ' + (label ? label + '：' : '') + key;
@@ -3331,13 +3559,28 @@ export function httpCollections(inventory, classes) {
         item.protocolProfileBehavior = {followRedirects:false};
         item.request.description = '复用本次运行的 Cookie jar，确认注销后接口返回 401。';
       }
+      configure?.(item);
       if (checks.length) item.event.push({listen:'test', script:{type:'text/javascript', exec:checks}});
       return item;
-    })),
-    description,
-  }));
-  return { coverage: { sourceDigest: inventory.sourceDigest, requests: coverage,
-    scenarioRequestIds: scenarios.flatMap(({item}) => item.map(step => step.id)) }, collections: Object.entries(tree).map(([scope, domains]) => ({
+    });
+    if (!scenarioFolders.has(scope)) scenarioFolders.set(scope, []);
+    scenarioFolders.get(scope).push({...folder(name, scope + '/' + name, items), description});
+  }
+  const flowRequests = createExportFlowRequests();
+  const flowRequestIds = flowRequests.map(({id}) => id);
+  const completeDemoFlow = flowRequests.map(item => demoAlias(item));
+  const demoFolder = folder('导出测试数据', demoFolderPath, [
+    folder('数据维护', demoFolderPath + '/数据维护', demoMaintenance),
+    folder('生成与导出', demoFolderPath + '/生成与导出', demoDelivery),
+    {...folder('完整用例', demoFolderPath + '/完整用例', completeDemoFlow),
+      description:'沿用 100/101 行 Native Flow 的请求与验证逻辑。生成本轮样本，导出并校验 XLSX，然后精确批量删除并回查清零。按同步或异步分支运行。'},
+  ]);
+  return {
+    coverage: { sourceDigest: inventory.sourceDigest, requests: coverage,
+      scenarioRequestIds: [...scenarioFolders.values()].flat().flatMap(({item}) => item.map(step => step.id))
+        .concat(flowRequestIds),
+      aliasRequestIds: [...demoMaintenance, ...demoDelivery, ...completeDemoFlow].map(({id}) => id) },
+    collections: Object.entries(tree).map(([scope, domains]) => ({
     info: { _postman_id: uuid(scope), name: 'tiny-platform · ' + scope,
       schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
       description: '由当前 Java 源码与真实 dev 路由清单生成。按业务域/资源归档；来源见 postman/inventory/all-http-routes.json。写请求默认跳过，单次明确执行前设置 allowWrites=true 并准备清理措施。路由登记核验不代表所有业务操作已执行。' },
@@ -3345,12 +3588,17 @@ export function httpCollections(inventory, classes) {
     item: [
       ...sorted(domains).map(([domain, resources]) => folder(domain, scope + '/' + domain,
         sorted(resources).map(([name, items]) => folder(name, scope + '/' + domain + '/' + name, items)))),
-      ...(scope === sessionScope ? scenarios : []),
+      ...(scenarioFolders.get(scope) ?? []),
+      ...(scope === '平台控制面' ? [demoFolder] : []),
+      ...(scope === '平台控制面' ? [{...folder(exportFlowRequestFolderName,
+        scope + '/' + exportFlowRequestFolderName, flowRequests),
+        description:'供 Postman Native Flow 选择的 100/101 行导出请求。脚本仅在 tiny-platform dev 环境及 localhost:9000 运行，并使用本地环境凭据。'}] : []),
     ],
-  })) };
+    }))
+  };
 }
 const workbenchChecks = new Map([
-  ['POST /auth/login', [
+  ['POST /login', [
     "const location = pm.response.headers.get('Location') || '';",
     "const entersWorkbench = pm.response.code === 302 && /^(?:https?:\\/\\/[^/]+)?\\/$/.test(location);",
     "pm.test('登录重定向到工作台', () => { pm.expect(entersWorkbench, '预期 302 至 /，请检查凭据或 TOTP 要求').to.be.true; });",
@@ -3390,7 +3638,42 @@ const logoutSteps = [
     "pm.test('注销后同一 Cookie jar 请求返回 401', () => { pm.response.to.have.status(401); });",
   ]},
 ];
+const approvalDetailKey = 'GET /platform/role-assignment-requests/{id}';
+const savedApprovalDetail = {
+  key:approvalDetailKey, label:'读回已生效申请',
+  configure(item) {
+    item.request.url.variable.find(parameter => parameter.key === 'id').value = variable('approvalEvidenceId');
+  },
+  checks:[
+    "pm.test('指定申请已生效且由独立审批人批准', () => { const row = pm.response.json(); pm.expect(String(row.id)).to.eql(pm.variables.get('approvalEvidenceId')); pm.expect(row.status).to.eql('APPLIED'); pm.expect(row.requestedBy).to.exist; pm.expect(row.reviewedBy).to.exist; pm.expect(String(row.reviewedBy)).to.not.eql(String(row.requestedBy)); });",
+  ],
+};
+const approvalReadback = {
+  name:'用例 · 平台审批终态与会话隔离',
+  description:'以平台账号登录后读取已生效的专用 dev 申请，核对发起人与审批人不同。注销后用同一 Cookie jar 重读详情，预期 401。本用例只读审批业务数据。',
+  steps:[
+    {key:'POST /login', label:'建立审批读取会话', checks:workbenchChecks.get('POST /login')},
+    {key:'GET /sys/users/current', label:'确认审批读取会话', checks:workbenchChecks.get('GET /sys/users/current')},
+    savedApprovalDetail,
+    {...logoutSteps[0],label:'结束审批读取会话'},
+    {
+      ...savedApprovalDetail, label:'注销后重读申请', idSuffix:'/after-logout',
+      configure(item) {
+        savedApprovalDetail.configure(item);
+        item.event = [];
+        item.protocolProfileBehavior = {followRedirects:false};
+      },
+      checks:["pm.test('注销后不能读取审批详情', () => pm.response.to.have.status(401));"],
+    },
+  ],
+};
 const sessionScenarios = [
+  approvalReadback,
+  {
+    name:'用例 · 平台角色审批写入与精确撤销',
+    description:'仅在 localhost dev 对专用账号 3290 的低风险测试角色 4093 运行整组。配置本机申请人、独立审批人和普通租户账号凭据，使用仅本机启用的 approvalLifecycleEnabled。验证通过后精确撤销本轮分配。测试授权设置短时截止。',
+    steps:approvalLifecycleSteps(),
+  },
   {
     name: '用例 · 平台登录到工作台并注销',
     description: '使用 tiny-platform dev 在 Collection Runner 中运行此文件夹。使用已有的本地账号凭据，只登录一次。整轮共享同一个 Cookie jar，验证账号、作用域、MFA 状态和菜单树。登录及注销前自动获取 CSRF，注销后身份接口应返回 401。',
@@ -3403,8 +3686,8 @@ const sessionScenarios = [
     name: '用例 · 登录后并发读取工作台接口',
     description: '使用 tiny-platform dev 在 Collection Runner 中运行此文件夹。只提交一次登录。登录后响应脚本通过同一 Cookie jar 并发读取当前用户、MFA 状态和菜单树。三个响应均须返回 200。Runner 等三个请求完成后再注销，随后验证当前用户接口返回 401。',
     steps: [
-      {key:'POST /auth/login', label:'登录并发读取', checks:[
-        ...workbenchChecks.get('POST /auth/login'), ...parallelWorkbenchReads,
+      {key:'POST /login', label:'登录并发读取', checks:[
+        ...workbenchChecks.get('POST /login'), ...parallelWorkbenchReads,
       ]},
       ...logoutSteps,
     ],
@@ -3416,4 +3699,63 @@ const protocolBefore = "else if (pm.variables.get('csrfToken') && pm.variables.g
 const csrfAfter = [
                 "pm.test('CSRF endpoint returns token and header name', function () { pm.response.to.have.status(200); const b = pm.response.json(); pm.expect(b.token).to.be.a('string').and.not.empty; pm.expect(b.headerName).to.be.a('string').and.not.empty; });",
                 "if (pm.response.code === 200) { const b = pm.response.json(); pm.variables.set('csrfToken', b.token); pm.variables.set('csrfHeaderName', b.headerName); }"
+];
+
+const oauthInput = name => variable(name);
+const oauthStatus = (name, status, detail = '') =>
+  ["pm.test(" + JSON.stringify(name) + ", () => { pm.response.to.have.status(" + status + "); " + detail + " });"];
+const oauthBearer = (key, token, status, name, detail, label) => ({
+  key, label, idSuffix: '/' + token, checks: oauthStatus(name, status, detail),
+  configure(item) {
+    item.event = [];
+    item.request.auth = {type:'bearer', bearer:[{key:'token',type:'string',value:oauthInput(token)}]};
+    item.protocolProfileBehavior = {followRedirects:false,disableCookies:true};
+  },
+});
+function oauthRefresh(token, status, label, checks) {
+  return {
+    key:'POST /oauth2/token', idSuffix:'/' + label, label,
+    checks:[...oauthStatus(label, status), ...checks],
+    configure(item) {
+      item.event = [{listen:'prerequest',script:{type:'text/javascript',exec:[guard]}}];
+      item.request.auth = {type:'basic',basic:[
+        {key:'username',type:'string',value:oauthInput('oauthRegressionClientId')},
+        {key:'password',type:'string',value:oauthInput('oauthRegressionClientSecret')},
+      ]};
+      item.request.body = {mode:'urlencoded',urlencoded:[
+        pair('grant_type','refresh_token'),pair('refresh_token',oauthInput(token)),
+      ]};
+      item.request.description = '使用本地私有机密客户端和已签发的刷新令牌。开启 allowWrites 后运行。';
+    },
+  };
+}
+const subjectCheck = "pm.expect(pm.response.json().sub).to.eql(pm.variables.get('oauthExpectedSubject'));";
+const invalidGrantCheck = "pm.expect(pm.response.json().error).to.eql('invalid_grant');";
+const oauthScenarios = [
+  {
+    name:'用例 · OAuth 资源受众隔离',
+    description:'从同一 issuer 取得平台令牌、编号令牌及 ID Token，仅填本地私有值。oauthExpectedSubject 取自同一授权的 ID Token。编号 gRPC 验证使用现有 gRPC 集合的 ListRegulatoryEntries。',
+    steps:[
+      oauthBearer('GET /sys/users/current','oauthPlatformAccessToken',200,'平台令牌可访问当前用户'),
+      oauthBearer('GET /userinfo','oauthPlatformAccessToken',200,'UserInfo 与 ID Token 的 sub 一致',subjectCheck),
+      oauthBearer('GET /sys/users/current','numberingGrpcToken',401,'编号令牌不能访问平台 API'),
+      oauthBearer('GET /userinfo','numberingGrpcToken',401,'编号令牌不能访问 UserInfo'),
+      oauthBearer('GET /sys/users/current','oauthRegressionIdToken',401,'ID Token 不能访问平台 API'),
+    ],
+  },
+  {
+    name:'用例 · OAuth 机密客户端续签',
+    description:'先用专用机密客户端完成授权码交换，将初始刷新令牌填入本地 oauthInitialRefreshToken。每轮使用新令牌，开启 allowWrites。用例轮转令牌并验证旧令牌不可重放。',
+    steps:[
+      oauthRefresh('oauthInitialRefreshToken',200,'刷新令牌轮转',[
+        "pm.test('刷新返回新的 Access Token 和 Refresh Token', () => { const token = pm.response.json(); pm.expect(token.access_token).to.be.a('string').and.not.empty; pm.expect(token.refresh_token).to.be.a('string').and.not.empty; pm.expect(token.refresh_token).to.not.eql(pm.variables.get('oauthInitialRefreshToken')); });",
+      ]),
+      oauthRefresh('oauthInitialRefreshToken',400,'拒绝旧刷新令牌',oauthStatus('旧刷新令牌失效',400,invalidGrantCheck)),
+    ],
+  },
+  {
+    name:'用例 · OAuth 改名后主体与续签校验',
+    description:'在 tiny-platform dev 的 Runner 中运行整组。使用本地已配置的专用账号及已有同意记录，自动登录、改名、静默授权、校验旧令牌及恢复原名。最后一步负责失败后的恢复。',
+    steps: oauthRenameSteps(),
+  },
 ];

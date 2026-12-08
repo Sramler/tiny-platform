@@ -27,7 +27,7 @@
             size="small"
             v-if="shows('save')"
             @click="saveDraft"
-            :disabled="!modeler"
+            :disabled="!modeler || !!deployedBase || revisionLoading"
             :loading="draftSaving"
           >
             <template #icon>
@@ -35,6 +35,11 @@
             </template>
             保存草稿
           </a-button>
+
+          <a-button v-if="deployedBase && shows('create')" size="small" :loading="revisionLoading" @click="reviseDeployment">
+            {{ deployedBase.version ? `从运行 v${deployedBase.version} 创建修订稿` : '从已部署版本创建修订稿' }}
+          </a-button>
+          <span v-if="revisionBaseVersion" role="status">修订基线为运行 v{{ revisionBaseVersion }}</span>
 
           <a-button v-if="shows('design-deploy')" type="primary" size="small" @click="showSaveDialog" :disabled="!modeler">
             <template #icon>
@@ -58,7 +63,7 @@
           </a-button>
         </div>
       </div>
-      <div ref="propertiesPanel" class="properties-panel"></div>
+      <div ref="propertiesPanel" class="properties-panel" :data-placeholder="propertiesPlaceholder"></div>
     </div>
 
     <!-- 部署流程对话框 -->
@@ -184,10 +189,14 @@ const props = defineProps<{
 
 const bpmnContainer = ref<HTMLDivElement | null>(null)
 const propertiesPanel = ref<HTMLDivElement | null>(null)
+const propertiesPlaceholder = ref('属性面板加载中...')
 const modeler = ref<TinyBpmnModelerHandle | null>(null)
 const isModelDirty = ref(false)
 const selectedElementContext = ref<TinyBpmnSelectionContext>({})
 const draftSaving = ref(false)
+const revisionLoading = ref(false)
+const deployedBase = ref<{ deploymentId: string; modelKey: string; definitionId?: string; version?: number }>()
+const revisionBaseVersion = ref<number>()
 const currentModelId = ref<number | null>(null)
 const currentModelLockVersion = ref<number | undefined>()
 const currentModelVersion = ref<number | undefined>()
@@ -313,6 +322,11 @@ function applyProcessModelSnapshot(processModel: ProcessModel) {
   currentModelLockVersion.value = processModel.lockVersion
   currentModelVersion.value = processModel.version
   currentProcessKey.value = processModel.modelKey
+  deployedBase.value = processModel.deploymentId
+    ? { deploymentId: processModel.deploymentId, modelKey: processModel.modelKey,
+        definitionId: processModel.processDefinitionId, version: processModel.processDefinitionVersion }
+    : undefined
+  revisionBaseVersion.value = undefined
   saveFormData.deploymentName = processModel.name || processModel.modelKey || '新建部署'
   saveFormData.description = processModel.description || ''
   modeler.value?.markClean()
@@ -351,7 +365,7 @@ async function loadProcessModel(modelId: number) {
 }
 
 async function saveDraft() {
-  if (!shows('save')) return
+  if (!shows('save') || deployedBase.value || revisionLoading.value) return
   const generation=authorityGeneration
   if (!modeler.value) {
     message.error('流程设计器未初始化')
@@ -397,6 +411,52 @@ async function saveDraft() {
     message.error('保存草稿失败：' + (error as Error).message)
   } finally {
     draftSaving.value = false
+  }
+}
+
+async function reviseDeployment() {
+  const base = deployedBase.value
+  const designer = modeler.value
+  if (!base || !designer || !shows('create') || revisionLoading.value) return
+  const generation = authorityGeneration
+  revisionLoading.value = true
+  try {
+    const { processApi } = await import('../../api/process')
+    let definitionId = base.definitionId
+    let version = base.version
+    if (!definitionId || !version) {
+      for (let page = 0; ; page++) {
+        const result = await processApi.getProcessDefinitions({ processKey: base.modelKey, page, size: 20 })
+        requireCurrentIntent(generation)
+        const match = result.content.find(definition => definition.deploymentId === base.deploymentId && definition.key === base.modelKey)
+        if (match) {
+          definitionId = match.id
+          version = match.version
+          break
+        }
+        if (!result.content.length || (result.number + 1) * result.size >= result.totalElements) {
+          throw new Error('找不到该模型对应的已部署流程定义')
+        }
+      }
+    }
+    const deployed = await processApi.getProcessDefinitionXml(definitionId)
+    requireCurrentIntent(generation)
+    if (!shows('create')) return
+    await designer.importXml(deployed.bpmnXml)
+    requireCurrentIntent(generation)
+    currentModelId.value = null
+    currentModelLockVersion.value = undefined
+    currentModelVersion.value = undefined
+    deployedBase.value = undefined
+    revisionBaseVersion.value = version
+    isModelDirty.value = true
+    emit('dirty-change', true)
+  } catch (error) {
+    if (!disposed && generation === authorityGeneration) {
+      message.error('无法从运行版本创建修订稿：' + (error as Error).message)
+    }
+  } finally {
+    revisionLoading.value = false
   }
 }
 
@@ -673,11 +733,11 @@ const openLocalFile = () => {
 
         // 更新表单数据中的流程名称（从文件名推断）
         const fileName = file.name.replace(/\.(bpmn|xml)$/i, '')
-        saveFormData.deploymentName = fileName
+        if (!revisionBaseVersion.value) saveFormData.deploymentName = fileName
         currentModelId.value = null
         currentModelLockVersion.value = undefined
         currentModelVersion.value = undefined
-        currentProcessKey.value = ''
+        if (!revisionBaseVersion.value) currentProcessKey.value = ''
         isModelDirty.value = true
         emit('dirty-change', true)
       } catch (error) {
@@ -770,6 +830,7 @@ onMounted(async () => {
     console.error('❌ bpmnContainer.value:', bpmnContainer.value)
     console.error('❌ propertiesPanel.value:', propertiesPanel.value)
     message.error('容器元素未找到，请刷新页面重试')
+    propertiesPlaceholder.value = '属性面板初始化失败，请重新打开草稿'
     return
   }
 
@@ -810,9 +871,12 @@ onMounted(async () => {
       console.log('✅ BPMN XML imported successfully - 简单请假流程已加载')
     }
   } catch (error) {
+    if (disposed || generation !== authorityGeneration) return
     console.error('❌ BPMN Modeler 初始化失败:', error)
     message.error('BPMN Modeler 初始化失败：' + (error as Error).message)
+    modeler.value?.destroy()
     modeler.value = null
+    propertiesPlaceholder.value = '属性面板初始化失败，请重新打开草稿'
   }
 })
 
@@ -826,10 +890,13 @@ onBeforeUnmount(() => {
 watch(()=>{
   const principal=useWorkflowHost().getCurrentPrincipal()
   return [principal?.id,principal?.userId,principal?.activeScopeType,principal?.activeTenantId,principal?.permissionsVersion]
-},()=>{
+}, (current, previous) => {
+  if (current.every((value, index) => value === previous[index])) return
   authorityGeneration++
   modeler.value?.destroy();modeler.value=null
+  propertiesPlaceholder.value = '授权上下文已变化，请重新打开草稿'
   currentModelId.value=null;currentModelLockVersion.value=undefined;currentModelVersion.value=undefined
+  deployedBase.value=undefined;revisionBaseVersion.value=undefined
   currentProcessKey.value='';selectedElementContext.value={}
   saveDialogVisible.value=false;saveResultOpen.value=false
   saveFormData.deploymentName='';saveFormData.description=''
@@ -943,9 +1010,8 @@ watch(()=>{
   font-size: 12px;
 }
 
-/* 添加一些调试样式 */
 .properties-panel:empty::after {
-  content: '属性面板加载中...';
+  content: attr(data-placeholder);
   display: flex;
   align-items: center;
   justify-content: center;

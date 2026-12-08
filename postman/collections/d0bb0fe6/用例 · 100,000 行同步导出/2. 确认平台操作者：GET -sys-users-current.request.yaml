@@ -1,0 +1,38 @@
+$kind: http-request
+id: 63f24bd2-0c30-585a-96df-6713b62e5008
+name: 2. 确认平台操作者：GET /sys/users/current
+description: 确认平台操作者。在《用例运行指南》打开本用例，选用 tiny-platform dev 后开始运行。沿用原环境的平台账号。用例自动准备 AUTO 导出，读取实际下载并比对本机验收快照的 ID、产品编码和状态。
+url: "{{baseUrl}}/sys/users/current"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (run.boundaryEnabled !== true || !(run.phase === "identity")) { pm.execution.skipRequest(); } else {
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("确认平台操作者", () => {
+      (function principal() {
+        pm.response.to.have.status(200);
+        const user = pm.response.json();
+        const actor = user.userId ?? user.id;
+        if (typeof actor === 'number') pm.expect(Number.isSafeInteger(actor)).to.eql(true);
+        pm.expect(String(actor)).to.match(/^[1-9][0-9]*$/);
+        pm.expect(user.activeScopeType).to.eql('PLATFORM');
+        pm.expect(user.activeScopeId == null).to.eql(true);
+        run.actor = String(actor);
+      })();
+      run.phase = "source";
+      save();
+      });
+    language: text/javascript
+order: 2000

@@ -6,8 +6,10 @@ import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, complete, hash } from './inventory.mjs';
 import { httpCollections } from './collections.mjs';
-import { requestScripts, verifyHttpNamesAndOrder } from './http-sync-verification.mjs';
-import { guideCollection, guideDocumentId, guideFile, pushBoundGuide, syncGuideLinks } from './guide-links.mjs';
+import { requestScripts, verifyExportBoundaryRedirects, verifyHttpNamesAndOrder } from './http-sync-verification.mjs';
+import { exportGuideCollection, guideCollection, guideDocumentId, guideFile, pushBoundGuide,
+  exportGuideFlowName, repairExportGuideLinks, syncGuideLinks } from './guide-links.mjs';
+import { exportBoundaryFolderNames } from './export-test-data.mjs';
 import { files, grpc, json, leaves, read, verify, write } from './assets.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -175,13 +177,13 @@ const rows = values => (values ?? []).map(({ type, ...row }) => {
   return row;
 });
 
-function syncGuide(temp, workspace, cloud) {
+function syncGuide(temp, workspace, slug, cloud) {
   const binding = read(join(root,'.postman/resources.yaml'));
   const [, environment] = binding.match(/^    \.\.\/postman\/environments\/dev\.environment\.yaml: ([\w-]+)$/m);
   const origin = execFileSync('git',['remote','get-url','origin'],{cwd:root,encoding:'utf8'}).trim();
   const guideBinding = documentId => '    ../' + guideFile + ': ' + documentId;
   const stage = (name,documentId) => {
-    const dir = join(temp,name);
+    const dir = join(temp,slug,name);
     mkdirSync(join(dir,'.postman'),{recursive:true});
     writeFileSync(join(dir,'.postman/resources.yaml'),
       'workspace:\n  id: ' + workspace + '\ncloudResources:\n  documents:\n' + guideBinding(documentId) + '\n');
@@ -210,14 +212,30 @@ function syncGuide(temp, workspace, cloud) {
       push: () => postman(['workspace','push','--push-strategy','default','--no-prepare','--yes','--no-report-events','--json'],dir),
     });
   };
-  const result = syncGuideLinks({documentId:guideDocumentId,cloud,workspace,environment,readGuide,updateGuide});
+  const exportFlow = slug === exportGuideCollection ? (() => {
+    let result;
+    try {
+      result = postman(['flows','list','--workspace',workspace,'--filter','^' + exportGuideFlowName + '$','--json']);
+    } catch {
+      // The export guide's existing Runner links remain repairable when Flow discovery is unavailable.
+      return null;
+    }
+    const flows = Array.isArray(result) ? result : result.flows ?? result.data ?? [];
+    const matches = flows.filter(flow => flow.name === exportGuideFlowName && typeof flow.id === 'string');
+    assert.ok(matches.length <= 1,'Ambiguous native export Flow in the bound workspace');
+    return matches[0] ?? null;
+  })() : null;
+  const repairLinks = slug === exportGuideCollection
+    ? (markdown,collection,workspaceId) => repairExportGuideLinks(markdown,collection,workspaceId,exportBoundaryFolderNames,exportFlow)
+    : undefined;
+  const result = syncGuideLinks({documentId:guideDocumentId,cloud,workspace,environment,readGuide,updateGuide,repairLinks});
   print({documentId:guideDocumentId,guide:'用例运行指南',...result});
 }
 
 function verifyCloud(cache, target, temp) {
   const results = [];
   const {workspace,entries} = bindings(target);
-  let guideCloud;
+  const guideCollections = new Map();
   for (const [slug,id] of entries) {
     const get = () => cache ? json(join(cache,'tiny-cloud-' + slug + '.json')) : postman(['collection','get',id,'--json']);
     let cloud = get();
@@ -238,24 +256,26 @@ function verifyCloud(cache, target, temp) {
         const localExamples = existsSync(folder) ? [...files(folder)].filter(f => f.endsWith('.example.yaml')).map(json) : [];
         const grpcExample = ({name,request,response}) => ({name,content:request.message.content,code:response.code,
           messages:response.messages.map(({type,content})=>({type,content}))});
-        assert.deepEqual((remote.examples ?? []).map(grpcExample),localExamples.map(grpcExample),item.methodPath + ' examples');
+        const comparableExamples = examples => examples.map(grpcExample).sort((left,right) => left.name.localeCompare(right.name));
+        assert.deepEqual(comparableExamples(remote.examples ?? []),comparableExamples(localExamples),item.methodPath + ' examples');
         examples += localExamples.length;
       }
     } else {
       const local = json(join(exportsDir,slug + '.postman_collection.json'));
       const verified = verifyHttpNamesAndOrder(local,cloud,temp ? {postman,get,workspace} : undefined);
       cloud = verified.cloud;
+      if (slug === exportGuideCollection) verifyExportBoundaryRedirects(cloud,exportBoundaryFolderNames);
       if (verified.correctedNames) print({collection:cloud.name, correctedNames:verified.correctedNames});
       const actual = [...leaves(cloud.items,'items')];
       const expected = [...leaves(local.item,'item')];
-      const key = (name, method, url) => JSON.stringify([name, method, url]);
-      const index = new Map(actual.map(r => [key(r.name,r.method,r.url),r]));
-      assert.equal(index.size,actual.length);
-      assert.equal(index.size,expected.length);
-      for (const item of expected) {
-        const req = item.request, remote = index.get(key(item.name,req.method,req.url.raw));
+      assert.equal(actual.length,expected.length);
+      // Folder hierarchy and sibling order have already been checked. Different cases reuse the same step names.
+      for (const [position,item] of expected.entries()) {
+        const req = item.request, remote = actual[position];
         assert.equal(remote?.$kind,'http-request',item.name);
         assert.equal(remote.name,item.name);
+        assert.equal(remote.method,req.method,item.name);
+        assert.equal(remote.url,req.url.raw,item.name);
         assert.equal(remote.description ?? '',req.description ?? '',item.name);
         assert.deepEqual(rows(remote.headers),rows(req.header),item.name);
         assert.deepEqual(rows(remote.queryParams),rows(req.url.query),item.name);
@@ -281,7 +301,7 @@ function verifyCloud(cache, target, temp) {
         examples += localExamples.length;
       }
     }
-    if (slug === guideCollection) guideCloud = cloud;
+    if (slug === guideCollection || slug === exportGuideCollection) guideCollections.set(slug,cloud);
     results.push({ name: cloud.name, cloudId: id, requests: [...leaves(cloud.items,'items')].length, examples, result: 'pass' });
   }
   const total = results.reduce((count,r) => count + r.requests,0);
@@ -290,11 +310,25 @@ function verifyCloud(cache, target, temp) {
     collections: results, totalRequests: total, result: 'pass' };
   if (!target) write(inventory('cloud-verification'),report);
   print(report);
-  if (temp && guideCloud) syncGuide(temp,workspace,guideCloud);
+  if (temp) {
+    for (const [slug,cloud] of guideCollections) syncGuide(temp,workspace,slug,cloud);
+  }
 }
 
 const [mode, cache] = process.argv.slice(2);
 if (mode === 'verify') verifyCloud(cache);
+else if (mode === 'guide') {
+  assert.ok([guideCollection,exportGuideCollection].includes(cache),'Expected a collection with a managed guide');
+  const {workspace,entries:[[slug,id]]} = bindings(cache);
+  const cloud = postman(['collection','get',id,'--json']);
+  assert.equal(cloud.id,id,'Unexpected cloud collection');
+  const temp = mkdtempSync(join(tmpdir(),'tiny-postman-guide-'));
+  try {
+    syncGuide(temp,workspace,slug,cloud);
+  } finally {
+    rmSync(temp,{recursive:true,force:true});
+  }
+}
 else if (['generate','preview','apply'].includes(mode)) {
   const temp = mkdtempSync(join(tmpdir(),'tiny-postman-'));
   try {
@@ -304,4 +338,4 @@ else if (['generate','preview','apply'].includes(mode)) {
   } finally {
     rmSync(temp,{ recursive: true,force: true });
   }
-} else throw new Error('Expected generate, preview, apply or verify');
+} else throw new Error('Expected generate, preview, apply, verify or guide');

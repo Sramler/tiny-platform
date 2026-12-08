@@ -1,40 +1,128 @@
 package com.tiny.platform.testsupport;
-import com.tiny.platform.accesscontrol.domain.pbac.*;
-import java.util.*;
-import java.nio.file.*;
-/** Frozen pre-conversion values for tests only. Never packaged in a runtime artifact. */
+
+import com.tiny.platform.accesscontrol.domain.pbac.AttributeSchema;
+import com.tiny.platform.accesscontrol.domain.pbac.FieldAccess;
+import com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry;
+import com.tiny.platform.accesscontrol.domain.pbac.PolicyModel;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.MatchResult;
+import java.util.regex.Pattern;
+import tools.jackson.databind.json.JsonMapper;
+
+/** Test configurations only. The default follows the fresh-install catalog and later operation migrations. */
 public final class OperationConfigurationFixture {
- private OperationConfigurationFixture() {}
- public static OperationRegistry load() {
-  Path root=Path.of("").toAbsolutePath();while(root!=null&&!Files.isDirectory(root.resolve(".agent")))root=root.getParent();
-  if(root==null)throw new IllegalStateException("Repository test input required");
-  try {
-   var configuredFields=new HashMap<String,FieldAccess.Capabilities>();
-   var fieldLines=Files.readAllLines(root.resolve("docs/acceptance/authorization-product-review-20261105/test-operation-field-capabilities.tsv"));
-   for(String fieldLine:fieldLines.subList(1,fieldLines.size())){
-    var fieldParts=fieldLine.split("\\t",-1);
-    if(fieldParts.length!=3)throw new IllegalArgumentException("Exact test field configuration required");
-    configuredFields.put(fieldParts[0],new FieldAccess.Capabilities(fieldParts[1].isEmpty()?Set.of():Set.of(fieldParts[1].split(",")),fieldParts[2].isEmpty()?Set.of():Set.of(fieldParts[2].split(","))));
-   }
-   var definitions=new ArrayList<OperationRegistry.Operation>();
-   var operationLines=new ArrayList<>(Files.readAllLines(root.resolve("docs/acceptance/operation-contract-ownership-20261031/before-runtime-operation-contracts.tsv")));
-   operationLines.addAll(Files.readAllLines(root.resolve("docs/acceptance/configured-action-authorization-20261109/test-result-discard-operations.tsv")));
-   for(String line:operationLines){
-    var p=line.split("\t",-1);if(Set.of("system:user:credential:read","system:user:credential:replace").contains(p[0]))continue;var points=new TreeSet<String>(Arrays.asList(p[2].substring(1,p[2].length()-1).split(", ")));
-    for(String bindingLine:Files.readAllLines(root.resolve("docs/acceptance/configured-action-authorization-20261109/test-execution-bindings.tsv")).stream().skip(1).toList()){
-     var binding=bindingLine.split("\t",-1);if(binding[1].equals(p[0]))points.add(binding[0]);
+    private static final Pattern DEFINITION = Pattern.compile(
+        "\\('([^']+)','([^']+)','([^']+)',([01]),\\d+,(?:NULL|'([^']+)')\\)[,;]");
+    private static final Pattern BINDING = Pattern.compile("\\('([^']+)','([^']+)',\\d+\\)[,;]");
+    private static final Set<String> EXPORT_QUERY_POINTS = Set.of("platform.export.task.list",
+        "platform.export.task.read", "tenant.export.task.list", "tenant.export.task.read");
+    private static final JsonMapper JSON = JsonMapper.builder().build();
+
+    private OperationConfigurationFixture() {}
+
+    public static OperationRegistry load() {
+        return Current.REGISTRY;
     }
-    var attributes=new HashMap<PolicyModel.Attribute,AttributeSchema.Type>();
-    var match=java.util.regex.Pattern.compile("Attribute\\[namespace=([A-Z]+), name=([^]]+)\\]=([A-Z]+)").matcher(p[3]);
-    while(match.find())attributes.put(new PolicyModel.Attribute(PolicyModel.Namespace.valueOf(match.group(1)),match.group(2)),AttributeSchema.Type.valueOf(match.group(3)));
-    definitions.add(new OperationRegistry.Operation(p[0],p[1],points,new AttributeSchema(attributes),configuredFields.get(p[0])));
-   }
-   var workloadFacts=new HashMap<PolicyModel.Attribute,AttributeSchema.Type>();
-   workloadFacts.put(new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id"),AttributeSchema.Type.TEXT);
-   for(String name:List.of("id","principalId","generation","targetAction","targetResourceType","targetScopeType","targetScopeId"))workloadFacts.put(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,name),name.equals("generation")?AttributeSchema.Type.INTEGER:AttributeSchema.Type.TEXT);
-   for(String op:List.of("read","propose","approve","revoke"))definitions.add(new OperationRegistry.Operation("platform:workload-source:"+op,"workload-source",Set.of("workload-source."+op),new AttributeSchema(workloadFacts)));
-   return new OperationRegistry(definitions,"frozen-test-configuration",definitions.stream().map(OperationRegistry.Operation::action).filter(a->!a.startsWith("platform:")&&!a.startsWith("workflow:platform:")&&!a.equals("scheduling:result:discard")).collect(java.util.stream.Collectors.toSet()));
-  }catch(java.io.IOException failure){throw new IllegalStateException(failure);}
- }
- public static OperationRegistry compose(Collection<OperationRegistry.Module> extensions){var list=new ArrayList<OperationRegistry.Operation>(load().operations());for(var m:extensions)list.addAll(m.operations());return new OperationRegistry(list);}
+
+    public static OperationRegistry historicalOwnership() {
+        return Historical.REGISTRY;
+    }
+
+    public static OperationRegistry compose(Collection<OperationRegistry.Module> extensions) {
+        var current = load();
+        var definitions = new ArrayList<>(current.operations());
+        extensions.forEach(module -> definitions.addAll(module.operations()));
+        return new OperationRegistry(definitions, current.configurationVersion(), current.tenantTemplateActions());
+    }
+
+    private static final class Current {
+        private static final OperationRegistry REGISTRY = readCurrentConfiguration();
+    }
+
+    private static final class Historical {
+        private static final OperationRegistry REGISTRY = HistoricalOwnershipConfiguration.load();
+    }
+
+    private record Fact(PolicyModel.Namespace namespace, String name, AttributeSchema.Type type) {}
+
+    static List<String> resourceLines(String name) {
+        var input = OperationConfigurationFixture.class.getResourceAsStream(name);
+        if (input == null) throw new IllegalStateException("Missing operation test resource " + name);
+        try (var reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
+            return reader.lines().toList();
+        } catch (IOException failure) {
+            throw new UncheckedIOException(failure);
+        }
+    }
+
+    private static OperationRegistry readCurrentConfiguration() {
+        var lines = resourceLines("contracts-v614.sql");
+        var bindings = new HashMap<String, Set<String>>();
+        for (var row : rows(lines, "operation_execution_binding", BINDING)) {
+            String point = row.group(1), action = row.group(2);
+            if (!bindings.computeIfAbsent(action, ignored -> new HashSet<>()).add(point))
+                throw new IllegalStateException("Duplicate baseline execution point " + point);
+        }
+        var operations = new ArrayList<OperationRegistry.Operation>();
+        var templateActions = new HashSet<String>();
+        var ownerPoints = new HashSet<String>();
+        for (var row : rows(lines, "operation_definition", DEFINITION)) {
+            String action = row.group(1), resource = row.group(2);
+            var points = bindings.remove(action);
+            if (points == null) throw new IllegalStateException("Unbound baseline action " + action);
+            var attributes = new HashMap<PolicyModel.Attribute, AttributeSchema.Type>();
+            for (var fact : JSON.readValue(json(row.group(3)), Fact[].class)) {
+                var key = new PolicyModel.Attribute(fact.namespace(), fact.name());
+                if (attributes.put(key, fact.type()) != null) throw new IllegalStateException("Duplicate fact for " + action);
+            }
+            // Migration 622 extends only the four independent export task queries.
+            if (!java.util.Collections.disjoint(points, EXPORT_QUERY_POINTS)) {
+                if (points.size() != 1 || !"export-task".equals(resource)) throw new IllegalStateException("Unexpected export binding " + action);
+                attributes.put(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "ownerId"), AttributeSchema.Type.TEXT);
+                ownerPoints.addAll(points);
+            }
+            if ("workflow-task".equals(resource)) {
+                attributes.put(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "taskId"), AttributeSchema.Type.TEXT);
+            }
+            var capabilities = row.group(5) == null ? null : JSON.readValue(json(row.group(5)), FieldAccess.Capabilities.class);
+            operations.add(new OperationRegistry.Operation(action, resource, points, new AttributeSchema(attributes), capabilities));
+            if ("1".equals(row.group(4))) templateActions.add(action);
+        }
+        if (!bindings.isEmpty() || !ownerPoints.equals(EXPORT_QUERY_POINTS))
+            throw new IllegalStateException("Incomplete fresh-install operation configuration");
+        return new OperationRegistry(operations, "test-fresh-install-614+622+628", templateActions);
+    }
+
+    // The versioned dump writes one tuple per line. Refuse an unexpected tuple shape instead of skipping it.
+    private static List<MatchResult> rows(List<String> lines, String table, Pattern pattern) {
+        String insert = "INSERT INTO `" + table + "` ";
+        boolean reading = false;
+        var result = new ArrayList<MatchResult>();
+        for (String line : lines) {
+            if (!reading) {
+                reading = line.startsWith(insert);
+                continue;
+            }
+            var row = pattern.matcher(line.strip());
+            if (!row.matches()) throw new IllegalStateException("Unexpected fixture row in " + table);
+            result.add(row.toMatchResult());
+            if (line.endsWith(";")) return result;
+        }
+        throw new IllegalStateException("Missing or incomplete fixture table " + table);
+    }
+
+    private static String json(String sqlString) {
+        return sqlString.replace("\\\"", "\"");
+    }
 }

@@ -50,3 +50,18 @@ it('renders flattened current source details and identifies a workload with no c
  create();await flushPromises();expect(wrapper.text()).toContain('ACTIVE');expect(wrapper.text()).toContain(candidate.endsAt);expect(wrapper.text()).toContain('2');
  api.workloads.mockResolvedValueOnce({items:[{...candidate,sourceId:null,generation:null,status:null,endsAt:null,allowedActions:[]}],actions:[]});await state().load();await flushPromises();expect(wrapper.text()).toContain('未建立来源');
 })
+
+it('submits an explicit standing proposal for platform test data generation', async () => {
+  create()
+  await flushPromises()
+  draft()
+  state().untilRevoked = true
+  state().endsAt = ''
+  await state().propose()
+  expect(api.propose).toHaveBeenCalledWith(expect.objectContaining({
+    principalId: 'demo-generator',
+    untilRevoked: true,
+    endsAt: null,
+    grants: [expect.objectContaining({ scopeType: 'PLATFORM', scopeId: null, action: 'platform:demo:usage:generate' })],
+  }))
+})

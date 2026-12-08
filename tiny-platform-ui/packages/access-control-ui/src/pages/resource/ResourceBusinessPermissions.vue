@@ -3,7 +3,7 @@
     <a-alert v-if="error" type="error" :message="error" />
     <a-alert v-if="!canRead" type="warning" message="当前无权读取此资源的业务权限配置。" />
     <template v-else>
-      <HttpResourceAttributesPanel v-if="kind === 'API_ENDPOINT' && endpoint" :attributes="endpoint.httpResource" />
+      <HttpResourceAttributesPanel v-if="kind === 'API_ENDPOINT' && endpoint" :attributes="endpoint.httpResource" :resource-tenant-id="endpoint.tenantId" />
       <div v-if="canEdit" class="business-toolbar"><a-space>
         <a-button :disabled="saving || !editor?.canAddRow" @click="editor?.addRow()">增行</a-button>
         <a-button v-if="editor?.selectedCount" danger :disabled="saving || !editor?.canChangeRow" @click="editor?.removeRow()">删行</a-button>

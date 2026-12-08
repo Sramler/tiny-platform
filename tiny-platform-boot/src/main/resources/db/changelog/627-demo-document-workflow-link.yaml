@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 627-demo-document-workflow-link
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: native_demo_usage_document_history
+            columns:
+              - column:
+                  name: workflow_instance_id
+                  type: varchar(64)

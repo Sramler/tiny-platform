@@ -1,0 +1,33 @@
+$kind: http-request
+id: ecf85e77-788e-5d0d-ac15-323edb631f26
+name: 5. 注销后重读申请：GET /platform/role-assignment-requests/{id}
+description: |-
+  GET /platform/role-assignment-requests/{id}
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  路径参数
+  - `id`（必填 · Java 类型 Long）
+
+  此请求模板未配置请求体。
+
+  前端调用契约：Path：id 取列表或提交响应中的申请 ID。allowedActions 用于按钮展示，实际提交仍由后端授权。
+
+  使用获准的平台活动作用域。POST 需要同一会话的 CSRF。示例 ID、审查意见和修订号为虚构值。
+
+  实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/PlatformRoleAssignmentRequestController.java:43`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/role-assignment-requests/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{approvalEvidenceId}}"
+    description: 必填 · Java 类型 Long
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('注销后不能读取审批详情', () => pm.response.to.have.status(401));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 5000

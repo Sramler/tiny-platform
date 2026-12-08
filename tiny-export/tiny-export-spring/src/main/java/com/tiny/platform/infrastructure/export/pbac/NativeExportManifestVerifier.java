@@ -8,6 +8,8 @@ import com.tiny.platform.infrastructure.export.core.NativeExportRequest;
 import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /** Full locked current row/PDP proof. Callers retry changed watermarks only in a fresh transaction, at most three times. */
 final class NativeExportManifestVerifier {
@@ -30,11 +32,22 @@ final class NativeExportManifestVerifier {
         private final Receipt receipt;private final Instant until;
         private Prepared(JdbcNativeExportJobs.Job job,List<JdbcNativeExportManifest.Sheet> sheets,Receipt receipt,Instant until){this.job=job.id();this.lease=job.leaseToken();this.inputHash=job.inputHash();this.sheets=List.copyOf(sheets);this.receipt=receipt;this.until=until;}
     }
+    private record PublicationDigest(NativeExportManifestVerifier owner, Prepared value)
+            implements TransactionSynchronization {}
     Prepared prepare(JdbcNativeExportJobs.Job job){
         var request=documents.readRequest(job.request());manifests.requireComplete(job.id(),request.sheets().size());var sheets=manifests.sheets(job.id());
         if(job.leaseToken()<1||sheets.stream().anyMatch(sheet->!sheet.complete()||sheet.leaseToken()!=job.leaseToken()))throw new IllegalStateException("Complete same-lease immutable manifest required");
+        for (var synchronization : TransactionSynchronizationManager.getSynchronizations()) {
+            if (synchronization instanceof PublicationDigest cached && cached.owner() == this) {
+                var value = cached.value();
+                if (job.id().equals(value.job) && job.leaseToken() == value.lease
+                        && job.inputHash().equals(value.inputHash) && sheets.equals(value.sheets)) {
+                    return value;
+                }
+            }
+        }
         var digest=new NativeExportDigest.Manifest();Instant minimum=job.expiresAt();
-        for(int sheet=0;sheet<sheets.size();sheet++){long after=-1,next=0;while(true){var batch=manifests.digestBatch(job.id(),sheet,after,1024);if(batch.isEmpty())break;for(var entry:batch){if(entry.position()!=next++)throw new IllegalStateException("Manifest positions differ");digest.append(sheet,entry.position(),entry.rowId(),entry.revision(),entry.digest());minimum=min(minimum,entry.validUntil());after=entry.position();}}if(next!=sheets.get(sheet).rows())throw new IllegalStateException("Manifest digest count differs");}
+        for(int sheet=0;sheet<sheets.size();sheet++){long after=-1,next=0;while(true){var batch=manifests.digestBatch(job.id(),sheet,after,JdbcNativeExportManifest.DIGEST_READ_ROWS);if(batch.isEmpty())break;for(var entry:batch){if(entry.position()!=next++)throw new IllegalStateException("Manifest positions differ");digest.append(sheet,entry.position(),entry.rowId(),entry.revision(),entry.digest());minimum=min(minimum,entry.validUntil());after=entry.position();}}if(next!=sheets.get(sheet).rows())throw new IllegalStateException("Manifest digest count differs");}
         return new Prepared(job,sheets,new Receipt(digest.finish(),digest.rows()),minimum);
     }
     Verified verify(JdbcNativeExportJobs.Job job,Proof proof,DelegationAuthority.Stage stage){return verify(job,proof,stage,prepare(job));}
@@ -62,9 +75,11 @@ final class NativeExportManifestVerifier {
     }
     record Receipt(String sha256,long rows){}
     Receipt receipt(JdbcNativeExportJobs.Job job){
-        var request=documents.readRequest(job.request());manifests.requireComplete(job.id(),request.sheets().size());var digest=new NativeExportDigest.Manifest();
-        for(int sheet=0;sheet<request.sheets().size();sheet++){long after=-1;long next=0;while(true){var batch=manifests.digestBatch(job.id(),sheet,after,1024);if(batch.isEmpty())break;for(var entry:batch){if(entry.position()!=next++)throw new IllegalStateException("Manifest positions differ");digest.append(sheet,entry.position(),entry.rowId(),entry.revision(),entry.digest());after=entry.position();}}}
-        return new Receipt(digest.finish(),digest.rows());
+        // The publication fence joins this transaction. Its policy check can use the
+        // digest of the complete manifest already locked here by prepare.
+        var prepared = prepare(job);
+        TransactionSynchronizationManager.registerSynchronization(new PublicationDigest(this, prepared));
+        return prepared.receipt;
     }
     private static Instant min(Instant a,Instant b){return a.isBefore(b)?a:b;}
 }

@@ -18,7 +18,11 @@ final class NativeExportProofs {
             String id="job/"+job.id()+"/"+n;
             for(String verb:List.of("submit","execute","publish"))result.add(binding(job.subjectId(),job.scopeType(),job.scopeId(),platform,verb,id,job.inputHash()));
             if(downloadIntent)result.add(binding(job.subjectId(),job.scopeType(),job.scopeId(),platform,"download",id,job.inputHash()));
-            for(String field:request.sheets().get(n).fields())result.add(binding(job.subjectId(),job.scopeType(),job.scopeId(),platform,"field",id+"/"+field,job.inputHash()));
+            var sheet = request.sheets().get(n);
+            new NativeExportDatasetCatalog().require(sheet.dataset(), platform).validate(sheet);
+            if (NativeExportDatasetCatalog.requiresFieldAuthorization(platform, sheet.dataset())) {
+                for(String field:sheet.fields())result.add(binding(job.subjectId(),job.scopeType(),job.scopeId(),platform,"field",id+"/"+field,job.inputHash()));
+            }
         }
         return DelegationAuthority.checkedBindings(result);
     }
@@ -36,7 +40,11 @@ final class NativeExportProofs {
         var request=documents.readRequest(job.request());var result=new ArrayList<DelegationAuthority.Binding>();boolean platform=job.scopeType().equals("PLATFORM");
         for(int n=0;n<request.sheets().size();n++){
             String id="download/"+certificate.id()+"/"+n;result.add(binding(certificate.actor(),certificate.scopeType(),certificate.scopeId(),platform,"download",id,certificate.inputHash()));
-            for(String field:request.sheets().get(n).fields())result.add(binding(certificate.actor(),certificate.scopeType(),certificate.scopeId(),platform,"field",id+"/"+field,certificate.inputHash()));
+            var sheet = request.sheets().get(n);
+            new NativeExportDatasetCatalog().require(sheet.dataset(), platform).validate(sheet);
+            if (NativeExportDatasetCatalog.requiresFieldAuthorization(platform, sheet.dataset())) {
+                for(String field:sheet.fields())result.add(binding(certificate.actor(),certificate.scopeType(),certificate.scopeId(),platform,"field",id+"/"+field,certificate.inputHash()));
+            }
         }
         return DelegationAuthority.checkedBindings(result);
     }

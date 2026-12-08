@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 626-demo-usage-document
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE demo_export_usage
+                ADD COLUMN document_status VARCHAR(16) NOT NULL DEFAULT 'OPEN',
+                ADD COLUMN document_applicant_id BIGINT NULL,
+                ADD CONSTRAINT ck_demo_usage_document_state CHECK (
+                  (document_status = 'OPEN' AND document_applicant_id IS NULL) OR
+                  (document_status IN ('PENDING_REVIEW', 'APPROVED', 'RETURNED') AND document_applicant_id IS NOT NULL)
+                ),
+                ADD INDEX idx_demo_usage_document_status (tenant_id, document_status, deleted_at, id);
+  - changeSet:
+      id: 626-demo-usage-document-history
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE native_demo_usage_document_history (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                tenant_id BIGINT NULL,
+                usage_id BIGINT NOT NULL,
+                revision BIGINT NOT NULL,
+                actor_id BIGINT NOT NULL,
+                transition VARCHAR(16) NOT NULL,
+                occurred_at DATETIME(6) NOT NULL,
+                reason VARCHAR(500) NULL,
+                INDEX idx_demo_usage_document_history (tenant_id, usage_id, revision)
+              );

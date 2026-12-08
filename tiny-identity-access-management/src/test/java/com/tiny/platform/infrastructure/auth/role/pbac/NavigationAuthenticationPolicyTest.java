@@ -64,7 +64,7 @@ class NavigationAuthenticationPolicyTest {
                 .thenReturn(List.of(Map.of("id",1040L,"enabled",1,"builtin",1,"risk_level","HIGH","approval_mode","NONE")));
             when(jdbc.queryForList(startsWith("SELECT permission_id"),eq(Long.class),eq(1040L),eq(0L))).thenReturn(List.of(5L));
             when(jdbc.queryForList(startsWith("SELECT permission_code"),eq(5L),eq(0L)))
-                .thenReturn(List.of(Map.of("permission_code","access:menu:read","enabled",1)));
+                .thenReturn(List.of(Map.of("permission_code","access:menu:view","enabled",1)));
         });var fences=mockConstruction(JdbcPlatformRoleGrantFence.class,(fence,context)->{
             when(fence.execute(eq(1481L),anyString(),any())).thenAnswer(call->{
                 String action=call.getArgument(1);

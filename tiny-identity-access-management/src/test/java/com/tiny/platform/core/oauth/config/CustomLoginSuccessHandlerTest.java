@@ -536,7 +536,7 @@ class CustomLoginSuccessHandlerTest {
         return user;
     }
     private MockHttpSession loginSession(){var session=new MockHttpSession(){@Override public long getLastAccessedTime(){return clock.instant().toEpochMilli();}};session.setMaxInactiveInterval(1800);return session;}
-    private MockHttpServletRequest loginRequest(){var request=new MockHttpServletRequest("POST","/auth/login");request.setSession(loginSession());return request;}
+    private MockHttpServletRequest loginRequest(){var request=new MockHttpServletRequest("POST","/login");request.setSession(loginSession());return request;}
 
     @Test void missingOriginalOrNonNativeAuthenticationCannotSaveLoginSession() throws Exception {
         var handler=isolatedHandler();TenantContext.setActiveTenantId(1L);

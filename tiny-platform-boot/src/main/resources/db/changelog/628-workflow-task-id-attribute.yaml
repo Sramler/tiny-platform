@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 628-workflow-task-id-attribute
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.WorkflowTaskIdAttributeMigration

@@ -5,6 +5,9 @@ public final class CleanupRecoveryBoundaryTest {
  static void rejects(Runnable work){try{work.run();throw new AssertionError("Unexpected acceptance");}catch(IllegalArgumentException | IllegalStateException expected){checks++;}}
  public static void main(String[] args)throws Exception{
   rejects(()->BoundCleanupCredential.validate(null));rejects(()->BoundCleanupCredential.validate("short"));rejects(()->BoundCleanupCredential.validate("${UNREVIEWED_ENVIRONMENT_CREDENTIAL}"));BoundCleanupCredential.validate("unit-test-not-real-credential-32chars");checks++;
+  BoundCleanupCredential.validateLaunch(List.of("java","--spring.profiles.active=dev","--server.port=9000"),BoundCleanupCredential.KEY);checks++;
+  rejects(()->BoundCleanupCredential.validateLaunch(List.of("java","-Dspring.profiles.active=dev","--spring.profiles.active=dev"),BoundCleanupCredential.KEY));
+  rejects(()->BoundCleanupCredential.validateLaunch(List.of("java","--spring.profiles.active=dev","--spring.config.location=/tmp/unreviewed"),BoundCleanupCredential.KEY));
   CleanupRecoveryMaintenanceCli.validateUrl("jdbc:mysql://127.0.0.1:3306/tiny_web?serverTimezone=Asia/Shanghai&characterEncoding=UTF-8");checks++;
   rejects(()->CleanupRecoveryMaintenanceCli.validateUrl("jdbc:mysql://127.0.0.1:3306/tiny_web\n"));
   rejects(()->CleanupRecoveryMaintenanceCli.requireKnownTriggerWrites("CALL unrelated()"));

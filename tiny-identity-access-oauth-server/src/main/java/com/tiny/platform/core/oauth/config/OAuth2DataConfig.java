@@ -21,7 +21,9 @@ import org.springframework.security.oauth2.server.authorization.OAuth2Authorizat
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
 import org.springframework.security.oauth2.server.authorization.client.JdbcRegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
-import org.springframework.security.oauth2.server.authorization.JdbcOAuth2AuthorizationConsentService;
+import com.tiny.platform.core.oauth.security.StableOAuth2AuthorizationConsentService;
+import com.tiny.platform.identityaccess.application.port.CredentialAuthenticationAcceptance;
+import org.springframework.transaction.PlatformTransactionManager;
 import tools.jackson.databind.json.JsonMapper;
 
 import javax.sql.DataSource;
@@ -37,7 +39,7 @@ import java.util.Locale;
  * <ul>
  *   <li><b>RegisteredClientRepository</b>：客户端信息存储（对应表：{@code oauth2_registered_client}）</li>
  *   <li><b>OAuth2AuthorizationService</b>：授权信息存储（对应表：{@code oauth2_authorization}）</li>
- *   <li><b>OAuth2AuthorizationConsentService</b>：授权同意存储（对应表：{@code oauth2_authorization_consent}）</li>
+ *   <li><b>OAuth2AuthorizationConsentService</b>：授权同意存储（对应表：{@code oauth2_issuer_subject_consent}）</li>
  * </ul>
  * <p>
  * <b>关键配置说明</b>：
@@ -173,7 +175,7 @@ public class OAuth2DataConfig {
      * <p>
      * 用于存储和管理用户对客户端的授权同意信息（例如：用户同意授权的作用域、权限等）。
      * <p>
-     * <b>对应数据表</b>：{@code oauth2_authorization_consent}
+     * <b>对应数据表</b>：{@code oauth2_issuer_subject_consent}
      * <p>
      * <b>使用场景</b>：
      * <ul>
@@ -186,15 +188,17 @@ public class OAuth2DataConfig {
      * 可以不使用此服务。
      *
      * @param jdbcTemplate JDBC 模板，用于数据库操作
-     * @param registeredClientRepository 注册客户端仓库
+     * @param authorizationMapper 授权同意权限集合的 JSON 映射
      * @return OAuth2 授权同意服务实例
      */
     @Bean(name = "defaultOAuth2AuthorizationConsentService")
     public OAuth2AuthorizationConsentService defaultOAuth2AuthorizationConsentService(
             JdbcTemplate jdbcTemplate,
-            @Qualifier("defaultRegisteredClientRepository") RegisteredClientRepository registeredClientRepository
+            @Qualifier("authorizationMapper") JsonMapper authorizationMapper,
+            CredentialAuthenticationAcceptance admission, PlatformTransactionManager manager,
+            @Qualifier("nativeCredentialClock") java.time.Clock clock
     ) {
-        return new JdbcOAuth2AuthorizationConsentService(jdbcTemplate, registeredClientRepository);
+        return new StableOAuth2AuthorizationConsentService(jdbcTemplate, authorizationMapper, admission, manager, clock);
     }
 
     @Bean

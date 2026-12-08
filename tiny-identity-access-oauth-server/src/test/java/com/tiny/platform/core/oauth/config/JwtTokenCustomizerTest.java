@@ -15,6 +15,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.core.*;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwsHeader;
+import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
@@ -57,7 +59,7 @@ class JwtTokenCustomizerTest {
      var generator = new JwtGenerator(new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(rsa))));
      generator.setJwtCustomizer(customizer);
      generator.setClock(clock);
-     var decoder = NimbusJwtDecoder.withPublicKey(rsa.toRSAPublicKey()).build();
+     var decoder = new AuthorizationServerConfig(null, null).jwtDecoder(new ImmutableJWKSet<>(new JWKSet(rsa)));
      var context = DefaultOAuth2TokenContext.builder().registeredClient(client).principal(principal())
              .authorizationServerContext(server).authorizedScopes(Set.of("openid")).authorization(authorization)
              .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE);
@@ -68,12 +70,33 @@ class JwtTokenCustomizerTest {
 
      assertThat(id.getSubject()).isEqualTo("permanent-subject");
      assertThat(access.getSubject()).isEqualTo(id.getSubject());
+     assertThat(id.getClaimAsString("iss")).isEqualTo(issuer);
+     assertThat(access.getClaimAsString("iss")).isEqualTo(issuer);
      assertThat(id.getAudience()).containsExactly(client.getClientId());
+     assertThat(access.getAudience()).containsExactly(NativeAccessTokenAudience.PLATFORM);
+     assertThat(access.getHeaders()).containsEntry("typ", NativeAccessTokenAudience.JWT_TYPE);
+     assertThat(id.getHeaders()).doesNotContainKey("typ");
+     assertThat(id.getIssuedAt()).isEqualTo(now.truncatedTo(java.time.temporal.ChronoUnit.SECONDS));
      assertThat(id.getClaims()).containsEntry("nonce", "client-nonce").containsEntry("azp", client.getClientId())
              .containsEntry("amr", List.of("pwd")).containsKey("auth_time")
              .doesNotContainKeys("authorities", "roles", "verified_factors", "permissionsVersion", "tokenSecurityVersion",
                      "tokenNotBefore", "activeScopeId", "activeTenantId", "activeScopeType", "client_id", "userId", "username");
      assertThat(id.getExpiresAt()).isEqualTo(original.authenticationUntil().truncatedTo(java.time.temporal.ChronoUnit.SECONDS));
+     var numberingRequest = OAuth2AuthorizationRequest.from(request)
+             .additionalParameters(Map.of(NativeAccessTokenAudience.RESOURCE_PARAMETER, NativeAccessTokenAudience.NUMBERING)).build();
+     var numberingGrant = OAuth2Authorization.from(authorization)
+             .attribute(OAuth2AuthorizationRequest.class.getName(), numberingRequest).build();
+     var numbering = decoder.decode(generator.generate(context.authorization(numberingGrant)
+             .tokenType(OAuth2TokenType.ACCESS_TOKEN).build()).getTokenValue());
+     assertThat(numbering.getAudience()).containsExactly(NativeAccessTokenAudience.NUMBERING);
+     var unknownRequest = OAuth2AuthorizationRequest.from(request)
+             .additionalParameters(Map.of(NativeAccessTokenAudience.RESOURCE_PARAMETER, "urn:unknown")).build();
+     var unknownGrant = OAuth2Authorization.from(authorization)
+             .attribute(OAuth2AuthorizationRequest.class.getName(), unknownRequest).build();
+     assertThatThrownBy(() -> generator.generate(context.authorization(unknownGrant)
+             .tokenType(OAuth2TokenType.ACCESS_TOKEN).build()))
+             .isInstanceOfSatisfying(org.springframework.security.oauth2.core.OAuth2AuthenticationException.class,
+                     error -> assertThat(error.getError().getErrorCode()).isEqualTo("invalid_target"));
      assertThat(access.getClaims()).containsEntry("amr", List.of("pwd")).containsEntry("client_id", client.getClientId())
              .containsKeys("authorities", "roles", "verified_factors", "permissionsVersion", "tokenSecurityVersion");
  }
@@ -156,12 +179,14 @@ class JwtTokenCustomizerTest {
      when(users.loadUserById(7L)).thenReturn(current(7L, null, "platform-pv", "renamed-user"));
      var key = new RSAKeyGenerator(2048).keyID("test").generate();
      var encoder = new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(key)));
-     var decoder = NimbusJwtDecoder.withPublicKey(key.toRSAPublicKey()).build();
+     var decoder = new AuthorizationServerConfig(null, null).jwtDecoder(new ImmutableJWKSet<>(new JWKSet(key)));
      for (var type : List.of(AuthorizationGrantType.AUTHORIZATION_CODE, AuthorizationGrantType.REFRESH_TOKEN)) {
          var builder = claims(now.plusSeconds(900));
          var grant = AuthorizationGrantType.REFRESH_TOKEN.equals(type) ? refreshGrant(now.plusSeconds(300)) : null;
-         customizer.customize(context(type, builder, grant, principal()));
-         var jwt = decoder.decode(encoder.encode(JwtEncoderParameters.from(builder.build())).getTokenValue());
+         var encoding = context(type, builder, grant, principal());
+         customizer.customize(encoding);
+         var jwt = decoder.decode(encoder.encode(JwtEncoderParameters.from(encoding.getJwsHeader().build(), builder.build())).getTokenValue());
+         assertThat(jwt.getHeaders()).containsEntry("typ", NativeAccessTokenAudience.JWT_TYPE);
          assertThat(jwt.getClaims()).containsEntry("activeScopeType", "PLATFORM")
                  .containsEntry("permissionsVersion", "platform-pv")
                  .containsEntry("sub", "permanent-subject").containsEntry("username", "renamed-user")
@@ -203,7 +228,7 @@ class JwtTokenCustomizerTest {
  @Test void databaseOrAuditInfrastructureFailureRemainsInfrastructureAndRestoresContext(){TenantContext.setActiveTenantId(22L);TenantContext.setActiveScopeType("TENANT");TenantContext.setActiveScopeId(22L);when(users.loadUserById(7L)).thenThrow(new IllegalStateException("database unavailable"));assertThatThrownBy(()->customizer.customize(context(AuthorizationGrantType.AUTHORIZATION_CODE,claims(now.plusSeconds(300)),null,principal()))).isInstanceOf(IllegalStateException.class).hasMessage("database unavailable");assertThat(TenantContext.getActiveTenantId()).isEqualTo(22L);assertThat(VerifiedCredentialContext.current()).isNull();}
  private void assertInvalid(JwtEncodingContext context){assertThatThrownBy(()->customizer.customize(context)).isInstanceOfSatisfying(OAuth2AuthenticationException.class,error->assertThat(error.getError().getErrorCode()).isEqualTo(OAuth2ErrorCodes.INVALID_GRANT));}
  private JwtClaimsSet.Builder claims(Instant exp){return JwtClaimsSet.builder().issuedAt(now).expiresAt(exp);}
- private JwtEncodingContext context(AuthorizationGrantType type,JwtClaimsSet.Builder claims,OAuth2Authorization authz,Authentication principal){var context=mock(JwtEncodingContext.class,withSettings().mockMaker(org.mockito.MockMakers.INLINE));when(context.getTokenType()).thenReturn(OAuth2TokenType.ACCESS_TOKEN);when(context.getAuthorizationGrantType()).thenReturn(type);when(context.getClaims()).thenReturn(claims);when(context.getAuthorization()).thenReturn(authz);when(context.getPrincipal()).thenReturn(principal);when(context.getRegisteredClient()).thenReturn(client);var server=mock(AuthorizationServerContext.class);when(server.getIssuer()).thenReturn("https://issuer.example/tenant");when(context.getAuthorizationServerContext()).thenReturn(server);return context;}
+ private JwtEncodingContext context(AuthorizationGrantType type,JwtClaimsSet.Builder claims,OAuth2Authorization authz,Authentication principal){var context=mock(JwtEncodingContext.class,withSettings().mockMaker(org.mockito.MockMakers.INLINE));when(context.getTokenType()).thenReturn(OAuth2TokenType.ACCESS_TOKEN);when(context.getAuthorizationGrantType()).thenReturn(type);when(context.getClaims()).thenReturn(claims);when(context.getJwsHeader()).thenReturn(JwsHeader.with(SignatureAlgorithm.RS256));when(context.getAuthorization()).thenReturn(authz);when(context.getPrincipal()).thenReturn(principal);when(context.getRegisteredClient()).thenReturn(client);var server=mock(AuthorizationServerContext.class);when(server.getIssuer()).thenReturn("https://issuer.example/tenant");when(context.getAuthorizationServerContext()).thenReturn(server);return context;}
  private MultiFactorAuthenticationToken principal(){var token=new MultiFactorAuthenticationToken("actor7",null,MultiFactorAuthenticationToken.AuthenticationProviderType.LOCAL,Set.of(MultiFactorAuthenticationToken.AuthenticationFactorType.PASSWORD),AuthenticationFactorAuthorities.recordVerifiedFactors(List.of(),original.originalFactors()));token.setOriginalAuthentication(original);return token;}
  private SecurityUser current(long id,Long tenant,String pv){return current(id,tenant,pv,"actor7");}
  private SecurityUser current(long id,Long tenant,String pv,String username){return new SecurityUser(id,tenant,username,null,List.of(new SimpleGrantedAuthority("system:user:profile:read"),new SimpleGrantedAuthority("ROLE_LEGACY"),new SimpleGrantedAuthority("FACTOR_TOTP"),new SimpleGrantedAuthority("VERIFIED_CREDENTIAL:FACTOR_TOTP")),Set.of("native-current"),true,true,true,true,pv);}
@@ -219,4 +244,33 @@ class JwtTokenCustomizerTest {
              now.plusSeconds(300), now.plusSeconds(300), proofs, VerifiedCredentialContext.Kind.REQUEST);
  }
  private OAuth2Authorization refreshGrant(Instant until){var grant=new OriginalAuthenticationGrant("grant-a",original,now.minusSeconds(30),until);return OAuth2Authorization.withRegisteredClient(client).id("grant-a").principalName("actor7").authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE).refreshToken(new OAuth2RefreshToken("refresh",now.minusSeconds(30),until)).attribute(Principal.class.getName(),principal()).attribute(OriginalAuthenticationGrantCodec.ATTRIBUTE,OriginalAuthenticationGrantCodec.encode(grant)).build();}
+
+ @Test void refreshPreservesOriginalResourceAndRejectsSwitch() {
+     var request = OAuth2AuthorizationRequest.authorizationCode()
+         .authorizationUri("https://issuer.example/tenant/oauth2/authorize").clientId(client.getClientId())
+         .additionalParameters(Map.of("resource", NativeAccessTokenAudience.NUMBERING)).build();
+     var saved = OAuth2Authorization.from(refreshGrant(now.plusSeconds(300)))
+         .attribute(OAuth2AuthorizationRequest.class.getName(), request).build();
+     var builder = claims(now.plusSeconds(300));
+     var refresh = context(AuthorizationGrantType.REFRESH_TOKEN, builder, saved, principal());
+
+     customizer.customize(refresh);
+     assertThat(builder.build().getAudience()).containsExactly(NativeAccessTokenAudience.NUMBERING);
+
+     var grant = mock(org.springframework.security.oauth2.server.authorization.authentication.OAuth2AuthorizationGrantAuthenticationToken.class);
+     when(grant.getAdditionalParameters()).thenReturn(Map.of("resource", NativeAccessTokenAudience.PLATFORM));
+     when(refresh.getAuthorizationGrant()).thenReturn(grant);
+     assertThatThrownBy(() -> customizer.customize(refresh))
+         .isInstanceOfSatisfying(OAuth2AuthenticationException.class,
+             failure -> assertThat(failure.getError().getErrorCode()).isEqualTo("invalid_target"));
+ }
+
+ @Test void jdbcAuthorizationMapperRestoresPreviouslyStoredSingletonAudience() {
+     var mapper = new com.tiny.platform.core.oauth.config.jackson.JacksonConfig().authorizationMapper();
+     var claims = new LinkedHashMap<String, Object>();
+     claims.put("aud", List.of(NativeAccessTokenAudience.PLATFORM));
+     Map<String, Object> restored = mapper.readValue(mapper.writeValueAsString(claims),
+         new tools.jackson.core.type.TypeReference<Map<String, Object>>() {});
+     assertThat(restored.get("aud")).isEqualTo(List.of(NativeAccessTokenAudience.PLATFORM));
+ }
 }

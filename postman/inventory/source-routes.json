@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "sourceDigest": "047e34372ba52260e5265a80a0e236593e8eaf478e6cf20b94ae8fe908f35857",
-  "sourceFiles": 1366,
+  "sourceDigest": "da57ce03df018ad0021151447ea1a67355ab6cae01a003011c100850ec26d658",
+  "sourceFiles": 1383,
   "controllerFiles": [
     "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/PermissionLookupController.java",
     "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/PermissionManagementController.java",
@@ -974,7 +974,7 @@
     },
     {
       "method": "POST",
-      "path": "/demo/export-usage/commit/{verb:create|update|delete|clear|generate}",
+      "path": "/demo/export-usage/commit/{verb:create|update|delete|bulk-delete|generate}",
       "controller": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
       "handler": "commit",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java",
@@ -1012,7 +1012,7 @@
         {
           "name": "PostMapping",
           "args": {
-            "value": "/commit/{verb:create|update|delete|clear|generate}"
+            "value": "/commit/{verb:create|update|delete|bulk-delete|generate}"
           }
         }
       ],
@@ -1021,7 +1021,7 @@
       "unrestrictedMethod": false,
       "deprecated": false,
       "runtimeStatus": "not-verified",
-      "id": "42fd56e68b241478"
+      "id": "fa3199e03c41a4dd"
     },
     {
       "method": "GET",
@@ -1062,7 +1062,7 @@
       "controller": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
       "handler": "generationStatus",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java",
-      "line": 63,
+      "line": 83,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -1147,7 +1147,7 @@
     },
     {
       "method": "POST",
-      "path": "/demo/export-usage/prepare/{verb:create|update|delete|clear|generate}",
+      "path": "/demo/export-usage/prepare/{verb:create|update|delete|bulk-delete|generate}",
       "controller": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
       "handler": "prepare",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java",
@@ -1185,7 +1185,7 @@
         {
           "name": "PostMapping",
           "args": {
-            "value": "/prepare/{verb:create|update|delete|clear|generate}"
+            "value": "/prepare/{verb:create|update|delete|bulk-delete|generate}"
           }
         }
       ],
@@ -1194,7 +1194,7 @@
       "unrestrictedMethod": false,
       "deprecated": false,
       "runtimeStatus": "not-verified",
-      "id": "b07ac879ef89de2d"
+      "id": "63fb0d536294e792"
     },
     {
       "method": "POST",
@@ -1331,7 +1331,7 @@
       "controller": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
       "handler": "read",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java",
-      "line": 61,
+      "line": 72,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -1347,9 +1347,15 @@
             }
           ],
           "modifiers": "[]"
+        },
+        {
+          "name": "request",
+          "type": "HttpServletRequest",
+          "annotations": [],
+          "modifiers": "[]"
         }
       ],
-      "returnType": "ResponseEntity<NativeDemoUsageCommands.Row>",
+      "returnType": "ResponseEntity<?>",
       "annotations": [
         {
           "name": "GetMapping",
@@ -1371,7 +1377,7 @@
       "controller": "com.tiny.platform.infrastructure.export.demo.NativeDemoUsageController",
       "handler": "readForEdit",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java",
-      "line": 62,
+      "line": 82,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -2399,7 +2405,7 @@
       "controller": "com.tiny.platform.infrastructure.export.web.ExportController",
       "handler": "async",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java",
-      "line": 35,
+      "line": 96,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -2437,7 +2443,7 @@
       "controller": "com.tiny.platform.infrastructure.export.web.ExportController",
       "handler": "prepareAsync",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java",
-      "line": 26,
+      "line": 78,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -2475,7 +2481,7 @@
       "controller": "com.tiny.platform.infrastructure.export.web.ExportController",
       "handler": "prepareSync",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java",
-      "line": 24,
+      "line": 74,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -2513,7 +2519,7 @@
       "controller": "com.tiny.platform.infrastructure.export.web.ExportController",
       "handler": "sync",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java",
-      "line": 33,
+      "line": 94,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -2563,7 +2569,7 @@
       "controller": "com.tiny.platform.infrastructure.export.web.ExportController",
       "handler": "download",
       "source": "tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java",
-      "line": 42,
+      "line": 103,
       "module": "tiny-export",
       "conditions": [],
       "parameters": [
@@ -9431,7 +9437,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "deleteProcessDefinition",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 349,
+      "line": 353,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -9479,7 +9485,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "getProcessDefinitionXml",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 343,
+      "line": 347,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -9527,7 +9533,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "listProcessDefinitions",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 332,
+      "line": 336,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -9801,7 +9807,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "engineInfo",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 310,
+      "line": 314,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -9837,7 +9843,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "fixBpmnValidationErrors",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 360,
+      "line": 364,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -9885,7 +9891,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "healthCheck",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 318,
+      "line": 322,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -9921,7 +9927,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "historyInstances",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 294,
+      "line": 298,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -10023,7 +10029,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "historyTasks",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 302,
+      "line": 306,
       "module": "tiny-workflow",
       "conditions": [
         {
@@ -11232,7 +11238,7 @@
       "controller": "com.tiny.platform.application.oauth.workflow.ProcessController",
       "handler": "validateBpmnXml",
       "source": "tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java",
-      "line": 355,
+      "line": 359,
       "module": "tiny-workflow",
       "conditions": [
         {

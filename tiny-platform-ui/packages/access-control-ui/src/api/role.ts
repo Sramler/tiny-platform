@@ -1,5 +1,6 @@
 import request, { type TinyRequestConfig } from '@tiny-platform/ui-infrastructure/utils/request'
 import { resourceId } from './resourceId'
+import type { WorkloadDependency } from './carrier'
 import { useAuth } from '@tiny-platform/ui-infrastructure/auth/auth'
 
 export type Role = {
@@ -122,6 +123,7 @@ export function writeGrantConditions(roleId: string | number, command: GrantCond
 }
 
 export type NavigationGrantNode = {
+  workloadDependencies?: WorkloadDependency[]
   businessIssue?: string; dependencyRevision?: string; accountBaseline?: boolean; key: string; parentKey?: string | null; title: string; kind: 'DIRECTORY' | 'MENU' | 'TAB' | 'UI_ACTION'; enabled?: boolean; path?: string; actionKey?: string
   ownPermissionIds?: string[]; independentPermissionIds?: string[]
   requirements: { group: number; permissionId: string; negated: boolean; fixedGrantCondition?: string | null }[]

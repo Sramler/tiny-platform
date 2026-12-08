@@ -9,6 +9,8 @@
 tiny:
   export:
     native:
+      # 用 100 / 101 行验证 AUTO 的同步与后台分界。
+      sync-max-rows: 100
       # IDEA dev 使用本项目的私有目录；生产部署仍须显式配置。
       staging-directory: ${user.dir}/.local/runtime/native-export/staging
       scratch-directory: ${user.dir}/.local/runtime/native-export/scratch

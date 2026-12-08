@@ -9,7 +9,7 @@ Web 浏览器统一采用同源 HttpOnly Session，不直接持有或发送 acce
 ```text
 /                         Vue 页面与前端路由
 /login                    Vue 登录页（GET）
-/auth/login               Session 登录处理（POST）
+/login               Session 登录处理（POST）
 /auth/logout              Session 退出（POST）
 /csrf                     CSRF token（GET）
 /sys/**                   系统管理接口
@@ -45,14 +45,13 @@ Web 浏览器统一采用同源 HttpOnly Session，不直接持有或发送 acce
 
 范围：
 
-- `POST /login` 迁移为 `POST /auth/login`。
+- 主应用使用 `GET /login` 展示登录页，使用 `POST /login` 提交表单。原 `POST /auth/login` 已移除，调用方须直接切换。
 - Session 退出统一为 `POST /auth/logout`。
-- `GET /login` 只表示 Vue 登录页面。
 - 同步 Spring Security、CSRF matcher、Login.vue、认证工具、测试和文档。
 
 验收：
 
-- `/auth/login` 缺少 CSRF 时为 403；合法登录可建立并轮换 Session。
+- `POST /login` 缺少 CSRF 时为 403；合法登录可建立并轮换 Session。
 - `/auth/logout` 缺少 CSRF 时为 403；成功退出后旧 Session 不可访问受保护接口。
 - `GET /login` 不被后端表单处理端点占用。
 
@@ -61,8 +60,8 @@ Web 浏览器统一采用同源 HttpOnly Session，不直接持有或发送 acce
 范围：
 
 - Web 默认 API base URL 使用当前 origin，不再默认 `http://localhost:9000`。
-- Vite 按 `/sys`、`/self`、`/platform`、`/dict`、`/demo`、`/metrics`、`/scheduling`、`/workflow`、`/process`、`/export`、`/idempotent`、`/auth`、`/csrf`、`/oauth2`、`/connect`、`/.well-known` 代理到后端。
-- `/platform`、`/scheduling`、`/process`、`/export` 同时存在 Vue 深链与后端 API；仅已知 SPA 路径的 GET/HEAD 文档导航回退 `index.html`，fetch/JSON、写请求和下载/API 子路径继续代理后端。
+- Vite 按 `/sys`、`/self`、`/platform`、`/dict`、`/demo`、`/metrics`、`/scheduling`、`/workflow`、`/process`、`/export`、`/idempotent`、`/auth`、`/login`、`/csrf`、`/oauth2`、`/connect`、`/.well-known` 代理到后端。
+- `/login`、`/platform`、`/scheduling`、`/process`、`/export` 同时存在 Vue 页面与后端入口；仅已知 SPA 路径的 GET/HEAD 文档导航回退 `index.html`，fetch/JSON、写请求和下载/API 子路径继续代理后端。
 - 生产网关沿用相同真实路径分流。
 
 验收：
@@ -192,7 +191,7 @@ tiny:
 
 ```text
 Vue /login
-  → POST /auth/login
+  → POST /login
   → TOTP（需要时）
   → HttpOnly JSESSIONID
   → GET /self/security/status
@@ -260,7 +259,7 @@ Vue /login
 - `npm run type-check`：通过。
 - 认证/JWT 快照/请求/Login 定向 Vitest：4 个测试文件、41 个测试通过。
 - Spring Boot `dev` profile + 本地 MySQL：Liquibase changeset 188 实际执行成功。
-- Playwright real-link `platform-vue-login.spec.ts`：1/1 通过；链路覆盖 `/auth/login`、TOTP、HttpOnly Session、`/sys/users/current`、`/sys/menus/tree` 及派生租户业务初始化。
+- Playwright real-link `platform-vue-login.spec.ts`：1/1 通过；链路覆盖 `/login`、TOTP、HttpOnly Session、`/sys/users/current`、`/sys/menus/tree` 及派生租户业务初始化。
 - real-link 派生数据治理 teardown：通过，测试生成租户及 membership 已清理。
 - Maven compile：通过，Spring Session JDBC/Redis 模块在 Boot 4.1 snapshot 下编译成功。
 - Session store 生产策略测试：3/3 通过。

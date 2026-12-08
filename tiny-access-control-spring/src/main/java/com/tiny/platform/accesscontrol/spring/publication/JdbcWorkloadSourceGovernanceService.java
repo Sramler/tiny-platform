@@ -52,10 +52,10 @@ public final class JdbcWorkloadSourceGovernanceService implements WorkloadSource
                 if(d==null)authorizeTargets(List.of(prospectiveTarget(principal,scope)),WorkloadSourceGovernance.READ,auth,release,false);
                 else authorize(d,WorkloadSourceGovernance.READ,auth,release,false);
             }catch(AccessDeniedException denied){continue;}
-            var allowed=new HashSet<String>();if(d!=null&&!legacyActive&&(!"ACTIVE".equals(currentSource.status())||!clock.instant().isBefore(currentSource.endsAt()))&&can(d,WorkloadSourceGovernance.PROPOSE,release))allowed.add("propose");
+            var allowed=new HashSet<String>();if(d!=null&&!legacyActive&&(!"ACTIVE".equals(currentSource.status())||expired(currentSource.endsAt(),clock.instant()))&&can(d,WorkloadSourceGovernance.PROPOSE,release))allowed.add("propose");
             if(currentSource!=null&&"ACTIVE".equals(currentSource.status())&&can(d,WorkloadSourceGovernance.REVOKE,release))allowed.add("revoke");
             var conditional=new HashSet<String>();
-            if(!legacyActive&&!allowed.contains("propose")&&(currentSource==null||!"ACTIVE".equals(currentSource.status())||!clock.instant().isBefore(currentSource.endsAt()))&&hasBoundedSource(WorkloadSourceGovernance.PROPOSE))conditional.add("propose");
+            if(!legacyActive&&!allowed.contains("propose")&&(currentSource==null||!"ACTIVE".equals(currentSource.status())||expired(currentSource.endsAt(),clock.instant()))&&hasBoundedSource(WorkloadSourceGovernance.PROPOSE))conditional.add("propose");
             result.add(new Candidate(principal,revision,currentSource,Set.copyOf(allowed),Set.copyOf(conditional)));
         }
         var actions=result.isEmpty()?List.<Action>of():registry.operations().stream().map(o->new Action(o.action(),o.resourceType(),o.attributeSchema().attributes().entrySet().stream().map(e->new WorkloadSourceUseCase.Attribute(e.getKey().namespace().name(),e.getKey().name(),e.getValue().name())).toList())).toList();
@@ -71,8 +71,13 @@ public final class JdbcWorkloadSourceGovernanceService implements WorkloadSource
         fence.lockSourceRows(List.of(original.subjectId()));
         var head=head(command.principalId());
         if(command.expectedHeadRevision()!=head[0])throw denied("Workload head changed");
-        if(command.startsAt()==null||command.endsAt()==null||command.startsAt().isBefore(now)||!command.startsAt().isBefore(command.endsAt())
-            ||command.startsAt().getNano()%1000!=0||command.endsAt().getNano()%1000!=0||command.grants().isEmpty()||command.grants().size()>128)throw new IllegalArgumentException("Explicit finite workload window and grants required");
+        if(command.startsAt()==null||command.startsAt().isBefore(now)||command.startsAt().getNano()%1000!=0
+            ||command.grants().isEmpty()||command.grants().size()>128)
+            throw new IllegalArgumentException("Explicit workload start and grants required");
+        if (command.untilRevoked() ? command.endsAt() != null : command.endsAt() == null
+                || !command.startsAt().isBefore(command.endsAt()) || command.endsAt().getNano() % 1000 != 0) {
+            throw new IllegalArgumentException("Explicit finite workload end required");
+        }
         var grants=new ArrayList<JdbcWorkloadSourceStore.Grant>();
         for(var g:command.grants()) {
             var operation=registry.requireAction(g.action());
@@ -81,12 +86,25 @@ public final class JdbcWorkloadSourceGovernanceService implements WorkloadSource
             operation.attributeSchema().validate(condition);OperationVerification.requireResourceConfiguration(condition);
             grants.add(new JdbcWorkloadSourceStore.Grant(grants.size(),g.scopeType(),g.scopeId(),g.action(),g.resourceType(),g.conditionDocument()));
         }
+        if (command.untilRevoked() && !JdbcWorkloadSourceStore.supportsStandingSource(command.principalId(), grants)) {
+            throw new IllegalArgumentException("Until-revoked source requires supported platform actions");
+        }
         String source=UUID.randomUUID().toString(),receipt=UUID.randomUUID().toString();
         // Bind the existing deployment credential only after verifying the actual configured secret.
         String credential=jdbc.queryForObject("SELECT credential_digest FROM pbac_workload_principal WHERE principal_id=?",String.class,command.principalId());
         workloadCredentials.authenticate(command.principalId(),credential);
         var proof=new JdbcWorkloadSourceStore.Proof(source,command.principalId(),head[1]+1,"0".repeat(64),credential,command.startsAt(),command.endsAt(),receipt);
         var digest=JdbcWorkloadSourceStore.definitionSha256(proof,grants);
+        if (command.untilRevoked() && "export-worker".equals(command.principalId())) {
+            var previous = jdbc.query("""
+                    SELECT g.ordinal,g.scope_type,g.scope_id,g.action,g.resource_type,g.condition_document
+                    FROM pbac_workload_source_head h
+                    JOIN pbac_workload_source_grant g ON g.source_id=h.current_source_id
+                    WHERE h.principal_id=? ORDER BY g.ordinal FOR SHARE
+                    """, (rs, row) -> new JdbcWorkloadSourceStore.Grant(rs.getInt(1), rs.getString(2),
+                    (Long) rs.getObject(3), rs.getString(4), rs.getString(5), rs.getString(6)), command.principalId());
+            requireStandingExportTransition(previous, grants);
+        }
         proof=new JdbcWorkloadSourceStore.Proof(source,proof.principalId(),proof.generation(),digest,credential,proof.startsAt(),proof.endsAt(),receipt);
         var definition=new Definition(proof,List.copyOf(grants),head[0]);var active=releases.readActiveForExecution();
         var held=evidence.current(original,action(WorkloadSourceGovernance.PROPOSE),now);
@@ -101,6 +119,28 @@ public final class JdbcWorkloadSourceGovernanceService implements WorkloadSource
         var proposalDeadline=until;commit(()->{if(!clock.instant().isBefore(proposalDeadline))throw denied("Proposal expired before commit");authorize(definition,WorkloadSourceGovernance.PROPOSE,originalDocument,active,true);});
         return project(stored,"PENDING");
     }); }
+    static void requireStandingExportTransition(List<JdbcWorkloadSourceStore.Grant> previous,
+                                                List<JdbcWorkloadSourceStore.Grant> proposed) {
+        if (!JdbcWorkloadSourceStore.supportsStandingSource("export-worker", previous)
+                || !JdbcWorkloadSourceStore.supportsStandingSource("export-worker", proposed)
+                || proposed.stream().anyMatch(grant -> "platform:export:field".equals(grant.action()))) {
+            throw denied("Standing export requires the platform test-data action set without field grants");
+        }
+        var previousByAction = new HashMap<String, JdbcWorkloadSourceStore.Grant>();
+        for (var grant : previous) previousByAction.put(grant.action(), grant);
+        var platformRows = new Equal(new PolicyModel.Attribute(Namespace.RESOURCE, "tenantId"), new Text("platform"));
+        for (var grant : proposed) {
+            var prior = previousByAction.get(grant.action());
+            var oldCondition = GrantSourceConditions.decode(prior.conditionDocument());
+            var newCondition = GrantSourceConditions.decode(grant.conditionDocument());
+            if (!grant.resourceType().equals(prior.resourceType())
+                    || (!oldCondition.equals(newCondition)
+                        && !("platform:export:usage-row".equals(grant.action()) && platformRows.equals(newCondition)))) {
+                throw denied("Standing export may only move test-data row reads to the platform scope");
+            }
+        }
+    }
+
     @Override public Proposal detail(String id) { return owned(()->{
         var original=current();var readProof=document(original,WorkloadSourceGovernance.READ);fence.lockSourceRows(List.of(original.subjectId()));var stored=load(id);
         authorize(stored.definition(),WorkloadSourceGovernance.READ,readProof,releases.readActiveForExecution(),false);
@@ -111,8 +151,8 @@ public final class JdbcWorkloadSourceGovernanceService implements WorkloadSource
         var d=stored.definition();var p=d.proof();var h=head(p.principalId());var active=releases.readActiveForExecution();
         WorkloadSourceGovernance.requireApproval(Long.toString(stored.proposer()),Long.toString(actor.subjectId()),d.headRevision(),h[0],stored.epoch(),active.epoch(),stored.expiry(),clock.instant());
         if(!p.definitionSha256().equals(command.definitionSha256())||command.expectedHeadRevision()!=h[0])throw denied("Approval definition changed");
-        Runnable check=()->{if(!clock.instant().isBefore(stored.expiry())||!clock.instant().isBefore(p.endsAt()))throw denied("Proposal or source expired before commit");workloadCredentials.authenticate(p.principalId(),p.credentialDigest());authorize(d,WorkloadSourceGovernance.PROPOSE,stored.evidence(),active,true);authorize(d,WorkloadSourceGovernance.APPROVE,reviewer,active,true);};check.run();
-        var now=clock.instant();if(!now.isBefore(p.endsAt()))throw denied("Proposed source expired");
+        Runnable check=()->{if(!clock.instant().isBefore(stored.expiry())||expired(p.endsAt(),clock.instant()))throw denied("Proposal or source expired before commit");workloadCredentials.authenticate(p.principalId(),p.credentialDigest());authorize(d,WorkloadSourceGovernance.PROPOSE,stored.evidence(),active,true);authorize(d,WorkloadSourceGovernance.APPROVE,reviewer,active,true);};check.run();
+        var now=clock.instant();if(expired(p.endsAt(),now))throw denied("Proposed source expired");
         String ev=mapper.writeValueAsString(reviewer);
         jdbc.update("INSERT INTO pbac_workload_source_approval_receipt(receipt_id,proposal_id,source_id,proposer_id,approver_id,definition_sha256,policy_epoch,approval_evidence,evidence_sha256,approved_at) VALUES(?,?,?,?,?,?,?,?,?,?)",p.approvalReceiptId(),id,p.sourceId(),stored.proposer(),actor.subjectId(),p.definitionSha256(),active.epoch(),ev,sha(ev),time(now));
         jdbc.update("INSERT INTO pbac_workload_source(source_id,principal_id,generation,credential_digest,starts_at,ends_at,status,revision,approval_receipt_id,definition_sha256,created_at) VALUES(?,?,?,?,?,?,'ACTIVE',1,?,?,?)",p.sourceId(),p.principalId(),p.generation(),p.credentialDigest(),time(p.startsAt()),time(p.endsAt()),p.approvalReceiptId(),p.definitionSha256(),time(now));
@@ -211,7 +251,7 @@ public final class JdbcWorkloadSourceGovernanceService implements WorkloadSource
             if(replacement){var legacy=jdbc.queryForMap("SELECT enabled,expires_at FROM pbac_workload_principal WHERE principal_id=?",principal);if(Boolean.TRUE.equals(legacy.get("enabled"))&&clock.instant().isBefore(instant(legacy.get("expires_at"))))throw denied("Legacy workload source is still active");}
             return new long[]{0,0};
         }var h=heads.getFirst();
-        if(replacement){var source=jdbc.queryForMap("SELECT status,ends_at FROM pbac_workload_source WHERE source_id=? FOR UPDATE",h.get("current_source_id"));if("ACTIVE".equals(source.get("status"))&&clock.instant().isBefore(instant(source.get("ends_at"))))throw denied("An active source cannot be replaced");}
+        if(replacement){var source=jdbc.queryForMap("SELECT status,ends_at FROM pbac_workload_source WHERE source_id=? FOR UPDATE",h.get("current_source_id"));if("ACTIVE".equals(source.get("status"))&&!expired(instant(source.get("ends_at")),clock.instant()))throw denied("An active source cannot be replaced");}
         return new long[]{((Number)h.get("revision")).longValue(),((Number)h.get("current_generation")).longValue()};
     }
     private Stored load(String id){requireUuid(id);var matches=jdbc.queryForList("SELECT * FROM pbac_workload_source_proposal WHERE proposal_id=? FOR SHARE",id);if(matches.size()!=1)throw denied("Workload proposal unavailable");var r=matches.getFirst();String raw=r.get("definition_document").toString(),ev=r.get("original_evidence").toString();
@@ -224,8 +264,9 @@ public final class JdbcWorkloadSourceGovernanceService implements WorkloadSource
     private VerifiedCredentialContext.Snapshot current(){var a=VerifiedCredentialContext.current();if(a==null||a.kind()!=VerifiedCredentialContext.Kind.REQUEST||!"PLATFORM".equals(a.scopeType())||a.scopeId()!=null||a.tenantId()!=null)throw denied("Original platform authentication required");return a;}
     private <T>T owned(java.util.function.Supplier<T> action){if(TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("Governance must own transaction");try{return tx.execute(s->action.get());}catch(SecurityException ex){throw new AccessDeniedException("Workload source governance rejected",ex);}}
     private void commit(Runnable check){check.run();TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization(){@Override public void beforeCommit(boolean readOnly){check.run();}});}
-    private LocalDateTime time(Instant value){return LocalDateTime.ofInstant(value,zone);}
-    private Instant instant(Object value){if(value instanceof java.sql.Timestamp t)return t.toLocalDateTime().atZone(zone).toInstant();return ((LocalDateTime)value).atZone(zone).toInstant();}
+    private LocalDateTime time(Instant value){return value == null ? null : LocalDateTime.ofInstant(value,zone);}
+    private Instant instant(Object value){if(value == null)return null;if(value instanceof java.sql.Timestamp t)return t.toLocalDateTime().atZone(zone).toInstant();return ((LocalDateTime)value).atZone(zone).toInstant();}
+    private static boolean expired(Instant end, Instant now){return end != null && !now.isBefore(end);}
     private static Instant min(Instant... values){return Arrays.stream(values).min(Instant::compareTo).orElseThrow();}
     private static String sha(String text){try{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}catch(java.security.NoSuchAlgorithmException e){throw new IllegalStateException(e);}}
     static void requireUuid(String id){try{if(!UUID.fromString(id).toString().equals(id))throw new IllegalArgumentException();}catch(IllegalArgumentException|NullPointerException invalid){throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST,"Invalid workload governance identifier");}}

@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 615-oauth-client-identifier
+      author: tiny-platform
+      dbms: mysql
+      comment: Match OAuth client identifiers exactly and enforce uniqueness in the shared registration store.
+      preConditions:
+        - onFail: HALT
+        - onFailMessage: Resolve ambiguous existing OAuth client registrations before enabling exact identifier lookup.
+        - sqlCheck:
+            expectedResult: '0'
+            sql: |
+              SELECT COUNT(*) FROM (
+                SELECT client_id
+                FROM oauth2_registered_client
+                GROUP BY client_id COLLATE utf8mb4_general_ci
+                HAVING COUNT(*) > 1
+              ) ambiguous_clients
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE oauth2_registered_client
+                MODIFY client_id VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin
+                  NOT NULL COMMENT 'OAuth protocol client identifier, exact and unique in the shared registration store',
+                ADD CONSTRAINT uk_oauth2_registered_client_client_id UNIQUE (client_id);
+      rollback:
+        - sql:
+            sql: |
+              ALTER TABLE oauth2_registered_client
+                DROP INDEX uk_oauth2_registered_client_client_id,
+                MODIFY client_id VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci
+                  NOT NULL COMMENT '客户端 ID，客户端登录时使用';

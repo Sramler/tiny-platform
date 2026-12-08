@@ -4,7 +4,7 @@ name: GET /platform/export/tasks
 description: |-
   使用获准的同源会话 Cookie。
 
-  使用平台活动作用域，无查询参数或请求体。返回当前权限和作用域可见的任务数组。status 和 progress 表示任务状态和进度。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。
+  使用平台活动作用域，无查询参数或请求体。返回当前权限和作用域可见的任务数组。status 为 DELIVERED 时表示文件已完整交付，后台清理后任务仍可查询并保留进度与行数。PUBLISHED 表示文件已发布，可按权限下载。EXPIRED 表示到期。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。
 
   示例标识为虚构，执行前替换。
 

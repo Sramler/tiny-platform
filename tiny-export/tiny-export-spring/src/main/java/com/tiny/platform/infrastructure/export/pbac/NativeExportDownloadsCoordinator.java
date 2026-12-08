@@ -10,6 +10,7 @@ import java.util.*;
 import javax.sql.DataSource;
 import org.springframework.transaction.*;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /** New downloads acquire independent original proof; immediate responses derive the submission's explicit download intent. */
 final class NativeExportDownloadsCoordinator {
@@ -44,7 +45,53 @@ final class NativeExportDownloadsCoordinator {
         var child=delegations.derive(job.delegationId(),claims.download(job,certificate),certificate.id(),NativeExportRowAuthority.WORKLOAD);
         downloads.attach(certificate,child.id(),min(certificate.expiresAt(),child.evidence().expiresAt()));var attached=downloads.lock(certificate.id(),job.id());audit.record(attached.actor(),attached.scopeType(),attached.scopeId(),id,"DOWNLOAD_DERIVED","certificate="+attached.id());return response(job,attached);
     });}
-    private JdbcNativeExportJobs.Job published(UUID id){var job=jobs.lock(id).orElseThrow();if(!job.status().equals("PUBLISHED")||job.artifactId()==null||job.fileSha256()==null||job.fileSize()==null||job.manifestSha256()==null||!clock.instant().isBefore(job.expiresAt()))throw new IllegalStateException("Native publication receipt required; legacy jobs cannot be adopted");return job;}
+    void finishDelivery(UUID id, UUID certificateId, boolean synchronous, boolean delivered) {
+        Objects.requireNonNull(id);
+        if (certificateId == null && (delivered || !synchronous)) {
+            throw new IllegalArgumentException("Exact response certificate required for delivery completion");
+        }
+        if (TransactionSynchronizationManager.isActualTransactionActive()) {
+            throw new IllegalStateException("Native delivery completion owns its transaction");
+        }
+        tx.executeWithoutResult(status -> {
+            var job = jobs.lock(id).orElseThrow();
+            if (!Set.of("PENDING", "RUNNING", "PUBLISHED").contains(job.status())) return;
+            if (synchronous && !"SYNC".equals(claims.mode(job))) {
+                throw new IllegalStateException("Immediate delivery requires an original synchronous job");
+            }
+            long actor = job.subjectId();
+            if (certificateId != null) {
+                if (!"PUBLISHED".equals(job.status())) return;
+                var closed = downloads.close(job, certificateId, delivered);
+                if (closed.isEmpty()) return; // A previous callback, or retirement, already closed this certificate.
+                actor = closed.get();
+            }
+
+            String previous = jobs.deliveryState(job);
+            if (delivered && !"DELIVERED".equals(previous)) {
+                jobs.recordDelivery(job, previous, "DELIVERED");
+            } else if (!delivered && synchronous && "SYNC_OPEN".equals(previous)) {
+                jobs.recordDelivery(job, previous, "SYNC_INTERRUPTED");
+            } else if (certificateId == null) {
+                return;
+            }
+            audit.record(actor, job.scopeType(), job.scopeId(), id,
+                delivered ? "DOWNLOAD_COMPLETED" : "DOWNLOAD_INTERRUPTED",
+                "certificate=" + certificateId + ",physicalEpoch=" + job.leaseToken());
+        });
+    }
+    private JdbcNativeExportJobs.Job published(UUID id){
+        var job=jobs.lock(id).orElseThrow();
+        if(!job.status().equals("PUBLISHED")||job.artifactId()==null||job.fileSha256()==null||
+            job.fileSize()==null||job.manifestSha256()==null||!clock.instant().isBefore(job.expiresAt())) {
+            throw new IllegalStateException("Native publication receipt required; legacy jobs cannot be adopted");
+        }
+        String delivery = jobs.deliveryState(job);
+        if ("DELIVERED".equals(delivery) || "SYNC_INTERRUPTED".equals(delivery)) {
+            throw new IllegalStateException("Native export delivery is already closed");
+        }
+        return job;
+    }
     private JdbcNativeExportDownloads.Certificate insert(JdbcNativeExportJobs.Job job,long actor,List<PolicyModel.Condition> conditions,Instant until){
         var request=documents.readRequest(job.request());var ranges=new ArrayList<Map<String,Object>>();var codec=new PolicyReleaseCodec();
         for(int n=0;n<conditions.size();n++){String document=new String(codec.encodeCondition(conditions.get(n)),java.nio.charset.StandardCharsets.UTF_8);ranges.add(Map.of("sheet",n,"dataset",request.sheets().get(n).dataset(),"condition",documents.decode(document),"rangeHash",documents.documentHash(document)));}

@@ -6,6 +6,7 @@
   <artifactId>tiny-export-spring</artifactId>
   <description>Export application services and data providers.</description>
   <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-task-tracing</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-spring</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-jpa</artifactId></dependency>

@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 /** Routing hints never grant execution. Cleanup has its own independently authorized rejection state. */
 final class NativeDemoGenerationLifecycle {
  private static final int BATCH_SIZE = 8;
+ private static final int MAX_CLEANUP_BATCHES_PER_DISPATCH = 8;
  private final NativeDemoDispatchDiagnostics diagnostics;
  private final JdbcTemplate jdbc;
  private final JdbcNativeDemoGenerationWorker worker;
@@ -58,9 +59,19 @@ final class NativeDemoGenerationLifecycle {
     if(row.get("lease_owner")==null||((Number)row.get("lease_token")).longValue()<1)return;
     UUID owner=UUID.fromString(row.get("lease_owner").toString());long epoch=((Number)row.get("lease_token")).longValue();
     if(phase.equals("RUNNING"))diagnostics.attemptCleanup(id,Set.of("RUNNING"),owner,epoch,()->{technical.failExpiredLease(id,owner,epoch);return null;});
-    diagnostics.attemptCleanup(id,Set.of("FAILED","EXPIRED"),owner,epoch,()->technical.cleanup(id,owner,epoch));
+    // Continue only after a committed batch. Each next batch obtains its own authority and transaction.
+    for(int batch=0;batch<MAX_CLEANUP_BATCHES_PER_DISPATCH&&!Thread.currentThread().isInterrupted();batch++){
+     int removed=diagnostics.attemptCleanup(id,Set.of("FAILED","EXPIRED"),owner,epoch,()->technical.cleanup(id,owner,epoch));
+     if(removed==0)break;
+    }
    }catch(RuntimeException failure){
-    org.slf4j.LoggerFactory.getLogger(NativeDemoGenerationLifecycle.class).warn("Native generation {} rejected for {} ({})",cleanup?"cleanup":"execution",id,failure.getClass().getSimpleName());
+    var frames=failure.getStackTrace();
+    String origin=frames.length==0?"unavailable":frames[0].toString();
+    String caller=frames.length<2?"unavailable":frames[1].toString();
+    String stage=frames.length<3?"unavailable":frames[2].toString();
+    org.slf4j.LoggerFactory.getLogger(NativeDemoGenerationLifecycle.class).warn(
+            "Native generation {} rejected for {} ({}, origin={}, caller={}, stage={})",
+            cleanup?"cleanup":"execution",id,failure.getClass().getSimpleName(),origin,caller,stage);
    }finally{clear();local.remove(id);}
   });}catch(RejectedExecutionException saturated){local.remove(id);return false;}
   return true;

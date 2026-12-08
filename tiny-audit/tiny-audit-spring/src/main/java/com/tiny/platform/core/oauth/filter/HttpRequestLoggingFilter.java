@@ -342,7 +342,6 @@ public class HttpRequestLoggingFilter extends OncePerRequestFilter {
         return uri.contains("/oauth2/")
                 || uri.contains("/connect/")
                 || "/login".equals(uri)
-                || "/auth/login".equals(uri)
                 || "/auth/logout".equals(uri);
     }
 

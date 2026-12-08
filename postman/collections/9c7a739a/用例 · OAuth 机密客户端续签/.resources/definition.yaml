@@ -1,0 +1,4 @@
+$kind: collection
+id: 2d3671b3-4b6a-5659-870e-f07ea8f53bde
+description: 先用专用机密客户端完成授权码交换，将初始刷新令牌填入本地 oauthInitialRefreshToken。每轮使用新令牌，开启 allowWrites。用例轮转令牌并验证旧令牌不可重放。
+order: 10000

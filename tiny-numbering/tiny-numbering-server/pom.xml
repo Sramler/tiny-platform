@@ -5,6 +5,7 @@
   <parent><groupId>com.tiny</groupId><artifactId>tiny-numbering</artifactId><version>1.0.0</version></parent>
   <artifactId>tiny-numbering-server</artifactId>
   <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-spring</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-platform-migration</artifactId><version>${project.version}</version><scope>test</scope></dependency>

@@ -17,6 +17,33 @@ const view = (selectedKeys: string[]) => ({ revision: '1', catalogRevision: '3',
 const TableStub = defineComponent({ props: ['dataSource', 'rowSelection', 'expandedRowKeys'], emits: ['expand'], template: '<div />' })
 const create = () => mount(NavigationGrantEditor, { props: { roleId: 7 }, global: { stubs: { NavigationBusinessLinks: true, 'a-table': TableStub, 'a-button': true, 'a-alert': true, 'a-input-search': true } } })
 describe('navigation grants editor', () => {
+  it('opens the action’s read-only service declaration without selecting a grant or loading service governance', async () => {
+    const action = { ...nodes[2]!, parentKey: null, title: '生成测试数据', workloadDependencies: [
+      { executionPoint: 'demo.usage.native.platform.generate.commit', workloadCode: 'demo-generator', displayName: '测试数据生成服务', phase: 'SUBMIT' },
+    ] }
+    mocks.read.mockResolvedValue({ ...view([]), nodes: [action, { ...nodes[1]!, parentKey: null, title: '读取结果' }] })
+    const wrapper = mount(NavigationGrantEditor, { props: { roleId: 7, writable: false }, global: { stubs: {
+      NavigationBusinessLinks: true, 'a-alert': true, 'a-input-search': true,
+      'a-table': { props: ['dataSource'], template: '<div><div v-for="record in dataSource" class="action-row"><slot name="bodyCell" :column="{key: \'title\'}" :record="record" /></div></div>' },
+      'a-popover': { data: () => ({ open: false }), template: '<div><span @click="open = !open"><slot /></span><slot v-if="open" name="content" /></div>' },
+      'a-button': { template: '<button><slot /></button>' },
+    } } })
+    await flushPromises()
+    const row = wrapper.findAll('.action-row').find(item => item.text().includes('生成测试数据'))!
+    await row.get('button[aria-label="查看生成测试数据的后台服务依赖"]').trigger('click')
+    expect(row.get('[aria-label="后台服务依赖"]').text()).toContain('测试数据生成服务（demo-generator）')
+    expect(row.text()).toContain('提交任务时')
+    expect(row.find('input,select').exists()).toBe(false)
+    expect(wrapper.findAll('.action-row').find(item => item.text().includes('读取结果'))!.find('button').exists()).toBe(false)
+    expect(mocks.read).toHaveBeenCalledTimes(1)
+    expect(mocks.condition).not.toHaveBeenCalled()
+    expect(mocks.write).not.toHaveBeenCalled()
+    mocks.read.mockResolvedValue({ ...view([]), nodes: [{ ...action, workloadDependencies: [] }] })
+    session.value = { id: 1, permissionsVersion: 'updated-services' }
+    await flushPromises()
+    expect(wrapper.text()).not.toContain('后台服务依赖')
+    wrapper.unmount()
+  })
   it('allows repeated alternating expand and collapse clicks from the single shared toolbar', async () => {
     mocks.read.mockResolvedValue(view([])); mocks.permissions.mockResolvedValue([])
     const wrapper = mount(NavigationGrantEditor, { props: { roleId: 7 }, global: { stubs: {

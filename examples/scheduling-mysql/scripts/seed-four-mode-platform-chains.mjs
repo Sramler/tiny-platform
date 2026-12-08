@@ -45,7 +45,7 @@ async function login() {
   let token = await csrf();
   const body = new URLSearchParams({ username, password, authenticationProvider: 'LOCAL',
     authenticationType: 'PASSWORD', redirect: '/', [token.parameterName]: token.token });
-  let response = await raw('/auth/login', { method: 'POST', body,
+  let response = await raw('/login', { method: 'POST', body,
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
   let location = response.headers.get('location') || '';
   if (location.includes('totp-verify')) {

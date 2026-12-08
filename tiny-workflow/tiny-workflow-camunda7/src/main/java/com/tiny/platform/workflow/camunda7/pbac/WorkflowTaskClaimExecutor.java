@@ -83,6 +83,7 @@ public final class WorkflowTaskClaimExecutor {
                     }
                     var scope = subject.scope();
                     var facts = new HashMap<PolicyModel.Attribute, PolicyModel.Value>();
+                    facts.put(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "taskId"), new PolicyModel.Text(taskId));
                     facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")), new PolicyModel.Text(Long.toString(actor)));
                     facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"unassigned")), new PolicyModel.Flag(true));
                     facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"suspended")), new PolicyModel.Flag(false));
@@ -97,7 +98,12 @@ public final class WorkflowTaskClaimExecutor {
                     pep.execute(invocation, () -> sources.business(subject, task.definitionId(), task.instanceId(),
                         com.tiny.platform.workflow.api.WorkflowBusinessDomainCommands.Phase.APPROVE,
                         jdbc, registry, release.compile(registry, Set.of()), release.epoch(), audit,
-                        () -> { tasks.claim(taskId, Long.toString(actor)); return null; }));
+                        () -> {
+                            AuthorizedWorkflowTask.execute(new AuthorizedWorkflowTask.Decision(
+                                AuthorizedWorkflowTask.Operation.CLAIM,actor,subject.tenant(),taskId,task.instanceId(),Map.of()),
+                                () -> tasks.claim(taskId,Long.toString(actor)));
+                            return null;
+                        }));
                     TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                         @Override public void beforeCommit(boolean readOnly) {
                             if (clock.instant().isBefore(now)) throw new IllegalStateException("Authorization clock regressed");

@@ -5,8 +5,10 @@ import org.springframework.lang.NonNull;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import com.tiny.platform.identityaccess.application.model.BusinessAuthorities;
+import com.tiny.platform.core.oauth.security.NativeAccessTokenAudience;
 import java.time.Clock;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.InvalidBearerTokenException;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 
 import java.util.Collection;
@@ -21,6 +23,7 @@ public class TinyPlatformJwtGrantedAuthoritiesConverter implements Converter<Jwt
 
     @Override
     public Collection<GrantedAuthority> convert(@NonNull Jwt jwt) {
+        validateTokenAudience(jwt);
         Set<GrantedAuthority> result = new LinkedHashSet<>(scopeConverter.convert(jwt));
         BusinessAuthorities.fromSignedClaims(jwt.getClaims()).stream()
             .map(SimpleGrantedAuthority::new).forEach(result::add);
@@ -30,6 +33,16 @@ public class TinyPlatformJwtGrantedAuthoritiesConverter implements Converter<Jwt
             result.addAll(com.tiny.platform.core.oauth.security.VerifiedJwtFactorClaims.authorities(decoded, subject));
         }
         return result;
+    }
+
+    private static void validateTokenAudience(Jwt jwt) {
+        // This issuer's OIDC ID tokens carry azp. They are only consumed by the RP.
+        if (jwt.getClaims().containsKey("azp")) {
+            throw new InvalidBearerTokenException("An ID token cannot authenticate a resource request");
+        }
+        if (!NativeAccessTokenAudience.isFor(jwt, NativeAccessTokenAudience.PLATFORM)) {
+            throw new InvalidBearerTokenException("Access token type or audience does not identify the platform resource");
+        }
     }
 
     private static Long stableSubject(Object value) {

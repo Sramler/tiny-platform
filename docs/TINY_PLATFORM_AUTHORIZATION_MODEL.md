@@ -16,7 +16,7 @@
 ## 2. 动作与执行
 
 - `operation_definition`、`operation_execution_binding`、`operation_configuration_head`是当前动作配置来源。配置通过现有独立提案/审批发布，保留原修订、摘要、版本及回执。
-- 业务模块的`ExecutionContractProvider`只登记真实执行点及可信事实类型；`OperationRegistry`核对当前数据配置，不保留独立Metadata、集中默认目录或Java客户允许规则。
+- 业务模块通过 `ExecutionContractProvider` 描述真实执行点、可信事实类型及执行时需要的后台服务。`OperationRegistry` 核对当前动作配置。用户角色授权和服务授权来源分别由正式治理流程维护。
 - HTTP通过Spring Security的`authorizeHttpRequests(...).access(tinyAuthorizationManager)`接线；`TinyAuthorizationManager`实现标准`AuthorizationManager<RequestAuthorizationContext>`，消费持久化`api_resource_binding`检查认证、精确作用域及适用凭据协议。进入Controller不代表对象操作允许。
 - 同一HTTP接口分派多个业务命令时，`api_resource_execution`逐项登记命令及执行点，并与业务模块的实际命令执行契约、`OperationRegistry`核对；HTTP层不依据未解析请求体推定动作，也不将父绑定的单一执行点当成所有命令。具体命令仍在业务事务内执行最终对象鉴权。
 - 业务事务用当前来源、策略和可信对象事实执行最终PEP，保留显式拒绝、UNKNOWN拒绝、义务、修订与提交围栏。目录/页面及页签/按钮/API资源管理事务已通过`TinyObjectAuthorizationManager.verify`接入标准Spring对象授权接口，其内部仍复用`PbacExecutionService`；其他业务继续复用同一执行服务，不据此声明已全部改用`verify`。公共对象接入与Spring适配见[执行入口](./TINY_PLATFORM_AUTHORIZATION_EXECUTION_ENTRY.md)。
@@ -36,6 +36,7 @@
 - 跨页面按钮复用通过 `ui_action_function_reference` 记录「来源入口 → 目标功能」。两个按钮各有资源标识和展示条件。资源管理支持从任一端查询同作用域内可见的对端。目标功能维护执行接口，业务执行沿用原授权流程。
 - 租户侧「用户管理」和平台侧「租户用户代管」共用租户用户管理工作区。`menu_function_module_binding` 按作用域和产品路由标记直接入口或引用入口，指向 `product_function_module`。菜单查询在当前行通过授权后提供模块名称和标识。租户入口从 Session 确定当前租户，平台入口使用平台治理权限校验所选目标租户，成员操作由相应执行点鉴权。
 - 页面/按钮到API依赖、API到执行点是调用与展示关联，不授予业务许可，直接入口信息不代表复合命令全部检查。
+- 「导出测试数据 → 生成测试数据」在**提交任务**时使用「测试数据生成服务」`demo-generator`。资源管理从接口的实际执行点读取这项声明，角色配置通过按钮在当前作用域已核实的业务执行接口展示它。准备和查询进度分别使用各自的接口。服务名称用于说明执行分工，提交时仍须校验发起人的业务授权、服务的有效授权和本次生成范围。
 - 资源新增/编辑只维护定义，业务权限在资源关联的独立页签中通过既有 requirements 控制面保存。关联 API 显式保存调用用途、当前/独立动作关系及登记动作；后端核对当前作用域执行映射，不能用关联改变 API 的实际鉴权动作或跳过鉴权。历史用途保留未分类，不由 HTTP 方法猜测业务意图。
 - 多命令API关联必须显式保存当前作用域的`execution_point`，缺失、错配或跨作用域不回退父默认点。角色与展示依赖闭包采用所选命令的动作，并保留接口补充要求的分组、否定和固定条件；选中恢复不隐含授予暂停或终止。
 - 角色展示选择显式保存完整父链；运行时不补授父节点。展示投影仍受当前业务策略及显式拒绝约束。

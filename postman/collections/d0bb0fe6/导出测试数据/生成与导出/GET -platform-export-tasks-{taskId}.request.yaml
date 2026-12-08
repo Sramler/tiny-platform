@@ -1,0 +1,26 @@
+$kind: http-request
+id: 130e7e9a-1b77-520d-b089-db4dd5cf3522
+name: GET /platform/export/tasks/{taskId}
+description: |-
+  使用获准的同源会话 Cookie。
+
+  使用平台活动作用域，无查询参数或请求体。taskId 必填，取异步提交返回的 UUID 或 Location 末段。status 为 DELIVERED 时表示文件已完整交付，后台清理后任务仍可查询并保留进度与行数。PUBLISHED 表示文件已发布，可按权限下载。EXPIRED 表示到期。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。
+
+  示例标识为虚构，执行前替换。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportTaskQueryController.java:13`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/platform/export/tasks/:taskId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: taskId
+    value: "{{taskId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('导出接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.taskId).to.be.a('string').and.not.empty; pm.expect(body.status).to.be.a('string'); });
+    language: text/javascript
+order: 14000

@@ -12,7 +12,9 @@ public final class VerifiedExportDelegationSources {
     }
     private VerifiedExportDelegationSources(){}
     public static List<Action> read(ObjectMapper mapper,String verifiedDocument){
-        var document=mapper.readValue(verifiedDocument,JdbcDelegationCurrentAuthority.Document.class);
+        return read(mapper.readValue(verifiedDocument,JdbcDelegationCurrentAuthority.Document.class));
+    }
+    static List<Action> read(JdbcDelegationCurrentAuthority.Document document){
         if(document.actions().isEmpty()||document.actions().size()>512)throw new IllegalArgumentException("Bounded original source projection required");
         var result=new ArrayList<Action>();
         var seen=new HashSet<String>();

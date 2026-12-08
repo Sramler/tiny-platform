@@ -1,40 +1,108 @@
-import { mount, flushPromises } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import { Form } from 'ant-design-vue'
 import { reactive } from 'vue'
-import { afterEach,beforeEach,expect,it,vi } from 'vitest'
-const api=vi.hoisted(()=>({reserve:vi.fn(),prepare:vi.fn(),commit:vi.fn(),read:vi.fn(),cancel:vi.fn(),execution:vi.fn(),persist:vi.fn(),unchanged:vi.fn()}))
-vi.mock('../../api/demoGeneration',()=>({reserveGeneration:api.reserve,prepareGeneration:api.prepare,commitGeneration:api.commit,readGenerationReservation:api.read,cancelGenerationReservation:api.cancel,readGenerationExecution:api.execution,persistGenerationSubmission:api.persist}))
-vi.mock('../../api/demoExportUsage',()=>({nativeDemoContextUnchanged:api.unchanged}))
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import GenerationPlanSubmission from './GenerationPlanSubmission.vue'
-let wrapper:ReturnType<typeof mount>
-const owner={subjectId:'7',scopeType:'PLATFORM' as const,scopeId:null,permissionsVersion:'p1'}
-function session(){return reactive<any>({commandId:'12345678-1234-1234-1234-123456789abc',input:{firstDate:'2026-11-17',days:1,rowsPerDay:2,productCode:'OWNED'},expiresAt:new Date(Date.now()+900000).toISOString(),owner,phase:'draft'})}
-function reserve(s:any){s.reservation={plan:{jobId:'22345678-1234-1234-1234-123456789abc',firstRowId:'41',lastRowId:'42',expectedRows:'2'},expiresAt:s.expiresAt,status:'RESERVED'};s.phase='reserved'}
-function render(s:any){return wrapper=mount(GenerationPlanSubmission,{props:{session:s},global:{stubs:{'a-alert':{props:['message'],template:'<p>{{message}}</p>'},'a-form':{template:'<div><slot/></div>'},'a-form-item':{template:'<div><slot/></div>'},'a-input':{props:['value','disabled'],template:'<input :value="value" :disabled="disabled" />'},'a-input-number':{props:['value','disabled'],template:'<input :value="value" :disabled="disabled" />'},'a-button':{props:['disabled','loading'],template:'<button :disabled="disabled||loading"><slot/></button>'},'a-space':{template:'<div><slot/></div>'},'a-descriptions':{template:'<dl><slot/></dl>'},'a-descriptions-item':{props:['label'],template:'<div>{{label}}<slot/></div>'}}}})}
-const click=async(text:string)=>{await wrapper.findAll('button').find(b=>b.text()===text)!.trigger('click');await flushPromises()}
-beforeEach(()=>{vi.clearAllMocks();api.reserve.mockImplementation(async(s:any)=>reserve(s));api.prepare.mockImplementation(async(s:any)=>{s.prepared={expiresAt:new Date(Date.now()+60000).toISOString()};s.phase='prepared'});api.commit.mockImplementation(async(s:any)=>{s.phase='submitted';return {jobId:s.reservation.plan.jobId,preview:owner}});api.cancel.mockImplementation(async(s:any)=>{s.phase='cancelled';s.reservation.status='CANCELLED'})})
-afterEach(()=>wrapper?.unmount())
-it('shows exact reserved objects, locks input, and requires separate preparation and confirmation clicks',async()=>{
- const s=session();render(s);await click('固定生成计划');expect(api.reserve).toHaveBeenCalledOnce();expect(api.prepare).not.toHaveBeenCalled();expect(api.commit).not.toHaveBeenCalled();expect(wrapper.text()).toContain('41 – 42');expect(wrapper.text()).toContain('不代表获得执行授权');expect(wrapper.find('input[aria-label="起始日期"]').attributes('disabled')).toBeDefined();
- await click('按当前授权准备执行');expect(api.prepare).toHaveBeenCalledOnce();expect(api.commit).not.toHaveBeenCalled();window.dispatchEvent(new Event('tiny:operation-verification-complete'));await flushPromises();expect(api.commit).not.toHaveBeenCalled();await click('确认生成');expect(api.commit).toHaveBeenCalledOnce();expect(wrapper.emitted('submitted')).toHaveLength(1)
+import type { GenerationSubmission } from '../../api/demoGeneration'
+
+const api = vi.hoisted(() => ({ reserve: vi.fn(), prepare: vi.fn(), commit: vi.fn(), read: vi.fn(), execution: vi.fn(), unchanged: vi.fn() }))
+vi.mock('../../api/demoGeneration', async importOriginal => ({
+  ...await importOriginal<typeof import('../../api/demoGeneration')>(),
+  reserveGeneration: api.reserve, prepareGeneration: api.prepare, commitGeneration: api.commit,
+  readGenerationReservation: api.read, readGenerationExecution: api.execution,
+}))
+vi.mock('../../api/demoExportUsage', () => ({ nativeDemoContextUnchanged: api.unchanged }))
+const owner = { subjectId: '7', scopeType: 'PLATFORM' as const, scopeId: null, permissionsVersion: 'p1' }
+const command = '12345678-1234-1234-1234-123456789abc'
+const receipt = { jobId: '22345678-1234-1234-1234-123456789abc', status: 'PENDING', preview: owner }
+function draft() {
+  return reactive<GenerationSubmission>({ commandId: command, input: { firstDate: '2026-12-05', days: 7, rowsPerDay: 2000, productCode: 'OWNED', targetRows: 100000 }, expiresAt: new Date(Date.now() + 900000).toISOString(), owner, phase: 'draft' })
+}
+let page: ReturnType<typeof mount>
+function render(session: GenerationSubmission) {
+  page = mount(GenerationPlanSubmission, { props: { session }, global: { components: { AForm: Form }, stubs: {
+    'a-alert': { props: ['message'], template: '<p>{{message}}</p>' },
+    'a-form-item': { props:['label'], template:'<label>{{label}}<slot/></label>' },
+    'a-input': { props:['value','disabled'], template:'<input :value="value" :disabled="disabled" />' },
+    'a-input-number': { props:['value','disabled'], emits:['update:value'], template:'<input type="number" :value="value" :disabled="disabled" @input="$emit(\'update:value\', $event.target.value === \'\' ? null : Number($event.target.value))" />' },
+    'a-button': { props:['disabled','loading','htmlType'], template:'<button :type="htmlType || \'button\'" :disabled="disabled || loading"><slot/></button>' },
+  } } })
+}
+async function submit() { await page.get('form').trigger('submit'); await flushPromises() }
+function acceptCommit(s: any) { s.phase = 'submitted'; s.receipt = receipt; return receipt }
+beforeEach(() => {
+  vi.resetAllMocks()
+  api.reserve.mockImplementation(async s => { s.phase = 'reserved' })
+  api.prepare.mockImplementation(async s => { s.phase = 'prepared' })
+  api.commit.mockImplementation(async s => acceptCommit(s))
 })
-it('preserves a challenged plan and waits for another manual click',async()=>{
- const s=session();api.reserve.mockImplementationOnce(async()=>{s.phase='reserve-verification';throw {response:{status:428,data:{code:'OPERATION_VERIFICATION_REQUIRED',action:'platform:demo:usage:generate'}}}});render(s);await click('固定生成计划');expect(wrapper.text()).toContain('再次手动点击');expect(s.input.productCode).toBe('OWNED');window.dispatchEvent(new Event('tiny:operation-verification-complete'));await flushPromises();expect(api.reserve).toHaveBeenCalledOnce();await click('固定生成计划');expect(api.reserve).toHaveBeenCalledTimes(2)
+afterEach(() => { page?.unmount(); vi.useRealTimers() })
+
+it('keeps a single submit action for a 100,000-row request and passes the original command through all stages', async () => {
+  const session = draft(); delete session.input.targetRows; render(session)
+  expect(page.text()).toContain('14,000 条')
+  await page.get('input[aria-label="目标总行数"]').setValue('100000')
+  expect(page.text()).toContain('预计生成 100,000 条，分布在 50 天')
+  expect(page.findAll('button').map(b => b.text())).toEqual(['生成测试数据'])
+  expect(page.text()).not.toMatch(/固定生成计划|读取原计划|新建另一份计划|计划到期时间/)
+  await submit()
+  expect(api.reserve).not.toHaveBeenCalled()
+  for (const step of [api.prepare, api.commit]) {
+    expect(step).toHaveBeenCalledOnce(); expect(step).toHaveBeenCalledWith(session)
+  }
+  expect(page.emitted('submitted')).toEqual([[receipt]])
 })
-it('offers read-only recovery for unknown reservation and preserves it when readback is denied',async()=>{
- const s=session();s.phase='reserve-unknown';api.read.mockRejectedValueOnce(new Error('403 denied'));render(s);expect(wrapper.findAll('button').some(b=>b.text()==='固定生成计划')).toBe(false);await click('读取原计划');expect(api.read).toHaveBeenCalledWith(s);expect(api.reserve).not.toHaveBeenCalled();expect(api.prepare).not.toHaveBeenCalled();expect(s.phase).toBe('reserve-unknown');expect(s.input.productCode).toBe('OWNED')
+it('uses days times rows per day again when the target is cleared', async () => {
+  const session = draft(); render(session)
+  await page.get('input[aria-label="生成天数"]').setValue('10')
+  await page.get('input[aria-label="每天生成行数"]').setValue('10000')
+  await page.get('input[aria-label="目标总行数"]').setValue('')
+  expect(page.text()).toContain('100,000 条')
+  await submit()
+  expect(session.input).toMatchObject({days:10,rowsPerDay:10000})
+  expect(session.input).not.toHaveProperty('targetRows')
+  expect(api.prepare).toHaveBeenCalledOnce()
 })
-it('rejects a changed owner before sending reservation',async()=>{
- const s=session();api.unchanged.mockImplementationOnce(()=>{throw new Error('Context changed')});render(s);await click('固定生成计划');expect(api.reserve).not.toHaveBeenCalled();expect(wrapper.text()).toContain('Context changed')
+it('keeps submitting the same form once while a slow request is in progress', async () => {
+  const session = draft(); let finish!: () => void
+  api.prepare.mockImplementationOnce(() => new Promise<void>(resolve => { finish = () => { session.phase = 'prepared'; resolve() } }))
+  render(session); await submit(); await submit(); expect(api.prepare).toHaveBeenCalledOnce()
+  finish(); await flushPromises(); expect(api.commit).toHaveBeenCalledOnce()
 })
-it('requires explicit cancellation before asking for a new plan',async()=>{
- const s=session();reserve(s);render(s);expect(wrapper.findAll('button').some(b=>b.text()==='新建另一份计划')).toBe(false);await click('取消原计划');expect(api.cancel).toHaveBeenCalledOnce();expect(wrapper.emitted('newPlan')).toBeUndefined();await click('新建另一份计划');expect(wrapper.emitted('newPlan')).toHaveLength(1);expect(api.reserve).not.toHaveBeenCalled()
+it('reads back a lost direct preparation and commits the original request', async () => {
+  vi.useFakeTimers(); const session = draft()
+  api.prepare.mockImplementationOnce(async () => { session.phase = 'prepare-unknown'; throw new Error('timeout') })
+  api.read.mockImplementationOnce(async () => { session.phase = 'prepared' })
+  render(session); await submit(); expect(api.commit).not.toHaveBeenCalled()
+  await vi.advanceTimersByTimeAsync(3000); await flushPromises()
+  expect(api.read).toHaveBeenCalledWith(session); expect(api.reserve).not.toHaveBeenCalled(); expect(api.prepare).toHaveBeenCalledOnce(); expect(api.commit).toHaveBeenCalledOnce()
 })
-it('keeps an empty plan deadline as a form error without throwing or reserving',async()=>{
- const s=session();render(s);await wrapper.find('input[aria-label="计划到期时间"]').setValue('');await click('固定生成计划');expect(api.reserve).not.toHaveBeenCalled();expect(wrapper.text()).toContain('请输入有效的计划到期时间')
+it('recovers a submitted command after reload via reads, without repeating commits', async () => {
+  const session = draft(); session.phase = 'commit-unknown'; session.continueSubmission = true
+  api.read.mockImplementationOnce(async s => { s.reservation = { status: 'SUBMITTED' } })
+  api.execution.mockImplementationOnce(async s => acceptCommit(s)); render(session); await flushPromises()
+  expect(api.read).toHaveBeenCalledOnce(); expect(api.execution).toHaveBeenCalledOnce(); expect(api.commit).not.toHaveBeenCalled(); expect(page.emitted('submitted')).toEqual([[receipt]])
 })
-it('does not let a completed request from an old session clear the new session busy state',async()=>{
- const first=session(),second=session();second.commandId='32345678-1234-1234-1234-123456789abc';let finishFirst!:()=>void,finishSecond!:()=>void;
- api.reserve.mockImplementationOnce(()=>new Promise<void>(resolve=>{finishFirst=resolve})).mockImplementationOnce(()=>new Promise<void>(resolve=>{finishSecond=resolve}));render(first);
- await wrapper.findAll('button').find(b=>b.text()==='固定生成计划')!.trigger('click');await wrapper.setProps({session:second});await wrapper.findAll('button').find(b=>b.text()==='固定生成计划')!.trigger('click');
- finishFirst();await flushPromises();expect(wrapper.findAll('button').find(b=>b.text()==='固定生成计划')!.attributes('disabled')).toBeDefined();finishSecond();await flushPromises();expect(wrapper.findAll('button').find(b=>b.text()==='固定生成计划')!.attributes('disabled')).toBeUndefined()
+it('preserves pending commands on read denials and provides a read-only status refresh', async () => {
+  const session = draft(); session.phase = 'reserve-unknown'; session.continueSubmission = true
+  api.read.mockRejectedValue({response:{status:403}}); render(session); await flushPromises()
+  expect(page.text()).toContain('当前无法查看本次生成状态'); await page.get('button').trigger('click'); await flushPromises()
+  expect(api.read).toHaveBeenCalledTimes(2); expect(api.reserve).not.toHaveBeenCalled(); expect(api.prepare).not.toHaveBeenCalled()
+})
+it('rechecks the original confirmation when the user resumes after a requested identity verification', async () => {
+  const session = draft()
+  api.prepare.mockImplementationOnce(async s => { s.phase = 'prepare-verification'; s.continueSubmission = false; throw { response: { status: 428, data: { code:'OPERATION_VERIFICATION_REQUIRED', action:'platform:demo:usage:generate' } } } })
+  render(session); await submit(); expect(page.text()).toContain('完成身份验证'); expect(api.commit).not.toHaveBeenCalled()
+  window.dispatchEvent(new Event('tiny:operation-verification-complete')); await flushPromises(); expect(api.commit).not.toHaveBeenCalled()
+  await submit(); expect(api.reserve).not.toHaveBeenCalled(); expect(api.prepare).toHaveBeenCalledTimes(2); expect(api.commit).toHaveBeenCalledOnce()
+})
+it('does not commit after switching to a different form while preparation is pending', async () => {
+  const first = draft(), second = draft(); second.commandId = '32345678-1234-1234-1234-123456789abc'
+  let finish!: () => void; api.prepare.mockImplementationOnce(() => new Promise<void>(resolve => { finish = () => { first.phase = 'prepared'; resolve() } }))
+  render(first); await submit(); await page.setProps({session:second}); finish(); await flushPromises()
+  expect(api.prepare).toHaveBeenCalledOnce(); expect(api.commit).not.toHaveBeenCalled()
+})
+it('shows a legacy reserved plan without silently committing it on mount', async () => {
+  const session = draft(); session.phase = 'reserved'; render(session); await flushPromises()
+  expect(api.prepare).not.toHaveBeenCalled(); await submit(); expect(api.reserve).not.toHaveBeenCalled(); expect(api.prepare).toHaveBeenCalledOnce()
 })

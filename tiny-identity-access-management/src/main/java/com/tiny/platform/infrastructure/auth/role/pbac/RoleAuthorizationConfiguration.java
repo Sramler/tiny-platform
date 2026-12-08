@@ -147,10 +147,11 @@ public class RoleAuthorizationConfiguration {
     @Bean("platformRoleApprovalExecution")
     public RoleAssignmentRequestAuthorization platformRoleApprovalExecution(DataSource dataSource,
             JdbcPolicyReleaseStore store,
-            jakarta.persistence.EntityManager entityManager) {
+            jakarta.persistence.EntityManager entityManager,
+            java.util.List<com.tiny.platform.accesscontrol.application.pbac.RoleAssignmentEffects.WorkflowCandidateRoles> candidateRoles) {
         var grants = new JdbcCurrentPlatformRoleGrantReader(dataSource, zone);
         return new JdbcPlatformRoleApprovalExecutor(dataSource, store, registry, grants, clock, zone, recentAge,
             new PlatformRoleApprovalDecisionAudit(audit, mapper,registry),
-            new PlatformRoleApprovalMutationAudit(dataSource, entityManager, audit, mapper,registry));
+            new PlatformRoleApprovalMutationAudit(dataSource, entityManager, audit, mapper,registry), candidateRoles);
     }
 }

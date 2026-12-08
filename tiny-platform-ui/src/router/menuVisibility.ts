@@ -14,7 +14,7 @@ for (const [parent, tabs] of [
   ['/platform/dicts', ['type', 'item', 'overrides']],
   ['/platform/audit', ['authentication', 'authorization']],
   ['/platform/role-constraints', ['hierarchy', 'mutex', 'prerequisite', 'cardinality', 'violations']],
-  ['/platform/scheduling', ['chain', 'task', 'task-type', 'history', 'audit']],
+  ['/platform/scheduling', ['chain', 'task', 'task-type', 'logs', 'history', 'audit', 'cluster']],
   ['/platform/process', ['modeling', 'deployment', 'definition', 'instance', 'task']],
 ] as const) {
   for (const tab of tabs) detailParents.set(`${parent}/${tab}`, parent)

@@ -1,0 +1,41 @@
+$kind: http-example
+id: 55d4ccfa-0956-5369-a569-d740700f1a76
+request:
+  url: "{{baseUrl}}/sys/api-endpoints/71"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "id": "71",
+        "kind": "API_ENDPOINT",
+        "method": "POST",
+        "uri": "/demo/export-usage/commit/generate",
+        "httpResource": {
+          "variants": [
+            {
+              "method": "POST",
+              "template": "/demo/export-usage/commit/generate",
+              "platformOperation": {
+                "executionPoint": "demo.usage.native.platform.generate.commit",
+                "workloadDependencies": [
+                  {
+                    "executionPoint": "demo.usage.native.platform.generate.commit",
+                    "workloadCode": "demo-generator",
+                    "displayName": "测试数据生成服务",
+                    "phase": "SUBMIT"
+                  }
+                ]
+              },
+              "executionCommands": []
+            }
+          ]
+        }
+      }
+order: 2000

@@ -10,6 +10,7 @@ const pages = [
   ['scheduling/ChainHistory.vue', () => import('./pages/ChainHistory.vue')],
   ['scheduling/Task.vue', () => import('./pages/Task.vue')],
   ['scheduling/ExecutionLog.vue', () => import('./pages/ExecutionLog.vue')],
+  ['scheduling/Cluster.vue', () => import('./pages/Cluster.vue')],
   ['scheduling/TaskType.vue', () => import('./pages/LegacyTaskManagement.vue')],
   ['scheduling/Audit.vue', () => import('./pages/Audit.vue')],
 ] as const

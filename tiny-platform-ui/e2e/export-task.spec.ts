@@ -191,21 +191,25 @@ test.describe('export task page', () => {
     expect((await download).suggestedFilename()).toBe(`export-${firstTask}.xlsx`)
   })
 
-  test('example drawer can trigger sync blob download and async task creation', async ({
+  test('one export button handles both server-selected outcomes', async ({
     page,
   }) => {
     await seedAuthenticatedSession(page)
     await mockAuthenticatedApis(page, [])
 
-    await page.route('**/export/prepare/*', route => route.fulfill({
-      json: {
-        previewId: '71b70bb1-1ad2-4cdd-af12-4f5adedce903',
-        commandId: route.request().postDataJSON().commandId,
-        mode: route.request().url().endsWith('/sync') ? 'SYNC' : 'ASYNC',
-        inputHash: 'a'.repeat(64), sourceHash: 'b'.repeat(64), releaseEpoch: '1',
-        expiresAt: new Date(Date.now() + 120_000).toISOString(),
-      },
-    }))
+    let delivery: 'SYNC' | 'ASYNC' = 'SYNC'
+    await page.route('**/export/prepare/async', async route => {
+      const intent = route.request().postDataJSON()
+      expect(intent.delivery).toBe('AUTO')
+      await route.fulfill({
+        json: {
+          previewId: '71b70bb1-1ad2-4cdd-af12-4f5adedce903',
+          commandId: intent.commandId, mode: delivery,
+          inputHash: 'a'.repeat(64), sourceHash: 'b'.repeat(64), releaseEpoch: '1',
+          expiresAt: new Date(Date.now() + 120_000).toISOString(),
+        },
+      })
+    })
     await page.route('**/export/sync', async (route) => {
       await route.fulfill({
         status: 200,
@@ -217,9 +221,12 @@ test.describe('export task page', () => {
 
     await page.route('**/export/async', async (route) => {
       await route.fulfill({
-        status: 200,
+        status: 202,
         contentType: 'application/json',
-        body: JSON.stringify({ taskId: submittedTask, subjectId: '1', scopeType: 'TENANT', scopeId: '1' }),
+        body: JSON.stringify({
+          taskId: submittedTask, subjectId: '1', scopeType: 'TENANT', scopeId: '1',
+          status: 'QUEUED', authorityUntil: new Date(Date.now() + 120_000).toISOString(),
+        }),
       })
     })
 
@@ -227,16 +234,27 @@ test.describe('export task page', () => {
 
     await page.getByRole('button', { name: /示例/ }).click()
     const drawer = page.locator('.ant-drawer').filter({ hasText: '导出任务示例' })
-    await expect(drawer.getByText('同步导出（小数据量）')).toBeVisible()
-    await expect(drawer.getByText('异步导出（大数据量）')).toBeVisible()
+    const submit = drawer.getByRole('button', { name: '导出示例数据' })
+    await expect(submit).toBeVisible()
+    await expect(drawer.getByRole('button', { name: /同步|异步/ })).toHaveCount(0)
 
     const download = page.waitForEvent('download')
-    await drawer.getByRole('button', { name: /发起同步导出/ }).click()
+    await submit.click()
     expect((await download).suggestedFilename()).toBe('demo_export_usage.xlsx')
 
-    await drawer.getByRole('button', { name: /发起异步导出任务/ }).click()
-    await expect(
-      page.getByText(`异步导出任务已创建，taskId=${submittedTask}，可在列表中刷新查看`),
-    ).toBeVisible()
+    delivery = 'ASYNC'
+    await submit.click()
+    await expect(page.getByText(`导出任务已创建，任务编号 ${submittedTask}，可在列表中查看进度。`)).toBeVisible()
+
+    const detail = '本次导出最多支持 1,000,000 行、25,000,000 个数据单元格，请缩小导出范围后重试。'
+    await page.route('**/export/prepare/async', route => route.fulfill({
+      status: 422,
+      contentType: 'application/problem+json',
+      body: JSON.stringify({ status: 422, error: 'export_capacity_exceeded', detail, maxTotalRows: 1_000_000, maxValueCells: 25_000_000 }),
+    }))
+    await submit.click()
+    await expect(page.getByText(detail, { exact: true })).toBeVisible()
+    await expect(page).toHaveURL(/\/export\/task$/)
+    await expect(submit).toBeEnabled()
   })
 })

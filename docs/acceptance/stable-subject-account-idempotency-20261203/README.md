@@ -1,6 +1,6 @@
 # OIDC 账号关联与 HTTP 幂等重试验收
 
-2026-12-03。本机 `tiny_web` 已执行 614，从现存签发回执回填了账号 1、1481 的根发行方绑定。另 4 个账号有指定发行方的历史签发证据，尚未现场补录。其余 9 个启用账号仍待对账。10:41 的 dev 启动未成功，10:43 检查时后端端口无监听。
+2026-12-03。本机 `tiny_web` 已执行 614，从现存签发回执回填了账号 1、1481 的根发行方绑定。16:12:54 按归档签发证据正式补录 4 条指定发行方的旧绑定，独立回读通过。目前 15 个启用账号中有 6 个已确认至少一个发行方的原绑定，另 9 个仍缺证据。现场 dev 在本轮操作前已启动，本轮未重启或发起换证。
 
 ## 账号改名与外部客户端
 
@@ -51,7 +51,9 @@
 
 **正式补录状态。** 已根据逐笔证据生成本机 dev 专用 SpringLiquibase 变更。4 项均调用 `REVIEWED_BINDING`，每项引用 3 月压缩备份摘要及上表的原回执主键。受控输入和成品仅当前用户可读写，原 `sub` 不进入版本管理。可复核的构建入口为 [build.py](../../../deploy/local-dev/oidc-subject-review-20261203/build.py)，[部署模板](../../../deploy/local-dev/oidc-subject-review-20261203/deployment.xml.template) 限定 `tiny_web`、本机 MySQL UUID 及四个账号的创建时间。公共 master 未引用这个 dev 部署。
 
-本机受控成品为 `.local/oidc-subject-review-20261203/deployment.xml`，SHA-256 为 `ee9ab1ece10cf4dc1b2282130badd9db56843c190631259a0e83f26b1955ef1d`。离线加载时，公共 master 的 711 个原变更身份逐一相同，专用入口只追加一个事务。真实 SpringLiquibase 加载完整入口时拒绝了非目标数据库。在隔离内存库中，先执行 614，再验证四个补录动作并回读主体摘要，4 项匹配；第四项发生绑定冲突时前三项全部回滚。该验证未向 dev 发证或写入。12-03 10:23:57 只读回查 dev，614 的四个正式回执当时均为 0。本机 10:41 启动时执行的是公共 614。专用补录事务仍待执行，切换发证仍须满足上述账号对账条件。
+本机受控成品为 `.local/oidc-subject-review-20261203/deployment.xml`，SHA-256 为 `ee9ab1ece10cf4dc1b2282130badd9db56843c190631259a0e83f26b1955ef1d`。离线加载时，公共 master 的 711 个原变更身份逐一相同，专用入口只追加一个事务。真实 SpringLiquibase 加载完整入口时拒绝了非目标数据库。在隔离内存库中，先执行 614，再验证四个补录动作并回读主体摘要，4 项匹配；第四项发生绑定冲突时前三项全部回滚。该验证未向 dev 发证或写入。12-03 10:23:57 只读回查 dev，614 的四个正式回执当时均为 0。本机 10:41 启动时执行的是公共 614。当时专用补录事务尚未执行。
+
+**16:12:54 正式补录回执（UTC+8）。** 本机数据库及服务器 UUID 与部署模板一致。公共 master 的 711 个变更身份均有回执。SpringLiquibase 核对待执行项，唯一一项为 `dev-oidc-reviewed-subjects-20261203`，在一个事务中执行了上表四项。独立 MySQL 连接回读为 `EXECUTED`，序号 825，校验值 `9:84e72d3c495a43b9e8e1792502c1d2f9`。四行的完整发行方、稳定账号 ID、原 `sub` 的字节摘要、来源 `REVIEWED_BINDING` 及归档回执引用均与审核成品相符。两条原有绑定和 614 的四项回执与补录前一致。
 
 ### 客户端实际存储与未覆盖时段
 
@@ -81,6 +83,14 @@ dev 的 5,675 条授权端点日志均无稳定账号 ID 及发行方。其中 `
 
 另查了仓库外的 2025-09-24 `Downloads/tiny_web.sql`，其中有 6,202 条授权表 INSERT，导出早于 13 个账号的创建时间。2026-03-21 `Documents/tiny_web.sql` 只有表结构。主目录 `backup.sql` 为零字节；`mysql-data-backup` 的目录权限不允许本次读取，内容及覆盖时段未知。本机未发现已配置的 Time Machine 目的地或本地快照。可继续使用的外部证据是上述时段的 dev 签发归档目录，或实际接入端按注册实例导出的 `issuer / client_id / sub` 和独立账号关联引用。若要登记首次使用，仍需该账号此前没有外部绑定的权威依据。
 
+### 十二月三日下午复核剩余九个账号
+
+16:07（UTC+8）只读核对本机 `tiny_web`。留存的 7 笔 OAuth 授权及其中 5 笔已签记录，按原认证的稳定账号 ID 核对，上表 9 个账号均未命中。独立复核现行四个用户客户端、历史 `vue-client` 和 14 个相关本机项目，未找到能将这些账号与完整发行方及旧主体关联的客户端绑定导出。相邻 Spring 示例使用另一发行方和客户端。历史 SPA 的客户端存储会覆盖同一发行方下的前次登录。
+
+新核实的 `tiny_web.zip` 是 2025 年 5 月的源码，`tiny_web_act.sql` 是同年 8 月的工作流备份。另查 9 个历史种子 SQL 版本和 4 个验收 SQL 版本，均无签发表插入。10 月 11 日凭据修复快照的归档回执也未包含签发表。本机当前用户无权查看 `mysql-data-backup` 内两张 OAuth 表文件的时间，备份内容及覆盖日期仍未知。
+
+上表各账号所缺时段仍适用。新增可证旧绑定 0 项，可证首次使用 0 项。启动日志记录原 dev 进程（PID 11256）于 15:55:26 就绪，16:07 已在 9000 端口监听。IDEA 调试器也显示原 `TinyPlatformBootApplication` 会话处于运行中。本轮未操作该进程。按对账完成后再做现场验收的顺序，本轮未签发 ID Token 或请求 UserInfo。
+
 ### 已执行的退役客户端同意记录清理
 
 2026-12-03 10:39:28（UTC+8），本机 `tiny_web` 的 SpringLiquibase 独立变更 `dev-retired-oauth-consents-20261203` 已提交。独立只读连接回读的状态为 `EXECUTED`，校验值为 `9:703f3bbc5e1d45643358fb0f8eca65a2`。六个旧实例的登记早已移除，本次删除它们各自残留的一条同意。五条属于历史 `vue-client`，一条属于旧 `oidc-client` 实例。[独立变更入口](../../../deploy/local-dev/oauth-retired-consents-20261203/cleanup.xml) · [逐行校验与删除](../../../deploy/local-dev/oauth-retired-consents-20261203/RetiredOAuthConsents.java)
@@ -109,7 +119,7 @@ dev 的 5,675 条授权端点日志均无稳定账号 ID 及发行方。其中 `
 | 10:44:06 | `oidc_subject_binding` 有 2 条，来源均为 `ISSUED_ID_TOKEN`，对应根发行方 `http://localhost:9000` 的账号 1、1481。归档补录来源 `REVIEWED_BINDING` 为 0。`oidc_subject_cutover` 记录 1 条，存量账号 ID 上界为 3511。新发行方登记为 0，Liquibase 锁已释放。 |
 | 10:48:47 | `oauth2_authorization` 留存 7 笔授权，含 5 笔 ID Token。按签发时间统计，自 10:40 起新增授权码、访问令牌、ID Token 各 0 笔。留存访问令牌和 ID Token 的最晚签发时间均为 11-24 19:17:24。 |
 
-IDEA 当时已经激活 `dev`，运行目录 `target/classes` 却缺少 `application-dev.yaml`。Spring 无法解析 `tiny.export.native.staging-directory`，创建导出文件组件时退出。`all-in-one` 现将开发资源的排除放在生成 JAR 时执行。顺序门禁用编译后的配置初始化了暂存和工作文件组件，1 项通过。发行包和原始 JAR 均保留了 UI，排除了开发密钥及 dev、CI、E2E 配置。本次验证只启动组件测试上下文，完整 dev 发证服务仍待账号对账后切换。[构建配置](../../../tiny-platform-boot/pom.xml) · [启动回归](../../../tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/DevExportDirectoriesStartupTest.java)
+IDEA 当时已经激活 `dev`，运行目录 `target/classes` 却缺少 `application-dev.yaml`。Spring 无法解析 `tiny.export.native.staging-directory`，创建导出文件组件时退出。`all-in-one` 现将开发资源的排除放在生成 JAR 时执行。顺序门禁用编译后的配置初始化了暂存和工作文件组件，1 项通过。发行包和原始 JAR 均保留了 UI，排除了开发密钥及 dev、CI、E2E 配置。上午的修复验证只启动组件测试上下文。下午观察到的 dev 进程状态及尚待进行的换证验收见上文。[构建配置](../../../tiny-platform-boot/pom.xml) · [启动回归](../../../tiny-platform-boot/src/test/java/com/tiny/platform/infrastructure/export/pbac/DevExportDirectoriesStartupTest.java)
 
 **补录所需的最少信息。** 从对应客户端取得发行方、客户端标识、原 `sub`，以及能独立关联本地账号 ID 的记录编号。匹配成功后用新的受审 Liquibase 变更调用 `OidcSubjectBindingMigration`，传入 `mode=REVIEWED_BINDING`、`issuer`、`userId`、`subject` 和 `evidenceRef`。若能确认该账号此前没有外部绑定，使用 `FIRST_ACCOUNT`、固定新 UUID 和该确认的证据编号。只有整个发行方确属首次开通时才使用 `FIRST_ISSUER`。同一发行方下若历史上一个账号曾被客户端当作两个主体，先与相关客户端对账、合并后再启用。从现有库快照无法独立判断客户端是否还保存着已清理的绑定。审核人员可以在环境的正式变更文件中使用给定的补录和首次部署示例。[OIDC 切换步骤](../../TINY_PLATFORM_OIDC_SUBJECT_CUTOVER.md)
 
@@ -126,3 +136,31 @@ IDEA 当时已经激活 `dev`，运行目录 `target/classes` 却缺少 `applica
 并发争抢、过期旧键、长路径以及 JDBC 和 Redis 后端查询另有定向测试。本机 MySQL `tiny_web` 的只读检查显示有效旧 HTTP 键 0、未覆盖 0。这是旧服务运行中的快照。正式切换应先排空旧写入再复查。[升级命令和回退条件](../../TINY_PLATFORM_IDEMPOTENCY_KEY_CUTOVER.md)
 
 验收使用项目 Java 测试身份。现场账号资料及授权没有发生验收写入。23 个定向 Java 测试类在顺序门禁通过，核心 HTTP、JDBC、614 和签发用例另行复跑。升级检查的 2 项 Node 测试通过。根路径及多发行方 UserInfo 的 Postman 资产已生成，5 项契约测试通过。本地工作区 lint 检查 541 项，0 个错误、0 个警告。云端资产未发布。
+
+## 用户 Access Token 的资源受众验收
+
+2026-12-03 23:52（北京时间），使用本机 dev 与 default 租户中已登录的 `admin` 会话，向 `tiny-public-client` 进行两次 PKCE 授权码交换。两个 Access Token 均为 `at+jwt`。随后通过只读 MySQL 连接核对这两条授权的声明快照，确认使用同一个 `http://localhost:9000` 发行者、`TENANT` 作用域及已批准的 `openid` scope。每条记录保存了其原始资源请求，受众分别为平台 API 和编号 API。两条记录均有 Access Token 与 ID Token，公开客户端未取得刷新令牌。
+
+平台令牌访问当前用户与 UserInfo 均返回 HTTP 200，UserInfo 的 `sub` 与 ID Token 一致。编号令牌访问这两个 HTTP 端点均返回 401。编号账簿查询接受编号令牌并返回 gRPC OK，平台令牌调用同一查询返回 UNAUTHENTICATED。上述验收覆盖本机 dev 的租户签发、持久化与资源隔离。机密客户端刷新及正式改名后的验证见下一节。[字段语义](../../TINY_PLATFORM_OAUTH_FIELD_SEMANTICS.md)
+
+## 机密客户端续签与正式改名验收
+
+2026-12-04 00:12（北京时间），`NativeOAuthIssuerMySqlIT` 在本机 MySQL 专用临时库执行正式 fresh-install Liquibase 入口，使用测试机密客户端、独立账号和已激活的授权来源。通过真实 Spring Authorization Server 签发与续签 Provider、正式全局身份管理命令和 JDBC 同意服务验证。
+
+- 授权码交换签发刷新令牌，正常续签完成轮转并保留原认证范围和有效期边界。
+- 正式改名后，旧刷新令牌返回 `invalid_grant`。用新请求重新验证密码后，以新用户名读取同一条稳定同意记录，原 scope 保持一致。新签发的令牌使用新用户名，同一 issuer 下的 `sub` 与改名前一致。
+- 顺序门禁退出码为 0，4 项 MySQL 测试全部通过。运行后确认随机验收库残留为 0。此轮覆盖应用服务和数据库边界。租户浏览器、HTTP 和 gRPC 的真实 dev 证据见上一节。
+
+### Dev HTTP 和 Postman 验收
+
+2026-12-04（北京时间），在 default 租户补齐非内置改名测试账号，使用已有平台管理员通过正式 HTTP 入口改名并恢复。专用 dev 机密客户端启用 PKCE、令牌轮转和回环回调。改名前明确同意 profile，改名并重新登录后，同一 scope 的 prompt=none 授权成功。原集合中改名后用例的 3 项断言全部通过，旧刷新令牌返回 invalid_grant，UserInfo 的 sub 保持一致。只读回查确认测试账号已恢复原名，稳定同意记录仍只有一条。
+
+本轮真实 HTTP 验证发现了生产 Jackson mapper 读取同意数组的类型处理问题。修复后以相同生产 mapper 运行定向测试及真实 MySQL 顺序门禁，均通过。租户受众隔离 Runner 的 5 项断言通过。机密客户端续签 Runner 校验刷新令牌轮转和旧令牌重放被拒绝。轮转后的令牌撤销单独走清理流程。真实编号 gRPC 查询的正反向状态分别为 0 和 16。
+
+### 原 Postman 集合一键回归
+
+2026-12-04（北京时间），「OAuth 改名后主体与续签校验」扩展为原认证集合中的 9 个 Runner 步骤。同步只更新原集合，云端读回 76 个请求和 65 个示例，首页指南 16 条链接校验通过。绑定的 `tiny-platform dev` 新增 3 个空白变量，本机临时注入专用账号及客户端凭据。
+
+按原云端集合 ID 运行真实 dev，CLI 退出 0，32 次请求，4 条断言全部通过。真实后端接受平台改名和恢复请求，以新用户名建立租户会话，通过同一 issuer、客户端和 scope 的静默授权。改名前的刷新令牌返回 `400 invalid_grant`，改名后的 ID Token 和 UserInfo 的 `sub` 与原值一致。使用本地用例副本在改名并重新登录成功后注入失败，CLI 退出 1，最后一步仍调用正式恢复接口并通过恢复核对。
+
+两轮结束后分别只读核对 MySQL。账号 3512 已恢复 `postman-oauth-4a86cf8692`，属于 `default` 且成员状态为 `ACTIVE`。失败路径结束后的身份修订号为 9，云端用例结束后为 11。专用 OAuth 客户端仍只有一条同意记录，scope 为 openid 和 profile。

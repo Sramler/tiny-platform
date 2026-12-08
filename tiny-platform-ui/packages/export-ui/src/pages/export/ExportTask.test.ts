@@ -8,7 +8,8 @@ vi.mock('@tiny-platform/ui-infrastructure/auth/auth', () => ({ useAuth: () => id
 const listTasksMock = vi.hoisted(() => vi.fn())
 const getTaskMock = vi.hoisted(() => vi.fn())
 
-vi.mock('@tiny-platform/export-ui/api/export', () => ({
+vi.mock('@tiny-platform/export-ui/api/export', async importOriginal => ({
+  ...await importOriginal<typeof import('@tiny-platform/export-ui/api/export')>(),
   exportApi: {
     listTasks: listTasksMock,
     getTask: getTaskMock,

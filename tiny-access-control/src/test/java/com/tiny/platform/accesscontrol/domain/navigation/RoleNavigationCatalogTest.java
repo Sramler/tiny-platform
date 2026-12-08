@@ -1,4 +1,6 @@
 package com.tiny.platform.accesscontrol.domain.navigation;
+import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract.WorkloadDependency;
+import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract.WorkloadPhase;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -31,6 +33,19 @@ class RoleNavigationCatalogTest {
         var independent=new RoleNavigationCatalog.Node("MENU:1",null,"编辑","MENU","/items","",true,requirements,false,"","same",List.of(11L),List.of(12L));
         assertNotEquals(new RoleNavigationCatalog(List.of(own)).revision(),new RoleNavigationCatalog(List.of(independent)).revision());
         assertEquals(requirements,independent.requirements());
+    }
+
+    @Test void describingAWorkloadDoesNotChangeGrantRequirementsSelectionOrRevision() {
+        var dependencies=List.of(new WorkloadDependency("order.commit","order-worker","订单处理服务",WorkloadPhase.SUBMIT));
+        var base=new RoleNavigationCatalog.Node("MENU:1",null,"提交","MENU","/order","",true,List.of(new RoleNavigationCatalog.Requirement(0,7,false)));
+        var documented=new RoleNavigationCatalog.Node(base.key(),base.parentKey(),base.title(),base.kind(),base.path(),base.actionKey(),base.enabled(),base.requirements(),
+            base.accountBaseline(),base.businessIssue(),base.dependencyRevision(),base.ownPermissionIds(),base.independentPermissionIds(),dependencies);
+        var original=new RoleNavigationCatalog(List.of(base));
+        var updated=new RoleNavigationCatalog(List.of(documented));
+        assertEquals(original.revision(),updated.revision());
+        assertEquals(base.requirements(),documented.requirements());
+        assertEquals(original.applyDelta(Set.of(),Set.of(base.key()),Set.of()),updated.applyDelta(Set.of(),Set.of(base.key()),Set.of()));
+        assertThrows(UnsupportedOperationException.class,()->documented.workloadDependencies().clear());
     }
 
     @Test void nestedTabsRequireTheCompleteSamePageParentChain() {

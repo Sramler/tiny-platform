@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { verifyHttpNamesAndOrder } from './http-sync-verification.mjs';
+import { verifyExportBoundaryRedirects, verifyHttpNamesAndOrder } from './http-sync-verification.mjs';
+import { exportBoundaryFolderNames } from './export-test-data.mjs';
 
 const workspace = 'fixture-workspace';
 const collection = 'fixture-collection';
@@ -88,4 +89,47 @@ test('fails if a rename succeeds at the command level but the next read still ha
   assert.throws(() => verifyHttpNamesAndOrder(local,before,simulatedReadback(before,events,{persist:false})),
     assert.AssertionError);
   assert.equal(events.at(-1),'read back');
+});
+
+function exportReadback() {
+  const requests = () => ['/login','/auth/logout'].map(path => ({
+    name:'POST ' + path,method:'POST',url:'{{baseUrl}}' + path,
+  }));
+  return {items:[
+    {name:'用例 · 导出测试数据的全部筛选结果',items:requests()},
+    ...exportBoundaryFolderNames.map(name => ({name,items:requests().map(request => ({
+      ...request,settings:{followRedirects:false},
+    }))})),
+  ]};
+}
+
+test('verifies the boundary folders independently of the legacy export case with identical steps', () => {
+  const cloud = exportReadback();
+  const local = {info:{name:'平台控制面'},item:generated(cloud.items)};
+  assert.doesNotThrow(() => verifyHttpNamesAndOrder(local,cloud));
+  verifyExportBoundaryRedirects(cloud,exportBoundaryFolderNames);
+  for (const name of exportBoundaryFolderNames) {
+    for (const path of ['/login','/auth/logout']) {
+      const folder = cloud.items.find(item => item.name === name);
+      const step = folder.items.find(item => item.url === '{{baseUrl}}' + path);
+      for (const settings of [undefined,{}, {followRedirects:true}, {followRedirects:'false'}]) {
+        step.settings = settings;
+        const message = name + ' / POST ' + path + ' requires settings.followRedirects=false';
+        assert.throws(() => verifyExportBoundaryRedirects(cloud,exportBoundaryFolderNames),
+          error => error instanceof assert.AssertionError && error.message.startsWith(message));
+      }
+      step.settings = {followRedirects:false};
+    }
+  }
+});
+
+test('refuses an absent or duplicated logout even with a matching step in a neighbouring folder', () => {
+  const cloud = exportReadback();
+  const folder = cloud.items.find(item => item.name === exportBoundaryFolderNames[0]);
+  assert.throws(() => verifyExportBoundaryRedirects(cloud,[folder.name]),/synchronous and asynchronous/);
+  assert.throws(() => verifyExportBoundaryRedirects(cloud,[folder.name,folder.name]),/distinct folders/);
+  const logout = folder.items.pop();
+  assert.throws(() => verifyExportBoundaryRedirects(cloud,exportBoundaryFolderNames),/Expected exactly one request/);
+  folder.items.push(logout,logout);
+  assert.throws(() => verifyExportBoundaryRedirects(cloud,exportBoundaryFolderNames),/Expected exactly one request/);
 });

@@ -21,12 +21,6 @@ class EmbeddedUiConfigurationTest {
         assertNull(resolve("GET", "/user.json", null, null, "*/*"));
     }
 
-    @Test void redirectsOnlyBrowserSafeMethodsFromLoginProcessingUrl() {
-        assertEquals("/login", EmbeddedUiConfiguration.pageRedirect("GET", "/auth/login"));
-        assertEquals("/login", EmbeddedUiConfiguration.pageRedirect("HEAD", "/auth/login"));
-        assertNull(EmbeddedUiConfiguration.pageRedirect("POST", "/auth/login"));
-        assertNull(EmbeddedUiConfiguration.pageRedirect("GET", "/auth/logout"));
-    }
 
     private String resolve(String method, String path, String dest, String mode, String accept) {
         return EmbeddedUiConfiguration.resourcePath(method, path, dest, mode, accept);

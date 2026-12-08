@@ -17,7 +17,7 @@ description: |-
 
   使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。
 
-  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:349`。路由登记状态：registered-in-dev。
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:353`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/process/definition/:processDefinitionId"
 method: DELETE
 pathVariables:

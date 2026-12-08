@@ -33,6 +33,42 @@ class NativeDemoGenerationPublicationFieldTest {
     @BeforeEach void transaction(){TransactionSynchronizationManager.setActualTransactionActive(true);TransactionSynchronizationManager.initSynchronization();}
     @AfterEach void clear(){TransactionSynchronizationManager.clearSynchronization();TransactionSynchronizationManager.setActualTransactionActive(false);}
 
+    @Test void editingGeneratedNamePreservesCanonicalIntegerQualityScore() {
+        var mapper = JsonMapper.builder().findAndAddModules().build();
+        var command = new NativeDemoUsageCommands.Generate(UUID.randomUUID(), LocalDate.of(2026, 11, 10), 1, 1, "TEST");
+        var definition = new NativeDemoGenerationPlan(command, 41, mapper).definition(0);
+        var rows = new JdbcNativeDemoUsageRows(mock(DataSource.class), mapper, mock(NativeDemoUsageAuthority.class), ignored -> {});
+        var before = new JdbcNativeDemoUsageRows.RowState(41, 1, null, definition, rows.definitionHash(definition), UUID.randomUUID(), 1L);
+        var edited = rows.mergeDefinition(before, Map.of("productName", "Edited generated sample"));
+        assertEquals(100, edited.values().get("qualityScore"));
+        assertEquals("Edited generated sample", edited.values().get("productName"));
+        assertThrows(IllegalArgumentException.class, () -> rows.mergeDefinition(before, Map.of("qualityScore", new java.math.BigDecimal("1.2"))));
+        assertThrows(IllegalArgumentException.class, () -> rows.mergeDefinition(before, Map.of("qualityScore", 128)));
+    }
+
+    @Test void replacementIsBoundToThePlanAndOnlyTargetsOlderOwnedGenerationRows() {
+        var fixture = new Fixture(true);
+        var id = UUID.randomUUID();
+        var date = LocalDate.of(2026, 11, 10);
+        var code = NativeDemoGenerationPlan.serverProductCode(id);
+        var mapper = JsonMapper.builder().findAndAddModules().build();
+        var append = new NativeDemoGenerationPlan(new NativeDemoUsageCommands.Generate(id, date, 1, 2, code), 41, mapper);
+        var replace = new NativeDemoGenerationPlan(new NativeDemoUsageCommands.Generate(id, date, 1, 2, code, 0, true), 41, mapper);
+        assertNotEquals(append.inputHash(), replace.inputHash());
+        var state = new JdbcNativeDemoGenerationStore.State(fixture.generation, id, 7, "PLATFORM", null,
+            replace.inputHash(), NativeDemoGenerationPlan.GENERATE_ONLY_DEFINITION_HASH, replace, 2, "RUNNING", 1,
+            UUID.randomUUID(), NOW.plusSeconds(600), UUID.randomUUID(), 1, NOW.plusSeconds(60));
+        try (var construction = mockConstruction(NamedParameterJdbcTemplate.class,
+                (mock, ignored) -> when(mock.getJdbcTemplate()).thenReturn(mock(JdbcTemplate.class)))) {
+            var publication = new JdbcNativeDemoGenerationPublication(mock(DataSource.class), mock(JdbcNativeDemoUsageRows.class));
+            publication.clearPreviousHeld(fixture.context(List.of(), "UNKNOWN", NOW), state);
+            verify(construction.constructed().getFirst()).update(argThat(sql -> sql.contains("g.subject_id = :actor")
+                    && sql.contains("g.status = 'PUBLISHED'") && sql.contains("g.last_row_id < :firstNewRow")
+                    && sql.contains("d.tenant_id IS NULL AND d.pbac_revision = 1")),
+                eq(Map.of("actor", 7L, "definition", NativeDemoGenerationPlan.GENERATE_ONLY_DEFINITION_HASH, "firstNewRow", 41L)));
+        }
+    }
+
     @ParameterizedTest @ValueSource(booleans={true,false})
     void unchangedOriginalProofsDoNotPreserveFieldsWhenTheirSourceStopsAllowing(boolean platform)throws Exception{
         var f=new Fixture(platform);
@@ -69,7 +105,51 @@ class NativeDemoGenerationPublicationFieldTest {
     }
     @Test void changedStoredFieldCannotReuseTheOriginalGenerationHash() throws Exception {
         var f = new Fixture(true);
-        f.publish(f.context(List.of(f.grant("all", new Constant(true), ALL)), "UNKNOWN", NOW), false, 1, true);
+        f.publish(f.context(List.of(f.grant("all", new Constant(true), ALL)), "UNKNOWN", NOW), false, 1, true, false);
+    }
+    @Test void unchangedFieldsStillRequireThePersistedGenerationHash() throws Exception {
+        var f = new Fixture(true);
+        f.publish(f.context(List.of(f.grant("all", new Constant(true), ALL)), "UNKNOWN", NOW), false, 1, false, true);
+    }
+    @Test void missingLastPagePreventsPublicationEvenAfterAllEarlierRowsPassed() throws Exception {
+        var f = new Fixture(true);
+        var context = f.context(List.of(f.grant("all", new Constant(true), ALL)), "UNKNOWN", NOW);
+        var command = new NativeDemoUsageCommands.Generate(UUID.randomUUID(), LocalDate.of(2026, 11, 10), 1, 513, "NATIVE");
+        var plan = new NativeDemoGenerationPlan(command, 41, JsonMapper.builder().findAndAddModules().build());
+        var state = new JdbcNativeDemoGenerationStore.State(f.generation, command.commandId(), 7, "PLATFORM", null,
+            plan.inputHash(), NativeDemoGenerationPlan.definitionHash(), plan, 513, "RUNNING", 1, UUID.randomUUID(),
+            NOW.plusSeconds(600), UUID.randomUUID(), 1, NOW.plusSeconds(60));
+        var usageRows = mock(JdbcNativeDemoUsageRows.class);
+        var row = mock(ResultSet.class);
+        var hash = "a".repeat(64);
+        when(row.getString("pbac_generation_hash")).thenReturn(hash);
+        int[] read = {0};
+        when(usageRows.readRow(row)).thenAnswer(call -> {
+            int i = read[0]++;
+            return new JdbcNativeDemoUsageRows.RowState(plan.rowId(i), 1, null, plan.definition(i), hash, f.generation, 1L);
+        });
+        var pageStarts = new ArrayList<Long>();
+        try (var construction = mockConstruction(NamedParameterJdbcTemplate.class, (mock, ignored) -> {
+            when(mock.getJdbcTemplate()).thenReturn(mock(JdbcTemplate.class));
+            when(mock.queryForList(anyString(), anyMap())).thenReturn(List.of(
+                Map.of("total", 513L, "eligible", 513L, "first_id", plan.rowId(0), "last_id", plan.lastId())));
+            doAnswer(call -> {
+                Map<String, Object> bindings = call.getArgument(1);
+                long firstId = (Long) bindings.get("pageFirst");
+                pageStarts.add(firstId);
+                if (firstId == plan.rowId(0)) {
+                    for (long id = firstId; id <= (Long) bindings.get("pageLast"); id++) {
+                        call.<RowCallbackHandler>getArgument(2).processRow(row);
+                    }
+                }
+                return null;
+            }).when(mock).query(anyString(), anyMap(), any(RowCallbackHandler.class));
+        })) {
+            var publication = new JdbcNativeDemoGenerationPublication(mock(DataSource.class), usageRows);
+            assertThrows(AccessDeniedException.class, () -> publication.verifyHeld(context, state));
+            assertEquals(List.of(41L, 553L), pageStarts);
+            assertEquals(512, read[0]);
+        }
     }
     @Test void fieldSnapshotCannotOutliveTheContributingRecencyFact()throws Exception{
         var f=new Fixture(true);
@@ -134,9 +214,9 @@ class NativeDemoGenerationPublicationFieldTest {
             return context;
         }
         void publish(NativeDemoUsageAuthority.Context context,boolean allowed,int rows)throws Exception{
-            publish(context, allowed, rows, false);
+            publish(context, allowed, rows, false, false);
         }
-        void publish(NativeDemoUsageAuthority.Context context, boolean allowed, int rows, boolean changed) throws Exception {
+        void publish(NativeDemoUsageAuthority.Context context, boolean allowed, int rows, boolean changed, boolean changedHash) throws Exception {
             var command=new NativeDemoUsageCommands.Generate(UUID.randomUUID(),LocalDate.of(2026,11,10),1,1,"NATIVE");
             var mapper = JsonMapper.builder().findAndAddModules().build();
             var usageRows = new JdbcNativeDemoUsageRows(mock(DataSource.class), mapper, authority, ignored -> {});
@@ -163,7 +243,7 @@ class NativeDemoGenerationPublicationFieldTest {
             when(row.wasNull()).thenReturn(platform, false, false);
             when(row.getObject("tenant_id",Long.class)).thenReturn(platform?null:11L);
             when(row.getString("generation_id")).thenReturn(generation.toString());
-            when(row.getString("pbac_generation_hash")).thenReturn(usageRows.definitionHash(definition));
+            when(row.getString("pbac_generation_hash")).thenReturn(changedHash ? "0".repeat(64) : persisted);
             when(row.getString("product_code")).thenReturn("NATIVE");when(row.getString("status")).thenReturn("OK");when(row.getBoolean("is_billable")).thenReturn(true);
             try(var sql=mockConstruction(NamedParameterJdbcTemplate.class,(mock,construction)->{
                 when(mock.getJdbcTemplate()).thenReturn(mock(JdbcTemplate.class));

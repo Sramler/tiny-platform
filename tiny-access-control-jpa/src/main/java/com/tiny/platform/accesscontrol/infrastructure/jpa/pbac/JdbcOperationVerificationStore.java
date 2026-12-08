@@ -14,37 +14,41 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 public final class JdbcOperationVerificationStore {
     private record ConfigurationKey(long owner, String action) {}
     private record LockedReads(ConnectionHolder connection, Map<ConfigurationKey, OperationVerification.Requirement> values) {}
-    private static final ThreadLocal<LockedReads> NAVIGATION_READS = new ThreadLocal<>();
+    private static final ThreadLocal<LockedReads> LOCKED_READS = new ThreadLocal<>();
 
     private final JdbcTemplate jdbc;
     public JdbcOperationVerificationStore(JdbcTemplate jdbc){this.jdbc=Objects.requireNonNull(jdbc);}
 
-    /** A dedicated navigation transaction holds row or gap locks until completion. */
     public static <T> T reuseLockedNavigationReads(DataSource source, Supplier<T> projection) {
+        return reuseLockedReads(source, projection);
+    }
+
+    /** Only the configuration row (or its locked gap) is reusable inside this RR transaction. */
+    public static <T> T reuseLockedReads(DataSource source, Supplier<T> work) {
         if (!TransactionSynchronizationManager.isActualTransactionActive()
                 || !Objects.equals(TransactionSynchronizationManager.getCurrentTransactionIsolationLevel(),
                     Connection.TRANSACTION_REPEATABLE_READ)
                 || !(TransactionSynchronizationManager.getResource(source) instanceof ConnectionHolder holder)) {
-            return projection.get();
+            return work.get();
         }
-        var previous = NAVIGATION_READS.get();
-        NAVIGATION_READS.set(new LockedReads(holder, new HashMap<>()));
+        var previous = LOCKED_READS.get();
+        LOCKED_READS.set(new LockedReads(holder, new HashMap<>()));
         try {
-            return projection.get();
+            return work.get();
         } finally {
-            if (previous == null) NAVIGATION_READS.remove();
-            else NAVIGATION_READS.set(previous);
+            if (previous == null) LOCKED_READS.remove();
+            else LOCKED_READS.set(previous);
         }
     }
 
     public OperationVerification.Requirement read(Scope scope,String action){
         var key = new ConfigurationKey(owner(scope), action);
-        var locked = currentNavigationReads();
+        var locked = currentLockedReads();
         return locked == null ? readCurrent(key) : locked.values().computeIfAbsent(key, this::readCurrent);
     }
 
-    private LockedReads currentNavigationReads() {
-        var locked = NAVIGATION_READS.get();
+    private LockedReads currentLockedReads() {
+        var locked = LOCKED_READS.get();
         return locked != null && TransactionSynchronizationManager.isActualTransactionActive()
             && TransactionSynchronizationManager.getResource(jdbc.getDataSource()) == locked.connection() ? locked : null;
     }
@@ -57,7 +61,7 @@ public final class JdbcOperationVerificationStore {
     public OperationVerification.Requirement change(Scope scope,OperationVerification.Requirement desired,long actor){
         if(!TransactionSynchronizationManager.isActualTransactionActive()||TransactionSynchronizationManager.isCurrentTransactionReadOnly())throw new IllegalStateException("Owned writable verification transaction required");
         var key = new ConfigurationKey(owner(scope), desired.action());
-        var locked = currentNavigationReads();
+        var locked = currentLockedReads();
         if (locked != null) locked.values().remove(key);
         jdbc.update("INSERT INTO operation_verification_policy(scope_owner_id,action,revision,verification_required,accepted_methods,max_age_seconds,updated_by) VALUES(?,?,0,FALSE,'',0,?) ON DUPLICATE KEY UPDATE scope_owner_id=scope_owner_id",owner(scope),desired.action(),actor);
         if(jdbc.update("UPDATE operation_verification_policy SET revision=revision+1,verification_required=?,accepted_methods=?,max_age_seconds=?,updated_by=?,updated_at=CURRENT_TIMESTAMP(6) WHERE scope_owner_id=? AND action=? AND revision=?",

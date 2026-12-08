@@ -1,0 +1,4 @@
+[
+  {"allowWrites":"true","productCode":"","status":"OK","page":1,"expectedRows":100000,"expectedMode":"SYNC"},
+  {"allowWrites":"true","productCode":"","status":"","page":1,"expectedRows":100001,"expectedMode":"ASYNC"}
+]

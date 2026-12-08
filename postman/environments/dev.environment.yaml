@@ -657,3 +657,43 @@ values:
     value: ''
   - key: workloadStartsAt
     value: ''
+  - key: oauthExpectedSubject
+    value: ''
+  - key: oauthInitialRefreshToken
+    value: ''
+  - key: oauthPlatformAccessToken
+    value: ''
+  - key: oauthPreRenameRefreshToken
+    value: ''
+  - key: oauthRegressionClientId
+    value: ''
+  - key: oauthRegressionClientSecret
+    value: ''
+  - key: oauthRegressionIdToken
+    value: ''
+  - key: oauthRenamedAccessToken
+    value: ''
+  - key: oauthRotatedRefreshToken
+    value: ''
+  - key: oauthRenameUsername
+    value: ''
+  - key: oauthRenameUserId
+    value: ''
+  - key: oauthRenamePassword
+    value: ''
+  - key: approvalEvidenceId
+    value: ''
+  - key: approvalReviewerPassword
+    value: ''
+  - key: approvalTenantPassword
+    value: ''
+  - key: approvalLifecycleEnabled
+    value: ''
+  - key: verb
+    value: ''
+  - key: tinyExportTestDataRun
+    value: ''
+  - key: expectedRows
+    value: ''
+  - key: previewId
+    value: ''

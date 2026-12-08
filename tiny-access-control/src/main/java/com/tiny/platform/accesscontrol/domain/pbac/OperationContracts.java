@@ -42,6 +42,10 @@ public final class OperationContracts {
         return Installed.MODULES.stream().filter(m -> m.id().equals(id)).findFirst()
             .orElseThrow(() -> new IllegalArgumentException("Unknown implementation module"));
     }
+    /** Exact entry lookup for read-only resource descriptions. Empty means no installed declaration. */
+    public static List<ExecutionContract.WorkloadDependency> workloadDependencies(String executionPoint) {
+        return Installed.WORKLOAD_DEPENDENCIES.getOrDefault(executionPoint, List.of());
+    }
     /** Empty means not reviewed, never an implicit claim that only the primary action is checked. */
     public static Optional<List<Set<String>>> entryChecks(String point,OperationRegistry configured) {
         return entryChecks(Installed.MODULES,point,configured);
@@ -86,6 +90,11 @@ public final class OperationContracts {
     }
     private static final class Installed {
         private static final List<ExecutionContract.Module> MODULES = modules();
+        private static final Map<String, List<ExecutionContract.WorkloadDependency>> WORKLOAD_DEPENDENCIES =
+            MODULES.stream().flatMap(module -> module.operations().stream())
+                .flatMap(contract -> contract.workloadDependencies().stream())
+                .collect(java.util.stream.Collectors.groupingBy(ExecutionContract.WorkloadDependency::executionPoint,
+                    java.util.stream.Collectors.toUnmodifiableList()));
     }
     private static ClassLoader contextLoader() {
         var loader = Thread.currentThread().getContextClassLoader();

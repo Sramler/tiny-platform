@@ -3,6 +3,7 @@ import com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry;
 
 import com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService;
 import com.tiny.platform.accesscontrol.application.pbac.RoleAssignmentRequestAuthorization;
+import com.tiny.platform.accesscontrol.application.pbac.RoleAssignmentEffects;
 import com.tiny.platform.accesscontrol.domain.pbac.PolicyModel;
 import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore;
 import com.tiny.platform.core.oauth.security.CurrentActorResolver;
@@ -45,10 +46,19 @@ public final class JdbcPlatformRoleApprovalExecutor implements RoleAssignmentReq
     private final java.time.Duration recentAuthenticationAge;
     private final Consumer<PbacExecutionService.AuditRecord> audit;
     private final PlatformRoleApprovalMutationAudit mutationAudit;
+    private final List<RoleAssignmentEffects.WorkflowCandidateRoles> candidateRoles;
 
     public JdbcPlatformRoleApprovalExecutor(DataSource source, JdbcPolicyReleaseStore releases, com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry registry,
             PlatformRoleGrantReader grants, Clock clock, java.time.ZoneId storedTimeZone, java.time.Duration recentAuthenticationAge, Consumer<PbacExecutionService.AuditRecord> audit,
             PlatformRoleApprovalMutationAudit mutationAudit) {
+        this(source, releases, registry, grants, clock, storedTimeZone, recentAuthenticationAge, audit, mutationAudit, List.of());
+    }
+
+    JdbcPlatformRoleApprovalExecutor(DataSource source, JdbcPolicyReleaseStore releases, OperationRegistry registry,
+            PlatformRoleGrantReader grants, Clock clock, java.time.ZoneId storedTimeZone, java.time.Duration recentAuthenticationAge,
+            Consumer<PbacExecutionService.AuditRecord> audit, PlatformRoleApprovalMutationAudit mutationAudit,
+            List<RoleAssignmentEffects.WorkflowCandidateRoles> candidateRoles) {
+        this.candidateRoles = List.copyOf(candidateRoles);
         this.registry = Objects.requireNonNull(registry);
         this.source = Objects.requireNonNull(source); this.releases = Objects.requireNonNull(releases);
         this.grants = Objects.requireNonNull(grants); this.clock = Objects.requireNonNull(clock);
@@ -246,6 +256,14 @@ public final class JdbcPlatformRoleApprovalExecutor implements RoleAssignmentReq
         reviewAssignment(release,target,role,digest,null);
     }
     void reviewAssignment(com.tiny.platform.accesscontrol.domain.pbac.PolicyRelease release,long target,long role,String digest,Instant requestedEndTime) {
+        var uses = candidateRoles.stream().flatMap(provider -> provider.platformRole(role).stream()).toList();
+        if (uses.size() > 1) throw new AccessDeniedException("Ambiguous workflow candidate role");
+        if (uses.size() == 1) {
+            RoleAssignmentEffects.requireConfirmed(
+                com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcRoleAssignmentEffects.assessPlatformCandidate(
+                    jdbc, registry, release, target, PLATFORM, role, requestedEndTime, uses.getFirst()), digest);
+            return;
+        }
         var report=requestedEndTime==null
             ? com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcRoleAssignmentEffects.assess(jdbc,registry,release,target,PLATFORM,List.of(role))
             : com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcRoleAssignmentEffects.assess(jdbc,registry,release,target,PLATFORM,List.of(role),requestedEndTime);

@@ -12,6 +12,7 @@
   <name>tiny-platform-boot</name>
   <description>Single target runtime assembly for tiny-platform.</description>
   <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-platform-migration</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>io.grpc</groupId><artifactId>grpc-netty-shaded</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-numbering-grpc-server</artifactId></dependency>

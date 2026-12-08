@@ -1,0 +1,141 @@
+databaseChangeLog:
+  - changeSet:
+      id: 624-platform-process-tab-selection
+      author: tiny-platform
+      comment: Restore the six existing platform workflow tabs for the built-in platform administrator with an already selected workflow menu.
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - sql:
+            sql: |
+              CREATE TEMPORARY TABLE process_tabs_624_target (
+                role_id BIGINT PRIMARY KEY, menu_id BIGINT NOT NULL, prior_revision BIGINT NOT NULL
+              );
+              INSERT INTO process_tabs_624_target
+              SELECT r.id,page.id,v.revision
+              FROM role r JOIN role_navigation_revision v ON v.role_id=r.id
+              JOIN menu root ON root.path='/monitor' AND BINARY root.path=BINARY '/monitor' AND root.tenant_id IS NULL
+                AND BINARY root.resource_level=BINARY 'PLATFORM' AND root.enabled=1 AND root.type=0 AND root.parent_id IS NULL
+              JOIN menu page ON page.path='/platform/process' AND BINARY page.path=BINARY '/platform/process' AND page.tenant_id IS NULL
+                AND BINARY page.resource_level=BINARY 'PLATFORM' AND page.enabled=1 AND page.type=1 AND page.parent_id=root.id
+              JOIN role_navigation_grant root_grant
+                ON root_grant.role_id=r.id AND root_grant.carrier_type='MENU' AND root_grant.carrier_id=root.id
+              JOIN role_navigation_grant page_grant
+                ON page_grant.role_id=r.id AND page_grant.carrier_type='MENU' AND page_grant.carrier_id=page.id
+              WHERE r.code='ROLE_SUPER_ADMIN' AND BINARY r.code=BINARY 'ROLE_SUPER_ADMIN' AND r.tenant_id IS NULL
+                AND BINARY r.role_level=BINARY 'PLATFORM' AND r.enabled=1 AND r.builtin=1
+                AND NOT EXISTS (SELECT 1 FROM role_navigation_lineage_receipt receipt
+                  WHERE receipt.repair_id='platform-process-tabs-624' AND receipt.role_id=r.id)
+                AND NOT EXISTS (SELECT 1 FROM role_navigation_grant selected JOIN ui_action existing ON existing.id=selected.carrier_id
+                  WHERE selected.role_id=r.id AND selected.carrier_type='UI_ACTION' AND existing.parent_menu_id=page.id
+                    AND BINARY existing.presentation_kind=BINARY 'TAB')
+              FOR UPDATE;
+
+              CREATE TEMPORARY TABLE process_tabs_624_entries (
+                role_id BIGINT NOT NULL, tab_id BIGINT NOT NULL, action_key VARCHAR(64) NOT NULL,
+                source_id BIGINT NOT NULL, source_receipt VARCHAR(128) NOT NULL,
+                PRIMARY KEY (role_id,tab_id), UNIQUE KEY (role_id,action_key)
+              );
+              INSERT INTO process_tabs_624_entries
+              SELECT STRAIGHT_JOIN target.role_id,tab.id,expected.action_key,rp.id,source.receipt_id
+              FROM process_tabs_624_target target
+              CROSS JOIN (
+                SELECT 'process-modeling' AS action_key, 'workflow:model:read' AS business_action, 0 AS nested
+                UNION ALL SELECT 'process-definition','workflow:definition:list',0
+                UNION ALL SELECT 'process-instance','workflow:instance:list',0
+                UNION ALL SELECT 'process-task','workflow:task:list',0
+                UNION ALL SELECT 'process-model-drafts','workflow:model:read',1
+                UNION ALL SELECT 'process-model-design','workflow:model:read-content',1
+              ) expected
+              JOIN ui_action modeling ON modeling.parent_menu_id=target.menu_id AND modeling.tenant_id IS NULL
+                AND BINARY modeling.page_path=BINARY '/platform/process' AND BINARY modeling.action_key=BINARY 'process-modeling'
+                AND BINARY modeling.resource_level=BINARY 'PLATFORM' AND BINARY modeling.presentation_kind=BINARY 'TAB'
+                AND modeling.enabled=1 AND modeling.parent_ui_action_id IS NULL
+              JOIN ui_action tab ON tab.parent_menu_id=target.menu_id AND tab.tenant_id IS NULL
+                AND BINARY tab.page_path=BINARY '/platform/process' AND BINARY tab.action_key=BINARY expected.action_key
+                AND BINARY tab.resource_level=BINARY 'PLATFORM' AND BINARY tab.presentation_kind=BINARY 'TAB' AND tab.enabled=1
+                AND tab.parent_ui_action_id <=> IF(expected.nested=1,modeling.id,NULL)
+              JOIN ui_action_permission_requirement requirement ON requirement.ui_action_id=tab.id
+                AND requirement.tenant_id IS NULL AND requirement.requirement_group=0 AND requirement.negated=0
+              JOIN permission p ON p.id=requirement.permission_id AND p.tenant_id IS NULL
+                AND p.enabled=1 AND BINARY p.permission_code=BINARY expected.business_action
+              JOIN role_permission rp ON rp.role_id=target.role_id AND rp.permission_id=p.id AND rp.tenant_id IS NULL
+              JOIN pbac_grant_condition c ON c.role_permission_id=rp.id
+              JOIN pbac_source_authorization source ON source.role_permission_id=rp.id
+                AND source.condition_revision=c.revision AND BINARY source.condition_sha256=BINARY SHA2(c.condition_document,256)
+                AND BINARY source.authorization_sha256=BINARY SHA2(source.authorization_document,256)
+                AND BINARY source.action=BINARY p.permission_code
+                AND BINARY source.scope_kind=BINARY 'PLATFORM' AND BINARY source.scope_id=BINARY 'platform'
+              JOIN pbac_authorization_source_revision binding ON binding.source_kind='ROLE_PERMISSION' AND binding.source_id=rp.id
+                AND binding.generation>0 AND binding.generation=source.binding_generation
+              JOIN pbac_authorization_source_revision condition_version ON condition_version.source_kind='CONDITION'
+                AND condition_version.source_id=rp.id AND condition_version.generation>0
+                AND condition_version.generation=source.condition_generation
+              JOIN pbac_source_authorization_receipt proof ON proof.receipt_id=source.receipt_id
+                AND proof.role_permission_id=rp.id AND proof.binding_generation=source.binding_generation
+                AND proof.condition_generation=source.condition_generation AND proof.condition_revision=source.condition_revision
+                AND BINARY proof.condition_sha256=BINARY source.condition_sha256
+                AND BINARY proof.authorization_sha256=BINARY source.authorization_sha256
+                AND BINARY proof.action=BINARY source.action AND BINARY proof.resource_type=BINARY source.resource_type
+                AND BINARY proof.scope_kind=BINARY source.scope_kind AND BINARY proof.scope_id=BINARY source.scope_id
+              WHERE NOT EXISTS (SELECT 1 FROM ui_action_permission_requirement other
+                  WHERE other.ui_action_id=tab.id AND other.id<>requirement.id)
+                AND EXISTS (SELECT 1 FROM operation_execution_binding operation
+                  WHERE BINARY operation.action=BINARY p.permission_code);
+
+              CREATE TEMPORARY TABLE process_tabs_624_guard (ok INT NOT NULL CHECK (ok=1));
+              INSERT INTO process_tabs_624_guard
+              SELECT IF((SELECT COUNT(*) FROM process_tabs_624_entries entries WHERE entries.role_id=target.role_id)=6
+                AND (SELECT COUNT(*) FROM runtime_version_signal WHERE version_domain='MENU_CONFIG'
+                  AND scope_type='PLATFORM' AND tenant_id IS NULL AND scope_id IS NULL)=1,1,0)
+              FROM process_tabs_624_target target;
+
+              INSERT INTO role_navigation_lineage_receipt
+                (repair_id,role_id,original_document,replacement_document,business_fingerprint,prior_revision,result_revision,created_at)
+              SELECT 'platform-process-tabs-624',target.role_id,JSON_OBJECT('menuId',target.menu_id,'existingTabSelectionCount',0),
+                JSON_OBJECT('addedTabIds',evidence.tab_ids),evidence.business_fingerprint,
+                target.prior_revision,target.prior_revision+1,NOW(6)
+              FROM process_tabs_624_target target JOIN (
+                SELECT role_id,JSON_ARRAYAGG(tab_id) tab_ids,
+                  SHA2(GROUP_CONCAT(SHA2(CONCAT_WS(':',tab_id,source_id,source_receipt),256) ORDER BY tab_id SEPARATOR ','),256) business_fingerprint
+                FROM process_tabs_624_entries GROUP BY role_id
+              ) evidence ON evidence.role_id=target.role_id;
+              INSERT INTO role_navigation_grant(role_id,carrier_type,carrier_id,created_at,created_by)
+              SELECT role_id,'UI_ACTION',tab_id,NOW(6),NULL FROM process_tabs_624_entries;
+              UPDATE role_navigation_revision v JOIN process_tabs_624_target target ON target.role_id=v.role_id
+              SET v.revision=target.prior_revision+1 WHERE v.revision=target.prior_revision;
+              INSERT INTO process_tabs_624_guard
+              SELECT IF(v.revision=target.prior_revision+1,1,0)
+              FROM process_tabs_624_target target LEFT JOIN role_navigation_revision v ON v.role_id=target.role_id;
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,
+                version_value=UUID(),reason='PLATFORM_PROCESS_TABS_624',updated_at=NOW(6)
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL AND scope_id IS NULL
+                AND EXISTS (SELECT 1 FROM process_tabs_624_target);
+              DROP TEMPORARY TABLE process_tabs_624_guard;
+              DROP TEMPORARY TABLE process_tabs_624_entries;
+              DROP TEMPORARY TABLE process_tabs_624_target;
+      rollback:
+        - sql:
+            sql: |
+              CREATE TEMPORARY TABLE process_tabs_624_rollback_guard (ok INT NOT NULL CHECK (ok=1));
+              INSERT INTO process_tabs_624_rollback_guard
+              SELECT IF(v.revision=x.result_revision AND JSON_LENGTH(x.replacement_document,'$.addedTabIds')=6
+                AND (SELECT COUNT(*) FROM JSON_TABLE(x.replacement_document,'$.addedTabIds[*]'
+                     COLUMNS(tab_id BIGINT PATH '$' ERROR ON EMPTY ERROR ON ERROR)) ids
+                     JOIN role_navigation_grant g ON g.role_id=x.role_id AND g.carrier_type='UI_ACTION' AND g.carrier_id=ids.tab_id)=6,1,0)
+              FROM role_navigation_lineage_receipt x LEFT JOIN role_navigation_revision v ON v.role_id=x.role_id
+              WHERE x.repair_id='platform-process-tabs-624';
+              DELETE g FROM role_navigation_lineage_receipt x
+              JOIN JSON_TABLE(x.replacement_document,'$.addedTabIds[*]'
+                   COLUMNS(tab_id BIGINT PATH '$' ERROR ON EMPTY ERROR ON ERROR)) ids
+              JOIN role_navigation_grant g ON g.role_id=x.role_id AND g.carrier_type='UI_ACTION' AND g.carrier_id=ids.tab_id
+              WHERE x.repair_id='platform-process-tabs-624';
+              UPDATE role_navigation_revision v JOIN role_navigation_lineage_receipt x ON x.role_id=v.role_id
+                AND x.repair_id='platform-process-tabs-624'
+              SET v.revision=x.prior_revision WHERE v.revision=x.result_revision;
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,
+                version_value=UUID(),reason='PLATFORM_PROCESS_TABS_624_ROLLBACK',updated_at=NOW(6)
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL AND scope_id IS NULL
+                AND EXISTS (SELECT 1 FROM role_navigation_lineage_receipt WHERE repair_id='platform-process-tabs-624');
+              DELETE FROM role_navigation_lineage_receipt WHERE repair_id='platform-process-tabs-624';
+              DROP TEMPORARY TABLE process_tabs_624_rollback_guard;

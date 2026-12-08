@@ -1,0 +1,97 @@
+$kind: http-request
+id: 074b940d-10e8-5293-994a-70f290654628
+name: 5. 按同一筛选准备 AUTO 导出：POST /export/prepare/async
+description: 按同一筛选准备 AUTO 导出。在 Collection Runner 中运行整个文件夹。使用平台会话，将 allowWrites 置为 true 后，从列表的已应用筛选准备 AUTO 导出。迭代数据传 productCode、status、documentStatus（筛选可留空）、expectedRows、expectedMode（SYNC 或 ASYNC）和可选零基 page。单据审核验收先用同批两笔开立样本，由申请人提交其中一笔、另一有权主体批准，再以批次产品编码、APPROVED、expectedRows=1、expectedMode=SYNC、expectedDocumentId 和 excludedDocumentId 运行。先断言列表总数再提交，异步回查与下载仅针对本次任务。
+url: "{{baseUrl}}/export/prepare/async"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "delivery": "AUTO",
+      "commandId": "{{exportCommandId}}",
+      "expectedActorId": "{{exportActorId}}",
+      "expectedScopeType": "PLATFORM",
+      "expectedScopeId": null,
+      "request": {
+        "fileName": "demo_export_usage",
+        "pageSize": 5000,
+        "sheets": [
+          {
+            "name": "导出测试数据",
+            "dataset": "demo_export_usage",
+            "filters": {},
+            "columns": [
+              {
+                "title": "ID",
+                "field": "id",
+                "children": [],
+                "metadata": {}
+              },
+              {
+                "title": "产品编码",
+                "field": "productCode",
+                "children": [],
+                "metadata": {}
+              },
+              {
+                "title": "状态",
+                "field": "status",
+                "children": [],
+                "metadata": {}
+              }
+            ],
+            "aggregate": null,
+            "options": {}
+          }
+        ]
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (pm.variables.get('allowWrites') !== 'true' || !(run.phase === "prepare")) { pm.execution.skipRequest(); } else {
+      function prepareEnvelope(delivery, actor, command, filters) {
+        const fields = [['ID','id'], ['产品编码','productCode'], ['状态','status']];
+        if (filters.documentStatus) fields.push(['单据状态','documentStatus']);
+        const columns = fields.map(([title,field]) => ({title,field,children:[],metadata:{}}));
+        return {delivery, commandId:command, expectedActorId:actor,
+          expectedScopeType:'PLATFORM', expectedScopeId:null,
+          request:{fileName:'demo_export_usage', pageSize:5000, sheets:[{
+            name:'导出测试数据', dataset:'demo_export_usage', filters, columns, aggregate:null, options:{}
+          }]}};
+      }
+      pm.request.body.update({mode:"raw",raw:JSON.stringify(prepareEnvelope("AUTO",run.actor,run.command,run.filters))});
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("按同一筛选准备 AUTO 导出", () => {
+      (function prepared() {
+        pm.response.to.have.status(200);
+        const receipt = pm.response.json();
+        pm.expect(receipt.mode).to.eql(run.mode);
+        pm.expect(receipt.commandId).to.eql(run.command);
+        pm.expect(receipt.previewId).to.match(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
+        pm.expect(receipt.inputHash).to.match(/^[0-9a-f]{64}$/);
+        pm.expect(receipt.sourceHash).to.match(/^[0-9a-f]{64}$/);
+        pm.expect(receipt.releaseEpoch).to.match(/^[1-9][0-9]*$/);
+        pm.expect(Date.parse(receipt.expiresAt)).to.be.greaterThan(Date.now());
+        run.preview = receipt.previewId;
+      })();
+      run.phase = (() => run.mode === 'SYNC' ? 'sync' : 'async')();
+      save();
+      });
+    language: text/javascript
+order: 5000

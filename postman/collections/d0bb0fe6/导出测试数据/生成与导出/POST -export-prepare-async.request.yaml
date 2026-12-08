@@ -1,0 +1,59 @@
+$kind: http-request
+id: 4aafbc6a-43dd-5915-9e40-8d9f97146e7a
+name: POST /export/prepare/async
+description: |-
+  使用获准的同源会话 Cookie及同一会话的 CSRF。
+
+  发送 delivery=AUTO 时，服务端按已授权的筛选范围合计各工作表的行数及值单元格。具备下载权限且在同步容量内可直接下载，默认最多 100,000 行和 2,500,000 个值单元格。超过同步容量时自动转为后台任务，后台默认最多 1,000,000 行和 25,000,000 个值单元格。部署可调低行数阈值。超过后台容量返回 422，调用者可缩小筛选范围或减少列。省略 delivery 的既有调用仍申请异步导出。准备成功后保留 commandId 和 previewId，按响应中的 mode 确认。SYNC 对应 POST /export/sync 的 XLSX 下载，ASYNC 对应 POST /export/async 的 202 任务回执。 使用当前会话的 exportActorId 和活动租户的 exportScopeId。平台会话传 PLATFORM 和 null。确认时只提交同一次准备返回的 previewId 和 commandId。
+
+  示例标识为虚构，执行前替换。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:78`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/export/prepare/async"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{exportCommandId}}",
+      "expectedActorId": "{{exportActorId}}",
+      "expectedScopeType": "TENANT",
+      "expectedScopeId": "{{exportScopeId}}",
+      "request": {
+        "fileName": "owned",
+        "pageSize": 16,
+        "sheets": [
+          {
+            "name": "users",
+            "dataset": "user",
+            "filters": {},
+            "columns": [
+              {
+                "title": "Username",
+                "field": "username",
+                "children": [],
+                "metadata": {}
+              }
+            ],
+            "aggregate": null,
+            "options": {}
+          }
+        ]
+      },
+      "delivery": "AUTO"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: "pm.test('导出接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); const sent = JSON.parse(pm.variables.replaceIn(pm.request.body.raw)); pm.expect(body.commandId).to.eql(sent.commandId); pm.expect(body.previewId).to.be.a('string').and.not.empty; pm.expect(body.mode).to.be.oneOf(sent.delivery === 'AUTO' ? [\"SYNC\",\"ASYNC\"] : ['ASYNC']); pm.expect(body.inputHash).to.match(/^[0-9a-f]{64}$/); });"
+    language: text/javascript
+order: 9000

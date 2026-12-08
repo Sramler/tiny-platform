@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 616-issuer-subject-oauth-consent
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE oauth2_issuer_subject_consent (
+                issuer_key VARBINARY(2048) NOT NULL,
+                registered_client_id VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+                user_id BIGINT NOT NULL,
+                authorities JSON NOT NULL,
+                PRIMARY KEY (issuer_key, registered_client_id, user_id),
+                CONSTRAINT fk_oauth_consent_registered_client FOREIGN KEY (registered_client_id)
+                  REFERENCES oauth2_registered_client (id) ON DELETE CASCADE,
+                CONSTRAINT fk_oauth_consent_user FOREIGN KEY (user_id)
+                  REFERENCES `user` (id) ON DELETE CASCADE
+              ) ENGINE=InnoDB;

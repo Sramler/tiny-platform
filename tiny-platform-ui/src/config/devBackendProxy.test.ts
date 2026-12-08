@@ -27,6 +27,7 @@ describe('Vite 同源后端代理闭包', () => {
     '/export/task',
     '/idempotent/status',
     '/auth/logout',
+    '/login',
     '/csrf',
     '/oauth2/authorize',
     '/connect/logout',
@@ -54,13 +55,21 @@ describe('Vite 同源后端代理闭包', () => {
     },
   )
 
-  it('显式维护四组 SPA/后端路径冲突', () => {
+  it('显式维护 SPA/后端路径冲突', () => {
     expect(DEV_SPA_BACKEND_COLLISIONS.map(({ backendRoot }) => backendRoot)).toEqual([
+      '/login',
       '/platform',
       '/scheduling',
       '/process',
       '/export',
     ])
+  })
+
+  it('登录页文档请求走前端，表单提交走后端', () => {
+    const headers = { 'sec-fetch-dest': 'document' }
+    expect(resolveDevBackendProxyBypass('/login?redirect=/', 'GET', headers)).toBe('/index.html')
+    expect(resolveDevBackendProxyBypass('/login', 'HEAD', headers)).toBe('/index.html')
+    expect(resolveDevBackendProxyBypass('/login', 'POST', headers)).toBeUndefined()
   })
 
   it.each([
@@ -69,6 +78,10 @@ describe('Vite 同源后端代理闭包', () => {
     '/platform/tenants/42?from=%2Fsystem%2Ftenant',
     '/platform/dicts/overrides',
     '/platform/process/definition',
+    '/platform/scheduling/chain/detail?id=7',
+    '/platform/scheduling/chain/history',
+    '/platform/scheduling/logs?taskId=7',
+    '/platform/scheduling/cluster',
     '/scheduling/chain/detail?id=7',
     '/process/modeling',
     '/export/task',
@@ -87,6 +100,7 @@ describe('Vite 同源后端代理闭包', () => {
     '/platform/users',
     '/platform/policies/proposals',
     '/platform/roles/options',
+    '/platform/scheduling/cluster',
     '/dict/types',
     '/demo/export-usage',
     '/metrics/idempotent',

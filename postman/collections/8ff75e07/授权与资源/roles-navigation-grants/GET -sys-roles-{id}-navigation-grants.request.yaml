@@ -15,6 +15,8 @@ description: |-
 
   示例值为虚构数据，实际请求使用同一角色的最新读取结果。
 
+  后台执行依赖：nodes[].workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。
+
   实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleNavigationGrantController.java:15`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/sys/roles/:id/navigation-grants"
 method: GET
@@ -26,7 +28,20 @@ auth:
   type: noauth
 scripts:
   - type: afterResponse
-    code: pm.test("角色授权响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an("array"); });
+    code: |-
+      pm.test("角色授权响应符合契约", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a("string"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an("array"); });
+      pm.test("后台依赖按执行点返回只读声明", () => {
+        const body = pm.response.json();
+        function check(owner, point) {
+          pm.expect(owner.workloadDependencies).to.be.an("array");
+          for (const dependency of owner.workloadDependencies) {
+            for (const key of ["executionPoint", "workloadCode", "displayName"]) pm.expect(dependency[key], key).to.be.a("string").and.not.empty;
+            pm.expect(dependency.phase).to.eql("SUBMIT");
+            if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);
+          }
+        }
+        for (const node of body.nodes) check(node);
+      });
     language: text/javascript
 examples: ./.resources/GET -sys-roles-{id}-navigation-grants.resources/examples
 order: 1000

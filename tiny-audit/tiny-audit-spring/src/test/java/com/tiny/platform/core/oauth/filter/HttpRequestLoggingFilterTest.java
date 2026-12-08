@@ -20,7 +20,7 @@ import static org.mockito.Mockito.verify;
 class HttpRequestLoggingFilterTest {
 
     @ParameterizedTest
-    @CsvSource({"/auth/login,302", "/auth/logout,302"})
+    @CsvSource({"/login,302", "/auth/logout,302"})
     void shouldAuditCurrentSecurityEndpointsWithoutController(String path, int status) throws Exception {
         HttpRequestLogService logService = mock(HttpRequestLogService.class);
         HttpRequestLoggingFilter filter = newFilter(defaultProperties(), logService);

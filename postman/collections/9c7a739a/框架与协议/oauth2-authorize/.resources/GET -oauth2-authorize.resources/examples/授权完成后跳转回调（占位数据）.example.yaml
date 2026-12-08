@@ -4,13 +4,23 @@ request:
   url: "{{baseUrl}}/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256"
   method: GET
   queryParams:
-    response_type: code
-    client_id: "{{clientId}}"
-    redirect_uri: "{{redirectUri}}"
-    scope: openid
-    state: "{{oauthState}}"
-    code_challenge: "{{oauthCodeChallenge}}"
-    code_challenge_method: S256
+    - key: response_type
+      value: code
+    - key: client_id
+      value: "{{clientId}}"
+    - key: redirect_uri
+      value: "{{redirectUri}}"
+    - key: scope
+      value: openid
+    - key: state
+      value: "{{oauthState}}"
+    - key: code_challenge
+      value: "{{oauthCodeChallenge}}"
+    - key: code_challenge_method
+      value: S256
+    - key: resource
+      value: urn:tiny-platform:resource:numbering-api
+      disabled: true
 response:
   statusCode: 302
   statusText: Found

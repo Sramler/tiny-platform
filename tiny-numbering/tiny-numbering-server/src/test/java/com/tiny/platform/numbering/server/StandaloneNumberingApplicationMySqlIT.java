@@ -1,5 +1,7 @@
 package com.tiny.platform.numbering.server;
 
+import com.tiny.platform.core.oauth.security.NativeAccessTokenAudience;
+
 import com.tiny.platform.accesscontrol.domain.pbac.OperationContracts;
 import com.tiny.platform.accesscontrol.domain.pbac.*;
 import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore;
@@ -10,6 +12,7 @@ import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import io.grpc.*;
 import io.grpc.stub.MetadataUtils;
+import com.tiny.platform.migration.FrozenOperationConfiguration;
 import com.tiny.platform.migration.TenantUserListActionMigration;
 import java.nio.file.*;
 import java.time.*;
@@ -441,7 +444,7 @@ class StandaloneNumberingApplicationMySqlIT {
     private void seedEmptyPolicyRelease(javax.sql.DataSource source){
         long epoch=jdbc.queryForObject("SELECT epoch FROM pbac_policy_head WHERE id=1",Long.class);
         if(epoch==0 && jdbc.queryForObject("SELECT COUNT(*) FROM pbac_policy_release",Integer.class)==0) {
-            var registry=com.tiny.platform.testsupport.OperationConfigurationFixture.load();
+            var registry=FrozenOperationConfiguration.registry(); // Original operation catalog at migration 485.
             new JdbcPolicyReleaseStore(source,registry,Set.of()).bootstrapIsolatedValidation(0,
                 new PolicyRelease(1,List.of(),List.of()),"owned-numbering-empty-policy");
         }
@@ -652,7 +655,7 @@ class StandaloneNumberingApplicationMySqlIT {
         try(var context=new SpringApplicationBuilder(TinyNumberingServerApplication.class,OwnedJwtDecoder.class).initializers(application->application.getBeanFactory().registerSingleton("ownedJwtKey",key)).properties(
                 "spring.config.name=owned-numbering-it","spring.datasource.url="+url,"spring.datasource.username="+user,"spring.datasource.password="+password,
                 "spring.jpa.hibernate.ddl-auto=none","spring.jpa.open-in-view=false","spring.liquibase.enabled=false","spring.grpc.server.port=0","spring.grpc.server.ssl.enabled=false",
-                "server.port=0","tiny.numbering.grpc.enabled=true","tiny.numbering.grpc.issuer="+ISSUER,"tiny.numbering.authority-schema.owner=tiny-platform",
+                "server.port=0","spring.security.oauth2.resourceserver.jwt.issuer-uri="+ISSUER,"tiny.numbering.grpc.enabled=true","tiny.numbering.grpc.issuer="+ISSUER,"tiny.numbering.authority-schema.owner=tiny-platform",
                 "tiny.pbac.stored-time-zone=UTC","security.authentication.freshness.sensitive-totp=5m","spring.main.banner-mode=off","logging.level.root=WARN").run()){
             assertNotNull(context.getBean(com.tiny.platform.numbering.api.AuthorizedNumberingFacade.class));assertNotNull(context.getBean(com.tiny.platform.numbering.api.AuthorizedNumberingBusinessFlowFacade.class));assertNotNull(context.getBean(com.tiny.platform.numbering.api.AuthorizedRegulatoryNumberingFacade.class));
             int port=context.getBean(org.springframework.grpc.server.lifecycle.GrpcServerLifecycle.class).getPort();assertTrue(port>0);
@@ -709,8 +712,8 @@ class StandaloneNumberingApplicationMySqlIT {
     }
     private NumberingServiceGrpc.NumberingServiceBlockingStub signedStub(ManagedChannel channel,long actor) {
         Instant now=Instant.now();var epoch=LocalDateTime.of(1970,1,1,0,0);var strong=TokenSecurityStates.effective(actor,ID,"TENANT",ID,1,1,epoch,epoch);
-        var claims=JwtClaimsSet.builder().issuer(ISSUER).subject(Long.toString(actor)).issuedAt(now).expiresAt(now.plusSeconds(300)).claim("userId",actor).claim("activeTenantId",ID).claim("activeScopeType","TENANT").claim("activeScopeId",ID).claim("tokenSecurityVersion",strong.tokenSecurityVersion()).claim("tokenNotBefore",strong.tokenNotBefore().toInstant(java.time.ZoneOffset.UTC).toString()).claim("verified_factors",List.of(originalFactor("PASSWORD",actor+10,now),originalFactor("TOTP",actor+11,now))).build();
-        var encoder=new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(key)));String token=encoder.encode(JwtEncoderParameters.from(JwsHeader.with(org.springframework.security.oauth2.jose.jws.SignatureAlgorithm.RS256).build(),claims)).getTokenValue();
+        var claims=JwtClaimsSet.builder().issuer(ISSUER).audience(List.of(NativeAccessTokenAudience.NUMBERING)).subject(Long.toString(actor)).issuedAt(now).expiresAt(now.plusSeconds(300)).claim("userId",actor).claim("activeTenantId",ID).claim("activeScopeType","TENANT").claim("activeScopeId",ID).claim("tokenSecurityVersion",strong.tokenSecurityVersion()).claim("tokenNotBefore",strong.tokenNotBefore().toInstant(java.time.ZoneOffset.UTC).toString()).claim("verified_factors",List.of(originalFactor("PASSWORD",actor+10,now),originalFactor("TOTP",actor+11,now))).build();
+        var encoder=new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(key)));String token=encoder.encode(JwtEncoderParameters.from(JwsHeader.with(org.springframework.security.oauth2.jose.jws.SignatureAlgorithm.RS256).type(NativeAccessTokenAudience.JWT_TYPE).build(),claims)).getTokenValue();
         var headers=new Metadata();headers.put(Metadata.Key.of("authorization",Metadata.ASCII_STRING_MARSHALLER),"Bearer "+token);return NumberingServiceGrpc.newBlockingStub(channel).withDeadlineAfter(10,TimeUnit.SECONDS).withInterceptors(MetadataUtils.newAttachHeadersInterceptor(headers));
     }
     @TestConfiguration(proxyBeanMethods=false) public static class OwnedJwtDecoder {
@@ -719,7 +722,7 @@ class StandaloneNumberingApplicationMySqlIT {
             return Clock.tick(Clock.systemUTC(), Duration.ofNanos(1_000));
         }
 
-        @Bean public JwtDecoder jwtDecoder(RSAKey key)throws Exception {var decoder=NimbusJwtDecoder.withPublicKey(key.toRSAPublicKey()).build();decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(ISSUER));return decoder;}
+        @Bean @org.springframework.context.annotation.Primary public JwtDecoder jwtDecoder(RSAKey key)throws Exception {var decoder=NimbusJwtDecoder.withPublicKey(key.toRSAPublicKey()).validateType(false).build();decoder.setJwtValidator(JwtValidators.createDefaultWithValidators(new JwtIssuerValidator(ISSUER),new JwtTypeValidator(NativeAccessTokenAudience.JWT_TYPE)));return decoder;}
     }
     private static String env(String name,String fallback){String value=System.getenv(name);return value==null||value.isBlank()?fallback:value;}
 }

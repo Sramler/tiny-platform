@@ -8,6 +8,26 @@ import org.springframework.security.core.authority.FactorGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import static org.assertj.core.api.Assertions.*;
 class TinyPlatformJwtGrantedAuthoritiesConverterTest {
+ @Test void rejectsIdTokensAndAccessTokensForOtherResources() {
+     var rejected = org.springframework.security.oauth2.server.resource.InvalidBearerTokenException.class;
+     assertThatThrownBy(() -> converter.convert(jwt().audience(List.of("rp")).claim("azp", "rp").build()))
+         .isInstanceOf(rejected);
+     assertThatThrownBy(() -> converter.convert(jwt().audience(List.of("other")).claim("client_id", "rp").build()))
+         .isInstanceOf(rejected);
+     assertThatThrownBy(() -> converter.convert(jwt().claims(claims -> claims.remove("aud")).claim("client_id", "rp").build()))
+         .isInstanceOf(rejected);
+     assertThat(converter.convert(jwt().claim("client_id", "rp").claim("scope", "openid").build()))
+         .extracting(GrantedAuthority::getAuthority).containsExactly("SCOPE_openid");
+ }
+ @Test void accessTokenTypesAreValidatedEvenWithMatchingAudience() {
+     var rejected = org.springframework.security.oauth2.server.resource.InvalidBearerTokenException.class;
+     assertThatThrownBy(() -> converter.convert(jwt().headers(headers -> headers.remove("typ")).build()))
+         .isInstanceOf(rejected);
+     assertThatThrownBy(() -> converter.convert(jwt().header("typ", "JWT").build()))
+         .isInstanceOf(rejected);
+     assertThat(converter.convert(jwt().header("typ", "application/at+jwt").claim("scope", "openid").build()))
+         .extracting(GrantedAuthority::getAuthority).containsExactly("SCOPE_openid");
+ }
  private final Instant now=Instant.parse("2026-10-08T00:00:00.123456789Z");private final TinyPlatformJwtGrantedAuthoritiesConverter converter=new TinyPlatformJwtGrantedAuthoritiesConverter(Clock.fixed(now,ZoneOffset.UTC));
  @Test void legacyExplicitPermissionsBoundConvertedBusinessActions() {
      var jwt = jwt().claim("authorities", List.of("ROLE_ADMIN", "system:org:delete", "FACTOR_TOTP"))
@@ -35,7 +55,7 @@ class TinyPlatformJwtGrantedAuthoritiesConverterTest {
                          .isEqualTo("totp"));
      }
  }
- @Test void futureLegacyMalformedOrUnknownSubjectFailClosed(){for(Object payload:List.of(List.of(signed(now.plusNanos(1))),List.of(Map.of("authority","FACTOR_TOTP","verifiedAt",now.toString())),List.of(Map.of("authority","FACTOR_UNKNOWN","verifiedAt",now.toString()))))assertThat(converter.convert(jwt().claim("verified_factors",payload).build())).isEmpty();assertThat(converter.convert(Jwt.withTokenValue("fixture").header("alg","RS256").issuedAt(now).subject("7").claim("userId","007").claim("verified_factors",List.of(signed(now))).build())).isEmpty();}
- private Jwt.Builder jwt(){return Jwt.withTokenValue("verified-jwt-fixture").header("alg","RS256").issuedAt(now).subject("7").claim("userId","7");}
+ @Test void futureLegacyMalformedOrUnknownSubjectFailClosed(){for(Object payload:List.of(List.of(signed(now.plusNanos(1))),List.of(Map.of("authority","FACTOR_TOTP","verifiedAt",now.toString())),List.of(Map.of("authority","FACTOR_UNKNOWN","verifiedAt",now.toString()))))assertThat(converter.convert(jwt().claim("verified_factors",payload).build())).isEmpty();assertThat(converter.convert(Jwt.withTokenValue("fixture").header("alg","RS256").header("typ",NativeAccessTokenAudience.JWT_TYPE).audience(List.of(NativeAccessTokenAudience.PLATFORM)).issuedAt(now).subject("7").claim("userId","007").claim("verified_factors",List.of(signed(now))).build())).isEmpty();}
+ private Jwt.Builder jwt(){return Jwt.withTokenValue("verified-jwt-fixture").header("alg","RS256").header("typ",NativeAccessTokenAudience.JWT_TYPE).audience(List.of(NativeAccessTokenAudience.PLATFORM)).issuedAt(now).subject("7").claim("userId","7");}
  private Map<String,Object> signed(Instant at){var origin=new CredentialRealmProof.VerificationOrigin("2",Instant.EPOCH,"TENANT",11L,11L,"5",Instant.EPOCH);return Map.of("authority","FACTOR_TOTP","verifiedAt",at.toString(),"credentialId","71","credentialGeneration","3","realmKey","TENANT:11","verificationOrigin",VerifiedJwtFactorClaims.encodeOrigin(origin));}
 }

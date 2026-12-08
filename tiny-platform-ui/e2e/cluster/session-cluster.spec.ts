@@ -30,7 +30,7 @@ async function write(context: APIRequestContext, origin: string, path: string, d
 async function login(origin: string, username: string, secret?: string, loginPassword = password) {
   const context = await requests.newContext({ extraHTTPHeaders: { Accept: 'application/json' } })
   const csrf = await (await context.get(origin + '/csrf')).json()
-  const loginResponse = await context.post(origin + '/auth/login', { maxRedirects: 0, form: {
+  const loginResponse = await context.post(origin + '/login', { maxRedirects: 0, form: {
     username, password: loginPassword, tenantCode, authenticationProvider: 'LOCAL', authenticationType: 'PASSWORD', _csrf: csrf.token,
   } })
   expect(loginResponse.status(), 'real password login').toBe(302)

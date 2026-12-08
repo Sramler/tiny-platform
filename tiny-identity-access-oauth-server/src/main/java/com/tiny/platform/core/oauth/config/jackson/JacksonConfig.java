@@ -67,6 +67,8 @@ public class JacksonConfig {
 
         BasicPolymorphicTypeValidator.Builder typeValidatorBuilder = BasicPolymorphicTypeValidator.builder()
                 .allowIfSubType(Long.class)
+                // Read authorization rows written with the JDK singleton audience list.
+                .allowIfSubType(List.of("audience").getClass())
                 .allowIfSubType(SecurityUser.class)
                 .allowIfSubType(MultiFactorAuthenticationToken.class)
                 .allowIfSubType(CustomWebAuthenticationDetailsSource.CustomWebAuthenticationDetails.class);

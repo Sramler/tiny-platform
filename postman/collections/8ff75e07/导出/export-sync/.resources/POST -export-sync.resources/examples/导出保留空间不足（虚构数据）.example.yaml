@@ -1,0 +1,30 @@
+$kind: http-example
+id: a1d58484-110e-5726-bbd6-aec28b587f1e
+request:
+  url: "{{baseUrl}}/export/sync"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000048",
+        "previewId": "00000000-0000-4000-8000-000000000049"
+      }
+response:
+  statusCode: 429
+  statusText: Too Many Requests
+  headers:
+    Content-Type: application/problem+json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "status": 429,
+        "error": "export_retention_capacity_exhausted",
+        "detail": "导出文件的保留空间暂时不足，请等待空间释放后重试。"
+      }
+order: 2000

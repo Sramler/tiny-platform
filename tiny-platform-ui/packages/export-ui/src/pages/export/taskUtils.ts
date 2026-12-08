@@ -41,6 +41,8 @@ export function statusLabel(status?: string): string {
       return '运行中'
     case 'PUBLISHED':
       return '已发布'
+    case 'DELIVERED':
+      return '已下载'
     case 'FAILED':
       return '失败'
     case 'EXPIRED':
@@ -48,6 +50,11 @@ export function statusLabel(status?: string): string {
     default:
       return status || '-'
   }
+}
+
+export function taskProgressStatus(status: string): 'exception' | 'success' | 'active' {
+  if (status === 'FAILED') return 'exception'
+  return status === 'PUBLISHED' || status === 'DELIVERED' ? 'success' : 'active'
 }
 
 export function formatDateTime(val?: string | null): string {

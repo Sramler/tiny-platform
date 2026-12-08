@@ -4,6 +4,7 @@ declare module 'vue-router' {
   interface RouteMeta {
     title?: string
     navigationTabGroup?: string
+    reusePageShell?: boolean
     requiresAuth?: boolean
     requiresPermission?: boolean
     requiresCompletedSecurity?: boolean

@@ -1,5 +1,6 @@
 package com.tiny.platform.accesscontrol.domain.navigation;
 
+import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract.WorkloadDependency;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.*;
@@ -14,7 +15,11 @@ public final class RoleNavigationCatalog {
     public record Node(String key, String parentKey, String title, String kind, String path,
                        String actionKey, boolean enabled, List<Requirement> requirements, boolean accountBaseline,
                        String businessIssue, String dependencyRevision, List<Long> ownPermissionIds,
-                       List<Long> independentPermissionIds) {
+                       List<Long> independentPermissionIds,List<WorkloadDependency> workloadDependencies) {
+        public Node(String key,String parentKey,String title,String kind,String path,String actionKey,boolean enabled,List<Requirement> requirements,
+                    boolean accountBaseline,String businessIssue,String dependencyRevision,List<Long> ownPermissionIds,List<Long> independentPermissionIds) {
+            this(key,parentKey,title,kind,path,actionKey,enabled,requirements,accountBaseline,businessIssue,dependencyRevision,ownPermissionIds,independentPermissionIds,List.of());
+        }
         public Node(String key,String parentKey,String title,String kind,String path,String actionKey,boolean enabled,List<Requirement> requirements,boolean accountBaseline,String businessIssue,String dependencyRevision) {
             this(key,parentKey,title,kind,path,actionKey,enabled,requirements,accountBaseline,businessIssue,dependencyRevision,
                 requirements.stream().filter(r->!r.negated()).map(Requirement::permissionId).distinct().sorted().toList(),List.of());
@@ -35,6 +40,7 @@ public final class RoleNavigationCatalog {
             requirements=List.copyOf(requirements);
             businessIssue=Objects.requireNonNull(businessIssue);dependencyRevision=Objects.requireNonNull(dependencyRevision);
             ownPermissionIds=permissionIds(ownPermissionIds);independentPermissionIds=permissionIds(independentPermissionIds);
+            workloadDependencies=List.copyOf(workloadDependencies);
             accountBaseline=isAccountPage(path,kind,parentKey);
         }
         private static List<Long> permissionIds(List<Long> values) {

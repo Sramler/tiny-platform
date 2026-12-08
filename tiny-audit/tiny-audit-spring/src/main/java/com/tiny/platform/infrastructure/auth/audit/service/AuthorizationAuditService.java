@@ -465,7 +465,7 @@ public class AuthorizationAuditService {
     @Transactional(propagation = Propagation.MANDATORY)
     public AuthorizationAuditLog logNativeExportMutation(long actorId,String scopeType,Long scopeId,java.util.UUID jobId,String event,String detail){
         if(actorId<=0||jobId==null||!("PLATFORM".equals(scopeType)&&scopeId==null||"TENANT".equals(scopeType)&&scopeId!=null&&scopeId>0)
-            ||!java.util.Set.of("SUBMITTED","CLAIMED","PUBLISHED","FAILED","EXPIRED","DOWNLOAD_AUTHORIZED","DOWNLOAD_DERIVED","DOWNLOAD_STARTED").contains(event)
+            ||!java.util.Set.of("SUBMITTED","CLAIMED","PUBLISHED","FAILED","EXPIRED","ROW_MANIFEST_VERIFIED","DOWNLOAD_AUTHORIZED","DOWNLOAD_DERIVED","DOWNLOAD_STARTED","DOWNLOAD_COMPLETED","DOWNLOAD_INTERRUPTED").contains(event)
             ||detail==null||detail.length()>65536)throw new IllegalArgumentException("Original export actor, exact scope and bounded lifecycle evidence required");
         Long tenant="TENANT".equals(scopeType)?scopeId:null;
         var entry=prepare("PBAC_MUTATION",tenant,null,null,scopeType,scopeId,"native-export",event,

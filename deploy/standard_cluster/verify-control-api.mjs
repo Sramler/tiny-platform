@@ -48,7 +48,7 @@ const password = process.env.CONTROL_PASSWORD || process.env.E2E_PLATFORM_PASSWO
 const secret = process.env.CONTROL_USERNAME ? process.env.CONTROL_TOTP_SECRET : process.env.E2E_PLATFORM_TOTP_SECRET;
 if (!username || !password) throw new Error('Explicit verification credentials required');
 const tenantCode = process.env.CONTROL_TENANT_CODE;
-let response = await form('/auth/login', {username, password, ...(tenantCode ? {tenantCode} : {}), authenticationProvider:'LOCAL', authenticationType:'PASSWORD', redirect:'/'});
+let response = await form('/login', {username, password, ...(tenantCode ? {tenantCode} : {}), authenticationProvider:'LOCAL', authenticationType:'PASSWORD', redirect:'/'});
 let location = response.headers.get('location') || '';
 console.log(`Login stage: HTTP ${response.status}, next=${new URL(location || '/', base).pathname}`);
 if (location.includes('/self/security/totp-bind') && process.env.CONTROL_SKIP_OPTIONAL_MFA === '1') {

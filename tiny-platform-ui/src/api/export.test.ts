@@ -21,7 +21,7 @@ describe('exportApi', () => {
 
     const result = await exportApi.listTasks(false)
 
-    expect(requestState.get).toHaveBeenCalledWith('/sys/export/tasks')
+    expect(requestState.get).toHaveBeenCalledWith('/sys/export/tasks', { timeout: 30_000, readTimeoutLocally: true })
     expect(result).toEqual([{ taskId: 'task-1' }])
   })
 
@@ -31,7 +31,7 @@ describe('exportApi', () => {
 
     const result = await exportApi.getTask(true, '12345678-1234-1234-1234-123456789abc')
 
-    expect(requestState.get).toHaveBeenCalledWith('/platform/export/tasks/12345678-1234-1234-1234-123456789abc')
+    expect(requestState.get).toHaveBeenCalledWith('/platform/export/tasks/12345678-1234-1234-1234-123456789abc', { timeout: 30_000, readTimeoutLocally: true })
     expect(result).toEqual({ taskId: '12345678-1234-1234-1234-123456789abc' })
   })
   it('requires an explicit scope and rejects invalid task references before HTTP', async () => {

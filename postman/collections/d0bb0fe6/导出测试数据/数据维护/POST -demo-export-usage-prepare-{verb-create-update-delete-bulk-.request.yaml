@@ -1,0 +1,63 @@
+$kind: http-request
+id: 0533e93b-702f-525d-8667-c157c8bb03e0
+name: POST /demo/export-usage/prepare/{verb:create|update|delete|bulk-delete|generate}
+description: |-
+  使用当前有授权的同源会话。无查询参数。
+
+  路径 verb 必填，取 create、update、delete、bulk-delete 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。
+
+  input 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。
+
+  单据流转也使用 update。input 传 id、expectedRevision、transition。transition 为 SUBMIT 或 WITHDRAW。使用同一作用域的更新权限。提交创建本轮审批实例，并将待办直接指派给当前作用域配置的审核人。待审核时申请人可撤回，审核人按待办权限直接办理，由流程结果回写单据状态。delete 或 bulk-delete 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，bulk-delete 为 1–64 个不同目标。generate 直接传 firstDate、days、rowsPerDay 和可选的 targetRows，产品编码由服务端按命令生成，无需先调用预留接口。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。
+
+  返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:29`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/prepare/:verb"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: verb
+    value: update
+    description: 必填 · Java 类型 String · 路径匹配 create|update|delete|bulk-delete|generate
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{demoCommandId}}",
+      "input": {
+        "id": "{{demoUsageId}}",
+        "expectedRevision": "{{demoUsageRevision}}",
+        "definition": {
+          "description": "导出演示更新"
+        }
+      },
+      "expectedActorId": "{{demoActorId}}",
+      "expectedScopeType": "TENANT",
+      "expectedScopeId": "{{demoScopeId}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const request = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));
+      if (request.input.firstDate !== undefined) {
+        pm.test('直接准备返回本命令和确切的生成总数', () => {
+          pm.response.to.have.status(200);
+          const prepared = pm.response.json();
+          pm.expect(prepared.verb).to.eql('generate');
+          pm.expect(prepared.commandId).to.eql(request.commandId);
+          pm.expect(prepared.generationPlan.commandId).to.eql(request.commandId);
+          pm.expect(String(prepared.generationPlan.expectedRows)).to.eql(String(request.input.targetRows || request.input.days * request.input.rowsPerDay));
+        });
+      }
+    language: text/javascript
+order: 6000

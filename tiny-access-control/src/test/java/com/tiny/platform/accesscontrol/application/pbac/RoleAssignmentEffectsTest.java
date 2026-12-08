@@ -28,4 +28,14 @@ class RoleAssignmentEffectsTest {
 
     @Test void invalidSourceCannotBeConfirmedAsUsable(){var report=report(Status.INVALID_SOURCE);assertFalse(report.canConfirm());assertThrows(ReviewRequired.class,()->RoleAssignmentEffects.requireConfirmed(report,"a".repeat(64)));}
 
+    @Test
+    void verifiedWorkflowCandidateCanBeConfirmedWithoutBusinessPermissions() {
+        String digest = "a".repeat(64);
+        var review = new Report(digest, 8, SCOPE, List.of(1L), 14, List.of(), true, null,
+            List.of(new WorkflowCandidate(1, "document_review", "document_review:1:verified")));
+        assertThrows(ReviewRequired.class, () -> RoleAssignmentEffects.requireConfirmed(review, null));
+        assertThrows(ReviewRequired.class, () -> RoleAssignmentEffects.requireConfirmed(review, "b".repeat(64)));
+        assertDoesNotThrow(() -> RoleAssignmentEffects.requireConfirmed(review, digest));
+    }
+
 }

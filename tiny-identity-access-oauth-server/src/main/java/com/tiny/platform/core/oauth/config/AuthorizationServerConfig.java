@@ -24,11 +24,19 @@ import org.springframework.http.MediaType;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.OAuth2AuthorizationServerConfiguration;
 import org.springframework.security.config.annotation.web.configurers.oauth2.server.authorization.OAuth2AuthorizationServerConfigurer;
+import com.tiny.platform.core.oauth.security.NativeAccessTokenAudience;
+import org.springframework.security.oauth2.core.OAuth2Error;
+import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AuthorizationCodeRequestAuthenticationException;
+import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AuthorizationCodeRequestAuthenticationContext;
+import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AuthorizationCodeRequestAuthenticationToken;
+import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AuthorizationCodeRequestAuthenticationValidator;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtTypeValidator;
+import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationConsentService;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
@@ -57,6 +65,20 @@ public class AuthorizationServerConfig {
     public AuthorizationServerConfig(ClientProperties authProperties,@Qualifier("corsConfigurationSource")CorsConfigurationSource corsConfigurationSource) {
         this.clientProperties = authProperties;
         this.corsConfigurationSource = corsConfigurationSource;
+    }
+
+    static java.util.function.Consumer<OAuth2AuthorizationCodeRequestAuthenticationContext> resourceRequestValidator() {
+        return new OAuth2AuthorizationCodeRequestAuthenticationValidator()
+                .andThen(context -> {
+                    OAuth2AuthorizationCodeRequestAuthenticationToken request = context.getAuthentication();
+                    var parameters = request.getAdditionalParameters();
+                    if (parameters.containsKey(NativeAccessTokenAudience.RESOURCE_PARAMETER)
+                            && !NativeAccessTokenAudience.isSupported(
+                                    parameters.get(NativeAccessTokenAudience.RESOURCE_PARAMETER))) {
+                        throw new OAuth2AuthorizationCodeRequestAuthenticationException(
+                                new OAuth2Error("invalid_target"), request);
+                    }
+                });
     }
 
     /**
@@ -91,6 +113,8 @@ public class AuthorizationServerConfig {
                         .authorizationConsentService(oauth2AuthorizationConsentService)
                         .authorizationServerSettings(authorizationServerSettings)
                         .tokenGenerator(tokenGenerator)
+                        .authorizationEndpoint(endpoint -> endpoint.authorizationCodeRequestAuthenticationValidator(
+                                resourceRequestValidator()))
                         // 开启 OpenID Connect 1.0（其中 oidc 为 OpenID Connect 的缩写）。
                         .oidc(Customizer.withDefaults()));
         http
@@ -235,7 +259,14 @@ public class AuthorizationServerConfig {
      */
     @Bean
     public JwtDecoder jwtDecoder(JWKSource<SecurityContext> jwkSource) {
-        return OAuth2AuthorizationServerConfiguration.jwtDecoder(jwkSource);
+        var acceptedTypes = new JwtTypeValidator("JWT", NativeAccessTokenAudience.JWT_TYPE,
+                "application/" + NativeAccessTokenAudience.JWT_TYPE);
+        acceptedTypes.setAllowEmpty(true); // Anti-substitution checks for resource tokens run at admission.
+        var decoder = NimbusJwtDecoder.withJwkSource(jwkSource)
+                .jwtProcessorCustomizer(processor -> processor.setJWSTypeVerifier((type, context) -> {}))
+                .build();
+        decoder.setJwtValidator(JwtValidators.createDefaultWithValidators(acceptedTypes));
+        return decoder;
     }
 
     /**

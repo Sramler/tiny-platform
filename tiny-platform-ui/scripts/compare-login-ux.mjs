@@ -45,7 +45,7 @@ async function startFixture(directory, scenario) {
         if (++counts.csrf === 2) await delay(latencyMs.submitCsrf)
         return json(csrf)
       }
-      if (pathname === '/auth/login' && req.method === 'POST') {
+      if (pathname === '/login' && req.method === 'POST') {
         counts.login++
         await delay(latencyMs.postLogin)
         return res.writeHead(303, { location: '/bootstrap?redirect=%2F' }).end()

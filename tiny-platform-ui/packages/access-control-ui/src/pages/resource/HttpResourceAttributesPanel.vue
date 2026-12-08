@@ -45,13 +45,13 @@
           <template v-if="variant.executionCommands?.length">
             <section v-for="command in variant.executionCommands" :key="command.commandKey" :aria-label="`执行命令 ${command.commandKey}`">
               <h4>{{ command.commandKey }}</h4>
-              <OperationResourceAttributesPanel v-if="variant.scope !== 'PLATFORM'" label="租户" :operation="command.tenantOperation" :show-verification="false" />
-              <OperationResourceAttributesPanel v-if="variant.scope !== 'TENANT'" label="平台" :operation="command.platformOperation" :show-verification="false" />
+              <OperationResourceAttributesPanel v-if="variant.scope !== 'PLATFORM'" label="租户" :operation="command.tenantOperation" :show-verification="false" :show-workload-dependencies="workloadScope === 'TENANT'" />
+              <OperationResourceAttributesPanel v-if="variant.scope !== 'TENANT'" label="平台" :operation="command.platformOperation" :show-verification="false" :show-workload-dependencies="workloadScope === 'PLATFORM'" />
             </section>
           </template>
           <template v-else>
-            <OperationResourceAttributesPanel v-if="variant.scope !== 'PLATFORM'" label="租户" :operation="variant.tenantOperation" :show-verification="false" />
-            <OperationResourceAttributesPanel v-if="variant.scope !== 'TENANT'" label="平台" :operation="variant.platformOperation" :show-verification="false" />
+            <OperationResourceAttributesPanel v-if="variant.scope !== 'PLATFORM'" label="租户" :operation="variant.tenantOperation" :show-verification="false" :show-workload-dependencies="workloadScope === 'TENANT'" />
+            <OperationResourceAttributesPanel v-if="variant.scope !== 'TENANT'" label="平台" :operation="variant.platformOperation" :show-verification="false" :show-workload-dependencies="workloadScope === 'PLATFORM'" />
           </template>
         </section>
       </template>
@@ -63,7 +63,13 @@
 import { computed } from 'vue'
 import type { CarrierItem, HttpResourceAttributes } from '../../api/carrier'
 import OperationResourceAttributesPanel from './OperationResourceAttributesPanel.vue'
-const props = defineProps<{ attributes?: HttpResourceAttributes | null; endpoint?: CarrierItem }>()
+const props = defineProps<{ attributes?: HttpResourceAttributes | null; endpoint?: CarrierItem; resourceTenantId?: number | null }>()
+// A shared route describes both branches. Workload declarations are projected for this carrier only.
+const workloadScope = computed(() => {
+  const tenantId = props.resourceTenantId === undefined ? props.endpoint?.tenantId : props.resourceTenantId
+  if (tenantId === undefined) return undefined
+  return tenantId === null ? 'PLATFORM' : 'TENANT'
+})
 const status = computed(() => ({ REGISTERED: '已登记', UNREGISTERED: '未匹配资源登记', AMBIGUOUS: '声明存在歧义' })[props.attributes?.status || 'UNREGISTERED'])
 const credentialLabel = (value: string | null | undefined) => ({ SCOPE_ONLY: 'HTTP 作用域准入', FINAL_PEP: '最终业务检查点', HTTP_AND_FINAL_PEP: 'HTTP 与最终业务检查点' })[value as 'SCOPE_ONLY'] || value || '未声明'
 const credential = computed(() => credentialLabel(props.attributes?.credentialAdmission))

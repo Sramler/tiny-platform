@@ -37,6 +37,11 @@ public final class ReviewedHumanWorkloadGovernancePlanTest {
             var unsafeLimits=new GrantAuthorityLimits(GrantAuthorityLimits.Mode.BOUNDED,List.of(new GrantAuthorityLimits.Entry("test:record:edit","record",unsafe)));
             reject(()->ReviewedHumanWorkloadGovernancePlan.validate(plan(registry,22,unsafeLimits,NOW.plusSeconds(1800),registry.configurationVersion()),registry,NOW,Duration.ofMinutes(30)));
         }
+        var enumerated = new Any(List.of(new Equal(field,new Text("first")),new Equal(field,new Text("second"))));
+        var enumeratedLimits = new GrantAuthorityLimits(GrantAuthorityLimits.Mode.BOUNDED,
+                List.of(new GrantAuthorityLimits.Entry("test:record:edit","record",enumerated)));
+        ReviewedHumanWorkloadGovernancePlan.validate(plan(registry,22,enumeratedLimits,NOW.plusSeconds(1800),registry.configurationVersion()),registry,NOW,Duration.ofMinutes(30));
+        checks++;
         reject(()->ReviewedHumanWorkloadGovernancePlan.validate(withCapabilities(plan,plan.reviewerCapabilities(),plan.proposerCapabilities()),registry,NOW,Duration.ofMinutes(30)));
         var duplicate=new ArrayList<>(plan.proposerCapabilities()); duplicate.set(2,duplicate.getFirst());
         reject(()->ReviewedHumanWorkloadGovernancePlan.validate(withCapabilities(plan,duplicate,plan.reviewerCapabilities()),registry,NOW,Duration.ofMinutes(30)));
@@ -49,6 +54,23 @@ public final class ReviewedHumanWorkloadGovernancePlanTest {
         }
         var fields=new GrantAuthorityLimits(GrantAuthorityLimits.Mode.BOUNDED,List.of(new GrantAuthorityLimits.Entry("test:record:fields","record",new Equal(field,new Text("explicit-product")),new FieldAccess.Rules(Set.of("title"),Set.of("title")))));
         ReviewedHumanWorkloadGovernancePlan.validate(plan(registry,22,fields,NOW.plusSeconds(1800),registry.configurationVersion()),registry,NOW,Duration.ofMinutes(30)); checks++;
+        var localTarget = new ReviewedWorkloadRegistration.TargetBinding("local-dev","tiny_web","local-dev:501",
+                SHA,"local-server",17,SHA,SHA,"501:operator@12345678-1234-1234-1234-123456789abc");
+        var export = new ReviewedHumanWorkloadGovernancePlan.Plan(plan.commandId(),plan.ticket(),localTarget,
+                plan.runtimeSha256(),plan.registryVersion(),plan.proposer(),plan.reviewer(),"export-worker",
+                plan.governedScope(),plan.startsAt(),plan.endsAt(),plan.proposerCapabilities(),plan.reviewerCapabilities(),
+                plan.grantLimits(),plan.proposerNavigation(),plan.reviewerNavigation());
+        var platform = new Equal(new Attribute(Namespace.RESOURCE,"tenantId"),new Text("platform"));
+        var exportRows = new GrantAuthorityLimits.Entry("platform:export:usage-row","native-export-usage",platform);
+        if (!ReviewedHumanWorkloadGovernancePlan.platformExportUsageRows(export,exportRows)
+                || ReviewedHumanWorkloadGovernancePlan.platformExportUsageRows(plan,exportRows)
+                || ReviewedHumanWorkloadGovernancePlan.platformExportUsageRows(export,new GrantAuthorityLimits.Entry(
+                        "platform:export:usage-row","native-export-usage",new Constant(true)))
+                || ReviewedHumanWorkloadGovernancePlan.platformExportUsageRows(export,new GrantAuthorityLimits.Entry(
+                        "platform:export:user-row","native-export-user",platform))) {
+            throw new AssertionError("Unexpected platform export row ceiling");
+        }
+        checks+=4;
         System.out.println("HUMAN_WORKLOAD_PLAN_CONTRACT_PASS checks="+checks+" NO_PROVISION_NO_DATABASE");
     }
     private static ReviewedHumanWorkloadGovernancePlan.Plan plan(OperationRegistry registry,long reviewer,GrantAuthorityLimits limits,Instant end,String version) {

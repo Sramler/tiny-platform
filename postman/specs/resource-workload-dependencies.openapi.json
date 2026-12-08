@@ -1,0 +1,100 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "资源管理与角色授权中的后台执行依赖",
+    "version": "1.0.0",
+    "description": "描述端点执行声明和角色快照中的只读字段。依赖说明该业务命令提交时使用的后台身份。能否访问资源、能否执行任务和后台身份是否已获授权分别按各自现行规则判断。"
+  },
+  "security": [{"webSession": []}],
+  "paths": {
+    "/sys/api-endpoints": {
+      "get": {
+        "operationId": "listApiEndpointResources",
+        "summary": "列出可见接口的代码执行声明",
+        "parameters": [{"name": "paged", "in": "query", "schema": {"type": "boolean", "default": false}}],
+        "responses": {"200": {"description": "按当前筛选与分页方式返回可见端点。", "content": {"application/json": {"schema": {"oneOf": [
+          {"type": "array", "items": {"$ref": "#/components/schemas/Endpoint"}},
+          {"type": "object", "required": ["content"], "properties": {"content": {"type": "array", "items": {"$ref": "#/components/schemas/Endpoint"}}}}
+        ]}}}}}
+      }
+    },
+    "/sys/api-endpoints/{id}": {
+      "parameters": [{"$ref": "#/components/parameters/Id"}],
+      "get": {"operationId": "viewApiEndpointResource", "summary": "查看接口资源的执行声明", "responses": {"200": {"$ref": "#/components/responses/Endpoint"}}}
+    },
+    "/sys/api-endpoints/{id}/edit": {
+      "parameters": [{"$ref": "#/components/parameters/Id"}],
+      "get": {"operationId": "readApiEndpointResourceForEdit", "summary": "读取编辑表单及只读执行声明", "responses": {"200": {"$ref": "#/components/responses/Endpoint"}}}
+    },
+    "/sys/ui-actions/{id}/api-dependencies": {
+      "parameters": [{"$ref": "#/components/parameters/Id"}],
+      "get": {"operationId": "readUiActionApiDependencies", "summary": "读取按钮依赖的接口及执行声明", "responses": {"200": {"$ref": "#/components/responses/RelatedEndpoints"}}}
+    },
+    "/sys/menus/{id}/api-dependencies": {
+      "parameters": [{"$ref": "#/components/parameters/Id"}],
+      "get": {"operationId": "readMenuApiDependencies", "summary": "读取页面依赖的接口及执行声明", "responses": {"200": {"$ref": "#/components/responses/RelatedEndpoints"}}}
+    },
+    "/sys/menus/{id}/usage-references": {
+      "parameters": [{"$ref": "#/components/parameters/Id"}],
+      "get": {"operationId": "readMenuUsageReferences", "summary": "读取页面功能引用及其可见接口", "responses": {"200": {"$ref": "#/components/responses/RelatedEndpoints"}}}
+    },
+    "/sys/roles/{id}/navigation-grants": {
+      "parameters": [{"$ref": "#/components/parameters/Id"}],
+      "get": {"operationId": "readRoleNavigationGrants", "summary": "读取角色授权目录及业务节点依赖", "responses": {"200": {"$ref": "#/components/responses/RoleSnapshot"}}},
+      "put": {
+        "operationId": "changeRoleNavigationGrants",
+        "summary": "保存角色授权选择，返回最新角色快照",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "description": "沿用角色授权变更命令。后台依赖是响应中的代码声明。", "required": ["commandId", "expectedRevision", "catalogRevision", "addKeys", "removeKeys"], "properties": {
+            "commandId": {"type": "string", "format": "uuid"}, "expectedRevision": {"type": "string"}, "catalogRevision": {"type": "string"},
+            "addKeys": {"type": "array", "items": {"type": "string"}}, "removeKeys": {"type": "array", "items": {"type": "string"}}
+          }
+        }}}},
+        "responses": {"200": {"$ref": "#/components/responses/RoleSnapshot"}, "409": {"description": "角色授权修订发生变化，需要重新读取。"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "webSession": {"type": "apiKey", "in": "cookie", "name": "JSESSIONID"},
+      "csrfHeader": {"type": "apiKey", "in": "header", "name": "X-XSRF-TOKEN"}
+    },
+    "parameters": {"Id": {"name": "id", "in": "path", "required": true, "schema": {"type": "integer", "format": "int64", "minimum": 1}}},
+    "responses": {
+      "Endpoint": {"description": "已授权的单个端点。", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Endpoint"}}}},
+      "RelatedEndpoints": {"description": "保留原有引用数据，并在可见端点的执行声明中列出依赖。", "content": {"application/json": {"schema": {
+        "type": "object", "required": ["endpoints"], "properties": {"endpoints": {"type": "array", "items": {"$ref": "#/components/schemas/Endpoint"}}}
+      }}}},
+      "RoleSnapshot": {"description": "当前作用域的角色快照。每个节点只列出已核实的业务动作依赖。", "content": {"application/json": {"schema": {
+        "type": "object", "required": ["nodes"], "properties": {"nodes": {"type": "array", "items": {
+          "type": "object", "required": ["workloadDependencies"], "properties": {"workloadDependencies": {"$ref": "#/components/schemas/Dependencies"}}
+        }}}
+      }}}}
+    },
+    "schemas": {
+      "Dependencies": {
+        "type": "array", "readOnly": true, "description": "当前服务始终返回数组。无已核实的依赖时为空；客户端兼容旧响应缺少此字段。该声明不会授予后台权限，也不反映实时授权状态。",
+        "items": {
+          "type": "object", "required": ["executionPoint", "workloadCode", "displayName", "phase"], "properties": {
+            "executionPoint": {"type": "string", "minLength": 1},
+            "workloadCode": {"type": "string", "minLength": 1},
+            "displayName": {"type": "string", "minLength": 1},
+            "phase": {"type": "string", "enum": ["SUBMIT"]}
+          }
+        },
+        "examples": [[], [{"executionPoint": "demo.usage.native.platform.generate.commit", "workloadCode": "demo-generator", "displayName": "测试数据生成服务", "phase": "SUBMIT"}]]
+      },
+      "Operation": {"type": ["object", "null"], "required": ["workloadDependencies"], "properties": {"executionPoint": {"type": ["string", "null"]}, "workloadDependencies": {"$ref": "#/components/schemas/Dependencies"}}},
+      "ScopedOperations": {"type": "object", "properties": {"tenantOperation": {"$ref": "#/components/schemas/Operation"}, "platformOperation": {"$ref": "#/components/schemas/Operation"}}},
+      "Endpoint": {
+        "type": "object", "properties": {"httpResource": {
+          "type": "object", "properties": {"variants": {"type": "array", "items": {"allOf": [
+            {"$ref": "#/components/schemas/ScopedOperations"},
+            {"type": "object", "properties": {"executionCommands": {"type": "array", "items": {"$ref": "#/components/schemas/ScopedOperations"}}}}
+          ]}}}
+        }}
+      }
+    }
+  }
+}

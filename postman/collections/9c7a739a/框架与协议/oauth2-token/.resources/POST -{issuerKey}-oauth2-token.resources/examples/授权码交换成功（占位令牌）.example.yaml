@@ -12,10 +12,20 @@ request:
   body:
     type: urlencoded
     content:
-      grant_type: authorization_code
-      code: "{{authorizationCode}}"
-      redirect_uri: "{{redirectUri}}"
-      code_verifier: "{{codeVerifier}}"
+      - key: grant_type
+        value: authorization_code
+      - key: code
+        value: "{{authorizationCode}}"
+      - key: redirect_uri
+        value: "{{redirectUri}}"
+      - key: code_verifier
+        value: "{{codeVerifier}}"
+      - key: client_id
+        value: "{{clientId}}"
+        disabled: true
+      - key: resource
+        value: urn:tiny-platform:resource:numbering-api
+        disabled: true
 response:
   statusCode: 200
   statusText: OK

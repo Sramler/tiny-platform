@@ -19,7 +19,7 @@ public final class NativeLoginScopeFilter extends OncePerRequestFilter {
             path=request.getRequestURI();String context=request.getContextPath();
             if(context!=null&&!context.isEmpty()&&path.startsWith(context))path=path.substring(context.length());
         }
-        return !"POST".equalsIgnoreCase(request.getMethod())||!"/auth/login".equals(path);
+        return !"POST".equalsIgnoreCase(request.getMethod())||!"/login".equals(path);
     }
     @Override protected void doFilterInternal(HttpServletRequest request,HttpServletResponse response,FilterChain chain)throws ServletException,IOException {
         tenant.doFilter(request,response,chain);

@@ -1,0 +1,4 @@
+$kind: collection
+id: c29a4ae1-ef66-5fb2-921d-02334b9c9709
+description: 以平台账号登录后读取已生效的专用 dev 申请，核对发起人与审批人不同。注销后用同一 Cookie jar 重读详情，预期 401。本用例只读审批业务数据。
+order: 5000

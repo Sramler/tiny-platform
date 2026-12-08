@@ -1,4 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
+import { loadPlatformScheduling, platformSchedulingTabMeta } from '@tiny-platform/runtime-ui/routes'
 import { buildPlatformAuditTabPath } from '@tiny-platform/ui-infrastructure/utils/platformRuntime'
 export const rootRoutes: RouteRecordRaw[] = [
 
@@ -34,7 +35,7 @@ export const layoutRoutes: RouteRecordRaw[] = [
 {
         path: 'platform/scheduling/audit',
         name: 'PlatformSchedulingAudit',
-        component: () => import('@tiny-platform/runtime-ui/pages/runtime/PlatformSchedulingModule.vue'),
-        meta: { requiresAuth: true, title: '平台审计日志' },
+        component: loadPlatformScheduling,
+        meta: { ...platformSchedulingTabMeta, title: '平台审计日志' },
       }
 ]

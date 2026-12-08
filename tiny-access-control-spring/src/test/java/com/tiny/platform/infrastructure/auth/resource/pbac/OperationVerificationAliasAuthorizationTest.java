@@ -18,12 +18,12 @@ import static org.mockito.ArgumentMatchers.*;
 
 class OperationVerificationAliasAuthorizationTest {
     @Test void oneEndpointGrantCannotModifyTheSharedVerificationOfAnUnauthorizedAlias()throws Exception{
-        String action="access:permission:read";
+        String action="access:permission:view";
         var scope=new PolicyModel.Scope(PolicyModel.ScopeKind.PLATFORM,"platform");
         var authorization=mock(CarrierTransaction.class);
         var context=new CarrierTransaction.Context(com.tiny.platform.testsupport.OperationConfigurationFixture.load(),1481,null,com.tiny.platform.accesscontrol.domain.model.CarrierKind.API_ENDPOINT,true,"change",null,null,scope,List.of(),Map.of(),Instant.MAX);
         when(authorization.registeredAction(action)).thenReturn(true);
-        when(authorization.executionPoints(action)).thenReturn(Set.of("permission.read"));
+        when(authorization.executionPoints(action)).thenReturn(Set.of("permission.detail"));
         when(authorization.execute(eq(com.tiny.platform.accesscontrol.domain.model.CarrierKind.API_ENDPOINT),eq(true),eq("change"),any())).thenAnswer(invocation->((Function<CarrierTransaction.Context,Object>)invocation.getArgument(3)).apply(context));
         doThrow(new AccessDeniedException("Alias is outside this grant")).when(authorization).authorize(eq(context),eq("change"),eq("2"),anyMap(),anyMap());
         var rows=mock(CarrierRows.class);
@@ -31,8 +31,8 @@ class OperationVerificationAliasAuthorizationTest {
         var ownership=new CarrierHttpBindingOwnership(){
             public void requireBusinessBinding(String method,String uri,String owner){}
             public HttpResourceView describe(String method,String uri,String owner){
-                var operation=new HttpResourceView.OperationAttributes("REGISTERED","permission.read",action,"permission",List.of(),"DIRECT_ENTRY_ONLY");
-                return new HttpResourceView("REGISTERED","test","PLATFORM",null,"permission.read","{id}","SCOPE_ONLY",true,List.of(new HttpResourceView.Variant("test",method,uri,"PLATFORM",null,"permission.read","{id}","SCOPE_ONLY",null,operation)));
+                var operation=new HttpResourceView.OperationAttributes("REGISTERED","permission.detail",action,"permission",List.of(),"DIRECT_ENTRY_ONLY");
+                return new HttpResourceView("REGISTERED","test","PLATFORM",null,"permission.detail","{id}","SCOPE_ONLY",true,List.of(new HttpResourceView.Variant("test",method,uri,"PLATFORM",null,"permission.detail","{id}","SCOPE_ONLY",null,operation)));
             }
         };
         var source=mock(DataSource.class);var audit=mock(PbacCarrierAdministration.MutationAudit.class);

@@ -1,0 +1,4 @@
+$kind: collection
+id: caf14767-a0d7-5b6c-b538-9ccbad680857
+description: 从同一 issuer 取得平台令牌、编号令牌及 ID Token，仅填本地私有值。oauthExpectedSubject 取自同一授权的 ID Token。编号 gRPC 验证使用现有 gRPC 集合的 ListRegulatoryEntries。
+order: 9000

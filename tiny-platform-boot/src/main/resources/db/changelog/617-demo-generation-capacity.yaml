@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 617-demo-generation-capacity
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE native_demo_usage_generation
+                DROP CHECK ck_native_demo_generation_progress,
+                ADD CONSTRAINT ck_native_demo_generation_progress_v2 CHECK (
+                  subject_id > 0 AND expected_rows BETWEEN 1 AND 100000
+                  AND staged_rows BETWEEN 0 AND expected_rows AND first_row_id > 0
+                  AND last_row_id >= first_row_id AND last_row_id - first_row_id + 1 = expected_rows
+                  AND revision > 0 AND lease_token >= 0
+                );
+      rollback:
+        - sql:
+            sql: |
+              ALTER TABLE native_demo_usage_generation
+                DROP CHECK ck_native_demo_generation_progress_v2,
+                ADD CONSTRAINT ck_native_demo_generation_progress CHECK (
+                  subject_id > 0 AND expected_rows BETWEEN 1 AND 10000
+                  AND staged_rows BETWEEN 0 AND expected_rows AND first_row_id > 0
+                  AND last_row_id >= first_row_id AND last_row_id - first_row_id + 1 = expected_rows
+                  AND revision > 0 AND lease_token >= 0
+                );

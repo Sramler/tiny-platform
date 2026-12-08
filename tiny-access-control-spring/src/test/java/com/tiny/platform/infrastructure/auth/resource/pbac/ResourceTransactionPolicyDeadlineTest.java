@@ -1,7 +1,9 @@
 package com.tiny.platform.infrastructure.auth.resource.pbac;
+import com.tiny.platform.accesscontrol.domain.model.CarrierKind;
 import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract;
 
 import com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry;
+import com.tiny.platform.accesscontrol.domain.pbac.PolicyBundle;
 import com.tiny.platform.accesscontrol.domain.pbac.PolicyModel;
 import com.tiny.platform.accesscontrol.domain.pbac.PolicyRelease;
 import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore;
@@ -10,6 +12,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.time.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import javax.sql.DataSource;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -90,14 +93,27 @@ class ResourceTransactionPolicyDeadlineTest {
                 new PolicyModel.Constant(true), NOW.minusSeconds(1), sourceUntil);
         var auth = mock(Authentication.class);
         var type = Class.forName(owner.className);
-        var constructor = type.getDeclaredConstructors()[0];constructor.setAccessible(true);
+        var constructor = type.getDeclaredConstructor(DataSource.class, PlatformTransactionManager.class,
+                JdbcPolicyReleaseStore.class, OperationRegistry.class, Clock.class, ZoneId.class,
+                Duration.class, Consumer.class);
+        constructor.setAccessible(true);
         var transaction = constructor.newInstance(mock(DataSource.class), mock(PlatformTransactionManager.class),
                 mock(JdbcPolicyReleaseStore.class), owner.registry, time, ZoneOffset.UTC, AGE,
-                (java.util.function.Consumer<Object>) ignored -> {});
-        var factory = Arrays.stream(type.getDeclaredMethods()).filter(method -> method.getName().equals("current")).findFirst().orElseThrow();
+                (Consumer<Object>) ignored -> {});
+        var factory = switch (owner) {
+            case MENU -> type.getDeclaredMethod("current", long.class, Long.class, String.class, String.class,
+                    Authentication.class, PolicyRelease.class, PolicyBundle.class, PolicyModel.Scope.class,
+                    List.class, Instant.class, Function.class);
+            case CARRIER -> type.getDeclaredMethod("current", long.class, Long.class, CarrierKind.class,
+                    boolean.class, String.class, Authentication.class, PolicyRelease.class, PolicyBundle.class,
+                    PolicyModel.Scope.class, List.class, Instant.class, Function.class);
+            case UI_PROJECTION -> type.getDeclaredMethod("current", long.class, Long.class, String.class, String.class,
+                    Authentication.class, PolicyRelease.class, PolicyModel.Scope.class, List.class,
+                    Instant.class, Function.class);
+        };
         factory.setAccessible(true);
         var arguments = new ArrayList<Object>(List.of(7L, 11L));
-        if(owner == Owner.CARRIER) arguments.addAll(List.of(com.tiny.platform.accesscontrol.domain.model.CarrierKind.API_ENDPOINT, false, "edit"));
+        if(owner == Owner.CARRIER) arguments.addAll(List.of(CarrierKind.API_ENDPOINT, false, "edit"));
         else arguments.addAll(List.of(owner == Owner.MENU ? "carrier" : "navigation", owner == Owner.MENU ? "update" : "read"));
         arguments.add(auth);arguments.add(release);
         if(owner != Owner.UI_PROJECTION)arguments.add(bundle);

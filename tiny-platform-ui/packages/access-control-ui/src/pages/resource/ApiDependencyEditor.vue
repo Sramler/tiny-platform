@@ -15,7 +15,10 @@
           </a-space></div>
 
             <a-table size="small" table-layout="fixed" :scroll="{x:1760}" :data-source="editableRows" :columns="relationColumns" row-key="id" :pagination="false" :row-selection="canEdit ? {selectedRowKeys:checkedRows,getCheckboxProps:(row:{id:number}) => ({disabled:isManagedGesture(row.id)}),onChange:(keys:(string|number)[])=>checkedRows=keys.map(Number)} : undefined">
-              <template #expandedRowRender="{record}"><HttpResourceAttributesPanel :attributes="record.httpResource" /></template>
+              <template #expandedRowRender="{record}">
+                <WorkloadDependencies v-if="record.id > 0" :dependencies="linkedWorkloads(record as CarrierItem)" />
+                <HttpResourceAttributesPanel :attributes="record.httpResource" />
+              </template>
               <template #bodyCell="{column,record}"><template v-if="column.dataIndex==='title' && (record.id&lt;0 || referencing===Number(record.id))"><a-popover :open="pickerOpen && referencing===Number(record.id)" placement="bottomLeft" trigger="click" :overlay-style="{maxWidth:'calc(100vw - 48px)'}">
                 <template #content><div class="inline-api-reference">            <a-space class="dependency-search">
               <a-input v-model:value="query" placeholder="按名称、资源标识或接口路径查询" @press-enter="search(0)" />
@@ -61,6 +64,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import HttpResourceAttributesPanel from './HttpResourceAttributesPanel.vue'
+import WorkloadDependencies from './WorkloadDependencies.vue'
 import { resourceWriteError } from './resourceWriteError'
 import { useResourcePresentation } from '../../composables/resourcePresentation'
 import { message, Modal } from 'ant-design-vue'
@@ -130,6 +134,18 @@ function scopedOperation(row:CarrierItem){
   return point?operations.find(operation=>operation.executionPoint===point)??null:operations.length===1?operations[0]!:null
 }
 function actualAction(row:CarrierItem){return scopedOperation(row)?.action || null}
+function linkedWorkloads(row: CarrierItem) {
+  const link = originalLink(row.id)
+  const draft = linkDrafts.value[row.id]
+  if (!readReady.value || !row.enabled || link?.validationStatus !== 'VALID' || !draft
+    || JSON.stringify(normalizedLink(link)) !== JSON.stringify(normalizedLink(draft))) return
+  if (hasExecutionCommands(row) && !link.executionPoint) return
+  const operations = scopedOperations(row).filter(operation => !link.executionPoint || operation.executionPoint === link.executionPoint)
+  if (operations.length !== 1) return
+  const [operation] = operations
+  if (!operation || operation.action !== link.actualAction || operation.action !== link.businessAction) return
+  return operation.workloadDependencies
+}
 function actions(row:CarrierItem){return scopedOperations(row).map(operation=>operation.action).join(' / ')||'当前作用域未登记动作'}
 function executionPoint(row:CarrierItem){return scopedOperation(row)?.executionPoint || '请选择实际执行动作'}
 function changeExecution(row:CarrierItem,point:string){

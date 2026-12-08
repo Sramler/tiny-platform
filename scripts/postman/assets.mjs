@@ -154,7 +154,7 @@ export function grpc(root, target) {
         }
         const item = { $kind: 'grpc-request', id: uuid(methodPath),
           description: ['来源：' + source, '输入：' + input + ' · ' + describeMessage(input), '输出：' + output + ' · ' + describeMessage(output),
-            demo ? '可选调度示例，必须先启动示例服务。' : '启用条件 tiny.numbering.grpc.enabled=true；authorization metadata 必须为单一 Bearer。每次回调重验身份与最终 PBAC。',
+            demo ? '可选调度示例，必须先启动示例服务。' : '启用条件 tiny.numbering.grpc.enabled=true；authorization metadata 必须为单一 Bearer，JWT typ 为 at+jwt，aud 为 urn:tiny-platform:resource:numbering-api。每次回调重验身份与最终 PBAC。',
             '消息是编辑模板，发送前填写实际业务值与清理措施。'].join('\n'),
           url: demo ? '{{demoGrpcUrl}}' : '{{numberingGrpcUrl}}', methodPath, methodDescriptor: text,
           message: { content: JSON.stringify(input === 'google.protobuf.StringValue' ? '{{demoPayload}}' : sample, null, 2) },
@@ -183,7 +183,14 @@ export function grpc(root, target) {
           item.examples = './' + location;
           item.description += '\n使用已获授权的业务对象。保存的示例使用虚构数据。';
           if (example.prerequisite) item.description += '\n' + example.prerequisite;
-          if (method === 'ListRegulatoryEntries') item.description += '\nlimit 为 0 或未提供时，服务端使用 200。';
+          if (method === 'ListRegulatoryEntries') {
+            item.description += '\nlimit 为 0 或未提供时，服务端使用 200。以有账簿权限的 TENANT 会话申请编号令牌，填写本地 numberingGrpcToken，预期 gRPC OK (0)。使用平台令牌在本地替换同一变量后重发，预期 UNAUTHENTICATED (16)。验证完成后清理本次使用的本地令牌。';
+            write(join(folder, location, 'wrong-audience.example.yaml'), {
+              $kind:'grpc-example',id:uuid(methodPath+':wrong-audience'),name:'平台令牌被拒绝（受众隔离）',
+              request:{message:{content:JSON.stringify(example.request,null,2)}},
+              response:{code:16,messages:[]},
+            });
+          }
           const scenario = readExample ? 'empty-result' : 'success';
           write(join(folder, location, scenario + '.example.yaml'), {
             $kind: 'grpc-example', id: uuid(methodPath + ':' + scenario), name: readExample ? '查询成功，结果为空' : '成功响应（示例数据）',
@@ -221,11 +228,11 @@ export function verify(root) {
     }
   }
   assert.deepEqual(new Set(requests.keys()),
-    new Set([...coverage.requests.map(link => link.requestId), ...coverage.scenarioRequestIds]));
+    new Set([...coverage.requests.map(link => link.requestId), ...coverage.scenarioRequestIds, ...(coverage.aliasRequestIds ?? [])]));
   let guarded = 0;
   let checkedHttpScripts = 0;
-  for (const id of coverage.scenarioRequestIds) {
-    for (const {script} of requests.get(id).event) {
+  for (const id of [...coverage.scenarioRequestIds, ...(coverage.aliasRequestIds ?? [])]) {
+    for (const {script} of requests.get(id).event ?? []) {
       compileFunction(script.exec.join('\n'), [], { filename: requests.get(id).name });
       checkedHttpScripts++;
     }
@@ -243,7 +250,7 @@ export function verify(root) {
       const script = event.script.exec.join('\n');
       return script.includes("pm.variables.get('allowWrites') !== 'true'") && script.includes('pm.execution.skipRequest()');
     }) ?? false;
-    if (route.method === 'POST' && route.path === '/auth/login') {
+    if (route.method === 'POST' && route.path === '/login' && route.module !== 'tiny-web') {
       const script = item.event?.find(event=>event.listen==='prerequest')?.script.exec.join('\n') ?? '';
       assert.ok(!script.includes('allowWrites') && script.includes('{{baseUrl}}/csrf')
         && script.includes('pm.request.headers.upsert'), 'Login must acquire CSRF without the write guard');
@@ -262,7 +269,7 @@ export function verify(root) {
     const location = header?.find(({key}) => key.toLowerCase() === 'location')?.value;
     if (!location) return false;
     const expected = {
-      '/auth/login':'/',
+      '/login':'/',
       '/auth/logout':'/login?logout',
       '/self/security/totp/check-form':'/bootstrap?redirect=%2F',
       ...(route.module === 'tiny-web' ? {'/login':'http://localhost:8080/','/logout':'http://localhost:8080/login?logout'} : {}),

@@ -272,6 +272,10 @@ public class ProcessController {
                 return Map.of("success", true, "message", "任务完成");
             });
             return ResponseEntity.ok(result);
+        } catch (com.tiny.platform.workflow.api.WorkflowTaskEnded ended) {
+            return ResponseEntity.status(org.springframework.http.HttpStatus.CONFLICT).body(Map.of(
+                "success", false, "code", com.tiny.platform.workflow.api.WorkflowTaskEnded.CODE,
+                "message", ended.getMessage()));
         } catch (org.springframework.security.access.AccessDeniedException e) {
             throw e;
         } catch (com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService.AuthorizationRejected e) {

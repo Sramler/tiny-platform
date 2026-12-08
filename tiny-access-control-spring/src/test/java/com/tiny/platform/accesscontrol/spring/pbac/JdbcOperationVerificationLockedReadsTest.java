@@ -33,12 +33,12 @@ class JdbcOperationVerificationLockedReadsTest {
         when(jdbc.query(endsWith("FOR SHARE"), org.mockito.ArgumentMatchers.<RowMapper<OperationVerification.Requirement>>any(),
                 eq(0L), eq(ACTION))).thenReturn(List.of(), List.of(required));
 
-        inTransaction(Connection.TRANSACTION_REPEATABLE_READ, () -> JdbcOperationVerificationStore.reuseLockedNavigationReads(source, () -> {
+        inTransaction(Connection.TRANSACTION_REPEATABLE_READ, () -> JdbcOperationVerificationStore.reuseLockedReads(source, () -> {
             assertFalse(store.read(PLATFORM, ACTION).required());
             assertFalse(store.read(PLATFORM, ACTION).required());
             return null;
         }));
-        inTransaction(Connection.TRANSACTION_REPEATABLE_READ, () -> JdbcOperationVerificationStore.reuseLockedNavigationReads(source, () -> {
+        inTransaction(Connection.TRANSACTION_REPEATABLE_READ, () -> JdbcOperationVerificationStore.reuseLockedReads(source, () -> {
             assertEquals(required, store.read(PLATFORM, ACTION));
             assertEquals(required, store.read(PLATFORM, ACTION));
             return null;

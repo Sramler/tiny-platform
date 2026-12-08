@@ -27,13 +27,21 @@ final class NativeExportWorker {
     private static final Duration LEASE=Duration.ofSeconds(90);
     private final NativeExportTechnicalOperations technical;
     private final NativeExportPhaseDiagnostics diagnostics;
+    private final NativeExportReservations reservations;
     NativeExportWorker(DataSource source,PlatformTransactionManager manager,NativeExportDocuments documents,NativeExportRowAuthority authority,
         NativeExportManifestVerifier verifier,DelegationAuthority delegations,NativeExportFiles files,NativeExportArtifactStore artifacts,WriterAdapter writer,
-        Map<String,AggregateStrategy> aggregates,NativeExportMutationAudit audit,Clock clock,ZoneId zone,long maximumRows,NativeExportTechnicalOperations technical,com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry registry){this.registry=java.util.Objects.requireNonNull(registry);
-        if(maximumRows<1||maximumRows>10000)throw new IllegalArgumentException("Bounded total native export rows required");
+        Map<String,AggregateStrategy> aggregates,NativeExportMutationAudit audit,Clock clock,ZoneId zone,long maximumRows,NativeExportTechnicalOperations technical,com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry registry){
+        this(source, manager, documents, authority, verifier, delegations, files, artifacts, writer, aggregates, audit,
+                clock, zone, maximumRows, technical, registry, 1_073_741_824L);
+    }
+    NativeExportWorker(DataSource source,PlatformTransactionManager manager,NativeExportDocuments documents,NativeExportRowAuthority authority,
+        NativeExportManifestVerifier verifier,DelegationAuthority delegations,NativeExportFiles files,NativeExportArtifactStore artifacts,WriterAdapter writer,
+        Map<String,AggregateStrategy> aggregates,NativeExportMutationAudit audit,Clock clock,ZoneId zone,long maximumRows,NativeExportTechnicalOperations technical,com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry registry, long retentionBudget){this.registry=java.util.Objects.requireNonNull(registry);
+        NativeExportCapacity.forMode(NativeExportCommands.Mode.SYNC, maximumRows);
         tx=new TransactionTemplate(manager);tx.setIsolationLevel(TransactionDefinition.ISOLATION_REPEATABLE_READ);tx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRED);tx.setTimeout(60);
         jobs=new JdbcNativeExportJobs(source,zone,clock);manifests=new JdbcNativeExportManifest(source,documents.mapper(),zone,clock);rows=new JdbcNativeExportRows(source,clock,zone);
         this.technical=Objects.requireNonNull(technical);
+        reservations = new NativeExportReservations(source, files.maximumBytes(), retentionBudget);
         diagnostics = new NativeExportPhaseDiagnostics(source, manager, clock, zone);this.documents=documents;claims=new NativeExportProofs(documents,registry);this.authority=authority;this.verifier=verifier;this.delegations=delegations;this.files=files;this.artifacts=artifacts;this.writer=writer;this.aggregates=Map.copyOf(aggregates);this.audit=audit;this.clock=clock;this.zone=zone;this.maximumRows=maximumRows;jdbc=new JdbcTemplate(source);
     }
     void executeDispatched(UUID id) throws Exception {
@@ -49,17 +57,46 @@ final class NativeExportWorker {
             var sheetDelegations=tx.execute(status->{var job=jobs.lock(id).orElseThrow();jobs.requireLease(job,worker,claimed.leaseToken());
                 UUID command=UUID.nameUUIDFromBytes(("native-export-sheet-delegations:"+id+":"+claimed.leaseToken()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 return delegations.deriveBatch(job.delegationId(),claims.sheetClaims(job),command,NativeExportRowAuthority.WORKLOAD);});
+            var jobLimit = NativeExportCapacity.forMode(NativeExportCommands.Mode.valueOf(claims.mode(claimed)), maximumRows);
+            var reservedRows = new AtomicLong(tx.execute(status -> reservations.heldRows(id)));
             var total=new AtomicLong();var valueCells=new AtomicLong();var models=new ArrayList<SheetWriteModel>();
             for(int n=0;n<request.sheets().size();n++){
                 int sheetNo=n;var sheetDelegation=sheetDelegations.get(n);var sheet=request.sheets().get(n);var dataset=new NativeExportDatasetCatalog().require(sheet.dataset(),claimed.scopeType().equals("PLATFORM"));var range=ranges.get(n);
-                NativeExportRowIterator iterator=new NativeExportRowIterator(sheet,request.pageSize(),maximumRows,(after,limit,offset,position)->tx.execute(status->{
-                    var job=jobs.lock(id).orElseThrow();jobs.requireLease(job,worker,claimed.leaseToken());jobs.heartbeat(job,worker,claimed.leaseToken(),LEASE);
-                    return authority.execute(sheetDelegation.id(),sheetDelegation.bindings(),DelegationAuthority.Stage.CHECKPOINT,dataset,range,context->{
-                        var verified=authority.verifyRows(context,rows.page(dataset,sheet,job.scopeId(),context.plan(),after,limit,offset));
-                        long accumulated=total.addAndGet(verified.size());long selectedCells=valueCells.addAndGet(Math.multiplyExact((long)verified.size(),sheet.fields().size()));if(accumulated>maximumRows||selectedCells>250000)throw new IllegalStateException("Global export row budget exceeded; output cannot truncate");
-                        manifests.append(id,sheetNo,sheet.dataset(),position,verified);recordRows(job,accumulated);return verified;
+                NativeExportRowIterator iterator=new NativeExportRowIterator(sheet,request.pageSize(),jobLimit.maxRows(),(after,limit,offset,position)->{
+                    java.util.function.Supplier<List<JdbcNativeExportRows.Row>> readBatch = () -> tx.execute(status -> {
+                        var job = jobs.lock(id).orElseThrow();
+                        jobs.requireLease(job, worker, claimed.leaseToken());
+                        jobs.heartbeat(job, worker, claimed.leaseToken(), LEASE);
+                        return authority.execute(sheetDelegation.id(), sheetDelegation.bindings(), DelegationAuthority.Stage.CHECKPOINT,
+                                dataset, range, context -> {
+                            var verified = authority.verifyRows(context, rows.page(dataset, sheet, job.scopeId(), context.plan(),
+                                    after, limit, offset));
+                            long accumulated = Math.addExact(total.get(), verified.size());
+                            long selectedCells = Math.addExact(valueCells.get(), Math.multiplyExact((long) verified.size(), sheet.fields().size()));
+                            jobLimit.require(accumulated, selectedCells);
+                            if (accumulated > reservedRows.get()) throw new NativeExportReservations.GrowthRequired(accumulated);
+                            manifests.append(id, sheetNo, sheet.dataset(), position, verified);
+                            recordRows(job, accumulated);
+                            total.set(accumulated);
+                            valueCells.set(selectedCells);
+                            return verified;
+                        });
                     });
-                }),()->tx.executeWithoutResult(status->{var job=jobs.lock(id).orElseThrow();jobs.requireLease(job,worker,claimed.leaseToken());delegations.revalidate(sheetDelegation.id(),sheetDelegation.bindings(),NativeExportRowAuthority.WORKLOAD,DelegationAuthority.Stage.CHECKPOINT);var receipts=manifests.sheets(id);manifests.complete(id,sheetNo,receipts.get(sheetNo).rows());}));
+                    try {
+                        return readBatch.get();
+                    } catch (NativeExportReservations.GrowthRequired growth) {
+                        // The checkpoint rolled back before appending. Acquire GLOBAL before the job lock, then
+                        // read and authorize the entire batch again. A full final-page probe needs no extra space.
+                        long preferred = Math.min(jobLimit.maxRows(), Math.max(growth.rows, total.get() + 10_000));
+                        reservedRows.set(tx.execute(status -> {
+                            reservations.lockGlobal();
+                            var job = jobs.lock(id).orElseThrow();
+                            jobs.requireLease(job, worker, claimed.leaseToken());
+                            return reservations.grow(id, growth.rows, preferred);
+                        }));
+                        return readBatch.get();
+                    }
+                },()->tx.executeWithoutResult(status->{var job=jobs.lock(id).orElseThrow();jobs.requireLease(job,worker,claimed.leaseToken());delegations.revalidate(sheetDelegation.id(),sheetDelegation.bindings(),NativeExportRowAuthority.WORKLOAD,DelegationAuthority.Stage.CHECKPOINT);var receipts=manifests.sheets(id);manifests.complete(id,sheetNo,receipts.get(sheetNo).rows());}));
                 AggregateStrategy aggregate=sheet.aggregate()==null?null:aggregates.get(sheet.aggregate());if(sheet.aggregate()!=null&&aggregate==null)throw new IllegalStateException("Registered aggregate disappeared");
                 Map<String,Object> sum=new HashMap<>();
                 Iterator<List<Object>> accumulating=new Iterator<>(){public boolean hasNext(){return iterator.hasNext();}public List<Object> next(){var values=iterator.next();if(aggregate!=null)for(int field=0;field<sheet.fields().size();field++){String name=sheet.fields().get(field);if(aggregate.isAggregate(name))sum.put(name,aggregate.accumulate(name,values.get(field),sum.get(name)));}return values;}};

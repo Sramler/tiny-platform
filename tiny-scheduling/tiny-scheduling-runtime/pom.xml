@@ -6,6 +6,7 @@
   <artifactId>tiny-scheduling-runtime</artifactId>
   <description>Scheduling application services and platform runtime adapters.</description>
   <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-task-tracing</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-scheduling-spring-boot-starter</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-identity-access-spring</artifactId></dependency>

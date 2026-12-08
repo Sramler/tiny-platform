@@ -7,6 +7,7 @@
   <name>tiny-access-control-spring</name>
   <description>Spring adapters for Access Control application ports.</description>
   <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-web-api</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-jpa</artifactId></dependency>

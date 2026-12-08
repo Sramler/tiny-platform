@@ -1,0 +1,4 @@
+$kind: collection
+id: d75c1beb-bed2-56f0-8498-f1bbe7b7f93d
+description: 在 tiny-platform dev 的 Runner 中运行整组。使用本地已配置的专用账号及已有同意记录，自动登录、改名、静默授权、校验旧令牌及恢复原名。最后一步负责失败后的恢复。
+order: 11000

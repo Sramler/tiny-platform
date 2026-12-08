@@ -3,6 +3,7 @@ package com.tiny.platform.infrastructure.export.pbac;
 import com.tiny.platform.accesscontrol.application.pbac.*;
 import com.tiny.platform.accesscontrol.domain.pbac.*;
 import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.*;
+import com.tiny.platform.core.oauth.security.pbac.JdbcDelegationCurrentAuthority;
 import com.tiny.platform.identityaccess.application.port.*;
 import com.tiny.platform.identityaccess.infrastructure.jpa.pbac.*;
 import java.time.*;
@@ -16,6 +17,8 @@ import org.springframework.transaction.support.*;
 /** All row reads join the same original source, credential, policy and worker fence as their native job. */
 final class NativeExportRowAuthority {
     static final String WORKLOAD="export-worker";
+    private static final PolicyModel.Attribute RECENT_TOTP =
+            new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT, "recentTotp");
     private final TrustedRiskFactsPort riskFacts;
     private final com.tiny.platform.core.oauth.config.AuthenticationFreshnessPolicy freshness;
     private final DataSource source;private final ZoneId storedZone;
@@ -55,6 +58,23 @@ final class NativeExportRowAuthority {
             return bound;
         });
     }
+    PolicyModel.Condition initialSubmissionRange(Scope scope, NativeExportDatasetCatalog.Definition dataset,
+            Map<PolicyModel.Attribute,PolicyModel.Value> trustedRequestFacts) {
+        var original = initialRange(scope, dataset, trustedRequestFacts);
+        var service = new JdbcWorkloadSourceStore(source, storedZone).readCurrent(WORKLOAD, clock.instant());
+        var action = rowAction(scope.platform(), dataset.key());
+        var grants = service.authorizedGrants(scope.policyScope(), action, registry);
+        var limits = GrantRangeLimits.effectiveGrants(scope.policyScope(), action, dataset.resource(), grants,
+                releases.readActiveForExecution());
+        if (limits.size() != 1) return original;
+        var subject = Map.<PolicyModel.Attribute,PolicyModel.Value>of(
+                new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT, "id"), new PolicyModel.Text("workload:" + WORKLOAD));
+        if (GrantConditionContainment.covered(original, limits, subject)) return original;
+        var bounded = ExportRangeSnapshot.bind(limits.getFirst(), subject);
+        dataset.schema().validate(bounded);
+        return new PolicyModel.All(List.of(original, bounded));
+    }
+
     Map<PolicyModel.Attribute,PolicyModel.Value> trustedRequestFacts(VerifiedCredentialContext.Snapshot original){
         var totp=com.tiny.platform.core.oauth.security.RecentAuthenticationFacts.evaluateVerifiedAt(original.originalFactors().stream().filter(f->f.factorAuthority().equals("FACTOR_TOTP")).map(com.tiny.platform.identityaccess.application.model.CredentialRealmProof::verifiedAt).max(Comparator.naturalOrder()).orElse(null),clock.instant(),freshness.sensitiveTotp());
         return Map.of((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")),new PolicyModel.Text(Long.toString(original.subjectId())),(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"recentTotp")),new PolicyModel.Text(totp.state().name()));
@@ -70,20 +90,22 @@ final class NativeExportRowAuthority {
     <T>T executePlans(UUID delegationId,List<DelegationAuthority.Binding> bindings,DelegationAuthority.Stage stage,
             List<SheetPolicy> sheets,Function<List<ReadContext>,T> work){
         transaction();if(sheets.isEmpty()||sheets.size()>32)throw new IllegalArgumentException("Bounded sheet policies required");
-        Instant phaseStarted=clock.instant();
         var verified=delegations.revalidateAndReadFacts(delegationId,bindings,WORKLOAD,stage);
         var delegated=verified.delegation();var facts=verified.facts();var first=delegated.bindings().getFirst();
         if(facts.subjectId()!=first.subjectId()||!facts.scopeType().equals(first.scopeType())||!Objects.equals(facts.scopeId(),first.scopeId()))throw new AccessDeniedException("Delegated row identity mismatch");
         boolean isPlatform="PLATFORM".equals(facts.scopeType());var scope=new Scope(facts.subjectId(),isPlatform,facts.scopeId(),new PolicyModel.Scope(isPlatform?PolicyModel.ScopeKind.PLATFORM:PolicyModel.ScopeKind.TENANT,isPlatform?"platform":facts.scopeId().toString()));
-        var trusted=Map.<PolicyModel.Attribute,PolicyModel.Value>of((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")),new PolicyModel.Text(Long.toString(facts.subjectId())),(new PolicyModel.Attribute(PolicyModel.Namespace.ENVIRONMENT,"recentTotp")),new PolicyModel.Text(facts.totpState()));
-        try(var credential=VerifiedCredentialContext.bind(new VerifiedCredentialContext.Snapshot(facts.subjectId(),facts.scopeId(),facts.scopeType(),facts.scopeId(),delegated.evidence().tokenSecurityVersion(),delegated.evidence().tokenNotBefore(),facts.authenticationUntil(),facts.authorityUntil(),facts.originalFactors(),VerifiedCredentialContext.Kind.DELEGATION));var risk=TrustedRiskFactsPip.bind(new com.tiny.platform.accesscontrol.spring.pbac.NativeOriginalAuthenticationRiskProvider(freshness,new JdbcOriginalCredentialTransactionFence(source,clock,storedZone),clock).withOperationVerification((request,until)->verification.checkDelegated(request,until,evidenceMapper.readValue(delegated.evidence().sourceProof(),com.tiny.platform.core.oauth.security.pbac.JdbcDelegationCurrentAuthority.Document.class).operationReceipts().get(request.action()))))){
+        var trusted=Map.<PolicyModel.Attribute,PolicyModel.Value>of((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")),new PolicyModel.Text(Long.toString(facts.subjectId())),RECENT_TOTP,new PolicyModel.Text(facts.totpState()));
+        var document = evidenceMapper.readValue(delegated.evidence().sourceProof(), JdbcDelegationCurrentAuthority.Document.class);
+        Map<PolicyModel.Attribute, Instant> factDeadlines = "RECENT".equals(facts.totpState())
+                ? Map.of(RECENT_TOTP, Objects.requireNonNullElse(document.totpUntil(), Instant.MIN)) : Map.of();
+        try(var credential=VerifiedCredentialContext.bind(new VerifiedCredentialContext.Snapshot(facts.subjectId(),facts.scopeId(),facts.scopeType(),facts.scopeId(),delegated.evidence().tokenSecurityVersion(),delegated.evidence().tokenNotBefore(),facts.authenticationUntil(),facts.authorityUntil(),facts.originalFactors(),VerifiedCredentialContext.Kind.DELEGATION));var risk=TrustedRiskFactsPip.bind(new com.tiny.platform.accesscontrol.spring.pbac.NativeOriginalAuthenticationRiskProvider(freshness,new JdbcOriginalCredentialTransactionFence(source,clock,storedZone),clock).withOperationVerification((request,until)->verification.checkDelegated(request,until,document.operationReceipts().get(request.action()))))){
             var release=releases.readActiveForExecution();release.compile(registry,Set.of());
             List<NativeExportDatasetCatalog.Definition> datasets=sheets.stream().map(SheetPolicy::dataset).collect(java.util.stream.Collectors.toMap(NativeExportDatasetCatalog.Definition::key,Function.identity(),(left,right)->{if(!left.equals(right))throw new IllegalArgumentException("Dataset definition drift");return left;},LinkedHashMap::new)).values().stream().toList();
-            var originalActions=VerifiedExportDelegationSources.read(evidenceMapper,delegated.evidence().sourceProof());
+            var originalActions=VerifiedExportDelegationSources.read(document);
             var selected=new HashMap<String,List<AuthorizationSourceProofReader.Proof>>();
             for(var action:originalActions)if(selected.putIfAbsent(action.action(),List.copyOf(action.sources()))!=null)throw new AccessDeniedException("Duplicate original dataset source action");
             var originalSources=new HashMap<String,LockedSource>();
-            Instant deadline=min(min(facts.authorityUntil(),delegated.evidence().expiresAt()),phaseStarted.plusSeconds(1));
+            Instant deadline=min(facts.authorityUntil(),delegated.evidence().expiresAt());
             for(var dataset:datasets){String action=rowAction(scope.platform(),dataset.key());var proofs=selected.get(action);
                 if(proofs==null||proofs.isEmpty())throw new AccessDeniedException("Original verified dataset source required");
                 var grants=new ArrayList<PolicyModel.Grant>();Instant until=deadline;
@@ -93,19 +115,22 @@ final class NativeExportRowAuthority {
                 }
                 originalSources.put(dataset.key(),new LockedSource(List.copyOf(grants),until));
             }
-            return executeOriginalPlans(originalSources,scope,sheets,release,trusted,deadline,work);
+            return executeOriginalPlans(originalSources,scope,sheets,release,trusted,factDeadlines,work);
         }
     }
     private record LockedSource(List<PolicyModel.Grant> grants,Instant until){}
     private <T>T executeOriginalPlans(Map<String,LockedSource> sources, Scope scope, List<SheetPolicy> sheets,
-            PolicyRelease release, Map<PolicyModel.Attribute,PolicyModel.Value> trusted, Instant evidenceUntil,
+            PolicyRelease release, Map<PolicyModel.Attribute,PolicyModel.Value> trusted, Map<PolicyModel.Attribute, Instant> factDeadlines,
             Function<List<ReadContext>,T> work) {
         var contexts=new ArrayList<ReadContext>();
         for(var sheet:sheets){
             var dataset=sheet.dataset();var source=sources.get(dataset.key());String action=rowAction(scope.platform(),dataset.key());
-            Instant now=clock.instant(),until=min(source.until(),evidenceUntil);if(!now.isBefore(until))throw new AccessDeniedException("Original export authority expired");
+            Instant now=clock.instant();
             var constrained=source.grants().stream().map(g->new PolicyModel.Grant(g.id(),g.sourceId(),g.subjectId(),g.scope(),g.action(),g.resourceType(),new PolicyModel.All(List.of(g.condition(),sheet.originalRange())),g.startsAt(),g.endsAt(),g.authorization())).toList();
             var request=new PolicyModel.Request(Long.toString(scope.actor()),scope.policyScope(),scope.policyScope(),action,dataset.resource(),true,trusted,now);
+            Instant until = factDeadlines.isEmpty() ? source.until() : PolicyFactDependencies.constrainDeadline(
+                    request, constrained, release.policies(), release.platformConstraints(), factDeadlines, source.until());
+            if(!now.isBefore(until))throw new AccessDeniedException("Original export authority expired");
             var plan=new SqlPolicyQueryCompiler().compile(request,constrained,release.policies(),release.platformConstraints(),new SqlPolicyQueryCompiler.Bindings(dataset.scopeColumn(),dataset.factColumns(),dataset.schema()),until);
             var marker=new TransactionSynchronization(){};TransactionSynchronizationManager.registerSynchronization(marker);
             var context=new ReadContext(scope,action,dataset,release,constrained,trusted,now,min(until,plan.validUntil()),plan,marker);contexts.add(context);

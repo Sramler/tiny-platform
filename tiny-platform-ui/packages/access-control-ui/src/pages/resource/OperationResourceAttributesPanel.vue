@@ -6,6 +6,7 @@
         <dt>权限标识</dt><dd>{{ operation.action }}</dd>
         <dt>资源类型</dt><dd>{{ operation.resourceType }}</dd>
       </dl>
+      <WorkloadDependencies v-if="showWorkloadDependencies" :dependencies="operation.workloadDependencies" />
       <OperationVerificationEditor v-if="showVerification && apiEndpointId && operation.action && scope" :api-endpoint-id="apiEndpointId" :action="operation.action" :scope="scope" />
       <details>
         <summary>可用于策略条件的属性（{{ operation.attributes.length }}）</summary>
@@ -24,8 +25,9 @@
 </template>
 <script setup lang="ts">
 import OperationVerificationEditor from './OperationVerificationEditor.vue'
+import WorkloadDependencies from './WorkloadDependencies.vue'
 import type { OperationResourceAttributes } from '../../api/carrier'
-withDefaults(defineProps<{ label: string; operation?: OperationResourceAttributes | null; apiEndpointId?: number; scope?: string; showVerification?: boolean }>(), { showVerification: true })
+withDefaults(defineProps<{ label: string; operation?: OperationResourceAttributes | null; apiEndpointId?: number; scope?: string; showVerification?: boolean; showWorkloadDependencies?: boolean }>(), { showVerification: true, showWorkloadDependencies: true })
 const namespaceLabel = (value: string) => ({ SUBJECT: '主体', RESOURCE: '目标资源', ENVIRONMENT: '可信环境' })[value as 'SUBJECT'] || value
 const typeLabel = (value: string) => ({ TEXT: '文本', FLAG: '布尔', INTEGER: '整数' })[value as 'TEXT'] || value
 </script>

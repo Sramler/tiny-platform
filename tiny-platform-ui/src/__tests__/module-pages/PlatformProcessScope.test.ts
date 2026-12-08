@@ -2,7 +2,7 @@ import { shallowMount } from '@vue/test-utils'
 import { computed } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 vi.mock('vue-router',()=>({useRoute:()=>({path:'/platform/process/deployment',query:{}}),useRouter:()=>({replace:vi.fn()})}))
-vi.mock('@tiny-platform/ui-infrastructure/auth/auth',()=>({useAuth:()=>({user:{value:{activeScopeType:'PLATFORM',authorities:['workflow:model:read','workflow:definition:list','workflow:instance:list','workflow:task:list']}}})}))
+vi.mock('@tiny-platform/ui-infrastructure/auth/auth',()=>({useAuth:()=>({user:{value:{activeScopeType:'PLATFORM',authorities:['workflow:model:read','workflow:definition:read','workflow:instance:read','workflow:task:read']}}})}))
 vi.mock('@tiny-platform/ui-infrastructure/composables/usePlatformScope',()=>({usePlatformScope:()=>({isPlatformScope:computed(()=>true)})}))
 vi.mock('@tiny-platform/access-control-ui/composables/useUiActionProjection', () => ({
   useUiActionProjection: () => ({ loading: computed(() => false), visible: () => true }),

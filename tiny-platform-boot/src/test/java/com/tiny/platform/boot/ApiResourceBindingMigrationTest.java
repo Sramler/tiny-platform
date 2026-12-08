@@ -14,7 +14,7 @@ class ApiResourceBindingMigrationTest {
         List<String[]> rows;
         try(var reader=new com.opencsv.CSVReader(Files.newBufferedReader(file))){rows=reader.readAll();}
         assertArrayEquals(new String[]{"id","binding_id","http_method","route_template","variable_types","tenant_execution_point","platform_execution_point","resource_expression","scope","credential_admission"},rows.removeFirst());
-        var expected=HttpResourceBindingFixture.routes();assertEquals(406,rows.size());assertEquals(expected.size(),rows.size());
+        var expected=HttpResourceBindingFixture.beforePersistenceRoutes();assertEquals(406,rows.size());assertEquals(expected.size(),rows.size());
         var mapper=JsonMapper.builder().build();
         for(int i=0;i<rows.size();i++){
             var actual=rows.get(i);var route=expected.get(i);

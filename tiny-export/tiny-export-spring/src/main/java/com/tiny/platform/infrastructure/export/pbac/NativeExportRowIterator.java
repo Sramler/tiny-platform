@@ -6,6 +6,9 @@ import java.util.*;
 
 /** Only fenced, already-receipted selected values reach the writer; no asynchronous prefetch. */
 final class NativeExportRowIterator implements Iterator<List<Object>> {
+    static final int GENERATION_BATCH_ROWS = 384;
+    private static final int GENERATION_BATCH_CELLS = 6_144;
+
     @FunctionalInterface interface Reader {List<JdbcNativeExportRows.Row> readAndReceipt(Long after,int limit,long offset,long manifestPosition);}
     private final Reader reader;private final List<String> fields;private final long maxRows;private final long offset;private final long pageLimit;
     private final Thread owner=Thread.currentThread();private Iterator<JdbcNativeExportRows.Row> buffered=Collections.emptyIterator();private Long after;
@@ -13,7 +16,7 @@ final class NativeExportRowIterator implements Iterator<List<Object>> {
     private long returned,fetched;private boolean complete;private final Runnable onComplete;
     NativeExportRowIterator(NativeExportRequest.Sheet sheet,int requestedPageSize,long maxRows,Reader reader,Runnable onComplete){
         if(maxRows<1 || maxRows>1000000 || requestedPageSize<1 || requestedPageSize>10000)throw new IllegalArgumentException("Bounded native export row budget required");
-        this.phaseRowLimit=Math.min(256,Math.max(1,4096/sheet.fields().size()));this.reader=Objects.requireNonNull(reader);this.fields=sheet.fields();this.maxRows=maxRows;this.onComplete=Objects.requireNonNull(onComplete);
+        this.phaseRowLimit=Math.min(GENERATION_BATCH_ROWS,Math.max(1,GENERATION_BATCH_CELLS/sheet.fields().size()));this.reader=Objects.requireNonNull(reader);this.fields=sheet.fields();this.maxRows=maxRows;this.onComplete=Objects.requireNonNull(onComplete);
         Object mode=sheet.filters().get("__mode");if(mode!=null && !Set.of("page","all").contains(mode))throw new IllegalArgumentException("Registered native export selection mode required");
         if("page".equals(mode)){
             int page=integer(sheet.filters().get("__page"),1),size=integer(sheet.filters().get("__pageSize"),requestedPageSize);

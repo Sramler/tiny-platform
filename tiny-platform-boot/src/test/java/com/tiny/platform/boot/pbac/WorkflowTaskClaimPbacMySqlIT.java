@@ -35,15 +35,18 @@ import static org.mockito.Mockito.*;
 
 /** Real MySQL PEP fixtures, including a real Camunda lifecycle and policy-filtered queries. */
 class WorkflowTaskClaimPbacMySqlIT {
+    // The workflow migrations below are replayed before the workflow CRUD suffix migration (600).
+    private static final OperationRegistry HISTORICAL_OPERATIONS =
+        com.tiny.platform.testsupport.OperationConfigurationFixture.historicalOwnership();
     private static final OperationRegistry REGISTRY = OperationRegistry.aggregate(List.of(
-        new OperationRegistry.Module("engine", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-engine.read")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()),
-        new OperationRegistry.Module("content", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-content.normalize","workflow-content.validate")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()),
-        new OperationRegistry.Module("task", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-task.claim","workflow-task.complete","workflow-task.list")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()),
-        new OperationRegistry.Module("instance", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-instance.activate","workflow-instance.delete","workflow-instance.list","workflow-instance.suspend")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()),
-        new OperationRegistry.Module("history", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-history-instance.list","workflow-history-task.list")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()),
-        new OperationRegistry.Module("definition", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-definition.delete","workflow-definition.list","workflow-definition.read-xml","workflow-definition.start")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()),
-        new OperationRegistry.Module("model", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-model.create","workflow-model.delete","workflow-model.deploy","workflow-model.groups","workflow-model.list","workflow-model.read-content","workflow-model.update","workflow-model.validate")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()),
-        new OperationRegistry.Module("deployment", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-deployment.create","workflow-deployment.delete","workflow-deployment.list")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations())));
+        new OperationRegistry.Module("engine", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-engine.read")),HISTORICAL_OPERATIONS).operations()),
+        new OperationRegistry.Module("content", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-content.normalize","workflow-content.validate")),HISTORICAL_OPERATIONS).operations()),
+        new OperationRegistry.Module("task", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-task.claim","workflow-task.complete","workflow-task.list")),HISTORICAL_OPERATIONS).operations()),
+        new OperationRegistry.Module("instance", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-instance.activate","workflow-instance.delete","workflow-instance.list","workflow-instance.suspend")),HISTORICAL_OPERATIONS).operations()),
+        new OperationRegistry.Module("history", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-history-instance.list","workflow-history-task.list")),HISTORICAL_OPERATIONS).operations()),
+        new OperationRegistry.Module("definition", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-definition.delete","workflow-definition.list","workflow-definition.read-xml","workflow-definition.start")),HISTORICAL_OPERATIONS).operations()),
+        new OperationRegistry.Module("model", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-model.create","workflow-model.delete","workflow-model.deploy","workflow-model.groups","workflow-model.list","workflow-model.read-content","workflow-model.update","workflow-model.validate")),HISTORICAL_OPERATIONS).operations()),
+        new OperationRegistry.Module("deployment", ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-deployment.create","workflow-deployment.delete","workflow-deployment.list")),HISTORICAL_OPERATIONS).operations())));
     private JdbcTemplate admin, jdbc;
     private String database;
     private boolean databaseCreated;
@@ -89,7 +92,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         jdbc.execute("CREATE TABLE api_endpoint (id BIGINT AUTO_INCREMENT PRIMARY KEY,tenant_id BIGINT,resource_level VARCHAR(32),name VARCHAR(128),title VARCHAR(128),uri VARCHAR(255),method VARCHAR(16),permission VARCHAR(128),required_permission_id BIGINT,enabled BOOLEAN,created_at DATETIME,updated_at DATETIME)");
         jdbc.execute("CREATE TABLE api_endpoint_permission_requirement (tenant_id BIGINT,api_endpoint_id BIGINT,requirement_group INT,sort_order INT,permission_id BIGINT,negated BOOLEAN,created_at DATETIME,updated_at DATETIME)");
         migrate("386-pbac-durable-delegation-source-proof.yaml");migrate("183-user-token-security-state.yaml");
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (1,?,TRUE,1)", ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.claim")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (1,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.claim")).action()));
         jdbc.update("INSERT INTO role VALUES (1,1,'TENANT',TRUE)");
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,1,1)");
         jdbc.update("INSERT INTO role_assignment VALUES (10,'USER',7,1,'TENANT',1,1,'ACTIVE','2026-09-19 00:00:00',NULL)");
@@ -113,10 +116,10 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     private void allowStart() {
         jdbc.execute("ALTER TABLE ACT_RE_PROCDEF ADD VERSION_ INT DEFAULT 1, ADD SUSPENSION_STATE_ INT DEFAULT 1");
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (104,?,TRUE,1)", ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.start")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (104,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.start")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,104,1)");
         releases.bootstrapIsolatedValidation(1, new PolicyRelease(2,List.of(new PolicyModel.Policy(
-            "start",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.start")).action()),("workflow-definition"),
+            "start",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.start")).action()),("workflow-definition"),
             PolicyModel.Effect.ALLOW,new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"processKey")),
                 new PolicyModel.Text("native_review")),Set.of())),List.of()),"isolated-fixture");
     }
@@ -183,11 +186,11 @@ class WorkflowTaskClaimPbacMySqlIT {
         verifyNoInteractions(runtime);
     }
     private void allowDefinitionOperations(long epoch) {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (171,?,TRUE,1),(172,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.delete")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (171,?,TRUE,1),(172,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.delete")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,171,1),(1,172,1)");
         releases.bootstrapIsolatedValidation(epoch,new PolicyRelease(epoch+1,List.of(
-            new PolicyModel.Policy("xml",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()),
-            new PolicyModel.Policy("delete-definition",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.delete")).action()),("workflow-definition"),PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of())),List.of()),"isolated-fixture");
+            new PolicyModel.Policy("xml",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()),
+            new PolicyModel.Policy("delete-definition",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.delete")).action()),("workflow-definition"),PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of())),List.of()),"isolated-fixture");
     }
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowDefinitionExecutor definitionExecutor(org.camunda.bpm.engine.RepositoryService repository) {
         return new com.tiny.platform.workflow.camunda7.pbac.WorkflowDefinitionExecutor(source,new DataSourceTransactionManager(source),releases,
@@ -213,10 +216,10 @@ class WorkflowTaskClaimPbacMySqlIT {
     @Test void xmlArtifactPolicyCannotUseDefinitionKeyToAuthorizeSiblingContent() {
         definitionFixture();
         assertThrows(IllegalArgumentException.class,()->releases.bootstrapIsolatedValidation(2,new PolicyRelease(3,List.of(
-            new PolicyModel.Policy("unsafe-key",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),
+            new PolicyModel.Policy("unsafe-key",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),
                 PolicyModel.Effect.ALLOW,new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"processKey")),new PolicyModel.Text("native_review")),Set.of())),List.of()),"isolated-fixture"));
         releases.bootstrapIsolatedValidation(2,new PolicyRelease(3,List.of(new PolicyModel.Policy("artifact",scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),PolicyModel.Effect.ALLOW,
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),PolicyModel.Effect.ALLOW,
             new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"deploymentId")),new PolicyModel.Text("another-deployment")),Set.of())),List.of()),"isolated-fixture");
         var repository=mock(org.camunda.bpm.engine.RepositoryService.class);
         assertThrows(PbacExecutionService.AuthorizationRejected.class,()->definitionExecutor(repository).readXml("definition-1"));
@@ -242,10 +245,10 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM role_permission",Integer.class));
     }
     private void allowDefinitionRead(long epoch,PolicyModel.Condition condition) {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (173,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.list")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (173,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.list")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,173,1)");
         releases.bootstrapIsolatedValidation(epoch,new PolicyRelease(epoch+1,List.of(new PolicyModel.Policy("definition-read",scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.list")).action()),("workflow-definition"),PolicyModel.Effect.ALLOW,condition,Set.of())),List.of()),"isolated-fixture");
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.list")).action()),("workflow-definition"),PolicyModel.Effect.ALLOW,condition,Set.of())),List.of()),"isolated-fixture");
     }
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowDefinitionQueryExecutor definitionQueryExecutor() {
         return new com.tiny.platform.workflow.camunda7.pbac.WorkflowDefinitionQueryExecutor(source,new DataSourceTransactionManager(source),releases,
@@ -276,14 +279,14 @@ class WorkflowTaskClaimPbacMySqlIT {
         var query=definitionQueryExecutor();
         var request=new com.tiny.platform.workflow.api.WorkflowDefinitionQuery(null,null,0,20);
         assertTrue(query.query(request).content().stream().allMatch(item->item.allowedActions().equals(Set.of("view"))));
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (190,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.start")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (190,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.start")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,190,1)");
         var policies=new ArrayList<>(releases.readActive().policies());
-        policies.add(new PolicyModel.Policy("start",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.start")).action()),("workflow-definition"),
+        policies.add(new PolicyModel.Policy("start",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.start")).action()),("workflow-definition"),
             PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()));
-        policies.add(new PolicyModel.Policy("delete",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.delete")).action()),("workflow-definition"),
+        policies.add(new PolicyModel.Policy("delete",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.delete")).action()),("workflow-definition"),
             PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()));
-        policies.add(new PolicyModel.Policy("xml",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),
+        policies.add(new PolicyModel.Policy("xml",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action()),("workflow-definition-artifact"),
             PolicyModel.Effect.ALLOW,new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"resourceName")),new PolicyModel.Text("review.bpmn")),Set.of()));
         releases.bootstrapIsolatedValidation(3,new PolicyRelease(4,policies,List.of()),"isolated-fixture");
         var page=query.query(request);
@@ -312,7 +315,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     private void allowDeploymentCreate(PolicyModel.Scope target,PolicyModel.Condition condition) {
         Long tenant=target.kind()==PolicyModel.ScopeKind.TENANT?1L:null;
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (176,?,TRUE,?)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-deployment.create")).action()),tenant);
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (176,?,TRUE,?)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-deployment.create")).action()),tenant);
         if(tenant==null) {
             jdbc.execute("CREATE TABLE IF NOT EXISTS platform_user_profile (id BIGINT PRIMARY KEY AUTO_INCREMENT,user_id BIGINT NOT NULL UNIQUE,status VARCHAR(16),display_name VARCHAR(100))");
             jdbc.update("INSERT INTO platform_user_profile(user_id,status) VALUES (7,'ACTIVE')");
@@ -324,7 +327,7 @@ class WorkflowTaskClaimPbacMySqlIT {
             TenantContext.setActiveTenantId(null);TenantContext.setActiveScopeType("PLATFORM");TenantContext.setActiveScopeId(null);bindVerifiedFixtureCredential(null,"PLATFORM",null);
         } else jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,176,1)");
         releases.bootstrapIsolatedValidation(1,new PolicyRelease(2,List.of(new PolicyModel.Policy("deployment-create",target,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-deployment.create")).action()),("workflow-deployment"),PolicyModel.Effect.ALLOW,condition,Set.of())),List.of()),"isolated-fixture");
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-deployment.create")).action()),("workflow-deployment"),PolicyModel.Effect.ALLOW,condition,Set.of())),List.of()),"isolated-fixture");
     }
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowDeploymentCreationExecutor creationExecutor(org.camunda.bpm.engine.RepositoryService repository) {
         return new com.tiny.platform.workflow.camunda7.pbac.WorkflowDeploymentCreationExecutor(new DataSourceTransactionManager(source),releases,
@@ -678,7 +681,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         String point=("workflow-model.delete");
         var writes=new java.util.concurrent.atomic.AtomicInteger();
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.execute(point,1L,writes::incrementAndGet));
-        allowModelMutation(1,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-model.delete")).action()),scope);
+        allowModelMutation(1,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.delete")).action()),scope);
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.execute(point,2L,writes::incrementAndGet));
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.execute(point,3L,writes::incrementAndGet));
         assertThrows(PbacExecutionService.AuthorizationRejected.class,()->executor.execute(point,4L,writes::incrementAndGet));
@@ -690,7 +693,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.execute(point,4L,writes::incrementAndGet));
     }
     @Test void modelMutationRollsBackCallbackAuditFailureAndExpiry() {
-        modelMutationFixture();allowModelMutation(1,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-model.validate")).action()),scope);
+        modelMutationFixture();allowModelMutation(1,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.validate")).action()),scope);
         String point=("workflow-model.validate");var executor=modelMutationExecutor();
         assertThrows(IllegalStateException.class,()->executor.execute(point,1L,()->{
             jdbc.update("UPDATE process_model SET status='VALIDATED' WHERE id=1");throw new IllegalStateException("save failed");
@@ -709,7 +712,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     @Test void platformModelMutationCannotBorrowTenantSourceOrMutateTenantModel() {
         modelMutationFixture();var platformScope=new PolicyModel.Scope(PolicyModel.ScopeKind.PLATFORM,"platform");
         allowDeploymentCreate(platformScope,new PolicyModel.Constant(true));
-        allowModelMutation(2,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-model.validate")).action()),platformScope);
+        allowModelMutation(2,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.validate")).action()),platformScope);
         String point=("workflow-model.validate");var executor=modelMutationExecutor();
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.execute(point,1L,()->true));
         assertTrue(executor.execute(point,3L,()->true));
@@ -731,10 +734,10 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     private void allowModelRead(long epoch,PolicyModel.Scope target,PolicyModel.Condition condition) {
         jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (179,?,TRUE,?)",
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-model.groups","workflow-model.list")).action()),target.kind()==PolicyModel.ScopeKind.TENANT?1L:null);
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.groups","workflow-model.list")).action()),target.kind()==PolicyModel.ScopeKind.TENANT?1L:null);
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (?,179,?)",target.kind()==PolicyModel.ScopeKind.TENANT?1L:2L,target.kind()==PolicyModel.ScopeKind.TENANT?1L:0L);
         var policies=new ArrayList<>(releases.readActive().policies());
-        policies.add(new PolicyModel.Policy("model-read",target,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-model.groups","workflow-model.list")).action()),
+        policies.add(new PolicyModel.Policy("model-read",target,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.groups","workflow-model.list")).action()),
             ("workflow-model"),PolicyModel.Effect.ALLOW,condition,Set.of()));
         releases.bootstrapIsolatedValidation(epoch,new PolicyRelease(epoch+1,policies,List.of()),"isolated-fixture");
     }
@@ -763,7 +766,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     @Test void modelContentNeedsIndependentCurrentSourceObjectPolicyAndPayloadBudget() {
         modelQueryFixture();
-        String action=((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-model.read-content")).action());
+        String action=((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.read-content")).action());
         jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (180,?,TRUE,1)",action);
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,180,1)");
         releases.bootstrapIsolatedValidation(1,new PolicyRelease(2,List.of(new PolicyModel.Policy("content",scope,action,
@@ -778,7 +781,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.content(1L));
     }
     @Test void modelSummaryProjectionUsesIndependentMutationPolicyAndLiveRevocation() {
-        modelQueryFixture();allowModelMutation(1,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-model.delete")).action()),scope);
+        modelQueryFixture();allowModelMutation(1,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.delete")).action()),scope);
         allowModelRead(2,scope,new PolicyModel.Constant(true));var executor=modelQueryExecutor();
         var query=new com.tiny.platform.workflow.api.WorkflowModelQuery(null,"allowed",0,10);
         assertEquals(Set.of("view","delete"),executor.list(query).content().getFirst().allowedActions());
@@ -802,14 +805,16 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
 
     private void allowDeploymentRead(long epoch,PolicyModel.Condition condition) {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (174,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-deployment.list")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (174,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-deployment.list")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,174,1)");
         releases.bootstrapIsolatedValidation(epoch,new PolicyRelease(epoch+1,List.of(new PolicyModel.Policy("deployment-read",scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-deployment.list")).action()),("workflow-deployment"),PolicyModel.Effect.ALLOW,condition,Set.of())),List.of()),"isolated-fixture");
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-deployment.list")).action()),("workflow-deployment"),PolicyModel.Effect.ALLOW,condition,Set.of())),List.of()),"isolated-fixture");
     }
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowDeploymentQueryExecutor deploymentQueryExecutor() {
         return new com.tiny.platform.workflow.camunda7.pbac.WorkflowDeploymentQueryExecutor(source,new DataSourceTransactionManager(source),releases,
-            new JdbcTenantRoleGrantFence(source,ZoneOffset.UTC,clock),REGISTRY,clock,audit::add);
+            new JdbcTenantRoleGrantFence(source,ZoneOffset.UTC,clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence(source, ZoneOffset.UTC, clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcAuthorizationSourceProofReader(source, ZoneOffset.UTC), REGISTRY,clock,audit::add);
     }
     @Test void deploymentQueryFiltersPolicyAndTenantBeforeCountAndPage() {
         jdbc.execute("CREATE TABLE ACT_RE_DEPLOYMENT (ID_ VARCHAR(64) PRIMARY KEY,NAME_ VARCHAR(255),SOURCE_ VARCHAR(255),TENANT_ID_ VARCHAR(64),DEPLOY_TIME_ DATETIME)");
@@ -837,10 +842,10 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
 
     private void allowDeploymentDelete(long epoch,PolicyModel.Condition condition) {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (175,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-deployment.delete")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (175,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-deployment.delete")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,175,1)");
         var policies=new ArrayList<>(releases.readActive().policies());
-        policies.add(new PolicyModel.Policy("deployment-delete",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-deployment.delete")).action()),("workflow-deployment"),
+        policies.add(new PolicyModel.Policy("deployment-delete",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-deployment.delete")).action()),("workflow-deployment"),
             PolicyModel.Effect.ALLOW,condition,Set.of()));
         releases.bootstrapIsolatedValidation(epoch,new PolicyRelease(epoch+1,policies,List.of()),"isolated-fixture");
     }
@@ -855,7 +860,9 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowDeploymentDeletionExecutor deploymentDeletionExecutor(org.camunda.bpm.engine.RepositoryService repository) {
         return new com.tiny.platform.workflow.camunda7.pbac.WorkflowDeploymentDeletionExecutor(source,new DataSourceTransactionManager(source),releases,
-            new JdbcTenantRoleGrantFence(source,ZoneOffset.UTC,clock),REGISTRY,clock,audit::add,repository);
+            new JdbcTenantRoleGrantFence(source,ZoneOffset.UTC,clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence(source, ZoneOffset.UTC, clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcAuthorizationSourceProofReader(source, ZoneOffset.UTC), REGISTRY,clock,audit::add,repository);
     }
     /** Same authenticated JVM observes another node's committed revocation; only owned fixture data. */
     void observeCrossNodeRevocation() throws Exception {
@@ -955,12 +962,12 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     private void allowInstanceState(long epoch) {
         jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (101,?,TRUE,1),(102,?,TRUE,1)",
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()), ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.activate")).action()));
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()), ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.activate")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,101,1),(1,102,1)");
         var policies = new ArrayList<PolicyModel.Policy>();
-        policies.add(new PolicyModel.Policy("suspend", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()), ("workflow-instance"),
+        policies.add(new PolicyModel.Policy("suspend", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()), ("workflow-instance"),
             PolicyModel.Effect.ALLOW, new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"suspended")), new PolicyModel.Flag(false)), Set.of()));
-        policies.add(new PolicyModel.Policy("activate", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.activate")).action()), ("workflow-instance"),
+        policies.add(new PolicyModel.Policy("activate", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.activate")).action()), ("workflow-instance"),
             PolicyModel.Effect.ALLOW, new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"suspended")), new PolicyModel.Flag(true)), Set.of()));
         releases.bootstrapIsolatedValidation(epoch, new PolicyRelease(epoch+1, policies, List.of()), "isolated-fixture");
     }
@@ -1005,7 +1012,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertThrows(org.springframework.security.access.AccessDeniedException.class, () -> executor.suspend("instance-1"));
         allowInstanceState(1);
         releases.bootstrapIsolatedValidation(2, new PolicyRelease(3, List.of(new PolicyModel.Policy("deny", scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()), ("workflow-instance"), PolicyModel.Effect.DENY,
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()), ("workflow-instance"), PolicyModel.Effect.DENY,
             new PolicyModel.Constant(true), Set.of())), List.of()), "isolated-fixture");
         assertThrows(PbacExecutionService.AuthorizationRejected.class, () -> executor.suspend("instance-1"));
         assertEquals(1, instanceState()); verifyNoInteractions(runtime);
@@ -1070,10 +1077,10 @@ class WorkflowTaskClaimPbacMySqlIT {
             releases, new JdbcTenantRoleGrantFence(source, ZoneOffset.UTC, clock), REGISTRY, clock, audit::add);
     }
     private void allowInstanceRead(long epoch, PolicyModel.Condition condition) {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (103,?,TRUE,1)", ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.list")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (103,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.list")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,103,1)");
         releases.bootstrapIsolatedValidation(epoch, new PolicyRelease(epoch+1, List.of(new PolicyModel.Policy("instance-read", scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"), PolicyModel.Effect.ALLOW, condition, Set.of())), List.of()), "isolated-fixture");
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"), PolicyModel.Effect.ALLOW, condition, Set.of())), List.of()), "isolated-fixture");
     }
     @Test void instanceActionsAreIndependentAndMatchCurrentSourceState() {
         instanceFixture(); jdbc.execute("ALTER TABLE ACT_RE_PROCDEF ADD NAME_ VARCHAR(255)");
@@ -1084,7 +1091,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertTrue(query.query(request).content().stream().allMatch(item->item.allowedActions().equals(Set.of("view"))));
         var policies=new ArrayList<>(releases.readActive().policies());
         int id=180;
-        for(String action:List.of(((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()),((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.activate")).action()),((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.delete")).action()))) {
+        for(String action:List.of(((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.suspend")).action()),((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.activate")).action()),((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.delete")).action()))) {
             jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (?, ?, TRUE, 1)",id,action);
             jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,?,1)",id++);
             policies.add(new PolicyModel.Policy(action,scope,action,("workflow-instance"),PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()));
@@ -1097,7 +1104,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         page=query.query(request);
         assertEquals(Set.of("view","suspend"),page.content().getFirst().allowedActions());
         assertEquals(Set.of("view","activate"),page.content().getLast().allowedActions());
-        policies.add(new PolicyModel.Policy("deny-activate",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.activate")).action()),("workflow-instance"),
+        policies.add(new PolicyModel.Policy("deny-activate",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.activate")).action()),("workflow-instance"),
             PolicyModel.Effect.DENY,new PolicyModel.Constant(true),Set.of()));
         releases.bootstrapIsolatedValidation(3,new PolicyRelease(4,policies,List.of()),"isolated-fixture");
         assertEquals(Set.of("view"),query.query(request).content().getLast().allowedActions());
@@ -1118,9 +1125,9 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertEquals(1,query.query(new com.tiny.platform.workflow.api.WorkflowInstanceQuery("instance-1","native_review","active",0,10)).totalElements());
         assertEquals(0,query.query(new com.tiny.platform.workflow.api.WorkflowInstanceQuery("' OR 1=1 --",null,null,0,10)).totalElements());
         releases.bootstrapIsolatedValidation(2, new PolicyRelease(3, List.of(
-            new PolicyModel.Policy("allow", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"),
+            new PolicyModel.Policy("allow", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"),
                 PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true),Set.of()),
-            new PolicyModel.Policy("deny-suspended", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"),
+            new PolicyModel.Policy("deny-suspended", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"),
                 PolicyModel.Effect.DENY, new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"suspended")),new PolicyModel.Flag(true)),Set.of())),List.of()),"isolated-fixture");
         assertEquals(1, query.query(new com.tiny.platform.workflow.api.WorkflowInstanceQuery(null,null,null,0,10)).totalElements());
         jdbc.update("UPDATE role_assignment SET status='REVOKED'");
@@ -1148,12 +1155,12 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     private void allowHistory(long epoch) {
         jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (104,?,TRUE,1),(105,?,TRUE,1)",
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-history-instance.list")).action()), ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-history-task.list")).action()));
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-history-instance.list")).action()), ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-history-task.list")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,104,1),(1,105,1)");
         releases.bootstrapIsolatedValidation(epoch, new PolicyRelease(epoch+1,List.of(
-            new PolicyModel.Policy("history-instance",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-history-instance.list")).action()),("workflow-history-instance"),
+            new PolicyModel.Policy("history-instance",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-history-instance.list")).action()),("workflow-history-instance"),
                 PolicyModel.Effect.ALLOW,new PolicyModel.Same((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")),(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"actorId"))),Set.of()),
-            new PolicyModel.Policy("history-task",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-history-task.list")).action()),("workflow-history-task"),
+            new PolicyModel.Policy("history-task",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-history-task.list")).action()),("workflow-history-task"),
                 PolicyModel.Effect.ALLOW,new PolicyModel.Same((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")),(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"actorId"))),Set.of())),List.of()),"isolated-fixture");
     }
     @Test void historicalQueriesKeepActorTenantAndPageConstraintsWithoutLiveDefinitions() {
@@ -1191,12 +1198,12 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM role_permission",Integer.class));
     }
     private void allowDeletion(long epoch) {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (106,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.delete")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (106,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.delete")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,106,1)");
         releases.bootstrapIsolatedValidation(epoch,new PolicyRelease(epoch+1,List.of(
-            new PolicyModel.Policy("delete-instance",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.delete")).action()),("workflow-instance"),
+            new PolicyModel.Policy("delete-instance",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.delete")).action()),("workflow-instance"),
                 PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()),
-            new PolicyModel.Policy("complete-task",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()),("workflow-task"),
+            new PolicyModel.Policy("complete-task",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()),("workflow-task"),
                 PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of())),List.of()),"isolated-fixture");
     }
     private void taskTerminationExecutor(org.camunda.bpm.engine.RuntimeService runtime) {
@@ -1227,7 +1234,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         }
     }
     private PolicyRelease release(long epoch, PolicyModel.Effect effect) {
-        return new PolicyRelease(epoch, List.of(new PolicyModel.Policy("claim-active", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.claim")).action()),
+        return new PolicyRelease(epoch, List.of(new PolicyModel.Policy("claim-active", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.claim")).action()),
             ("workflow-task"), effect, new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"unassigned")),new PolicyModel.Flag(true)),Set.of())),List.of());
     }
     private void migrate(String file) throws Exception {
@@ -1290,7 +1297,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         addCompletionGrantSource();
         jdbc.update("UPDATE ACT_RU_TASK SET ASSIGNEE_='7'");
         releases.bootstrapIsolatedValidation(1, new PolicyRelease(2, List.of(new PolicyModel.Policy("complete-active", scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
             PolicyModel.Effect.ALLOW, new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"assigneeId")), new PolicyModel.Text("7")), Set.of())), List.of()), "isolated-fixture");
         doAnswer(invocation -> { jdbc.update("DELETE FROM ACT_RU_TASK WHERE ID_=?", invocation.getArgument(0, String.class)); return null; })
             .when(tasks).complete(anyString(), anyMap());
@@ -1306,7 +1313,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         verify(tasks, never()).complete(anyString(), anyMap());
         jdbc.update("UPDATE ACT_RU_TASK SET ASSIGNEE_='7'");
         releases.bootstrapIsolatedValidation(1, new PolicyRelease(2, List.of(new PolicyModel.Policy("complete-deny", scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
             PolicyModel.Effect.DENY, new PolicyModel.Constant(true), Set.of())), List.of()), "isolated-fixture");
         assertThrows(PbacExecutionService.AuthorizationRejected.class, () -> completionExecutor.complete("task-1", java.util.Map.of()));
         verify(tasks, never()).complete(anyString(), anyMap());
@@ -1314,7 +1321,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
 
     private void addCompletionGrantSource() {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (2,?,TRUE,1)", ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (2,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,2,1)");
     }
 
@@ -1331,7 +1338,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         addCompletionGrantSource();
         jdbc.update("UPDATE ACT_RU_TASK SET ASSIGNEE_='7'");
         releases.bootstrapIsolatedValidation(1, new PolicyRelease(2, List.of(new PolicyModel.Policy("complete", scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
             PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true), Set.of())), List.of()), "isolated-fixture");
         doAnswer(invocation -> { jdbc.update("DELETE FROM ACT_RU_TASK WHERE ID_=?", invocation.getArgument(0, String.class)); return null; })
             .when(tasks).complete(anyString(), anyMap());
@@ -1374,7 +1381,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     @Test void actualControllerPropagatesPolicyDenialBeforeBusinessValidation() {
         allowCompletion();
         releases.bootstrapIsolatedValidation(2, new PolicyRelease(3, List.of(new PolicyModel.Policy("deny", scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"), PolicyModel.Effect.DENY,
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"), PolicyModel.Effect.DENY,
             new PolicyModel.Constant(true), Set.of())), List.of()), "isolated-fixture");
         var business = mock(com.tiny.platform.infrastructure.workflow.service.WorkflowBusinessRequestService.class);
         assertThrows(org.springframework.security.access.AccessDeniedException.class,
@@ -1435,10 +1442,10 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
 
     private void allowQuery(PolicyModel.Condition condition) {
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (3,?,TRUE,1)", ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.list")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (3,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.list")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,3,1)");
         releases.bootstrapIsolatedValidation(1, new PolicyRelease(2, List.of(new PolicyModel.Policy("read", scope,
-            ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"), PolicyModel.Effect.ALLOW, condition, Set.of())), List.of()), "isolated-fixture");
+            ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"), PolicyModel.Effect.ALLOW, condition, Set.of())), List.of()), "isolated-fixture");
     }
 
     private void queryRows() {
@@ -1456,14 +1463,14 @@ class WorkflowTaskClaimPbacMySqlIT {
         var request=new com.tiny.platform.workflow.api.WorkflowTaskQuery(null,null,null,null,0,20);
         assertTrue(executor.query(request).content().stream().allMatch(item->item.allowedActions().equals(Set.of("view"))));
         var policies=new ArrayList<>(releases.readActive().policies());
-        for(String action:List.of(((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.claim")).action()),((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()))) {
+        for(String action:List.of(((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.claim")).action()),((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()))) {
             policies.add(new PolicyModel.Policy(action,scope,action,("workflow-task"),PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()));
         }
         releases.bootstrapIsolatedValidation(2,new PolicyRelease(3,policies,List.of()),"isolated-fixture");
         var page=executor.query(request);
         assertEquals(Set.of("view","claim"),page.content().stream().filter(item->item.id().equals("task-unassigned")).findFirst().orElseThrow().allowedActions());
         assertEquals(Set.of("view"),page.content().getFirst().allowedActions());
-        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (2,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()));
+        jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (2,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()));
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,2,1)");
         page=executor.query(request);
         assertEquals(Set.of("view","complete"),page.content().getFirst().allowedActions());
@@ -1477,9 +1484,9 @@ class WorkflowTaskClaimPbacMySqlIT {
     @Test void taskActionProjectionHonorsDenyAndMissingObjectFacts() {
         queryRows(); allowQuery(new PolicyModel.Constant(true));
         var policies=new ArrayList<>(releases.readActive().policies());
-        policies.add(new PolicyModel.Policy("claim-allow",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.claim")).action()),("workflow-task"),
+        policies.add(new PolicyModel.Policy("claim-allow",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.claim")).action()),("workflow-task"),
             PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()));
-        policies.add(new PolicyModel.Policy("claim-deny",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.claim")).action()),("workflow-task"),
+        policies.add(new PolicyModel.Policy("claim-deny",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.claim")).action()),("workflow-task"),
             PolicyModel.Effect.DENY,new PolicyModel.Constant(true),Set.of()));
         releases.bootstrapIsolatedValidation(2,new PolicyRelease(3,policies,List.of()),"isolated-fixture");
         var request=new com.tiny.platform.workflow.api.WorkflowTaskQuery(null,null,null,"unassigned",0,20);
@@ -1488,6 +1495,16 @@ class WorkflowTaskClaimPbacMySqlIT {
         releases.bootstrapIsolatedValidation(3,new PolicyRelease(4,policies,List.of()),"isolated-fixture");
         jdbc.update("UPDATE ACT_RU_TASK SET PROC_DEF_ID_=NULL WHERE ID_='task-unassigned'");
         assertEquals(Set.of("view"),queryExecutor(audit::add).query(request).content().getFirst().allowedActions());
+    }
+
+    @Test void taskQueryRestrictsResultsToOneAssignedTask() {
+        queryRows();
+        allowQuery(new PolicyModel.Equal(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "taskId"),
+            new PolicyModel.Text("task-1")));
+        var page = queryExecutor(audit::add).query(
+            new com.tiny.platform.workflow.api.WorkflowTaskQuery(null, null, "7", null, 0, 20));
+        assertEquals(1, page.totalElements());
+        assertEquals("task-1", page.content().getFirst().id());
     }
 
     @Test void taskQueryPushesSelfPolicyBeforeCountAndPagination() {
@@ -1530,9 +1547,9 @@ class WorkflowTaskClaimPbacMySqlIT {
         jdbc.update("UPDATE ACT_RU_TASK SET SUSPENSION_STATE_=2 WHERE ID_='task-2'");
         jdbc.update("UPDATE ACT_RU_TASK SET SUSPENSION_STATE_=3 WHERE ID_='task-hidden'");
         releases.bootstrapIsolatedValidation(2, new PolicyRelease(3, List.of(
-            new PolicyModel.Policy("allow", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"),
+            new PolicyModel.Policy("allow", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"),
                 PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true), Set.of()),
-            new PolicyModel.Policy("deny-suspended", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"),
+            new PolicyModel.Policy("deny-suspended", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"),
                 PolicyModel.Effect.DENY, new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"suspended")), new PolicyModel.Flag(true)), Set.of())), List.of()), "isolated-fixture");
         var adapter = new com.tiny.platform.workflow.camunda7.CamundaProcessEngineService();
         org.springframework.test.util.ReflectionTestUtils.setField(adapter, "taskQueryExecutor", queryExecutor(audit::add));
@@ -1635,7 +1652,7 @@ class WorkflowTaskClaimPbacMySqlIT {
             jdbc.execute("CREATE TABLE workflow_business_probe (task_id VARCHAR(64) PRIMARY KEY)");
             releases.bootstrapIsolatedValidation(2, new PolicyRelease(3, List.of(
                 release(3, PolicyModel.Effect.ALLOW).policies().getFirst(),
-                new PolicyModel.Policy("complete", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
+                new PolicyModel.Policy("complete", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
                     PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true), Set.of())), List.of()), "isolated-fixture");
             executor = new WorkflowTaskClaimExecutor(source, manager, releases,
                 new JdbcTenantRoleGrantFence(source, ZoneOffset.UTC, clock), REGISTRY, clock,
@@ -1671,7 +1688,7 @@ class WorkflowTaskClaimPbacMySqlIT {
             assertFalse(runtime.createProcessInstanceQuery().processInstanceId(instance.getId()).singleResult().isSuspended());
             releases.bootstrapIsolatedValidation(4, new PolicyRelease(5, List.of(
                 release(5, PolicyModel.Effect.ALLOW).policies().getFirst(),
-                new PolicyModel.Policy("complete", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
+                new PolicyModel.Policy("complete", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
                     PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true), Set.of())), List.of()), "isolated-fixture");
             failAudit = true;
             assertThrows(IllegalStateException.class, () -> executor.claim(taskId));
@@ -1679,16 +1696,16 @@ class WorkflowTaskClaimPbacMySqlIT {
             failAudit = false;
             executor.claim(taskId);
             assertEquals("7", tasks.createTaskQuery().taskId(taskId).singleResult().getAssignee());
-            jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (3,?,TRUE,1)", ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.list")).action()));
+            jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (3,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.list")).action()));
             jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,3,1)");
-            jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (103,?,TRUE,1)", ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.list")).action()));
+            jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (103,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.list")).action()));
             jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,103,1)");
             releases.bootstrapIsolatedValidation(5, new PolicyRelease(6, List.of(
-                new PolicyModel.Policy("instance-read", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"),
+                new PolicyModel.Policy("instance-read", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-instance.list")).action()), ("workflow-instance"),
                     PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true), Set.of()),
-                new PolicyModel.Policy("read", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"),
+                new PolicyModel.Policy("read", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"),
                     PolicyModel.Effect.ALLOW, new PolicyModel.Same((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")), (new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"assigneeId"))), Set.of()),
-                new PolicyModel.Policy("complete", scope, ((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
+                new PolicyModel.Policy("complete", scope, ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.complete")).action()), ("workflow-task"),
                     PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true), Set.of())), List.of()), "isolated-fixture");
             assertEquals(taskId, queryExecutor(audit::add).query(
                 new com.tiny.platform.workflow.api.WorkflowTaskQuery(null,null,null,null,0,20)).content().getFirst().id());
@@ -1732,10 +1749,10 @@ class WorkflowTaskClaimPbacMySqlIT {
             assertEquals(1,tasks.createTaskQuery().taskId(rejectedTask).count());
             // Fixture-only disposal of this just-created instance; not an application command.
             runtime.deleteProcessInstance(rejected.getId(),"owned generic fixture disposal");
-            jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (170,?,TRUE,1)",((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.start")).action()));
+            jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (170,?,TRUE,1)",((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.start")).action()));
             jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,170,1)");
             releases.bootstrapIsolatedValidation(8,new PolicyRelease(9,List.of(new PolicyModel.Policy(
-                "start",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("workflow-definition.start")).action()),("workflow-definition"),
+                "start",scope,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-definition.start")).action()),("workflow-definition"),
                 PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of())),List.of()),"isolated-fixture");
             var start=startExecutor(runtime,engine.getIdentityService());
             assertThrows(IllegalStateException.class,()->start.execute("native_review",command->{

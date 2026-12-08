@@ -42,10 +42,14 @@ export type RequestIdempotencyOptions = {
 export type TinyRequestConfig = AxiosRequestConfig & {
   /** The GET consumer renders a retry for a client-side timeout. */
   readTimeoutLocally?: boolean
+  /** Keep a background export receipt visible when its file cannot be served. */
+  nativeExportDownloadErrorsLocally?: boolean
   /** Only native demo create/update form rejections stay local; authentication failures stay global. */
   nativeDemoDraftErrorsLocally?: boolean
   /** Result checks preserve unresolved drafts; this flag never proves a prior write was rejected. */
   nativeDemoResultErrorsLocally?: boolean
+  /** The create receipt has already been confirmed before this optional list refresh. */
+  nativeDemoListAfterCreate?: boolean
   /** Preserve a policy proposal/review draft on rejected writes; never converts rejection to success. */
   resourceWriteErrorsLocally?: boolean
   policyPublicationWriteErrorsLocally?: boolean
@@ -79,6 +83,16 @@ const nativeDemoDraftRejections = new WeakMap<object, string>()
 const nativeDemoContextErrors = new Set(['missing_tenant', 'invalid_tenant', 'invalid_scope', 'invalid_active_scope',
   'tenant_unavailable', 'tenant_mismatch', 'tenant_decommissioned', 'tenant_frozen', 'token_revoked', 'stale_permissions',
   'authorization_refresh_required', 'active_scope_switch_requires_session_principal', 'bearer_subject_user_mismatch'])
+export function isDeniedDemoListAfterCreate(error: any): boolean {
+  const config = error?.config as TinyRequestConfig | undefined
+  const data = error?.response?.data
+  return config?.nativeDemoListAfterCreate === true && config.method?.toLowerCase() === 'get'
+    && (config.url === '/demo/export-usage' || config.url === '/demo/export-usage/edit-candidates')
+    && error.response?.status === 403
+    && ['', 'about:blank'].includes(readProblemErrorCode(data))
+    && !isTokenRevokedError(error) && !isStalePermissionsError(error)
+    && ['NO_COMPLETE_AUTHORIZATION', 'EXPLICIT_DENY', 'PLATFORM_CONSTRAINT'].includes(data?.reason)
+}
 function nativeDemoDraftTarget(error: any): string | undefined {
   const config = error?.config as TinyRequestConfig | undefined
   if (config?.nativeDemoDraftErrorsLocally !== true || config.method?.toLowerCase() !== 'post'
@@ -374,9 +388,10 @@ service.interceptors.response.use(
       return Promise.reject(error)
     }
 
+    if (isDeniedDemoListAfterCreate(error)) return Promise.reject(error)
     const nativeDemoTarget = nativeDemoDraftTarget(error)
     if (nativeDemoTarget && nativeDemoTarget.includes('generate') && [404, 408, 429, 500, 502, 503, 504].includes(error.response?.status)) {
-      error.message = extractErrorFromAxios(error, '原生成请求结果尚未确认，请读取原计划；当前草稿已保留')
+      error.message = extractErrorFromAxios(error, '本次生成请求已保留，正在核对提交结果。')
       return Promise.reject(error)
     }
     if (nativeDemoTarget && [400, 403, 409].includes(error.response?.status)) {
@@ -728,6 +743,11 @@ service.interceptors.response.use(
       return Promise.reject(error)
     }
 
+    if (error.response?.status === 404 && error.config?.method?.toLowerCase() === 'get'
+      && /^\/demo\/export-usage\/[1-9][0-9]*\?approvalInstanceId=[A-Za-z0-9_-]{1,64}$/.test(error.config.url || '')) {
+      return Promise.reject(error)
+    }
+
     // 处理404未找到错误
     if (error.response?.status === 404) {
       const requestUrl = error.config?.url || currentPath
@@ -757,12 +777,27 @@ service.interceptors.response.use(
       return Promise.reject(error)
     }
 
+    const localExportDownload = error.config?.nativeExportDownloadErrorsLocally === true
+      && error.config?.method?.toLowerCase() === 'get'
+      && /^\/export\/task\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/download$/.test(error.config.url || '')
+    if (localExportDownload && [500, 502, 503, 504].includes(error.response?.status ?? 0)) {
+      return Promise.reject(error)
+    }
+
     // 处理500服务器错误
     if (error.response?.status === 500) {
       const requestUrl = error.config?.url || currentPath
-      const errorMessage =
-        error.response?.data?.message || error.response?.data?.detail || '服务器内部错误'
-      const traceId = getTraceId()
+      let problem = error.response.data
+      if (problem instanceof Blob && problem.type.split(';')[0] === 'application/problem+json'
+        && problem.size <= 65_536) {
+        try {
+          problem = JSON.parse(await problem.text())
+        } catch {
+          problem = undefined
+        }
+      }
+      const errorMessage = problem?.message || problem?.detail || '服务器内部错误'
+      const traceId = getTraceId() || (typeof problem?.traceId === 'string' ? problem.traceId : null)
       console.error(
         '[500] 检测到 500 错误，URL:',
         requestUrl,
@@ -828,6 +863,10 @@ service.interceptors.response.use(
       if (error.code === 'ERR_CANCELED' || xhrAborted || isAbortError(error)) return Promise.reject(error)
       const failure = classifyServiceThrownError(error).code
       if (failure === 'timeout' || failure === 'network_error') {
+        if (nativeDemoTarget?.includes('generate')) {
+          error.message = '本次生成请求已保留，正在核对提交结果。'
+          return Promise.reject(error)
+        }
         const localTimeout = failure === 'timeout' && error.config?.readTimeoutLocally === true
           && error.config.method?.toLowerCase() === 'get'
         if (localTimeout || optionalProjection || localRoleAuthorizationRecheck || localRoleApprovalOptions || localNativeResult) {

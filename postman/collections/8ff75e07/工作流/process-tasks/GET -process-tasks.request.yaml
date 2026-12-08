@@ -23,7 +23,7 @@ description: |2-
 
   此请求模板未配置请求体。
 
-  前端调用契约：Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。content[].id 为任务 ID。
+  前端调用契约：Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。查询本人已指派待办时使用当前登录人的 assignee 和 status=assigned，已启用指派授权的流程返回本人被直接指派的有效任务，以及当前平台角色有资格办理的共享候选任务。content[].id 为任务 ID。
 
   使用同源会话。示例使用虚构数据。
 

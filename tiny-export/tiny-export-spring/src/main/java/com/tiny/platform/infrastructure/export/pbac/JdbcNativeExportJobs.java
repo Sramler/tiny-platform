@@ -26,7 +26,7 @@ final class JdbcNativeExportJobs {
         return locked;
     }
     Optional<Job> byCommand(UUID command){transaction();return jdbc.query("SELECT * FROM pbac_export_job WHERE command_id=:id FOR UPDATE",Map.of("id",command.toString()),(rs,n)->map(rs)).stream().findFirst();}
-    void insert(Job job,long reservation,String originTraceparent){
+    void insert(Job job,long reservation,String originTraceparent,boolean synchronous){
         transaction();if(reservation<1||reservation>2_147_483_648L)throw new IllegalArgumentException("Bounded total job storage reservation required");
         if(!job.status().equals("PREPARING") || job.delegationId()!=null || job.leaseOwner()!=null || job.leaseToken()!=0 || job.subjectId()<1
             || !(job.scopeType().equals("PLATFORM")&&job.scopeId()==null || job.scopeType().equals("TENANT")&&job.scopeId()!=null&&job.scopeId()>0)
@@ -34,7 +34,23 @@ final class JdbcNativeExportJobs {
         var values=new HashMap<String,Object>();values.put("reservation",reservation);values.put("id",job.id().toString());values.put("command",job.commandId().toString());values.put("subject",job.subjectId());values.put("scope",job.scopeType());values.put("scopeId",job.scopeId());
         values.put("request",job.request());values.put("requestHash",sha(job.requestHash()));values.put("execution",job.execution());values.put("inputHash",sha(job.inputHash()));values.put("expires",civil(job.expiresAt()));
         values.put("originTraceparent", originTraceparent);
-        one(jdbc.update("INSERT INTO pbac_export_job(id,command_id,subject_id,scope_type,scope_id,storage_reservation_bytes,request_document,request_hash,execution_document,input_hash,status,expires_at,origin_traceparent) VALUES(:id,:command,:subject,:scope,:scopeId,:reservation,:request,:requestHash,:execution,:inputHash,'PREPARING',:expires,:originTraceparent)",values));
+        values.put("deliveryState", synchronous ? "SYNC_OPEN" : null);
+        one(jdbc.update("INSERT INTO pbac_export_job(id,command_id,subject_id,scope_type,scope_id,storage_reservation_bytes,request_document,request_hash,execution_document,input_hash,status,expires_at,origin_traceparent,delivery_state) VALUES(:id,:command,:subject,:scope,:scopeId,:reservation,:request,:requestHash,:execution,:inputHash,'PREPARING',:expires,:originTraceparent,:deliveryState)",values));
+    }
+    String deliveryState(Job locked) {
+        transaction();
+        return jdbc.queryForObject("SELECT delivery_state FROM pbac_export_job WHERE id=:id FOR UPDATE",
+            Map.of("id", locked.id().toString()), String.class);
+    }
+    void recordDelivery(Job locked, String previous, String next) {
+        transaction();
+        var parameters = new org.springframework.jdbc.core.namedparam.MapSqlParameterSource()
+            .addValue("id", locked.id().toString()).addValue("epoch", locked.leaseToken())
+            .addValue("status", locked.status()).addValue("previous", previous).addValue("next", next);
+        one(jdbc.update("""
+            UPDATE pbac_export_job SET delivery_state=:next
+            WHERE id=:id AND lease_token=:epoch AND status=:status AND delivery_state <=> :previous
+            """, parameters));
     }
     void attach(Job job,UUID delegation,Instant originalUntil){
         transaction();if(!clock.instant().isBefore(originalUntil) || originalUntil.isAfter(job.expiresAt()))throw new IllegalArgumentException("Original native authority deadline required");
@@ -45,7 +61,7 @@ final class JdbcNativeExportJobs {
         transaction();Instant now=clock.instant();if(duration.isNegative() || duration.isZero() || duration.compareTo(Duration.ofMinutes(2))>0 || locked.delegationId()==null || locked.authorityUntil()==null
             || !now.isBefore(locked.authorityUntil()) || !now.isBefore(locked.expiresAt()) || !locked.status().equals("PENDING")||locked.leaseToken()!=0||locked.leaseOwner()!=null)throw new IllegalStateException("Native export lease cannot be claimed");
         Instant until=min(now.plus(duration),min(locked.authorityUntil(),locked.expiresAt()));long next=Math.addExact(locked.leaseToken(),1);
-        one(jdbc.update("UPDATE pbac_export_job SET status='RUNNING',lease_owner=:worker,lease_token=:token,lease_until=:until,file_key=NULL,file_sha256=NULL,file_size=NULL,manifest_sha256=NULL,row_count=0 WHERE id=:id AND lease_token=:old",
+        one(jdbc.update("UPDATE pbac_export_job SET status='RUNNING',lease_owner=:worker,lease_token=:token,lease_until=:until,file_key=NULL,file_sha256=NULL,file_size=NULL,manifest_sha256=NULL,row_count=0 WHERE id=:id AND lease_token=:old AND (delivery_state IS NULL OR delivery_state='SYNC_OPEN')",
             Map.of("worker",worker.toString(),"token",next,"until",civil(until),"id",locked.id().toString(),"old",locked.leaseToken())));
         // First physical epoch starts from an empty fixed plan. An expired RUNNING epoch is independently failed and cleaned.
         if(jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_manifest WHERE job_id=:id FOR SHARE",Map.of("id",locked.id().toString()),Long.class)!=0||jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_artifact WHERE job_id=:id FOR SHARE",Map.of("id",locked.id().toString()),Long.class)!=0)throw new IllegalStateException("First native physical epoch must not adopt residual output");
@@ -68,7 +84,7 @@ final class JdbcNativeExportJobs {
     }
     void publish(Job job,UUID worker,long token,UUID artifact,String hash,long bytes,String manifest,long rows){
         requireLease(job,worker,token);if(bytes<1 || rows<0 || !Objects.equals(job.artifactId(),artifact) || !Objects.equals(job.fileSha256(),sha(hash)) || !Objects.equals(job.fileSize(),bytes))throw new IllegalStateException("Verified native artifact receipt required");
-        one(jdbc.update("UPDATE pbac_export_job SET status='PUBLISHED',manifest_sha256=:manifest,row_count=:rows,lease_owner=NULL,lease_until=NULL WHERE id=:id AND status='RUNNING' AND lease_owner=:owner AND lease_token=:token",
+        one(jdbc.update("UPDATE pbac_export_job SET status='PUBLISHED',manifest_sha256=:manifest,row_count=:rows,lease_owner=NULL,lease_until=NULL WHERE id=:id AND status='RUNNING' AND lease_owner=:owner AND lease_token=:token AND (delivery_state IS NULL OR delivery_state='SYNC_OPEN')",
             Map.of("manifest",sha(manifest),"rows",rows,"id",job.id().toString(),"owner",worker.toString(),"token",token)));
     }
     private Job map(ResultSet rs)throws SQLException{return new Job(UUID.fromString(rs.getString("id")),UUID.fromString(rs.getString("command_id")),rs.getLong("subject_id"),rs.getString("scope_type"),nullableLong(rs,"scope_id"),rs.getString("request_document"),rs.getString("request_hash"),rs.getString("execution_document"),rs.getString("input_hash"),uuid(rs,"delegation_id"),rs.getString("status"),uuid(rs,"lease_owner"),rs.getLong("lease_token"),instant(rs,"lease_until"),instant(rs,"authority_until"),uuid(rs,"file_key"),rs.getString("file_sha256"),nullableLong(rs,"file_size"),rs.getString("manifest_sha256"),rs.getLong("row_count"),instant(rs,"expires_at"));}

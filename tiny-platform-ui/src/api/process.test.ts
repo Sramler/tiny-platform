@@ -36,14 +36,14 @@ describe('process API (read & validate)', () => {
     })
   })
 
-  it('rejects tenant-only deployment reads/deletes and definition delete before platform requests', async () => {
+  it('allows platform deployment operations while keeping definition delete tenant-only', async () => {
     configureWorkflowUi({request:requestMocks,getCurrentPrincipal:()=>({id:'7',activeScopeType:'PLATFORM'}),getCurrentUser:async()=>({id:'7',username:'admin'})})
     const {processApi,deploymentApi}=await import('@tiny-platform/workflow-ui/api')
-    expect(()=>deploymentApi.getDeployments()).toThrow('租户作用域')
-    expect(()=>deploymentApi.deleteDeployment('d1')).toThrow('租户作用域')
+    await deploymentApi.getDeployments()
+    await deploymentApi.deleteDeployment('d1')
     expect(()=>processApi.deleteProcessDefinition('d1')).toThrow('租户作用域')
-    expect(requestMocks.get).not.toHaveBeenCalled()
-    expect(requestMocks.delete).not.toHaveBeenCalled()
+    expect(requestMocks.get).toHaveBeenCalledWith('/process/deployments', { params: {} })
+    expect(requestMocks.delete).toHaveBeenCalledExactlyOnceWith('/process/deployment/d1')
   })
 
   describe('processApi', () => {

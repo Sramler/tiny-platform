@@ -7,7 +7,10 @@ import java.util.Set;
 /** Explicit independent workload-source governance; no runtime credential is accepted from a browser. */
 public interface WorkloadSourceUseCase {
     record Grant(String scopeType,Long scopeId,String action,String resourceType,String conditionDocument) {}
-    record Propose(String principalId,long expectedHeadRevision,Instant startsAt,Instant endsAt,List<Grant> grants) {
+    record Propose(String principalId,long expectedHeadRevision,Instant startsAt,Instant endsAt,List<Grant> grants,boolean untilRevoked) {
+        public Propose(String principalId,long expectedHeadRevision,Instant startsAt,Instant endsAt,List<Grant> grants) {
+            this(principalId,expectedHeadRevision,startsAt,endsAt,grants,false);
+        }
         public Propose { grants=List.copyOf(grants); }
     }
     record Approve(String definitionSha256,long expectedHeadRevision) {}

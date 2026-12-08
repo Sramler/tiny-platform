@@ -37,7 +37,7 @@
                     </a-button>
                     <a-tooltip title="刷新">
                         <span class="action-icon" @click="throttledRefresh">
-                            <ReloadOutlined :spin="refreshing" />
+                            <ReloadOutlined :spin="loading" />
                         </span>
                     </a-tooltip>
                     <a-tooltip :title="showSortTooltip ? '关闭排序提示' : '开启排序提示'">
@@ -81,7 +81,8 @@
                 </div>
             </div>
 
-            <div class="table-container" ref="tableContentRef">
+            <a-alert v-if="listError" type="warning" show-icon :message="listError" />
+            <div v-else class="table-container" ref="tableContentRef">
                 <div class="table-scroll-container" ref="tableScrollContainerRef">
                     <a-table :columns="columns" :data-source="pagedTasks" :pagination="false" :row-key="rowKey" bordered
                         :loading="loading" @change="handleTableChange" :scroll="{ x: 1700, y: tableBodyHeight }"
@@ -93,8 +94,9 @@
                                 </a-tag>
                             </template>
                             <template v-else-if="column.dataIndex === 'progress'">
-                                <a-progress :percent="record.progress ?? 0" size="small"
-                                    :status="record.status === 'FAILED' ? 'exception' : record.status === 'PUBLISHED' ? 'success' : 'active'" />
+                                <a-progress v-if="record.progress != null" :percent="record.progress" size="small"
+                                    :status="taskProgressStatus(record.status)" />
+                                <span v-else>{{ progressText(record) }}</span>
                             </template>
                             <template v-else-if="isDateColumn(column.dataIndex)">
                                 {{ formatDateTime(getRecordDateValue(record, column.dataIndex)) }}
@@ -147,8 +149,9 @@
                     {{ exportPhaseLabel(currentTask.retentionReason, currentTask.retentionNextAt) }}
                 </a-descriptions-item>
                 <a-descriptions-item label="进度" :span="2">
-                    <a-progress :percent="currentTask.progress ?? 0"
-                        :status="currentTask.status === 'FAILED' ? 'exception' : currentTask.status === 'PUBLISHED' ? 'success' : 'active'" />
+                    <a-progress v-if="currentTask.progress != null" :percent="currentTask.progress"
+                        :status="taskProgressStatus(currentTask.status)" />
+                    <span v-else>{{ progressText(currentTask) }}</span>
                 </a-descriptions-item>
                 <a-descriptions-item label="总行数">{{ currentTask.totalRows ?? '-' }}</a-descriptions-item>
                 <a-descriptions-item label="已处理行">{{ currentTask.processedRows ?? '-' }}</a-descriptions-item>
@@ -166,11 +169,12 @@
 </template>
 
 <script setup lang="ts">
+import { downloadExportFile } from './downloadExportFile'
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuth } from '@tiny-platform/ui-infrastructure/auth/auth'
 import { runtimeAuthorities } from '@tiny-platform/ui-infrastructure/auth/runtimeIdentity'
-import { exportApi, exportDownload, type ExportTask } from '@tiny-platform/export-ui/api/export'
+import { exportApi, exportDownload, isExportTaskId, type ExportTask } from '@tiny-platform/export-ui/api/export'
 import { ReloadOutlined, SettingOutlined, HolderOutlined, EyeOutlined, DownloadOutlined, PoweroffOutlined, PlusOutlined } from '@ant-design/icons-vue'
 import VueDraggable from 'vuedraggable'
 import { message } from 'ant-design-vue'
@@ -183,7 +187,8 @@ import {
     filterTasks,
     formatDateTime,
     paginateTasks,
-    statusLabel
+    statusLabel,
+    taskProgressStatus
 } from './taskUtils'
 import { ACTIVE_SCOPE_CHANGED_EVENT } from '@tiny-platform/ui-infrastructure/utils/activeScopeEvents'
 
@@ -210,6 +215,7 @@ const statusOptions = [
     { label: '排队中', value: 'PENDING' },
     { label: '运行中', value: 'RUNNING' },
     { label: '已发布', value: 'PUBLISHED' },
+    { label: '已下载', value: 'DELIVERED' },
     { label: '失败', value: 'FAILED' },
     { label: '已过期', value: 'EXPIRED' }
 ]
@@ -219,6 +225,7 @@ const statusColorMap: Record<string, string> = {
     PENDING: 'blue',
     RUNNING: 'geekblue',
     PUBLISHED: 'green',
+    DELIVERED: 'green',
     FAILED: 'red',
     EXPIRED: 'orange'
 }
@@ -230,21 +237,15 @@ const query = ref({
 })
 
 const rawTasks = ref<ExportTask[]>([])
+const listError = ref('')
 const loading = ref(false)
-const refreshing = ref(false)
 const showSortTooltip = ref(true)
 const createDrawerVisible = ref(false)
 
-const tableLocale = computed(() => {
-    if (showSortTooltip.value) {
-        return {
-            triggerDesc: '点击降序',
-            triggerAsc: '点击升序',
-            cancelSort: '取消排序'
-        }
-    }
-    return undefined
-})
+const tableLocale = computed(() => ({
+    ...(loading.value ? { emptyText: '正在加载导出任务…' } : {}),
+    ...(showSortTooltip.value ? { triggerDesc: '点击降序', triggerAsc: '点击升序', cancelSort: '取消排序' } : {})
+}))
 
 const pagination = ref({
     current: 1,
@@ -391,6 +392,10 @@ function getRecordDateValue(record: Record<string, any>, dataIndex: unknown) {
     return value ?? undefined
 }
 
+function progressText(task: { processedRows?: string | null }) {
+    return task.processedRows == null ? '—' : `已处理 ${task.processedRows} 行`
+}
+
 function resetColumnOrder() {
     allColumns.value = [...INITIAL_COLUMNS]
     draggableColumns.value = [...INITIAL_COLUMNS]
@@ -408,21 +413,28 @@ async function loadData() {
     const captured = context.value, request = ++generation
     loading.value = true
     try {
-        const res = await exportApi.listTasks(platform.value)
+        const rows = await exportApi.listTasks(platform.value)
         if (!current(captured, request)) return
-        const rows = Array.isArray(res) ? res : []
+        if (!Array.isArray(rows)) throw new Error('任务列表响应格式错误')
         if (rows.some(row => platform.value ? row.tenantId != null : String(row.tenantId) !== String(user.value?.activeTenantId))) throw new Error('任务上下文已变化')
-        rawTasks.value = rows
+        const delivered = new Set(rawTasks.value.filter(row => row.status === 'DELIVERED').map(row => row.taskId))
+        rawTasks.value = rows.map(row => row.status === 'PUBLISHED' && delivered.has(row.taskId)
+            ? { ...row, status: 'DELIVERED' }
+            : row)
         pagination.value.total = rawTasks.value.length
+        listError.value = ''
+        if (currentTask.value && !rows.some(row => row.taskId === currentTask.value?.taskId)) handleDrawerClose()
     } catch (error: any) {
         if (!current(captured, request)) return
         rawTasks.value = []
         pagination.value.total = 0
+        handleDrawerClose()
         if (error?.response?.status === 409) {
-            handleDrawerClose()
-            message.warning('导出任务状态已变化，请刷新列表')
+            listError.value = '导出任务状态已变化，请刷新列表'
+        } else if (error?.response?.status === 403) {
+            listError.value = '当前无权查看导出任务列表'
         } else {
-            message.error('加载导出任务失败: ' + (error?.message || '未知错误'))
+            listError.value = '导出任务列表加载失败，请刷新重试'
         }
     } finally {
         if (current(captured, request)) loading.value = false
@@ -444,20 +456,7 @@ function handleReset() {
 
 const throttledReset = useThrottle(handleReset, 800)
 
-async function handleRefresh() {
-    refreshing.value = true
-    loading.value = true
-    await loadData().catch(() => {
-        /* 错误提示在 loadData 内处理 */
-    }).finally(() => {
-        setTimeout(() => {
-            refreshing.value = false
-        }, 800)
-        loading.value = false
-    })
-}
-
-const throttledRefresh = useThrottle(handleRefresh, 1000)
+const throttledRefresh = useThrottle(loadData, 1000)
 
 function handleCreate() {
     createDrawerVisible.value = true
@@ -532,24 +531,27 @@ function rowKey(record: ExportTask & { id?: string }) {
 }
 
 async function handleDownload(record: ExportTask | Record<string, unknown>) {
-    if (typeof record.taskId !== 'string' || (platform.value ? record.tenantId != null : String(record.tenantId) !== String(user.value?.activeScopeId))) return
-    if (!canDownload.value || record.status !== 'PUBLISHED' || downloading.value.has(record.taskId)) return
-    const captured = context.value, request = generation, controller = new AbortController()
+    const taskId = record.taskId
+    if (typeof taskId !== 'string' || (platform.value ? record.tenantId != null : String(record.tenantId) !== String(user.value?.activeScopeId))) return
+    if (!canDownload.value || record.status !== 'PUBLISHED' || downloading.value.has(taskId)) return
+    const captured = context.value, controller = new AbortController()
     const principal = { ...user.value }
-    const live = () => current(captured, request) && canDownload.value
-    downloading.value = new Set([...downloading.value, record.taskId]); downloadControllers.set(record.taskId, controller)
-    let url: string | undefined
+    const live = () => !disposed && captured === context.value && canDownload.value
+        && downloadControllers.get(taskId) === controller
+    downloading.value = new Set([...downloading.value, taskId]); downloadControllers.set(taskId, controller)
     try {
-        const blob = await exportDownload(record.taskId, principal, live, controller.signal)
+        const blob = await exportDownload(taskId, principal, live, controller.signal)
         if (!live() || controller.signal.aborted) return
-        url = URL.createObjectURL(blob)
-        const anchor = document.createElement('a'); anchor.href = url; anchor.download = `export-${record.taskId}.xlsx`
-        document.body.appendChild(anchor); try { anchor.click() } finally { anchor.remove() }
+        downloadExportFile(blob, `export-${taskId}.xlsx`)
+        rawTasks.value = rawTasks.value.map(task => task.taskId === taskId
+            ? { ...task, status: 'DELIVERED' }
+            : task)
+        const selected = currentTask.value
+        if (selected?.taskId === taskId) currentTask.value = { ...selected, status: 'DELIVERED' }
     } catch (error: unknown) {
         if (live() && !controller.signal.aborted) message.error('下载导出结果失败: ' + (error instanceof Error ? error.message : '未知错误'))
     } finally {
-        if (url) URL.revokeObjectURL(url)
-        if (downloadControllers.get(record.taskId) === controller) { downloadControllers.delete(record.taskId); downloading.value = new Set([...downloading.value].filter(id => id !== record.taskId)) }
+        if (downloadControllers.get(taskId) === controller) { downloadControllers.delete(taskId); downloading.value = new Set([...downloading.value].filter(id => id !== taskId)) }
     }
 }
 
@@ -572,21 +574,14 @@ function updateTableBodyHeight() {
 
 function handleActiveScopeChanged() {
     cancelDownloads()
+    listError.value = ''
     generation++; detailGeneration++; rawTasks.value = []; currentTask.value = null; drawerVisible.value = false; createDrawerVisible.value = false
-    loading.value = false; refreshing.value = false; pagination.value.current = 1; pagination.value.total = 0
+    loading.value = false; pagination.value.current = 1; pagination.value.total = 0
     if (canList.value) void loadData()
 }
 watch(context, handleActiveScopeChanged, { immediate: true, flush: 'sync' })
 
-onMounted(async () => {
-    // 从路由查询参数中读取 taskId，如果存在则自动填充到搜索表单并过滤
-    const taskIdFromQuery = route.query.taskId as string | undefined
-    if (taskIdFromQuery) {
-        query.value.taskId = taskIdFromQuery
-    }
-    
-    
-    // 更新表格高度
+onMounted(() => {
     updateTableBodyHeight()
     window.addEventListener('resize', updateTableBodyHeight)
     window.addEventListener(ACTIVE_SCOPE_CHANGED_EVENT, handleActiveScopeChanged)
@@ -598,14 +593,20 @@ onBeforeUnmount(() => {
     window.removeEventListener(ACTIVE_SCOPE_CHANGED_EVENT, handleActiveScopeChanged)
 })
 
-// 监听路由 query 参数变化，自动更新过滤条件
-watch(() => route.query.taskId, (newTaskId) => {
-    if (newTaskId) {
-        query.value.taskId = newTaskId as string
-    } else if (route.query.taskId === undefined) {
-        // 如果路由参数被清除，也清除搜索条件（但保留用户手动输入的内容）
-        // 这里不自动清除，因为用户可能已经手动修改了搜索条件
+const taskIdFromRoute = computed(() => isExportTaskId(route.query.taskId) ? route.query.taskId : undefined)
+watch(taskIdFromRoute, (taskId, previousTaskId) => {
+    if (taskId) {
+        query.value = { taskId, requester: '', status: undefined }
+    } else if (previousTaskId && query.value.taskId === previousTaskId) {
+        query.value.taskId = ''
+    } else {
+        return
     }
+    pagination.value.current = 1
+}, { immediate: true })
+
+watch(taskIdFromRoute, taskId => {
+    if (taskId && canList.value) void loadData()
 })
 
 watch(() => pagination.value.pageSize, () => {

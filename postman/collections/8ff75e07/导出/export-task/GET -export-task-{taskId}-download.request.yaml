@@ -8,7 +8,7 @@ description: |-
 
   示例标识为虚构，执行前替换。
 
-  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:42`。路由登记状态：registered-in-dev。
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:103`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/export/task/:taskId/download"
 method: GET
 headers:

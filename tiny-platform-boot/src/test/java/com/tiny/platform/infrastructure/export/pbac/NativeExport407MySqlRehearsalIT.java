@@ -1,5 +1,8 @@
 package com.tiny.platform.infrastructure.export.pbac;
+import java.util.List;
+import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 import com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry;
 import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract;
 import com.tiny.platform.accesscontrol.domain.pbac.PolicyModel;
@@ -22,6 +25,25 @@ class NativeExport407MySqlRehearsalIT extends OwnedNativeExport407Fixture {
   assertEquals(14,ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-export"),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations().size());
  }
 
+ @Test void installedOperationConfigurationPublishesTheExportTaskOwnerFactWithoutGrantingIt() {
+  var registry = new com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcOperationConfiguration(source).get();
+  var owner = new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "ownerId");
+  for (String point : List.of("platform.export.task.list", "platform.export.task.read",
+          "tenant.export.task.list", "tenant.export.task.read")) {
+   var operation = registry.requireExecutionPoint(point);
+   assertEquals(com.tiny.platform.accesscontrol.domain.pbac.AttributeSchema.Type.TEXT,
+       operation.attributeSchema().attributes().get(owner));
+   assertEquals(0, jdbc.queryForObject("""
+       SELECT COUNT(*) FROM role_permission rp JOIN permission p ON p.id=rp.permission_id
+       WHERE p.permission_code=?
+       """, Integer.class, operation.action()));
+  }
+  assertEquals(1, jdbc.queryForObject("""
+      SELECT COUNT(*) FROM operation_configuration_migration_receipt
+      WHERE migration_id='622-export-task-owner-attribute'
+      """, Integer.class));
+ }
+
  com.tiny.platform.identityaccess.application.port.DelegationAuthority delegated;
  NativeExportCapture capture;NativeExportTechnicalOperations technical;
  com.tiny.platform.infrastructure.export.core.NativeExportConfirmation confirmation;
@@ -32,6 +54,29 @@ class NativeExport407MySqlRehearsalIT extends OwnedNativeExport407Fixture {
  OwnedCountingExportDataSource meter;
  long configuredRows=256,configuredFile=1048576;
  final java.util.concurrent.atomic.AtomicBoolean mutationDown=new java.util.concurrent.atomic.AtomicBoolean();
+ @Override void installMaster() throws Exception {
+  if (!"fresh-install".equals(System.getenv("NATIVE_EXPORT_IT_INSTALL"))) {
+   super.installMaster();
+   return;
+  }
+  assertNull(System.getenv("PBAC_TEST_PREINITIALIZED_DATABASE"));
+  try (var connection = source.getConnection()) {
+   var migrationSource = new org.springframework.jdbc.datasource.SingleConnectionDataSource(connection, true);
+   var migrationJdbc = new org.springframework.jdbc.core.JdbcTemplate(migrationSource);
+   String sqlMode = migrationJdbc.queryForObject("SELECT @@SESSION.sql_mode", String.class);
+   String compatible = String.join(",", java.util.Arrays.stream(sqlMode.split(","))
+       .filter(mode -> !mode.equals("ONLY_FULL_GROUP_BY")).toList());
+   migrationJdbc.update("SET SESSION sql_mode=?", compatible);
+   try {
+    var migration = new liquibase.integration.spring.SpringLiquibase();
+    migration.setDataSource(migrationSource);
+    migration.setChangeLog("classpath:db/bootstrap/db.changelog-fresh-install.yaml");
+    migration.afterPropertiesSet();
+   } finally {
+    migrationJdbc.update("SET SESSION sql_mode=?", sqlMode);
+   }
+  }
+ }
  void runtime()throws Exception{
   documents=new NativeExportDocuments(new tools.jackson.databind.ObjectMapper());
   jdbc.execute("CREATE TABLE owned_export_audit(id BIGINT PRIMARY KEY AUTO_INCREMENT,kind VARCHAR(64),detail MEDIUMTEXT)");
@@ -140,6 +185,39 @@ class NativeExport407MySqlRehearsalIT extends OwnedNativeExport407Fixture {
   var jobs=new JdbcNativeExportJobs(source,java.time.ZoneOffset.UTC,clock);var proofs=new NativeExportProofs(documents,com.tiny.platform.testsupport.OperationConfigurationFixture.load());var dataset=new NativeExportDatasetCatalog().require("user",false);var rows=new JdbcNativeExportRows(source,clock,java.time.ZoneOffset.UTC);
   ownedTx().executeWithoutResult(status->{var job=jobs.claim(jobs.lock(result.jobId()).orElseThrow(),java.util.UUID.randomUUID(),java.time.Duration.ofSeconds(90));rowAuthority.execute(job.delegationId(),proofs.job(job),com.tiny.platform.identityaccess.application.port.DelegationAuthority.Stage.CHECKPOINT,dataset,range(job),ctx->{var actual=rowAuthority.verifyRows(ctx,rows.page(dataset,command.request().sheets().getFirst(),11L,ctx.plan(),null,16,0));assertEquals(java.util.List.of(7L),actual.stream().map(JdbcNativeExportRows.Row::id).toList());return true;});});
  }
+ @Test void submissionKeepsWorkerRowRestrictionWhenUserRangeIsWider() throws Exception {
+  runtime();
+  String workload = "export-worker";
+  String action = rowAuthority.rowAction(false, "user");
+  String prior = jdbc.queryForObject("SELECT current_source_id FROM pbac_workload_source_head WHERE principal_id=?", String.class, workload);
+  String credential = jdbc.queryForObject("SELECT credential_digest FROM pbac_workload_source WHERE source_id=?", String.class, prior);
+  var serviceGrants = jdbc.query("SELECT ordinal,scope_type,scope_id,action,resource_type,condition_document FROM pbac_workload_source_grant WHERE source_id=? ORDER BY ordinal",
+      (rs, n) -> {
+       String condition = action.equals(rs.getString("action"))
+           ? "{\"kind\":\"equal\",\"attribute\":{\"namespace\":\"RESOURCE\",\"name\":\"id\"},\"expected\":{\"kind\":\"text\",\"value\":\"7\"}}"
+           : rs.getString("condition_document");
+       return new com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcWorkloadSourceStore.Grant(n,
+           rs.getString("scope_type"), (Long) rs.getObject("scope_id"), rs.getString("action"), rs.getString("resource_type"), condition);
+      }, prior);
+  com.tiny.platform.boot.pbac.WorkloadSourceFixture.revoke(jdbc, prior, clock.instant());
+  com.tiny.platform.boot.pbac.WorkloadSourceFixture.install(jdbc, workload, credential, serviceGrants, clock.instant().minusSeconds(60), clock.instant().plusSeconds(3600));
+
+  var command = command();
+  var submitted = capture.submit(command);
+  var jobs = new JdbcNativeExportJobs(source, java.time.ZoneOffset.UTC, clock);
+  var claims = new NativeExportProofs(documents, com.tiny.platform.testsupport.OperationConfigurationFixture.load());
+  var dataset = new NativeExportDatasetCatalog().require("user", false);
+  var rows = new JdbcNativeExportRows(source, clock, java.time.ZoneOffset.UTC);
+  ownedTx().executeWithoutResult(status -> {
+   var job = jobs.claim(jobs.lock(submitted.jobId()).orElseThrow(), java.util.UUID.randomUUID(), java.time.Duration.ofSeconds(90));
+   rowAuthority.execute(job.delegationId(), claims.job(job), com.tiny.platform.identityaccess.application.port.DelegationAuthority.Stage.CHECKPOINT,
+       dataset, range(job), context -> {
+        var selected = rows.page(dataset, command.request().sheets().getFirst(), 11L, context.plan(), null, 16, 0);
+        assertEquals(java.util.List.of(7L), rowAuthority.verifyRows(context, selected).stream().map(JdbcNativeExportRows.Row::id).toList());
+        return true;
+       });
+  });
+ }
  @Test void revokedRowOriginalCannotExecuteWithSameRoleRecreated()throws Exception{
   runtime();var result=capture.submit(command());jdbc.update("DELETE FROM role_assignment WHERE principal_type='USER' AND principal_id=7 AND role_id=900001");jdbc.update("INSERT INTO role_assignment(principal_type,principal_id,role_id,tenant_id,scope_type,scope_id,status,start_time,end_time,granted_at,updated_at) VALUES('USER',7,900001,11,'TENANT',11,'ACTIVE','2000-01-01','2099-01-01',NOW(),NOW())");var jobs=new JdbcNativeExportJobs(source,java.time.ZoneOffset.UTC,clock);var proofs=new NativeExportProofs(documents,com.tiny.platform.testsupport.OperationConfigurationFixture.load());var dataset=new NativeExportDatasetCatalog().require("user",false);
   assertThrows(org.springframework.security.access.AccessDeniedException.class,()->ownedTx().executeWithoutResult(status->{var job=jobs.claim(jobs.lock(result.jobId()).orElseThrow(),java.util.UUID.randomUUID(),java.time.Duration.ofSeconds(90));rowAuthority.execute(job.delegationId(),proofs.job(job),com.tiny.platform.identityaccess.application.port.DelegationAuthority.Stage.CHECKPOINT,dataset,range(job),ctx->true);}));assertEquals("PENDING",jdbc.queryForObject("SELECT status FROM pbac_export_job WHERE id=?",String.class,result.jobId().toString()));
@@ -233,12 +311,37 @@ class NativeExport407MySqlRehearsalIT extends OwnedNativeExport407Fixture {
  @Test void changedPublishedRowBlocksFreshDownloadBeforeFirstByte()throws Exception{executeOwnedWorker(false,"ROW_CHANGED");}
  @Test void mandatoryDownloadAuditFailureRollsBackBeforeFirstByte()throws Exception{executeOwnedWorker(false,"AUDIT_FAIL");}
  @Test void revokedOriginalSourceBetweenBoundedFramesStopsFurtherOutputAndCancels()throws Exception{executeOwnedWorker(false,"REVOKE_AFTER_FRAME");}
+ @Test void asyncDeliveryRetriesInterruptedAttemptAndReleasesOnlyAfterActiveSiblingCloses()throws Exception{
+  executeOwnedWorker(false,"DELIVERY");
+ }
+ @Test void publishedSynchronousInterruptionWithoutCertificateReleasesReservation()throws Exception{
+  executeOwnedWorker(false,"SYNC_INTERRUPTED");
+ }
+ @Test void abandonedSynchronousPublicationExpiresAtOriginalAuthorityBoundary()throws Exception{
+  executeOwnedWorker(false,"SYNC_ABANDONED");
+ }
  void executeOwnedWorker(boolean revokeAfterWriting)throws Exception{executeOwnedWorker(revokeAfterWriting,null);}
  @RepeatedTest(3) void actualClockSixtyFourRowsStrictlyPublishWithoutRelaxingAuthorityFences()throws Exception{executeOwnedWorker(false,"CAPACITY64");}
  @RepeatedTest(3) void actualClockSixtyFourRowsNineFieldsTwoSheetsStrictlyPublish()throws Exception{executeOwnedWorker(false,"CAPACITY64_MULTI");}
  @Test void actualClockWideFourSheetsAt31232CellsStrictlyPublish()throws Exception{executeOwnedWorker(false,"CAPACITY_WIDE");}
- @Test void valueCellBudgetRejectsWholePreviewWithoutCreatingJobsOrDelegations()throws Exception{configuredRows=10000;seedUsageRows(1954);runtime();var request=wideUsageRequest();var stamp=com.tiny.platform.identityaccess.application.port.VerifiedCredentialContext.current();var intent=new com.tiny.platform.infrastructure.export.core.NativeExportConfirmation.Intent(java.util.UUID.randomUUID(),com.tiny.platform.infrastructure.export.core.NativeExportCommands.Mode.ASYNC,request,new com.tiny.platform.infrastructure.export.core.NativeExportConfirmation.Expected("7","TENANT","11"));assertThrows(IllegalArgumentException.class,()->confirmation.prepare(intent));assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_prepared_command",Integer.class));assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_job",Integer.class));assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_delegation",Integer.class));}
- void seedUsageRows(int count){for(int i=0;i<count;i++)jdbc.update("INSERT INTO demo_export_usage(id,tenant_id,usage_date,product_code,product_name,usage_qty,unit,unit_price,amount) VALUES(?,11,'2026-01-01','owned_wide','Owned wide',1,'req',1,1)",20000+i);}
+ @Test void valueCellBudgetRejectsWholePreviewWithoutCreatingJobsOrDelegations() throws Exception {
+  configuredRows = 100_000;
+  // Four sheets of 32 fields select 78,128 rows and 2,500,096 value cells.
+  seedUsageRows(19_532);
+  runtime();
+  var intent = new com.tiny.platform.infrastructure.export.core.NativeExportConfirmation.Intent(
+      java.util.UUID.randomUUID(), com.tiny.platform.infrastructure.export.core.NativeExportCommands.Mode.SYNC,
+      wideUsageRequest(), new com.tiny.platform.infrastructure.export.core.NativeExportConfirmation.Expected("7","TENANT","11"));
+  assertThrows(com.tiny.platform.infrastructure.export.core.NativeExportCapacityExceeded.class, () -> confirmation.prepare(intent));
+  assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_prepared_command",Integer.class));
+  assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_job",Integer.class));
+  assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_delegation",Integer.class));
+ }
+ void seedUsageRows(int count) {
+  var ids = java.util.stream.IntStream.range(20_000,20_000 + count).boxed().toList();
+  jdbc.batchUpdate("INSERT INTO demo_export_usage(id,tenant_id,usage_date,product_code,product_name,usage_qty,unit,unit_price,amount) VALUES(?,11,'2026-01-01','owned_wide','Owned wide',1,'req',1,1)",
+      ids, 256, (statement, id) -> statement.setInt(1, id));
+ }
  com.tiny.platform.infrastructure.export.core.NativeExportRequest wideUsageRequest(){var fields=java.util.List.of("id","usageDate","productCode","productName","planTier","region","usageQty","unit","unitPrice","amount","currency","taxRate","billable","status","metadata","description","priority","tags","usageTime","qualityScore","discountPercentage","categoryPath","departmentId","customerName","themeColor","apiKey","searchKeyword","startDate","endDate","selectedFeatures","minValue","maxValue");var columns=fields.stream().map(f->new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Column(f,f,java.util.List.of(),java.util.Map.of())).toList();var sheets=new java.util.ArrayList<com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet>();for(int i=0;i<4;i++)sheets.add(new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet("wide"+i,"demo_export_usage",java.util.Map.of(),columns,null,java.util.Map.of()));return new com.tiny.platform.infrastructure.export.core.NativeExportRequest("wide",256,sheets);}
  @Test void actualClockTenThousandRowsNineFieldsStrictlyPublish()throws Exception{executeOwnedWorker(false,"CAPACITY10K_MULTI");}
  void executeOwnedWorker(boolean revokeAfterWriting,String downloadScenario)throws Exception{
@@ -256,7 +359,11 @@ class NativeExport407MySqlRehearsalIT extends OwnedNativeExport407Fixture {
 
   if(downloadScenario!=null&&downloadScenario.startsWith("CAPACITY")){meter=new OwnedCountingExportDataSource(source);source=meter;jdbc=new org.springframework.jdbc.core.JdbcTemplate(source);security=new com.tiny.platform.core.oauth.security.TokenSecurityStateService(new org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate(source));}
   if(downloadScenario!=null&&downloadScenario.startsWith("CAPACITY64")){jdbc.update("UPDATE tenant SET max_users=100 WHERE id=11");for(long id=1000;id<1062;id++){user(id,"owned_capacity_"+id);jdbc.update("INSERT INTO tenant_user(tenant_id,user_id,status,joined_at,is_default) VALUES(11,?,'ACTIVE','2000-01-01',FALSE)",id);jdbc.update("INSERT INTO user_scope_profile(user_id,scope_type,tenant_id,display_name,revision) VALUES(?,'TENANT',11,?,1)",id,"Owned capacity "+id);}}
-  runtime();var c=command();if("CAPACITY_WIDE".equals(downloadScenario))c=new com.tiny.platform.infrastructure.export.core.NativeExportCommands.Submit(java.util.UUID.randomUUID(),wideUsageRequest(),com.tiny.platform.infrastructure.export.core.NativeExportCommands.Mode.ASYNC);if("CAPACITY64_MULTI".equals(downloadScenario)||"CAPACITY10K_MULTI".equals(downloadScenario)){var columns=java.util.List.of("id","username","displayName","email","phone","membershipStatus","membershipId","userCode","effectiveActive").stream().map(f->new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Column(f,f,java.util.List.of(),java.util.Map.of())).toList();var sheets="CAPACITY10K_MULTI".equals(downloadScenario)?java.util.List.of(new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet("users","user",java.util.Map.of(),columns,null,java.util.Map.of())):java.util.List.of(new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet("usersA","user",java.util.Map.of(),columns,null,java.util.Map.of()),new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet("usersB","user",java.util.Map.of(),columns,null,java.util.Map.of()));c=new com.tiny.platform.infrastructure.export.core.NativeExportCommands.Submit(java.util.UUID.randomUUID(),new com.tiny.platform.infrastructure.export.core.NativeExportRequest("wide",16,sheets),com.tiny.platform.infrastructure.export.core.NativeExportCommands.Mode.ASYNC);}if(meter!=null)meter.reset();long captureStarted=System.nanoTime();var result=capture.submit(c);if(meter!=null)System.out.println("NATIVE_EXPORT_CAPTURE scenario="+downloadScenario+" elapsed_ms="+java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-captureStarted)+" sql="+meter.statements.get()+" pip="+meter.counts());var zone=java.time.ZoneOffset.UTC;var manager=new org.springframework.jdbc.datasource.DataSourceTransactionManager(source);var manifests=new JdbcNativeExportManifest(source,documents.mapper(),zone,clock);var rows=new JdbcNativeExportRows(source,clock,zone);var marks=new JdbcNativeExportWatermarks(source);var verifier=new NativeExportManifestVerifier(manifests,rows,rowAuthority,marks,policies,documents,mutation);
+  runtime();var c=command();if("CAPACITY_WIDE".equals(downloadScenario))c=new com.tiny.platform.infrastructure.export.core.NativeExportCommands.Submit(java.util.UUID.randomUUID(),wideUsageRequest(),com.tiny.platform.infrastructure.export.core.NativeExportCommands.Mode.ASYNC);if("CAPACITY64_MULTI".equals(downloadScenario)||"CAPACITY10K_MULTI".equals(downloadScenario)){var columns=java.util.List.of("id","username","displayName","email","phone","membershipStatus","membershipId","userCode","effectiveActive").stream().map(f->new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Column(f,f,java.util.List.of(),java.util.Map.of())).toList();var sheets="CAPACITY10K_MULTI".equals(downloadScenario)?java.util.List.of(new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet("users","user",java.util.Map.of(),columns,null,java.util.Map.of())):java.util.List.of(new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet("usersA","user",java.util.Map.of(),columns,null,java.util.Map.of()),new com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet("usersB","user",java.util.Map.of(),columns,null,java.util.Map.of()));c=new com.tiny.platform.infrastructure.export.core.NativeExportCommands.Submit(java.util.UUID.randomUUID(),new com.tiny.platform.infrastructure.export.core.NativeExportRequest("wide",16,sheets),com.tiny.platform.infrastructure.export.core.NativeExportCommands.Mode.ASYNC);}
+  if (downloadScenario!=null && downloadScenario.startsWith("SYNC_")) {
+   c=new com.tiny.platform.infrastructure.export.core.NativeExportCommands.Submit(c.commandId(),c.request(),com.tiny.platform.infrastructure.export.core.NativeExportCommands.Mode.SYNC);
+  }
+  if(meter!=null)meter.reset();long captureStarted=System.nanoTime();var result=capture.submit(c);if(meter!=null)System.out.println("NATIVE_EXPORT_CAPTURE scenario="+downloadScenario+" elapsed_ms="+java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-captureStarted)+" sql="+meter.statements.get()+" pip="+meter.counts());var zone=java.time.ZoneOffset.UTC;var manager=new org.springframework.jdbc.datasource.DataSourceTransactionManager(source);var manifests=new JdbcNativeExportManifest(source,documents.mapper(),zone,clock);var rows=new JdbcNativeExportRows(source,clock,zone);var marks=new JdbcNativeExportWatermarks(source);var verifier=new NativeExportManifestVerifier(manifests,rows,rowAuthority,marks,policies,documents,mutation);
   jdbc.update("UPDATE tenant SET max_storage_gb=1 WHERE id=11");
   var retained=new NativeExportStorageUsageContributor(source,8);
   var quota=new com.tiny.platform.tenantmanagement.application.TenantQuotaPolicy(){
@@ -272,18 +379,60 @@ class NativeExport407MySqlRehearsalIT extends OwnedNativeExport407Fixture {
    assertEquals("PUBLISHED",jdbc.queryForObject("SELECT status FROM pbac_export_job WHERE id=?",String.class,result.jobId().toString()));assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_artifact WHERE job_id=? AND state='SEALED'",Integer.class,result.jobId().toString()));assertTrue(jdbc.queryForObject("SELECT SUM(OCTET_LENGTH(payload)) FROM pbac_export_artifact_chunk",Long.class)>100);assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM export_task WHERE task_id=?",Integer.class,result.jobId().toString()));assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM owned_export_audit WHERE kind='PUBLISHED'",Integer.class));
    if(downloadScenario!=null&&downloadScenario.startsWith("CAPACITY")){assertEquals(downloadScenario.equals("CAPACITY10K_MULTI")?10000:downloadScenario.equals("CAPACITY_WIDE")?976:downloadScenario.equals("CAPACITY64_MULTI")?128:64,jdbc.queryForObject("SELECT row_count FROM pbac_export_job WHERE id=?",Long.class,result.jobId().toString()));System.out.println("NATIVE_EXPORT_CAPACITY scenario="+downloadScenario+" outcome=COMMITTED elapsed_ms="+java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-nativeExecutionStarted)+" sql="+meter.statements.get()+" pip="+meter.counts());}
    if("RETENTION".equals(downloadScenario)){jdbc.update("UPDATE pbac_export_job SET authority_until=? WHERE id=?",java.time.LocalDateTime.ofInstant(clock.instant().minusSeconds(1),zone),result.jobId().toString());assertEquals(0,new NativeExportRetention(source,technical,clock,zone).expire());assertEquals("PUBLISHED",jdbc.queryForObject("SELECT status FROM pbac_export_job WHERE id=?",String.class,result.jobId().toString()));assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM pbac_export_artifact WHERE job_id=? AND state='SEALED'",Integer.class,result.jobId().toString()));return;}
+   if (downloadScenario!=null && downloadScenario.startsWith("SYNC_")) {
+    var downloads = new NativeExportDownloadsCoordinator(source,manager,zone,clock,documents,verifier,rowAuthority,delegated,mutation,com.tiny.platform.testsupport.OperationConfigurationFixture.load());
+    if ("SYNC_INTERRUPTED".equals(downloadScenario)) {
+     downloads.finishDelivery(result.jobId(),null,true,false);
+    } else {
+     jdbc.update("UPDATE pbac_export_job SET authority_until=? WHERE id=?",
+         java.time.LocalDateTime.ofInstant(clock.instant().minusSeconds(1),zone),result.jobId().toString());
+    }
+    assertDeliveryCleaned(result.jobId(), "SYNC_INTERRUPTED");
+    return;
+   }
    if(downloadScenario!=null&&!downloadScenario.startsWith("CAPACITY")){
-    original(11L);var downloads=new NativeExportDownloadsCoordinator(source,manager,zone,clock,documents,verifier,rowAuthority,delegated,mutation,com.tiny.platform.testsupport.OperationConfigurationFixture.load());var certificate=downloads.fresh(result.jobId());requestScope.close();requestScope=null;com.tiny.platform.identityaccess.application.port.VerifiedCredentialContext.clear();org.springframework.security.core.context.SecurityContextHolder.clearContext();com.tiny.platform.core.oauth.tenant.TenantContext.clear();
+    original(11L);var downloads=new NativeExportDownloadsCoordinator(source,manager,zone,clock,documents,verifier,rowAuthority,delegated,mutation,com.tiny.platform.testsupport.OperationConfigurationFixture.load());
+    com.tiny.platform.infrastructure.export.core.NativeExportCommands.Download sibling = null;
+    if ("DELIVERY".equals(downloadScenario)) {
+     var interrupted = downloads.fresh(result.jobId());
+     downloads.finishDelivery(result.jobId(), interrupted.certificateId(), false, false);
+     assertEquals(0,new NativeExportRetention(source,technical,clock,zone).expire());
+     sibling = downloads.fresh(result.jobId());
+    }
+    var certificate=downloads.fresh(result.jobId());requestScope.close();requestScope=null;com.tiny.platform.identityaccess.application.port.VerifiedCredentialContext.clear();org.springframework.security.core.context.SecurityContextHolder.clearContext();com.tiny.platform.core.oauth.tenant.TenantContext.clear();
     var artifact=jdbc.queryForMap("SELECT id,expected_sha256,expected_size,chunk_count FROM pbac_export_artifact WHERE job_id=?",result.jobId().toString());var receipt=new com.tiny.platform.infrastructure.export.core.NativeExportArtifactStore.Receipt(java.util.UUID.fromString((String)artifact.get("id")),result.jobId(),(String)artifact.get("expected_sha256"),((Number)artifact.get("expected_size")).longValue(),((Number)artifact.get("chunk_count")).intValue());
     var bytes=new java.io.ByteArrayOutputStream();var finished=new java.util.concurrent.atomic.AtomicBoolean();var cancelled=new java.util.concurrent.atomic.AtomicBoolean();var output=new com.tiny.platform.infrastructure.export.core.NativeExportOutput(){public java.time.Instant finalOutputUntil(){return certificate.authorityUntil();}public void write(byte[] frame,Checkpoint checkpoint){assertFalse(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive());assertTrue(clock.instant().isBefore(checkpoint.outputUntil()));assertTrue(frame.length<=checkpoint.maximumBytes());bytes.writeBytes(frame);if("REVOKE_AFTER_FRAME".equals(downloadScenario)&&bytes.size()==frame.length)jdbc.update("DELETE FROM role_assignment WHERE principal_type='USER' AND principal_id=7 AND role_id=900001");}public void finish(){finished.set(true);}public void cancel(Throwable cause){cancelled.set(true);}};
     var reference=new com.tiny.platform.infrastructure.export.core.NativeExportArtifactStore.Read(result.jobId(),certificate.certificateId());
     if(downloadScenario.equals("ROW_CHANGED"))jdbc.update("UPDATE user SET username='owned-target-after-publication' WHERE id=8");if(downloadScenario.equals("AUDIT_FAIL"))mutationDown.set(true);
-    if(downloadScenario.equals("POSITIVE")){store.transfer(reference,receipt,output);assertTrue(finished.get());assertFalse(cancelled.get());assertEquals(receipt.size(),bytes.size());assertEquals((byte)'P',bytes.toByteArray()[0]);assertEquals((byte)'K',bytes.toByteArray()[1]);assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM owned_export_audit WHERE kind='DOWNLOAD_STARTED'",Integer.class));}
+    if(Set.of("POSITIVE","DELIVERY").contains(downloadScenario)){store.transfer(reference,receipt,output);assertTrue(finished.get());assertFalse(cancelled.get());assertEquals(receipt.size(),bytes.size());assertEquals((byte)'P',bytes.toByteArray()[0]);assertEquals((byte)'K',bytes.toByteArray()[1]);assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM owned_export_audit WHERE kind='DOWNLOAD_STARTED'",Integer.class));}
     else if(downloadScenario.equals("REVOKE_AFTER_FRAME")){assertTrue(receipt.chunks()>1);assertThrows(org.springframework.security.access.AccessDeniedException.class,()->store.transfer(reference,receipt,output));assertTrue(bytes.size()>0&&bytes.size()<receipt.size());assertEquals(1024,bytes.size());assertFalse(finished.get());assertTrue(cancelled.get());assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM owned_export_audit WHERE kind='DOWNLOAD_STARTED'",Integer.class));}
     else{assertThrows(IllegalStateException.class,()->store.transfer(reference,receipt,output));assertEquals(0,bytes.size());assertFalse(finished.get());assertTrue(cancelled.get());assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM owned_export_audit WHERE kind='DOWNLOAD_STARTED'",Integer.class));}
+    if ("DELIVERY".equals(downloadScenario)) {
+     downloads.finishDelivery(result.jobId(),certificate.certificateId(),false,true);
+     downloads.finishDelivery(result.jobId(),certificate.certificateId(),false,true);
+     assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM owned_export_audit WHERE kind='DOWNLOAD_COMPLETED'",Integer.class));
+     assertEquals(0,new NativeExportRetention(source,technical,clock,zone).expire());
+     assertEquals("PUBLISHED",jdbc.queryForObject("SELECT status FROM pbac_export_job WHERE id=?",String.class,result.jobId().toString()));
+     downloads.finishDelivery(result.jobId(),Objects.requireNonNull(sibling).certificateId(),false,false);
+     assertDeliveryCleaned(result.jobId(), "DELIVERED");
+    }
    }
 
   }finally{for(var root:java.util.List.of(directory,scratch)){try(var walk=Files.walk(root)){for(var entry:walk.sorted(java.util.Comparator.reverseOrder()).toList())Files.delete(entry);}}}
+ }
+
+ private void assertDeliveryCleaned(UUID job, String deliveryState) {
+  var retention = new NativeExportRetention(source,technical,clock,java.time.ZoneOffset.UTC);
+  assertEquals(1,retention.expire());
+  var row = jdbc.queryForMap("SELECT status,row_count,storage_reservation_bytes,delivery_state FROM pbac_export_job WHERE id=?",job.toString());
+  assertEquals("EXPIRED",row.get("status"));
+  assertEquals(deliveryState,row.get("delivery_state"));
+  assertEquals(0L,((Number) row.get("storage_reservation_bytes")).longValue());
+  assertTrue(((Number) row.get("row_count")).longValue()>0);
+  for (String table : List.of("pbac_export_artifact","pbac_export_manifest","pbac_export_sheet")) {
+   assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM "+table+" WHERE job_id=?",Integer.class,job.toString()));
+  }
+  assertEquals(0,retention.expire());
  }
 
  @Test void selectedBigintIdentifiersRemainExactTextBeforeExcelWriter()throws Exception{

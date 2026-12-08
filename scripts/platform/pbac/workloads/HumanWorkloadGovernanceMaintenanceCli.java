@@ -28,7 +28,13 @@ public final class HumanWorkloadGovernanceMaintenanceCli {
             "pbac_authorization_source_revision","pbac_human_policy_governance_receipt","pbac_human_policy_governance_lifecycle_receipt",
             "authorization_audit_log","runtime_version_signal");
     public static void main(String[] args){try{run(args);System.out.println("HUMAN_WORKLOAD_MAINTENANCE_RESULT_WRITTEN inspect exact mode and durable receipt before claiming authorization");}
-        catch(Exception failure){System.err.println("HUMAN_WORKLOAD_MAINTENANCE_NOT_CONFIRMED reconcile immutable receipt and current state before retry; credentials and transport omitted");System.exit(1);}}
+        catch(Exception failure){System.err.println("HUMAN_WORKLOAD_MAINTENANCE_NOT_CONFIRMED reconcile immutable receipt and current state before retry; credentials and transport omitted");
+            for(Throwable cause=failure;cause!=null;cause=cause.getCause()){
+                if(cause instanceof RollbackEvidenceMismatch)System.err.println("Rollback evidence fields differ: "+cause.getMessage());
+                var trace=cause.getStackTrace();
+                System.err.println(cause.getClass().getSimpleName()+(trace.length==0?"":" at "+trace[0]));
+            }
+            System.exit(1);}}
     static void run(String[] args)throws Exception{
         if(args.length!=9)throw new IllegalArgumentException("repo intent freeze original-command runtime-manifest transport plan rollback-evidence output required");
         Path repo=Path.of(args[0]).toRealPath(),intentPath=Path.of(args[1]),freeze=Path.of(args[2]),original=Path.of(args[3]),runtime=Path.of(args[4]),transportPath=Path.of(args[5]),planPath=Path.of(args[6]),rollbackPath=Path.of(args[7]),output=Path.of(args[8]);
@@ -48,7 +54,8 @@ public final class HumanWorkloadGovernanceMaintenanceCli {
         if(!zone.getId().equals(text(intent,"storedTimeZone")))throw new IllegalArgumentException("Actual runtime stored timezone required");
         if(Files.exists(output,LinkOption.NOFOLLOW_LINKS)||Files.isSymbolicLink(output.getParent()))throw new IllegalArgumentException("Fresh private output required before mutation");
         try(Connection connection=DriverManager.getConnection(url,text(settings,"username"),text(settings,"password"))){
-            connection.setNetworkTimeout(Runnable::run,25000);
+            // The audit fingerprint streams millions of rows. Keep the JDBC wait bounded independently of the writer fence.
+            connection.setNetworkTimeout(Runnable::run,90000);
             var source=new SingleConnectionDataSource(connection,true);
             var factory=new LocalContainerEntityManagerFactoryBean();factory.setDataSource(source);factory.setJpaVendorAdapter(new HibernateJpaVendorAdapter());factory.setManagedTypes(PersistenceManagedTypes.of(AuthorizationAuditLog.class.getName()));factory.setJpaPropertyMap(Map.of("hibernate.hbm2ddl.auto","none","hibernate.show_sql",false));factory.afterPropertiesSet();
             try{
@@ -80,9 +87,15 @@ public final class HumanWorkloadGovernanceMaintenanceCli {
                         boolean verify=mode.startsWith("VERIFY_");String operation=mode.endsWith("PROVISION")?"PROVISION":"REVOKE";
                         if(!verify){
                             var rollback=WorkloadRegistrationMaintenanceCli.pinned(rollbackPath,text(intent,"rollbackEvidenceSha256"));
-                            if(!rollback.path("committed").isBoolean()||rollback.path("committed").booleanValue()||!("VERIFY_"+operation).equals(rollback.path("mode").asText())||!planSha.equals(rollback.path("planSha256").asText())||!runtimeSha.equals(rollback.path("runtimeSha256").asText())
-                                    ||!before.equals(rollback.path("beforeSha256").asText())||!before.equals(rollback.path("afterSha256").asText())||!version.equals(rollback.path("registryVersion").asText())
-                                    ||!binding.equals(WorkloadRegistrationMaintenanceCli.binding(rollback.get("binding"))))throw new IllegalStateException("Exact unchanged full rollback evidence required before apply");
+                            var mismatches=new ArrayList<String>();
+                            if(!rollback.path("committed").isBoolean()||rollback.path("committed").booleanValue())mismatches.add("rollback status");
+                            if(!("VERIFY_"+operation).equals(rollback.path("mode").asText()))mismatches.add("operation");
+                            if(!planSha.equals(rollback.path("planSha256").asText()))mismatches.add("plan digest");
+                            if(!runtimeSha.equals(rollback.path("runtimeSha256").asText()))mismatches.add("runtime digest");
+                            if(!before.equals(rollback.path("beforeSha256").asText())||!before.equals(rollback.path("afterSha256").asText()))mismatches.add("database fingerprint");
+                            if(!version.equals(rollback.path("registryVersion").asText()))mismatches.add("registry version");
+                            if(!binding.equals(WorkloadRegistrationMaintenanceCli.binding(rollback.get("binding"))))mismatches.add("deployment binding");
+                            if(!mismatches.isEmpty())throw new RollbackEvidenceMismatch(String.join(", ",mismatches));
                         }
                         Object receipt;
                         if(operation.equals("PROVISION")){
@@ -117,6 +130,10 @@ public final class HumanWorkloadGovernanceMaintenanceCli {
     private static ReviewedHumanWorkloadGovernancePlan.Actor actor(JsonNode n){WorkloadRegistrationMaintenanceCli.exactKeys(n,Set.of("userId","snapshotSha256"));return new ReviewedHumanWorkloadGovernancePlan.Actor(positive(n,"userId"),text(n,"snapshotSha256"));}
     private static List<ReviewedHumanWorkloadGovernancePlan.Capability> capabilities(JsonNode n){if(!n.isArray())throw new IllegalArgumentException("Explicit capability array required");var values=new ArrayList<ReviewedHumanWorkloadGovernancePlan.Capability>();for(var c:n){WorkloadRegistrationMaintenanceCli.exactKeys(c,Set.of("executionPoint","action","resourceType"));values.add(new ReviewedHumanWorkloadGovernancePlan.Capability(text(c,"executionPoint"),text(c,"action"),text(c,"resourceType")));}return values;}
     private static Set<String> strings(JsonNode n){if(!n.isArray())throw new IllegalArgumentException("Explicit field array required");var values=new HashSet<String>();for(var v:n)if(!v.isString()||!values.add(v.asText()))throw new IllegalArgumentException("Unique typed fields required");return values;}
+    private static final class RollbackEvidenceMismatch extends IllegalStateException {
+        RollbackEvidenceMismatch(String fields){super(fields);}
+    }
+    private record TableFingerprint(String definition,String rows,SortedMap<String,Object> triggers) {}
     static String fingerprint(Connection c)throws Exception{
         var tables=new TreeMap<String,Object>();
         for(String table:TABLES){
@@ -126,14 +143,24 @@ public final class HumanWorkloadGovernanceMaintenanceCli {
                 ddl=normalizeTableDefinition(rows.getString(2));
                 if(!ddl.contains("ENGINE=InnoDB"))throw new IllegalStateException("Every maintained table must be transactional");
             }
+            boolean audit="authorization_audit_log".equals(table);
+            if(audit&&!ddl.contains("PRIMARY KEY (`id`)"))
+                throw new IllegalStateException("Audit fingerprint requires a unique primary key");
+            var auditDigest=java.security.MessageDigest.getInstance("SHA-256");
+            var rowDigest=java.security.MessageDigest.getInstance("SHA-256");
             var hashes=new ArrayList<String>();
-            try(var statement=c.createStatement();var rows=statement.executeQuery("SELECT * FROM `"+table+"`")){
-                var metadata=rows.getMetaData();
-                while(rows.next()){
-                    if(hashes.size()>=1000000)throw new IllegalStateException("Maintenance fingerprint row budget exceeded");
-                    var value=new ArrayList<Object>();
-                    for(int i=1;i<=metadata.getColumnCount();i++)value.add(Arrays.asList(metadata.getColumnName(i),metadata.getColumnTypeName(i),rows.getString(i)));
-                    hashes.add(sha(JSON.writeValueAsBytes(value)));
+            try(var statement=c.createStatement(java.sql.ResultSet.TYPE_FORWARD_ONLY,java.sql.ResultSet.CONCUR_READ_ONLY)){
+                if(audit)statement.setFetchSize(Integer.MIN_VALUE); // Connector/J streams this ordered result.
+                try(var rows=statement.executeQuery("SELECT * FROM `"+table+"`"+(audit?" ORDER BY `id`":""))){
+                    var metadata=rows.getMetaData();
+                    while(rows.next()){
+                        if(!audit&&hashes.size()>=1000000)throw new IllegalStateException("Maintenance fingerprint row budget exceeded");
+                        var value=new ArrayList<Object>();
+                        for(int i=1;i<=metadata.getColumnCount();i++)value.add(Arrays.asList(metadata.getColumnName(i),metadata.getColumnTypeName(i),rows.getString(i)));
+                        byte[] encoded=JSON.writeValueAsBytes(value);
+                        if(audit)auditDigest.update(rowDigest.digest(encoded));
+                        else hashes.add(sha(encoded));
+                    }
                 }
             }
             Collections.sort(hashes);
@@ -148,7 +175,7 @@ public final class HumanWorkloadGovernanceMaintenanceCli {
                     }
                 }
             }
-            tables.put(table,Map.of("definition",sha(ddl.getBytes(StandardCharsets.UTF_8)),"rows",sha(JSON.writeValueAsBytes(hashes)),"triggers",triggers));
+            tables.put(table,new TableFingerprint(sha(ddl.getBytes(StandardCharsets.UTF_8)),audit?HexFormat.of().formatHex(auditDigest.digest()):sha(JSON.writeValueAsBytes(hashes)),triggers));
         }
         // Enabled server events are independent writers, even when no event session is visible at this instant.
         try(var statement=c.createStatement();var rows=statement.executeQuery("SELECT COUNT(*) FROM information_schema.EVENTS WHERE STATUS='ENABLED'")){

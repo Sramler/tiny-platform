@@ -1,0 +1,4 @@
+$kind: collection
+id: 1d351f46-6308-598b-be7c-2ac559601a35
+description: 仅在 localhost dev 对专用账号 3290 的低风险测试角色 4093 运行整组。配置本机申请人、独立审批人和普通租户账号凭据，使用仅本机启用的 approvalLifecycleEnabled。验证通过后精确撤销本轮分配。测试授权设置短时截止。
+order: 6000

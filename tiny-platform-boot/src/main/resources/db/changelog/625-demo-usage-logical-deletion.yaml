@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 625-demo-usage-logical-deletion
+      author: tiny-platform
+      changes:
+        - addColumn:
+            tableName: demo_export_usage
+            columns:
+              - column:
+                  name: deleted_at
+                  type: datetime(6)
+
+  - changeSet:
+      id: 625-demo-usage-bulk-delete-route
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE native_demo_usage_prepared_command
+                DROP CHECK ck_native_demo_prepared_state,
+                ADD CONSTRAINT ck_native_demo_prepared_state
+                  CHECK (status IN ('READY','CONSUMED')
+                    AND verb IN ('create','update','delete','clear','bulk-delete','generate')
+                    AND release_epoch > 0 AND revision > 0
+                    AND expires_at > created_at AND retain_until >= expires_at);
+              UPDATE api_resource_binding
+              SET route_template = REPLACE(route_template, '/clear', '/bulk-delete')
+              WHERE http_method = 'POST'
+                AND route_template IN ('/demo/export-usage/prepare/clear', '/demo/export-usage/commit/clear');
+              UPDATE api_endpoint
+              SET uri = REPLACE(uri, '/clear', '/bulk-delete'),
+                  title = CASE WHEN uri LIKE '%/prepare/%' THEN '预检批量删除已选导出测试数据'
+                               ELSE '提交批量删除已选导出测试数据' END,
+                  updated_at = CURRENT_TIMESTAMP
+              WHERE method = 'POST'
+                AND uri IN ('/demo/export-usage/prepare/clear', '/demo/export-usage/commit/clear');

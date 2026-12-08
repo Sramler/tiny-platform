@@ -19,7 +19,7 @@ public final class WorkloadSourceFixture {
     }
     public static String install(JdbcTemplate jdbc,String principal,String credentialDigest,
             List<JdbcWorkloadSourceStore.Grant> grants,Instant start,Instant end) {
-        start=start.truncatedTo(java.time.temporal.ChronoUnit.MICROS);end=end.truncatedTo(java.time.temporal.ChronoUnit.MICROS);
+        start=start.truncatedTo(java.time.temporal.ChronoUnit.MICROS);if(end!=null)end=end.truncatedTo(java.time.temporal.ChronoUnit.MICROS);
         ensureSchema(jdbc);
         var heads=jdbc.queryForList("SELECT current_generation,revision FROM pbac_workload_source_head WHERE principal_id=?",principal);
         long generation=heads.isEmpty()?1:((Number)heads.getFirst().get("current_generation")).longValue()+1;
@@ -27,8 +27,9 @@ public final class WorkloadSourceFixture {
         String id=UUID.randomUUID().toString(), receipt=UUID.randomUUID().toString(), proposal=UUID.randomUUID().toString();
         var proof=new JdbcWorkloadSourceStore.Proof(id,principal,generation,"0".repeat(64),credentialDigest,start,end,receipt);
         String digest=JdbcWorkloadSourceStore.definitionSha256(proof,grants);
-        Object begin=LocalDateTime.ofInstant(start,ZoneOffset.UTC),finish=LocalDateTime.ofInstant(end,ZoneOffset.UTC);
-        jdbc.update("INSERT INTO pbac_workload_source_proposal(proposal_id,principal_id,source_id,expected_head_revision,policy_epoch,proposer_id,definition_document,definition_sha256,original_evidence,evidence_sha256,proposed_at,expires_at) VALUES(?,?,?,?,1,7,'{}',?,'{}',?,?,?)",proposal,principal,id,revision,digest,"0".repeat(64),begin,finish);
+        Object begin=LocalDateTime.ofInstant(start,ZoneOffset.UTC),finish=end==null?null:LocalDateTime.ofInstant(end,ZoneOffset.UTC);
+        var proposalExpiry=finish==null?LocalDateTime.ofInstant(start.plusSeconds(1800),ZoneOffset.UTC):finish;
+        jdbc.update("INSERT INTO pbac_workload_source_proposal(proposal_id,principal_id,source_id,expected_head_revision,policy_epoch,proposer_id,definition_document,definition_sha256,original_evidence,evidence_sha256,proposed_at,expires_at) VALUES(?,?,?,?,1,7,'{}',?,'{}',?,?,?)",proposal,principal,id,revision,digest,"0".repeat(64),begin,proposalExpiry);
         jdbc.update("INSERT INTO pbac_workload_source_approval_receipt(receipt_id,proposal_id,source_id,proposer_id,approver_id,definition_sha256,policy_epoch,approval_evidence,evidence_sha256,approved_at) VALUES(?,?,?,7,8,?,1,'{}',?,?)",receipt,proposal,id,digest,"0".repeat(64),begin);
         jdbc.update("INSERT INTO pbac_workload_source(source_id,principal_id,generation,credential_digest,starts_at,ends_at,status,revision,approval_receipt_id,definition_sha256,created_at) VALUES(?,?,?,?,?,?,'ACTIVE',1,?,?,?)",id,principal,generation,credentialDigest,begin,finish,receipt,digest,begin);
         for(var g:grants)jdbc.update("INSERT INTO pbac_workload_source_grant(source_id,ordinal,scope_type,scope_id,action,resource_type,condition_document) VALUES(?,?,?,?,?,?,?)",id,g.ordinal(),g.scopeType(),g.scopeId(),g.action(),g.resourceType(),g.conditionDocument());

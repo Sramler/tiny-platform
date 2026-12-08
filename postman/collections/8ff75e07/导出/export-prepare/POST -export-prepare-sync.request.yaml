@@ -4,11 +4,11 @@ name: POST /export/prepare/sync
 description: |-
   使用获准的同源会话 Cookie及同一会话的 CSRF。
 
-  仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。
+  仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。 显式同步导出最多支持 100,000 行和 2,500,000 个值单元格。超限时返回 422，自动交付请使用 delivery=AUTO 的准备请求。
 
   示例标识为虚构，执行前替换。
 
-  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:24`。路由登记状态：registered-in-dev。
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:74`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/export/prepare/sync"
 method: POST
 headers:

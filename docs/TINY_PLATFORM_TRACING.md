@@ -154,7 +154,7 @@ node scripts/platform/verify-tracing-real-http.mjs
 - 首次 dev-stack 因 MySQL 不可连接返回 exit 2；环境恢复后完整 verify-platform-local-dev-stack.sh 返回 0，真实 SpringLiquibase 校验 199 个已执行 changeset、无待执行变更，平台模板与专用 e2e 管理员自举通过。
 - 最新代码重启后，真实 HTTP → 异步审计 → MySQL 五类验证全部通过，五条探针审计按精确 request_id 清理。
 - Playwright CLI 使用专用 e2e 账号完成真实密码 + TOTP 登录、工作台/个人中心访问；修正后 16 条请求的响应/日志/数据库 traceId 一致，11 条业务请求验证通过。菜单 ETag 的 304、无头像的 204 按实际接口契约验收，不要求所有成功请求都是 200。
-- 真实联调发现并修正 Filter 兜底仍匹配旧退出路径、漏掉 /auth/login 与 /auth/logout 的问题；现在按现行 Security 处理路径记录登录 302 与退出响应，并补充回归测试。/login 是现行登录页，不是旧 tracing 协议兼容入口。
+- 真实联调发现并修正 Filter 兜底仍匹配旧退出路径、漏掉 /login 与 /auth/logout 的问题；现在按现行 Security 处理路径记录登录 302 与退出响应，并补充回归测试。/login 是现行登录页，不是旧 tracing 协议兼容入口。
 - 浏览器 Session Cookie 为 HttpOnly，无 access/refresh token 存储或 Bearer 请求；业务请求发送 X-Correlation-Id，不发送旧 X-Trace-Id，也不自行伪造 traceparent。
 - 退出请求 302 与退出后旧 Session 重放 401 均保存 micrometer 审计，响应/日志/数据库 traceId 对齐；验收结束后按唯一 User-Agent 和精确主键删除 41 条 HTTP 测试审计、5 条认证测试审计，测试会话残留为 0。
 

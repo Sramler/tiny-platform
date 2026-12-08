@@ -2,7 +2,7 @@ $kind: http-request
 id: d316db4b-9fd5-57eb-9626-d08953a873c2
 name: GET /login
 description: |-
-  打开登录页面。无路径参数和请求体。查询参数 redirect 可选，传入同源站内路径，默认 /。error 和 message 是可选的页面提示字符串。登录凭据通过 POST /auth/login 提交。
+  打开登录页面。无路径参数和请求体。查询参数 redirect 可选，传入同源站内路径，默认 /。error 和 message 是可选的页面提示字符串。登录凭据通过 POST /login 提交。
 
   开发配置返回 302，Location 指向配置的 Vite 页面并携带处理后的查询参数。生产配置转发到 SPA，返回 200 和 HTML。页面操作继续通过浏览器完成。
 

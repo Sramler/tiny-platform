@@ -7,33 +7,47 @@
         <p>平台调度管理需要平台登录态。当前会话不是 PLATFORM 作用域，已阻止加载。</p>
       </div>
 
-      <div v-else-if="!canAccessScheduling" class="platform-runtime-guard">
-        <p role="status">{{ presentation.loading.value ? '正在读取调度页签' : '当前没有可用的调度页签。' }}</p>
+      <div v-else-if="!tabs.length && presentation.loading.value" class="scheduling-loading" role="status">
+        <a-spin />正在加载平台调度管理…
+      </div>
+
+      <div v-else-if="!tabs.length" class="platform-runtime-guard">
+        <template v-if="presentation.failed.value">
+          <p role="alert">平台调度管理加载失败，请重试。</p>
+          <a-button @click="presentation.refresh()">重试</a-button>
+        </template>
+        <template v-else>
+          <p role="status">当前没有可用的调度页签。</p>
+          <p v-if="!hasSchedulingListAuthority">当前会话没有平台调度列表权限，请检查角色业务授权。</p>
+          <p v-else>请检查角色导航中是否显式选择了调度页签，以及页签的权限和接口依赖是否满足。</p>
+        </template>
       </div>
 
       <template v-else>
-        <a-tabs
-          :active-key="activeTab"
-          class="platform-runtime-tabs"
-          destroy-inactive-tab-pane
-          @change="handleTabChange"
-        >
-          <a-tab-pane v-for="tab in tabs" :key="tab.key" :tab="tab.title">
-            <component v-if="tab.key === activeTab" v-show="!editingChain" :is="tab.component" :key="['history','logs'].includes(tab.key)?route.fullPath:route.path" />
-            <SchedulingChainDetail v-if="tab.key === 'chain' && editingChain" :key="String(route.query.id)" workspace />
-          </a-tab-pane>
-        </a-tabs>
+        <RoutePageTabBar :active-path="activeTab?.path ?? route.path" :tabs="tabs" @change="handleTabChange" />
+        <div v-if="activeTab && !legacyPanel" class="platform-runtime-panel">
+          <component
+            v-show="!editingChain"
+            :is="activeTab.component"
+            :key="activeTab.key === 'history' || activeTab.key === 'logs' ? route.fullPath : route.path"
+          />
+          <SchedulingChainDetail v-if="editingChain" :key="String(route.query.id)" workspace />
+        </div>
+        <p v-else-if="!activeTab && route.path !== schedulingRoot" class="platform-runtime-guard" role="status">
+          当前调度页签不可用，请选择其他页签。
+        </p>
       </template>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { useUiActionProjection } from '@tiny-platform/access-control-ui/composables/useUiActionProjection'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@tiny-platform/ui-infrastructure/auth/auth'
 import { runtimeAuthorities } from '@tiny-platform/ui-infrastructure/auth/runtimeIdentity'
+import RoutePageTabBar from '@tiny-platform/ui-infrastructure/components/RoutePageTabBar.vue'
 import { usePlatformScope } from '@tiny-platform/ui-infrastructure/composables/usePlatformScope'
 import {
   buildPlatformSchedulingQuery,
@@ -55,57 +69,54 @@ const router = useRouter()
 const { user } = useAuth()
 const { isPlatformScope } = usePlatformScope()
 
-const presentation = useUiActionProjection(ref('/platform/scheduling'), isPlatformScope)
+const schedulingRoot = '/platform/scheduling'
+const presentation = useUiActionProjection(ref(schedulingRoot), isPlatformScope)
 const schedulingAuthorities = computed(() => runtimeAuthorities(user.value))
-const tabs = computed(() => {
-  const has = (action: string) => schedulingAuthorities.value.includes(action)
-  return [
-    ...(has('platform:scheduling:chain:list') ? [{ key: 'chain', title: '任务链管理', component: SchedulingChain }] : []),
-    ...(has('platform:scheduling:task:list') ? [{ key: 'task', title: '任务管理', component: SchedulingTask }] : []),
-    ...(has('platform:scheduling:instance:list') ? [{ key: 'logs', title: '任务日志', component: SchedulingExecutionLog }] : []),
-    ...(has('platform:scheduling:run:list') ? [{ key: 'history', title: '任务链运行历史', component: SchedulingChainHistory }] : []),
-    ...(has('platform:scheduling:audit:list') ? [{ key: 'audit', title: '审计日志', component: SchedulingAudit }] : []),
-    ...(has('platform:scheduling:cluster:read') ? [{ key: 'cluster', title: '集群监控', component: SchedulingCluster }] : []),
-  ].filter(tab => presentation.visible('scheduling-' + tab.key))
+const definitions = [
+  { key: 'chain', title: '任务链管理', action: 'platform:scheduling:chain:list', component: SchedulingChain },
+  { key: 'task', title: '任务管理', action: 'platform:scheduling:task:list', component: SchedulingTask },
+  { key: 'logs', title: '任务日志', action: 'platform:scheduling:instance:list', component: SchedulingExecutionLog },
+  { key: 'history', title: '任务链运行历史', action: 'platform:scheduling:run:list', component: SchedulingChainHistory },
+  { key: 'audit', title: '审计日志', action: 'platform:scheduling:audit:list', component: SchedulingAudit },
+  { key: 'cluster', title: '集群监控', action: 'platform:scheduling:cluster:read', component: SchedulingCluster },
+].map(tab => ({ ...tab, path: buildPlatformSchedulingTabPath(tab.key) }))
+const authorizedTabs = computed(() => definitions.filter(tab => schedulingAuthorities.value.includes(tab.action)))
+const hasSchedulingListAuthority = computed(() => authorizedTabs.value.length > 0)
+const tabs = computed(() => authorizedTabs.value.filter(tab => presentation.visible('scheduling-' + tab.key)))
+const routeTab = computed(() => resolvePlatformSchedulingTabFromPath(route.path))
+const legacyPanel = computed(() => {
+  if (routeTab.value === 'task' && route.query.panel === 'logs') return 'logs'
+  if (routeTab.value === 'chain' && route.query.panel === 'cluster') return 'cluster'
 })
+const activeTab = computed(() => {
+  const selected = legacyPanel.value ?? (routeTab.value === 'taskType' ? 'task' : routeTab.value)
+  return tabs.value.find(tab => tab.key === selected)
+})
+const editingChain = computed(() => activeTab.value?.key === 'chain' && route.query.editor === '1' && !!route.query.id)
 
-const canAccessScheduling = computed(() => tabs.value.length > 0)
-
-function resolveActiveTab() {
-  const selected = route.query.panel === 'logs' ? 'logs'
-    : route.query.panel === 'cluster' ? 'cluster'
-    : resolvePlatformSchedulingTabFromPath(route.path) ?? tabs.value[0]?.key
-  const tab = selected === 'taskType' ? 'task' : selected
-  return tabs.value.some(candidate => candidate.key === tab) ? tab : undefined
-}
-
-const activeTab = computed(resolveActiveTab)
-const editingChain = computed(() => activeTab.value === 'chain' && route.query.editor === '1' && !!route.query.id)
-
-function handleTabChange(key: string | number) {
-  const nextTab = key === 'taskType' ? 'task' : String(key)
-  if (!tabs.value.some((tab) => tab.key === nextTab)) {
+watchEffect(() => {
+  if (!isPlatformScope.value) return
+  if (route.path === schedulingRoot) {
+    const defaultTab = tabs.value[0]
+    if (defaultTab) void router.replace(defaultTab.path)
     return
   }
-  const query = buildPlatformSchedulingQuery(route.query)
-  delete query.editor
-  delete query.id
-  delete query.panel
-  delete query.taskId
-  delete query.chainId
-  delete query.instanceId
-  delete query.attempt
-  if (nextTab === 'logs') query.panel = 'logs'
-  if (nextTab === 'cluster') query.panel = 'cluster'
-  router.replace({
-    path: buildPlatformSchedulingTabPath(nextTab === 'cluster' ? 'chain' : nextTab === 'logs' ? 'task' : nextTab),
-    query,
-  })
+  if (legacyPanel.value && activeTab.value) {
+    const query = buildPlatformSchedulingQuery(route.query)
+    delete query.panel
+    void router.replace({ path: activeTab.value.path, query })
+  }
+})
+
+function handleTabChange(path: string | number) {
+  const nextTab = tabs.value.find(tab => tab.path === path)
+  if (nextTab) void router.push(nextTab.path)
 }
 </script>
 
 <style scoped>
-.platform-runtime-module {
+.platform-runtime-module,
+.platform-runtime-panel {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -127,59 +138,27 @@ function handleTabChange(key: string | number) {
   background: #fff;
 }
 
-:deep(.platform-runtime-tabs) {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-}
-
-:deep(.platform-runtime-tabs > .ant-tabs-content-holder) {
-  flex: 1;
-  min-height: 0;
+.platform-runtime-panel {
   overflow: hidden;
 }
 
-:deep(.platform-runtime-tabs > .ant-tabs-nav) {
-  margin-bottom: 0;
-  padding: 0 24px;
-}
-
-:deep(.platform-runtime-tabs > .ant-tabs-nav::before) {
-  border-bottom-color: #e5e7eb;
-}
-
-:deep(.platform-runtime-tabs > .ant-tabs-nav .ant-tabs-tab) {
-  padding: 10px 4px 14px;
-  font-weight: 600;
-}
-
-:deep(.platform-runtime-tabs .ant-tabs-content),
-:deep(.platform-runtime-tabs .ant-tabs-tabpane),
-:deep(.platform-runtime-tabs .ant-tabs-tabpane-active) {
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-
-:deep(.platform-runtime-tabs .ant-tabs-tabpane-active) {
+.scheduling-loading {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  color: #666;
 }
 
-:deep(.platform-runtime-tabs .ant-tabs-tabpane-hidden) {
-  display: none !important;
-}
-
-:deep(.platform-runtime-tabs .ant-table-thead > tr > th),
-:deep(.platform-runtime-tabs .ant-table-tbody > tr > td) {
+.platform-runtime-panel :deep(.ant-table-thead > tr > th),
+.platform-runtime-panel :deep(.ant-table-tbody > tr > td) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-:deep(.platform-runtime-tabs .ant-table-cell .ant-typography) {
+.platform-runtime-panel :deep(.ant-table-cell .ant-typography) {
   display: inline-block;
   max-width: 100%;
   overflow: hidden;
@@ -206,9 +185,4 @@ function handleTabChange(key: string | number) {
   padding: 24px;
 }
 
-@media (max-width: 960px) {
-  :deep(.platform-runtime-tabs > .ant-tabs-nav) {
-    padding: 0 16px;
-  }
-}
 </style>

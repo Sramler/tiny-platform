@@ -10,6 +10,8 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 
 /** Receipts describe captured output; stored facts are never treated as current row facts. */
 final class JdbcNativeExportManifest {
+    static final int DIGEST_READ_ROWS = 4096;
+
     record Sheet(int number,String dataset,String range,String rangeHash,long rows,boolean complete,long leaseToken){}
     record Entry(int sheet,long position,long rowId,long revision,Instant validUntil,String digest){}
     private final NamedParameterJdbcTemplate jdbc;private final ObjectMapper mapper;private final ZoneId storedZone;private final Clock clock;
@@ -19,7 +21,19 @@ final class JdbcNativeExportManifest {
         one(jdbc.update("INSERT INTO pbac_export_sheet(job_id,sheet_no,dataset,range_document,range_sha256) VALUES(:job,:sheet,:dataset,:range,:hash)",Map.of("job",job.toString(),"sheet",number,"dataset",dataset,"range",range,"hash",hash)));
     }
     void append(UUID job,int sheet,String dataset,long position,List<JdbcNativeExportRows.Row> rows){
-        transaction();if(position<0 || rows.size()>256 || rows.stream().anyMatch(row->row.id()<1 || row.revision()<1))throw new IllegalArgumentException("Bounded verified row receipt required");
+        transaction();if(position<0 || rows.size()>NativeExportRowIterator.GENERATION_BATCH_ROWS || rows.stream().anyMatch(row->row.id()<1 || row.revision()<1))throw new IllegalArgumentException("Bounded verified row receipt required");
+        // The deployed sheet trigger allows at most 256 positions per cursor update.
+        // Both writes stay inside the same row authorization and job transaction.
+        if (rows.isEmpty()) {
+            appendPositions(job, sheet, dataset, position, rows);
+        }
+        for (int start = 0; start < rows.size(); start += 256) {
+            appendPositions(job, sheet, dataset, Math.addExact(position, start),
+                    rows.subList(start, Math.min(start + 256, rows.size())));
+        }
+    }
+
+    private void appendPositions(UUID job,int sheet,String dataset,long position,List<JdbcNativeExportRows.Row> rows){
         var cursor=jdbc.query("SELECT rows_written,complete FROM pbac_export_sheet WHERE job_id=:job AND sheet_no=:sheet FOR UPDATE",Map.of("job",job.toString(),"sheet",sheet),(rs,n)->new long[]{rs.getLong(1),rs.getBoolean(2)?1:0});
         if(cursor.size()!=1 || cursor.getFirst()[0]!=position || cursor.getFirst()[1]!=0)throw new IllegalStateException("Native manifest cursor changed");
         long next=position;var parameters=new HashMap<String,Object>();parameters.put("job",job.toString());parameters.put("sheet",sheet);var values=new ArrayList<String>();
@@ -38,7 +52,7 @@ final class JdbcNativeExportManifest {
         if(count>64)throw new IllegalArgumentException("Bounded row manifest read required");return digestBatch(job,sheet,after,count);
     }
     List<Entry> digestBatch(UUID job,int sheet,long after,int count){
-        transaction();if(after< -1 || count<1 || count>1024)throw new IllegalArgumentException("Bounded ordered manifest read required");
+        transaction();if(after< -1 || count<1 || count>DIGEST_READ_ROWS)throw new IllegalArgumentException("Bounded ordered manifest read required");
         var entries=List.copyOf(jdbc.query("SELECT position_no,row_id,row_revision,row_valid_until,row_digest FROM pbac_export_manifest WHERE job_id=:job AND sheet_no=:sheet AND position_no>:after ORDER BY position_no LIMIT :count FOR SHARE",Map.of("job",job.toString(),"sheet",sheet,"after",after,"count",count),
             (rs,n)->new Entry(sheet,rs.getLong(1),rs.getLong(2),rs.getLong(3),rs.getObject(4,LocalDateTime.class)==null?Instant.MAX:rs.getObject(4,LocalDateTime.class).atZone(storedZone).toInstant(),rs.getString(5))));
         if(entries.stream().anyMatch(entry->!clock.instant().isBefore(entry.validUntil())))throw new IllegalStateException("Native manifest time boundary reached");return entries;

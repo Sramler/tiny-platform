@@ -1,0 +1,30 @@
+$kind: http-example
+id: df49227a-15a6-505e-aeb1-036c7a4f7e0f
+request:
+  url: "{{baseUrl}}/export/async"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "commandId": "00000000-0000-4000-8000-000000000048",
+        "previewId": "00000000-0000-4000-8000-000000000049"
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/problem+json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "status": 500,
+        "error": "export_delegation_proof_too_large",
+        "detail": "导出授权凭证超出系统容量，请联系管理员处理。"
+      }
+order: 3000

@@ -64,7 +64,7 @@ public class DefaultSecurityConfig {
             authenticationRoute("AUTHENTICATED_PROJECTION", HttpMethod.GET, "/self/authorization/events"),
             authenticationRoute("PUBLIC_AUTHENTICATION", HttpMethod.GET, "/login"),
             authenticationRoute("PUBLIC_AUTHENTICATION", HttpMethod.GET, "/csrf"),
-            authenticationRoute("PUBLIC_AUTHENTICATION", HttpMethod.POST, "/auth/login"),
+            authenticationRoute("PUBLIC_AUTHENTICATION", HttpMethod.POST, "/login"),
             authenticationRoute("PUBLIC_AUTHENTICATION", HttpMethod.POST, "/auth/logout"),
             authenticationRoute("PUBLIC_STATIC", HttpMethod.GET, "/favicon.ico"),
             authenticationRoute("PUBLIC_STATIC", HttpMethod.GET, "/error"),
@@ -154,7 +154,7 @@ public class DefaultSecurityConfig {
                 .addFilterAfter(userSessionActivityFilter, com.tiny.platform.core.oauth.security.TrustedRiskRequestFilter.class)
                 .formLogin(formLogin -> formLogin
                         .loginPage("/login")
-                        .loginProcessingUrl("/auth/login")
+                        .loginProcessingUrl("/login")
                         .successHandler(customLoginSuccessHandler)
                         .failureHandler(customLoginFailureHandler)
                         .authenticationDetailsSource(customAuthenticationDetailsSource())
@@ -167,7 +167,9 @@ public class DefaultSecurityConfig {
                         .requireCsrfProtectionMatcher(CSRF_PROTECTED_PATHS)
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)))
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter))
+                        .protectedResourceMetadata(metadata -> metadata.protectedResourceMetadataCustomizer(
+                                claims -> claims.tlsClientCertificateBoundAccessTokens(false))))
                 .authenticationProvider(authenticationProvider);
         return http.build();
     }

@@ -48,7 +48,8 @@ public final class ReviewedHumanWorkloadGovernancePlan {
             var op=registry.requireAction(entry.action());
             require(op.resourceType().equals(entry.resourceType()) && Collections.disjoint(op.executionPoints(), WorkloadSourceGovernance.POINTS), "Exact business target required; governance cannot delegate itself");
             op.attributeSchema().validate(entry.condition());
-            require(!GrantConditionContainment.mayBeUnrestricted(entry.condition()) && positiveObjectRestriction(entry.condition()), "Ceiling needs an explicit positive resource restriction");
+            require(positiveObjectRestriction(entry.condition()) || platformExportUsageRows(p, entry),
+                    "Ceiling needs an explicit positive resource restriction");
             if(op.fieldCapabilities()!=null) {require(entry.fieldRules()!=null,"Explicit field ceiling required");op.fieldCapabilities().validate(entry.fieldRules());}
             else require(entry.fieldRules()==null,"Unsupported field ceiling");
         }
@@ -61,9 +62,19 @@ public final class ReviewedHumanWorkloadGovernancePlan {
                     && op.executionPoints().size()==1,"Registry governance mapping mismatch or combined execution points");
         }
     }
+    static boolean platformExportUsageRows(Plan plan, GrantAuthorityLimits.Entry entry) {
+        return "local-dev".equals(plan.target().environment())
+                && "export-worker".equals(plan.workload())
+                && new Scope(ScopeKind.PLATFORM, "platform").equals(plan.governedScope())
+                && "platform:export:usage-row".equals(entry.action())
+                && "native-export-usage".equals(entry.resourceType())
+                && new Equal(new Attribute(Namespace.RESOURCE, "tenantId"), new Text("platform")).equals(entry.condition());
+    }
+
     // Conservative syntax boundary, not a replacement for final runtime containment/object checks.
     private static boolean positiveObjectRestriction(Condition c) {
-        if(c instanceof Equal e) return e.attribute().namespace()==Namespace.RESOURCE && e.expected() instanceof Text t && !t.value().isBlank();
+        if(c instanceof Equal e) return e.attribute().namespace()==Namespace.RESOURCE
+                && !Set.of("scopeType","scopeId","tenantId").contains(e.attribute().name()) && e.expected() instanceof Text t && !t.value().isBlank();
         if(c instanceof All a) return a.conditions().stream().anyMatch(ReviewedHumanWorkloadGovernancePlan::positiveObjectRestriction);
         if(c instanceof Any a) return !a.conditions().isEmpty() && a.conditions().stream().allMatch(ReviewedHumanWorkloadGovernancePlan::positiveObjectRestriction);
         return false;

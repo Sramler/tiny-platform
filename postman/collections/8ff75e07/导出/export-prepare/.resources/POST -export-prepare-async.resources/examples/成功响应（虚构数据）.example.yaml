@@ -34,7 +34,8 @@ request:
               "options": {}
             }
           ]
-        }
+        },
+        "delivery": "AUTO"
       }
 response:
   statusCode: 200

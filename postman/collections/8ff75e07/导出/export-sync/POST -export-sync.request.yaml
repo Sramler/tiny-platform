@@ -4,11 +4,11 @@ name: POST /export/sync
 description: |-
   使用获准的同源会话 Cookie及同一会话的 CSRF。
 
-  仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。
+  仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。策略要求的操作验证仍按原规则执行。
 
   示例标识为虚构，执行前替换。
 
-  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:33`。路由登记状态：registered-in-dev。
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:94`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/export/sync"
 method: POST
 headers:

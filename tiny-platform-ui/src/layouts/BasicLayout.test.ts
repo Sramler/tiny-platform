@@ -1,8 +1,18 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { nextTick } from 'vue'
-const mocks = vi.hoisted(() => ({ retry: vi.fn(), router: {}, route: { path: '/system/audit/authorization', fullPath: '/system/audit/authorization', query: {} } }))
-vi.mock('vue-router', () => ({ useRoute: () => mocks.route, useRouter: () => mocks.router }))
+import { nextTick, reactive } from 'vue'
+const mocks = vi.hoisted(() => ({
+  retry: vi.fn(),
+  router: {},
+  route: {
+    path: '/system/audit/authorization',
+    fullPath: '/system/audit/authorization',
+    query: {} as Record<string, string>,
+    meta: {} as Record<string, unknown>,
+  },
+}))
+const route = reactive(mocks.route)
+vi.mock('vue-router', () => ({ useRoute: () => route, useRouter: () => mocks.router }))
 vi.mock('@/bootstrap/appBootstrap', () => ({ runAppBootstrap: mocks.retry }))
 vi.mock('./Sider.vue', () => ({ default: { template: '<aside />' } }))
 vi.mock('./HeaderBar.vue', () => ({ default: { template: '<header />' } }))
@@ -29,6 +39,32 @@ describe('BasicLayout menu recovery', () => {
     updateMenuRouteState({ loading: false, loaded: true, error: null })
     await nextTick()
     expect(wrapper.find('[data-test="business"]').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('keeps the workflow shell on tab changes and remounts it on explicit refresh', async () => {
+    route.path = '/platform/process/definition'
+    route.meta = { navigationTabGroup: 'platform-process', reusePageShell: true }
+    updateMenuRouteState({ loading: false, loaded: true, error: null })
+    const wrapper = mount(BasicLayout, { global: { stubs: {
+      'router-view': { template: '<main data-test="business" />' },
+    } } })
+    const shell = () => wrapper.get('[data-test="business"]').element
+    const originalShell = shell()
+
+    route.path = '/platform/process/instance'
+    await nextTick()
+    expect(shell()).toBe(originalShell)
+
+    route.query = { _refresh: '123' }
+    await nextTick()
+    const refreshedShell = shell()
+    expect(refreshedShell).not.toBe(originalShell)
+
+    route.path = '/platform/process/task'
+    route.query = {}
+    await nextTick()
+    expect(shell()).toBe(refreshedShell)
     wrapper.unmount()
   })
 })

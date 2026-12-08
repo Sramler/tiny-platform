@@ -26,19 +26,23 @@ public final class ServletNativeExportOutput implements NativeExportOutput,Write
     private final Instant finalUntil;
     private final ScheduledExecutorService timers;
     private final ScheduledFuture<?> finalTimer;
+    private final Runnable verifiedFinish;
     private byte[] pending;
     private int offset;
+    private long written;
     private Checkpoint checkpoint;
     private CompletableFuture<Void> drained;
     private ScheduledFuture<?> checkpointTimer;
     private volatile Throwable failure;
     private volatile boolean completed;
 
-    public ServletNativeExportOutput(AsyncContext async,ServletOutputStream output,Clock clock,Instant finalUntil,ScheduledExecutorService timers)throws IOException {
+    public ServletNativeExportOutput(AsyncContext async,ServletOutputStream output,Clock clock,Instant finalUntil,ScheduledExecutorService timers,Runnable verifiedFinish)throws IOException {
         this.async=Objects.requireNonNull(async);this.output=Objects.requireNonNull(output);this.clock=Objects.requireNonNull(clock);this.finalUntil=Objects.requireNonNull(finalUntil);this.timers=Objects.requireNonNull(timers);
+        this.verifiedFinish=Objects.requireNonNull(verifiedFinish);
         if(finalUntil.isAfter(clock.instant().plusSeconds(60)))throw new IOException("Native final output window exceeds 60 seconds");
         long delay=remaining(finalUntil);
-        async.setTimeout(delay);
+        // The container measures this async cycle from startAsync(), before synchronous file generation.
+        // The final timer below enforces the output deadline without replacing the request deadline.
         async.addListener(new AsyncListener(){
             public void onTimeout(AsyncEvent event){cancel(new IOException("Native export response timeout"));}
             public void onError(AsyncEvent event){cancel(event.getThrowable()==null?new IOException("Native export transport failed"):event.getThrowable());}
@@ -49,6 +53,7 @@ public final class ServletNativeExportOutput implements NativeExportOutput,Write
         output.setWriteListener(this);
     }
     public Instant finalOutputUntil(){return finalUntil;}
+    synchronized long writtenBytes(){return written;}
     public void write(byte[] frame,Checkpoint bound)throws Exception {
         Objects.requireNonNull(frame);Objects.requireNonNull(bound);
         CompletableFuture<Void> receipt;
@@ -72,7 +77,7 @@ public final class ServletNativeExportOutput implements NativeExportOutput,Write
         while(pending!=null&&output.isReady()){
             remaining(checkpoint.outputUntil());
             int bytes=Math.min(8192,pending.length-offset);
-            output.write(pending,offset,bytes);offset+=bytes;
+            output.write(pending,offset,bytes);offset+=bytes;written+=bytes;
             if(offset==pending.length){
                 pending=null;offset=0;checkpoint=null;
                 if(checkpointTimer!=null)checkpointTimer.cancel(false);
@@ -83,6 +88,7 @@ public final class ServletNativeExportOutput implements NativeExportOutput,Write
     @Override public void onError(Throwable error){cancel(error);}
     @Override public void finish()throws IOException {
         synchronized(this){live();if(pending!=null)throw new IOException("Native export finish requires fully drained output");completed=true;finalTimer.cancel(false);}
+        verifiedFinish.run();
         async.complete();
     }
     @Override public void cancel(Throwable cause){

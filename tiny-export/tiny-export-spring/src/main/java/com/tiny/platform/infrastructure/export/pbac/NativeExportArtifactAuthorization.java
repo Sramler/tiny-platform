@@ -14,6 +14,8 @@ import org.springframework.transaction.support.*;
 
 /** Source/credential/policy/lease fences belong to the DB checkpoint. Network output starts after commit. */
 final class NativeExportArtifactAuthorization implements NativeExportArtifactFence {
+    // A completed row check may be reused briefly by the next download chunk.
+    private static final Duration DOWNLOAD_VERIFICATION_REUSE = Duration.ofSeconds(1);
  private final com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry registry;
 
     private final JdbcTemplate jdbc;private final TenantQuotaPolicy quotas;private final TransactionTemplate tx;private final JdbcNativeExportJobs jobs;private final JdbcNativeExportDownloads downloads;
@@ -63,19 +65,33 @@ final class NativeExportArtifactAuthorization implements NativeExportArtifactFen
         var stored=downloads.verification(certificate);Map<JdbcNativeExportWatermarks.Key,Long> verifiedMarks=null;
         if(stored!=null&&!forceFull){
             Map<String,Object> document=documents.object(stored.document());
-            if(!document.keySet().equals(Set.of("version","manifestHash","rowCount","policyEpoch","watermarks"))||integer(document.get("version"))!=1||!Objects.equals(document.get("manifestHash"),job.manifestSha256())||integer(document.get("rowCount"))!=job.rowCount()||integer(document.get("policyEpoch"))!=epoch||!clock.instant().isBefore(stored.validUntil()))throw new JdbcNativeExportWatermarks.Changed();
-            verifiedMarks=marks(document.get("watermarks"),job);watermarks.checkFast(verifiedMarks);until=min(until,stored.validUntil());
+            if(!validReceiptFields(document)||!Objects.equals(document.get("manifestHash"),job.manifestSha256())||integer(document.get("rowCount"))!=job.rowCount()||integer(document.get("policyEpoch"))!=epoch||!clock.instant().isBefore(stored.validUntil()))throw new JdbcNativeExportWatermarks.Changed();
+            verifiedMarks=marks(document.get("watermarks"),job);watermarks.checkFast(verifiedMarks);
+            until=min(until,receiptAuthorityUntil(document,stored.validUntil()));
         }
         if(verifiedMarks==null){
             if(prepared==null)throw new NeedPrepared();
             var verified=verifier.verify(job,new NativeExportManifestVerifier.Proof(certificate.delegationId(),claims.download(job,certificate),downloadRanges(certificate,job)),DelegationAuthority.Stage.CHECKPOINT,prepared);
             if(!verified.manifest().equals(job.manifestSha256())||verified.rows()!=job.rowCount())throw new IllegalStateException("Current rows differ from published manifest");
             until=min(until,verified.until());
-            var document=Map.of("version",1,"manifestHash",verified.manifest(),"rowCount",verified.rows(),"policyEpoch",verified.policyEpoch(),"watermarks",verified.watermarks().entrySet().stream().sorted(Map.Entry.comparingByKey()).map(e->Map.of("dataset",e.getKey().dataset(),"scopeKey",e.getKey().scopeKey(),"revision",e.getValue())).toList());
-            downloads.recordVerification(certificate,documents.encode(document),until);
+            Instant reuseUntil=min(until,clock.instant().plus(DOWNLOAD_VERIFICATION_REUSE));
+            var document=Map.of("version",2,"authorityUntil",until.toString(),"manifestHash",verified.manifest(),"rowCount",verified.rows(),"policyEpoch",verified.policyEpoch(),"watermarks",verified.watermarks().entrySet().stream().sorted(Map.Entry.comparingByKey()).map(e->Map.of("dataset",e.getKey().dataset(),"scopeKey",e.getKey().scopeKey(),"revision",e.getValue())).toList());
+            downloads.recordVerification(certificate,documents.encode(document),reuseUntil);
         }
         Instant now=clock.instant();Instant chunkUntil=min(until,now.plusSeconds(5));guard(until);
         return new Bound(until,job.fileSha256(),job.fileSize(),job.manifestSha256(),job.artifactId(),now,chunkUntil);
+    }
+    private static boolean validReceiptFields(Map<String,Object> document){
+        long version=integer(document.get("version"));
+        return version==1 && document.keySet().equals(Set.of("version","manifestHash","rowCount","policyEpoch","watermarks"))
+                || version==2 && document.keySet().equals(Set.of("version","authorityUntil","manifestHash","rowCount","policyEpoch","watermarks"));
+    }
+    static Instant receiptAuthorityUntil(Map<String,Object> document,Instant reuseUntil){
+        if(integer(document.get("version"))==1)return reuseUntil;
+        if(!(document.get("authorityUntil") instanceof String value))throw new IllegalStateException("Exact download authority deadline required");
+        Instant authorityUntil=Instant.parse(value);
+        if(authorityUntil.isBefore(reuseUntil))throw new IllegalStateException("Download reuse exceeds its authority");
+        return authorityUntil;
     }
     List<PolicyModel.Condition> downloadRanges(JdbcNativeExportDownloads.Certificate certificate,JdbcNativeExportJobs.Job job){
         var descriptor=documents.object(certificate.descriptor());Object raw=descriptor.get("ranges");var request=documents.readRequest(job.request());

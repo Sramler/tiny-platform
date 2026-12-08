@@ -33,6 +33,10 @@ final class NativeDemoUsageAuthority {
         tenant=new JdbcTenantRoleGrantFence(source,zone,clock);platform=new JdbcPlatformRoleGrantFence(source,zone,clock);
         tx=new TransactionTemplate(Objects.requireNonNull(manager));tx.setIsolationLevel(TransactionDefinition.ISOLATION_REPEATABLE_READ);tx.setTimeout(20);
     }
+    <T> T withLockedVerificationConfiguration(Supplier<T> work) {
+        return JdbcOperationVerificationStore.reuseLockedReads(dataSource, work);
+    }
+
     <T>T execute(Set<String> verbs,Function<Context,T> work){
         if(TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("Native demo request must own its transaction");
         var request=VerifiedCredentialContext.current();var auth=SecurityContextHolder.getContext().getAuthentication();Long actor=CurrentSubjectIdentity.resolveUserId(auth);

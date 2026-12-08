@@ -1,0 +1,30 @@
+$kind: http-request
+id: d7a38d90-8894-5c35-9247-72ab8e915022
+name: 5. GET /sys/users/current
+description: |2-
+   获取当前登录用户信息
+
+
+  Web 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。
+
+  此请求模板未配置请求体。
+
+  authorities 列出当前作用域的业务权限标识。authenticationMethods 列出本次认证实际使用的认证方式，例如 password、totp。roles 单独列出角色编码。Web 页面使用同源 Session 读取，业务操作仍由服务端针对具体对象授权。
+
+  实现来源：`tiny-identity-access-web/src/main/java/com/tiny/platform/application/controller/user/UserController.java:92`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/sys/users/current"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{oauthRegressionIdToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("ID Token 不能访问平台 API", () => { pm.response.to.have.status(401);  });
+    language: text/javascript
+settings:
+  followRedirects: false
+  disableCookies: true
+order: 5000

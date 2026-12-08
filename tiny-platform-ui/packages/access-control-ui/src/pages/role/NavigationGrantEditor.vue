@@ -41,6 +41,12 @@
           <template v-if="column.key === 'title'">
             <span class="navigation-name" :title="record.title">{{ record.title }}</span>
             <a-tag v-if="side === 'draft' && dependencies.has(record.key)" color="blue">依赖选中</a-tag>
+            <div v-if="record.workloadDependencies?.length && !refreshing && !recheckFailed && !versionConflict">
+              <a-popover trigger="click" :title="`${record.title}的后台服务`">
+                <template #content><WorkloadDependencies :dependencies="record.workloadDependencies" /></template>
+                <a-button type="link" size="small" :aria-label="`查看${record.title}的后台服务依赖`">后台服务依赖</a-button>
+              </a-popover>
+            </div>
           </template>
           <template v-else-if="column.key === 'change'">
             <a-tooltip v-if="side === 'draft' && delta.addKeys.includes(record.key)" title="新增授权">
@@ -134,6 +140,7 @@ import { MinusSquareOutlined, PlusSquareOutlined, MinusCircleOutlined, PlusCircl
 import { useAuth } from '@tiny-platform/ui-infrastructure/auth/auth'
 import { isOperationVerificationRequired } from '@tiny-platform/ui-infrastructure/utils/operationVerification'
 import NavigationBusinessLinks from './NavigationBusinessLinks.vue'
+import WorkloadDependencies from '../resource/WorkloadDependencies.vue'
 import PolicyConditionEditor from './PolicyConditionEditor.vue'
 import GrantAuthorityLimitsEditor from './GrantAuthorityLimitsEditor.vue'
 import { parseGrantLimits } from './grantAuthorityLimits'
@@ -568,7 +575,7 @@ async function load() {
   } catch (failure: any) { if (current === generation) error.value = failure?.message || '导航授权读取失败' }
   finally { if (current === generation) loading.value = false }
 }
-type TreeNode = { accountBaseline?: boolean; key: string; title: string; path?: string; actionKey?: string; enabled?: boolean; requirementsMet: boolean; reason: string; kindLabel: string; children?: TreeNode[] }
+type TreeNode = { accountBaseline?: boolean; key: string; title: string; path?: string; actionKey?: string; enabled?: boolean; requirementsMet: boolean; reason: string; kindLabel: string; children?: TreeNode[]; workloadDependencies?: NavigationGrantNode['workloadDependencies'] }
 const columns = [
   { title: '名称', dataIndex: 'title', key: 'title', width: 220, ellipsis: true, align: 'left' as const },
   { title: '变更', key: 'change', width: 80, ellipsis: true, align: 'center' as const },
@@ -602,7 +609,7 @@ const resourceTree = computed<TreeNode[]>(() => {
     return (byParent.get(parent) || []).flatMap(node => {
       const descendants = children(node.key)
       if (!descendants.length && keyword && !node.title.toLowerCase().includes(keyword)) return []
-      return [{ accountBaseline: accountCapability(node), key: node.key, title: node.title, path: node.path, actionKey: node.actionKey, enabled: node.enabled, requirementsMet: navigationRequirementsMet(node, permissions.value), reason: accountCapability(node) ? '—' : navigationRequirementReason(node, permissions.value), kindLabel: ({ DIRECTORY: '目录', MENU: '页面', TAB: '页签', UI_ACTION: '按钮' })[node.kind], children: descendants.length ? descendants : undefined }]
+      return [{ accountBaseline: accountCapability(node), key: node.key, title: node.title, path: node.path, actionKey: node.actionKey, enabled: node.enabled, workloadDependencies: node.workloadDependencies, requirementsMet: navigationRequirementsMet(node, permissions.value), reason: accountCapability(node) ? '—' : navigationRequirementReason(node, permissions.value), kindLabel: ({ DIRECTORY: '目录', MENU: '页面', TAB: '页签', UI_ACTION: '按钮' })[node.kind], children: descendants.length ? descendants : undefined }]
     })
   }
   return children(null)
@@ -712,6 +719,7 @@ async function recheckAuthorization() {
       error.value = '当前授权或资源目录版本已变化，草稿已保留。请重新读取并核对变更后再保存。'
       return
     }
+    if (baseline) snapshot.value = view
     if (error.value === recheckError) error.value = ''
   } catch (failure: any) {
     if (current !== generation || attempt !== refreshGeneration || recheckContext !== context.value) return

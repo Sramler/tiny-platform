@@ -20,6 +20,9 @@ final class NativeExportCommandsImpl implements NativeExportCommands {
     public void execute(UUID id){try{worker.execute(id);}catch(RuntimeException failed){throw failed;}catch(Exception failed){throw new IllegalStateException("Native export generation failed",failed);}}
     public Download prepareDownload(UUID id){return downloads.fresh(id);}
     public Download prepareSubmittedDownload(UUID id){return downloads.submitted(id);}
+    @Override public void finishDelivery(UUID id, UUID certificateId, boolean synchronous, boolean delivered) {
+        downloads.finishDelivery(id, certificateId, synchronous, delivered);
+    }
     public void transfer(Download certificate,NativeExportOutput destination)throws Exception {
         Objects.requireNonNull(certificate);Objects.requireNonNull(destination);
         if(TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("Native transfer owns checkpoint transactions");

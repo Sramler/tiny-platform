@@ -86,11 +86,12 @@ final class JdbcNativeDemoGenerationCleanup {
                 }
             }
             );
+            long captureStart=System.nanoTime();
             Instant observed=clock.instant(),until=recovery==null?observed.plusSeconds(1):recoveryDeadline(observed,maintenanceDeadline);
             String workload=NativeDemoGenerationResolver.WORKLOAD;
             var serviceSource=workloadSources.readCurrent(workload,observed);
             credentials.authenticate(workload,serviceSource.proof().credentialDigest());
-            until=min(until,serviceSource.proof().endsAt());
+            until=min(until,serviceSource.proof().authorityBoundary());
             var state=store.lock(generation);
             if(recovery==null)store.requireCleanupReadyHeld(state);
             else if(!verb.equals(NativeDemoCleanupRecovery.phase(state,recovery,clock.instant())))throw denied();
@@ -115,11 +116,12 @@ final class JdbcNativeDemoGenerationCleanup {
             ).action());
             var grants=serviceSource.authorizedGrants(scope,action,registry);
             if(grants.isEmpty())throw denied();
-            var release=policies.readActiveForExecution();
+            var validatedRelease=policies.readValidatedActiveForExecution(registry,Set.of());
+            var release=validatedRelease.release();
             var facts=Map.<PolicyModel.Attribute,PolicyModel.Value>of((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")),new PolicyModel.Text("workload:"+workload),(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,("id"))),new PolicyModel.Text(generation.toString()),(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,("workload"))),new PolicyModel.Text(workload),(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,("status"))),new PolicyModel.Text(state.status()),(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,("physicalEpoch"))),new PolicyModel.IntegerValue(epoch),(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,("inputHash"))),new PolicyModel.Text(state.inputHash()));
             Instant deadline=until;
             guard(deadline);
-            var snapshot=new PbacExecutionService.Snapshot(generation.toString(),new PolicyModel.Request("workload:"+workload,scope,scope,action,("native-demo-generation-cleanup"),true,facts,observed),grants,release.compile(registry,Set.of()),release.epoch(),observed,deadline);
+            var snapshot=new PbacExecutionService.Snapshot(generation.toString(),new PolicyModel.Request("workload:"+workload,scope,scope,action,("native-demo-generation-cleanup"),true,facts,observed),grants,validatedRelease.bundle(),release.epoch(),observed,deadline);
             return new PbacExecutionService(registry,ignored->snapshot,clock,record->decisions.accept(List.of(record)),Map.of()).execute(new PbacExecutionService.Invocation(("demo.generation.technical."+((platform)?"platform":"tenant")+"."+(verb)),generation.toString()),()->{
                 if(recovery!=null){
                     NativeDemoCleanupRecovery.persistHeld(jdbc,state,recovery,clock.instant(),value->receipt.accept(new NativeDemoCleanupRecoveryMaintenance.Result(value,serviceSource.proof(),release.epoch(),deadline)));
@@ -140,7 +142,8 @@ final class JdbcNativeDemoGenerationCleanup {
                     guard(deadline);
                     return 0;
                 }
-                var ids=jdbc.queryForList("SELECT id FROM demo_export_usage WHERE generation_id=? AND generation_lease_token=? ORDER BY id LIMIT 64 FOR UPDATE",Long.class,generation.toString(),epoch);
+                long mutationStart=System.nanoTime();
+                var ids=jdbc.queryForList("SELECT id FROM demo_export_usage WHERE generation_id=? AND generation_lease_token=? ORDER BY id LIMIT 16 FOR UPDATE",Long.class,generation.toString(),epoch);
                 if (ids.isEmpty() && !jdbc.queryForList(
                         "SELECT id FROM demo_export_usage WHERE generation_id=? LIMIT 1 FOR SHARE",
                         Long.class, generation.toString()).isEmpty()) {
@@ -148,20 +151,41 @@ final class JdbcNativeDemoGenerationCleanup {
                     // Fail closed so the independent cleanup diagnostic stops polling them.
                     throw denied();
                 }
-                int removed=0;
                 for(Long id:ids){
                     if(id<state.plan().rowId(0)||id>state.plan().lastId())throw denied();
-                    removed+=jdbc.update("DELETE FROM demo_export_usage WHERE id=? AND generation_id=? AND generation_lease_token=?",id,generation.toString(),epoch);
+                }
+                long rowsLocked=System.nanoTime();
+                int removed=0;
+                if(!ids.isEmpty()){
+                    var args=new ArrayList<Object>(ids.size()+2);
+                    args.add(generation.toString());
+                    args.add(epoch);
+                    args.addAll(ids);
+                    String placeholders=String.join(",",Collections.nCopies(ids.size(),"?"));
+                    removed=jdbc.update("DELETE FROM demo_export_usage WHERE generation_id=? AND generation_lease_token=? AND id IN ("+placeholders+")",args.toArray());
                 }
                 if(removed!=ids.size())throw denied();
                 if(jdbc.update("UPDATE native_demo_usage_generation SET cleanup_revision=cleanup_revision+1,cleanup_state='READY',cleanup_next_at=NULL,cleanup_reason=NULL,cleanup_attempts=0 WHERE id=? AND revision=?",generation.toString(),state.revision())!=1)throw denied();
+                long auditStart=System.nanoTime();
                 mutations.accept(new Mutation(workload,generation,physicalOwner,epoch,state.scope(),state.scopeId(),state.inputHash(),release.epoch(),removed,"CLEANUP"));
-                guard(deadline);
+                try {
+                    guard(deadline);
+                } catch (AccessDeniedException expired) {
+                    long failedAt=System.nanoTime();
+                    org.slf4j.LoggerFactory.getLogger(JdbcNativeDemoGenerationCleanup.class).warn(
+                            "Private generation cleanup exceeded its authorization deadline: rows={}, authorityMs={}, lockMs={}, writeMs={}, auditMs={}",
+                            removed, elapsedMillis(captureStart,mutationStart), elapsedMillis(mutationStart,rowsLocked),
+                            elapsedMillis(rowsLocked,auditStart), elapsedMillis(auditStart,failedAt));
+                    throw expired;
+                }
                 return removed;
             }
             );
         }
         );
+    }
+    private static long elapsedMillis(long start,long end){
+        return java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(end-start);
     }
     private void guard(Instant until){
         if(!clock.instant().isBefore(until))throw denied();
@@ -169,8 +193,7 @@ final class JdbcNativeDemoGenerationCleanup {
             @Override public void beforeCommit(boolean readOnly){
                 if(!clock.instant().isBefore(until))throw denied();
             }
-        }
-        );
+        });
     }
     private Instant instant(Object value){
         if(value instanceof LocalDateTime time)return time.atZone(zone).toInstant();

@@ -9,8 +9,11 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 
 /** Same persisted API dependency closure for role composition and runtime presentation. Never grants. */
 public final class JdbcNavigationBusinessRequirements {
-    public record Resolved(List<Requirement> requirements,String issue,String revision,List<Long> ownPermissionIds,List<Long> independentPermissionIds) {
-        public Resolved { requirements=List.copyOf(requirements); ownPermissionIds=List.copyOf(ownPermissionIds); independentPermissionIds=List.copyOf(independentPermissionIds); }
+    public record Resolved(List<Requirement> requirements,String issue,String revision,List<Long> ownPermissionIds,List<Long> independentPermissionIds,List<String> currentExecutionPoints) {
+        public Resolved {
+            requirements=List.copyOf(requirements);ownPermissionIds=List.copyOf(ownPermissionIds);independentPermissionIds=List.copyOf(independentPermissionIds);
+            currentExecutionPoints=List.copyOf(currentExecutionPoints);
+        }
     }
     private final NamedParameterJdbcTemplate jdbc;
     public JdbcNavigationBusinessRequirements(JdbcTemplate jdbc){this.jdbc=new NamedParameterJdbcTemplate(jdbc);}
@@ -50,6 +53,7 @@ public final class JdbcNavigationBusinessRequirements {
             List<Map<String,Object>> rows,Map<Long,List<Requirement>> endpointRequirements,Set<Long> invalidEndpoints) {
         var components=new HashMap<Long,List<List<Requirement>>>();var issues=new HashMap<Long,String>();var revisions=new HashMap<Long,StringBuilder>();
         var mandatory=new HashMap<Long,Set<Long>>();
+        var executionPoints=new HashMap<Long,SortedSet<String>>();
         for(long owner:owners){
             components.put(owner,new ArrayList<>(List.of(own.getOrDefault(owner,List.of()))));revisions.put(owner,new StringBuilder());
             mandatory.put(owner,ApiDependencyRules.mandatoryPositivePermissions(own.getOrDefault(owner,List.of())));
@@ -77,6 +81,8 @@ public final class JdbcNavigationBusinessRequirements {
             var issue=ApiDependencyRules.issue(purpose,relation,(String)row.get("business_action"),(String)row.get("action"),mandatory.get(owner).contains(permission));
             if(!ApiDependencyRules.permitsMethod(purpose,(String)row.get("method")))issue="读取、参照和刷新用途仅支持 GET 或 HEAD 接口";
             if(issue!=null){issues.put(owner,issue);continue;}
+            if(purpose==Purpose.EXECUTE && relation==AuthorizationRelation.CURRENT_ACTION && row.get("execution_point") instanceof String point)
+                executionPoints.computeIfAbsent(owner,ignored->new TreeSet<>()).add(point);
             if(relation==AuthorizationRelation.INDEPENDENT_ACTION){
                 components.get(owner).add(List.of(new Requirement(0,permission,false)));
             }
@@ -88,7 +94,8 @@ public final class JdbcNavigationBusinessRequirements {
             String issue=issues.getOrDefault(owner,"");if(required.isEmpty()&&components.get(owner).stream().anyMatch(c->!c.isEmpty()))issue="关联接口访问条件相互冲突";
             var ownIds=own.getOrDefault(owner,List.of()).stream().filter(r->!r.negated()).map(Requirement::permissionId).distinct().sorted().toList();
             var independentIds=required.stream().filter(r->!r.negated()&&!mandatory.get(owner).contains(r.permissionId())).map(Requirement::permissionId).distinct().sorted().toList();
-            result.put(owner,new Resolved(required,issue,digest(revisions.get(owner).toString()),ownIds,independentIds));
+            List<String> points=issue.isEmpty()?List.copyOf(executionPoints.getOrDefault(owner,Collections.emptySortedSet())):List.of();
+            result.put(owner,new Resolved(required,issue,digest(revisions.get(owner).toString()),ownIds,independentIds,points));
         }
         return Map.copyOf(result);
     }

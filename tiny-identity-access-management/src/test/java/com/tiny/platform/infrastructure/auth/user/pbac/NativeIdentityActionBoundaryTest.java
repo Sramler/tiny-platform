@@ -15,7 +15,7 @@ import static org.mockito.Mockito.*;
 
 /** Uses the actual identity Context PEP; does not claim JDBC mutation or credential protocol coverage. */
 class NativeIdentityActionBoundaryTest {
- @ParameterizedTest @ValueSource(strings={"platform:identity:update","platform:identity:create","platform:self:credential:read","platform:self:profile:read","platform:self:profile:update","platform:self:totp:read","system:self:credential:change","system:self:credential:read","system:self:profile:update","system:self:totp:read"})
+ @ParameterizedTest @ValueSource(strings={"platform:identity:edit","platform:identity:create","platform:self:credential:read","platform:self:profile:read","platform:self:profile:edit","platform:self:totp:read","system:self:credential:change","system:self:credential:read","system:self:profile:edit","system:self:totp:read"})
  void objectSourceExplicitDenyAndRevocationAreEvaluatedByIdentityPep(String action) {
   var now=Instant.parse("2026-11-05T00:00:00Z");var until=now.plusSeconds(60);
   var registry=com.tiny.platform.testsupport.OperationConfigurationFixture.load();

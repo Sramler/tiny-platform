@@ -12,7 +12,7 @@ class JdbcSourceAuthorizationStoreTest {
     private final Scope scope=new Scope(ScopeKind.TENANT,"42");
     @Test void templateActivationPreservesReviewedConditionAndObligation() {
         var jdbc=new CapturingJdbc();
-        var rule=new Policy("template-read",scope,"access:role:read","role",Effect.ALLOW,new Constant(false),Set.of("audit"));
+        var rule=new Policy("template-read",scope,"access:role:view","managed-role",Effect.ALLOW,new Constant(false),Set.of("audit"));
         JdbcSourceAuthorizationStore.activateInherited(jdbc,com.tiny.platform.testsupport.OperationConfigurationFixture.load(),7,scope,rule.action(),rule.resourceType(),List.of(rule),"template:9:2:sha:7",4,LocalDateTime.of(2026,1,1,0,0));
         assertEquals(2,jdbc.writes.size());
         var document=(String)jdbc.writes.getFirst()[10];
@@ -23,9 +23,9 @@ class JdbcSourceAuthorizationStoreTest {
     }
     @Test void emptyOrDifferentTargetCannotBecomeUnrestrictedTemplateSource() {
         var jdbc=new CapturingJdbc();
-        assertThrows(IllegalArgumentException.class,()->JdbcSourceAuthorizationStore.activateInherited(jdbc,com.tiny.platform.testsupport.OperationConfigurationFixture.load(),7,scope,"access:role:read","role",List.of(),"test",4,LocalDateTime.now()));
-        var other=new Policy("other",scope,"access:role:update","role",Effect.ALLOW,new Constant(true),Set.of());
-        assertThrows(IllegalArgumentException.class,()->JdbcSourceAuthorizationStore.activateInherited(jdbc,com.tiny.platform.testsupport.OperationConfigurationFixture.load(),7,scope,"access:role:read","role",List.of(other),"test",4,LocalDateTime.now()));
+        assertThrows(IllegalArgumentException.class,()->JdbcSourceAuthorizationStore.activateInherited(jdbc,com.tiny.platform.testsupport.OperationConfigurationFixture.load(),7,scope,"access:role:view","managed-role",List.of(),"test",4,LocalDateTime.now()));
+        var other=new Policy("other",scope,"access:role:edit","managed-role",Effect.ALLOW,new Constant(true),Set.of());
+        assertThrows(IllegalArgumentException.class,()->JdbcSourceAuthorizationStore.activateInherited(jdbc,com.tiny.platform.testsupport.OperationConfigurationFixture.load(),7,scope,"access:role:view","managed-role",List.of(other),"test",4,LocalDateTime.now()));
         assertTrue(jdbc.writes.isEmpty());
     }
     private static final class CapturingJdbc extends JdbcTemplate {

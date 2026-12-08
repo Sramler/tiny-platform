@@ -26,20 +26,26 @@ public final class NativeDemoUsageController {
  @PostMapping("/reservations/generate/{jobId}/cancel") public NativeDemoUsageConfirmation.GenerationReservation cancelReservation(@PathVariable("jobId") String jobId,@RequestBody CancelReservation body){return confirmations.cancelGenerationReservation(new NativeDemoUsageConfirmation.CancelGenerationReservation(uuid(jobId),uuid(body.commandId()),expected(body.expectedActorId(),body.expectedScopeType(),body.expectedScopeId())));}
  private static java.time.Instant requiredExpiry(java.time.Instant value){if(value==null)throw new IllegalArgumentException("Explicit reservation expiry required");return value;}
  private static NativeDemoUsageConfirmation.Expected expected(Object actor,Object type,Object scope){return new NativeDemoUsageConfirmation.Expected(positive(actor),text(type,16),scope==null?null:positive(scope));}
- @PostMapping("/prepare/{verb:create|update|delete|clear|generate}") public NativeDemoUsageConfirmation.Prepared prepare(@PathVariable("verb") String verb,@RequestBody Prepare body){String type=text(body.expectedScopeType(),16);String scope=body.expectedScopeId()==null?null:positive(body.expectedScopeId());return confirmations.prepare(new NativeDemoUsageConfirmation.Intent(uuid(body.commandId()),verb,Objects.requireNonNull(body.input()),new NativeDemoUsageConfirmation.Expected(positive(body.expectedActorId()),type,scope)));}
- @PostMapping("/commit/{verb:create|update|delete|clear|generate}") public ResponseEntity<NativeDemoUsageConfirmation.Committed> commit(@PathVariable("verb") String verb,@RequestBody Commit body){var result=confirmations.commit(verb,new NativeDemoUsageConfirmation.Commit(uuid(body.previewId()),uuid(body.commandId())));return result.generation()!=null?ResponseEntity.accepted().body(result):ResponseEntity.ok(result);}
+ @PostMapping("/prepare/{verb:create|update|delete|bulk-delete|generate}") public NativeDemoUsageConfirmation.Prepared prepare(@PathVariable("verb") String verb,@RequestBody Prepare body){String type=text(body.expectedScopeType(),16);String scope=body.expectedScopeId()==null?null:positive(body.expectedScopeId());return confirmations.prepare(new NativeDemoUsageConfirmation.Intent(uuid(body.commandId()),verb,Objects.requireNonNull(body.input()),new NativeDemoUsageConfirmation.Expected(positive(body.expectedActorId()),type,scope)));}
+ @PostMapping("/commit/{verb:create|update|delete|bulk-delete|generate}") public ResponseEntity<NativeDemoUsageConfirmation.Committed> commit(@PathVariable("verb") String verb,@RequestBody Commit body){var result=confirmations.commit(verb,new NativeDemoUsageConfirmation.Commit(uuid(body.previewId()),uuid(body.commandId())));return result.generation()!=null?ResponseEntity.accepted().body(result):ResponseEntity.ok(result);}
  @GetMapping("/commands/{verb:create|update}/{commandId}/result") public NativeDemoUsageConfirmation.Result result(@PathVariable("verb") String verb,@PathVariable("commandId") String commandId){return confirmations.result(verb,uuid(commandId));}
  @GetMapping public NativeDemoUsageCommands.Page list(HttpServletRequest request){return list(request,false);}
  @GetMapping("/edit-candidates") public NativeDemoUsageCommands.Page editCandidates(HttpServletRequest request){return list(request,true);}
  private NativeDemoUsageCommands.Page list(HttpServletRequest request,boolean editCandidates){
   var parameters=request.getParameterMap();
-  var allowed=new HashSet<>(Set.of("page","size","productCode","status","startDate","endDate"));
+  var allowed=new HashSet<>(Set.of("page","size","productCode","status","documentStatus","startDate","endDate"));
   if(!editCandidates)allowed.add("purpose");
   if(!allowed.containsAll(parameters.keySet()))throw new InvalidQuery("Unknown native demo query field");
   for(var value:parameters.values())if(value.length!=1)throw new InvalidQuery("Duplicate native demo query field");
   var filters=new LinkedHashMap<String,Object>();
-  for(String key:List.of("productCode","status","startDate","endDate")){
-   String value=request.getParameter(key);if(value!=null)filters.put(key,value);
+  for(String key:List.of("productCode","status","documentStatus","startDate","endDate")){
+   String value=request.getParameter(key);if(value!=null){
+    if ("documentStatus".equals(key)) {
+     try { com.tiny.platform.infrastructure.export.core.DemoUsageDocument.Status.valueOf(value); }
+     catch (IllegalArgumentException invalid) { throw new InvalidQuery("Unknown document status"); }
+    }
+    filters.put(key,value);
+   }
   }
   int page,size;
   try{page=queryInteger(request.getParameter("page"),0,0,100000);size=queryInteger(request.getParameter("size"),10,1,100);}
@@ -50,6 +56,11 @@ public final class NativeDemoUsageController {
   if("edit".equals(purpose))return commands.listForEdit(filters,page,size);
   throw new InvalidQuery("Unknown list purpose");
  }
+ @ExceptionHandler(NativeDemoUsageCommands.InvalidGenerationInput.class)
+ public ResponseEntity<org.springframework.http.ProblemDetail> invalidGeneration(NativeDemoUsageCommands.InvalidGenerationInput invalid){
+  return ResponseEntity.badRequest().body(org.springframework.http.ProblemDetail.forStatusAndDetail(
+    org.springframework.http.HttpStatus.BAD_REQUEST,invalid.getMessage()));
+ }
  @ExceptionHandler(InvalidQuery.class)
  public ResponseEntity<org.springframework.http.ProblemDetail> invalidQuery(InvalidQuery invalid){
   return ResponseEntity.badRequest().body(org.springframework.http.ProblemDetail.forStatusAndDetail(
@@ -58,7 +69,16 @@ public final class NativeDemoUsageController {
  private static final class InvalidQuery extends RuntimeException{
   InvalidQuery(String message){super(message);}
  }
- @GetMapping("/{id:[1-9][0-9]*}") public ResponseEntity<NativeDemoUsageCommands.Row> read(@PathVariable("id") String id){positive(id);return commands.read(id).map(ResponseEntity::ok).orElseGet(()->ResponseEntity.notFound().build());}
+ @GetMapping("/{id:[1-9][0-9]*}") public ResponseEntity<?> read(
+     @PathVariable("id") String id, HttpServletRequest request) {
+  positive(id);
+  String[] instances = request.getParameterValues("approvalInstanceId");
+  if (instances == null) return commands.read(id).map(ResponseEntity::ok).orElseGet(()->ResponseEntity.notFound().build());
+  if (instances.length != 1 || !instances[0].matches("[A-Za-z0-9_-]{1,64}")) {
+   throw new InvalidQuery("Invalid approval instance identifier");
+  }
+  return commands.approvalDiagram(id,instances[0]).map(ResponseEntity::ok).orElseGet(()->ResponseEntity.notFound().build());
+ }
  @GetMapping("/{id:[1-9][0-9]*}/edit") public ResponseEntity<NativeDemoUsageCommands.Row> readForEdit(@PathVariable("id") String id){positive(id);return commands.readForEdit(id).map(ResponseEntity::ok).orElseGet(()->ResponseEntity.notFound().build());}
  @GetMapping("/generate/{jobId}") public NativeDemoUsageCommands.GenerationSubmitted generationStatus(@PathVariable("jobId") String jobId){return commands.generationStatus(uuid(jobId));}
  private static UUID uuid(Object raw){if(!(raw instanceof String value)||!value.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"))throw new IllegalArgumentException("Canonical string command UUID required");return UUID.fromString(value);}

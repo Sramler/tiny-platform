@@ -53,6 +53,10 @@ describe('platformRuntime', () => {
     expect(buildPlatformSchedulingTabPath('unknown')).toBe('/platform/scheduling/chain')
     expect(resolvePlatformSchedulingTabFromPath('/platform/scheduling/task-type')).toBe('taskType')
     expect(resolvePlatformSchedulingTabFromPath('/platform/scheduling/audit')).toBe('audit')
+    expect(buildPlatformSchedulingTabPath('logs')).toBe('/platform/scheduling/logs')
+    expect(resolvePlatformSchedulingTabFromPath('/platform/scheduling/logs')).toBe('logs')
+    expect(buildPlatformSchedulingTabPath('cluster')).toBe('/platform/scheduling/cluster')
+    expect(resolvePlatformSchedulingTabFromPath('/platform/scheduling/cluster')).toBe('cluster')
     expect(resolvePlatformSchedulingTabFromPath('/platform/scheduling/unknown')).toBeNull()
   })
 

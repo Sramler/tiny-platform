@@ -60,7 +60,12 @@ response:
             "enabled": true,
             "id": "71",
             "tenantId": "3",
-            "kind": "API_ENDPOINT"
+            "kind": "API_ENDPOINT",
+            "httpResource": {
+              "status": "UNREGISTERED",
+              "attributesAvailable": false,
+              "variants": []
+            }
           }
         ],
         "totalElements": "1"

@@ -35,7 +35,12 @@ class NativeDemoTechnicalBoundaryTest {
   var registry=com.tiny.platform.testsupport.OperationConfigurationFixture.load();String point="demo.generation.technical."+(platform?"platform":"tenant")+"."+verb;
   var operation=registry.requireExecutionPoint(point);var scope=new PolicyModel.Scope(platform?PolicyModel.ScopeKind.PLATFORM:PolicyModel.ScopeKind.TENANT,platform?"platform":"11");
   var policies=List.of(new PolicyModel.Policy("policy",scope,operation.action(),operation.resourceType(),scenario.equals("deny")?PolicyModel.Effect.DENY:PolicyModel.Effect.ALLOW,new PolicyModel.Constant(true),Set.of()));
-  var release=mock(JdbcPolicyReleaseStore.class);when(release.readActiveForExecution()).thenReturn(new PolicyRelease(1,policies,List.of()));
+  var release=mock(JdbcPolicyReleaseStore.class);
+  var policyRelease=new PolicyRelease(1,policies,List.of());
+  var validated=mock(JdbcPolicyReleaseStore.ValidatedRelease.class);
+  when(validated.release()).thenReturn(policyRelease);
+  when(validated.bundle()).thenReturn(policyRelease.compile(registry,Set.of()));
+  when(release.readValidatedActiveForExecution(registry,Set.of())).thenReturn(validated);
   var store=mock(JdbcNativeDemoGenerationStore.class);when(store.lock(id)).thenReturn(state);when(store.routingHint(id)).thenReturn(state);
   var dataSource=mock(DataSource.class);var connection=mock(java.sql.Connection.class);
   when(dataSource.getConnection()).thenReturn(connection);when(connection.getAutoCommit()).thenReturn(true);

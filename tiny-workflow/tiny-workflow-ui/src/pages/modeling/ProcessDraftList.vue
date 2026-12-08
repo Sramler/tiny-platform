@@ -1,12 +1,7 @@
 <template>
   <div class="process-draft-list" data-testid="process-draft-list">
     <div class="draft-toolbar">
-      <div class="draft-toolbar-title">
-        <h3>流程草稿</h3>
-        <span class="draft-count">
-          {{ modelPagination.total }} 个可见草稿流程 · 本页 {{ totalVersionCount }} 个可见版本 · {{ templateGroups.length }} 个可创建平台模板
-        </span>
-      </div>
+      <h3 class="draft-toolbar-title">流程草稿</h3>
       <div class="draft-toolbar-actions">
         <a-button size="small" @click="loadModels" :loading="loading">
           <template #icon>
@@ -111,7 +106,7 @@
         </template>
 
         <template v-else-if="column.key === 'currentRuntimeVersion'">
-          <a-tag :color="toProcessModelGroup(record).currentRuntimeVersion ? 'green' : 'default'">
+          <a-tag :color="toProcessModelGroup(record).deployedDefinitionVersion ? 'green' : 'default'">
             {{ currentRuntimeLabel(toProcessModelGroup(record)) }}
           </a-tag>
         </template>
@@ -392,6 +387,7 @@ import {
   UpOutlined,
 } from '@ant-design/icons-vue'
 import {
+  processApi,
   processModelApi,
   type ProcessModel,
   type ProcessModelGroup,
@@ -424,6 +420,7 @@ export interface UnsavedProcessDraft {
 
 type ProcessModelGroupView = ProcessModelGroup & {
   groupKey: string
+  deployedDefinitionVersion?: number
   isTemplate?: boolean
   template?: PlatformDraftTemplate
 }
@@ -449,10 +446,6 @@ const deletingId = ref<number | null>(null)
 const expandedGroupKey = ref<string | null>(null)
 const loadError = ref('')
 const platformDraftTemplates = PLATFORM_DRAFT_TEMPLATES
-
-const totalVersionCount = computed(() =>
-  draftGroups.value.reduce((total, group) => total + group.versionCount, 0),
-)
 
 const creatablePlatformTemplates = computed(() => {
   if (!modelsLoaded.value || loadError.value) {
@@ -482,8 +475,8 @@ const expandedRowKeys = computed(() => expandedGroupKey.value ? [expandedGroupKe
 const assetColumns = [
   { title: '名称', key: 'name', width: 180 },
   { title: 'Key', key: 'modelKey', width: 180 },
-  { title: '最新可见版本', key: 'latestVersion', width: 90 },
-  { title: '当前运行', key: 'currentRuntimeVersion', width: 110 },
+  { title: '最新可见模型版本', key: 'latestVersion', width: 140 },
+  { title: '当前运行', key: 'currentRuntimeVersion', width: 130 },
   { title: '版本数', key: 'versionCount', width: 110 },
   { title: '状态', key: 'status', width: 100 },
   { title: '校验', key: 'validationStatus', width: 110 },
@@ -580,6 +573,7 @@ async function loadModels() {
     draftGroups.value = page.content.map(normalizeGroup)
     modelPagination.total=page.totalElements
     modelsLoaded.value = true
+    if (presentation.visible('process-definition')) void loadDeployedDefinitionVersions(generation)
   } catch (error) {
     if (disposed || generation!==requestGeneration) return
     draftGroups.value = []; modelPagination.total=0
@@ -587,6 +581,28 @@ async function loadModels() {
     loadError.value = normalizeError(error, '加载流程草稿失败')
   } finally {
     if (!disposed && generation===requestGeneration) loading.value = false
+  }
+}
+
+async function loadDeployedDefinitionVersions(generation: number) {
+  const groupsByDeployment = new Map(draftGroups.value
+    .filter(group => group.currentDeploymentId && !group.deployedDefinitionVersion)
+    .map(group => [group.currentDeploymentId, group]))
+  if (!groupsByDeployment.size) return
+  try {
+    for (let page = 0; groupsByDeployment.size; page++) {
+      const definitions = await processApi.getProcessDefinitions({ page, size: 100 })
+      if (disposed || generation !== requestGeneration || !presentation.visible('process-definition')) return
+      for (const definition of definitions.content) {
+        const group = groupsByDeployment.get(definition.deploymentId)
+        if (group?.modelKey !== definition.key) continue
+        group.deployedDefinitionVersion = definition.version
+        groupsByDeployment.delete(definition.deploymentId)
+      }
+      if (!definitions.content.length || (definitions.number + 1) * definitions.size >= definitions.totalElements) return
+    }
+  } catch {
+    // The draft list remains available when the separately authorized runtime list cannot be read.
   }
 }
 function changeModelPage(page: number) {
@@ -766,6 +782,7 @@ function normalizeGroup(group: ProcessModelGroup): ProcessModelGroupView {
     latestStatus: group.latestStatus || latestModel?.status,
     currentRuntimeVersion,
     currentDeploymentId: group.currentDeploymentId ?? currentRuntime?.deploymentId,
+    deployedDefinitionVersion: currentRuntime?.processDefinitionVersion,
     hasUndeployedChanges: group.hasUndeployedChanges,
     versionCount: group.versionCount || versions.length,
     updatedAt: group.updatedAt || latestUpdatedModel(versions)?.updatedAt,
@@ -991,7 +1008,8 @@ function runtimeStateLabel(state: ProcessModelRuntimeState) {
 }
 
 function currentRuntimeLabel(group: ProcessModelGroupView) {
-  return group.currentRuntimeVersion ? `v${group.currentRuntimeVersion}` : '无可见运行版本'
+  if (group.deployedDefinitionVersion) return `v${group.deployedDefinitionVersion}`
+  return group.currentDeploymentId ? '部署版本不可见' : '无可见运行版本'
 }
 
 function scopeLabel(model: Pick<ProcessModel, 'scopeType' | 'recordTenantId'>) {
@@ -1044,20 +1062,9 @@ watch(()=>{
 }
 
 .draft-toolbar-title {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.draft-toolbar-title h3 {
   margin: 0;
   font-size: 16px;
   font-weight: 650;
-}
-
-.draft-count {
-  color: #667085;
-  font-size: 12px;
 }
 
 .draft-toolbar-actions,

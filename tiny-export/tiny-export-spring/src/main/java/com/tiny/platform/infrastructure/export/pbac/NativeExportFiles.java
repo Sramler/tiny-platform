@@ -28,6 +28,7 @@ final class NativeExportFiles {
         int read(byte[] buffer)throws IOException{return channel.read(ByteBuffer.wrap(buffer));}long size(){return size;}String sha256(){return sha;}
         @Override public void close()throws IOException{channel.close();}
     }
+    long maximumBytes() { return maxBytes; }
     NativeExportFiles(Path directory,long maxBytes)throws IOException{this(directory,maxBytes,Math.multiplyExact(maxBytes,2));}
     NativeExportFiles(Path directory,long maxBytes,long nodeBudget)throws IOException{
         if(nodeBudget<maxBytes||nodeBudget>10_737_418_240L)throw new IllegalArgumentException("Bounded node staging reservation required");this.nodeBudget=nodeBudget;

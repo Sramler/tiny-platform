@@ -25,23 +25,23 @@ class GrantAdministrationPolicyTest {
     }
     Grant grant(String action,Condition condition) {return new Grant("g","s","1481",platform,action,("permission-grant-condition"),condition,now.minusSeconds(1),now.plusSeconds(60));}
     List<Policy> allow(){return List.of(new Policy("management",platform,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("role.grant-condition.write")).action()),("permission-grant-condition"),Effect.ALLOW,new Constant(true),Set.of()));}
-    List<Grant> authority(){return List.of(grant(((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("role.grant-condition.write")).action()),condition("1040","platform:identity:update",true)));}
+    List<Grant> authority(){return List.of(grant(((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("role.grant-condition.write")).action()),condition("1040","platform:identity:edit",true)));}
     @Test void explicitAdministrativeAuthorityDoesNotRequireBusinessUseGrant() {
-        assertEquals(Outcome.ALLOW,decide("1040","platform:identity:update",true,"RECENT",platform,authority(),allow()).outcome());
+        assertEquals(Outcome.ALLOW,decide("1040","platform:identity:edit",true,"RECENT",platform,authority(),allow()).outcome());
     }
     @Test void businessUseAloneCannotGrantPermissions() {
-        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:update",true,"RECENT",platform,List.of(grant("platform:identity:update",new Constant(true))),allow()).outcome());
+        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:edit",true,"RECENT",platform,List.of(grant("platform:identity:edit",new Constant(true))),allow()).outcome());
     }
     @Test void roleActionRangeAuthenticationAndScopeRemainBounded() {
-        assertNotEquals(Outcome.ALLOW,decide("1050","platform:identity:update",true,"RECENT",platform,authority(),allow()).outcome());
+        assertNotEquals(Outcome.ALLOW,decide("1050","platform:identity:edit",true,"RECENT",platform,authority(),allow()).outcome());
         assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:password:reset",true,"RECENT",platform,authority(),allow()).outcome());
-        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:update",false,"RECENT",platform,authority(),allow()).outcome());
-        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:update",true,"STALE",platform,authority(),allow()).outcome());
-        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:update",true,"RECENT",new Scope(ScopeKind.TENANT,"1"),authority(),allow()).outcome());
+        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:edit",false,"RECENT",platform,authority(),allow()).outcome());
+        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:edit",true,"STALE",platform,authority(),allow()).outcome());
+        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:edit",true,"RECENT",new Scope(ScopeKind.TENANT,"1"),authority(),allow()).outcome());
     }
     @Test void missingPolicyAndExplicitDenyStillReject() {
-        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:update",true,"RECENT",platform,authority(),List.of()).outcome());
+        assertNotEquals(Outcome.ALLOW,decide("1040","platform:identity:edit",true,"RECENT",platform,authority(),List.of()).outcome());
         var policies=new ArrayList<>(allow());policies.add(new Policy("deny",platform,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("role.grant-condition.write")).action()),("permission-grant-condition"),Effect.DENY,new Constant(true),Set.of()));
-        assertEquals(Outcome.DENY,decide("1040","platform:identity:update",true,"RECENT",platform,authority(),policies).outcome());
+        assertEquals(Outcome.DENY,decide("1040","platform:identity:edit",true,"RECENT",platform,authority(),policies).outcome());
     }
 }

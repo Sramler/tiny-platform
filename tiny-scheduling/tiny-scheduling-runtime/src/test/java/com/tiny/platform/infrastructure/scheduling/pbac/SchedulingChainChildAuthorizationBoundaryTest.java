@@ -16,7 +16,7 @@ class SchedulingChainChildAuthorizationBoundaryTest {
             OperationContracts.requireModule("scheduling-chain-version"),
             com.tiny.platform.testsupport.OperationConfigurationFixture.load())));
     record Case(boolean platform, String kind, String verb) {
-        String action() { return (platform ? "platform:" : "") + "scheduling:chain-" + kind + ":" + verb; }
+        String executionPoint() { return (platform ? "platform." : "tenant.") + "scheduling.chain-" + kind + "." + verb; }
     }
     static Stream<Case> operations() {
         return Stream.of(true, false).flatMap(platform -> Stream.of("node", "edge")
@@ -54,14 +54,14 @@ class SchedulingChainChildAuthorizationBoundaryTest {
     private SchedulingChainGraphAuthorization.Authority authority(Case test, String chain, boolean granted, boolean denied) {
         var scope = new PolicyModel.Scope(test.platform ? PolicyModel.ScopeKind.PLATFORM : PolicyModel.ScopeKind.TENANT,
                 test.platform ? "platform" : "7");
-        var operation = registry.requireAction(test.action());
+        var operation = registry.requireExecutionPoint(test.executionPoint());
         var policies = new ArrayList<PolicyModel.Policy>();
-        policies.add(new PolicyModel.Policy("allow", scope, test.action(), operation.resourceType(), PolicyModel.Effect.ALLOW,
+        policies.add(new PolicyModel.Policy("allow", scope, operation.action(), operation.resourceType(), PolicyModel.Effect.ALLOW,
                 new PolicyModel.Constant(true), Set.of()));
-        if (denied) policies.add(new PolicyModel.Policy("deny", scope, test.action(), operation.resourceType(), PolicyModel.Effect.DENY,
+        if (denied) policies.add(new PolicyModel.Policy("deny", scope, operation.action(), operation.resourceType(), PolicyModel.Effect.DENY,
                 new PolicyModel.Constant(true), Set.of()));
         List<PolicyModel.Grant> grants = granted ? List.of(new PolicyModel.Grant("grant", "source", "1", scope,
-                test.action(), operation.resourceType(), new PolicyModel.Equal(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "chainId"),
+                operation.action(), operation.resourceType(), new PolicyModel.Equal(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "chainId"),
                 new PolicyModel.Text(chain)), NOW.minusSeconds(1), NOW.plusSeconds(60))) : List.of();
         return new SchedulingChainGraphAuthorization.Authority(1, scope, test.platform, "UNKNOWN",
                 new PolicyBundle(1, policies, registry, Set.of(), List.of()), grants, NOW, NOW.plusSeconds(30));

@@ -41,3 +41,54 @@ databaseChangeLog:
         - sqlFile:
             path: contracts-v614.sql
             relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/615-oauth-client-identifier.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/616-issuer-subject-oauth-consent.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/617-demo-generation-capacity.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/618-export-row-revision-lookup-index.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: ../changelog/619-demo-generation-standing-source.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/620-platform-export-standing-source.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/621-native-export-delivery-lifecycle.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/622-export-task-owner-attribute.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/625-demo-usage-logical-deletion.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/626-demo-usage-document.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/627-demo-document-workflow-link.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/628-workflow-task-id-attribute.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/629-platform-inbox-entry.yaml
+      relativeToChangelogFile: true

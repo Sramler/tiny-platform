@@ -27,7 +27,8 @@ public final class CleanupRecoveryMaintenanceCli {
   Path repo=Path.of(a[0]).toRealPath(),intentPath=Path.of(a[1]),freeze=Path.of(a[2]),original=Path.of(a[3]),runtime=Path.of(a[4]),transport=Path.of(a[5]),planPath=Path.of(a[6]),rollback=Path.of(a[7]),output=Path.of(a[8]);
   JsonNode intent=JSON.readTree(WorkloadRegistrationMaintenanceCli.privateBytes(intentPath));String mode=text(intent,"mode");
   String kind=text(intent,"kind");
-  boolean export="NATIVE_EXPORT_RETENTION_RECOVERY_TICKET".equals(kind);
+  boolean disposeTest="NATIVE_EXPORT_TEST_ARTIFACT_DISPOSAL_TICKET".equals(kind);
+  boolean export=disposeTest||"NATIVE_EXPORT_RETENTION_RECOVERY_TICKET".equals(kind);
   if(!Set.of("VERIFY_RECOVERY","APPLY_RECOVERY").contains(mode)||!export&&!"NATIVE_DEMO_CLEANUP_RECOVERY_TICKET".equals(kind)||!intent.path("approved").isBoolean()||!intent.path("approved").booleanValue())throw new IllegalArgumentException("Exact reviewed recovery ticket required");
   String workload=export?"export-worker":"demo-generator";
   var tables=export?EXPORT_TABLES:TABLES;
@@ -43,12 +44,12 @@ public final class CleanupRecoveryMaintenanceCli {
   if(Files.exists(output,LinkOption.NOFOLLOW_LINKS)||Files.isSymbolicLink(output.getParent()))throw new IllegalArgumentException("Fresh private output required");
   String credential=BoundCleanupCredential.read(repo,original,intent,workload);boolean verify=mode.equals("VERIFY_RECOVERY");
   try(Connection c=DriverManager.getConnection(url,text(settings,"username"),text(settings,"password"))){
-   c.setNetworkTimeout(Runnable::run,25000);var source=new SingleConnectionDataSource(c,true);var factory=new LocalContainerEntityManagerFactoryBean();factory.setDataSource(source);factory.setJpaVendorAdapter(new HibernateJpaVendorAdapter());factory.setManagedTypes(PersistenceManagedTypes.of(AuthorizationAuditLog.class.getName()));factory.setJpaPropertyMap(Map.of("hibernate.hbm2ddl.auto","none","hibernate.show_sql",false));factory.afterPropertiesSet();
+   c.setNetworkTimeout(Runnable::run,90000);var source=new SingleConnectionDataSource(c,true);var factory=new LocalContainerEntityManagerFactoryBean();factory.setDataSource(source);factory.setJpaVendorAdapter(new HibernateJpaVendorAdapter());factory.setManagedTypes(PersistenceManagedTypes.of(AuthorizationAuditLog.class.getName()));factory.setJpaPropertyMap(Map.of("hibernate.hbm2ddl.auto","none","hibernate.show_sql",false));factory.afterPropertiesSet();
    try{
     var entity=SharedEntityManagerCreator.createSharedEntityManager(factory.getObject());var tx=new JpaTransactionManager(factory.getObject());tx.setDataSource(source);var registry=new JdbcOperationConfiguration(source,tx);
     Runnable evidence=()->{verifier.run();try{WorkloadRegistrationMaintenanceCli.pinned(planPath,planSha);WorkloadRegistrationMaintenanceCli.pinned(transport,text(intent,"transportSha256"));BoundCleanupCredential.read(repo,original,intent,workload);if(!verify)WorkloadRegistrationMaintenanceCli.pinned(rollback,text(intent,"rollbackEvidenceSha256"));}catch(Exception ex){throw new IllegalStateException("Frozen evidence changed",ex);}};
     var fence=new LocalHumanGovernanceFence(c,repo,intentPath,freeze,original,evidence,()->registry.get().configurationVersion());var target=fence.recheck();String before=fingerprint(c,tables);fence.recheck();
-    if(!verify){JsonNode prior=WorkloadRegistrationMaintenanceCli.pinned(rollback,text(intent,"rollbackEvidenceSha256"));if(export&&!kind.equals(prior.path("kind").asText())||!"VERIFY_RECOVERY".equals(prior.path("mode").asText())||!prior.path("committed").isBoolean()||prior.path("committed").booleanValue()||!planSha.equals(prior.path("planSha256").asText())||!runtimeSha.equals(prior.path("runtimeSha256").asText())||!target.registryVersion().equals(prior.path("registryVersion").asText())||!before.equals(prior.path("beforeSha256").asText())||!before.equals(prior.path("afterSha256").asText())||!JSON.valueToTree(target.target()).equals(prior.get("binding")))throw new IllegalArgumentException("Exact successful rollback evidence required");}
+    if(!verify){JsonNode prior=WorkloadRegistrationMaintenanceCli.pinned(rollback,text(intent,"rollbackEvidenceSha256"));if(export&&!kind.equals(prior.path("kind").asText())||!"VERIFY_RECOVERY".equals(prior.path("mode").asText())||!prior.path("committed").isBoolean()||prior.path("committed").booleanValue()||!planSha.equals(prior.path("planSha256").asText())||!runtimeSha.equals(prior.path("runtimeSha256").asText())||!target.registryVersion().equals(prior.path("registryVersion").asText())||!before.equals(prior.path("beforeSha256").asText())||!before.equals(prior.path("afterSha256").asText())||!target.target().equals(JSON.treeToValue(prior.get("binding"),ReviewedWorkloadRegistration.TargetBinding.class)))throw new IllegalArgumentException("Exact successful rollback evidence required");}
     var audit=new JpaRepositoryFactory(entity).getRepository(AuthorizationAuditLogRepository.class);
     try(var context=new org.springframework.context.annotation.AnnotationConfigApplicationContext()){
     context.register(Transactions.class);context.registerBean("transactionManager",org.springframework.transaction.PlatformTransactionManager.class,()->tx);
@@ -57,11 +58,16 @@ public final class CleanupRecoveryMaintenanceCli {
     var boundAudit=context.getBean(NativeDemoCleanupRecoveryMaintenance.BoundAudit.class);
     var review=new NativeDemoCleanupRecoveryMaintenance.Review(target.target().operatorIdentity(),text(intent,"ticket"),WorkloadRegistrationMaintenanceCli.sha(JSON.writeValueAsBytes(target.target())),runtimeSha,planSha);
     var deadline=Instant.parse(text(JSON.readTree(WorkloadRegistrationMaintenanceCli.privateBytes(freeze)),"validUntil"));
-    Object receipt=export
-        ? new NativeExportRetentionRecoveryMaintenance(source,tx,registry.get(),credentials,Clock.systemUTC(),zone,JSON,boundAudit)
-            .recover(retention,review,()->fence.recheck(),deadline,verify)
-        : new NativeDemoCleanupRecoveryMaintenance(source,tx,registry.get(),credentials,Clock.systemUTC(),zone,JSON,boundAudit)
+    Object receipt;
+    if (export) {
+        var maintenance = new NativeExportRetentionRecoveryMaintenance(source,tx,registry.get(),credentials,Clock.systemUTC(),zone,JSON,boundAudit);
+        receipt = disposeTest
+            ? maintenance.disposeTestArtifact(retention,review,()->fence.recheck(),deadline,verify)
+            : maintenance.recover(retention,review,()->fence.recheck(),deadline,verify);
+    } else {
+        receipt = new NativeDemoCleanupRecoveryMaintenance(source,tx,registry.get(),credentials,Clock.systemUTC(),zone,JSON,boundAudit)
             .recover(command,review,()->fence.recheck(),deadline,verify);
+    }
     fence.recheck();String after=fingerprint(c,tables);fence.recheck();if(verify&&!before.equals(after))throw new IllegalStateException("Rollback did not restore exact rows");
     var result=new LinkedHashMap<String,Object>();result.put("mode",mode);result.put("kind",kind);result.put("planSha256",planSha);result.put("runtimeSha256",runtimeSha);result.put("binding",target.target());result.put("registryVersion",target.registryVersion());result.put("beforeSha256",before);result.put("afterSha256",after);result.put("committed",!verify);result.put("result",receipt);result.put("autoIncrementGapsMayRemain",verify);
     Files.createFile(output,PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));Files.writeString(output,JSON.writeValueAsString(result));
@@ -90,23 +96,33 @@ public final class CleanupRecoveryMaintenanceCli {
                 ddl=normalizeTableDefinition(rows.getString(2));
                 if(!ddl.contains("ENGINE=InnoDB"))throw new IllegalStateException("Every maintained table must be transactional");
             }
+            boolean audit="authorization_audit_log".equals(table);
+            if(audit&&!ddl.contains("PRIMARY KEY (`id`)"))
+                throw new IllegalStateException("Audit fingerprint requires a unique primary key");
+            var auditDigest=java.security.MessageDigest.getInstance("SHA-256");
+            var rowDigest=java.security.MessageDigest.getInstance("SHA-256");
             var hashes=new ArrayList<String>();
-            try(var statement=c.createStatement();var rows=statement.executeQuery("SELECT * FROM `"+table+"`")){
-                var metadata=rows.getMetaData();
-                while(rows.next()){
-                    if(hashes.size()>=1000000)throw new IllegalStateException("Maintenance fingerprint row budget exceeded");
-                    var value=new ArrayList<Object>();
-                    for(int i=1;i<=metadata.getColumnCount();i++) {
-                        Object column = switch(metadata.getColumnType(i)) {
-                            case Types.BINARY, Types.VARBINARY, Types.LONGVARBINARY, Types.BLOB -> {
-                                byte[] bytes = rows.getBytes(i);
-                                yield bytes == null ? null : new TreeMap<>(Map.of("sha256", sha(bytes), "length", bytes.length));
-                            }
-                            default -> rows.getString(i);
-                        };
-                        value.add(Arrays.asList(metadata.getColumnName(i),metadata.getColumnTypeName(i),column));
+            try(var statement=c.createStatement(ResultSet.TYPE_FORWARD_ONLY,ResultSet.CONCUR_READ_ONLY)){
+                if(audit)statement.setFetchSize(Integer.MIN_VALUE); // Connector/J streams this ordered result.
+                try(var rows=statement.executeQuery("SELECT * FROM `"+table+"`"+(audit?" ORDER BY `id`":""))){
+                    var metadata=rows.getMetaData();
+                    while(rows.next()){
+                        if(!audit&&hashes.size()>=1000000)throw new IllegalStateException("Maintenance fingerprint row budget exceeded");
+                        var value=new ArrayList<Object>();
+                        for(int i=1;i<=metadata.getColumnCount();i++) {
+                            Object column = switch(metadata.getColumnType(i)) {
+                                case Types.BINARY, Types.VARBINARY, Types.LONGVARBINARY, Types.BLOB -> {
+                                    byte[] bytes = rows.getBytes(i);
+                                    yield bytes == null ? null : new TreeMap<>(Map.of("sha256", sha(bytes), "length", bytes.length));
+                                }
+                                default -> rows.getString(i);
+                            };
+                            value.add(Arrays.asList(metadata.getColumnName(i),metadata.getColumnTypeName(i),column));
+                        }
+                        byte[] encoded=JSON.writeValueAsBytes(value);
+                        if(audit)auditDigest.update(rowDigest.digest(encoded));
+                        else hashes.add(sha(encoded));
                     }
-                    hashes.add(sha(JSON.writeValueAsBytes(value)));
                 }
             }
             Collections.sort(hashes);
@@ -121,7 +137,7 @@ public final class CleanupRecoveryMaintenanceCli {
                     }
                 }
             }
-            tables.put(table,new TreeMap<>(Map.of("definition",sha(ddl.getBytes(StandardCharsets.UTF_8)),"rows",sha(JSON.writeValueAsBytes(hashes)),"triggers",triggers)));
+            tables.put(table,new TreeMap<>(Map.of("definition",sha(ddl.getBytes(StandardCharsets.UTF_8)),"rows",audit?HexFormat.of().formatHex(auditDigest.digest()):sha(JSON.writeValueAsBytes(hashes)),"triggers",triggers)));
         }
         // Enabled server events are independent writers, even when no event session is visible at this instant.
         try(var statement=c.createStatement();var rows=statement.executeQuery("SELECT COUNT(*) FROM information_schema.EVENTS WHERE STATUS='ENABLED'")){

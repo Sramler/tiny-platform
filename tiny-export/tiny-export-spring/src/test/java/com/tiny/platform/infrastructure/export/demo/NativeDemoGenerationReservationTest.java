@@ -29,6 +29,9 @@ class NativeDemoGenerationReservationTest {
     final JdbcNativeDemoGenerationSubmission submission=new JdbcNativeDemoGenerationSubmission(store,rows,resolver,delegations,mapper,audit);
     @BeforeEach void setup()throws Exception{
         set(context,"actor",7L);set(context,"platformScope",true);set(context,"deadline",now.plusSeconds(1800));
+        set(context,"grants",List.of());set(context,"scope",new PolicyModel.Scope(PolicyModel.ScopeKind.PLATFORM,"platform"));
+        when(context.action("create")).thenReturn("test:demo:create");
+        when(resolver.rowRange(any(),anyString())).thenReturn(new com.tiny.platform.core.oauth.security.DelegationResourceResolver.SourceRange("test:demo:create",new PolicyModel.Constant(true)));
         set(context,"release",new com.tiny.platform.accesscontrol.domain.pbac.PolicyRelease(17,List.of(),List.of()));
         when(context.sourceHash()).thenReturn("b".repeat(64));when(store.now()).thenReturn(now);
         when(resolver.plannedFacts(any(),anyBoolean(),anyLong())).thenReturn(Map.of());
@@ -39,6 +42,22 @@ class NativeDemoGenerationReservationTest {
         VerifiedCredentialContext.bind(new VerifiedCredentialContext.Snapshot(7,null,"PLATFORM",null,"a".repeat(64),Instant.EPOCH,now.plusSeconds(1800),now.plusSeconds(1800),List.of(factor),VerifiedCredentialContext.Kind.REQUEST));
     }
     @AfterEach void clear(){VerifiedCredentialContext.clear();}
+    @Test void explicitTargetOverridesDaysAndPreservesOldCommandHashes() {
+        var id = UUID.fromString("00112233-4455-6677-8899-aabbccddeeff");
+        var date = LocalDate.of(2026,12,5);
+        var legacy = new NativeDemoGenerationPlan(new NativeDemoUsageCommands.Generate(id,date,1,2,"TEST"),100,mapper);
+        assertEquals("39ee943bdbe8e164fec23f1f6d374dca32522e98c3f9b15743e742ff15f48a93",legacy.inputHash());
+        var sameSize = new NativeDemoGenerationPlan(new NativeDemoUsageCommands.Generate(id,date,1,2,"TEST",2),100,mapper);
+        assertNotEquals(legacy.inputHash(),sameSize.inputHash());
+        var exact = new NativeDemoGenerationPlan(new NativeDemoUsageCommands.Generate(id,date,1,3000,"TEST",100_000),100,mapper);
+        assertEquals(100_000,exact.expectedRows());
+        assertEquals(100099,exact.lastId());
+        assertEquals(date.plusDays(33),exact.definition(99_999).values().get("usageDate"));
+        assertEquals(2,new NativeDemoUsageCommands.Generate(id,date,366,1000,"TEST",2).expectedRows());
+        assertThrows(IllegalArgumentException.class, () -> new NativeDemoUsageCommands.Generate(id,date,1,2,"TEST",100_001));
+        assertThrows(IllegalArgumentException.class, () -> new NativeDemoUsageCommands.Generate(id,date,1,2,"TEST",-1));
+        assertThrows(IllegalArgumentException.class, () -> new NativeDemoUsageCommands.Generate(id,date,100,1001,"TEST"));
+    }
     @Test void capacityUsesOneBoundedCurrentReadForBothLimits() throws Exception {
         var jdbc = mock(org.springframework.jdbc.core.JdbcTemplate.class);
         var realStore = new JdbcNativeDemoGenerationStore(mock(javax.sql.DataSource.class), mapper,
@@ -94,7 +113,7 @@ class NativeDemoGenerationReservationTest {
     @Test void expiredReservationCannotPrepareButCanBeReadAndCancelled(){
         when(store.now()).thenReturn(until);
         assertThrows(AccessDeniedException.class,()->submission.prepareHeld(context,generate));
-        assertEquals("EXPIRED",submission.reservationHeld(context,command).status());
+        assertEquals("EXPIRED",submission.reservationHeld(context,command, ignored -> Optional.empty()).status());
         when(store.lock(job)).thenReturn(state("PREPARING"),state("CANCELLED"));
         assertEquals("CANCELLED",submission.cancelReservationHeld(context,job,command).status());
         verify(store).cancelReservation(any());verifyNoInteractions(delegations);
@@ -106,8 +125,21 @@ class NativeDemoGenerationReservationTest {
     }
     @Test void wrongOwnerCannotReadOrCancel(){
         setUnchecked(context,"actor",8L);
-        assertThrows(IllegalStateException.class,()->submission.reservationHeld(context,command));
+        assertThrows(IllegalStateException.class,()->submission.reservationHeld(context,command, ignored -> Optional.empty()));
         assertThrows(IllegalStateException.class,()->submission.cancelReservationHeld(context,job,command));verifyNoInteractions(delegations,audit);
+    }
+    @Test void directPreparationRecoveryRequiresOriginalPreviewAndRechecksBothParentPermissions() {
+        when(store.reservation(any())).thenReturn(Optional.empty());
+        assertThrows(AccessDeniedException.class, () -> submission.reservationHeld(context,command, ignored -> Optional.empty()));
+        UUID preview = UUID.randomUUID();
+        var recovered = submission.reservationHeld(context,command,p -> Optional.of(new com.tiny.platform.infrastructure.export.core.NativeDemoUsageConfirmation.Prepared(
+            preview,command,"generate","a".repeat(64),"b".repeat(64),"16",until,p)));
+        assertEquals("RESERVED",recovered.status());
+        assertEquals(preview,recovered.preparation().previewId());
+        assertEquals(until,recovered.expiresAt());
+        verify(context).decide(eq("generate"),eq("generation/"+job),any());
+        verify(context).decide(eq("create"),eq("generation/"+job+"/row/100"),any());
+        verifyNoInteractions(delegations,rows,audit);
     }
     @Test void explicitExpiryCannotExceedCurrentOriginalAuthority(){
         assertDoesNotThrow(()->JdbcNativeDemoGenerationSubmission.validateReservationExpiry(now,until,until,until));
@@ -138,8 +170,47 @@ class NativeDemoGenerationReservationTest {
         assertThrows(AccessDeniedException.class,()->submission.commitHeld(context,Map.of("verb","generate","jobId",job.toString(),"commandId",command.toString(),"inputHash",plan.inputHash(),"firstRowId","100","lastRowId","101")));
         verify(store,never()).enqueue(any(),any(),any());verifyNoInteractions(audit);
     }
+    @Test void authorizedHundredThousandRowPlanEnqueuesOneJobWithVerifiableCoverage() {
+        var large = new NativeDemoGenerationPlan(new NativeDemoUsageCommands.Generate(command,generate.firstDate(),
+                7,2000,generate.productCode(),100_000),100,mapper);
+        var ready = new JdbcNativeDemoGenerationStore.State(job,command,7,"PLATFORM",null,large.inputHash(),
+                NativeDemoGenerationPlan.definitionHash(),large,0,"PREPARING",1,null,null,null,0,null);
+        var proofId = UUID.randomUUID();
+        var pending = new JdbcNativeDemoGenerationStore.State(job,command,7,"PLATFORM",null,large.inputHash(),
+                NativeDemoGenerationPlan.definitionHash(),large,0,"PENDING",2,proofId,until,null,0,null);
+        when(store.lock(job)).thenReturn(ready,pending);
+        when(store.reservation(any())).thenReturn(Optional.empty());
+        var evidence = new DelegationAuthority.Evidence("original-source","1",Instant.EPOCH,until,until);
+        var proof = mock(DelegationAuthority.Delegation.class);
+        when(proof.id()).thenReturn(proofId);
+        when(proof.evidence()).thenReturn(evidence);
+        when(delegations.capture(anyList(),eq(command),anyString())).thenReturn(proof);
+        when(delegations.verifyFixedPlanRange(eq(proofId),anyList(),eq("demo-generator"))).thenReturn(true);
+        var result = submission.commitHeld(context,Map.of("verb","generate","jobId",job.toString(),"commandId",command.toString(),
+                "inputHash",large.inputHash(),"firstRowId","100","lastRowId","100099"));
+        assertEquals(100_000,result.expectedRows());
+        var ordered = inOrder(delegations,store,audit);
+        ordered.verify(delegations).verifyFixedPlanRange(eq(proofId),anyList(),eq("demo-generator"));
+        ordered.verify(store).enqueue(job,proofId,until);
+        var captor = org.mockito.ArgumentCaptor.forClass(JdbcNativeDemoUsageRows.Mutation.class);
+        ordered.verify(audit).accept(captor.capture());
+        assertEquals(new JdbcNativeDemoUsageRows.SubmissionCoverage("FIXED_RANGE",proofId,100_000,100,100099),
+                captor.getValue().submissionCoverage());
+        verify(delegations,never()).verifySubmissionCoverage(any(),anyList(),anyList(),anyString());
+    }
+    @Test void directPreparationUsesCapacityAndOriginalDeadline() {
+        when(store.byCommand(command)).thenReturn(Optional.empty());
+        when(rows.allocate(context,2)).thenReturn(100L);
+        when(store.lock(any())).thenReturn(state("PREPARING"));
+        when(store.reservation(any())).thenReturn(Optional.empty());
+        submission.prepareHeld(context,generate);
+        var order = inOrder(store,rows);
+        order.verify(store).reserveCapacity(7);
+        order.verify(rows).allocate(context,2);
+        order.verify(store).preparing(any(),eq(context),eq(generate),any(),eq(NativeDemoGenerationPlan.definitionHash()),eq(now.plusSeconds(300)));
+    }
     @Test void coverageChecksAllRowsInBoundedBatchesBeforeEnqueue(){
-        var largeCommand=new NativeDemoUsageCommands.Generate(command,generate.firstDate(),1,1025,generate.productCode());
+        var largeCommand=new NativeDemoUsageCommands.Generate(command,generate.firstDate(),7,2000,generate.productCode(),100_000);
         var large=new NativeDemoGenerationPlan(largeCommand,100,mapper);
         var largeState=new JdbcNativeDemoGenerationStore.State(job,command,7,"PLATFORM",null,large.inputHash(),NativeDemoGenerationPlan.definitionHash(),large,0,"PREPARING",1,null,null,null,0,null);
         when(store.lock(job)).thenReturn(largeState);when(resolver.parent(any())).thenReturn(List.of());
@@ -148,9 +219,9 @@ class NativeDemoGenerationReservationTest {
         when(delegations.capture(anyList(),eq(command),anyString())).thenReturn(proof);when(resolver.plannedBatch(any(),anyLong(),anyInt())).thenReturn(List.of());
         // Receipt construction is irrelevant; inspect the complete checks before the enqueue write.
         doThrow(new IllegalStateException("observed enqueue")).when(store).enqueue(any(),any(),any());
-        assertThrows(IllegalStateException.class,()->submission.commitHeld(context,Map.of("verb","generate","jobId",job.toString(),"commandId",command.toString(),"inputHash",large.inputHash(),"firstRowId","100","lastRowId","1124")));
-        for(long offset:List.of(0L,256L,512L,768L))verify(resolver).plannedBatch(largeState,offset,256);
-        verify(resolver).plannedBatch(largeState,1024,1);verify(delegations,times(5)).verifySubmissionCoverage(any(),anyList(),anyList(),anyString());
+        assertThrows(IllegalStateException.class,()->submission.commitHeld(context,Map.of("verb","generate","jobId",job.toString(),"commandId",command.toString(),"inputHash",large.inputHash(),"firstRowId","100","lastRowId","100099")));
+        for(long offset=0;offset<99840;offset+=256)verify(resolver).plannedBatch(largeState,offset,256);
+        verify(resolver).plannedBatch(largeState,99840,160);verify(delegations,times(391)).verifySubmissionCoverage(any(),anyList(),anyList(),anyString());
     }
     @Test void reservationRechecksAllRowsAndFlushesDecisionsBeforeTheBufferLimit() {
         var input = new NativeDemoUsageCommands.Generate(command, generate.firstDate(), 1, 513, generate.productCode());
@@ -158,7 +229,7 @@ class NativeDemoGenerationReservationTest {
         var largeState = new JdbcNativeDemoGenerationStore.State(job, command, 7, "PLATFORM", null,
             large.inputHash(), NativeDemoGenerationPlan.definitionHash(), large, 0, "PREPARING", 1, null, null, null, 0, null);
         when(store.byCommand(command)).thenReturn(Optional.of(largeState));
-        assertEquals(513L, submission.reservationHeld(context, command).plan().expectedRows());
+        assertEquals(513L, submission.reservationHeld(context, command, ignored -> Optional.empty()).plan().expectedRows());
         verify(context, times(513)).decide(eq("create"), anyString(), any());
         var order = inOrder(context);
         order.verify(context).decide(eq("create"), eq("generation/" + job + "/row/355"), any());

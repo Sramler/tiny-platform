@@ -144,7 +144,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+                "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。resource 标识资源地址，bearer_methods_supported 描述访问令牌传递方式。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
               },
               "response": [
                 {
@@ -175,7 +175,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。resource 标识资源，bearer_methods_supported 描述访问令牌传递方式。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。"
+                    "description": "公开发现请求，无查询参数及请求体。无需填写路径参数。\n\n成功返回 200 和 JSON。resource 标识资源地址，bearer_methods_supported 描述访问令牌传递方式。\n\n先将 tinyWebBaseUrl 设置为独立应用地址。授权服务器配置的 issuer 为 http://localhost:8080。"
                   },
                   "header": [
                     {
@@ -1523,7 +1523,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "从发行者发现文档获取 token_endpoint。无查询参数。\n\n模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。\n\n模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。\n\n成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。\n\nID Token 向客户端证明登录身份。业务 API 使用访问令牌。项目新签发的用户访问令牌以 authorities 表达业务权限、roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
+                "description": "从发行者发现文档获取 token_endpoint。无查询参数。\n\n模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。\n\n模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。\n\n成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。\n\nID Token 向发起认证的客户端证明登录身份。RP 验证完整 iss、签名、有效期、包含自身 client_id 的 aud，以及本次请求携带的 nonce。业务 API 使用 access_token。\n\n实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。"
               },
               "response": [
                 {
@@ -1585,7 +1585,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "从发行者发现文档获取 token_endpoint。无查询参数。\n\n模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。\n\n模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。\n\n成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。\n\nID Token 向客户端证明登录身份。业务 API 使用访问令牌。项目新签发的用户访问令牌以 authorities 表达业务权限、roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。"
+                    "description": "从发行者发现文档获取 token_endpoint。无查询参数。\n\n模板演示授权码交换。使用 URL 编码表单。grant_type 固定为 authorization_code，code 填写同一客户端回调收到的新授权码。redirect_uri 必须与授权请求中的回调地址一致。授权请求使用 PKCE 时，code_verifier 必须是原始校验值。未使用 PKCE 时禁用该表单项。\n\n模板使用 HTTP Basic。按客户端登记方式配置认证，并将凭据和授权码存放在本地私有变量。启用 allowWrites 后发送。\n\n成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。\n\nID Token 向发起认证的客户端证明登录身份。RP 验证完整 iss、签名、有效期、包含自身 client_id 的 aud，以及本次请求携带的 nonce。业务 API 使用 access_token。"
                   },
                   "header": [
                     {

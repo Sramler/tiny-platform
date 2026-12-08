@@ -7,6 +7,7 @@ public interface NativeExportConfirmation {
  record Prepared(UUID previewId,UUID commandId,NativeExportCommands.Mode mode,String inputHash,String sourceHash,String releaseEpoch,Instant expiresAt){public Prepared{Objects.requireNonNull(previewId);Objects.requireNonNull(commandId);Objects.requireNonNull(mode);sha(inputHash);sha(sourceHash);positive(releaseEpoch);Objects.requireNonNull(expiresAt);}}
  record Commit(UUID previewId,UUID commandId){public Commit{Objects.requireNonNull(previewId);Objects.requireNonNull(commandId);}}
  Prepared prepare(Intent intent);
+ Prepared prepareAuto(Intent intent);
  NativeExportCommands.Submitted commit(NativeExportCommands.Mode mode,Commit command);
  private static void positive(String value){if(value==null||!value.matches("[1-9][0-9]*"))throw new IllegalArgumentException("Canonical positive string identifier required");Long.parseLong(value);}
  private static void sha(String value){if(value==null||!value.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Canonical immutable server digest required");}

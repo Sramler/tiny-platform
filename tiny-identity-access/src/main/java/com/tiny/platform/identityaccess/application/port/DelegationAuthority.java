@@ -7,6 +7,15 @@ import java.util.UUID;
 
 /** Durable user delegation. This port is only called with authenticated server-owned facts. */
 public interface DelegationAuthority {
+    int PROOF_MAX_BYTES = 256 * 1024;
+
+    /** The authorized operation cannot be represented within the durable proof budget. */
+    final class ProofBudgetExceeded extends IllegalStateException {
+        public ProofBudgetExceeded() {
+            super("Delegation proof budget exceeded");
+        }
+    }
+
     enum Stage { DISPATCH, CLAIM, START, CHECKPOINT, FINAL_COMMIT, DOWNSTREAM }
 
     /** A locked original record is absent or no longer matches independently supplied execution facts. */
@@ -67,9 +76,12 @@ public interface DelegationAuthority {
             this(sourceProof,tokenSecurityVersion,tokenNotBefore,authenticatedUntil,expiresAt,Purpose.INTERACTIVE,null);
         }
         public Evidence {
-            if (sourceProof == null || sourceProof.isBlank() || sourceProof.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 65536
+            if (sourceProof == null || sourceProof.isBlank()
                     || tokenSecurityVersion == null || tokenSecurityVersion.isBlank()
                     || tokenSecurityVersion.length() > 128) throw new IllegalArgumentException("Incomplete delegation evidence");
+            if (sourceProof.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > PROOF_MAX_BYTES) {
+                throw new ProofBudgetExceeded();
+            }
             Objects.requireNonNull(tokenNotBefore); Objects.requireNonNull(authenticatedUntil); Objects.requireNonNull(expiresAt);
             Objects.requireNonNull(purpose);
             if(purpose==Purpose.INTERACTIVE && (consentUntil!=null || expiresAt.isAfter(authenticatedUntil)))
@@ -102,6 +114,8 @@ public interface DelegationAuthority {
     default void verifySubmissionCoverage(UUID delegationId,List<Binding> expectedParent,List<Binding> planned,String workloadPrincipal){
         throw new UnsupportedOperationException("Complete submission coverage validation required");
     }
+    /** Verify an owner-proven superset of a complete fixed plan. False requires exhaustive validation. */
+    default boolean verifyFixedPlanRange(UUID delegationId, List<Binding> expectedParent, String workloadPrincipal) { return false; }
     /** Explicit fresh-authenticated consent; no implicit renewal or interactive-purpose promotion. */
     Delegation captureScheduleConsent(List<Binding> bindings,UUID commandId,Instant consentUntil,String workloadPrincipal);
 
@@ -126,6 +140,7 @@ public interface DelegationAuthority {
             throw new UnsupportedOperationException("Adapter does not support explicit automatic schedule consent");
         }
         void validateSubmission(List<Binding> bindings, Evidence original, String workloadPrincipal);
+        default boolean coversFixedPlan(List<Binding> bindings, Evidence original, String workloadPrincipal) { return false; }
         default void validateScheduleSubmission(List<Binding> bindings,Evidence original,String workloadPrincipal) {
             throw new UnsupportedOperationException("Adapter does not validate explicit schedule submission");
         }

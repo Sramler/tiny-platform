@@ -1,0 +1,58 @@
+$kind: http-request
+id: 97a9b0fa-0515-5df2-9f6c-0e7ffd3750ac
+name: 3. 核对已应用筛选和当前页：GET /demo/export-usage
+description: 核对已应用筛选和当前页。在《用例运行指南》打开本用例，选用 tiny-platform dev 后开始运行。沿用原环境的平台账号。用例自动准备 AUTO 导出，读取实际下载并比对本机验收快照的 ID、产品编码和状态。
+url: "{{baseUrl}}/demo/export-usage?page=1&size=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  page: "1"
+  size: "10"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (run.boundaryEnabled !== true || !(run.phase === "source")) { pm.execution.skipRequest(); } else {
+      (function filteredUrl() {
+        const query = ['page=' + run.page, 'size=10'];
+        for (const [name, value] of Object.entries(run.filters)) query.push(name + '=' + encodeURIComponent(value));
+        pm.request.url.update(pm.variables.replaceIn('{{baseUrl}}') + '/demo/export-usage?' + query.join('&'));
+      })();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("核对已应用筛选和当前页", () => {
+      (function filterResult() {
+        pm.response.to.have.status(200);
+        const page = pm.response.json();
+        pm.expect(String(page.total)).to.match(/^(0|[1-9][0-9]*)$/);
+        pm.expect(Number(page.total)).to.eql(run.expectedRows);
+        pm.expect(page.rows).to.be.an('array');
+        pm.expect(page.rows.length).to.eql(Math.min(10, Math.max(0, run.expectedRows - 10 * run.page)));
+        const ids = new Set();
+        for (const row of page.rows) {
+          pm.expect(row.id).to.match(/^[1-9][0-9]*$/);
+          pm.expect(ids.has(row.id)).to.eql(false);
+          ids.add(row.id);
+          for (const [name, value] of Object.entries(run.filters)) pm.expect(name === 'documentStatus' ? row.documentStatus : row.definition[name]).to.eql(value);
+        }
+        if (run.expectedDocumentId) {
+          pm.expect([...ids]).to.eql([run.expectedDocumentId]);
+          pm.expect(ids.has(run.excludedDocumentId)).to.eql(false);
+        }
+        run.sample = page.rows.map(row => ({id:row.id,
+          productCode:String(row.definition.productCode ?? ''), status:String(row.definition.status ?? '')}));
+        run.command = pm.variables.replaceIn('{{$guid}}').toLowerCase();
+      })();
+      run.phase = "invalid";
+      save();
+      });
+    language: text/javascript
+order: 3000

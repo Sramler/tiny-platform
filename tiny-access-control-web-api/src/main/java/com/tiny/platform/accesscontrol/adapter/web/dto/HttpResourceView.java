@@ -1,4 +1,5 @@
 package com.tiny.platform.accesscontrol.adapter.web.dto;
+import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract.WorkloadDependency;
 import java.util.List;
 /** Read-only code contract. It is neither an authorization decision nor writable carrier requirements. */
 public record HttpResourceView(String status,String bindingId,String scope,String tenantExecutionPoint,
@@ -20,8 +21,14 @@ public record HttpResourceView(String status,String bindingId,String scope,Strin
     public record ExecutionCommand(String commandKey,OperationAttributes tenantOperation,OperationAttributes platformOperation) {}
     /** Direct entry declaration only: composite commands may perform additional final checks. */
     public record OperationAttributes(String status,String executionPoint,String action,String resourceType,
-            List<Attribute> attributes,String coverage) {
-        public OperationAttributes { attributes=List.copyOf(attributes); }
+            List<Attribute> attributes,String coverage,List<WorkloadDependency> workloadDependencies) {
+        public OperationAttributes {
+            attributes=List.copyOf(attributes);
+            workloadDependencies=List.copyOf(workloadDependencies);
+        }
+        public OperationAttributes(String status,String executionPoint,String action,String resourceType,List<Attribute> attributes,String coverage) {
+            this(status,executionPoint,action,resourceType,attributes,coverage,List.of());
+        }
         public static OperationAttributes unavailable(String status,String executionPoint) {
             return new OperationAttributes(status,executionPoint,null,null,List.of(),"DIRECT_ENTRY_ONLY");
         }

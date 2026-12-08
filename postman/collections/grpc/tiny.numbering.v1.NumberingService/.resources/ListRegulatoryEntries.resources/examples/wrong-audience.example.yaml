@@ -1,0 +1,14 @@
+{
+  "$kind": "grpc-example",
+  "id": "52a5c9b2-b7f5-5613-b075-72e8bd45ec29",
+  "name": "平台令牌被拒绝（受众隔离）",
+  "request": {
+    "message": {
+      "content": "{\n  \"ledgerBook\": \"demo-book\",\n  \"fiscalPeriod\": \"2026-12\",\n  \"limit\": 20\n}"
+    }
+  },
+  "response": {
+    "code": 16,
+    "messages": []
+  }
+}

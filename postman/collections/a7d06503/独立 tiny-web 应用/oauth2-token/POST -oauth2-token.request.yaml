@@ -10,7 +10,7 @@ description: |-
 
   成功返回 200 和 JSON，包含 access_token 和 token_type，expires_in 以秒计。是否返回 refresh_token 或 id_token 取决于授权流程和配置。示例使用占位令牌。
 
-  ID Token 向客户端证明登录身份。业务 API 使用访问令牌。项目新签发的用户访问令牌以 authorities 表达业务权限、roles 表达角色。amr 中 pwd 表示密码，otp 表示一次性密码。
+  ID Token 向发起认证的客户端证明登录身份。RP 验证完整 iss、签名、有效期、包含自身 client_id 的 aud，以及本次请求携带的 nonce。业务 API 使用 access_token。
 
   实现来源：`tiny-web/src/main/java/com/tiny/web/oauth2/config/OAuth2AuthorizationServerConfig.java:1`。路由登记状态：separate-application。
 url: "{{tinyWebBaseUrl}}/oauth2/token"

@@ -10,6 +10,16 @@ import java.util.Set;
 public interface DelegationResourceResolver {
     Set<String> actions();
 
+    /** Use the owning JDBC transaction's explicit time limit for execution work. Authority expiry is checked separately. */
+    default boolean usesOwningTransactionTimeout() {
+        return false;
+    }
+
+    /** Ordinary interactive work may follow the admitted credential lifetime, with policy step-up still enforced. */
+    default boolean usesAdmittedCredentialLifetime(String workload) {
+        return false;
+    }
+
     /** Lock the actual object and verify exact scope, revision and immutable input before returning. */
     Resource resolve(DelegationAuthority.Binding binding, DelegationAuthority.Stage stage);
 
@@ -31,6 +41,10 @@ public interface DelegationResourceResolver {
     /** Additional original business ranges needed to issue new grants; resolve only from locked immutable owner input. */
     default java.util.List<SourceRange> sourceRanges(DelegationAuthority.Binding binding,DelegationAuthority.Stage stage) {
         return java.util.List.of();
+    }
+    /** A locked module-owned invariant shared by every child of these exact immutable parent bindings. */
+    default java.util.Optional<SourceRange> fixedPlanRange(java.util.List<DelegationAuthority.Binding> parent) {
+        return java.util.Optional.empty();
     }
     record SourceRange(String action,PolicyModel.Condition proposed) {
         public SourceRange { Objects.requireNonNull(action);Objects.requireNonNull(proposed); }

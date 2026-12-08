@@ -62,6 +62,9 @@ public final class WorkflowDefinitionExecutor {
         }
         if (TransactionSynchronizationManager.isActualTransactionActive()) throw new IllegalStateException("Definition execution must own transaction");
         var subject=WorkflowScopeAuthority.current();
+        if (delete && subject.tenant() == null) {
+            throw new AccessDeniedException("Definition deletion requires tenant scope");
+        }
         Long actor=subject.actor();
         String action=delete?((registry).requireExecutionPoints(Set.of("workflow-definition.delete")).action()):((registry).requireExecutionPoints(Set.of("workflow-definition.read-xml")).action());
         String point=delete?("workflow-definition.delete"):("workflow-definition.read-xml");
@@ -74,8 +77,6 @@ public final class WorkflowDefinitionExecutor {
                         (rs,row)->new Facts(rs.getString(1),rs.getInt(2),rs.getString(3),rs.getString(4),rs.getString(5)),definitionId);
                     if(rows.size()!=1 || !Objects.equals(subject.engineTenant(),rows.getFirst().tenant())) throw new AccessDeniedException("Definition absent or outside active tenant");
                     var definition=rows.getFirst();
-                    if(delete && subject.tenant()==null && com.tiny.platform.workflow.api.WorkflowBusinessDomainCommands.family(registry,definition.key()).isPresent())
-                        throw new AccessDeniedException("Business-family definition deletion requires its own governance command");
                     if((definition.state()!=1 && definition.state()!=2) || definition.key()==null || definition.deployment()==null || definition.resource()==null) {
                         throw new AccessDeniedException("Definition facts incomplete");
                     }

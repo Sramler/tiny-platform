@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LegacyTotpVerificationMigrationTest {
+    private static final String UPDATE_IDENTITY = FrozenOperationConfiguration.registry()
+        .requireExecutionPoint("identity.global.update").action();
     final Attribute recency=new Attribute(Namespace.ENVIRONMENT,"totpRecency");
     final Condition recent=new Equal(recency,new Text("RECENT"));
     final Condition subject=new Equal((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")),new Text("1481"));
@@ -24,12 +26,12 @@ class LegacyTotpVerificationMigrationTest {
         for(var c:List.of(new Any(List.of(subject,recent)),new Not(recent),new Equal(recency,new Text("STALE"))))
             assertThrows(IllegalStateException.class,()->LegacyTotpVerificationMigration.strip(c));
         var scope=new Scope(ScopeKind.PLATFORM,"platform");
-        var deny=new Policy("deny",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("identity.global.update")).action()),("native-identity"),Effect.DENY,recent,Set.of());
+        var deny=new Policy("deny",scope,UPDATE_IDENTITY,"native-identity",Effect.DENY,recent,Set.of());
         assertThrows(IllegalArgumentException.class,()->new SourceAuthorization("old",scope,deny.action(),deny.resourceType(),List.of(deny)));
     }
     @Test void sourceEvidenceKeepsTargetsPolicyIdentityAndObligations() {
         var scope=new Scope(ScopeKind.PLATFORM,"platform");
-        var policy=new Policy("old-policy",scope,((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("identity.global.update")).action()),("native-identity"),Effect.ALLOW,new All(List.of(subject,ordinary,recent)),Set.of("audit"));
+        var policy=new Policy("old-policy",scope,UPDATE_IDENTITY,"native-identity",Effect.ALLOW,new All(List.of(subject,ordinary,recent)),Set.of("audit"));
         var original=new SourceAuthorization("old",scope,policy.action(),policy.resourceType(),List.of(policy));
         var cleaned=LegacyTotpVerificationMigration.transform(original);
         assertEquals(original.scope(),cleaned.scope());assertEquals(original.action(),cleaned.action());assertEquals(original.resourceType(),cleaned.resourceType());

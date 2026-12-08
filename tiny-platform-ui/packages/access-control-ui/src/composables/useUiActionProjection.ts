@@ -41,7 +41,12 @@ export function useUiActionProjection(pagePath: Ref<string>, active: Ref<boolean
       validUntil = deadline
       keys.value = new Set(result.items.map(item => item.actionKey))
       if (expires) clearTimeout(expires)
-      expires = setTimeout(() => { keys.value = new Set(); validUntil = 0; void refresh() }, Math.min(remaining, 2147483647))
+      expires = setTimeout(() => {
+        loading.value = true
+        keys.value = new Set()
+        validUntil = 0
+        void refresh()
+      }, Math.min(remaining, 2147483647))
     } catch { if (attempt === generation) { keys.value = new Set(); failed.value = true } }
     finally {
       if (pending === request) pending = undefined

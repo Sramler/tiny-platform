@@ -147,7 +147,7 @@ class CodeOwnedCarrierHttpBindingOwnershipTest {
         var ownership = new CodeOwnedCarrierHttpBindingOwnership(factory.getBeanProvider(RequestMappingHandlerMapping.class), catalog, () -> registry);
         var variant = ownership.describe("GET", "/carrier-probe/1", "PLATFORM").variants().getFirst();
         assertEquals("REGISTERED", variant.platformOperation().status());
-        assertEquals("access:permission:read", variant.platformOperation().action());
+        assertEquals("access:permission:view", variant.platformOperation().action());
         assertEquals("permission", variant.platformOperation().resourceType());
         assertEquals(variant.tenantOperation(), variant.platformOperation());
         assertTrue(variant.platformOperation().attributes().contains(new HttpResourceView.Attribute("RESOURCE", "permissionEnabled", "FLAG")));
@@ -166,6 +166,32 @@ class CodeOwnedCarrierHttpBindingOwnershipTest {
         assertNull(variant.platformOperation().action());
         assertNull(variant.platformOperation().resourceType());
         assertTrue(variant.platformOperation().attributes().isEmpty());
+        assertTrue(variant.platformOperation().workloadDependencies().isEmpty());
+    }
+
+    @Test void generationWorkloadIsProjectedOnlyForTheCommitEntryOfTheReadableCarrierScope() {
+        var registry=com.tiny.platform.testsupport.OperationConfigurationFixture.load();
+        for(String stage:List.of("commit","prepare","status")){
+            String tenantPoint="demo.usage.native.tenant.generate."+stage;
+            String platformPoint="demo.usage.native.platform.generate."+stage;
+            var route=operationRoute(tenantPoint,platformPoint,TinyAuthorizationManager.Scope.PLATFORM_OR_TENANT);
+            var ownership=new CodeOwnedCarrierHttpBindingOwnership(factory.getBeanProvider(RequestMappingHandlerMapping.class),operationCatalog(route),()->registry);
+            for(String scope:List.of("PLATFORM","TENANT")){
+                var variant=ownership.describe("GET","/carrier-probe/1",scope).variants().getFirst();
+                var operation=variant.operations(scope).getFirst();
+                var dependencies=operation.workloadDependencies();
+                assertEquals("REGISTERED",operation.status());
+                assertTrue(variant.operations(scope.equals("PLATFORM")?"TENANT":"PLATFORM").getFirst().workloadDependencies().isEmpty());
+                if(stage.equals("commit")){
+                    assertEquals(1,dependencies.size());
+                    var dependency=dependencies.getFirst();
+                    assertEquals(operation.executionPoint(),dependency.executionPoint());
+                    assertEquals("demo-generator",dependency.workloadCode());
+                    assertEquals("测试数据生成服务",dependency.displayName());
+                    assertEquals("SUBMIT",dependency.phase().name());
+                }else assertTrue(dependencies.isEmpty());
+            }
+        }
     }
     @Test void sharedCommandProjectionNeverAdvertisesTheLegacyParentPointAsItsSingleAction() {
         var route=new TinyAuthorizationManager.Route("commands","GET","/carrier-probe/1",java.util.Map.of(),

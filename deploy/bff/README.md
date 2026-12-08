@@ -1,5 +1,7 @@
 # BFF production edge baseline
 
+主应用发布时，同一批次切换前端、网关和所有后端节点。浏览器文档导航使用 `GET /login`，表单提交使用 `POST /login` 并受网关登录限流。旧版前端或调用脚本需要随发布切换，旧提交地址已移除。
+
 This is a **template**, not evidence that a production environment has been deployed.
 Supported baseline: one public TLS-terminating Nginx gateway (multiple workers), two or more
 private application nodes, one shared JDBC/Redis Session store. No `/api` prefix, sticky

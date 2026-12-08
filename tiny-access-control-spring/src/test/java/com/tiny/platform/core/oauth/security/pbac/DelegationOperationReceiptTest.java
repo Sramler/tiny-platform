@@ -2,6 +2,7 @@ package com.tiny.platform.core.oauth.security.pbac;
 
 import com.tiny.platform.accesscontrol.spring.pbac.NativeOperationVerification;
 import com.tiny.platform.identityaccess.application.model.CredentialRealmProof;
+import com.tiny.platform.identityaccess.application.port.DelegationAuthority;
 import com.tiny.platform.identityaccess.application.port.VerifiedCredentialContext;
 import java.time.*;
 import java.util.*;
@@ -14,6 +15,14 @@ class DelegationOperationReceiptTest {
     CredentialRealmProof factor(){return new CredentialRealmProof(3297,1,1,new CredentialRealmProof.Realm(CredentialRealmProof.Kind.GLOBAL,null),"FACTOR_PASSWORD",now,new CredentialRealmProof.VerificationOrigin("1",Instant.EPOCH,"PLATFORM",null,null,"1",Instant.EPOCH));}
     VerifiedCredentialContext.Snapshot original(){return new VerifiedCredentialContext.Snapshot(3297,null,"PLATFORM",null,"a".repeat(64),Instant.EPOCH,now.plusSeconds(100),now.plusSeconds(90),List.of(factor()),VerifiedCredentialContext.Kind.REQUEST);}
     com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcWorkloadSourceStore.Proof source(){return new com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcWorkloadSourceStore.Proof(UUID.randomUUID().toString(),"demo-generator",2,"b".repeat(64),"c".repeat(64),now.minusSeconds(60),now.plusSeconds(300),UUID.randomUUID().toString());}
+    @Test void delegationEvidenceEnforcesUnifiedUtf8Budget() {
+        String proof = "é".repeat(256 * 1024 / 2);
+        assertDoesNotThrow(() ->
+                new DelegationAuthority.Evidence(proof, "version", now, now.plusSeconds(60), now.plusSeconds(60)));
+        assertThrows(DelegationAuthority.ProofBudgetExceeded.class,
+                () -> new DelegationAuthority.Evidence(proof + "x", "version", now, now.plusSeconds(60), now.plusSeconds(60)));
+    }
+
     @Test void signedSourceDocumentRoundTripRetainsOriginalStepUpWithoutRenewingIt(){
         var receipt=new NativeOperationVerification.Receipt(action,"3",original(),factor());
         var document=new JdbcDelegationCurrentAuthority.Document(4,List.of(new JdbcDelegationCurrentAuthority.ActionProof(action,List.of())),"UNKNOWN",null,"demo-generator",List.of(factor()),Map.of(action,receipt),source());

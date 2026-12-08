@@ -1,6 +1,13 @@
 package com.tiny.platform.boot.pbac;
 
 import com.tiny.platform.core.oauth.config.*;
+import com.tiny.platform.accesscontrol.application.pbac.TrustedRiskFactsPip;
+import com.tiny.platform.accesscontrol.domain.pbac.FieldAccess;
+import com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry;
+import com.tiny.platform.accesscontrol.domain.pbac.PolicyModel;
+import com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcSourceAuthorizationStore;
+import org.springframework.transaction.support.TransactionTemplate;
+import com.tiny.platform.accesscontrol.spring.pbac.NativeOriginalAuthenticationRiskProvider;
 import com.tiny.platform.core.oauth.config.jackson.JacksonConfig;
 import com.tiny.platform.core.oauth.model.SecurityUser;
 import com.tiny.platform.core.oauth.security.*;
@@ -11,6 +18,7 @@ import com.tiny.platform.identityaccess.infrastructure.jpa.pbac.*;
 import java.security.*;import java.security.interfaces.*;import java.time.*;import java.util.*;import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.*;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.security.oauth2.core.*;
 import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
 import org.springframework.security.oauth2.jwt.*;
@@ -27,7 +35,10 @@ class NativeOAuthIssuerMySqlIT extends OwnedNativeIdentityCommandFixture {
  static final String ISSUER="https://owned-oauth.example",REDIRECT="https://owned-browser.example/callback";
  JdbcCredentialAuthenticationAcceptance admission;RegisteredClient client;RegisteredClientRepository clients;OAuth2AuthorizationService authorizations;OAuth2TokenGenerator<?> generator;NimbusJwtDecoder decoder;MultiFactorAuthenticationToken login;VerifiedCredentialContext.Snapshot canonical;CredentialRealmProof passwordProof;AtomicBoolean resetAfterAdmission=new AtomicBoolean();
  @BeforeEach @Override void prepare()throws Exception{
-  super.prepare();originalGlobalPassword();requestScope.close();requestScope=null;VerifiedCredentialContext.clear();TenantContext.clear();SecurityContextHolder.clearContext();
+  super.prepare();
+  jdbc.update("UPDATE user_auth_credential SET authentication_configuration=JSON_OBJECT('password',?) WHERE id=?",
+      encoder.encode("original-password"), passwordProof().credentialId());
+  requestScope.close();requestScope=null;VerifiedCredentialContext.clear();TenantContext.clear();SecurityContextHolder.clearContext();
   admission=new JdbcCredentialAuthenticationAcceptance(source,clock,ZoneOffset.UTC);
   var verifier=new JdbcCredentialRealmVerifier(source,clock,ZoneOffset.UTC,encoder::matches,3,Duration.ofMinutes(15));
   passwordProof=verifier.verifyFreshPassword(7L,new ActiveScopeCredentialAcceptance.Target("TENANT",11L,11L),"original-password",clock.instant().plusSeconds(300));
@@ -36,13 +47,42 @@ class NativeOAuthIssuerMySqlIT extends OwnedNativeIdentityCommandFixture {
   var config=new OAuth2DataConfig();clients=config.defaultRegisteredClientRepository(jdbc);
   client=RegisteredClient.withId(UUID.randomUUID().toString()).clientId("owned-native-issuer").clientSecret("{noop}owned-test-client-secret").clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC).authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE).authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN).redirectUri(REDIRECT).scope("native.read").clientSettings(ClientSettings.builder().requireAuthorizationConsent(false).build()).tokenSettings(TokenSettings.builder().accessTokenFormat(OAuth2TokenFormat.SELF_CONTAINED).accessTokenTimeToLive(Duration.ofMinutes(30)).refreshTokenTimeToLive(Duration.ofHours(1)).reuseRefreshTokens(false).build()).build();clients.save(client);
   authorizations=config.defaultOAuth2AuthorizationService(source,clients,new JacksonConfig().authorizationMapper(),raceAdmission(),clock);
-  var keyPairGenerator=KeyPairGenerator.getInstance("RSA");keyPairGenerator.initialize(2048);var pair=keyPairGenerator.generateKeyPair();var encoder=NimbusJwtEncoder.withKeyPair((RSAPublicKey)pair.getPublic(),(RSAPrivateKey)pair.getPrivate()).build();decoder=NimbusJwtDecoder.withPublicKey((RSAPublicKey)pair.getPublic()).build();decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(ISSUER));
+  var keyPairGenerator=KeyPairGenerator.getInstance("RSA");keyPairGenerator.initialize(2048);var pair=keyPairGenerator.generateKeyPair();var encoder=NimbusJwtEncoder.withKeyPair((RSAPublicKey)pair.getPublic(),(RSAPrivateKey)pair.getPrivate()).build();decoder=NimbusJwtDecoder.withPublicKey((RSAPublicKey)pair.getPublic()).validateType(false).build();decoder.setJwtValidator(JwtValidators.createDefaultWithValidators(new JwtIssuerValidator(ISSUER),new JwtTypeValidator(NativeAccessTokenAudience.JWT_TYPE)));
   jdbc.update("INSERT INTO oidc_subject_new_issuer(issuer_key,evidence_ref) VALUES(?,?)",ISSUER,"Dedicated new test issuer in this isolated database");
   var users=org.mockito.Mockito.mock(ScopedUserDetailsService.class);
   org.mockito.Mockito.when(users.loadUserById(7L)).thenAnswer(call->project());
   generator=new AuthorizationServerConfig(new com.tiny.platform.core.oauth.config.ClientProperties(), request -> new org.springframework.web.cors.CorsConfiguration()).tokenGenerator(encoder,new JwtTokenCustomizer(users,admission,new JdbcOidcSubjectBindings(source),clock),clock);
   var settings=AuthorizationServerSettings.builder().issuer(ISSUER).build();AuthorizationServerContextHolder.setContext(new AuthorizationServerContext(){public String getIssuer(){return ISSUER;}public AuthorizationServerSettings getAuthorizationServerSettings(){return settings;}});
  }
+ @Override VerifiedCredentialContext.Snapshot issueOriginal(Long tenant, Instant until) {
+  return OwnedNativeAuthenticationFixture.accountOriginalIssuer(jdbc, 7L, tenant, clock,
+      Set.of("FACTOR_PASSWORD", "FACTOR_TOTP"), until);
+ }
+ @Override void installRoleSource(long rolePermission, OperationRegistry.Operation operation, boolean platform) {
+  var scope = new PolicyModel.Scope(platform ? PolicyModel.ScopeKind.PLATFORM : PolicyModel.ScopeKind.TENANT,
+      platform ? "platform" : "11");
+  var capabilities = operation.fieldCapabilities();
+  var fields = capabilities == null ? null : new FieldAccess.Rules(capabilities.readable(), capabilities.writable());
+  var tx = new TransactionTemplate(new DataSourceTransactionManager(source));
+  tx.executeWithoutResult(status -> {
+   super.installRoleSource(rolePermission, operation, platform);
+   jdbc.update("""
+       INSERT IGNORE INTO pbac_authorization_source_revision(source_kind,source_id,generation)
+       VALUES ('ROLE_PERMISSION',?,1),('CONDITION',?,1)
+       """, rolePermission, rolePermission);
+   long epoch = jdbc.queryForObject("SELECT epoch FROM pbac_policy_head WHERE id=1", Long.class);
+   var allowed = new PolicyModel.Policy("oauth-fixture-" + operation.action().replace(':', '-'), scope,
+       operation.action(), operation.resourceType(), PolicyModel.Effect.ALLOW, new PolicyModel.Constant(true), Set.of());
+   JdbcSourceAuthorizationStore.activateInherited(jdbc, registry, rolePermission, scope,
+       operation.action(), operation.resourceType(), List.of(allowed), UUID.randomUUID().toString(), epoch,
+       LocalDateTime.ofInstant(clock.instant(), ZoneOffset.UTC), null, fields);
+  });
+ }
+ @Override OperationRegistry operationRegistry() {
+  return new com.tiny.platform.boot.PbacCompositionConfiguration().pbacOperationRegistry(source,
+      new DataSourceTransactionManager(source));
+ }
+ @Override String installationChangeLog() { return "classpath:db/bootstrap/db.changelog-fresh-install.yaml"; }
  @AfterEach void clearOAuthContext(){AuthorizationServerContextHolder.resetContext();}
  @Test void actualCodeAndRotatedRefreshKeepOneOriginalGrantScopeAndProof() {
   var authorization=authorize();var issued=exchange(authorization);assertNotNull(issued.getRefreshToken());var signed=decoder.decode(issued.getAccessToken().getTokenValue());assertEquals(11L,((Number)signed.getClaim("activeTenantId")).longValue());assertEquals("TENANT",signed.getClaimAsString("activeScopeType"));assertEquals(canonical.tokenNotBefore().toString(),signed.getClaimAsString("tokenNotBefore"));assertFalse(signed.getExpiresAt().isAfter(canonical.authenticationUntil()));
@@ -65,6 +105,58 @@ class NativeOAuthIssuerMySqlIT extends OwnedNativeIdentityCommandFixture {
   var next=OriginalAuthenticationGrantCodec.decode(authorizations.findById(authorization.getId()).getAttribute(OriginalAuthenticationGrantCodec.ATTRIBUTE),clock.instant());assertEquals(original,next);
   assertThrows(OAuth2AuthenticationException.class,()->refresh(issued.getRefreshToken().getTokenValue()));
  }
+ @Test void formalRenameRevokesRefreshAndKeepsIssuerSubjectAndConsent() {
+  var consents = new StableOAuth2AuthorizationConsentService(jdbc, new JacksonConfig().authorizationMapper(), admission,
+      new DataSourceTransactionManager(source), clock);
+  consents.save(OAuth2AuthorizationConsent.withId(client.getId(), login.getName()).scope("native.read").build());
+  var issued = exchange(authorize());
+  var refreshedBeforeRename = refresh(issued.getRefreshToken().getTokenValue());
+  var before = decoder.decode(refreshedBeforeRename.getAccessToken().getTokenValue());
+  assertNotEquals(issued.getRefreshToken().getTokenValue(), refreshedBeforeRename.getRefreshToken().getTokenValue());
+
+  original(null);
+  var riskFacts = new NativeOriginalAuthenticationRiskProvider(AuthenticationFreshnessPolicy.defaults(),
+      new JdbcOriginalCredentialTransactionFence(source, clock, ZoneOffset.UTC), clock);
+  try (var risk = TrustedRiskFactsPip.bind(riskFacts)) {
+   var current = commands.readGlobalIdentity(7L);
+   var previous = current.definition();
+   var renamed = commands.updateGlobalIdentity(new NativeIdentityCommands.GlobalUpdate(UUID.randomUUID(), 7L,
+       current.revision(), new NativeIdentityCommands.Definition("renamed_actor", previous.userCode(),
+           previous.enabled(), previous.accountNonExpired(), previous.accountNonLocked(), previous.credentialsNonExpired())));
+   assertEquals("renamed_actor", renamed.definition().username());
+  }
+  var revoked = assertThrows(OAuth2AuthenticationException.class,
+      () -> refresh(refreshedBeforeRename.getRefreshToken().getTokenValue()));
+  assertEquals("invalid_grant", revoked.getError().getErrorCode());
+
+  requestScope.close();
+  requestScope = null;
+  TenantContext.clear();
+  SecurityContextHolder.clearContext();
+  var target = new ActiveScopeCredentialAcceptance.Target("TENANT", 11L, 11L);
+  var verifier = new JdbcCredentialRealmVerifier(source, clock, ZoneOffset.UTC, encoder::matches, 3, Duration.ofMinutes(15));
+  var until = clock.instant().plusSeconds(300);
+  var verified = verifier.verifyFreshPassword(7L, target, "original-password", until);
+  var fresh = admission.acceptFresh(List.of(verified), target, until);
+  bind(fresh);
+  login = new MultiFactorAuthenticationToken("renamed_actor", null,
+      MultiFactorAuthenticationToken.AuthenticationProviderType.LOCAL,
+      Set.of(MultiFactorAuthenticationToken.AuthenticationFactorType.PASSWORD),
+      AuthenticationFactorAuthorities.recordVerifiedFactors(List.of(), fresh.originalFactors()));
+  login.setOriginalAuthentication(fresh);
+  login.setDetails(project());
+  SecurityContextHolder.getContext().setAuthentication(login);
+
+  var consent = consents.findById(client.getId(), login.getName());
+  assertNotNull(consent);
+  assertEquals("renamed_actor", consent.getPrincipalName());
+  assertEquals(Set.of("native.read"), consent.getScopes());
+  assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM oauth2_issuer_subject_consent WHERE registered_client_id=?",
+      Integer.class, client.getId()));
+  var after = decoder.decode(exchange(authorize()).getAccessToken().getTokenValue());
+  assertEquals(before.getSubject(), after.getSubject());
+  assertEquals("renamed_actor", after.getClaimAsString("username"));
+ }
  @Test void resetBetweenAdmissionAndPersistenceCannotCreateGrant() {
   var candidate=authorization();resetAfterAdmission.set(true);var rejected=assertThrows(OAuth2AuthenticationException.class,()->authorizations.save(candidate));assertEquals("invalid_grant",rejected.getError().getErrorCode());assertNull(authorizations.findById(candidate.getId()));assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM oauth2_authorization WHERE id=?",Integer.class,candidate.getId()));
  }
@@ -72,7 +164,7 @@ class NativeOAuthIssuerMySqlIT extends OwnedNativeIdentityCommandFixture {
   var authorization=authorize();var issued=exchange(authorization);var before=OriginalAuthenticationGrantCodec.decode(authorizations.findById(authorization.getId()).getAttribute(OriginalAuthenticationGrantCodec.ATTRIBUTE),clock.instant());jdbc.update("UPDATE user_auth_credential SET credential_generation=credential_generation+1 WHERE id=?",passwordProof.credentialId());var rejected=assertThrows(OAuth2AuthenticationException.class,()->refresh(issued.getRefreshToken().getTokenValue()));assertEquals("invalid_grant",rejected.getError().getErrorCode());assertEquals(before,OriginalAuthenticationGrantCodec.decode(authorizations.findById(authorization.getId()).getAttribute(OriginalAuthenticationGrantCodec.ATTRIBUTE),clock.instant()));
  }
  private OAuth2Authorization authorize(){var authorization=authorization();authorizations.save(authorization);return authorizations.findById(authorization.getId());}
- private OAuth2Authorization authorization(){var request=OAuth2AuthorizationRequest.authorizationCode().clientId(client.getClientId()).authorizationUri(ISSUER+"/oauth2/authorize").redirectUri(REDIRECT).scopes(Set.of("native.read")).state(UUID.randomUUID().toString()).build();var code=new OAuth2AuthorizationCode(UUID.randomUUID().toString(),clock.instant(),clock.instant().plusSeconds(120));return OAuth2Authorization.withRegisteredClient(client).principalName("owned_actor").authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE).authorizedScopes(Set.of("native.read")).attribute(java.security.Principal.class.getName(),login).attribute(OAuth2AuthorizationRequest.class.getName(),request).token(code).build();}
+ private OAuth2Authorization authorization(){var request=OAuth2AuthorizationRequest.authorizationCode().clientId(client.getClientId()).authorizationUri(ISSUER+"/oauth2/authorize").redirectUri(REDIRECT).scopes(Set.of("native.read")).state(UUID.randomUUID().toString()).build();var code=new OAuth2AuthorizationCode(UUID.randomUUID().toString(),clock.instant(),clock.instant().plusSeconds(120));return OAuth2Authorization.withRegisteredClient(client).principalName(login.getName()).authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE).authorizedScopes(Set.of("native.read")).attribute(java.security.Principal.class.getName(),login).attribute(OAuth2AuthorizationRequest.class.getName(),request).token(code).build();}
  private OAuth2ClientAuthenticationToken clientAuthentication(){return new OAuth2ClientAuthenticationToken(client,ClientAuthenticationMethod.CLIENT_SECRET_BASIC,null);}
  private OAuth2AccessTokenAuthenticationToken exchange(OAuth2Authorization authorization){return (OAuth2AccessTokenAuthenticationToken)new OAuth2AuthorizationCodeAuthenticationProvider(authorizations,generator).authenticate(new OAuth2AuthorizationCodeAuthenticationToken(authorization.getToken(OAuth2AuthorizationCode.class).getToken().getTokenValue(),clientAuthentication(),REDIRECT,Map.of()));}
  private OAuth2AccessTokenAuthenticationToken refresh(String token){return (OAuth2AccessTokenAuthenticationToken)new OAuth2RefreshTokenAuthenticationProvider(authorizations,generator).authenticate(new OAuth2RefreshTokenAuthenticationToken(token,clientAuthentication(),Set.of("native.read"),Map.of()));}

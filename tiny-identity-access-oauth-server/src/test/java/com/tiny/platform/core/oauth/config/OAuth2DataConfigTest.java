@@ -56,9 +56,11 @@ class OAuth2DataConfigTest {
         assertThat(wrappedAuthzService).isInstanceOf(IssuerDelegatingOAuth2AuthorizationService.class);
 
         OAuth2AuthorizationConsentService defaultConsentService =
-                config.defaultOAuth2AuthorizationConsentService(jdbcTemplate, defaultRepo);
+                config.defaultOAuth2AuthorizationConsentService(jdbcTemplate, authorizationMapper,
+                        mock(com.tiny.platform.identityaccess.application.port.CredentialAuthenticationAcceptance.class),
+                        mock(org.springframework.transaction.PlatformTransactionManager.class), java.time.Clock.systemUTC());
         assertThat(defaultConsentService.getClass().getName())
-                .isEqualTo("org.springframework.security.oauth2.server.authorization.JdbcOAuth2AuthorizationConsentService");
+                .isEqualTo("com.tiny.platform.core.oauth.security.StableOAuth2AuthorizationConsentService");
 
         OAuth2AuthorizationConsentService wrappedConsentService =
                 config.customOAuth2AuthorizationConsentService(registry, resolver, defaultConsentService);

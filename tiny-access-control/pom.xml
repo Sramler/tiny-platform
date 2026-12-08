@@ -9,8 +9,36 @@
   <description>Permission carrier and runtime access-decision contracts.</description>
   <dependencies>
     <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId><scope>test</scope></dependency>
   </dependencies>
-  <build><plugins><plugin>
+  <build>
+    <testResources>
+      <testResource><directory>src/test/resources</directory></testResource>
+      <testResource>
+        <directory>${project.basedir}/../tiny-platform-boot/src/main/resources/db/bootstrap</directory>
+        <targetPath>com/tiny/platform/testsupport</targetPath>
+        <includes><include>contracts-v614.sql</include></includes>
+      </testResource>
+      <testResource>
+        <directory>${project.basedir}/../docs/acceptance/operation-contract-ownership-20261031</directory>
+        <targetPath>com/tiny/platform/testsupport</targetPath>
+        <includes><include>before-runtime-operation-contracts.tsv</include></includes>
+      </testResource>
+      <testResource>
+        <directory>${project.basedir}/../docs/acceptance/authorization-product-review-20261105</directory>
+        <targetPath>com/tiny/platform/testsupport</targetPath>
+        <includes><include>test-operation-field-capabilities.tsv</include></includes>
+      </testResource>
+      <testResource>
+        <directory>${project.basedir}/../docs/acceptance/configured-action-authorization-20261109</directory>
+        <targetPath>com/tiny/platform/testsupport</targetPath>
+        <includes>
+          <include>test-execution-bindings.tsv</include>
+          <include>test-result-discard-operations.tsv</include>
+        </includes>
+      </testResource>
+    </testResources>
+  <plugins><plugin>
     <groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId>
     <executions><execution><id>remove-retired-metadata-classes</id><phase>generate-sources</phase><goals><goal>clean</goal></goals>
       <configuration><excludeDefaultDirectories>true</excludeDefaultDirectories><filesets>
@@ -36,5 +64,21 @@
         </includes></fileset>
       </filesets></configuration>
     </execution></executions>
-  </plugin></plugins></build>
+  </plugin>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-jar-plugin</artifactId>
+      <version>3.4.2</version>
+      <executions>
+        <execution>
+          <id>share-operation-test-fixtures</id>
+          <phase>test-compile</phase>
+          <goals><goal>test-jar</goal></goals>
+          <configuration>
+            <includes><include>com/tiny/platform/testsupport/**</include></includes>
+          </configuration>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins></build>
 </project>

@@ -18,7 +18,7 @@ http {
 
     map "$request_method:$uri" $auth_limit_key {
         default "";
-        ~^POST:/(auth/login|self/security/totp/(check|check-form|bind|bind-form|unbind))$ $binary_remote_addr;
+        ~^POST:/(login|self/security/totp/(check|check-form|bind|bind-form|unbind))$ $binary_remote_addr;
     }
     # Shared between workers on THIS gateway, not between independent gateways.
     limit_req_zone $auth_limit_key zone=auth_per_ip:10m rate=10r/m;
@@ -31,7 +31,7 @@ http {
     map $uri $known_spa_collision {
         default 0;
         ~^/self/security/totp-(bind|verify)/?$ 1;
-        "~^/platform(?:/(?:audit(?:/(?:authentication|authorization))?|token-debug|tenants(?:/[^/]+)?|permissions|(?:template-)?roles|users(?:/(?:governance|tenant-stewardship))?|role-assignment-requests|role-constraints(?:/(?:hierarchy|mutex|prerequisite|cardinality|violations))?|dicts(?:/(?:type|item|overrides))?|scheduling(?:/(?:dag(?:/(?:detail|history))?|task|task-type|history|audit))?|process(?:/(?:modeling|deployment|definition|instance|task))?))?$" 1;
+        "~^/platform(?:/(?:audit(?:/(?:authentication|authorization))?|token-debug|tenants(?:/[^/]+)?|permissions|(?:template-)?roles|users(?:/(?:governance|tenant-stewardship))?|role-assignment-requests|role-constraints(?:/(?:hierarchy|mutex|prerequisite|cardinality|violations))?|dicts(?:/(?:type|item|overrides))?|scheduling(?:/(?:(?:dag|chain)(?:/(?:detail|history))?|task|task-type|logs|history|audit|cluster))?|process(?:/(?:modeling|deployment|definition|instance|task))?))?$" 1;
         "~^/scheduling(?:/(?:dag(?:/(?:detail|history))?|task|task-type|history|audit))?$" 1;
         "~^/process(?:/(?:modeling|deployment|definition|instance|task))?$" 1;
         "~^/export(?:/(?:task|testData|examples?))?$" 1;
@@ -88,6 +88,10 @@ http {
         # Never retry non-idempotent requests that were already sent to a node.
         proxy_connect_timeout 3s;
         proxy_read_timeout 60s;
+        location = /login {
+            if ($html_navigation) { rewrite ^ /index.html last; }
+            proxy_pass http://bff_nodes;
+        }
         location ~ ^/(sys|self|platform|dict|demo|metrics|scheduling|workflow|process|export|idempotent|auth|csrf|oauth2|connect|\.well-known)(/|$) {
             if ($serve_spa) { rewrite ^ /index.html last; }
             proxy_pass http://bff_nodes;

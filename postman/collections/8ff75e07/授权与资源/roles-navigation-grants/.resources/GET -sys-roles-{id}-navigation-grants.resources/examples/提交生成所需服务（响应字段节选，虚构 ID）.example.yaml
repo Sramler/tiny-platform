@@ -1,0 +1,41 @@
+$kind: http-example
+id: 222b8189-6517-5ff0-bef7-6f8c3a2fa74b
+request:
+  url: "{{baseUrl}}/sys/roles/7/navigation-grants"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Cache-Control: no-store
+  body:
+    type: text
+    content: |-
+      {
+        "revision": "4",
+        "catalogRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nodes": [
+          {
+            "key": "UI_ACTION:31",
+            "title": "生成测试数据",
+            "workloadDependencies": [
+              {
+                "executionPoint": "demo.usage.native.platform.generate.commit",
+                "workloadCode": "demo-generator",
+                "displayName": "测试数据生成服务",
+                "phase": "SUBMIT"
+              }
+            ]
+          }
+        ],
+        "selectedKeys": [],
+        "businessPermissionIds": [
+          "19"
+        ],
+        "businessRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "standalonePermissionIds": [
+          "19"
+        ]
+      }
+order: 2000

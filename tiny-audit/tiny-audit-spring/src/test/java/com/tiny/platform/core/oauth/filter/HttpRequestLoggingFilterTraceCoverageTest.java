@@ -224,7 +224,7 @@ class HttpRequestLoggingFilterTraceCoverageTest {
                 .isTrue();
         assertThat(invokeBoolean(filter, "shouldSaveFallbackAudit", new MockHttpServletRequest("GET", "/login"), 200))
                 .isTrue();
-        assertThat(invokeBoolean(filter, "shouldSaveFallbackAudit", new MockHttpServletRequest("POST", "/auth/login"), 302))
+        assertThat(invokeBoolean(filter, "shouldSaveFallbackAudit", new MockHttpServletRequest("POST", "/login"), 302))
                 .isTrue();
         assertThat(invokeBoolean(filter, "shouldSaveFallbackAudit", new MockHttpServletRequest("POST", "/auth/logout"), 204))
                 .isTrue();

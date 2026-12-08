@@ -79,6 +79,8 @@ describe('TinyUiModule contract registry', () => {
     '/views/scheduling/Audit.vue',
     '/views/scheduling/Chain.vue',
     '/views/scheduling/ChainHistory.vue',
+    '/views/scheduling/Cluster.vue',
+    '/views/scheduling/ExecutionLog.vue',
     '/views/scheduling/Task.vue',
     '/views/scheduling/TaskType.vue',
     '/views/Setting.vue',

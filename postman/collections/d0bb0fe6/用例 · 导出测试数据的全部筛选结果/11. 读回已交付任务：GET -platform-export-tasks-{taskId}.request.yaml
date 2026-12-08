@@ -1,0 +1,63 @@
+$kind: http-request
+id: f9d36ba6-0e03-5ce1-a923-c997693c596d
+name: 11. 读回已交付任务：GET /platform/export/tasks/{taskId}
+description: 读回已交付任务。在 Collection Runner 中运行整个文件夹。使用平台会话，将 allowWrites 置为 true 后，从列表的已应用筛选准备 AUTO 导出。迭代数据传 productCode、status、documentStatus（筛选可留空）、expectedRows、expectedMode（SYNC 或 ASYNC）和可选零基 page。单据审核验收先用同批两笔开立样本，由申请人提交其中一笔、另一有权主体批准，再以批次产品编码、APPROVED、expectedRows=1、expectedMode=SYNC、expectedDocumentId 和 excludedDocumentId 运行。先断言列表总数再提交，异步回查与下载仅针对本次任务。
+url: "{{baseUrl}}/platform/export/tasks/:taskId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: taskId
+    value: "{{taskId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (pm.variables.get('allowWrites') !== 'true' || !(run.phase === "delivery")) { pm.execution.skipRequest(); } else {
+      (function taskUrl() {
+        pm.request.url.update(pm.variables.replaceIn('{{baseUrl}}') + '/platform/export/tasks/' + run.task);
+      })();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("读回已交付任务", () => {
+      function checkTask(row, statuses) {
+        pm.expect(row.taskId).to.eql(run.task);
+        pm.expect(row.id).to.eql(run.task);
+        pm.expect(row.status).to.be.oneOf(statuses);
+        pm.expect(row.processedRows).to.match(/^(0|[1-9][0-9]*)$/);
+        const count = Number(row.processedRows);
+        pm.expect(count).to.be.within(run.processed ?? 0, run.expectedRows);
+        run.processed = count;
+        pm.expect(row.sheetCount).to.eql(1);
+        if (row.status === 'PUBLISHED' || row.status === 'DELIVERED') {
+          pm.expect(row.progress).to.eql(100);
+          pm.expect(row.totalRows).to.eql(String(run.expectedRows));
+          pm.expect(row.processedRows).to.eql(row.totalRows);
+        }
+      }
+      (function delivered() {
+        pm.response.to.have.status(200);
+        const row = pm.response.json();
+        // The client can receive the last byte just before the delivery transaction commits.
+        checkTask(row, ['PUBLISHED', 'DELIVERED']);
+        if (row.status === 'DELIVERED') {
+          run.phase = 'finished';
+          return;
+        }
+        run.deliveryReads = (run.deliveryReads || 0) + 1;
+        pm.expect(run.deliveryReads, '下载完成后 10 次读取仍未交付').to.be.lessThan(10);
+        pm.execution.setNextRequest(pm.info.requestId);
+        setTimeout(() => {}, 1000);
+      })();
+      save();
+      });
+    language: text/javascript
+order: 11000

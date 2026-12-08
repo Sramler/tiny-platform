@@ -1,0 +1,161 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Workflow deployment management",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5173",
+      "description": "Local dev"
+    }
+  ],
+  "paths": {
+    "/process/deployments": {
+      "get": {
+        "operationId": "listWorkflowDeployments",
+        "description": "Lists policy-authorized deployment summaries in the authenticated active scope. Platform scope includes only platform deployments. Tenant scope includes only the active tenant. Filters never change the scope.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized deployment summaries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Deployment list access denied"
+          }
+        }
+      }
+    },
+    "/process/deployment/{deploymentId}": {
+      "delete": {
+        "operationId": "deleteWorkflowDeployment",
+        "description": "Requires an authenticated same-origin session and CSRF. Authorizes the exact deployment in the active scope. Deletion never cascades. A deployment with running instances, workflow history, or a platform model reference is protected.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deploymentId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deployment deleted"
+          },
+          "400": {
+            "description": "Invalid deployment identifier"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Deployment absent, outside the active scope, or access denied"
+          },
+          "409": {
+            "description": "Deployment is still in use or has history"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Page": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "recordTenantId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "deploymentTime": {
+                  "type": "string"
+                },
+                "allowedActions": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "view",
+                      "delete"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "totalElements": {
+            "type": "integer"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 package com.tiny.platform.accesscontrol.adapter.web.pbac;
 import java.util.Set;
 
-import com.tiny.platform.accesscontrol.domain.pbac.OperationContracts;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Fixed cross-layer contract: HTTP admission is not a declaration of every command's final checks. */
 class ResourceOperationLinkageTest {
-    @Test void hostOperationLinksCoverEveryDeclaredExecutionPoint() {
+    @Test void historicalAndConfiguredHttpRoutesResolveToRegisteredExecutionPoints() {
         var registry = com.tiny.platform.testsupport.OperationConfigurationFixture.load();
         var unresolved = new TreeSet<String>();
         int linked = 0;
@@ -24,8 +24,37 @@ class ResourceOperationLinkageTest {
         }
         assertTrue(unresolved.isEmpty(), "Every deployed HTTP execution point must belong to an installed business contract: " + unresolved);
         assertTrue(linked > 0);
-        assertEquals(406, HttpResourceBindingFixture.routes().size());
         assertEquals(56, HttpResourceBindingFixture.routes().stream().map(TinyAuthorizationManager.Route::bindingId).distinct().count());
+    }
+
+    @Test void configuredActionRoutesExtendThePrePersistenceSnapshot() {
+        var historical = Set.copyOf(HttpResourceBindingFixture.beforePersistenceRoutes());
+        var routes = HttpResourceBindingFixture.routes();
+        assertEquals(406, historical.size());
+        assertTrue(routes.containsAll(historical));
+        assertEquals(routes.size(), routes.stream().map(r -> r.method() + " " + r.template()).distinct().count());
+
+        record Points(String tenant, String platform) {
+            Points(String shared) { this(shared, shared); }
+        }
+        var additional = new HashMap<String, Points>();
+        for (var route : routes) {
+            if (!historical.contains(route)) {
+                additional.put(route.method() + " " + route.template(),
+                    new Points(route.tenantExecutionPoint(), route.platformExecutionPoint()));
+            }
+        }
+        assertEquals(Map.of(
+            "GET /sys/ui-actions/{id}/edit", new Points("ui-action.edit-read"),
+            "GET /sys/api-endpoints/{id}/edit", new Points("api-endpoint.edit-read"),
+            "GET /sys/menus/{id}/edit", new Points("menu.carrier.edit-read"),
+            "GET /platform/identities/{id}/edit", new Points("identity.global.edit-read"),
+            "GET /sys/tenants/{id}/edit", new Points("platform-tenant.profile.edit-read"),
+            "GET /demo/export-usage/commands/create/{commandId}/result",
+                new Points("demo.usage.native.tenant.create.result", "demo.usage.native.platform.create.result"),
+            "GET /demo/export-usage/commands/update/{commandId}/result",
+                new Points("demo.usage.native.tenant.update.result", "demo.usage.native.platform.update.result")
+        ), additional);
     }
 
     @Test void sharedPointsRetainExplicitScopeWhileScopedOperationsRemainDistinct() {

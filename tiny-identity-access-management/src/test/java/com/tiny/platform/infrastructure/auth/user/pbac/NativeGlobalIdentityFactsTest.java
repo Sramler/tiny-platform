@@ -31,7 +31,9 @@ class NativeGlobalIdentityFactsTest {
         var field=JdbcNativeGlobalIdentities.class.getDeclaredField("jdbc");field.setAccessible(true);field.set(service,db);
         assertEquals(target,service.read(id));
         var facts=org.mockito.ArgumentCaptor.forClass(Map.class);
-        verify(context).decide(eq(((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(Set.of("identity.global.read")).action())),eq(Long.toString(id)),facts.capture());
+        String readAction = com.tiny.platform.testsupport.OperationConfigurationFixture.load()
+                .requireExecutionPoints(Set.of("identity.global.read")).action();
+        verify(context).decide(eq(readAction), eq(Long.toString(id)), facts.capture(), isNull());
         assertEquals(new PolicyModel.Flag(builtin),facts.getValue().get((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"targetBuiltin"))));
         assertEquals(new PolicyModel.Flag(true),facts.getValue().get((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"targetEnabled"))));
         assertEquals(new PolicyModel.Flag(owner),facts.getValue().get((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"ownedBySubject"))));

@@ -1,0 +1,145 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Demo document approval history",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/demo/export-usage/{id}": {
+      "get": {
+        "summary": "Read a document or its bound approval round's original BPMN",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          {
+            "name": "approvalInstanceId",
+            "in": "query",
+            "description": "Instance identifier from this document's OPEN_DOCUMENT or SUBMIT event. Lifecycle documents reuse their bound instance on subsequent submissions. Uses the same document read decision.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Document detail by default; exact deployed BPMN when approvalInstanceId is present.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "definition",
+                        "documentHistory"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "definition": {
+                          "type": "object"
+                        },
+                        "documentTransitions": {
+                          "type": "array",
+                          "description": "Applicant actions for the current document revision. A returned document offers WITHDRAW only while its bound deployed workflow is waiting for the returned-withdrawal message. A successful withdrawal reopens the document and retains its workflow instance.",
+                          "items": {
+                            "enum": [
+                              "SUBMIT",
+                              "WITHDRAW"
+                            ]
+                          }
+                        },
+                        "documentHistory": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "actorDisplayName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Current display name in the document scope, when available."
+                              },
+                              "workflowInstanceId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "transition": {
+                                "enum": [
+                                  "OPEN_DOCUMENT",
+                                  "SUBMIT",
+                                  "WITHDRAW",
+                                  "APPROVE",
+                                  "RETURN"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "bpmnXml",
+                        "processDefinitionId",
+                        "version"
+                      ],
+                      "properties": {
+                        "bpmnXml": {
+                          "type": "string"
+                        },
+                        "processDefinitionId": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid instance identifier."
+          },
+          "403": {
+            "description": "Existing document read authorization denied."
+          },
+          "404": {
+            "description": "The supplied instance is unbound or its deployed model is unavailable."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID"
+      }
+    }
+  }
+}

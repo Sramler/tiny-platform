@@ -14,10 +14,10 @@ const password = process.env.POSTMAN_DEV_PASSWORD
 const dbPassword = process.env.DB_PASSWORD || process.env.E2E_DB_PASSWORD
 const readPaths = ['/sys/users/current', '/self/security/status', '/sys/menus/tree']
 const expected = [
-  'GET /csrf 200', 'POST /auth/login 302', ...readPaths.map(path => `GET ${path} 200`),
+  'GET /csrf 200', 'POST /login 302', ...readPaths.map(path => `GET ${path} 200`),
   'GET /csrf 200', 'POST /auth/logout 302', 'GET /sys/users/current 401',
 ]
-const trackedPaths = new Set([...readPaths, '/csrf', '/auth/login', '/auth/logout'])
+const trackedPaths = new Set([...readPaths, '/csrf', '/login', '/auth/logout'])
 const rounds = 5
 
 function check(condition, message) {

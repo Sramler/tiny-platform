@@ -7,6 +7,8 @@ const processModelApiMocks = vi.hoisted(() => ({
   createModel: vi.fn(),
   saveModel: vi.fn(),
   getModel: vi.fn(),
+  getProcessDefinitions: vi.fn(),
+  getProcessDefinitionXml: vi.fn(),
 }))
 
 const modelerMocks=vi.hoisted(()=>({ importXML: vi.fn(async()=>{}), destroy: vi.fn() }))
@@ -46,6 +48,7 @@ vi.mock('ant-design-vue', () => ({
 
 vi.mock('@tiny-platform/workflow-ui/api', () => ({
   processModelApi: processModelApiMocks,
+  processApi: processModelApiMocks,
   instanceApi: {
     startProcess: vi.fn(),
   },
@@ -133,10 +136,12 @@ async function flushAsyncTasks() {
 
 enableAutoUnmount(afterEach)
 const principal=reactive({ id:'7', activeTenantId:'9', activeScopeType:'TENANT' as const, permissionsVersion:1 })
+const session = reactive({ principal })
 
 describe('process ProcessDesigner.vue', () => {
   beforeEach(() => {
     principal.permissionsVersion=1
+    session.principal = principal
     configureWorkflowUi({ usePresentation: () => ({ visible: () => true }),
       request: {
         get: (_url: string) => processModelApiMocks.getModel(),
@@ -144,7 +149,7 @@ describe('process ProcessDesigner.vue', () => {
         put: (_url: string, data?: unknown) => processModelApiMocks.saveModel(data),
         delete: vi.fn(),
       },
-      getCurrentPrincipal: () => principal,
+      getCurrentPrincipal: () => session.principal,
       getCurrentUser: async () => ({ id: '', username: '' }),
     })
     vi.clearAllMocks()
@@ -167,6 +172,17 @@ describe('process ProcessDesigner.vue', () => {
       validationStatus: 'NOT_VALIDATED',
       lockVersion: 0,
     })
+  })
+
+  it('keeps the designer mounted when the refreshed session has the same authority', async () => {
+    mountDesigner()
+    await flushDesignerMounted()
+    expect(modelerMocks.importXML).toHaveBeenCalled()
+
+    session.principal = { ...principal }
+    await nextTick()
+
+    expect(modelerMocks.destroy).not.toHaveBeenCalled()
   })
 
   it('never imports model XML arriving after authority invalidation', async () => {
@@ -238,5 +254,45 @@ describe('process ProcessDesigner.vue', () => {
       id: 31,
       modelKey: 'platform_tenant_onboarding',
     })
+  })
+
+  it('revises the exact deployed definition and creates a draft in the same model', async () => {
+    routerMocks.routeQuery.modelId = '54'
+    processModelApiMocks.getModel
+      .mockResolvedValueOnce({
+        id: 54,
+        modelKey: 'tiny_demo_usage_approval',
+        name: '导出测试单据审批',
+        lockVersion: 1,
+        version: 1,
+        deploymentId: 'approved-deployment',
+        bpmnXml: '<model-snapshot/>',
+      })
+    processModelApiMocks.getProcessDefinitions.mockResolvedValueOnce({ content: [{
+        id: 'tiny_demo_usage_approval:3:approved',
+        key: 'tiny_demo_usage_approval',
+        version: 3,
+        deploymentId: 'approved-deployment',
+      }], number: 0, size: 20, totalElements: 1 })
+    processModelApiMocks.getProcessDefinitionXml.mockResolvedValueOnce({ bpmnXml: '<deployed-v3/>' })
+
+    const wrapper = mountDesigner()
+    await flushDesignerMounted()
+    const button = (name: string) => wrapper.findAll('button').find(candidate => candidate.text().includes(name))!
+    expect(button('保存草稿').attributes('disabled')).toBeDefined()
+
+    await button('从已部署版本创建修订稿').trigger('click')
+    await vi.waitFor(() => expect(modelerMocks.importXML).toHaveBeenLastCalledWith('<deployed-v3/>'))
+    expect(processModelApiMocks.getProcessDefinitionXml).toHaveBeenCalledWith('tiny_demo_usage_approval:3:approved')
+    expect(wrapper.text()).toContain('修订基线为运行 v3')
+    expect(processModelApiMocks.createModel).not.toHaveBeenCalled()
+
+    await button('保存草稿').trigger('click')
+    await flushAsyncTasks()
+    expect(processModelApiMocks.createModel).toHaveBeenCalledWith(expect.objectContaining({
+      modelKey: 'tiny_demo_usage_approval',
+      name: '导出测试单据审批',
+    }))
+    expect(processModelApiMocks.saveModel).not.toHaveBeenCalled()
   })
 })

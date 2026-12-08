@@ -61,7 +61,7 @@ sh deploy/standard/deploy.sh local-20260908-1
 sh deploy/standard/access.sh
 ```
 
-浏览器入口为 `https://localhost:9443`，登录页面为 `/login`；`/auth/login` 是表单 POST 处理端点，All-in-One 仅为误用的 GET/HEAD 请求兼容跳转到 `/login`，不会放宽登录或 CSRF 校验。`access.sh` 只监听宿主回环，终端退出则转发停止。证书为本次环境生成的 90 天自签名证书，浏览器信任需显式配置；不会自动修改系统信任库。命令行验证用 `curl --cacert deploy/standard/.local/tls/tls.crt https://localhost:9443/login`，不要关闭 TLS 校验。
+浏览器入口为 `https://localhost:9443`，使用 `GET /login` 打开登录页，以 `POST /login` 提交登录表单并执行会话与 CSRF 校验。仍使用旧提交地址的部署探针和客户端须直接切换到 `POST /login`。`access.sh` 只监听宿主回环，终端退出则转发停止。证书为本次环境生成的 90 天自签名证书，浏览器信任需显式配置；不会自动修改系统信任库。命令行验证用 `curl --cacert deploy/standard/.local/tls/tls.crt https://localhost:9443/login`，不要关闭 TLS 校验。
 
 `prepare.sh` 不覆盖已有私钥，`.local` 被 Git 忽略且使用受限权限；其 kubeconfig 有管理员权限，不得分享。镜像不得包含该目录的密钥或 kubeconfig：构建上下文仅限 `.local/app`。`all-in-one` Maven profile 排除内置签名密钥与开发/测试 profile；数据库密码必须注入，不再提供硬编码回退。`all-in-one` Maven profile 仅打包 index、assets、favicon 和 preboot.js，不打包 public/user.json 等调试文件。
 

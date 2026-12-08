@@ -12,7 +12,11 @@ export interface DemoUsageDefinition {
   startTime: string | null; endTime: string | null; paymentMethod: string | null; notes: string | null; attachmentInfo: unknown
 }
 export type DemoFieldAccess = { readable: string[]; writable: string[] }
-export type DemoExportUsage = Partial<DemoUsageDefinition> & { id: string; revision: string; recordTenantId: string | null; fieldAccess: DemoFieldAccess; preview: RuntimeStamp }
+export type DocumentStatus = 'OPEN' | 'PENDING_REVIEW' | 'APPROVED' | 'RETURNED'
+export type DocumentApplicantTransition = 'SUBMIT' | 'WITHDRAW'
+export type DocumentTransition = DocumentApplicantTransition | 'OPEN_DOCUMENT' | 'APPROVE' | 'RETURN'
+export type DocumentEvent = { transition: DocumentTransition; actorId: string; occurredAt: string; reason: string | null; workflowInstanceId?: string | null; actorDisplayName?: string | null }
+export type DemoExportUsage = Partial<DemoUsageDefinition> & { id: string; revision: string; recordTenantId: string | null; fieldAccess: DemoFieldAccess; preview: RuntimeStamp; documentStatus: DocumentStatus; documentTransitions: DocumentApplicantTransition[]; documentHistory: DocumentEvent[] }
 export type MutationReceipt = { commandId: string; resultRevision: string; affectedIds: string[] }
 export type DraftVerb = 'create' | 'update'
 type PreparedDraft = { previewId: string; commandId: string; verb: DraftVerb; inputHash: string; sourceHash: string; releaseEpoch: string }
@@ -53,6 +57,11 @@ function clearPending(pending: NativeDemoPending, session: NativeDemoWriteSessio
  if (session.pending?.commandId === pending.commandId) session.pending = undefined
 }
 
+// A delayed response is reconciled with the original command or job ID.
+const generationRequestTimeoutMs = 30_000
+export const generationReadOptions = { nativeDemoResultErrorsLocally: true, timeout: generationRequestTimeoutMs }
+export const generationWriteOptions = { nativeDemoDraftErrorsLocally: true, timeout: generationRequestTimeoutMs }
+
 /** Read-only server plan summary; never accepted as execution authority or request input. */
 export type GenerationPlan = {
  jobId: string; commandId: string; productCode: string; expectedRows: string | number
@@ -60,15 +69,16 @@ export type GenerationPlan = {
 }
 export function validateGenerationPlan(raw: unknown, commandId: string, input: Record<string, unknown>): asserts raw is GenerationPlan {
  const plan = raw as GenerationPlan | null
- if (!plan || typeof plan !== 'object' || plan.commandId !== commandId || plan.productCode !== input.productCode
+ if (!plan || typeof plan !== 'object' || plan.commandId !== commandId || plan.productCode !== (input.productCode ?? `DEMO-${commandId}`)
      || typeof plan.jobId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(plan.jobId)
      || typeof plan.firstRowId !== 'string' || !/^[1-9][0-9]*$/.test(plan.firstRowId)
      || typeof plan.lastRowId !== 'string' || !/^[1-9][0-9]*$/.test(plan.lastRowId)
      || typeof plan.inputHash !== 'string' || !/^[0-9a-f]{64}$/.test(plan.inputHash)
      || typeof plan.definitionHash !== 'string' || !/^[0-9a-f]{64}$/.test(plan.definitionHash)) throw new Error('服务端生成计划摘要无效')
  const count = typeof plan.expectedRows === 'string' && /^[1-9][0-9]*$/.test(plan.expectedRows) ? Number(plan.expectedRows) : plan.expectedRows
- if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 1 || count > 10000
-     || count !== Number(input.days) * Number(input.rowsPerDay)
+ const requestedRows = Number(input.targetRows ?? 0) || Number(input.days) * Number(input.rowsPerDay)
+ if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 1 || count > 100_000
+     || count !== requestedRows
      || BigInt(plan.lastRowId) > 9223372036854775807n || BigInt(plan.firstRowId) > BigInt(plan.lastRowId)
      || BigInt(plan.lastRowId) - BigInt(plan.firstRowId) + 1n !== BigInt(count)) throw new Error('服务端生成计划范围无效')
 }
@@ -84,25 +94,34 @@ export function nativeDemoContext(): RuntimeStamp {
 }
 export function nativeDemoContextUnchanged(held: RuntimeStamp): void { if (JSON.stringify(held) !== JSON.stringify(nativeDemoContext())) throw new Error('身份、作用域或授权版本已变化，请重新读取对象') }
 function uuid(value: string) { if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value)) throw new Error('明确的命令 UUID 缺失'); return value }
-function row(value: any, preview: RuntimeStamp): DemoExportUsage { if (!value || !value.definition || typeof value.definition !== 'object') throw new Error('完整对象定义缺失'); const fieldAccess = value.fieldAccess; if (!fieldAccess || !Array.isArray(fieldAccess.readable) || !Array.isArray(fieldAccess.writable) || ![...fieldAccess.readable,...fieldAccess.writable].every(key => typeof key === 'string')) throw new Error('对象字段访问能力缺失'); return { ...value.definition, fieldAccess, id: positive(value.id), revision: positive(value.revision), recordTenantId: preview.scopeType === 'TENANT' ? preview.scopeId : null, preview } }
+function row(value: any, preview: RuntimeStamp): DemoExportUsage { if (!value || !value.definition || typeof value.definition !== 'object') throw new Error('完整对象定义缺失'); const fieldAccess = value.fieldAccess; if (!fieldAccess || !Array.isArray(fieldAccess.readable) || !Array.isArray(fieldAccess.writable) || ![...fieldAccess.readable,...fieldAccess.writable].every(key => typeof key === 'string')) throw new Error('对象字段访问能力缺失'); return { ...value.definition, fieldAccess, documentStatus: value.documentStatus ?? 'OPEN', documentTransitions: (value.documentTransitions ?? []).filter((action: unknown) => action === 'SUBMIT' || action === 'WITHDRAW'), documentHistory: value.documentHistory ?? [], id: positive(value.id), revision: positive(value.revision), recordTenantId: preview.scopeType === 'TENANT' ? preview.scopeId : null, preview } }
 async function held<T>(preview: RuntimeStamp, action: () => Promise<T>): Promise<T> { nativeDemoContextUnchanged(preview); const result = await action(); nativeDemoContextUnchanged(preview); return result }
-export async function demoExportUsageList(params: { purpose?: 'edit' | 'view'; current?: number; pageSize?: number; productCode?: string; status?: string; startDate?: string; endDate?: string }) {
- if (Object.keys(params).some(key => !['purpose', 'current', 'pageSize', 'productCode', 'status', 'startDate', 'endDate'].includes(key))) throw new Error('不接受旧作用域选择或未知查询字段')
- const preview = nativeDemoContext(), query = { page: (params.current ?? 1) - 1, size: params.pageSize ?? 10, ...(params.productCode ? { productCode: params.productCode } : {}), ...(params.status ? { status: params.status } : {}), ...(params.startDate ? { startDate: params.startDate } : {}), ...(params.endDate ? { endDate: params.endDate } : {}) }
- const result: any = await held(preview, () => request.get(params.purpose === 'edit' ? '/demo/export-usage/edit-candidates' : '/demo/export-usage', { params: query }))
+export async function demoExportUsageList(params: { purpose?: 'edit' | 'view'; current?: number; pageSize?: number; productCode?: string; status?: string; documentStatus?: DocumentStatus; startDate?: string; endDate?: string }, afterConfirmedCreate = false) {
+ if (Object.keys(params).some(key => !['purpose', 'current', 'pageSize', 'productCode', 'status', 'documentStatus', 'startDate', 'endDate'].includes(key))) throw new Error('不接受旧作用域选择或未知查询字段')
+ const preview = nativeDemoContext(), query = { page: (params.current ?? 1) - 1, size: params.pageSize ?? 10, ...(params.productCode ? { productCode: params.productCode } : {}), ...(params.status ? { status: params.status } : {}), ...(params.documentStatus ? { documentStatus: params.documentStatus } : {}), ...(params.startDate ? { startDate: params.startDate } : {}), ...(params.endDate ? { endDate: params.endDate } : {}) }
+ const result: any = await held(preview, () => request.get(params.purpose === 'edit' ? '/demo/export-usage/edit-candidates' : '/demo/export-usage', {
+  params: query, ...(afterConfirmedCreate ? { nativeDemoListAfterCreate: true } : {}),
+ }))
  const total = typeof result.total === 'string' && /^(0|[1-9]\d*)$/.test(result.total) ? Number(result.total) : result.total
  if (!Number.isSafeInteger(total) || total < 0 || !Array.isArray(result.rows)) throw new Error('受控分页结果无效')
  return { records: result.rows.map((value: any) => row(value, preview)), total }
 }
 export async function getDemoExportUsage(id: string) { const preview = nativeDemoContext(); return row(await held(preview, () => request.get(`/demo/export-usage/${positive(id)}`)), preview) }
+export type DemoApprovalDiagram = { bpmnXml: string; processDefinitionId: string; version: number }
+
+export async function getDemoApprovalDiagram(id: string, instanceId: string): Promise<DemoApprovalDiagram> {
+ const preview = nativeDemoContext()
+ if (!/^[A-Za-z0-9_-]{1,64}$/.test(instanceId)) throw new Error('审批实例编号无效')
+ return held(preview, () => request.get(`/demo/export-usage/${positive(id)}?approvalInstanceId=${encodeURIComponent(instanceId)}`, { readTimeoutLocally: true }))
+}
 export async function getDemoExportUsageForEdit(id: string) { const preview = nativeDemoContext(); return row(await held(preview, () => request.get(`/demo/export-usage/${positive(id)}/edit`)), preview) }
-async function preparedWrite(verb: 'create' | 'update' | 'delete' | 'clear', commandId: string, input: Record<string, unknown>, preview: RuntimeStamp): Promise<any> {
+async function preparedWrite(verb: 'create' | 'update' | 'delete' | 'bulk-delete', commandId: string, input: Record<string, unknown>, preview: RuntimeStamp, config?: { nativeDemoDraftErrorsLocally: true }): Promise<any> {
  uuid(commandId); nativeDemoContextUnchanged(preview)
- const prepared: any = await held(preview, () => request.post(`/demo/export-usage/prepare/${verb}`, { commandId, input, expectedActorId: preview.subjectId, expectedScopeType: preview.scopeType, expectedScopeId: preview.scopeId }))
+ const prepared: any = await held(preview, () => request.post(`/demo/export-usage/prepare/${verb}`, { commandId, input, expectedActorId: preview.subjectId, expectedScopeType: preview.scopeType, expectedScopeId: preview.scopeId }, ...(config ? [config] : [])))
  if (prepared.commandId !== commandId || prepared.verb !== verb || typeof prepared.previewId !== 'string' || typeof prepared.inputHash !== 'string' || !/^[0-9a-f]{64}$/.test(prepared.inputHash) || typeof prepared.sourceHash !== 'string' || !/^[0-9a-f]{64}$/.test(prepared.sourceHash) || typeof prepared.releaseEpoch !== 'string' || !/^[1-9]\d*$/.test(prepared.releaseEpoch)) throw new Error('必须使用服务端固定的授权与输入预览')
  uuid(prepared.previewId)
 
- return held(preview, () => request.post(`/demo/export-usage/commit/${verb}`, { commandId, previewId: prepared.previewId }))
+ return held(preview, () => request.post(`/demo/export-usage/commit/${verb}`, { commandId, previewId: prepared.previewId }, ...(config ? [config] : [])))
 }
 function draftFingerprint(input: Record<string, unknown>): string {
  const canonical = (value: any): any => Array.isArray(value) ? value.map(canonical) : value !== null && typeof value === 'object'
@@ -192,11 +211,36 @@ export async function checkNativeDemoWriteResult(session: NativeDemoWriteSession
  return result as NativeDemoCommandResult
 }
 export async function createDemoExportUsage(data: { commandId: string; definition: DemoUsageDefinition }, preview: RuntimeStamp, session: NativeDemoWriteSession = {}): Promise<MutationReceipt> { return submitDraft('create', data.commandId, { definition: data.definition }, preview, session) }
+export async function transitionDemoExportUsage(row: DemoExportUsage, transition: DocumentApplicantTransition): Promise<MutationReceipt> {
+ const result = await preparedWrite('update', crypto.randomUUID(), {
+  id: row.id, expectedRevision: row.revision, transition,
+ }, row.preview, { nativeDemoDraftErrorsLocally: true })
+ if (!result.mutation || result.generation) throw new Error('单据流转回执缺失')
+ return result.mutation
+}
 export async function updateDemoExportUsage(id: string, data: { commandId: string; expectedRevision: string; definition: Partial<DemoUsageDefinition> }, preview: RuntimeStamp, session: NativeDemoWriteSession = {}): Promise<MutationReceipt> { return submitDraft('update', data.commandId, { id: positive(id), expectedRevision: positive(data.expectedRevision), definition: data.definition }, preview, session) }
 export async function deleteDemoExportUsage(record: DemoExportUsage, commandId: string): Promise<MutationReceipt> { const result = await preparedWrite('delete', commandId, { targets: [{ id: positive(record.id), revision: positive(record.revision) }] }, record.preview); if (!result.mutation || result.generation) throw new Error('原子删除回执缺失'); return result.mutation }
-export async function clearDemoExportUsage(targets: DemoExportUsage[], commandId: string): Promise<MutationReceipt> { if (!targets.length || targets.length > 64 || new Set(targets.map(row => row.id)).size !== targets.length) throw new Error('仅允许 1–64 个明确对象'); const preview = targets[0]!.preview; targets.forEach(row => nativeDemoContextUnchanged(row.preview)); const result = await preparedWrite('clear', commandId, { targets: targets.map(row => ({ id: positive(row.id), revision: positive(row.revision) })) }, preview); if (!result.mutation || result.generation) throw new Error('原子清理回执缺失'); return result.mutation }
+export async function bulkDeleteDemoExportUsage(targets: DemoExportUsage[], commandId: string): Promise<MutationReceipt> { if (!targets.length || targets.length > 64 || new Set(targets.map(row => row.id)).size !== targets.length) throw new Error('仅允许 1–64 个明确对象'); const preview = targets[0]!.preview; targets.forEach(row => nativeDemoContextUnchanged(row.preview)); const result = await preparedWrite('bulk-delete', commandId, { targets: targets.map(row => ({ id: positive(row.id), revision: positive(row.revision) })) }, preview); if (!result.mutation || result.generation) throw new Error('原子清理回执缺失'); return result.mutation }
 
-export async function getDemoUsageGenerationStatus(receipt: GenerationReceipt): Promise<GenerationReceipt> { const result: any = await held(receipt.preview, () => request.get(`/demo/export-usage/generate/${uuid(receipt.jobId)}`)); if (result.jobId !== receipt.jobId) throw new Error('生成回执对象不匹配'); return { ...result, preview: receipt.preview } }
+export function generationReceipt(raw: any, job: Pick<GenerationPlan, 'jobId' | 'expectedRows'>, preview: RuntimeStamp): GenerationReceipt {
+ const count = Number(job.expectedRows)
+ const countValue = (value: unknown) => typeof value === 'string' && /^(0|[1-9][0-9]*)$/.test(value) ? Number(value) : value
+ const expectedRows = countValue(raw?.expectedRows)
+ const stagedRows = countValue(raw?.stagedRows)
+ if (raw?.jobId !== job.jobId || typeof raw.revision !== 'string' || !/^[1-9][0-9]*$/.test(raw.revision)
+     || !['PENDING','RUNNING','PUBLISHED','FAILED','EXPIRED'].includes(raw.status)
+     || !Number.isSafeInteger(expectedRows) || expectedRows !== count
+     || typeof stagedRows !== 'number' || !Number.isSafeInteger(stagedRows) || stagedRows < 0 || stagedRows > count
+     || raw.status === 'PUBLISHED' && stagedRows !== count
+     || typeof raw.authorityUntil !== 'string' || !Number.isFinite(Date.parse(raw.authorityUntil))) {
+  throw new Error('生成任务回执不匹配')
+ }
+ return { ...raw, expectedRows, stagedRows, preview }
+}
+export async function getDemoUsageGenerationStatus(receipt: GenerationReceipt): Promise<GenerationReceipt> {
+ const result = await held(receipt.preview, () => request.get(`/demo/export-usage/generate/${uuid(receipt.jobId)}`, generationReadOptions))
+ return generationReceipt(result, receipt, receipt.preview)
+}
 
 export async function retryDemoUsageGeneration(receipt: GenerationReceipt, commandId: string): Promise<void> {
  uuid(commandId)

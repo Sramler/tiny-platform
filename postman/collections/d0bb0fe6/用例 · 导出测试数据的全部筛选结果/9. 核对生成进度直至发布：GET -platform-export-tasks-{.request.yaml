@@ -1,0 +1,64 @@
+$kind: http-request
+id: 75fe3e7b-c605-5022-8cd4-180f7aabdfba
+name: 9. 核对生成进度直至发布：GET /platform/export/tasks/{taskId}
+description: 核对生成进度直至发布。在 Collection Runner 中运行整个文件夹。使用平台会话，将 allowWrites 置为 true 后，从列表的已应用筛选准备 AUTO 导出。迭代数据传 productCode、status、documentStatus（筛选可留空）、expectedRows、expectedMode（SYNC 或 ASYNC）和可选零基 page。单据审核验收先用同批两笔开立样本，由申请人提交其中一笔、另一有权主体批准，再以批次产品编码、APPROVED、expectedRows=1、expectedMode=SYNC、expectedDocumentId 和 excludedDocumentId 运行。先断言列表总数再提交，异步回查与下载仅针对本次任务。
+url: "{{baseUrl}}/platform/export/tasks/:taskId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: taskId
+    value: "{{taskId}}"
+    description: 必填 · Java 类型 String
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (pm.variables.get('allowWrites') !== 'true' || !(run.phase === "detail")) { pm.execution.skipRequest(); } else {
+      (function taskUrl() {
+        pm.request.url.update(pm.variables.replaceIn('{{baseUrl}}') + '/platform/export/tasks/' + run.task);
+      })();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("核对生成进度直至发布", () => {
+      function checkTask(row, statuses) {
+        pm.expect(row.taskId).to.eql(run.task);
+        pm.expect(row.id).to.eql(run.task);
+        pm.expect(row.status).to.be.oneOf(statuses);
+        pm.expect(row.processedRows).to.match(/^(0|[1-9][0-9]*)$/);
+        const count = Number(row.processedRows);
+        pm.expect(count).to.be.within(run.processed ?? 0, run.expectedRows);
+        run.processed = count;
+        pm.expect(row.sheetCount).to.eql(1);
+        if (row.status === 'PUBLISHED' || row.status === 'DELIVERED') {
+          pm.expect(row.progress).to.eql(100);
+          pm.expect(row.totalRows).to.eql(String(run.expectedRows));
+          pm.expect(row.processedRows).to.eql(row.totalRows);
+        }
+      }
+      (function progress() {
+        pm.response.to.have.status(200);
+        const row = pm.response.json();
+        checkTask(row, ['PENDING', 'RUNNING', 'PUBLISHED']);
+        if (row.status === 'PUBLISHED') {
+          run.phase = 'published';
+          return;
+        }
+        ++run.polls;
+        pm.expect(run.polls, '等待发布超过 180 次').to.be.lessThan(180);
+        pm.expect(Date.now(), '等待本次任务发布超过 15 分钟').to.be.lessThan(run.deadline);
+        run.phase = 'list';
+        pm.execution.setNextRequest(run.listStepId);
+        setTimeout(() => {}, 5000);
+      })();
+      save();
+      });
+    language: text/javascript
+order: 9000

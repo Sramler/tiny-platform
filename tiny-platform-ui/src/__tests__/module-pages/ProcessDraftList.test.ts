@@ -307,7 +307,7 @@ describe('ProcessDraftList.vue', () => {
 
     expect(processModelApiMocks.listModelGroups).toHaveBeenCalled()
     expect(wrapper.text()).toContain('流程草稿')
-    expect(wrapper.text()).toContain('2 个可见草稿流程 · 本页 3 个可见版本 · 8 个可创建平台模板')
+    expect(wrapper.text()).not.toMatch(/个可见草稿流程|个可见版本|个可创建平台模板/)
     expect(wrapper.text()).toContain('租户开通审批')
     expect(wrapper.text()).toContain('平台模板')
     expect(wrapper.text()).toContain('可创建')
@@ -507,7 +507,6 @@ describe('ProcessDraftList.vue', () => {
     const wrapper = mountDraftList()
     await flushPromises()
 
-    expect(wrapper.text()).toContain('0 个可见草稿流程 · 本页 0 个可见版本 · 8 个可创建平台模板')
     expect(wrapper.text()).toContain('租户开通审批')
     expect(wrapper.text()).toContain('生产配置变更审批')
     expect(wrapper.text()).toContain('平台模板')
@@ -523,7 +522,6 @@ describe('ProcessDraftList.vue', () => {
     const wrapper = mountDraftList()
     await flushPromises()
 
-    expect(wrapper.text()).toContain('1 个可见草稿流程 · 本页 1 个可见版本 · 7 个可创建平台模板')
     const configChangeRow = wrapper.find('[data-group-key="PLATFORM:0:platform_config_change"]')
     expect(configChangeRow.exists()).toBe(true)
     expect(configChangeRow.text()).toContain('生产配置变更审批')

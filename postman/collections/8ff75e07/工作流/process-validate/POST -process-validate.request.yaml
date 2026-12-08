@@ -14,7 +14,7 @@ description: |-
 
   使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。
 
-  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:355`。路由登记状态：registered-in-dev。
+  实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:359`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/process/validate"
 method: POST
 headers:

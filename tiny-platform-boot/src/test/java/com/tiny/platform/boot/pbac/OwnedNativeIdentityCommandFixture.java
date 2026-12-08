@@ -29,6 +29,7 @@ class OwnedNativeIdentityCommandFixture {
     JdbcTemplate admin,jdbc;String database;DriverManagerDataSource source;
     final org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder encoder=new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder(4);
     Clock clock=Clock.systemUTC();JdbcPolicyReleaseStore policies;JdbcNativeIdentityCommands commands;
+    OperationRegistry registry;
     VerifiedCredentialContext.Scope requestScope;TokenSecurityStateService security;
     List<List<PbacExecutionService.AuditRecord>> decisions=new ArrayList<>();
     AtomicBoolean failDecision=new AtomicBoolean(),failMutation=new AtomicBoolean();
@@ -38,7 +39,7 @@ class OwnedNativeIdentityCommandFixture {
         String password=System.getenv("DB_PASSWORD");if(password==null||password.isBlank())throw new IllegalStateException("DB_PASSWORD required for real owned MySQL test");
         String base="jdbc:mysql://"+env("DB_HOST","127.0.0.1")+":"+env("DB_PORT","3306")+"/",options="?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
         String user=env("DB_USER","root");admin=new JdbcTemplate(new DriverManagerDataSource(base+options,user,password));database="tp_pbac_"+UUID.randomUUID().toString().replace("-","");admin.execute("CREATE DATABASE `"+database+"`");
-        source=new DriverManagerDataSource(base+database+options,user,password);jdbc=new JdbcTemplate(source);installMaster();
+        source=new DriverManagerDataSource(base+database+options,user,password);jdbc=new JdbcTemplate(source);installMaster();registry=operationRegistry();
         // A missing 408 master include is a failure, never a hand-built schema or skipped test.
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='pbac_identity_command_receipt'",Integer.class));
         jdbc.update("INSERT INTO tenant(id,code,name,enabled,lifecycle_status,max_users) VALUES(11,'pbac_identity_owned','Owned identity',TRUE,'ACTIVE',5)");
@@ -51,21 +52,21 @@ class OwnedNativeIdentityCommandFixture {
         jdbc.update("INSERT INTO user_scope_profile(user_id,scope_type,display_name,revision) VALUES(7,'PLATFORM','Owned platform actor',1)");
         for(boolean platform:List.of(false,true)){
             long role=platform?900002:900001;
-            jdbc.update("INSERT INTO role(id,role_level,tenant_id,code,name,enabled,builtin,risk_level,approval_mode,created_at) VALUES(?,?,?,?,?,TRUE,FALSE,'NORMAL','NONE',NOW())",role,platform?"PLATFORM":"TENANT",platform?null:11L,platform?"PBAC_IDENTITY_PLATFORM":"PBAC_IDENTITY_TENANT","Owned identity role");
+            jdbc.update("INSERT INTO role(id,role_level,tenant_id,code,name,enabled,builtin,risk_level,approval_mode,created_at) VALUES(?,?,?,?,?,TRUE,FALSE,'NORMAL','NONE',NOW())",role,platform?"PLATFORM":"TENANT",platform?null:11L,platform?"PBAC_IDENTITY_PLATFORM":"PBAC_IDENTITY_TENANT",platform?"Owned platform identity role":"Owned tenant identity role");
             jdbc.update("INSERT INTO role_assignment(principal_type,principal_id,role_id,tenant_id,scope_type,scope_id,status,start_time,end_time,granted_at,updated_at) VALUES('USER',7,?,?,?,?,'ACTIVE','2000-01-01','2099-01-01',NOW(),NOW())",role,platform?null:11L,platform?"PLATFORM":"TENANT",platform?null:11L);
-            for(var operation:ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-identity"),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations())if(operation.action().startsWith(platform?"platform:":"system:")){
-                long permission=900100+new ArrayList<>(ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-identity"),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()).indexOf(operation);
+            for(var operation:ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-identity"),registry).operations())if(operation.action().startsWith(platform?"platform:":"system:")){
+                long permission=900100+new ArrayList<>(ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-identity"),registry).operations()).indexOf(operation);
                 var defined=jdbc.queryForList("SELECT id FROM permission WHERE permission_code=? AND normalized_tenant_id=?",Long.class,operation.action(),platform?0:11);
                 if(defined.isEmpty())jdbc.update("INSERT INTO permission(id,permission_code,permission_name,module_code,action_code,permission_type,enabled,tenant_id,built_in_flag,created_at,updated_at) VALUES(?,?,'Owned native identity','native-identity',?,'BUTTON',TRUE,?,FALSE,NOW(),NOW())",permission,operation.action(),"owned-"+permission,platform?null:11L);
                 else {if(defined.size()!=1)throw new IllegalStateException("Exact operation declaration required");permission=defined.getFirst();}
                 jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES(?,?,?)",role,permission,platform?null:11L);
                 long rp=jdbc.queryForObject("SELECT id FROM role_permission WHERE role_id=? AND permission_id=?",Long.class,role,permission);
-                jdbc.update("INSERT INTO pbac_grant_condition(role_permission_id,condition_document,revision) VALUES(?,'{\"kind\":\"constant\",\"value\":true}',1)",rp);
+                installRoleSource(rp, operation, platform);
             }
         }
-        policies=new JdbcPolicyReleaseStore(source,com.tiny.platform.testsupport.OperationConfigurationFixture.load(),Set.of());publish(Map.of());
+        policies=new JdbcPolicyReleaseStore(source,registry,Set.of());publish(Map.of());
         security=new TokenSecurityStateService(new NamedParameterJdbcTemplate(source));
-        commands=new JdbcNativeIdentityCommands(source,new DataSourceTransactionManager(source),policies,com.tiny.platform.testsupport.OperationConfigurationFixture.load(),clock,ZoneOffset.UTC,Duration.ofMinutes(5),
+        commands=new JdbcNativeIdentityCommands(source,new DataSourceTransactionManager(source),policies,registry,clock,ZoneOffset.UTC,Duration.ofMinutes(5),
             encoder::encode,encoder::matches,
             records->{assertTrue(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive());if(failDecision.get())throw new IllegalStateException("decision-audit-down");decisions.add(records);},
             mutation->{audit();},mutation->{audit();},mutation->{audit();},mutation->{audit();},
@@ -74,12 +75,18 @@ class OwnedNativeIdentityCommandFixture {
         original(11L);
     }
     void audit(){assertTrue(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive());if(failMutation.get())throw new IllegalStateException("mutation-audit-down");}
+    void installRoleSource(long rolePermission, OperationRegistry.Operation operation, boolean platform) {
+        jdbc.update("INSERT INTO pbac_grant_condition(role_permission_id,condition_document,revision) VALUES(?,'{\"kind\":\"constant\",\"value\":true}',1)",rolePermission);
+    }
+    VerifiedCredentialContext.Snapshot issueOriginal(Long tenant, Instant until) {
+        return OwnedNativeAuthenticationFixture.originalIssuer(jdbc,7,tenant,clock,Set.of("FACTOR_PASSWORD","FACTOR_TOTP"),until);
+    }
     void original(Long tenant){if(requestScope!=null)requestScope.close();TenantContext.clear();TenantContext.setActiveTenantId(tenant);TenantContext.setActiveScopeId(tenant);TenantContext.setActiveScopeType(tenant==null?"PLATFORM":"TENANT");
-        Instant now=clock.instant();var stamp=OwnedNativeAuthenticationFixture.originalIssuer(jdbc,7,tenant,clock,Set.of("FACTOR_PASSWORD","FACTOR_TOTP"),now.plusSeconds(300));requestScope=VerifiedCredentialContext.bind(stamp);
+        Instant now=clock.instant();var stamp=issueOriginal(tenant,now.plusSeconds(300));requestScope=VerifiedCredentialContext.bind(stamp);
         SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(new SecurityUser(7L,tenant,"owned_actor","",List.of(),true,true,true,true),null,com.tiny.platform.core.oauth.security.AuthenticationFactorAuthorities.recordVerifiedFactors(List.of(),stamp.originalFactors())));
     }
     void user(long id,String name){jdbc.update("INSERT INTO `user`(id,username,user_code,enabled,account_non_expired,account_non_locked,credentials_non_expired,failed_login_count) VALUES(?,?,?,TRUE,TRUE,TRUE,TRUE,0)",id,name,name);}
-    void publish(Map<String,PolicyModel.Condition> overrides){var rules=new ArrayList<PolicyModel.Policy>();for(var operation:ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-identity"),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()){
+    void publish(Map<String,PolicyModel.Condition> overrides){var rules=new ArrayList<PolicyModel.Policy>();for(var operation:ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-identity"),registry).operations()){
         boolean platform=operation.action().startsWith("platform:");rules.add(new PolicyModel.Policy("owned-"+operation.action().replace(':','-'),new PolicyModel.Scope(platform?PolicyModel.ScopeKind.PLATFORM:PolicyModel.ScopeKind.TENANT,platform?"platform":"11"),operation.action(),("native-identity"),PolicyModel.Effect.ALLOW,overrides.getOrDefault(operation.action(),new PolicyModel.Constant(true)),Set.of()));}
         long epoch=jdbc.queryForObject("SELECT epoch FROM pbac_policy_head WHERE id=1",Long.class);policies.bootstrapIsolatedValidation(epoch,new PolicyRelease(epoch+1,rules,List.of()),"owned-native-identity");}
     @AfterEach void cleanup(){if(requestScope!=null)requestScope.close();VerifiedCredentialContext.clear();SecurityContextHolder.clearContext();TenantContext.clear();if(database!=null&&database.matches("tp_pbac_[a-f0-9]{32}"))admin.execute("DROP DATABASE `"+database+"`");}
@@ -112,6 +119,8 @@ class OwnedNativeIdentityCommandFixture {
     }
     static String digest(String...values){try{var bytes=new java.io.ByteArrayOutputStream();var out=new java.io.DataOutputStream(bytes);for(String value:values){if(value==null){out.writeInt(-1);continue;}byte[] data=value.getBytes(java.nio.charset.StandardCharsets.UTF_8);out.writeInt(data.length);out.write(data);}return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes.toByteArray()));}catch(Exception failure){throw new IllegalStateException(failure);}}
     static String env(String name,String fallback){String value=System.getenv(name);return value==null||value.isBlank()?fallback:value;}
+    OperationRegistry operationRegistry() { return com.tiny.platform.testsupport.OperationConfigurationFixture.load(); }
+    String installationChangeLog() { return "classpath:db/changelog/db.changelog-master.yaml"; }
     void installMaster()throws Exception{
         Path root=Path.of("").toAbsolutePath();while(root!=null&&!Files.isRegularFile(root.resolve("tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml")))root=root.getParent();if(root==null)throw new IllegalStateException("Actual platform migration master required");final Path resources=root.resolve("tiny-platform-boot/src/main/resources");
         // Resolve the complete authoritative master from real source resources, including optional modules
@@ -143,7 +152,7 @@ class OwnedNativeIdentityCommandFixture {
             @Override public java.net.URL getResource(String name){try{var found=actualResources(name);if(found.size()>1)throw new IllegalStateException("Ambiguous authoritative resource: "+name);return found.isEmpty()?super.getResource(name):found.getFirst();}catch(java.io.IOException invalid){throw new IllegalStateException(invalid);}}
             @Override public java.util.Enumeration<java.net.URL> getResources(String name)throws java.io.IOException {var found=actualResources(name);return found.isEmpty()?super.getResources(name):Collections.enumeration(found);}
         }){
-            var migration=new SpringLiquibase();migration.setDataSource(source);migration.setResourceLoader(new DefaultResourceLoader(authorityResources));migration.setChangeLog("classpath:db/changelog/db.changelog-master.yaml");migration.afterPropertiesSet();
+            var migration=new SpringLiquibase();migration.setDataSource(source);migration.setResourceLoader(new DefaultResourceLoader(authorityResources));migration.setChangeLog(installationChangeLog());migration.afterPropertiesSet();
         }
     }
 }

@@ -20,6 +20,19 @@ import static org.mockito.Mockito.atLeastOnce;
 class AuthorizationAuditServiceTest {
 
     @Test
+    void exportManifestVerificationWritesAuditWithOriginalActorAndScope() {
+        var repository = mock(AuthorizationAuditLogRepository.class);
+        var service = new AuthorizationAuditService(repository, new ObjectMapper(), mock(DurableAuthorizationAuditWriter.class));
+        var entry = service.logNativeExportMutation(1481L, "PLATFORM", null, java.util.UUID.randomUUID(),
+                "ROW_MANIFEST_VERIFIED", "sheet=0,expected=100000,actual=100000");
+        assertThat(entry.getActorUserId()).isEqualTo(1481L);
+        assertThat(entry.getScopeType()).isEqualTo("PLATFORM");
+        assertThat(entry.getResourcePermission()).isEqualTo("ROW_MANIFEST_VERIFIED");
+        verify(repository).save(entry);
+        verify(repository).flush();
+    }
+
+    @Test
     void sourcePreconditionUsesVerifiedActorAndActualDomainWithoutClaimingAnObjectDecision() {
         var repository=mock(AuthorizationAuditLogRepository.class);
         var writer=mock(DurableAuthorizationAuditWriter.class);

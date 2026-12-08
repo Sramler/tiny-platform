@@ -1,0 +1,5 @@
+[
+  {"allowWrites":"true","productCode":"RV20261031DEMOAUTH","status":"","expectedRows":1,"expectedMode":"SYNC"},
+  {"allowWrites":"true","productCode":"RV20261031DEMOAUTH","status":"UNBILLED","expectedRows":1,"expectedMode":"SYNC"},
+  {"allowWrites":"true","productCode":"RV20261031DEMOAUTH","status":"OK","expectedRows":0,"expectedMode":"SYNC"}
+]

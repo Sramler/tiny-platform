@@ -21,12 +21,12 @@
   ],
   "item": [
     {
-      "id": "d0ffc7b6-97a1-5e8e-97a1-dd2b29f05527",
-      "name": "导出",
+      "id": "d1348676-bf54-594f-b2e6-e3f3c8243baa",
+      "name": "导出测试数据",
       "item": [
         {
-          "id": "df88bd4d-fb07-55b7-bb1a-ea9980df783c",
-          "name": "demo/export-usage",
+          "id": "424208a4-6393-5c87-b5f9-a3303fff3aba",
+          "name": "生成与数据维护",
           "item": [
             {
               "id": "05e3cb30-aca4-5dab-8e9b-f84f8e8a56d1",
@@ -73,7 +73,13 @@
                     {
                       "key": "status",
                       "value": "{{demoUsageStatus}}",
-                      "description": "可选字符串，记录状态，最多 20 字符。",
+                      "description": "可选字符串，数据状态，最多 20 字符。",
+                      "disabled": true
+                    },
+                    {
+                      "key": "documentStatus",
+                      "value": "APPROVED",
+                      "description": "可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。",
                       "disabled": true
                     },
                     {
@@ -97,7 +103,7 @@
                   ],
                   "variable": []
                 },
-                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，记录状态，最多 20 字符。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n- purpose 可选字符串，view（默认）或 edit。前端通过独立 edit-candidates 请求查询编辑候选。\n\n返回 total 和当前页 rows。筛选先于分页。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:32`。路由登记状态：registered-in-dev。"
+                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，数据状态，最多 20 字符。\n- documentStatus 可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n- purpose 可选字符串，view（默认）或 edit。前端通过独立 edit-candidates 请求查询编辑候选。\n\n返回 total 和当前页 rows。筛选先于分页。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:32`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -147,7 +153,13 @@
                         {
                           "key": "status",
                           "value": "{{demoUsageStatus}}",
-                          "description": "可选字符串，记录状态，最多 20 字符。",
+                          "description": "可选字符串，数据状态，最多 20 字符。",
+                          "disabled": true
+                        },
+                        {
+                          "key": "documentStatus",
+                          "value": "APPROVED",
+                          "description": "可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。",
                           "disabled": true
                         },
                         {
@@ -171,7 +183,7 @@
                       ],
                       "variable": []
                     },
-                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，记录状态，最多 20 字符。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n- purpose 可选字符串，view（默认）或 edit。前端通过独立 edit-candidates 请求查询编辑候选。\n\n返回 total 和当前页 rows。筛选先于分页。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。"
+                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，数据状态，最多 20 字符。\n- documentStatus 可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n- purpose 可选字符串，view（默认）或 edit。前端通过独立 edit-candidates 请求查询编辑候选。\n\n返回 total 和当前页 rows。筛选先于分页。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。"
                   },
                   "header": [
                     {
@@ -183,7 +195,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"total\": 1,\n  \"rows\": [\n    {\n      \"id\": \"42\",\n      \"revision\": \"3\",\n      \"definition\": {\n        \"productCode\": \"DEMO\",\n        \"description\": \"导出演示\"\n      },\n      \"fieldAccess\": {\n        \"readable\": [\n          \"productCode\",\n          \"description\"\n        ],\n        \"writable\": []\n      }\n    }\n  ]\n}"
+                  "body": "{\n  \"total\": 1,\n  \"rows\": [\n    {\n      \"id\": \"42\",\n      \"revision\": \"3\",\n      \"definition\": {\n        \"productCode\": \"DEMO\",\n        \"description\": \"导出演示\"\n      },\n      \"documentStatus\": \"OPEN\",\n      \"documentTransitions\": [\n        \"SUBMIT\"\n      ],\n      \"documentHistory\": [],\n      \"fieldAccess\": {\n        \"readable\": [\n          \"productCode\",\n          \"description\"\n        ],\n        \"writable\": []\n      }\n    }\n  ]\n}"
                 }
               ],
               "event": [
@@ -302,8 +314,8 @@
               ]
             },
             {
-              "id": "4b97aee2-b027-5473-9033-6cdb880d0ee4",
-              "name": "POST /demo/export-usage/commit/{verb:create|update|delete|clear|generate}",
+              "id": "a45062bd-4ed4-5033-ac47-4a917eea0397",
+              "name": "POST /demo/export-usage/commit/{verb:create|update|delete|bulk-delete|generate}",
               "request": {
                 "method": "POST",
                 "header": [
@@ -344,15 +356,15 @@
                     {
                       "key": "verb",
                       "value": "update",
-                      "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|clear|generate"
+                      "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|bulk-delete|generate"
                     }
                   ]
                 },
-                "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 与预览一致。JSON 仅包含 previewId 和 commandId，均为预览返回的 UUID。保持同一会话和作用域，启用 allowWrites 后自动获取 CSRF。\n\ncreate、update、delete、clear 成功返回 200 及 mutation（commandId、resultRevision、affectedIds）。generate 成功接受任务时返回 202 及 generation。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:30`。路由登记状态：registered-in-dev。"
+                "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 与预览一致。JSON 仅包含 previewId 和 commandId，均为预览返回的 UUID。保持同一会话和作用域，启用 allowWrites 后自动获取 CSRF。\n\ncreate、update、delete、bulk-delete 成功返回 200 及 mutation（commandId、resultRevision、affectedIds）。generate 成功接受任务时返回 202 及 generation。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:30`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
-                  "id": "b7ee7032-311b-51cf-90fc-1d46abfc2199",
+                  "id": "2ed38c0d-f3b4-5a73-81c7-d0bd94215691",
                   "name": "更新提交成功（虚构数据）",
                   "code": 200,
                   "status": "OK",
@@ -396,11 +408,11 @@
                         {
                           "key": "verb",
                           "value": "update",
-                          "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|clear|generate"
+                          "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|bulk-delete|generate"
                         }
                       ]
                     },
-                    "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 与预览一致。JSON 仅包含 previewId 和 commandId，均为预览返回的 UUID。保持同一会话和作用域，启用 allowWrites 后自动获取 CSRF。\n\ncreate、update、delete、clear 成功返回 200 及 mutation（commandId、resultRevision、affectedIds）。generate 成功接受任务时返回 202 及 generation。"
+                    "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 与预览一致。JSON 仅包含 previewId 和 commandId，均为预览返回的 UUID。保持同一会话和作用域，启用 allowWrites 后自动获取 CSRF。\n\ncreate、update、delete、bulk-delete 成功返回 200 及 mutation（commandId、resultRevision、affectedIds）。generate 成功接受任务时返回 202 及 generation。"
                   },
                   "header": [
                     {
@@ -474,7 +486,13 @@
                     {
                       "key": "status",
                       "value": "{{demoUsageStatus}}",
-                      "description": "可选字符串，记录状态，最多 20 字符。",
+                      "description": "可选字符串，数据状态，最多 20 字符。",
+                      "disabled": true
+                    },
+                    {
+                      "key": "documentStatus",
+                      "value": "APPROVED",
+                      "description": "可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。",
                       "disabled": true
                     },
                     {
@@ -492,7 +510,7 @@
                   ],
                   "variable": []
                 },
-                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，记录状态，最多 20 字符。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n\n返回 total 和当前页 rows。仅返回可进入编辑流程的候选。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:33`。路由登记状态：registered-in-dev。"
+                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，数据状态，最多 20 字符。\n- documentStatus 可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n\n返回 total 和当前页 rows。仅返回可进入编辑流程的候选。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:33`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -543,7 +561,13 @@
                         {
                           "key": "status",
                           "value": "{{demoUsageStatus}}",
-                          "description": "可选字符串，记录状态，最多 20 字符。",
+                          "description": "可选字符串，数据状态，最多 20 字符。",
+                          "disabled": true
+                        },
+                        {
+                          "key": "documentStatus",
+                          "value": "APPROVED",
+                          "description": "可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。",
                           "disabled": true
                         },
                         {
@@ -561,7 +585,7 @@
                       ],
                       "variable": []
                     },
-                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，记录状态，最多 20 字符。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n\n返回 total 和当前页 rows。仅返回可进入编辑流程的候选。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。"
+                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n查询参数各字段最多传一次。\n- page 可选整数，零基页码，范围 0–100000，默认 0。\n- size 可选整数，每页行数 1–100，默认 10。\n- productCode 可选字符串，产品编码，最多 64 字符。\n- status 可选字符串，数据状态，最多 20 字符。\n- documentStatus 可选单据状态，OPEN、PENDING_REVIEW、APPROVED 或 RETURNED。\n- startDate 可选日期，YYYY-MM-DD。\n- endDate 可选日期，YYYY-MM-DD。\n\n返回 total 和当前页 rows。仅返回可进入编辑流程的候选。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。"
                   },
                   "header": [
                     {
@@ -573,7 +597,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"total\": 1,\n  \"rows\": [\n    {\n      \"id\": \"42\",\n      \"revision\": \"3\",\n      \"definition\": {\n        \"productCode\": \"DEMO\",\n        \"description\": \"导出演示\"\n      },\n      \"fieldAccess\": {\n        \"readable\": [\n          \"productCode\",\n          \"description\"\n        ],\n        \"writable\": [\n          \"description\"\n        ]\n      }\n    }\n  ]\n}"
+                  "body": "{\n  \"total\": 1,\n  \"rows\": [\n    {\n      \"id\": \"42\",\n      \"revision\": \"3\",\n      \"definition\": {\n        \"productCode\": \"DEMO\",\n        \"description\": \"导出演示\"\n      },\n      \"documentStatus\": \"OPEN\",\n      \"documentTransitions\": [\n        \"SUBMIT\"\n      ],\n      \"documentHistory\": [],\n      \"fieldAccess\": {\n        \"readable\": [\n          \"productCode\",\n          \"description\"\n        ],\n        \"writable\": [\n          \"description\"\n        ]\n      }\n    }\n  ]\n}"
                 }
               ],
               "event": [
@@ -622,7 +646,7 @@
                     }
                   ]
                 },
-                "description": "使用有权限的同源会话。路径 jobId 必填，填写生成提交返回的 generation.jobId，格式为小写 UUID。无查询参数。\n\n无请求体。成功返回 200。status 可为 PENDING、RUNNING、PUBLISHED、FAILED、EXPIRED；expectedRows 与 stagedRows 分别是预计和已暂存行数。authorityUntil 为授权截止时间。dispatchState 和 cleanupState 描述分发与清理阶段，相关修订号以字符串返回。retryEligible 为 true 时可尝试重试。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:63`。路由登记状态：registered-in-dev。"
+                "description": "使用有权限的同源会话。路径 jobId 必填，填写生成提交返回的 generation.jobId，格式为小写 UUID。无查询参数。\n\n无请求体。成功返回 200。status 可为 PENDING、RUNNING、PUBLISHED、FAILED、EXPIRED；expectedRows 与 stagedRows 分别是预计和已暂存行数。authorityUntil 为授权截止时间。dispatchState 和 cleanupState 描述分发与清理阶段，相关修订号以字符串返回。retryEligible 为 true 时可尝试重试。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:83`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -827,8 +851,8 @@
               ]
             },
             {
-              "id": "fd447eca-a333-5017-822a-55eb768a763e",
-              "name": "POST /demo/export-usage/prepare/{verb:create|update|delete|clear|generate}",
+              "id": "5ce2421d-627e-5251-ab05-314ea81541b4",
+              "name": "POST /demo/export-usage/prepare/{verb:create|update|delete|bulk-delete|generate}",
               "request": {
                 "method": "POST",
                 "header": [
@@ -869,15 +893,15 @@
                     {
                       "key": "verb",
                       "value": "update",
-                      "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|clear|generate"
+                      "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|bulk-delete|generate"
                     }
                   ]
                 },
-                "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 必填，取 create、update、delete、clear 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。\n\ninput 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。delete 或 clear 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，clear 为 1–64 个不同目标。generate 传 firstDate（YYYY-MM-DD）、days（1–366）、rowsPerDay（1–2000）和 productCode（非空，最多 64 字符），计划总行数最多 10000。\n\n返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:29`。路由登记状态：registered-in-dev。"
+                "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 必填，取 create、update、delete、bulk-delete 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。\n\ninput 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。\n\n单据流转也使用 update。input 传 id、expectedRevision、transition。transition 为 SUBMIT 或 WITHDRAW。使用同一作用域的更新权限。提交创建本轮审批实例，并将待办直接指派给当前作用域配置的审核人。待审核时申请人可撤回，审核人按待办权限直接办理，由流程结果回写单据状态。delete 或 bulk-delete 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，bulk-delete 为 1–64 个不同目标。generate 直接传 firstDate、days、rowsPerDay 和可选的 targetRows，产品编码由服务端按命令生成，无需先调用预留接口。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。\n\n返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:29`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
-                  "id": "400e5071-528a-59ca-b20e-6e7afcf28cc6",
+                  "id": "5fe339ad-1608-5dc4-981e-903b516bc232",
                   "name": "更新预览成功（虚构数据）",
                   "code": 200,
                   "status": "OK",
@@ -921,11 +945,11 @@
                         {
                           "key": "verb",
                           "value": "update",
-                          "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|clear|generate"
+                          "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|bulk-delete|generate"
                         }
                       ]
                     },
-                    "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 必填，取 create、update、delete、clear 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。\n\ninput 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。delete 或 clear 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，clear 为 1–64 个不同目标。generate 传 firstDate（YYYY-MM-DD）、days（1–366）、rowsPerDay（1–2000）和 productCode（非空，最多 64 字符），计划总行数最多 10000。\n\n返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。"
+                    "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 必填，取 create、update、delete、bulk-delete 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。\n\ninput 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。\n\n单据流转也使用 update。input 传 id、expectedRevision、transition。transition 为 SUBMIT 或 WITHDRAW。使用同一作用域的更新权限。提交创建本轮审批实例，并将待办直接指派给当前作用域配置的审核人。待审核时申请人可撤回，审核人按待办权限直接办理，由流程结果回写单据状态。delete 或 bulk-delete 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，bulk-delete 为 1–64 个不同目标。generate 直接传 firstDate、days、rowsPerDay 和可选的 targetRows，产品编码由服务端按命令生成，无需先调用预留接口。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。\n\n返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。"
                   },
                   "header": [
                     {
@@ -938,6 +962,126 @@
                     }
                   ],
                   "body": "{\n  \"previewId\": \"00000000-0000-4000-8000-000000000048\",\n  \"commandId\": \"00000000-0000-4000-8000-000000000047\",\n  \"verb\": \"update\",\n  \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"sourceHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"releaseEpoch\": \"1\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"generationPlan\": null\n}"
+                },
+                {
+                  "id": "a2e0f857-cf8b-57b9-bfc6-14ceba7774de",
+                  "name": "提交审核预览成功（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000047\",\n  \"input\": {\n    \"id\": \"42\",\n    \"expectedRevision\": \"3\",\n    \"transition\": \"SUBMIT\"\n  },\n  \"expectedActorId\": \"7\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"11\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/demo/export-usage/prepare/:verb",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "demo",
+                        "export-usage",
+                        "prepare",
+                        ":verb"
+                      ],
+                      "query": [],
+                      "variable": [
+                        {
+                          "key": "verb",
+                          "value": "update",
+                          "description": "必填 · Java 类型 String · 路径匹配 create|update|delete|bulk-delete|generate"
+                        }
+                      ]
+                    },
+                    "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 必填，取 create、update、delete、bulk-delete 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。\n\ninput 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。\n\n单据流转也使用 update。input 传 id、expectedRevision、transition。transition 为 SUBMIT 或 WITHDRAW。使用同一作用域的更新权限。提交创建本轮审批实例，并将待办直接指派给当前作用域配置的审核人。待审核时申请人可撤回，审核人按待办权限直接办理，由流程结果回写单据状态。delete 或 bulk-delete 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，bulk-delete 为 1–64 个不同目标。generate 直接传 firstDate、days、rowsPerDay 和可选的 targetRows，产品编码由服务端按命令生成，无需先调用预留接口。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。\n\n返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"previewId\": \"00000000-0000-4000-8000-000000000048\",\n  \"commandId\": \"00000000-0000-4000-8000-000000000047\",\n  \"verb\": \"update\",\n  \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"sourceHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"releaseEpoch\": \"1\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"generationPlan\": null\n}"
+                },
+                {
+                  "id": "0df72021-af36-5685-8ab9-0f8ecf7af801",
+                  "name": "直接准备十万行（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000047\",\n  \"input\": {\n    \"firstDate\": \"2026-12-02\",\n    \"days\": 7,\n    \"rowsPerDay\": 2000,\n    \"targetRows\": 100000\n  },\n  \"expectedActorId\": \"7\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"11\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/demo/export-usage/prepare/generate",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "demo",
+                        "export-usage",
+                        "prepare",
+                        "generate"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用当前有授权的同源会话。无查询参数。\n\n路径 verb 必填，取 create、update、delete、bulk-delete 或 generate。JSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）、expectedScopeId（租户 ID 字符串，平台作用域传 null）和 input（对象）。主体和作用域从当前会话读取。\n\ninput 按 verb 提供字段。create 传 definition，含 usageDate、productCode、productName、planTier、unit、usageQty、unitPrice、amount、currency、billable、status。日期为 YYYY-MM-DD，数量与金额为 JSON 数字，billable 为布尔，其余为字符串。update 传 id、expectedRevision 和 definition，从编辑详情取得 ID 和修订号字符串，definition 仅包含要改动的可写字段。\n\n单据流转也使用 update。input 传 id、expectedRevision、transition。transition 为 SUBMIT 或 WITHDRAW。使用同一作用域的更新权限。提交创建本轮审批实例，并将待办直接指派给当前作用域配置的审核人。待审核时申请人可撤回，审核人按待办权限直接办理，由流程结果回写单据状态。delete 或 bulk-delete 传 targets 数组，元素为 id、revision 字符串。delete 恰好一个，bulk-delete 为 1–64 个不同目标。generate 直接传 firstDate、days、rowsPerDay 和可选的 targetRows，产品编码由服务端按命令生成，无需先调用预留接口。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。\n\n返回 200。记录 previewId 和 commandId，在 expiresAt 前用同一会话和 verb 提交。启用 allowWrites 后自动获取 CSRF。模板示范 update。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"previewId\": \"00000000-0000-4000-8000-000000000048\",\n  \"commandId\": \"00000000-0000-4000-8000-000000000047\",\n  \"verb\": \"generate\",\n  \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"sourceHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"releaseEpoch\": \"1\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"generationPlan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000047\",\n    \"productCode\": \"DEMO-00000000-0000-4000-8000-000000000047\",\n    \"expectedRows\": \"100000\",\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"100041\",\n    \"inputHash\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\n    \"definitionHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"\n  }\n}"
                 }
               ],
               "event": [
@@ -948,6 +1092,25 @@
                     "exec": [
                       "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
                       "else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const request = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                      "if (request.input.firstDate !== undefined) {",
+                      "  pm.test('直接准备返回本命令和确切的生成总数', () => {",
+                      "    pm.response.to.have.status(200);",
+                      "    const prepared = pm.response.json();",
+                      "    pm.expect(prepared.verb).to.eql('generate');",
+                      "    pm.expect(prepared.commandId).to.eql(request.commandId);",
+                      "    pm.expect(prepared.generationPlan.commandId).to.eql(request.commandId);",
+                      "    pm.expect(String(prepared.generationPlan.expectedRows)).to.eql(String(request.input.targetRows || request.input.days * request.input.rowsPerDay));",
+                      "  });",
+                      "}"
                     ]
                   }
                 }
@@ -1068,7 +1231,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"plan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n    \"productCode\": \"DEMO\",\n    \"expectedRows\": 2,\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"43\",\n    \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"definitionHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n  },\n  \"status\": \"CANCELLED\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"sourceHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n  \"releaseEpoch\": \"1\",\n  \"preparation\": null\n}"
+                  "body": "{\n  \"plan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n    \"productCode\": \"DEMO-00000000-0000-4000-8000-000000000051\",\n    \"expectedRows\": \"2\",\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"43\",\n    \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"definitionHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n  },\n  \"status\": \"CANCELLED\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"sourceHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n  \"releaseEpoch\": \"1\",\n  \"preparation\": null\n}"
                 }
               ],
               "event": [
@@ -1104,7 +1267,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"commandId\": \"{{demoCommandId}}\",\n  \"expectedActorId\": \"{{demoActorId}}\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"{{demoScopeId}}\",\n  \"input\": {\n    \"firstDate\": \"2026-12-02\",\n    \"days\": 1,\n    \"rowsPerDay\": 2,\n    \"productCode\": \"DEMO\"\n  },\n  \"expiresAt\": \"{{demoReservationExpiresAt}}\"\n}",
+                  "raw": "{\n  \"commandId\": \"{{demoCommandId}}\",\n  \"expectedActorId\": \"{{demoActorId}}\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"{{demoScopeId}}\",\n  \"input\": {\n    \"firstDate\": \"2026-12-02\",\n    \"days\": 1,\n    \"rowsPerDay\": 2\n  },\n  \"expiresAt\": \"{{demoReservationExpiresAt}}\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1125,7 +1288,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "使用有权限的同源会话。无查询参数。\n\nJSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）和 expectedScopeId（租户 ID 字符串，平台传 null）。启用 allowWrites 后前置脚本取得 CSRF。\n\n首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）、rowsPerDay（整数 1–2000）和 productCode（非空字符串，最多 64 字符）。总行数最多 10000。expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:25`。路由登记状态：registered-in-dev。"
+                "description": "使用有权限的同源会话。无查询参数。\n\nJSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）和 expectedScopeId（租户 ID 字符串，平台传 null）。启用 allowWrites 后前置脚本取得 CSRF。\n\n首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）和 rowsPerDay（整数 1–10000）。产品编码由服务端按命令生成。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:25`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -1150,7 +1313,7 @@
                     },
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n  \"expectedActorId\": \"7\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"11\",\n  \"input\": {\n    \"firstDate\": \"2026-12-02\",\n    \"days\": 1,\n    \"rowsPerDay\": 2,\n    \"productCode\": \"DEMO\"\n  },\n  \"expiresAt\": \"2026-12-02T12:05:00Z\"\n}",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n  \"expectedActorId\": \"7\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"11\",\n  \"input\": {\n    \"firstDate\": \"2026-12-02\",\n    \"days\": 1,\n    \"rowsPerDay\": 2\n  },\n  \"expiresAt\": \"2026-12-02T12:05:00Z\"\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -1171,7 +1334,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "使用有权限的同源会话。无查询参数。\n\nJSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）和 expectedScopeId（租户 ID 字符串，平台传 null）。启用 allowWrites 后前置脚本取得 CSRF。\n\n首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）、rowsPerDay（整数 1–2000）和 productCode（非空字符串，最多 64 字符）。总行数最多 10000。expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。"
+                    "description": "使用有权限的同源会话。无查询参数。\n\nJSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）和 expectedScopeId（租户 ID 字符串，平台传 null）。启用 allowWrites 后前置脚本取得 CSRF。\n\n首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）和 rowsPerDay（整数 1–10000）。产品编码由服务端按命令生成。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。"
                   },
                   "header": [
                     {
@@ -1183,7 +1346,64 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"plan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n    \"productCode\": \"DEMO\",\n    \"expectedRows\": 2,\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"43\",\n    \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"definitionHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n  },\n  \"status\": \"RESERVED\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"sourceHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n  \"releaseEpoch\": \"1\",\n  \"preparation\": null\n}"
+                  "body": "{\n  \"plan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n    \"productCode\": \"DEMO-00000000-0000-4000-8000-000000000051\",\n    \"expectedRows\": \"2\",\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"43\",\n    \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"definitionHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n  },\n  \"status\": \"RESERVED\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"sourceHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n  \"releaseEpoch\": \"1\",\n  \"preparation\": null\n}"
+                },
+                {
+                  "id": "51a0039e-13df-55dd-8cb6-9ad0e8243eba",
+                  "name": "指定十万行的预留（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n  \"expectedActorId\": \"7\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"11\",\n  \"input\": {\n    \"firstDate\": \"2026-12-02\",\n    \"days\": 7,\n    \"rowsPerDay\": 2000,\n    \"targetRows\": 100000\n  },\n  \"expiresAt\": \"2026-12-02T12:05:00Z\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/demo/export-usage/reserve/generate",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "demo",
+                        "export-usage",
+                        "reserve",
+                        "generate"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用有权限的同源会话。无查询参数。\n\nJSON 必填字段为 commandId（小写 UUID）、expectedActorId（会话主体 ID 字符串）、expectedScopeType（TENANT 或 PLATFORM）和 expectedScopeId（租户 ID 字符串，平台传 null）。启用 allowWrites 后前置脚本取得 CSRF。\n\n首次预留使用新的 commandId。input 包含 firstDate（YYYY-MM-DD）、days（整数 1–366）和 rowsPerDay（整数 1–10000）。产品编码由服务端按命令生成。targetRows 省略或为 0 时按 days × rowsPerDay 生成。填写正整数时优先生成指定总数，从 firstDate 起按 rowsPerDay 逐日分配，最后一天可少于该数，所需天数可超过 days。有效总量为 1 至 100000 行。后台在同一任务内分批写入，客户端按同一 commandId 查询结果。平台新请求省略 productCode 时，发起人只需生成功能权限，编码由服务端生成；历史显式提供编码的协议继续兼容。expiresAt 为未来 ISO 8601 时间，精度至多微秒，且须在当前授权和认证有效期内。重试原命令须保持输入和截止时间。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"plan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n    \"productCode\": \"DEMO-00000000-0000-4000-8000-000000000051\",\n    \"expectedRows\": \"100000\",\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"100041\",\n    \"inputHash\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\n    \"definitionHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"\n  },\n  \"status\": \"RESERVED\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"sourceHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n  \"releaseEpoch\": \"1\",\n  \"preparation\": null\n}"
                 }
               ],
               "event": [
@@ -1194,6 +1414,21 @@
                     "exec": [
                       "if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }",
                       "else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('预留命令和行数与本次输入一致', () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const request = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                      "  const input = request.input, plan = pm.response.json().plan;",
+                      "  pm.expect(plan.commandId).to.eql(request.commandId);",
+                      "  pm.expect(String(plan.expectedRows)).to.eql(String(input.targetRows || input.days * input.rowsPerDay));",
+                      "});"
                     ]
                   }
                 }
@@ -1234,7 +1469,7 @@
                     }
                   ]
                 },
-                "description": "使用有权限的同源会话。无查询参数。\n\n路径 commandId 必填，为原预留请求的小写 UUID。无请求体。预留响应丢失时用原 UUID 查询。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:24`。路由登记状态：registered-in-dev。"
+                "description": "使用有权限的同源会话。无查询参数。\n\n路径 commandId 必填，为本人的原命令小写 UUID。无请求体。显式预留和直接 prepare 的命令都可在原作用域读取。响应丢失时用原 UUID 查询 preparation，按其中的 previewId 和原 commandId 恢复提交。结果未确认时继续使用原命令。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:24`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -1274,7 +1509,7 @@
                         }
                       ]
                     },
-                    "description": "使用有权限的同源会话。无查询参数。\n\n路径 commandId 必填，为原预留请求的小写 UUID。无请求体。预留响应丢失时用原 UUID 查询。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。"
+                    "description": "使用有权限的同源会话。无查询参数。\n\n路径 commandId 必填，为本人的原命令小写 UUID。无请求体。显式预留和直接 prepare 的命令都可在原作用域读取。响应丢失时用原 UUID 查询 preparation，按其中的 previewId 和原 commandId 恢复提交。结果未确认时继续使用原命令。\n\n成功返回 200。plan 包含预留任务 ID、命令 ID、行数、预留行 ID 范围和计划摘要。status 为 RESERVED、EXPIRED、CANCELLED 或 SUBMITTED。准备提交后，查询也可能返回 preparation。预留与实际生成分别确认。"
                   },
                   "header": [
                     {
@@ -1286,7 +1521,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"plan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n    \"productCode\": \"DEMO\",\n    \"expectedRows\": 2,\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"43\",\n    \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"definitionHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n  },\n  \"status\": \"RESERVED\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"sourceHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n  \"releaseEpoch\": \"1\",\n  \"preparation\": null\n}"
+                  "body": "{\n  \"plan\": {\n    \"jobId\": \"00000000-0000-4000-8000-000000000052\",\n    \"commandId\": \"00000000-0000-4000-8000-000000000051\",\n    \"productCode\": \"DEMO-00000000-0000-4000-8000-000000000051\",\n    \"expectedRows\": \"2\",\n    \"firstRowId\": \"42\",\n    \"lastRowId\": \"43\",\n    \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"definitionHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n  },\n  \"status\": \"RESERVED\",\n  \"expiresAt\": \"2026-12-02T12:05:00Z\",\n  \"sourceHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n  \"releaseEpoch\": \"1\",\n  \"preparation\": null\n}"
                 }
               ]
             },
@@ -1314,7 +1549,14 @@
                     "export-usage",
                     ":id"
                   ],
-                  "query": [],
+                  "query": [
+                    {
+                      "key": "approvalInstanceId",
+                      "value": "demo-approval-instance",
+                      "disabled": true,
+                      "description": "可选。填写从实际单据 SUBMIT 历史取得的实例 ID 后启用。"
+                    }
+                  ],
                   "variable": [
                     {
                       "key": "id",
@@ -1323,7 +1565,7 @@
                     }
                   ]
                 },
-                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。无查询参数。未找到目标时可返回 404。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:61`。路由登记状态：registered-in-dev。"
+                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。可选 approvalInstanceId，填写本单据 OPEN_DOCUMENT 或 SUBMIT 事件绑定的实例 ID。传入时返回该实例部署的原始 BPMN 模型和流程版本，仍按同一单据查看权限校验。实例未绑定或模型已不可用时返回 404。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:72`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -1352,7 +1594,14 @@
                         "export-usage",
                         ":id"
                       ],
-                      "query": [],
+                      "query": [
+                        {
+                          "key": "approvalInstanceId",
+                          "value": "demo-approval-instance",
+                          "disabled": true,
+                          "description": "可选。填写从实际单据 SUBMIT 历史取得的实例 ID 后启用。"
+                        }
+                      ],
                       "variable": [
                         {
                           "key": "id",
@@ -1361,7 +1610,7 @@
                         }
                       ]
                     },
-                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。无查询参数。未找到目标时可返回 404。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。"
+                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。可选 approvalInstanceId，填写本单据 OPEN_DOCUMENT 或 SUBMIT 事件绑定的实例 ID。传入时返回该实例部署的原始 BPMN 模型和流程版本，仍按同一单据查看权限校验。实例未绑定或模型已不可用时返回 404。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。"
                   },
                   "header": [
                     {
@@ -1373,7 +1622,61 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"id\": \"42\",\n  \"revision\": \"3\",\n  \"definition\": {\n    \"productCode\": \"DEMO\",\n    \"description\": \"导出演示\"\n  },\n  \"fieldAccess\": {\n    \"readable\": [\n      \"productCode\",\n      \"description\"\n    ],\n    \"writable\": []\n  }\n}"
+                  "body": "{\n  \"id\": \"42\",\n  \"revision\": \"3\",\n  \"definition\": {\n    \"productCode\": \"DEMO\",\n    \"description\": \"导出演示\"\n  },\n  \"documentStatus\": \"PENDING_REVIEW\",\n  \"documentTransitions\": [\n    \"WITHDRAW\"\n  ],\n  \"documentHistory\": [\n    {\n      \"transition\": \"SUBMIT\",\n      \"actorId\": \"7\",\n      \"actorDisplayName\": \"样例申请人\",\n      \"occurredAt\": \"2026-12-08T10:00:00\",\n      \"reason\": null,\n      \"workflowInstanceId\": \"demo-approval-instance\"\n    }\n  ],\n  \"fieldAccess\": {\n    \"readable\": [\n      \"productCode\",\n      \"description\"\n    ],\n    \"writable\": []\n  }\n}"
+                },
+                {
+                  "id": "00978baa-f1cc-5c3c-a986-a211f3203558",
+                  "name": "查看审批原图（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/demo/export-usage/:id?approvalInstanceId=demo-approval-instance",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "demo",
+                        "export-usage",
+                        ":id"
+                      ],
+                      "query": [
+                        {
+                          "key": "approvalInstanceId",
+                          "value": "demo-approval-instance"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "42",
+                          "description": "必填，从列表或编辑候选读取目标的正整数十进制 ID。"
+                        }
+                      ]
+                    },
+                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。可选 approvalInstanceId，填写本单据 OPEN_DOCUMENT 或 SUBMIT 事件绑定的实例 ID。传入时返回该实例部署的原始 BPMN 模型和流程版本，仍按同一单据查看权限校验。实例未绑定或模型已不可用时返回 404。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"processDefinitionId\": \"tiny_demo_usage_approval:1:example\",\n  \"version\": 1,\n  \"bpmnXml\": \"<definitions xmlns=\\\"http://www.omg.org/spec/BPMN/20100524/MODEL\\\" targetNamespace=\\\"urn:example\\\"><process id=\\\"tiny_demo_usage_approval\\\"><startEvent id=\\\"submitted\\\" /></process></definitions>\"\n}"
                 }
               ],
               "event": [
@@ -1382,7 +1685,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('导出演示查询响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); });"
+                      "pm.test('导出演示查询响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); if (pm.request.url.query.all().some(param => param.key === 'approvalInstanceId' && !param.disabled)) { pm.expect(body.bpmnXml).to.be.a('string'); pm.expect(body.processDefinitionId).to.be.a('string'); pm.expect(body.version).to.be.a('number'); } else { pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); } });"
                     ]
                   }
                 }
@@ -1422,7 +1725,7 @@
                     }
                   ]
                 },
-                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。无查询参数。未找到目标时可返回 404。保存时使用返回的 revision 和可写字段。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:62`。路由登记状态：registered-in-dev。"
+                "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。无查询参数。保存时使用返回的 revision 和可写字段。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:82`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -1461,7 +1764,7 @@
                         }
                       ]
                     },
-                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。无查询参数。未找到目标时可返回 404。保存时使用返回的 revision 和可写字段。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。"
+                    "description": "使用有权访问导出演示数据的同源会话 Cookie。无请求体。\n\n路径参数 id 必填，从列表取得正整数 ID。无查询参数。保存时使用返回的 revision 和可写字段。\n\n记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。"
                   },
                   "header": [
                     {
@@ -1473,7 +1776,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"id\": \"42\",\n  \"revision\": \"3\",\n  \"definition\": {\n    \"productCode\": \"DEMO\",\n    \"description\": \"导出演示\"\n  },\n  \"fieldAccess\": {\n    \"readable\": [\n      \"productCode\",\n      \"description\"\n    ],\n    \"writable\": [\n      \"description\"\n    ]\n  }\n}"
+                  "body": "{\n  \"id\": \"42\",\n  \"revision\": \"3\",\n  \"definition\": {\n    \"productCode\": \"DEMO\",\n    \"description\": \"导出演示\"\n  },\n  \"documentStatus\": \"OPEN\",\n  \"documentTransitions\": [\n    \"SUBMIT\"\n  ],\n  \"documentHistory\": [],\n  \"fieldAccess\": {\n    \"readable\": [\n      \"productCode\",\n      \"description\"\n    ],\n    \"writable\": [\n      \"description\"\n    ]\n  }\n}"
                 }
               ],
               "event": [

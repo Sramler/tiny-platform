@@ -1,0 +1,153 @@
+databaseChangeLog:
+  - changeSet:
+      id: 623-platform-scheduling-tab-selection
+      author: tiny-platform
+      comment: Restore the six existing scheduling tab selections only for the explicitly selected ROLE_SUPER_ADMIN menu; do not change business grants or other roles.
+      preConditions:
+        - onFail: HALT
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM role r JOIN role_navigation_revision v ON v.role_id=r.id
+              WHERE r.code='ROLE_SUPER_ADMIN' AND r.tenant_id IS NULL
+                AND r.role_level='PLATFORM' AND r.enabled=1
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM menu m
+              WHERE m.path='/platform/scheduling' AND m.tenant_id IS NULL
+                AND m.resource_level='PLATFORM' AND m.enabled=1
+        - sqlCheck:
+            expectedResult: "6"
+            sql: |
+              SELECT COUNT(*) FROM ui_action a JOIN menu m ON m.id=a.parent_menu_id
+              WHERE m.path='/platform/scheduling' AND m.tenant_id IS NULL
+                AND a.tenant_id IS NULL AND a.resource_level='PLATFORM'
+                AND BINARY a.page_path=BINARY m.path AND a.presentation_kind='TAB' AND a.enabled=1
+                AND a.parent_ui_action_id IS NULL
+                AND a.action_key IN ('scheduling-chain','scheduling-task','scheduling-logs',
+                  'scheduling-history','scheduling-audit','scheduling-cluster')
+        - sqlCheck:
+            expectedResult: "6"
+            sql: |
+              SELECT COUNT(DISTINCT a.id) FROM role r
+              JOIN role_permission rp ON rp.role_id=r.id AND rp.tenant_id IS NULL
+              JOIN permission p ON p.id=rp.permission_id AND p.tenant_id IS NULL AND p.enabled=1
+              JOIN ui_action_permission_requirement q ON q.permission_id=p.id AND q.tenant_id IS NULL
+                AND q.requirement_group=0 AND q.negated=0
+              JOIN ui_action a ON a.id=q.ui_action_id AND a.tenant_id IS NULL
+                AND a.page_path='/platform/scheduling' AND a.presentation_kind='TAB' AND a.enabled=1
+              WHERE r.code='ROLE_SUPER_ADMIN' AND r.tenant_id IS NULL
+                AND (a.action_key,p.permission_code) IN (
+                  ('scheduling-chain','platform:scheduling:chain:list'),
+                  ('scheduling-task','platform:scheduling:task:list'),
+                  ('scheduling-logs','platform:scheduling:instance:list'),
+                  ('scheduling-history','platform:scheduling:run:list'),
+                  ('scheduling-audit','platform:scheduling:audit:list'),
+                  ('scheduling-cluster','platform:scheduling:cluster:read'))
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM role r JOIN role_navigation_grant g ON g.role_id=r.id
+              JOIN menu m ON m.id=g.carrier_id
+              WHERE r.code='ROLE_SUPER_ADMIN' AND r.tenant_id IS NULL
+                AND g.carrier_type='MENU' AND m.path='/platform/scheduling'
+                AND m.tenant_id IS NULL AND m.enabled=1
+        - sqlCheck:
+            expectedResult: "0"
+            sql: |
+              SELECT COUNT(*) FROM role_navigation_grant g JOIN role r ON r.id=g.role_id
+              JOIN ui_action a ON a.id=g.carrier_id
+              WHERE r.code='ROLE_SUPER_ADMIN' AND r.tenant_id IS NULL
+                AND g.carrier_type='UI_ACTION' AND a.page_path='/platform/scheduling'
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              SELECT COUNT(*) FROM runtime_version_signal
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM'
+                AND tenant_id IS NULL AND scope_id IS NULL
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              INSERT INTO role_navigation_lineage_receipt
+                (repair_id,role_id,original_document,replacement_document,business_fingerprint,
+                 prior_revision,result_revision,created_at)
+              SELECT 'platform-scheduling-tabs-623',r.id,
+                JSON_OBJECT('menuId',m.id,'existingTabSelectionCount',0),
+                JSON_OBJECT('addedTabIds',(
+                  SELECT JSON_ARRAYAGG(a.id) FROM ui_action a
+                  WHERE a.parent_menu_id=m.id AND a.tenant_id IS NULL
+                    AND BINARY a.page_path=BINARY m.path AND a.presentation_kind='TAB' AND a.enabled=1
+                    AND a.action_key IN ('scheduling-chain','scheduling-task','scheduling-logs',
+                      'scheduling-history','scheduling-audit','scheduling-cluster'))),
+                (SELECT SHA2(CONCAT(COUNT(*),':',COALESCE(SUM(rp.id),0),':',
+                  COALESCE(SUM(rp.permission_id),0),':',
+                  COALESCE(BIT_XOR(CRC32(CONCAT(rp.id,':',rp.permission_id))),0)),256)
+                 FROM role_permission rp WHERE rp.role_id=r.id),
+                v.revision,v.revision+1,NOW(6)
+              FROM role r JOIN role_navigation_revision v ON v.role_id=r.id
+              JOIN menu m ON m.path='/platform/scheduling' AND m.tenant_id IS NULL
+                AND m.resource_level='PLATFORM' AND m.enabled=1
+              WHERE r.code='ROLE_SUPER_ADMIN' AND r.tenant_id IS NULL
+                AND r.role_level='PLATFORM' AND r.enabled=1;
+
+              INSERT INTO role_navigation_grant(role_id,carrier_type,carrier_id,created_at,created_by)
+              SELECT r.id,'UI_ACTION',a.id,NOW(6),NULL
+              FROM role r JOIN menu m ON m.path='/platform/scheduling' AND m.tenant_id IS NULL
+                AND m.resource_level='PLATFORM' AND m.enabled=1
+              JOIN ui_action a ON a.parent_menu_id=m.id AND a.tenant_id IS NULL
+                AND a.resource_level='PLATFORM' AND BINARY a.page_path=BINARY m.path
+                AND a.presentation_kind='TAB' AND a.enabled=1 AND a.parent_ui_action_id IS NULL
+              WHERE r.code='ROLE_SUPER_ADMIN' AND r.tenant_id IS NULL
+                AND r.role_level='PLATFORM' AND r.enabled=1
+                AND a.action_key IN ('scheduling-chain','scheduling-task','scheduling-logs',
+                  'scheduling-history','scheduling-audit','scheduling-cluster');
+
+              UPDATE role_navigation_revision v
+              JOIN role_navigation_lineage_receipt x ON x.role_id=v.role_id
+                AND x.repair_id='platform-scheduling-tabs-623'
+              SET v.revision=x.result_revision
+              WHERE v.revision=x.prior_revision;
+
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,
+                version_value=UUID(),reason='PLATFORM_SCHEDULING_TABS_623',updated_at=NOW(6)
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM'
+                AND tenant_id IS NULL AND scope_id IS NULL;
+      rollback:
+        - sql:
+            dbms: mysql
+            splitStatements: true
+            sql: |
+              CREATE TEMPORARY TABLE scheduling_tabs_623_guard(ok INT NOT NULL CHECK(ok=1));
+              INSERT INTO scheduling_tabs_623_guard(ok)
+              SELECT IF(v.revision=x.result_revision AND
+                (SELECT COUNT(*) FROM role_navigation_grant g JOIN ui_action a ON a.id=g.carrier_id
+                 WHERE g.role_id=x.role_id AND g.carrier_type='UI_ACTION'
+                   AND a.page_path='/platform/scheduling' AND a.presentation_kind='TAB'
+                   AND a.action_key IN ('scheduling-chain','scheduling-task','scheduling-logs',
+                     'scheduling-history','scheduling-audit','scheduling-cluster'))=6,1,0)
+              FROM role_navigation_lineage_receipt x
+              JOIN role_navigation_revision v ON v.role_id=x.role_id
+              WHERE x.repair_id='platform-scheduling-tabs-623';
+              DELETE g FROM role_navigation_grant g
+              JOIN role_navigation_lineage_receipt x ON x.role_id=g.role_id
+                AND x.repair_id='platform-scheduling-tabs-623'
+              JOIN ui_action a ON a.id=g.carrier_id
+              WHERE g.carrier_type='UI_ACTION' AND a.page_path='/platform/scheduling'
+                AND a.presentation_kind='TAB'
+                AND a.action_key IN ('scheduling-chain','scheduling-task','scheduling-logs',
+                  'scheduling-history','scheduling-audit','scheduling-cluster');
+              UPDATE role_navigation_revision v
+              JOIN role_navigation_lineage_receipt x ON x.role_id=v.role_id
+                AND x.repair_id='platform-scheduling-tabs-623'
+              SET v.revision=x.prior_revision WHERE v.revision=x.result_revision;
+              DELETE FROM role_navigation_lineage_receipt
+              WHERE repair_id='platform-scheduling-tabs-623';
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,
+                version_value=UUID(),reason='PLATFORM_SCHEDULING_TABS_623_ROLLBACK',updated_at=NOW(6)
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM'
+                AND tenant_id IS NULL AND scope_id IS NULL;
+              DROP TEMPORARY TABLE scheduling_tabs_623_guard;

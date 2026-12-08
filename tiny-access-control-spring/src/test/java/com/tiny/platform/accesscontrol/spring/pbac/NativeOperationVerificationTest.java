@@ -8,6 +8,12 @@ import com.tiny.platform.identityaccess.application.port.*;
 import com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcCredentialRealmProofFence;
 import java.time.*;
 import java.util.*;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.datasource.ConnectionHolder;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.security.access.AccessDeniedException;
+import java.sql.Connection;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -132,6 +138,43 @@ class NativeOperationVerificationTest {
                 assertThrows(org.springframework.security.access.AccessDeniedException.class,()->service.checkDelegated(request(),now.plusSeconds(100),receipt));
         }
     }
+    @Test void reusingLockedBatchConfigurationStillVerifiesEachReceipt() throws Exception {
+        var ds = mock(DataSource.class);
+        var jdbc = mock(JdbcTemplate.class);
+        when(jdbc.getDataSource()).thenReturn(ds);
+        when(jdbc.query(endsWith("FOR SHARE"), org.mockito.ArgumentMatchers.<RowMapper<OperationVerification.Requirement>>any(),
+                eq(0L), eq(action))).thenReturn(List.of(required()));
+        var service = service(required());
+        var store = NativeOperationVerification.class.getDeclaredField("store");
+        store.setAccessible(true);
+        store.set(service,new JdbcOperationVerificationStore(jdbc));
+        var factor = proof("FACTOR_PASSWORD",now.minusSeconds(30));
+        var receipt = new NativeOperationVerification.Receipt(action,"2",original(),factor);
+        var stale = new NativeOperationVerification.Receipt(action,"2",original(),proof("FACTOR_PASSWORD",now.minusSeconds(61)));
+        TransactionSynchronizationManager.setActualTransactionActive(true);
+        TransactionSynchronizationManager.setCurrentTransactionIsolationLevel(Connection.TRANSACTION_REPEATABLE_READ);
+        TransactionSynchronizationManager.bindResource(ds,new ConnectionHolder(mock(Connection.class)));
+        try (var material = mockStatic(JdbcCredentialRealmProofFence.class); var context = VerifiedCredentialContext.bind(delegated())) {
+            material.when(() -> JdbcCredentialRealmProofFence.lock(any(),eq(1481L),any(),eq(List.of(factor)),any(),any(),eq(now.plusSeconds(30))))
+                    .thenReturn(now.plusSeconds(30));
+            JdbcOperationVerificationStore.reuseLockedReads(ds,() -> {
+                assertEquals(now.plusSeconds(30),service.checkDelegated(request(),now.plusSeconds(100),receipt));
+                assertThrows(AccessDeniedException.class,
+                        () -> service.checkDelegated(request(),now.plusSeconds(100),null));
+                assertThrows(AccessDeniedException.class,
+                        () -> service.checkDelegated(request(),now.plusSeconds(100),stale));
+                assertEquals(now.plusSeconds(30),service.checkDelegated(request(),now.plusSeconds(100),receipt));
+                return null;
+            });
+            material.verify(() -> JdbcCredentialRealmProofFence.lock(any(),eq(1481L),any(),eq(List.of(factor)),any(),any(),eq(now.plusSeconds(30))),times(2));
+            verify(jdbc).query(endsWith("FOR SHARE"), any(RowMapper.class),eq(0L),eq(action));
+        } finally {
+            TransactionSynchronizationManager.unbindResource(ds);
+            TransactionSynchronizationManager.setCurrentTransactionIsolationLevel(null);
+            TransactionSynchronizationManager.setActualTransactionActive(false);
+        }
+    }
+
     @Test void persistedPasswordReceiptCapsWorkerAtBothOriginalLeaseAndFactorTime()throws Exception {
         var service=service(required());var factor=proof("FACTOR_PASSWORD",now.minusSeconds(30));var receipt=new NativeOperationVerification.Receipt(action,"2",original(),factor);
         try(var material=mockStatic(JdbcCredentialRealmProofFence.class);var context=VerifiedCredentialContext.bind(delegated())){

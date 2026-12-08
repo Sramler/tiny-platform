@@ -5,6 +5,7 @@
   <description>Shared physically bounded writer scratch implementation.</description>
   <dependencies>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-export-api</artifactId></dependency>
+    <dependency><groupId>org.apache.poi</groupId><artifactId>poi</artifactId></dependency>
     <dependency><groupId>org.apache.poi</groupId><artifactId>poi-ooxml</artifactId></dependency>
   </dependencies>
 </project>

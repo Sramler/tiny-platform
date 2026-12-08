@@ -1,6 +1,11 @@
 package com.tiny.platform.numbering.grpc.server;
 
 import com.tiny.platform.numbering.api.*;
+import com.tiny.platform.numbering.grpc.v1.NumberingServiceGrpc;
+import io.grpc.ServerInterceptor;
+import io.grpc.ServerServiceDefinition;
+import org.springframework.grpc.server.security.AuthenticationProcessInterceptor;
+import org.springframework.grpc.server.service.ServerInterceptorFilter;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -32,7 +37,14 @@ class NumberingGrpcEndpointConfigurationTest {
             .withBean(AuthorizedNumberingBusinessFlowFacade.class,()->mock(AuthorizedNumberingBusinessFlowFacade.class))
             .withBean(AuthorizedRegulatoryNumberingFacade.class,()->mock(AuthorizedRegulatoryNumberingFacade.class))
             .run(application->{assertThat(application).hasNotFailed().hasSingleBean(GrpcNumberingService.class);
-                assertThat(application.getBean(GrpcNumberingService.class).bindService().getMethods()).hasSize(16);});
+                var service = application.getBean(GrpcNumberingService.class).bindService();
+                assertThat(service.getMethods()).hasSize(16);
+                assertThat(service.getServiceDescriptor().getName()).isEqualTo(NumberingServiceGrpc.SERVICE_NAME);
+                var filter = application.getBean(ServerInterceptorFilter.class);
+                var globalAuthentication = mock(AuthenticationProcessInterceptor.class);
+                assertThat(filter.filter(globalAuthentication, service)).isFalse();
+                assertThat(filter.filter(globalAuthentication, ServerServiceDefinition.builder("other.Service").build())).isTrue();
+                assertThat(filter.filter(mock(ServerInterceptor.class), service)).isTrue();});
     }
     @Test void transportIsOnlyCreatedWhenTheCompositionRootEnablesIt(){
         context.run(application->assertThat(application).hasNotFailed().doesNotHaveBean(GrpcNumberingService.class));

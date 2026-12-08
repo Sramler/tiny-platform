@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 622-export-task-owner-attribute
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.ExportTaskOwnerAttributeMigration

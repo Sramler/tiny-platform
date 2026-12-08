@@ -4362,7 +4362,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:35`。路由登记状态：registered-in-dev。"
+                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。后台执行仍复核原始凭据和授权来源。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:96`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -4406,7 +4406,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。\n\n示例标识为虚构，执行前替换。"
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。后台执行仍复核原始凭据和授权来源。\n\n示例标识为虚构，执行前替换。"
                   },
                   "header": [
                     {
@@ -4423,6 +4423,116 @@
                     }
                   ],
                   "body": "{\n  \"taskId\": \"00000000-0000-4000-8000-000000000047\",\n  \"scopeType\": \"TENANT\",\n  \"scopeId\": \"3\",\n  \"subjectId\": \"42\",\n  \"status\": \"PENDING\",\n  \"authorityUntil\": \"2026-12-02T05:10:00Z\"\n}"
+                },
+                {
+                  "id": "377b8cd2-6b64-5936-8976-86461e4ed640",
+                  "name": "导出保留空间不足（虚构数据）",
+                  "code": 429,
+                  "status": "Too Many Requests",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"previewId\": \"00000000-0000-4000-8000-000000000049\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/export/async",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "export",
+                        "async"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。后台执行仍复核原始凭据和授权来源。\n\n示例标识为虚构，执行前替换。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/problem+json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"status\": 429,\n  \"error\": \"export_retention_capacity_exhausted\",\n  \"detail\": \"导出文件的保留空间暂时不足，请等待空间释放后重试。\"\n}"
+                },
+                {
+                  "id": "df49227a-15a6-505e-aeb1-036c7a4f7e0f",
+                  "name": "导出授权凭证超出容量（虚构数据）",
+                  "code": 500,
+                  "status": "Internal Server Error",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"previewId\": \"00000000-0000-4000-8000-000000000049\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/export/async",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "export",
+                        "async"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。后台执行仍复核原始凭据和授权来源。\n\n示例标识为虚构，执行前替换。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/problem+json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"status\": 500,\n  \"error\": \"export_delegation_proof_too_large\",\n  \"detail\": \"导出授权凭证超出系统容量，请联系管理员处理。\"\n}"
                 }
               ],
               "event": [
@@ -4473,7 +4583,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"commandId\": \"{{exportCommandId}}\",\n  \"expectedActorId\": \"{{exportActorId}}\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"{{exportScopeId}}\",\n  \"request\": {\n    \"fileName\": \"owned\",\n    \"pageSize\": 16,\n    \"sheets\": [\n      {\n        \"name\": \"users\",\n        \"dataset\": \"user\",\n        \"filters\": {},\n        \"columns\": [\n          {\n            \"title\": \"Username\",\n            \"field\": \"username\",\n            \"children\": [],\n            \"metadata\": {}\n          }\n        ],\n        \"aggregate\": null,\n        \"options\": {}\n      }\n    ]\n  }\n}",
+                  "raw": "{\n  \"commandId\": \"{{exportCommandId}}\",\n  \"expectedActorId\": \"{{exportActorId}}\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"{{exportScopeId}}\",\n  \"request\": {\n    \"fileName\": \"owned\",\n    \"pageSize\": 16,\n    \"sheets\": [\n      {\n        \"name\": \"users\",\n        \"dataset\": \"user\",\n        \"filters\": {},\n        \"columns\": [\n          {\n            \"title\": \"Username\",\n            \"field\": \"username\",\n            \"children\": [],\n            \"metadata\": {}\n          }\n        ],\n        \"aggregate\": null,\n        \"options\": {}\n      }\n    ]\n  },\n  \"delivery\": \"AUTO\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4493,12 +4603,124 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:26`。路由登记状态：registered-in-dev。"
+                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n发送 delivery=AUTO 时，服务端按已授权的筛选范围合计各工作表的行数及值单元格。具备下载权限且在同步容量内可直接下载，默认最多 100,000 行和 2,500,000 个值单元格。超过同步容量时自动转为后台任务，后台默认最多 1,000,000 行和 25,000,000 个值单元格。部署可调低行数阈值。超过后台容量返回 422，调用者可缩小筛选范围或减少列。省略 delivery 的既有调用仍申请异步导出。准备成功后保留 commandId 和 previewId，按响应中的 mode 确认。SYNC 对应 POST /export/sync 的 XLSX 下载，ASYNC 对应 POST /export/async 的 202 任务回执。 使用当前会话的 exportActorId 和活动租户的 exportScopeId。平台会话传 PLATFORM 和 null。确认时只提交同一次准备返回的 previewId 和 commandId。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:78`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
                   "id": "637e4c44-4bca-5e83-b304-d8c56c36945d",
                   "name": "成功响应（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"expectedActorId\": \"42\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"3\",\n  \"request\": {\n    \"fileName\": \"owned\",\n    \"pageSize\": 16,\n    \"sheets\": [\n      {\n        \"name\": \"users\",\n        \"dataset\": \"user\",\n        \"filters\": {},\n        \"columns\": [\n          {\n            \"title\": \"Username\",\n            \"field\": \"username\",\n            \"children\": [],\n            \"metadata\": {}\n          }\n        ],\n        \"aggregate\": null,\n        \"options\": {}\n      }\n    ]\n  },\n  \"delivery\": \"AUTO\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/export/prepare/async",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "export",
+                        "prepare",
+                        "async"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n发送 delivery=AUTO 时，服务端按已授权的筛选范围合计各工作表的行数及值单元格。具备下载权限且在同步容量内可直接下载，默认最多 100,000 行和 2,500,000 个值单元格。超过同步容量时自动转为后台任务，后台默认最多 1,000,000 行和 25,000,000 个值单元格。部署可调低行数阈值。超过后台容量返回 422，调用者可缩小筛选范围或减少列。省略 delivery 的既有调用仍申请异步导出。准备成功后保留 commandId 和 previewId，按响应中的 mode 确认。SYNC 对应 POST /export/sync 的 XLSX 下载，ASYNC 对应 POST /export/async 的 202 任务回执。 使用当前会话的 exportActorId 和活动租户的 exportScopeId。平台会话传 PLATFORM 和 null。确认时只提交同一次准备返回的 previewId 和 commandId。\n\n示例标识为虚构，执行前替换。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"previewId\": \"00000000-0000-4000-8000-000000000049\",\n  \"mode\": \"ASYNC\",\n  \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"sourceHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"releaseEpoch\": \"7\",\n  \"expiresAt\": \"2026-12-02T05:10:00Z\"\n}"
+                },
+                {
+                  "id": "9d1bb609-da35-5e0c-b28d-6617c369420c",
+                  "name": "自动选择直接下载（虚构数据）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"expectedActorId\": \"42\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"3\",\n  \"request\": {\n    \"fileName\": \"owned\",\n    \"pageSize\": 16,\n    \"sheets\": [\n      {\n        \"name\": \"users\",\n        \"dataset\": \"user\",\n        \"filters\": {},\n        \"columns\": [\n          {\n            \"title\": \"Username\",\n            \"field\": \"username\",\n            \"children\": [],\n            \"metadata\": {}\n          }\n        ],\n        \"aggregate\": null,\n        \"options\": {}\n      }\n    ]\n  },\n  \"delivery\": \"AUTO\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/export/prepare/async",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "export",
+                        "prepare",
+                        "async"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n发送 delivery=AUTO 时，服务端按已授权的筛选范围合计各工作表的行数及值单元格。具备下载权限且在同步容量内可直接下载，默认最多 100,000 行和 2,500,000 个值单元格。超过同步容量时自动转为后台任务，后台默认最多 1,000,000 行和 25,000,000 个值单元格。部署可调低行数阈值。超过后台容量返回 422，调用者可缩小筛选范围或减少列。省略 delivery 的既有调用仍申请异步导出。准备成功后保留 commandId 和 previewId，按响应中的 mode 确认。SYNC 对应 POST /export/sync 的 XLSX 下载，ASYNC 对应 POST /export/async 的 202 任务回执。 使用当前会话的 exportActorId 和活动租户的 exportScopeId。平台会话传 PLATFORM 和 null。确认时只提交同一次准备返回的 previewId 和 commandId。\n\n示例标识为虚构，执行前替换。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"previewId\": \"00000000-0000-4000-8000-000000000049\",\n  \"mode\": \"SYNC\",\n  \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"sourceHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"releaseEpoch\": \"7\",\n  \"expiresAt\": \"2026-12-02T05:10:00Z\"\n}"
+                },
+                {
+                  "id": "88de962e-e9e4-5f67-a948-cd0887849480",
+                  "name": "兼容既有异步准备（虚构数据）",
                   "code": 200,
                   "status": "OK",
                   "originalRequest": {
@@ -4538,7 +4760,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。\n\n示例标识为虚构，执行前替换。"
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n发送 delivery=AUTO 时，服务端按已授权的筛选范围合计各工作表的行数及值单元格。具备下载权限且在同步容量内可直接下载，默认最多 100,000 行和 2,500,000 个值单元格。超过同步容量时自动转为后台任务，后台默认最多 1,000,000 行和 25,000,000 个值单元格。部署可调低行数阈值。超过后台容量返回 422，调用者可缩小筛选范围或减少列。省略 delivery 的既有调用仍申请异步导出。准备成功后保留 commandId 和 previewId，按响应中的 mode 确认。SYNC 对应 POST /export/sync 的 XLSX 下载，ASYNC 对应 POST /export/async 的 202 任务回执。 使用当前会话的 exportActorId 和活动租户的 exportScopeId。平台会话传 PLATFORM 和 null。确认时只提交同一次准备返回的 previewId 和 commandId。\n\n示例标识为虚构，执行前替换。"
                   },
                   "header": [
                     {
@@ -4551,6 +4773,62 @@
                     }
                   ],
                   "body": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"previewId\": \"00000000-0000-4000-8000-000000000049\",\n  \"mode\": \"ASYNC\",\n  \"inputHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"sourceHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"releaseEpoch\": \"7\",\n  \"expiresAt\": \"2026-12-02T05:10:00Z\"\n}"
+                },
+                {
+                  "id": "6b3ca1e3-08d0-5f16-b3e2-70d89547173a",
+                  "name": "导出范围超过后台容量（虚构数据）",
+                  "code": 422,
+                  "status": "Unprocessable Content",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"expectedActorId\": \"42\",\n  \"expectedScopeType\": \"TENANT\",\n  \"expectedScopeId\": \"3\",\n  \"request\": {\n    \"fileName\": \"owned\",\n    \"pageSize\": 16,\n    \"sheets\": [\n      {\n        \"name\": \"users\",\n        \"dataset\": \"user\",\n        \"filters\": {},\n        \"columns\": [\n          {\n            \"title\": \"Username\",\n            \"field\": \"username\",\n            \"children\": [],\n            \"metadata\": {}\n          }\n        ],\n        \"aggregate\": null,\n        \"options\": {}\n      }\n    ]\n  },\n  \"delivery\": \"AUTO\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/export/prepare/async",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "export",
+                        "prepare",
+                        "async"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n发送 delivery=AUTO 时，服务端按已授权的筛选范围合计各工作表的行数及值单元格。具备下载权限且在同步容量内可直接下载，默认最多 100,000 行和 2,500,000 个值单元格。超过同步容量时自动转为后台任务，后台默认最多 1,000,000 行和 25,000,000 个值单元格。部署可调低行数阈值。超过后台容量返回 422，调用者可缩小筛选范围或减少列。省略 delivery 的既有调用仍申请异步导出。准备成功后保留 commandId 和 previewId，按响应中的 mode 确认。SYNC 对应 POST /export/sync 的 XLSX 下载，ASYNC 对应 POST /export/async 的 202 任务回执。 使用当前会话的 exportActorId 和活动租户的 exportScopeId。平台会话传 PLATFORM 和 null。确认时只提交同一次准备返回的 previewId 和 commandId。\n\n示例标识为虚构，执行前替换。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/problem+json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"status\": 422,\n  \"error\": \"export_capacity_exceeded\",\n  \"detail\": \"本次导出最多支持 1,000,000 行、25,000,000 个数据单元格，请缩小导出范围后重试。\",\n  \"maxTotalRows\": 1000000,\n  \"maxValueCells\": 25000000\n}"
                 }
               ],
               "event": [
@@ -4569,7 +4847,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('导出接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.previewId).to.be.a('string').and.not.empty; pm.expect(body.mode).to.eql('ASYNC'); pm.expect(body.inputHash).to.match(/^[0-9a-f]{64}$/); });"
+                      "pm.test('导出接口返回预期结构', () => { pm.response.to.have.status(200); const body = pm.response.json(); const sent = JSON.parse(pm.variables.replaceIn(pm.request.body.raw)); pm.expect(body.commandId).to.eql(sent.commandId); pm.expect(body.previewId).to.be.a('string').and.not.empty; pm.expect(body.mode).to.be.oneOf(sent.delivery === 'AUTO' ? [\"SYNC\",\"ASYNC\"] : ['ASYNC']); pm.expect(body.inputHash).to.match(/^[0-9a-f]{64}$/); });"
                     ]
                   }
                 }
@@ -4615,7 +4893,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:24`。路由登记状态：registered-in-dev。"
+                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。 显式同步导出最多支持 100,000 行和 2,500,000 个值单元格。超限时返回 422，自动交付请使用 delivery=AUTO 的准备请求。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:74`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -4660,7 +4938,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。\n\n示例标识为虚构，执行前替换。"
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交 commandId（小写 UUID）、expectedActorId、expectedScopeType、expectedScopeId 及 request。将本次命令 UUID 填入本地 exportCommandId；从当前会话读取操作者和活动租户 ID，分别填入 exportActorId 和 exportScopeId。模板使用 TENANT，平台会话将 expectedScopeType 改为 PLATFORM，并将 expectedScopeId 改为 JSON null。request.fileName 为文件名，pageSize 为分页大小，sheets 为工作表数组；每个工作表按所选已登记 dataset 填写 name、filters 和 columns。将响应 previewId 填入同一环境的 exportPreviewId，保留原 exportCommandId，再发送对应的同步或异步确认。expiresAt 是确认期限。预检本身不提交导出任务。 显式同步导出最多支持 100,000 行和 2,500,000 个值单元格。超限时返回 422，自动交付请使用 delivery=AUTO 的准备请求。\n\n示例标识为虚构，执行前替换。"
                   },
                   "header": [
                     {
@@ -4742,7 +5020,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:33`。路由登记状态：registered-in-dev。"
+                "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。策略要求的操作验证仍按原规则执行。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:94`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -4786,7 +5064,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。\n\n示例标识为虚构，执行前替换。"
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。策略要求的操作验证仍按原规则执行。\n\n示例标识为虚构，执行前替换。"
                   },
                   "header": [
                     {
@@ -4807,6 +5085,116 @@
                     }
                   ],
                   "body": ""
+                },
+                {
+                  "id": "a1d58484-110e-5726-bbd6-aec28b587f1e",
+                  "name": "导出保留空间不足（虚构数据）",
+                  "code": 429,
+                  "status": "Too Many Requests",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"previewId\": \"00000000-0000-4000-8000-000000000049\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/export/sync",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "export",
+                        "sync"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。策略要求的操作验证仍按原规则执行。\n\n示例标识为虚构，执行前替换。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/problem+json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"status\": 429,\n  \"error\": \"export_retention_capacity_exhausted\",\n  \"detail\": \"导出文件的保留空间暂时不足，请等待空间释放后重试。\"\n}"
+                },
+                {
+                  "id": "8b17f528-c620-534a-8c4e-fb688c8c4321",
+                  "name": "导出授权凭证超出容量（虚构数据）",
+                  "code": 500,
+                  "status": "Internal Server Error",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"commandId\": \"00000000-0000-4000-8000-000000000048\",\n  \"previewId\": \"00000000-0000-4000-8000-000000000049\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/export/sync",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "export",
+                        "sync"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "使用获准的同源会话 Cookie及同一会话的 CSRF。\n\n仅提交同一次同步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。策略要求的操作验证仍按原规则执行。\n\n示例标识为虚构，执行前替换。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/problem+json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"status\": 500,\n  \"error\": \"export_delegation_proof_too_large\",\n  \"detail\": \"导出授权凭证超出系统容量，请联系管理员处理。\"\n}"
                 }
               ],
               "event": [
@@ -4871,7 +5259,7 @@
                     }
                   ]
                 },
-                "description": "使用获准的同源会话 Cookie。\n\ntaskId 必填，取已完成、未过期且仍有权下载的任务 UUID。无查询参数或请求体。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:42`。路由登记状态：registered-in-dev。"
+                "description": "使用获准的同源会话 Cookie。\n\ntaskId 必填，取已完成、未过期且仍有权下载的任务 UUID。无查询参数或请求体。 响应为 XLSX 附件。按二进制下载处理，不解析 JSON。保存示例仅展示响应头，省略文件字节。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:103`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -4978,7 +5366,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。返回当前权限和作用域可见的任务数组。status 和 progress 表示任务状态和进度。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportTaskQueryController.java:10`。路由登记状态：registered-in-dev。"
+                "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。返回当前权限和作用域可见的任务数组。status 为 DELIVERED 时表示文件已完整交付，后台清理后任务仍可查询并保留进度与行数。PUBLISHED 表示文件已发布，可按权限下载。EXPIRED 表示到期。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportTaskQueryController.java:10`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -5010,7 +5398,7 @@
                       "query": [],
                       "variable": []
                     },
-                    "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。返回当前权限和作用域可见的任务数组。status 和 progress 表示任务状态和进度。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。"
+                    "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。返回当前权限和作用域可见的任务数组。status 为 DELIVERED 时表示文件已完整交付，后台清理后任务仍可查询并保留进度与行数。PUBLISHED 表示文件已发布，可按权限下载。EXPIRED 表示到期。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。"
                   },
                   "header": [
                     {
@@ -5022,7 +5410,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000047\",\n    \"taskId\": \"00000000-0000-4000-8000-000000000047\",\n    \"recordedRequester\": \"demo-user\",\n    \"status\": \"PENDING\",\n    \"progress\": 0,\n    \"totalRows\": \"0\",\n    \"processedRows\": \"0\",\n    \"sheetCount\": 1,\n    \"createdAt\": \"2026-12-02T13:00:00\",\n    \"updatedAt\": \"2026-12-02T13:00:00\",\n    \"tenantId\": \"3\"\n  }\n]"
+                  "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000047\",\n    \"taskId\": \"00000000-0000-4000-8000-000000000047\",\n    \"recordedRequester\": \"demo-user\",\n    \"status\": \"DELIVERED\",\n    \"progress\": 100,\n    \"totalRows\": \"1\",\n    \"processedRows\": \"1\",\n    \"sheetCount\": 1,\n    \"createdAt\": \"2026-12-02T13:00:00\",\n    \"updatedAt\": \"2026-12-02T13:00:00\",\n    \"tenantId\": \"3\"\n  }\n]"
                 }
               ],
               "event": [
@@ -5071,7 +5459,7 @@
                     }
                   ]
                 },
-                "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。taskId 必填，取异步提交返回的 UUID 或 Location 末段。status 和 progress 表示任务状态和进度。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportTaskQueryController.java:11`。路由登记状态：registered-in-dev。"
+                "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。taskId 必填，取异步提交返回的 UUID 或 Location 末段。status 为 DELIVERED 时表示文件已完整交付，后台清理后任务仍可查询并保留进度与行数。PUBLISHED 表示文件已发布，可按权限下载。EXPIRED 表示到期。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。\n\n实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportTaskQueryController.java:11`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -5110,7 +5498,7 @@
                         }
                       ]
                     },
-                    "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。taskId 必填，取异步提交返回的 UUID 或 Location 末段。status 和 progress 表示任务状态和进度。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。"
+                    "description": "使用获准的同源会话 Cookie。\n\n使用租户活动作用域，无查询参数或请求体。taskId 必填，取异步提交返回的 UUID 或 Location 末段。status 为 DELIVERED 时表示文件已完整交付，后台清理后任务仍可查询并保留进度与行数。PUBLISHED 表示文件已发布，可按权限下载。EXPIRED 表示到期。totalRows 和 processedRows 是字符串。recordedRequester 是历史显示信息。\n\n示例标识为虚构，执行前替换。"
                   },
                   "header": [
                     {
@@ -5122,7 +5510,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000047\",\n  \"taskId\": \"00000000-0000-4000-8000-000000000047\",\n  \"recordedRequester\": \"demo-user\",\n  \"status\": \"PENDING\",\n  \"progress\": 0,\n  \"totalRows\": \"0\",\n  \"processedRows\": \"0\",\n  \"sheetCount\": 1,\n  \"createdAt\": \"2026-12-02T13:00:00\",\n  \"updatedAt\": \"2026-12-02T13:00:00\",\n  \"tenantId\": \"3\"\n}"
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000047\",\n  \"taskId\": \"00000000-0000-4000-8000-000000000047\",\n  \"recordedRequester\": \"demo-user\",\n  \"status\": \"DELIVERED\",\n  \"progress\": 100,\n  \"totalRows\": \"1\",\n  \"processedRows\": \"1\",\n  \"sheetCount\": 1,\n  \"createdAt\": \"2026-12-02T13:00:00\",\n  \"updatedAt\": \"2026-12-02T13:00:00\",\n  \"tenantId\": \"3\"\n}"
                 }
               ],
               "event": [
@@ -6159,7 +6547,7 @@
                     }
                   ]
                 },
-                "description": "Deletes only this definition; live instances and sibling definitions never cascade. \n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `processDefinitionId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path processDefinitionId 取所选定义，使用租户活动作用域。无请求体。删除不会级联删除运行中的实例或同部署的其他定义。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:349`。路由登记状态：registered-in-dev。"
+                "description": "Deletes only this definition; live instances and sibling definitions never cascade. \n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `processDefinitionId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path processDefinitionId 取所选定义，使用租户活动作用域。无请求体。删除不会级联删除运行中的实例或同部署的其他定义。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:353`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -6258,7 +6646,7 @@
                     }
                   ]
                 },
-                "description": " 获取流程定义的 BPMN XML\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `processDefinitionId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path processDefinitionId 取流程定义列表 content[].id。响应 bpmnXml 是 XML 字符串，用于查看定义。\n\n使用同源会话。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:343`。路由登记状态：registered-in-dev。"
+                "description": " 获取流程定义的 BPMN XML\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `processDefinitionId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path processDefinitionId 取流程定义列表 content[].id。响应 bpmnXml 是 XML 字符串，用于查看定义。\n\n使用同源会话。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:347`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -6371,7 +6759,7 @@
                   ],
                   "variable": []
                 },
-                "description": " 获取流程定义列表\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `processKey`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query：name 和 processKey 可选，page 从 0 开始，size 默认 20。租户向导使用 processKey=platform_tenant_onboarding、page=0、size=100，取该 key 的定义 ID。\n\n在获准的会话中调用。租户向导使用平台活动作用域。保存示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:332`。路由登记状态：registered-in-dev。"
+                "description": " 获取流程定义列表\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `processKey`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query：name 和 processKey 可选，page 从 0 开始，size 默认 20。租户向导使用 processKey=platform_tenant_onboarding、page=0、size=100，取该 key 的定义 ID。\n\n在获准的会话中调用。租户向导使用平台活动作用域。保存示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:336`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -6829,7 +7217,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "GET /process/engine/info\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n此请求模板未配置请求体。\n\n前端调用契约：无路径或查询参数，无请求体。使用有工作流引擎读取权限的会话。engine 是引擎标识，version 是运行版本。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:310`。路由登记状态：registered-in-dev。"
+                "description": "GET /process/engine/info\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n此请求模板未配置请求体。\n\n前端调用契约：无路径或查询参数，无请求体。使用有工作流引擎读取权限的会话。engine 是引擎标识，version 是运行版本。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:314`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -6924,7 +7312,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "POST /process/fix-validation-errors\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体必填。\n\n调用契约：Body 为原始 BPMN XML。读取 fixedBpmnXml 获取规范化结果；此请求只处理内容。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:360`。路由登记状态：registered-in-dev。"
+                "description": "POST /process/fix-validation-errors\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体必填。\n\n调用契约：Body 为原始 BPMN XML。读取 fixedBpmnXml 获取规范化结果；此请求只处理内容。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:364`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -7028,7 +7416,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": " 健康检查\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n此请求模板未配置请求体。\n\n前端调用契约：无路径或查询参数，无请求体。工作流控制器可用时返回 status、message 和 Unix 毫秒时间戳 timestamp。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:318`。路由登记状态：registered-in-dev。"
+                "description": " 健康检查\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n此请求模板未配置请求体。\n\n前端调用契约：无路径或查询参数，无请求体。工作流控制器可用时返回 status、message 和 Unix 毫秒时间戳 timestamp。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:322`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -7140,7 +7528,7 @@
                   ],
                   "variable": []
                 },
-                "description": " 查询历史流程实例\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `processInstanceId`（String · 可选）。\n\n查询参数 `processKey`（String · 可选）。\n\n查询参数 `ended`（Boolean · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query 可选 processInstanceId、processKey、ended；page 从 0 开始，size 默认 20。响应 content 为历史实例摘要。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:294`。路由登记状态：registered-in-dev。"
+                "description": " 查询历史流程实例\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `processInstanceId`（String · 可选）。\n\n查询参数 `processKey`（String · 可选）。\n\n查询参数 `ended`（Boolean · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query 可选 processInstanceId、processKey、ended；page 从 0 开始，size 默认 20。响应 content 为历史实例摘要。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:298`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -7272,7 +7660,7 @@
                   ],
                   "variable": []
                 },
-                "description": "GET /process/history/tasks\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `processInstanceId`（String · 必填）。\n\n查询参数 `ended`（Boolean · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query processInstanceId 必填，取实例或历史实例列表的 id。ended 可选，page 从 0 开始，size 默认 20。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:302`。路由登记状态：registered-in-dev。"
+                "description": "GET /process/history/tasks\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `processInstanceId`（String · 必填）。\n\n查询参数 `ended`（Boolean · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query processInstanceId 必填，取实例或历史实例列表的 id。ended 可选，page 从 0 开始，size 默认 20。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:306`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -9394,7 +9782,7 @@
                     }
                   ]
                 },
-                "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取已领取任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:253`。路由登记状态：registered-in-dev。"
+                "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=approved 或 rejected，批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:253`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -9447,7 +9835,7 @@
                         }
                       ]
                     },
-                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取已领取任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
+                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=approved 或 rejected，批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
                   },
                   "header": [
                     {
@@ -9511,7 +9899,7 @@
                         }
                       ]
                     },
-                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取已领取任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
+                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=approved 或 rejected，批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
                   },
                   "header": [
                     {
@@ -9612,7 +10000,7 @@
                   ],
                   "variable": []
                 },
-                "description": " 查询任务列表（按处理人）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `processInstanceId`（String · 可选）。\n\n查询参数 `assignee`（String · 可选）。\n\n查询参数 `status`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。content[].id 为任务 ID。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:215`。路由登记状态：registered-in-dev。"
+                "description": " 查询任务列表（按处理人）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `processInstanceId`（String · 可选）。\n\n查询参数 `assignee`（String · 可选）。\n\n查询参数 `status`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。查询本人已指派待办时使用当前登录人的 assignee 和 status=assigned，已启用指派授权的流程返回本人被直接指派的有效任务，以及当前平台角色有资格办理的共享候选任务。content[].id 为任务 ID。\n\n使用同源会话。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:215`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -9675,7 +10063,7 @@
                       ],
                       "variable": []
                     },
-                    "description": " 查询任务列表（按处理人）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `processInstanceId`（String · 可选）。\n\n查询参数 `assignee`（String · 可选）。\n\n查询参数 `status`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。content[].id 为任务 ID。\n\n使用同源会话。示例使用虚构数据。"
+                    "description": " 查询任务列表（按处理人）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `processInstanceId`（String · 可选）。\n\n查询参数 `assignee`（String · 可选）。\n\n查询参数 `status`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query 可选 name、processInstanceId、assignee、status（assigned 或 unassigned）。page 从 0 开始，size 默认 20。查询本人已指派待办时使用当前登录人的 assignee 和 status=assigned，已启用指派授权的流程返回本人被直接指派的有效任务，以及当前平台角色有资格办理的共享候选任务。content[].id 为任务 ID。\n\n使用同源会话。示例使用虚构数据。"
                   },
                   "header": [
                     {
@@ -9743,7 +10131,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "POST /process/validate\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体必填。\n\n调用契约：Body 为原始 BPMN XML，Content-Type 为 application/xml，与前端校验调用一致。通过 valid 判断是否通过，warnings 提供附加信息。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:355`。路由登记状态：registered-in-dev。"
+                "description": "POST /process/validate\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体必填。\n\n调用契约：Body 为原始 BPMN XML，Content-Type 为 application/xml，与前端校验调用一致。通过 valid 判断是否通过，warnings 提供附加信息。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:359`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -9914,7 +10302,7 @@
                   ],
                   "variable": []
                 },
-                "description": "GET /sys/api-endpoints\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n查询参数 `paged`（boolean · 可选，默认 false）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query paged=true 返回分页对象。limit 默认 50，范围 1–200，offset 默认 0，范围 0–10000。name、enabled 可选。端点可按 keyword 或大写 method 筛选。\n\n保存例中的标识与定义为虚构值。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:25`。路由登记状态：registered-in-dev。"
+                "description": "GET /sys/api-endpoints\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n查询参数 `paged`（boolean · 可选，默认 false）。\n\n此请求模板未配置请求体。\n\n前端调用契约：Query paged=true 返回分页对象。limit 默认 50，范围 1–200，offset 默认 0，范围 0–10000。name、enabled 可选。端点可按 keyword 或大写 method 筛选。\n\n保存例中的标识与定义为虚构值。\n\n后台执行依赖：httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:25`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -10013,7 +10401,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"content\": [\n    {\n      \"name\": \"example_read\",\n      \"title\": \"演示读取\",\n      \"uri\": \"/example/items/{id}\",\n      \"method\": \"GET\",\n      \"enabled\": true,\n      \"id\": \"71\",\n      \"tenantId\": \"3\",\n      \"kind\": \"API_ENDPOINT\"\n    }\n  ],\n  \"totalElements\": \"1\"\n}"
+                  "body": "{\n  \"content\": [\n    {\n      \"name\": \"example_read\",\n      \"title\": \"演示读取\",\n      \"uri\": \"/example/items/{id}\",\n      \"method\": \"GET\",\n      \"enabled\": true,\n      \"id\": \"71\",\n      \"tenantId\": \"3\",\n      \"kind\": \"API_ENDPOINT\",\n      \"httpResource\": {\n        \"status\": \"UNREGISTERED\",\n        \"attributesAvailable\": false,\n        \"variants\": []\n      }\n    }\n  ],\n  \"totalElements\": \"1\"\n}"
                 },
                 {
                   "id": "b371ceb2-7eff-5f82-925b-c1f27e2c0f7c",
@@ -10111,7 +10499,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "[\n  {\n    \"name\": \"example_read\",\n    \"title\": \"演示读取\",\n    \"uri\": \"/example/items/{id}\",\n    \"method\": \"GET\",\n    \"enabled\": true,\n    \"id\": \"71\",\n    \"tenantId\": \"3\",\n    \"kind\": \"API_ENDPOINT\"\n  }\n]"
+                  "body": "[\n  {\n    \"name\": \"example_read\",\n    \"title\": \"演示读取\",\n    \"uri\": \"/example/items/{id}\",\n    \"method\": \"GET\",\n    \"enabled\": true,\n    \"id\": \"71\",\n    \"tenantId\": \"3\",\n    \"kind\": \"API_ENDPOINT\",\n    \"httpResource\": {\n      \"status\": \"UNREGISTERED\",\n      \"attributesAvailable\": false,\n      \"variants\": []\n    }\n  }\n]"
                 }
               ],
               "event": [
@@ -10120,7 +10508,26 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"资源目录响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(Array.isArray(body) ? body : body.content).to.be.an(\"array\"); });"
+                      "pm.test(\"资源目录响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(Array.isArray(body) ? body : body.content).to.be.an(\"array\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  const endpoints = Array.isArray(body) ? body : body.content;",
+                      "  for (const endpoint of endpoints) {",
+                      "    for (const variant of endpoint.httpResource.variants) {",
+                      "      for (const group of [variant, ...variant.executionCommands]) {",
+                      "        for (const operation of [group.tenantOperation, group.platformOperation]) if (operation) check(operation, operation.executionPoint);",
+                      "      }",
+                      "    }",
+                      "  }",
+                      "});"
                     ]
                   }
                 }
@@ -10360,7 +10767,7 @@
                     }
                   ]
                 },
-                "description": "GET /sys/api-endpoints/{id}\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取同类目录记录的 ID。读取所选记录，无查询参数或请求体。\n\n保存例中的标识与定义为虚构值。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:26`。路由登记状态：registered-in-dev。"
+                "description": "GET /sys/api-endpoints/{id}\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取同类目录记录的 ID。读取所选记录，无查询参数或请求体。\n\n保存例中的标识与定义为虚构值。\n\n后台执行依赖：httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:26`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -10405,7 +10812,45 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"name\": \"example_read\",\n  \"title\": \"演示读取\",\n  \"uri\": \"/example/items/{id}\",\n  \"method\": \"GET\",\n  \"enabled\": true,\n  \"id\": \"71\",\n  \"tenantId\": \"3\",\n  \"kind\": \"API_ENDPOINT\"\n}"
+                  "body": "{\n  \"name\": \"example_read\",\n  \"title\": \"演示读取\",\n  \"uri\": \"/example/items/{id}\",\n  \"method\": \"GET\",\n  \"enabled\": true,\n  \"id\": \"71\",\n  \"tenantId\": \"3\",\n  \"kind\": \"API_ENDPOINT\",\n  \"httpResource\": {\n    \"status\": \"UNREGISTERED\",\n    \"attributesAvailable\": false,\n    \"variants\": []\n  }\n}"
+                },
+                {
+                  "id": "55d4ccfa-0956-5369-a569-d740700f1a76",
+                  "name": "提交生成所需服务（响应字段节选，虚构 ID）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/sys/api-endpoints/71",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "sys",
+                        "api-endpoints",
+                        "71"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "GET /sys/api-endpoints/{id}\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取同类目录记录的 ID。读取所选记录，无查询参数或请求体。\n\n保存例中的标识与定义为虚构值。\n\n后台执行依赖：httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"71\",\n  \"kind\": \"API_ENDPOINT\",\n  \"method\": \"POST\",\n  \"uri\": \"/demo/export-usage/commit/generate\",\n  \"httpResource\": {\n    \"variants\": [\n      {\n        \"method\": \"POST\",\n        \"template\": \"/demo/export-usage/commit/generate\",\n        \"platformOperation\": {\n          \"executionPoint\": \"demo.usage.native.platform.generate.commit\",\n          \"workloadDependencies\": [\n            {\n              \"executionPoint\": \"demo.usage.native.platform.generate.commit\",\n              \"workloadCode\": \"demo-generator\",\n              \"displayName\": \"测试数据生成服务\",\n              \"phase\": \"SUBMIT\"\n            }\n          ]\n        },\n        \"executionCommands\": []\n      }\n    ]\n  }\n}"
                 }
               ],
               "event": [
@@ -10414,7 +10859,26 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"资源目录响应符合契约\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a(\"string\"); });"
+                      "pm.test(\"资源目录响应符合契约\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a(\"string\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  const endpoints = [body];",
+                      "  for (const endpoint of endpoints) {",
+                      "    for (const variant of endpoint.httpResource.variants) {",
+                      "      for (const group of [variant, ...variant.executionCommands]) {",
+                      "        for (const operation of [group.tenantOperation, group.platformOperation]) if (operation) check(operation, operation.executionPoint);",
+                      "      }",
+                      "    }",
+                      "  }",
+                      "});"
                     ]
                   }
                 }
@@ -10791,7 +11255,7 @@
                     }
                   ]
                 },
-                "description": "GET /sys/api-endpoints/{id}/edit\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取同类目录记录的 ID。读取编辑表单所需记录，无查询参数或请求体。\n\n保存例中的标识与定义为虚构值。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:27`。路由登记状态：registered-in-dev。"
+                "description": "GET /sys/api-endpoints/{id}/edit\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取同类目录记录的 ID。读取编辑表单所需记录，无查询参数或请求体。\n\n保存例中的标识与定义为虚构值。\n\n后台执行依赖：httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/ApiEndpointController.java:27`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -10837,7 +11301,7 @@
                       "value": "no-store"
                     }
                   ],
-                  "body": "{\n  \"name\": \"example_read\",\n  \"title\": \"演示读取\",\n  \"uri\": \"/example/items/{id}\",\n  \"method\": \"GET\",\n  \"enabled\": true,\n  \"id\": \"71\",\n  \"tenantId\": \"3\",\n  \"kind\": \"API_ENDPOINT\"\n}"
+                  "body": "{\n  \"name\": \"example_read\",\n  \"title\": \"演示读取\",\n  \"uri\": \"/example/items/{id}\",\n  \"method\": \"GET\",\n  \"enabled\": true,\n  \"id\": \"71\",\n  \"tenantId\": \"3\",\n  \"kind\": \"API_ENDPOINT\",\n  \"httpResource\": {\n    \"status\": \"UNREGISTERED\",\n    \"attributesAvailable\": false,\n    \"variants\": []\n  }\n}"
                 }
               ],
               "event": [
@@ -10846,7 +11310,26 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"资源目录响应符合契约\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a(\"string\"); });"
+                      "pm.test(\"资源目录响应符合契约\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.be.a(\"string\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  const endpoints = [body];",
+                      "  for (const endpoint of endpoints) {",
+                      "    for (const variant of endpoint.httpResource.variants) {",
+                      "      for (const group of [variant, ...variant.executionCommands]) {",
+                      "        for (const operation of [group.tenantOperation, group.platformOperation]) if (operation) check(operation, operation.executionPoint);",
+                      "      }",
+                      "    }",
+                      "  }",
+                      "});"
                     ]
                   }
                 }
@@ -11986,7 +12469,7 @@
                     }
                   ]
                 },
-                "description": "GET /sys/menus/{id}/api-dependencies\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取菜单或按钮目录中的记录 ID。GET 返回 revision、declared、scope、endpoints、links、optionalGestureEndpointIds 和 executionProvidedByReference。links 的验证字段用于展示。\n\n保存示例使用虚构标识。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:76`。路由登记状态：registered-in-dev。"
+                "description": "GET /sys/menus/{id}/api-dependencies\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取菜单或按钮目录中的记录 ID。GET 返回 revision、declared、scope、endpoints、links、optionalGestureEndpointIds 和 executionProvidedByReference。links 的验证字段用于展示。\n\n保存示例使用虚构标识。\n\n后台执行依赖：httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:76`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -12041,7 +12524,26 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"引用管理响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.links).to.be.an(\"array\"); });"
+                      "pm.test(\"引用管理响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.links).to.be.an(\"array\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  const endpoints = body.endpoints;",
+                      "  for (const endpoint of endpoints) {",
+                      "    for (const variant of endpoint.httpResource.variants) {",
+                      "      for (const group of [variant, ...variant.executionCommands]) {",
+                      "        for (const operation of [group.tenantOperation, group.platformOperation]) if (operation) check(operation, operation.executionPoint);",
+                      "      }",
+                      "    }",
+                      "  }",
+                      "});"
                     ]
                   }
                 }
@@ -13305,7 +13807,7 @@
                     }
                   ]
                 },
-                "description": "GET /sys/menus/{id}/usage-references\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 为源页面菜单 ID。GET 返回 revision、references、targets、endpoints、candidates、incoming 和 sources。candidates 供前端选择，incoming 仅展示被引用关系。\n\n保存示例使用虚构标识。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:81`。路由登记状态：registered-in-dev。"
+                "description": "GET /sys/menus/{id}/usage-references\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 为源页面菜单 ID。GET 返回 revision、references、targets、endpoints、candidates、incoming 和 sources。candidates 供前端选择，incoming 仅展示被引用关系。\n\n保存示例使用虚构标识。\n\n后台执行依赖：httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/menu/MenuController.java:81`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -13360,7 +13862,26 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"引用管理响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); for (const field of [\"references\",\"targets\",\"endpoints\",\"candidates\",\"incoming\",\"sources\"]) pm.expect(body[field],field).to.be.an(\"array\"); });"
+                      "pm.test(\"引用管理响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); for (const field of [\"references\",\"targets\",\"endpoints\",\"candidates\",\"incoming\",\"sources\"]) pm.expect(body[field],field).to.be.an(\"array\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  const endpoints = body.endpoints;",
+                      "  for (const endpoint of endpoints) {",
+                      "    for (const variant of endpoint.httpResource.variants) {",
+                      "      for (const group of [variant, ...variant.executionCommands]) {",
+                      "        for (const operation of [group.tenantOperation, group.platformOperation]) if (operation) check(operation, operation.executionPoint);",
+                      "      }",
+                      "    }",
+                      "  }",
+                      "});"
                     ]
                   }
                 }
@@ -16839,7 +17360,7 @@
                     }
                   ]
                 },
-                "description": "GET /sys/roles/{id}/navigation-grants\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 为角色 ID。响应 revision 对应 expectedRevision，catalogRevision 对应同名字段，businessRevision 用于含业务权限修改时的 expectedBusinessRevision。nodes 和 selectedKeys 用于编辑界面。\n\n示例值为虚构数据，实际请求使用同一角色的最新读取结果。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleNavigationGrantController.java:15`。路由登记状态：registered-in-dev。"
+                "description": "GET /sys/roles/{id}/navigation-grants\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 为角色 ID。响应 revision 对应 expectedRevision，catalogRevision 对应同名字段，businessRevision 用于含业务权限修改时的 expectedBusinessRevision。nodes 和 selectedKeys 用于编辑界面。\n\n示例值为虚构数据，实际请求使用同一角色的最新读取结果。\n\n后台执行依赖：nodes[].workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleNavigationGrantController.java:15`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -16886,6 +17407,45 @@
                     }
                   ],
                   "body": "{\n  \"revision\": \"4\",\n  \"catalogRevision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"nodes\": [],\n  \"selectedKeys\": [],\n  \"businessPermissionIds\": [\n    \"19\"\n  ],\n  \"businessRevision\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"standalonePermissionIds\": [\n    \"19\"\n  ]\n}"
+                },
+                {
+                  "id": "222b8189-6517-5ff0-bef7-6f8c3a2fa74b",
+                  "name": "提交生成所需服务（响应字段节选，虚构 ID）",
+                  "code": 200,
+                  "status": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/sys/roles/7/navigation-grants",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "sys",
+                        "roles",
+                        "7",
+                        "navigation-grants"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "description": "GET /sys/roles/{id}/navigation-grants\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 为角色 ID。响应 revision 对应 expectedRevision，catalogRevision 对应同名字段，businessRevision 用于含业务权限修改时的 expectedBusinessRevision。nodes 和 selectedKeys 用于编辑界面。\n\n示例值为虚构数据，实际请求使用同一角色的最新读取结果。\n\n后台执行依赖：nodes[].workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。"
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "body": "{\n  \"revision\": \"4\",\n  \"catalogRevision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"nodes\": [\n    {\n      \"key\": \"UI_ACTION:31\",\n      \"title\": \"生成测试数据\",\n      \"workloadDependencies\": [\n        {\n          \"executionPoint\": \"demo.usage.native.platform.generate.commit\",\n          \"workloadCode\": \"demo-generator\",\n          \"displayName\": \"测试数据生成服务\",\n          \"phase\": \"SUBMIT\"\n        }\n      ]\n    }\n  ],\n  \"selectedKeys\": [],\n  \"businessPermissionIds\": [\n    \"19\"\n  ],\n  \"businessRevision\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n  \"standalonePermissionIds\": [\n    \"19\"\n  ]\n}"
                 }
               ],
               "event": [
@@ -16894,7 +17454,19 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"角色授权响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an(\"array\"); });"
+                      "pm.test(\"角色授权响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an(\"array\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  for (const node of body.nodes) check(node);",
+                      "});"
                     ]
                   }
                 }
@@ -16943,7 +17515,7 @@
                     }
                   ]
                 },
-                "description": "PUT /sys/roles/{id}/navigation-grants\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\nJSON 请求体必填。\n\nJSON 字段（Java 类型及源码声明）\n- `commandId`：`UUID`\n- `expectedRevision`：`String`\n- `catalogRevision`：`String`\n- `addKeys`：`Set<String>`\n- `removeKeys`：`Set<String>`\n- `businessConditions`：`List<com.tiny.platform.identityaccess.application.dto.role.GrantConditionBatchCommand.Addition>`\n- `removeBusinessPermissionIds`：`List<Long>`\n- `explicitBusinessPermissionIds`：`Set<Long>`\n- `expectedBusinessRevision`：`String`\n- `sharedScopes`：`List<SharedScope>`\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n前端调用契约：Path id 为角色 ID。响应 revision 对应 expectedRevision，catalogRevision 对应同名字段，businessRevision 用于含业务权限修改时的 expectedBusinessRevision。nodes 和 selectedKeys 用于编辑界面。 Body 必填 commandId、expectedRevision、catalogRevision、addKeys、removeKeys，增删键须互斥，节点 key 取同次读取。修改业务权限时按需传 businessConditions、removeBusinessPermissionIds 和 expectedBusinessRevision。explicitBusinessPermissionIds 用于明确业务选项，sharedScopes 仅在编辑器显式配置共享范围时携带。 使用本次编辑的 UUID 作为 commandId，同一意图重试时复用，重新编辑时换新。提交需要当前会话的 CSRF。\n\n示例值为虚构数据，实际请求使用同一角色的最新读取结果。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleNavigationGrantController.java:16`。路由登记状态：registered-in-dev。"
+                "description": "PUT /sys/roles/{id}/navigation-grants\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\nJSON 请求体必填。\n\nJSON 字段（Java 类型及源码声明）\n- `commandId`：`UUID`\n- `expectedRevision`：`String`\n- `catalogRevision`：`String`\n- `addKeys`：`Set<String>`\n- `removeKeys`：`Set<String>`\n- `businessConditions`：`List<com.tiny.platform.identityaccess.application.dto.role.GrantConditionBatchCommand.Addition>`\n- `removeBusinessPermissionIds`：`List<Long>`\n- `explicitBusinessPermissionIds`：`Set<Long>`\n- `expectedBusinessRevision`：`String`\n- `sharedScopes`：`List<SharedScope>`\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n前端调用契约：Path id 为角色 ID。响应 revision 对应 expectedRevision，catalogRevision 对应同名字段，businessRevision 用于含业务权限修改时的 expectedBusinessRevision。nodes 和 selectedKeys 用于编辑界面。 Body 必填 commandId、expectedRevision、catalogRevision、addKeys、removeKeys，增删键须互斥，节点 key 取同次读取。修改业务权限时按需传 businessConditions、removeBusinessPermissionIds 和 expectedBusinessRevision。explicitBusinessPermissionIds 用于明确业务选项，sharedScopes 仅在编辑器显式配置共享范围时携带。 使用本次编辑的 UUID 作为 commandId，同一意图重试时复用，重新编辑时换新。提交需要当前会话的 CSRF。\n\n示例值为虚构数据，实际请求使用同一角色的最新读取结果。\n\n后台执行依赖：nodes[].workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/role/RoleNavigationGrantController.java:16`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -17081,7 +17653,19 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"角色授权响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an(\"array\"); });"
+                      "pm.test(\"角色授权响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.catalogRevision).to.match(/^[0-9a-f]{64}$/); pm.expect(body.nodes).to.be.an(\"array\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  for (const node of body.nodes) check(node);",
+                      "});"
                     ]
                   }
                 }
@@ -18672,7 +19256,7 @@
                     }
                   ]
                 },
-                "description": "GET /sys/ui-actions/{id}/api-dependencies\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取菜单或按钮目录中的记录 ID。GET 返回 revision、declared、scope、endpoints、links、optionalGestureEndpointIds 和 executionProvidedByReference。links 的验证字段用于展示。\n\n保存示例使用虚构标识。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionController.java:33`。路由登记状态：registered-in-dev。"
+                "description": "GET /sys/ui-actions/{id}/api-dependencies\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n路径参数\n- `id`（必填 · Java 类型 long）\n\n此请求模板未配置请求体。\n\n前端调用契约：Path id 取菜单或按钮目录中的记录 ID。GET 返回 revision、declared、scope、endpoints、links、optionalGestureEndpointIds 和 executionProvidedByReference。links 的验证字段用于展示。\n\n保存示例使用虚构标识。\n\n后台执行依赖：httpResource.variants[] 的 tenantOperation、platformOperation 及 executionCommands[] 中各作用域操作的 workloadDependencies 是只读数组，每项包含 executionPoint、workloadCode、displayName、phase。SUBMIT 表示提交业务命令时需要该后台身份。空数组表示没有已核实的声明，旧版响应可能缺此字段。服务的实时授权由后台独立判断。\n\n实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/resource/UiActionController.java:33`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -18727,7 +19311,26 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"引用管理响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.links).to.be.an(\"array\"); });"
+                      "pm.test(\"引用管理响应符合契约\", () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.revision).to.be.a(\"string\"); pm.expect(body.links).to.be.an(\"array\"); });",
+                      "pm.test(\"后台依赖按执行点返回只读声明\", () => {",
+                      "  const body = pm.response.json();",
+                      "  function check(owner, point) {",
+                      "    pm.expect(owner.workloadDependencies).to.be.an(\"array\");",
+                      "    for (const dependency of owner.workloadDependencies) {",
+                      "      for (const key of [\"executionPoint\", \"workloadCode\", \"displayName\"]) pm.expect(dependency[key], key).to.be.a(\"string\").and.not.empty;",
+                      "      pm.expect(dependency.phase).to.eql(\"SUBMIT\");",
+                      "      if (point !== undefined) pm.expect(dependency.executionPoint).to.eql(point);",
+                      "    }",
+                      "  }",
+                      "  const endpoints = body.endpoints;",
+                      "  for (const endpoint of endpoints) {",
+                      "    for (const variant of endpoint.httpResource.variants) {",
+                      "      for (const group of [variant, ...variant.executionCommands]) {",
+                      "        for (const operation of [group.tenantOperation, group.platformOperation]) if (operation) check(operation, operation.executionPoint);",
+                      "      }",
+                      "    }",
+                      "  }",
+                      "});"
                     ]
                   }
                 }

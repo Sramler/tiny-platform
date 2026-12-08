@@ -1,0 +1,28 @@
+$kind: http-request
+id: e613e10f-9082-5544-b63b-78930449d089
+name: 1. 刷新令牌轮转：POST /oauth2/token
+description: 使用本地私有机密客户端和已签发的刷新令牌。开启 allowWrites 后运行。
+url: "{{baseUrl}}/oauth2/token"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: urlencoded
+  content:
+    grant_type: refresh_token
+    refresh_token: "{{oauthInitialRefreshToken}}"
+auth:
+  type: basic
+  credentials:
+    username: "{{oauthRegressionClientId}}"
+    password: "{{oauthRegressionClientSecret}}"
+scripts:
+  - type: beforeRequest
+    code: if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("刷新令牌轮转", () => { pm.response.to.have.status(200);  });
+      pm.test('刷新返回新的 Access Token 和 Refresh Token', () => { const token = pm.response.json(); pm.expect(token.access_token).to.be.a('string').and.not.empty; pm.expect(token.refresh_token).to.be.a('string').and.not.empty; pm.expect(token.refresh_token).to.not.eql(pm.variables.get('oauthInitialRefreshToken')); });
+    language: text/javascript
+order: 1000

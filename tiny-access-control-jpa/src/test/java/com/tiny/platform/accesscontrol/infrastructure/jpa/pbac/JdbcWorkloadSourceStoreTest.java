@@ -53,7 +53,7 @@ class JdbcWorkloadSourceStoreTest {
             if(statement.contains("FROM pbac_workload_source_head"))return List.of(Map.of("current_source_id",headId,"current_generation",headGeneration));
             if(statement.contains("FROM pbac_workload_source WHERE")){
                 var row=new HashMap<String,Object>();row.put("source_id",proof.sourceId());row.put("principal_id",proof.principalId());row.put("generation",proof.generation());
-                row.put("credential_digest",proof.credentialDigest());row.put("starts_at",LocalDateTime.ofInstant(proof.startsAt(),ZoneOffset.UTC));row.put("ends_at",LocalDateTime.ofInstant(proof.endsAt(),ZoneOffset.UTC));
+                row.put("credential_digest",proof.credentialDigest());row.put("starts_at",LocalDateTime.ofInstant(proof.startsAt(),ZoneOffset.UTC));row.put("ends_at",proof.endsAt()==null?null:LocalDateTime.ofInstant(proof.endsAt(),ZoneOffset.UTC));
                 row.put("status",status);row.put("revision",status.equals("ACTIVE")?1L:2L);row.put("approval_receipt_id",proof.approvalReceiptId());row.put("definition_sha256",proof.definitionSha256());return List.of(row);
             }
             if(statement.contains("FROM pbac_workload_source_approval_receipt"))return validApproval?List.of(Map.of("source_id",proof.sourceId(),"definition_sha256",proof.definitionSha256(),"proposer_id",1481L,"approver_id",3289L)):List.of();
@@ -80,6 +80,45 @@ class JdbcWorkloadSourceStoreTest {
         }
         var jdbc=new FakeJdbc();jdbc.status="REVOKED";assertThrows(AccessDeniedException.class,()->store(jdbc).verify(jdbc.proof,start.plusSeconds(1)));
     }
+    @Test void standingPlatformGenerationStillRequiresCurrentIndependentApproval() {
+        var jdbc = new FakeJdbc();
+        var prior = jdbc.proof;
+        var proof = new Proof(prior.sourceId(),"demo-generator",1,prior.definitionSha256(),prior.credentialDigest(),start,null,prior.approvalReceiptId());
+        var generate = new Grant(0,"PLATFORM",null,"platform:demo:usage:generate","dataset",grants().getFirst().conditionDocument());
+        jdbc.definitions = List.of(generate);
+        var sha = JdbcWorkloadSourceStore.definitionSha256(proof,jdbc.definitions);
+        jdbc.proof = new Proof(proof.sourceId(),proof.principalId(),1,sha,proof.credentialDigest(),start,null,proof.approvalReceiptId());
+        var store = store(jdbc);
+        assertEquals(jdbc.proof,store.verify(jdbc.proof,end.plusSeconds(1)).proof());
+        assertThrows(AccessDeniedException.class,()->store.verify(jdbc.proof,start.minusNanos(1)));
+        assertThrows(AccessDeniedException.class,()->JdbcWorkloadSourceStore.definitionSha256(proof,grants()));
+        jdbc.validApproval = false;
+        assertThrows(AccessDeniedException.class,()->store.verify(jdbc.proof,end.plusSeconds(1)));
+        jdbc.validApproval = true;
+        jdbc.status = "REVOKED";
+        assertThrows(AccessDeniedException.class,()->store.verify(jdbc.proof,end.plusSeconds(1)));
+    }
+    @Test void standingExportPreservesPlatformActionsAndIndependentApproval() {
+        var jdbc = new FakeJdbc();
+        var prior = jdbc.proof;
+        var proof = new Proof(prior.sourceId(), "export-worker", 1, prior.definitionSha256(),
+                prior.credentialDigest(), start, null, prior.approvalReceiptId());
+        var actions = List.of("submit", "execute", "publish", "download", "field", "usage-row");
+        jdbc.definitions = java.util.stream.IntStream.range(0, actions.size()).mapToObj(i ->
+                new Grant(i, "PLATFORM", null, "platform:export:" + actions.get(i),
+                        i == 5 ? "native-export-usage" : "native-export-job", grants().getFirst().conditionDocument())).toList();
+        var digest = JdbcWorkloadSourceStore.definitionSha256(proof, jdbc.definitions);
+        jdbc.proof = new Proof(proof.sourceId(), proof.principalId(), 1, digest, proof.credentialDigest(),
+                start, null, proof.approvalReceiptId());
+        assertEquals(jdbc.proof, store(jdbc).readCurrent("export-worker", end.plusSeconds(1)).proof());
+        var broadened = new ArrayList<>(jdbc.definitions);
+        broadened.add(new Grant(6, "PLATFORM", null, "platform:export:user-row",
+                "native-export-user", grants().getFirst().conditionDocument()));
+        assertThrows(AccessDeniedException.class, () -> JdbcWorkloadSourceStore.definitionSha256(proof, broadened));
+        jdbc.validApproval = false;
+        assertThrows(AccessDeniedException.class, () -> store(jdbc).readCurrent("export-worker", end.plusSeconds(1)));
+    }
+
     @Test void alteredGrantDefinitionsCannotBorrowStoredDefinitionHash(){
         var jdbc=new FakeJdbc();jdbc.definitions=List.of(new Grant(0,"PLATFORM",null,"test:another-action","TASK",grants().getFirst().conditionDocument()));
         assertThrows(AccessDeniedException.class,()->store(jdbc).verify(jdbc.proof,start.plusSeconds(1)));

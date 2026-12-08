@@ -144,7 +144,7 @@ export function complete(source, runtime) {
   }
   add('GET', '/.well-known/oauth-protected-resource/{resourcePath}', 'OAuth2ProtectedResourceMetadataFilter', 'filter-registered-in-dev',
     '资源路径元数据模板；resourcePath 可含多段路径。', { protocol: true });
-  for (const [path, filter] of [['/auth/login', 'UsernamePasswordAuthenticationFilter'], ['/auth/logout', 'LogoutFilter']]) {
+  for (const [path, filter] of [['/login', 'UsernamePasswordAuthenticationFilter'], ['/auth/logout', 'LogoutFilter']]) {
     add('POST', path, filter, 'filter-registered-in-dev', '表单会话认证协议，使用 CSRF 和 Cookie jar。',
       { source: config + 'DefaultSecurityConfig.java', protocol: true });
   }

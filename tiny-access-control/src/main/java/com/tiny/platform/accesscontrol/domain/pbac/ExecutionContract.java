@@ -4,7 +4,13 @@ import java.util.*;
 
 /** Executable implementation and trustworthy fact types. Contains no customer permission or ALLOW rule. */
 public record ExecutionContract(String resourceType, Set<String> executionPoints, AttributeSchema attributeSchema, FieldAccess.Capabilities fieldCapabilities,
-        Map<String,List<Set<String>>> entryChecks, Map<String,Map<String,ConditionalChecks>> conditionalChecks) {
+        Map<String,List<Set<String>>> entryChecks, Map<String,Map<String,ConditionalChecks>> conditionalChecks,
+        List<WorkloadDependency> workloadDependencies) {
+    public ExecutionContract(String resourceType, Set<String> executionPoints, AttributeSchema attributeSchema,
+            FieldAccess.Capabilities fieldCapabilities, Map<String,List<Set<String>>> entryChecks,
+            Map<String,Map<String,ConditionalChecks>> conditionalChecks) {
+        this(resourceType, executionPoints, attributeSchema, fieldCapabilities, entryChecks, conditionalChecks, List.of());
+    }
     public ExecutionContract(String resourceType, Set<String> executionPoints, AttributeSchema attributeSchema) {this(resourceType,executionPoints,attributeSchema,null,Map.of(),Map.of());}
     public ExecutionContract(String resourceType, Set<String> executionPoints, AttributeSchema attributeSchema, FieldAccess.Capabilities fieldCapabilities) {this(resourceType,executionPoints,attributeSchema,fieldCapabilities,Map.of(),Map.of());}
     public ExecutionContract(String resourceType, Set<String> executionPoints, AttributeSchema attributeSchema, FieldAccess.Capabilities fieldCapabilities, Map<String,List<Set<String>>> entryChecks) {this(resourceType,executionPoints,attributeSchema,fieldCapabilities,entryChecks,Map.of());}
@@ -44,6 +50,14 @@ public record ExecutionContract(String resourceType, Set<String> executionPoints
             conditions.put(point,Map.copyOf(copy));
         });
         conditionalChecks=Map.copyOf(conditions);
+        workloadDependencies = List.copyOf(workloadDependencies);
+        var seen = new HashSet<List<String>>();
+        for (var dependency : workloadDependencies) {
+            if (!ownedPoints.contains(dependency.executionPoint()))
+                throw new IllegalArgumentException("Workload dependency must belong to an owned execution point");
+            if (!seen.add(List.of(dependency.executionPoint(), dependency.workloadCode(), dependency.phase().name())))
+                throw new IllegalArgumentException("Duplicate workload dependency");
+        }
     }
 
     /** Unconditional checks for the requesting subject. Conditional branches are declared separately;
@@ -55,13 +69,13 @@ public record ExecutionContract(String resourceType, Set<String> executionPoints
         var checks=new HashMap<String,List<Set<String>>>();
         checks.putAll(entryChecks);
         for(String point:reviewedPoints)checks.put(point,List.of(Set.of(point)));
-        return new ExecutionContract(resourceType,executionPoints,attributeSchema,fieldCapabilities,checks,conditionalChecks);
+        return new ExecutionContract(resourceType,executionPoints,attributeSchema,fieldCapabilities,checks,conditionalChecks,workloadDependencies);
     }
 
     /** OR between alternatives, AND within each alternative. Values are execution points, never permission codes. */
     public ExecutionContract withEntryChecks(String point,List<Set<String>> alternatives) {
         var checks=new HashMap<>(entryChecks);checks.put(point,alternatives);
-        return new ExecutionContract(resourceType,executionPoints,attributeSchema,fieldCapabilities,checks,conditionalChecks);
+        return new ExecutionContract(resourceType,executionPoints,attributeSchema,fieldCapabilities,checks,conditionalChecks,workloadDependencies);
     }
 
     /** A real server-selected branch; never a caller-selected authorization alternative or an automatic grant. */
@@ -84,7 +98,28 @@ public record ExecutionContract(String resourceType, Set<String> executionPoints
         if(branches.putIfAbsent(variant,new ConditionalChecks(when,alternatives))!=null)
             throw new IllegalArgumentException("Duplicate conditional check variant");
         result.put(point,Map.copyOf(branches));
-        return new ExecutionContract(resourceType,executionPoints,attributeSchema,fieldCapabilities,entryChecks,result);
+        return new ExecutionContract(resourceType,executionPoints,attributeSchema,fieldCapabilities,entryChecks,result,workloadDependencies);
+    }
+
+    /** The stage at which an entry requires the named workload identity. */
+    public enum WorkloadPhase { SUBMIT }
+
+    /** Module-owned execution metadata. Grants and live workload availability are evaluated separately. */
+    public record WorkloadDependency(String executionPoint, String workloadCode, String displayName, WorkloadPhase phase) {
+        public WorkloadDependency {
+            PolicyModel.requireText(executionPoint, "execution point");
+            PolicyModel.requireText(displayName, "workload display name");
+            if (workloadCode == null || workloadCode.length() > 64 || !workloadCode.matches("[a-z][a-z0-9]*(?:-[a-z0-9]+)*"))
+                throw new IllegalArgumentException("Canonical workload principal id required");
+            Objects.requireNonNull(phase, "workload phase");
+        }
+    }
+
+    public ExecutionContract withWorkloadDependency(WorkloadDependency dependency) {
+        var dependencies = new ArrayList<>(workloadDependencies);
+        dependencies.add(dependency);
+        return new ExecutionContract(resourceType, executionPoints, attributeSchema, fieldCapabilities,
+            entryChecks, conditionalChecks, dependencies);
     }
 
     public record Module(String id, Collection<ExecutionContract> operations) {

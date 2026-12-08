@@ -13,7 +13,9 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 /** Reads only independently approved source generations; legacy grants are never a fallback. */
 public final class JdbcWorkloadSourceStore {
     public record Proof(String sourceId,String principalId,long generation,String definitionSha256,
-                        String credentialDigest,Instant startsAt,Instant endsAt,String approvalReceiptId) {}
+                        String credentialDigest,Instant startsAt,Instant endsAt,String approvalReceiptId) {
+        public Instant authorityBoundary() { return endsAt == null ? Instant.MAX : endsAt; }
+    }
     public record Grant(int ordinal,String scopeType,Long scopeId,String action,String resourceType,String conditionDocument) {}
     /** Constructed only after the source, immutable approval receipt and definition digest are verified. */
     public static final class Source {
@@ -34,7 +36,7 @@ public final class JdbcWorkloadSourceStore {
                 var condition=GrantSourceConditions.decode(row.conditionDocument());
                 operation.attributeSchema().validate(condition);
                 var authorization=new PolicyModel.SourceAuthorization("workload-approval:"+proof.approvalReceiptId(),scope,action,row.resourceType(),List.of());
-                result.add(new PolicyModel.Grant("workload-source:"+proof.sourceId()+":"+row.ordinal(),proof.sourceId(),subject,scope,action,row.resourceType(),condition,proof.startsAt(),proof.endsAt(),authorization));
+                result.add(new PolicyModel.Grant("workload-source:"+proof.sourceId()+":"+row.ordinal(),proof.sourceId(),subject,scope,action,row.resourceType(),condition,proof.startsAt(),proof.authorityBoundary(),authorization));
             }
             return List.copyOf(result);
         }
@@ -62,7 +64,7 @@ public final class JdbcWorkloadSourceStore {
         var proof=new Proof(r.get("source_id").toString(),r.get("principal_id").toString(),((Number)r.get("generation")).longValue(),r.get("definition_sha256").toString(),r.get("credential_digest").toString(),instant(r.get("starts_at")),instant(r.get("ends_at")),r.get("approval_receipt_id").toString());
         validate(proof);
         if(!principal.equals(proof.principalId())||generation!=proof.generation()||!"ACTIVE".equals(r.get("status"))||((Number)r.get("revision")).longValue()!=1
-            ||now.isBefore(proof.startsAt())||!now.isBefore(proof.endsAt())||original!=null&&!original.equals(proof)) throw denied();
+            ||now.isBefore(proof.startsAt())||!now.isBefore(proof.authorityBoundary())||original!=null&&!original.equals(proof)) throw denied();
         var approvals=jdbc.queryForList("SELECT source_id,definition_sha256,proposer_id,approver_id FROM pbac_workload_source_approval_receipt WHERE receipt_id=? FOR SHARE",proof.approvalReceiptId());
         if(approvals.size()!=1) throw denied();
         var approval=approvals.getFirst();
@@ -74,10 +76,32 @@ public final class JdbcWorkloadSourceStore {
         catch(RuntimeException invalidDefinition) { throw denied(); }
         return new Source(proof,grants);
     }
+    private static final Set<String> PLATFORM_EXPORT_ACTIONS = Set.of(
+            "platform:export:submit", "platform:export:execute", "platform:export:publish",
+            "platform:export:download", "platform:export:field", "platform:export:usage-row");
+
+    public static boolean supportsStandingSource(String principal, List<Grant> grants) {
+        if (grants.stream().anyMatch(grant -> !"PLATFORM".equals(grant.scopeType()) || grant.scopeId() != null)) {
+            return false;
+        }
+        return switch (principal) {
+            case "demo-generator" -> grants.size() == 1 && "platform:demo:usage:generate".equals(grants.getFirst().action());
+            case "export-worker" -> {
+                var actions = new HashSet<>(grants.stream().map(Grant::action).toList());
+                var testDataActions = new HashSet<>(PLATFORM_EXPORT_ACTIONS);
+                testDataActions.remove("platform:export:field");
+                yield actions.size() == grants.size()
+                        && (PLATFORM_EXPORT_ACTIONS.equals(actions) || testDataActions.equals(actions));
+            }
+            default -> false;
+        };
+    }
+
     /** Canonical reviewed definition, shared with the sole formal publication command. */
     public static String definitionSha256(Proof proof,List<Grant> grants) {
         validate(proof);
         if(grants==null||grants.isEmpty()||grants.size()>128) throw denied();
+        if (proof.endsAt() == null && !supportsStandingSource(proof.principalId(), grants)) throw denied();
         var codec=new PolicyReleaseCodec();var canonical=new ArrayList<Object>();
         int ordinal=0;
         for(var grant:grants) {
@@ -87,7 +111,7 @@ public final class JdbcWorkloadSourceStore {
             canonical.add(Arrays.asList(grant.ordinal(),grant.scopeType(),grant.scopeId(),grant.action(),grant.resourceType(),HexFormat.of().formatHex(codec.encodeCondition(condition))));
         }
         try {
-            var definition=List.of(proof.sourceId(),proof.principalId(),proof.generation(),proof.credentialDigest(),proof.startsAt().toString(),proof.endsAt().toString(),proof.approvalReceiptId(),canonical);
+            var definition=List.of(proof.sourceId(),proof.principalId(),proof.generation(),proof.credentialDigest(),proof.startsAt().toString(),proof.endsAt() == null ? "UNTIL_REVOKED" : proof.endsAt().toString(),proof.approvalReceiptId(),canonical);
             byte[] bytes=new tools.jackson.databind.ObjectMapper().writeValueAsBytes(definition);
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
         } catch(java.security.NoSuchAlgorithmException e) {throw new IllegalStateException(e);}
@@ -97,10 +121,12 @@ public final class JdbcWorkloadSourceStore {
             if(p==null||!UUID.fromString(p.sourceId()).toString().equals(p.sourceId())||!UUID.fromString(p.approvalReceiptId()).toString().equals(p.approvalReceiptId())
                 ||p.principalId()==null||!p.principalId().matches("[a-z0-9]+(?:-[a-z0-9]+)*")||p.principalId().length()>64||p.generation()<1
                 ||p.definitionSha256()==null||!p.definitionSha256().matches("[a-f0-9]{64}")||p.credentialDigest()==null||!p.credentialDigest().matches("[a-f0-9]{64}")
-                ||p.startsAt()==null||p.endsAt()==null||!p.startsAt().isBefore(p.endsAt())||p.startsAt().getNano()%1000!=0||p.endsAt().getNano()%1000!=0) throw denied();
+                ||p.startsAt()==null||p.startsAt().getNano()%1000!=0
+                ||(p.endsAt()==null ? !Set.of("demo-generator", "export-worker").contains(p.principalId()) : !p.startsAt().isBefore(p.endsAt())||p.endsAt().getNano()%1000!=0)) throw denied();
         } catch(IllegalArgumentException|NullPointerException e) {throw denied();}
     }
     private Instant instant(Object value) {
+        if(value == null) return null;
         if(value instanceof java.sql.Timestamp t)return t.toLocalDateTime().atZone(zone).toInstant();
         if(value instanceof LocalDateTime t)return t.atZone(zone).toInstant();
         throw denied();

@@ -20,14 +20,17 @@ describe('scheduling audit PBAC contract', () => {
   })
   it('requires platform-native ownership and does not accept a tenant override', async () => {
     user = { id: '7', activeScopeType: 'PLATFORM', activeScopeId: null }; tenant = null
-    get.mockResolvedValue({ content: [{ ...row, recordTenantId: null }], totalElements: '1', number: 0, size: 10 })
-    await auditList({}, true)
+    const platformRow = { id: row.id, objectType: row.objectType, action: row.action, createdAt: row.createdAt }
+    get.mockResolvedValue({ content: [platformRow], totalElements: '1', number: 0, size: 10 })
+    expect(await auditList({}, true)).toEqual({ records: [{ ...platformRow, recordTenantId: null, objectId: null, performedBy: null }], total: 1 })
     expect(get).toHaveBeenCalledWith('/platform/scheduling/audits', { params: { page: 0, size: 10 } })
+    get.mockResolvedValue({ record: platformRow, detail: null })
+    expect(await readSchedulingAudit(row.id, true)).toMatchObject({ ...platformRow, recordTenantId: null, objectId: null, performedBy: null, detail: null })
     get.mockResolvedValue({ content: [row], totalElements: '1', number: 0, size: 10 })
     await expect(auditList({}, true)).rejects.toThrow()
     await expect(auditList({}, false)).rejects.toThrow()
   })
-  it.each([{ ...row, id: 9007199254740992 }, { ...row, recordTenantId: '22' }, { ...row, detail: 'internal' }])('rejects coerced, foreign or old entity projections', async bad => {
+  it.each([{ ...row, id: 9007199254740992 }, { ...row, recordTenantId: '22' }, { ...row, detail: 'internal' }, { ...row, recordTenantId: undefined }, { ...row, action: undefined }])('rejects coerced, foreign or old entity projections', async bad => {
     get.mockResolvedValue({ content: [bad], totalElements: '1', number: 0, size: 10 })
     await expect(auditList({}, false)).rejects.toThrow()
   })

@@ -1,13 +1,13 @@
 import request from '@tiny-platform/ui-infrastructure/utils/request'
 import type { Attribute } from '../pages/platform/policies/policyDocument'
 export interface WorkloadGrant { scopeType: 'PLATFORM' | 'TENANT'; scopeId: number | null; action: string; resourceType: string; conditionDocument: string }
-export interface WorkloadProposal { proposalId: string; sourceId: string; principalId: string; expectedHeadRevision: number; policyEpoch: number; proposerId: number; definitionSha256: string; startsAt: string; endsAt: string; expiresAt: string; status: string; grants: WorkloadGrant[]; allowedActions: string[] }
+export interface WorkloadProposal { proposalId: string; sourceId: string; principalId: string; expectedHeadRevision: number; policyEpoch: number; proposerId: number; definitionSha256: string; startsAt: string; endsAt: string | null; expiresAt: string; status: string; grants: WorkloadGrant[]; allowedActions: string[] }
 export interface WorkloadCandidate { principalId: string; headRevision: number; sourceId: string | null; generation: number | null; revision: number | null; status: string | null; startsAt: string | null; endsAt: string | null; allowedActions: string[]; conditionalActions: string[] }
 export interface WorkloadAction { action: string; resourceType: string; attributes: Attribute[] }
 export type WorkloadCatalogueScope = { targetScopeType: 'PLATFORM'; targetScopeId?: never } | { targetScopeType: 'TENANT'; targetScopeId: number }
 export interface WorkloadCatalogue { items: WorkloadCandidate[]; actions: WorkloadAction[] }
 export interface WorkloadReceipt { receiptId: string; sourceId: string; principalId: string; generation: number; definitionSha256: string; recordedAt: string }
-export interface WorkloadDraft { principalId: string; expectedHeadRevision: number; startsAt: string; endsAt: string; grants: WorkloadGrant[] }
+export interface WorkloadDraft { principalId: string; expectedHeadRevision: number; startsAt: string; endsAt: string | null; untilRevoked?: boolean; grants: WorkloadGrant[] }
 const base = '/platform/workload-sources'
 const local = { policyPublicationWriteErrorsLocally: true }
 export const workloadSourcesApi = {

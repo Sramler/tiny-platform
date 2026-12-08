@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, provide } from 'vue'
+import { computed, provide, ref, watch } from 'vue'
 import { pageNavigationKey } from '@tiny-platform/access-control-ui/composables/pageNavigation'
 import { useRoute, useRouter } from 'vue-router'
 import { runAppBootstrap } from '@/bootstrap/appBootstrap'
@@ -45,14 +45,17 @@ const menuState = useMenuRouteState()
 provide(pageNavigationKey, computed(() => menuState.menus as readonly import('@tiny-platform/access-control-ui/api/menu').MenuItem[]))
 const retry = () => runAppBootstrap(router, route.fullPath)
 
-/**
- * 计算 router-view 的 key
- * 当 _refresh 参数变化时，key 会变化，从而强制重新渲染组件
- */
+const pageShell = computed(() => route.meta.reusePageShell ? route.meta.navigationTabGroup : undefined)
+const pageShellRefresh = ref(route.query._refresh)
+
+// 同一路由的新刷新标记会重挂页壳，切换子路由时继续使用当前页壳。
+watch(() => [route.path, route.query._refresh] as const, ([path, refresh], [previousPath]) => {
+  if (pageShell.value && path === previousPath && refresh) pageShellRefresh.value = refresh
+}, { flush: 'sync' })
+
 const routerViewKey = computed(() => {
-  // 使用路径和 _refresh 参数组合作为 key
-  // 当 _refresh 参数变化时，组件会重新渲染
-  return `${route.path}-${route.query._refresh || 'default'}`
+  const refresh = pageShell.value ? pageShellRefresh.value : route.query._refresh
+  return `${pageShell.value ?? route.path}-${refresh || 'default'}`
 })
 
 </script>

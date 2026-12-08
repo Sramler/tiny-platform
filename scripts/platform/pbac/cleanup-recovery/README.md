@@ -12,7 +12,7 @@ repo intent freeze original-command runtime-manifest transport plan rollback-evi
 
 plan只接受commandId、generationId、generationRevision、cleanupRevision、physicalOwner、physicalEpoch。不得包含principal或credential。
 
-凭据固定从原dev命令唯一classpath的application-dev.yaml → `optional:file:./.local/dev/application.yaml`解析，后者必须0600且摘要匹配。原命令dev profile、原cwd、实际导入链、资源摘要全部绑定；拒绝额外配置位置、环境覆盖、占位符和任意secret。值不输出。
+凭据固定从原dev命令唯一classpath的application-dev.yaml → `optional:file:./.local/dev/application.yaml`解析，后者必须0600且摘要匹配。原命令dev profile、原cwd、实际导入链、资源摘要全部绑定；拒绝额外配置位置、环境覆盖、占位符和任意secret。值不输出。 本机存在额外的 `config/application-dev.properties` 时，票据必须绑定其摘要，文件只允许编号 gRPC 和对应监听配置。文件新增、缺失、摘要漂移或出现其他键均拒绝。
 
 沿用现有LocalHumanGovernanceFence与ReviewedHumanGovernanceRuntime：实际OS操作者/hostUUID、全写入入口与端口、全服务器连接排空、禁用DB events、真实库/serverUUID、完整classpath/Java摘要、当前策略版本及提交前复核。不得改冻结的人类治理工具。
 

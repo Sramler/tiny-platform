@@ -144,7 +144,7 @@ class AuthenticationFlowE2ERegressionTest {
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(securityService.getSecurityStatus(user)).thenReturn(securityStatus(mode, totpBoundAndActivated));
 
-        MockHttpServletRequest loginRequest = new MockHttpServletRequest("POST", "/auth/login");
+        MockHttpServletRequest loginRequest = new MockHttpServletRequest("POST", "/login");
         MockHttpServletResponse loginResponse = new MockHttpServletResponse();
 
         TenantContext.setActiveTenantId(1L);TenantContext.setActiveScopeType("TENANT");TenantContext.setActiveScopeId(1L);

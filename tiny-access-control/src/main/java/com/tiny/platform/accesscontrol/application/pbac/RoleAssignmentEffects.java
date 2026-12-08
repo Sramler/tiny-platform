@@ -8,9 +8,28 @@ public final class RoleAssignmentEffects {
     private RoleAssignmentEffects() {}
     public enum Status { AVAILABLE, CONDITIONAL, UNACTIVATED, UNREGISTERED, INVALID_SOURCE, SUBJECT_EXCLUDED, DENIED }
     public record Entry(long targetUserId,long roleId,long sourceId,String action,String resourceType,Status status) {}
-    public record Report(String digest,long targetUserId,Scope scope,List<Long> roleIds,long policyEpoch,List<Entry> entries,boolean canConfirm,java.time.Instant requestedEndTime) {
+    public record WorkflowCandidate(long roleId, String processKey, String definitionId) {
+        public WorkflowCandidate {
+            if (roleId <= 0 || processKey == null || processKey.isBlank() || definitionId == null || definitionId.isBlank()) {
+                throw new IllegalArgumentException("Verified workflow role use required");
+            }
+        }
+    }
+
+    /** A domain contribution identifies roles configured on its verified deployed model. */
+    public interface WorkflowCandidateRoles {
+        Optional<WorkflowCandidate> platformRole(long roleId);
+    }
+
+    public record Report(String digest,long targetUserId,Scope scope,List<Long> roleIds,long policyEpoch,List<Entry> entries,boolean canConfirm,java.time.Instant requestedEndTime,List<WorkflowCandidate> workflowCandidates) {
         public Report(String digest,long targetUserId,Scope scope,List<Long> roleIds,long policyEpoch,List<Entry> entries,boolean canConfirm){this(digest,targetUserId,scope,roleIds,policyEpoch,entries,canConfirm,null);}
-        public Report { roleIds=List.copyOf(roleIds);entries=List.copyOf(entries); }
+        public Report(String digest,long targetUserId,Scope scope,List<Long> roleIds,long policyEpoch,List<Entry> entries,
+                      boolean canConfirm,java.time.Instant requestedEndTime) {
+            this(digest,targetUserId,scope,roleIds,policyEpoch,entries,canConfirm,requestedEndTime,List.of());
+        }
+        public Report {
+            roleIds=List.copyOf(roleIds);entries=List.copyOf(entries);workflowCandidates=List.copyOf(workflowCandidates);
+        }
     }
     public static final class ReviewRequired extends RuntimeException {
         private final Report report;
@@ -19,7 +38,7 @@ public final class RoleAssignmentEffects {
         public boolean canConfirm(){return report.canConfirm();}
     }
     public static void requireConfirmed(Report report,String digest) {
-        boolean possible=report.entries().stream().anyMatch(e->e.status()==Status.AVAILABLE || e.status()==Status.CONDITIONAL);
+        boolean possible=!report.workflowCandidates().isEmpty() || report.entries().stream().anyMatch(e->e.status()==Status.AVAILABLE || e.status()==Status.CONDITIONAL);
         if(!possible || !report.canConfirm())throw new ReviewRequired(report);
         Set<String> confirmations=Set.of();
         if(digest!=null) {
@@ -27,7 +46,7 @@ public final class RoleAssignmentEffects {
             if(values.length>50 || Arrays.stream(values).anyMatch(v->!v.matches("[a-f0-9]{64}")))throw new ReviewRequired(report);
             confirmations=new HashSet<>(Arrays.asList(values));
         }
-        boolean review=report.entries().stream().anyMatch(e->e.status()!=Status.AVAILABLE);
+        boolean review=!report.workflowCandidates().isEmpty() || report.entries().stream().anyMatch(e->e.status()!=Status.AVAILABLE);
         if((review || digest!=null) && !confirmations.contains(report.digest()))throw new ReviewRequired(report);
     }
     public static Status classify(long subject,Condition source,SourceAuthorization authorization,List<Policy> policies,List<PlatformConstraint> constraints) {

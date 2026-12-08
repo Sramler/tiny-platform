@@ -64,6 +64,27 @@ class JdbcNavigationBusinessRequirementsTest {
         row.put("binding_scope","PLATFORM");row.put("operation_revision",null);
         assertFalse(resolve(List.of(new Requirement(0,7,false)),List.of(row),List.of()).issue().isEmpty());
     }
+
+    @Test void onlyVerifiedCurrentActionExecutionEdgesContributeReadOnlyExecutionPoints() {
+        var own=List.of(new Requirement(0,7,false));
+        var row=edge("CURRENT_ACTION","EXECUTE","order:update");
+        row.put("execution_point","order.commit");
+        assertEquals(List.of("order.commit"),resolve(own,List.of(row),List.of()).currentExecutionPoints());
+        for(String purpose:List.of("AUXILIARY_READ","REFERENCE_QUERY","VALIDATION","REFRESH","LEGACY")){
+            var nonExecution=new HashMap<>(row);
+            nonExecution.put("dependency_purpose",purpose);
+            assertTrue(resolve(own,List.of(nonExecution),List.of()).currentExecutionPoints().isEmpty());
+        }
+        for(var override:Map.of("authorization_relation","INDEPENDENT_ACTION","dependency_usage","OPTIONAL_GESTURE",
+                "binding_scope","TENANT","resource_level","TENANT","business_action","order:other").entrySet()){
+            var other=new HashMap<>(row);
+            other.put(override.getKey(),override.getValue());
+            assertTrue(resolve(own,List.of(other),List.of()).currentExecutionPoints().isEmpty());
+        }
+        assertTrue(resolve(own,List.of(row,row),List.of()).currentExecutionPoints().isEmpty());
+        row.put("operation_revision",null);
+        assertTrue(resolve(own,List.of(row),List.of()).currentExecutionPoints().isEmpty());
+    }
     private static JdbcNavigationBusinessRequirements.Resolved resolve(List<Requirement> own,List<Map<String,Object>> edges,List<Requirement> api) {
         return JdbcNavigationBusinessRequirements.resolve(List.of(1L),"PLATFORM",null,Map.of(1L,own),edges,Map.of(2L,api),Set.of()).get(1L);
     }

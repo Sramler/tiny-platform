@@ -1,0 +1,5 @@
+$kind: collection
+id: 44f716af-08bc-5058-b8c4-fdda45bf09ca
+name: 用例 · 100/101 行 AUTO 导出 Flow
+description: 供 Postman Native Flow 选择的 100/101 行导出请求。脚本仅在 tiny-platform dev 环境及 localhost:9000 运行，并使用本地环境凭据。
+order: 12000

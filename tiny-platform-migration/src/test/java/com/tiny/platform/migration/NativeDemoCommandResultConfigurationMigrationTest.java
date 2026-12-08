@@ -95,7 +95,7 @@ class NativeDemoCommandResultConfigurationMigrationTest {
         assertTrue(master.indexOf(file) > master.indexOf("516-scheduling-dispatch-diagnostics.yaml"));
         String migration = Files.readString(root.resolve("tiny-platform-boot/src/main/resources/db/changelog/" + file));
         assertTrue(migration.contains("runInTransaction: true")); assertTrue(migration.contains(NativeDemoCommandResultConfigurationMigration.class.getName()));
-        var registry = com.tiny.platform.testsupport.OperationConfigurationFixture.load();
+        var registry = Migration517OperationFixture.load();
         for (var target : NativeDemoCommandResultConfigurationMigration.TARGETS)
             assertEquals(target.action(), registry.requireExecutionPoints(Set.of(target.point())).action());
         var routes = Files.readAllLines(root.resolve("docs/acceptance/configured-action-authorization-20261109/test-http-bindings.tsv"))

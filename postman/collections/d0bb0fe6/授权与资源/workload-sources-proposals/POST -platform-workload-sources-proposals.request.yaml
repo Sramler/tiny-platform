@@ -14,8 +14,9 @@ description: |-
   - `startsAt`：`Instant`
   - `endsAt`：`Instant`
   - `grants`：`List<Grant>`
+  - `untilRevoked`：`boolean`
 
-  前端调用契约：Body：principalId 和 expectedHeadRevision 取同一候选记录。startsAt、endsAt 为带时区的时间。grants 中的 action、resourceType 取目录，按所选目标作用域填 scopeType 和 scopeId，conditionDocument 为 JSON 文档字符串。 使用获准的平台会话。提交需同一会话 CSRF。示例数据为虚构。
+  前端调用契约：Body：principalId 和 expectedHeadRevision 取同一候选记录。startsAt、endsAt 为带时区的时间。demo-generator 的单项平台生成授权和 export-worker 沿用既有范围的平台导出授权可显式提交 untilRevoked=true、endsAt=null，仍须独立审批。grants 中的 action、resourceType 取目录，按所选目标作用域填 scopeType 和 scopeId，conditionDocument 为 JSON 文档字符串。 使用获准的平台会话。提交需同一会话 CSRF。示例数据为虚构。
 
   实现来源：`tiny-access-control-web/src/main/java/com/tiny/platform/application/controller/pbac/WorkloadSourceController.java:21`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/platform/workload-sources/proposals"

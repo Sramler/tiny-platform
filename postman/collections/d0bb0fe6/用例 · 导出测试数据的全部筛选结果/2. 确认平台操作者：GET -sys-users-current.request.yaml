@@ -1,0 +1,38 @@
+$kind: http-request
+id: 3846d582-f60d-5d44-97c0-a397698f8165
+name: 2. 确认平台操作者：GET /sys/users/current
+description: 确认平台操作者。在 Collection Runner 中运行整个文件夹。使用平台会话，将 allowWrites 置为 true 后，从列表的已应用筛选准备 AUTO 导出。迭代数据传 productCode、status、documentStatus（筛选可留空）、expectedRows、expectedMode（SYNC 或 ASYNC）和可选零基 page。单据审核验收先用同批两笔开立样本，由申请人提交其中一笔、另一有权主体批准，再以批次产品编码、APPROVED、expectedRows=1、expectedMode=SYNC、expectedDocumentId 和 excludedDocumentId 运行。先断言列表总数再提交，异步回查与下载仅针对本次任务。
+url: "{{baseUrl}}/sys/users/current"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (pm.variables.get('allowWrites') !== 'true' || !(run.phase === "identity")) { pm.execution.skipRequest(); } else {
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("确认平台操作者", () => {
+      (function principal() {
+        pm.response.to.have.status(200);
+        const user = pm.response.json();
+        const actor = user.userId ?? user.id;
+        if (typeof actor === 'number') pm.expect(Number.isSafeInteger(actor)).to.eql(true);
+        pm.expect(String(actor)).to.match(/^[1-9][0-9]*$/);
+        pm.expect(user.activeScopeType).to.eql('PLATFORM');
+        pm.expect(user.activeScopeId == null).to.eql(true);
+        run.actor = String(actor);
+      })();
+      run.phase = "source";
+      save();
+      });
+    language: text/javascript
+order: 2000

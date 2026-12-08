@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 618-export-row-revision-lookup-index
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - createIndex:
+            tableName: pbac_export_row_revision
+            indexName: idx_pbac_export_row_dataset_row
+            columns:
+              - column:
+                  name: dataset
+              - column:
+                  name: row_id
+      rollback:
+        - dropIndex:
+            tableName: pbac_export_row_revision
+            indexName: idx_pbac_export_row_dataset_row

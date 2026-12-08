@@ -1,6 +1,8 @@
 package com.tiny.platform.accesscontrol.adapter.web.pbac;
 import java.util.Set;
 import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract;
+import com.tiny.platform.accesscontrol.domain.pbac.OperationContracts;
+import com.tiny.platform.testsupport.OperationConfigurationFixture;
 
 import com.tiny.platform.accesscontrol.adapter.web.dto.ApiDependencies;
 import java.util.List;
@@ -47,12 +49,23 @@ class ApiDependenciesTest {
         assertThrows(IllegalArgumentException.class,()->new ApiDependencies.Change("0",true,List.of(link(0))));
         assertThrows(IllegalArgumentException.class,()->new ApiDependencies.Change("0",true,java.util.stream.LongStream.rangeClosed(1,101).mapToObj(ApiDependenciesTest::link).toList()));
     }
-    @Test void reverseQueryAuditPointIsRegisteredToMenuReadOnly() {
-        var registry=ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("menu.carrier.api-dependents","menu.carrier.batch-delete","menu.carrier.check-name","menu.carrier.check-url","menu.carrier.create","menu.carrier.delete","menu.carrier.edit-read","menu.carrier.list","menu.carrier.parent","menu.carrier.sort","menu.carrier.tree-all","menu.carrier.update","menu.requirement.change","menu.requirement.read")),com.tiny.platform.testsupport.OperationConfigurationFixture.load());
-        var operation=registry.requireExecutionPoint("menu.carrier.api-dependents");
-        assertEquals(((com.tiny.platform.testsupport.OperationConfigurationFixture.load()).requireExecutionPoints(switch(String.valueOf(("carrier")) + "|" + String.valueOf(("read"))){case "navigation|read" -> Set.of("menu.navigation.structural","menu.navigation.tree"); case "requirement|change" -> Set.of("menu.requirement.change"); case "requirement|read" -> Set.of("menu.requirement.read"); case "carrier|read" -> Set.of("menu.carrier.api-dependents","menu.carrier.check-name","menu.carrier.check-url","menu.carrier.list","menu.carrier.parent","menu.carrier.tree-all"); case "carrier|delete" -> Set.of("menu.carrier.batch-delete","menu.carrier.delete"); case "carrier|update" -> Set.of("menu.carrier.sort","menu.carrier.update"); case "carrier|create" -> Set.of("menu.carrier.create"); default -> throw new IllegalArgumentException("Unknown execution operation");}).action()),operation.action());
-        assertEquals((switch(("carrier")){case "requirement"->"menu-requirement";case "carrier"->"menu";case "navigation"->("menu-navigation");default->throw new IllegalArgumentException("Unknown menu operation kind");}),operation.resourceType());
-        assertThrows(IllegalArgumentException.class,()->registry.requireExecutionPoint("menu.carrier.api-dependents-write"));
+    @Test void reverseQueryAuditPointRequiresMenuView() {
+        String reverseQuery = "menu.carrier.api-dependents";
+        var registry = ExecutionContract.materialize(OperationContracts.forExecutionPoints(Set.of(
+                reverseQuery, "menu.carrier.batch-delete", "menu.carrier.check-name", "menu.carrier.check-url",
+                "menu.carrier.create", "menu.carrier.delete", "menu.carrier.edit-read", "menu.carrier.list",
+                "menu.carrier.parent", "menu.carrier.sort", "menu.carrier.tree-all", "menu.carrier.update",
+                "menu.requirement.change", "menu.requirement.read")), OperationConfigurationFixture.load());
+
+        var operation = registry.requireExecutionPoint(reverseQuery);
+        assertEquals("menu", operation.resourceType());
+        assertEquals("access:menu:view", operation.action());
+        assertEquals("access:menu:list", registry.requireExecutionPoints(Set.of("menu.carrier.check-name",
+                "menu.carrier.check-url", "menu.carrier.list", "menu.carrier.parent", "menu.carrier.tree-all")).action());
+        assertEquals("access:menu:edit", registry.requireExecutionPoint("menu.carrier.update").action());
+        assertThrows(IllegalArgumentException.class, () -> registry.requireExecutionPoints(Set.of(reverseQuery, "menu.carrier.list")));
+        assertThrows(IllegalArgumentException.class, () -> registry.requireExecutionPoints(Set.of(reverseQuery, "menu.carrier.update")));
+        assertThrows(IllegalArgumentException.class, () -> registry.requireExecutionPoint("menu.carrier.api-dependents-write"));
     }
     @Test void reverseRouteUsesEndpointListAndRejectsNonCanonicalIdsAndWrites() {
         assertEquals("api-endpoint.list",com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceBindingFixture.binding("Carrier").resolve(new MockHttpServletRequest("GET","/sys/api-endpoints/9/dependents")).orElseThrow().executionPoint());

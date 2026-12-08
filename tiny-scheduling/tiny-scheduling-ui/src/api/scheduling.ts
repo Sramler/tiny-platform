@@ -22,7 +22,7 @@ export interface ExecutionLogAttempt { attempt: number; status: string; startTim
 export interface ExecutionLogEvent { id: string; attempt: number; event: string; message: string; traceId?: string; time: string }
 export interface ExecutionLogDetail { diagnostic?: string; instance: ExecutionLogRow; attempts: ExecutionLogAttempt[]; selectedAttempt: number; handler?: { phase?: string; errorCode?: string; remoteId?: string }; events: ExecutionLogEvent[]; nextCursor: string; hasMore: boolean }
 export function listExecutionLogs(params: Record<string, string | number | undefined>) {
-  return runtimeRead('/scheduling/execution-log', { params },'tasks') as Promise<{ content: ExecutionLogRow[]; totalElements: string }>
+  return runtimeRead('/scheduling/execution-log', { params: cleanParams(params) },'tasks') as Promise<{ content: ExecutionLogRow[]; totalElements: string }>
 }
 export function getExecutionLog(id: string, attempt?: number, after = '0') {
   return runtimeRead(`/scheduling/execution-log/${runControlId(id)}`, { params: { attempt, after } },'tasks') as Promise<ExecutionLogDetail>
@@ -586,13 +586,16 @@ function auditScope(platform: boolean) {
 function auditRecord(value: unknown, tenant: string | null): SchedulingAuditRecord {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('审计响应无效')
   const row = value as Record<string, unknown>
-  const keys = ['id', 'recordTenantId', 'objectType', 'objectId', 'action', 'performedBy', 'createdAt']
-  if (Object.keys(row).length !== keys.length || keys.some(key => !(key in row))) throw new Error('审计响应字段不符合契约')
-  auditId(row.id)
-  if (row.recordTenantId !== tenant) throw new Error('审计归属与当前作用域不一致')
-  for (const key of ['objectType', 'action', 'createdAt']) if (typeof row[key] !== 'string' || !row[key]) throw new Error('审计响应无效')
-  for (const key of ['objectId', 'performedBy']) if (row[key] !== null && typeof row[key] !== 'string') throw new Error('审计响应无效')
-  return row as unknown as SchedulingAuditRecord
+  const required = ['id', 'objectType', 'action', 'createdAt']
+  const nullable = ['recordTenantId', 'objectId', 'performedBy']
+  if (required.some(key => !(key in row)) || Object.keys(row).some(key => !required.includes(key) && !nullable.includes(key))) throw new Error('审计响应字段不符合契约')
+  // Web Jackson 的 NON_NULL 会省略可空字段；仅对 DTO 明确可空的三个字段补回 null。
+  const record: Record<string, unknown> = { ...row, recordTenantId: row.recordTenantId ?? null, objectId: row.objectId ?? null, performedBy: row.performedBy ?? null }
+  auditId(record.id)
+  if (record.recordTenantId !== tenant) throw new Error('审计归属与当前作用域不一致')
+  for (const key of ['objectType', 'action', 'createdAt']) if (typeof record[key] !== 'string' || !record[key]) throw new Error('审计响应无效')
+  for (const key of ['objectId', 'performedBy']) if (record[key] !== null && typeof record[key] !== 'string') throw new Error('审计响应无效')
+  return record as unknown as SchedulingAuditRecord
 }
 export async function auditList(params: SchedulingAuditListParams, platform: boolean) {
   const scope = auditScope(platform)

@@ -3,6 +3,8 @@ package com.tiny.platform.accesscontrol.infrastructure.jpa.navigation;
 import com.tiny.platform.accesscontrol.domain.navigation.RoleNavigationCatalog;
 import com.tiny.platform.accesscontrol.domain.navigation.RoleNavigationCatalog.Node;
 import com.tiny.platform.accesscontrol.domain.navigation.RoleNavigationCatalog.Requirement;
+import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract.WorkloadDependency;
+import com.tiny.platform.accesscontrol.domain.pbac.OperationContracts;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import java.sql.Connection;
@@ -45,7 +47,14 @@ public final class JdbcRoleNavigationStore {
             for(var node:nodes)if(node.key().startsWith(kind+":")&&!node.kind().equals("DIRECTORY")&&!node.accountBaseline())own.put(Long.parseLong(node.key().substring(kind.length()+1)),node.requirements());
             closure.read(kind,own.keySet(),scopeType,tenantId,own).forEach((id,value)->resolved.put(kind+":"+id,value));
         }
-        return new RoleNavigationCatalog(nodes.stream().map(node->{var dependency=resolved.get(node.key());return dependency==null?node:new Node(node.key(),node.parentKey(),node.title(),node.kind(),node.path(),node.actionKey(),node.enabled(),dependency.requirements(),node.accountBaseline(),dependency.issue(),dependency.revision(),dependency.ownPermissionIds(),dependency.independentPermissionIds());}).toList());
+        return new RoleNavigationCatalog(nodes.stream().map(node->{
+            var dependency=resolved.get(node.key());
+            if(dependency==null)return node;
+            List<WorkloadDependency> workloads=node.enabled()?dependency.currentExecutionPoints().stream()
+                .flatMap(point->OperationContracts.workloadDependencies(point).stream()).toList():List.of();
+            return new Node(node.key(),node.parentKey(),node.title(),node.kind(),node.path(),node.actionKey(),node.enabled(),dependency.requirements(),
+                node.accountBaseline(),dependency.issue(),dependency.revision(),dependency.ownPermissionIds(),dependency.independentPermissionIds(),workloads);
+        }).toList());
     }
     public Snapshot snapshot(long roleId,String scopeType,Long tenantId) {
         requireTransaction();lockRole(roleId,scopeType,tenantId,false);

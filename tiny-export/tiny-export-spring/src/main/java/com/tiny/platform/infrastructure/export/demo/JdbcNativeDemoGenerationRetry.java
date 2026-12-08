@@ -19,7 +19,7 @@ final class JdbcNativeDemoGenerationRetry implements NativeDemoGenerationRetry {
    // Source locks precede the exact generation lock, matching Worker.claim. The original proof is never replaced.
    JdbcNativeDemoGenerationStore.State held;
    try {
-    held=authority.heldDelegated(delegations,hint.delegation(),resolver.parent(hint),NativeDemoGenerationResolver.WORKLOAD,DelegationAuthority.Stage.CLAIM,Set.of("generate","create"),original->{
+    held=authority.heldDelegated(delegations,hint.delegation(),resolver.parent(hint),NativeDemoGenerationResolver.WORKLOAD,DelegationAuthority.Stage.CLAIM,hint.authorizationVerbs(),original->{
     var state=store.lock(id);requireOwner(state,current.actor,current.platformScope?"PLATFORM":"TENANT",current.tenant,clock.instant());
     if(!Objects.equals(state.delegation(),hint.delegation())||!state.inputHash().equals(hint.inputHash())||state.revision()!=Long.parseLong(command.expectedGenerationRevision()))throw denied();
     original.guard(state.authorityUntil());return state;

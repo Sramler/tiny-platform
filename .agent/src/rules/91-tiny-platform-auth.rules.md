@@ -19,6 +19,9 @@
 
 - ✅ OAuth2/OIDC Bearer 客户端（CLI、移动端、第三方、服务间或独立 OAuth 客户端）使用适合客户端类型的标准授权流程；该协议能力由后端 `/oauth2/**` 提供，不得据此把 OAuth browser client 引入 Vue Web。
 - ✅ 签发用户访问令牌和 ID Token 时，平台用完整发行方 `iss` 和原始认证中已验证的稳定账号 ID 解析主体绑定，显式写入 `sub`。账号改名后沿用原绑定，同次授权的 UserInfo 与 ID Token 须返回相同的 `sub`。刷新时，已签令牌中的主体与绑定冲突则拒绝签发。存量绑定补录和首次分配条件见[OIDC 用户标识切换规则](../../../docs/TINY_PLATFORM_OIDC_SUBJECT_CUTOVER.md)。
+- ✅ ID Token 面向发起认证的 OIDC 客户端。平台签发时确保 `aud` 包含该客户端的 `client_id`。RP 按已配置的完整 issuer 校验 `iss`，按自身注册信息校验 `aud` 和适用的 `azp`，并验证签名、有效期及本次请求携带的 `nonce`。RP 接收 UserInfo 时须比较其 `sub` 与已验证的 ID Token，主体不一致时丢弃 UserInfo。
+- ✅ Access Token 面向资源服务。资源服务按部署配置校验受信发行方、有效期、预期受众和适用授权条件。新增资源受众或收紧受众校验时，须同步验证签发端、资源端及既有客户端的兼容性。业务权限声明按本项目 Access Token 规则处理。
+- ✅ 主平台用户 JWT Access Token 按原授权请求绑定单一资源 `aud`。平台 HTTP 与编号 HTTP/gRPC 分别验证各自的受众。令牌交换和续签须保持原资源，资源切换须重新授权。ID Token 仍以发起认证的客户端为受众。
 - ✅ 用户访问令牌的 `iss`、`aud`、`exp`、`iat`、`jti` 由框架初始化，平台将 `exp` 限制在本次认证或刷新授权的有效期内。令牌还携带账号与授权信息，包括 `userId`、`username`、`authorities`、`roles`、`activeScopeType`、`permissionsVersion`、`tokenSecurityVersion`、`tokenNotBefore`，租户作用域另含 `activeTenantId`。新签发的用户访问令牌用 `authorities` 表达业务动作。ID Token 和访问令牌的 `amr` 只映射实际验证过的方式，本地密码用 `pwd`，TOTP 用 `otp`。旧令牌显式包含 `permissions` 时，该集合限定业务动作，空值不得回退。
 - ✅ 新签发 access token 的 `authorities` / `roles` 与 `permissionsVersion` 必须尽量同源于当前 active scope 的运行时授权快照；当 `UserDetailsService` 或等价权威链可用时，不得优先信任登录期残留的 `SecurityUser` / session snapshot，尤其 `PLATFORM` 作用域。
 - ✅ 若 `role_assignment` / `role_hierarchy` / `role_permission` 变化已能影响 `permissionsVersion`，token minting 也必须让权限 claims 同步反映当前结果；禁止出现“`permissionsVersion` 已更新但 JWT `authorities` / `roles` 仍是旧快照”的不一致。
@@ -98,7 +101,11 @@
 
 ## 例外与裁决
 
-- OAuth2 标准端点（`/oauth2/authorize`、`/oauth2/token`）遵循 OAuth2 2.1 和 OIDC 1.0 规范。
+- `/oauth2/authorize`、`/oauth2/token` 以已发布的 OAuth 2.0 规范及适用扩展为基线，OIDC 认证以 [OpenID Connect Core 1.0 Errata 2](https://openid.net/specs/openid-connect-core-1_0.html) 为基线。[OAuth 2.1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) 作为演进参考。
+- [OIDC Core Errata 3 草案 36](https://openid.net/specs/openid-connect-core-1_0-36.html#History) 提出的唯一受众为完整 OP issuer，适用于 `private_key_jwt`、`client_secret_jwt` 和 Request Object。采用前须核对实际客户端注册、协议能力和兼容性，并对确切 issuer、路径差异及多受众补充验收。ID Token 和 Access Token 继续按各自的受众契约验证。
+- 接入文档以客户端实际注册的认证方式为准。Discovery 的 `token_endpoint_auth_methods_supported` 描述服务端公布的能力，客户端仍须按自身注册使用对应方式。
+- 当前各 issuer 共享客户端注册表。协议 `client_id` 在该表内唯一，按原值精确匹配。内部注册主键 `oauth2_registered_client.id` 只用于关联授权和同意记录。若改为发行方独立注册，须同时迁移唯一约束和仓库查找条件。跨层映射见 [OAuth 与 OIDC 字段语义](../../../docs/TINY_PLATFORM_OAUTH_FIELD_SEMANTICS.md)。
+- 平台 OAuth 授权同意按完整 issuer、内部注册主键及经过验证的稳定账号 ID 绑定。账号改名不改变已有稳定绑定。历史同意缺少可信归属时，按客户端配置重新征求同意。
 - 第三方认证（如 LDAP、SAML）可扩展 `MultiAuthenticationProvider`。
 - 冲突时：安全规范（40-security）优先于本规范。
 

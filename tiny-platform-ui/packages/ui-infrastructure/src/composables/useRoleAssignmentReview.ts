@@ -8,6 +8,7 @@ export interface RoleAssignmentReport {
   policyEpoch: number
   canConfirm: boolean
   requestedEndTime?: string | null
+  workflowCandidates?: { roleId: number; processKey: string; definitionId: string }[]
   entries: { targetUserId: number; roleId: number; sourceId: number; action: string; resourceType: string; status: string }[]
 }
 const labels: Record<string, string> = {
@@ -30,9 +31,12 @@ export function useRoleAssignmentReview() {
       const next = JSON.stringify(key)
       if (next !== intent) { intent = next; confirmed = undefined }
       const captured = intent
+      const workflowCandidates = report.workflowCandidates ?? []
       const content = h('div', [
         h('p', report.requestedEndTime ? `授权到期时间：${new Date(report.requestedEndTime).toLocaleString()}（本地时间）；批准不能延长。` : '本次申请不设授权到期时间。'),
         h('p', report.canConfirm ? '角色关系可保存，但以下能力并非全部可用。原表单已保留；确认后请手动再次提交。' : '没有可生效的能力，不能确认本次分配。请先处理角色来源，原表单已保留。'),
+        ...workflowCandidates.map(candidate => h('p', { key: candidate.definitionId },
+          `流程候选角色：${candidate.processKey}。仅在流程将待办交给该角色时可办理。`)),
         h('div', { style: 'max-height:360px;overflow:auto' }, report.entries.map(entry => h('p', { key: `${entry.targetUserId}:${entry.roleId}:${entry.sourceId}` }, `用户 ${entry.targetUserId} · 角色 ${entry.roleId} · ${entry.action}：${labels[entry.status] ?? entry.status}`))),
       ])
       if (!report.canConfirm) Modal.info({ title: '角色能力尚不可用', content, okText: '返回修改' })

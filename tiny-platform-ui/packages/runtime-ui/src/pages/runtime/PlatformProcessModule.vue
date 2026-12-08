@@ -7,84 +7,91 @@
         <p>平台流程管理需要平台登录态。当前会话不是 PLATFORM 作用域，已阻止加载。</p>
       </div>
 
+      <div v-else-if="!canAccessWorkflow && presentation.loading.value" class="workflow-loading" role="status">
+        <a-spin />正在加载平台流程管理…
+      </div>
+
       <div v-else-if="!canAccessWorkflow" class="platform-runtime-guard">
-        <p role="status">{{ presentation.loading.value ? '正在读取流程页签' : '当前没有可用的流程页签。' }}</p>
+        <template v-if="presentation.failed.value">
+          <p role="alert">平台流程管理加载失败，请重试。</p>
+          <a-button @click="presentation.refresh()">重试</a-button>
+        </template>
+        <p v-else role="status">当前没有可用的流程页签。</p>
       </div>
 
       <template v-else>
-        <a-tabs
-          :active-key="activeTab"
-          class="platform-runtime-tabs"
-          destroy-inactive-tab-pane
-          @change="handleTabChange"
-        >
-          <a-tab-pane v-for="tab in tabs" :key="tab.key" :tab="tab.title">
-            <component v-if="tab.key === activeTab" :is="tab.component" :key="tab.key" v-bind="tab.key === 'modeling' ? { visibleTabs: modelingTabs } : {}" />
-          </a-tab-pane>
-        </a-tabs>
+        <RoutePageTabBar :active-path="route.path" :tabs="tabs" @change="handleTabChange" />
+        <div v-if="activeTab" class="platform-runtime-panel">
+          <component
+            :is="activeTab.component"
+            :key="activeTab.path"
+            v-bind="activeTab.key === 'modeling' ? { visibleTabs: modelingTabs } : activeTab.key === 'task' ? { inbox: inboxOnly } : {}"
+          />
+        </div>
+        <p v-else-if="route.path !== processRoot" class="platform-runtime-guard" role="status">
+          当前流程页签不可用，请选择其他页签。
+        </p>
       </template>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { useUiActionProjection } from '@tiny-platform/access-control-ui/composables/useUiActionProjection'
+import RoutePageTabBar from '@tiny-platform/ui-infrastructure/components/RoutePageTabBar.vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useAuth } from '@tiny-platform/ui-infrastructure/auth/auth'
-import { runtimeAuthorities } from '@tiny-platform/ui-infrastructure/auth/runtimeIdentity'
 import { usePlatformScope } from '@tiny-platform/ui-infrastructure/composables/usePlatformScope'
 import {
   buildPlatformProcessRouteQuery,
   buildPlatformProcessTabPath,
-  resolvePlatformProcessTabFromPath,
 } from '@tiny-platform/ui-infrastructure/utils/platformRuntime'
 import ProcessDefinition from '@tiny-platform/workflow-ui/pages/definition'
+import ProcessDeployment from '@tiny-platform/workflow-ui/pages/deployment'
 import ProcessInstance from '@tiny-platform/workflow-ui/pages/instance'
 import ProcessModeling from '@tiny-platform/workflow-ui/pages/modeling'
 import ProcessTask from '@tiny-platform/workflow-ui/pages/task'
 
 const route = useRoute()
 const router = useRouter()
-const { user } = useAuth()
 const { isPlatformScope } = usePlatformScope()
 
-const presentation = useUiActionProjection(ref('/platform/process'), isPlatformScope)
+const processRoot = '/platform/process'
+const presentation = useUiActionProjection(ref(processRoot), isPlatformScope)
 const definitions = [
-  { key: 'modeling', title: '流程建模', action: 'workflow:model:read', component: ProcessModeling },
-  { key: 'definition', title: '流程定义', action: 'workflow:definition:list', component: ProcessDefinition },
-  { key: 'instance', title: '流程实例', action: 'workflow:instance:list', component: ProcessInstance },
-  { key: 'task', title: '任务管理', action: 'workflow:task:list', component: ProcessTask },
-]
-const tabs = computed(() => definitions.filter(tab =>
-  presentation.visible('process-' + tab.key) && runtimeAuthorities(user.value).includes(tab.action)))
+  { key: 'modeling', title: '流程建模', component: ProcessModeling },
+  { key: 'deployment', title: '流程部署', component: ProcessDeployment },
+  { key: 'definition', title: '流程定义', component: ProcessDefinition },
+  { key: 'instance', title: '流程实例', component: ProcessInstance },
+  { key: 'task', title: '任务管理', component: ProcessTask },
+].map(tab => ({ ...tab, path: buildPlatformProcessTabPath(tab.key) }))
+const visibleTabs = computed(() => definitions.filter(tab => presentation.visible('process-' + tab.key)))
+const inboxOnly = computed(() => visibleTabs.value.length === 1 && visibleTabs.value[0]?.key === 'task')
+const tabs = computed(() => visibleTabs.value.map(tab => inboxOnly.value ? { ...tab, title: '我的待办' } : tab))
 const modelingTabs = computed(() => ({
   drafts: presentation.visible('process-model-drafts'),
   design: presentation.visible('process-model-design'),
 }))
 const canAccessWorkflow = computed(() => tabs.value.length > 0)
-function resolveActiveTab() {
-  const requested = resolvePlatformProcessTabFromPath(route.path)
-  if (!requested) return tabs.value.find(tab => tab.key === 'definition')?.key ?? tabs.value[0]?.key
-  return tabs.value.find(tab => tab.key === requested)?.key
-}
+const activeTab = computed(() => tabs.value.find(tab => tab.path === route.path))
 
-const activeTab = computed(resolveActiveTab)
-
-function handleTabChange(key: string | number) {
-  const nextTab = String(key)
-  if (!tabs.value.some((tab) => tab.key === nextTab)) {
-    return
+watchEffect(() => {
+  if (!isPlatformScope.value || route.path !== processRoot) return
+  const defaultTab = tabs.value.find(tab => tab.key === 'definition') ?? tabs.value[0]
+  if (defaultTab) {
+    void router.replace({ path: defaultTab.path, query: buildPlatformProcessRouteQuery(route.query) })
   }
-  router.replace({
-    path: buildPlatformProcessTabPath(nextTab),
-    query: buildPlatformProcessRouteQuery(route.query),
-  })
+})
+
+function handleTabChange(path: string | number) {
+  const nextTab = tabs.value.find(tab => tab.path === path)
+  if (nextTab) void router.push(nextTab.path)
 }
 </script>
 
 <style scoped>
-.platform-runtime-module {
+.platform-runtime-module,
+.platform-runtime-panel {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -106,57 +113,23 @@ function handleTabChange(key: string | number) {
   background: #fff;
 }
 
-:deep(.platform-runtime-tabs) {
+.workflow-loading {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  color: #666;
 }
 
-:deep(.platform-runtime-tabs > .ant-tabs-content-holder) {
-  flex: 1;
-  min-height: 0;
-}
-
-:deep(.platform-runtime-tabs > .ant-tabs-nav) {
-  margin-bottom: 0;
-  padding: 0 24px;
-}
-
-:deep(.platform-runtime-tabs > .ant-tabs-nav::before) {
-  border-bottom-color: #e5e7eb;
-}
-
-:deep(.platform-runtime-tabs > .ant-tabs-nav .ant-tabs-tab) {
-  padding: 10px 4px 14px;
-  font-weight: 600;
-}
-
-:deep(.platform-runtime-tabs .ant-tabs-content),
-:deep(.platform-runtime-tabs .ant-tabs-tabpane),
-:deep(.platform-runtime-tabs .ant-tabs-tabpane-active) {
-  height: 100%;
-  min-height: 0;
-}
-
-:deep(.platform-runtime-tabs .ant-tabs-tabpane-active) {
-  display: flex;
-  flex-direction: column;
-}
-
-:deep(.platform-runtime-tabs .ant-tabs-tabpane-hidden) {
-  display: none !important;
-}
-
-:deep(.platform-runtime-tabs .ant-table-thead > tr > th),
-:deep(.platform-runtime-tabs .ant-table-tbody > tr > td) {
+.platform-runtime-panel :deep(.ant-table-thead > tr > th),
+.platform-runtime-panel :deep(.ant-table-tbody > tr > td) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-:deep(.platform-runtime-tabs .ant-table-cell .ant-typography) {
+.platform-runtime-panel :deep(.ant-table-cell .ant-typography) {
   display: inline-block;
   max-width: 100%;
   overflow: hidden;
@@ -183,9 +156,4 @@ function handleTabChange(key: string | number) {
   padding: 24px;
 }
 
-@media (max-width: 960px) {
-  :deep(.platform-runtime-tabs > .ant-tabs-nav) {
-    padding: 0 16px;
-  }
-}
 </style>

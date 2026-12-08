@@ -52,6 +52,11 @@ vi.mock('@tiny-platform/ui-infrastructure/utils/debounce', () => ({
 }))
 
 const PassThrough = defineComponent({ template: '<div><slot /></div>' })
+const FormStub = defineComponent({
+  name: 'TaskFormStub',
+  emits: ['finish'],
+  template: '<form @submit.prevent="$emit(\'finish\')"><slot /></form>',
+})
 const ButtonStub = defineComponent({
   emits: ['click'],
   template: '<button @click="$emit(\'click\')"><slot /></button>',
@@ -59,9 +64,9 @@ const ButtonStub = defineComponent({
 
 import TaskView from '@tiny-platform/workflow-ui/pages/task'
 
-function mountTaskPage() {
-  return mount(TaskView, { global: { stubs: {
-    'a-form': PassThrough, 'a-form-item': PassThrough, 'a-input': PassThrough,
+function mountTaskPage(inbox = false) {
+  return mount(TaskView, { props: { inbox }, global: { stubs: {
+    'a-form': FormStub, 'a-form-item': PassThrough, 'a-input': PassThrough,
     'a-select': PassThrough, 'a-select-option': PassThrough, 'a-button': ButtonStub,
     'a-tooltip': PassThrough, 'a-tag': PassThrough, 'a-modal': PassThrough,
     'a-table': defineComponent({ name: 'TaskActionTable', props: ['dataSource', 'rowSelection'], template: `<div class="tasks"><div v-for="row in dataSource" :key="row.id"><span class="task-name">{{ row.name }}</span><input type="checkbox" :disabled="rowSelection.getCheckboxProps(row).disabled" /><slot name="bodyCell" :column="{key:'action'}" :record="row" /></div></div>` }),
@@ -93,12 +98,60 @@ describe('process task.vue', () => {
     } satisfies WorkflowRequestClient
     configureWorkflowUi({ usePresentation: () => ({visible: key => displayKeys.has(key)}),
       request,
-      getCurrentPrincipal: () => ({ username: 'alice' }),
+      getCurrentPrincipal: () => ({ username: 'alice', userId: '7' }),
       getCurrentUser: userMocks.getCurrentUser,
       syncTenantContextFromClaims: vi.fn(),
     })
     vi.spyOn(window, 'open').mockImplementation(() => null)
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+  })
+
+  it('queries assigned tasks for the current principal in the personal inbox', async () => {
+    const wrapper = mountTaskPage(true)
+    await flushPromises()
+    expect(taskMocks.getTasks).toHaveBeenCalledWith(expect.objectContaining({
+      assignee: '7',
+      status: 'assigned',
+    }))
+    expect(wrapper.text()).toContain('我的待办')
+    wrapper.unmount()
+  })
+
+  it('opens the decision form before completing an inbox task', async () => {
+    taskMocks.getTasks.mockResolvedValueOnce({
+      content: [{
+        id: 'assigned-review', name: '单据审核', assignee: '7',
+        processInstanceId: 'instance-1', createTime: '', allowedActions: ['view', 'complete'],
+      }],
+      totalElements: 1, number: 0, size: 10,
+    })
+    const wrapper = mountTaskPage(true)
+    await flushPromises()
+    await wrapper.findAll('button').find(button => button.text() === '办理')!.trigger('click')
+    expect(wrapper.text()).toContain('驳回')
+    expect(wrapper.text()).not.toContain('assigned-review')
+    expect(taskMocks.completeTask).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('closes a stale inbox form and refreshes when another reviewer completed the task', async () => {
+    taskMocks.getTasks.mockResolvedValueOnce({
+      content: [{ id: 'shared-review', name: '共享审批单据', allowedActions: ['view', 'complete'] }],
+      totalElements: 1, number: 0, size: 10,
+    })
+    taskMocks.completeTask.mockRejectedValueOnce({
+      response: { status: 409, data: { code: 'WORKFLOW_TASK_ENDED' } },
+    })
+    const wrapper = mountTaskPage(true)
+    await flushPromises()
+    await wrapper.findAll('button').find(button => button.text() === '办理')!.trigger('click')
+    await wrapper.findAll('form').at(-1)!.trigger('submit')
+    await flushPromises()
+    expect(taskMocks.completeTask).toHaveBeenCalledTimes(1)
+    expect(taskMocks.getTasks).toHaveBeenCalledTimes(2)
+    expect(wrapper.text()).not.toContain('共享审批单据')
+    expect(wrapper.text()).not.toContain('办理意见')
+    wrapper.unmount()
   })
 
   it('uses independent server actions rather than assignee heuristics and clears them on refresh', async () => {

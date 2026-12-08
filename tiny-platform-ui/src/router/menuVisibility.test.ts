@@ -27,6 +27,18 @@ it('maps only the existing platform tabs and detail chain to exact server parent
  expect(visibleBusinessRoute('/platform/users/governance',menus([{url:'/platform/users',hidden:true}]))).toBe(false)
  expect(visibleBusinessRoute('/platform/users/governance',menus([{url:'/platform/users',children:[{url:'/platform/users/governance',hidden:true}]}]))).toBe(true)
 })
+it('admits only registered scheduling tabs under the visible platform scheduling menu', () => {
+ const platform = menus([{url:'/platform/scheduling'}])
+ const tenant = menus([{url:'/scheduling/task'}])
+ for (const segment of ['chain', 'task', 'task-type', 'logs', 'history', 'audit', 'cluster', 'chain/detail', 'chain/history']) {
+  const path = `/platform/scheduling/${segment}`
+  expect(visibleBusinessRoute(path, platform)).toBe(true)
+  expect(visibleBusinessRoute(path, tenant)).toBe(false)
+ }
+ expect(visibleBusinessRoute('/platform/scheduling/logs/other', platform)).toBe(false)
+ expect(visibleBusinessRoute('/platform/scheduling/cluster-other', platform)).toBe(false)
+ expect(visibleBusinessRoute('/platform/scheduling/cluster', menus([{url:'/platform/scheduling',enabled:false}]))).toBe(false)
+})
 it('preserves the registered tenant-list alias and its detail relationship', () => {
  const visible = menus([{url:'/system/tenant'}])
  expect(visibleBusinessRoute('/platform/tenants',visible)).toBe(true)

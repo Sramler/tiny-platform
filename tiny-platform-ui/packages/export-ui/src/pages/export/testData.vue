@@ -1,17 +1,27 @@
 <template>
   <div class="content-container" style="position: relative;">
+    <a-alert v-if="createdListDenied" type="info" show-icon
+      message="记录已创建。当前无权查看此列表，无需再次提交。" />
     <a-alert v-if="pendingRecoveryError || drawerWriteSession.pending && !drawerVisible" type="warning" show-icon
       :message="pendingRecoveryError || '上次保存结果尚未确认'" description="这里只检查原保存结果，不会重新提交；确认前不能新建或编辑保存。" >
       <template #action><a-button :loading="checkingResult" @click="handleCheckOriginalResult">检查保存结果</a-button></template>
+    </a-alert>
+    <a-alert v-if="exportTaskId" type="info" show-icon message="后台导出" data-testid="demo-export-task">
+      <template #description>
+        {{ exportTaskDescription }} 任务编号 {{ exportTaskId }}
+      </template>
+      <template #action>
+        <a-button v-if="canDownloadExportTask && !exportTaskDownloaded" :loading="downloadingExportTask"
+          @click="downloadExportTask">下载文件</a-button>
+      </template>
     </a-alert>
     <a-button v-if="parkedWriteDraft && !drawerVisible" :disabled="drawerSaving" @click="resumeWriteDraft">返回保存草稿</a-button>
     <div class="content-card">
       <div class="form-container">
         <a-form layout="inline" :model="query">
-          <a-form-item v-if="!isPlatformRuntime" label="当前查询范围">
-            <a-input :value="activeTenantIdDisplay" disabled />
+          <a-form-item label="当前查询范围">
+            <a-input :value="currentScopeLabel" disabled />
           </a-form-item>
-          <a-form-item v-else label="当前查询范围"><a-input value="平台作用域" disabled /></a-form-item>
           <a-form-item v-if="canViewRows && canEditRows" label="记录范围">
             <a-radio-group v-model:value="preferredPurpose" size="small">
               <a-radio-button value="view">可查看</a-radio-button><a-radio-button value="edit">可编辑</a-radio-button>
@@ -20,12 +30,17 @@
           <a-form-item label="产品编码">
             <a-input v-model:value="query.productCode" placeholder="请输入产品编码" allow-clear />
           </a-form-item>
-          <a-form-item label="状态">
-            <a-select v-model:value="query.status" allow-clear placeholder="全部状态" style="width: 160px">
+          <a-form-item label="数据状态">
+            <a-select v-model:value="query.status" allow-clear placeholder="全部数据状态" style="width: 160px">
+              <a-select-option value="OK">OK</a-select-option>
               <a-select-option value="UNBILLED">UNBILLED</a-select-option>
               <a-select-option value="BILLED">BILLED</a-select-option>
               <a-select-option value="ADJUSTED">ADJUSTED</a-select-option>
             </a-select>
+          </a-form-item>
+          <a-form-item label="单据状态">
+            <a-select v-model:value="query.documentStatus" :options="documentStatusOptions" allow-clear
+              placeholder="全部单据状态" style="width: 160px" />
           </a-form-item>
           <a-form-item>
             <a-button type="primary" @click="throttledSearch">搜索</a-button>
@@ -48,10 +63,14 @@
               新建
             </a-button>
             <a-button v-if="presentation.visible('demo-usage-generate')" type="primary" @click="openGenerateDrawer" class="toolbar-btn">
-              生成测试数据（单次最多 10000 条）
+              生成测试数据
             </a-button>
-            <a-button v-if="presentation.visible('demo-usage-clear')" danger @click="handleClearDemo" class="toolbar-btn">
-              删除当前页明确记录
+            <a-button v-if="canBatchDelete && selectedDeleteKeys.length" type="primary" danger :disabled="loading" @click="handleBatchDelete" class="toolbar-btn">
+              <template #icon><DeleteOutlined /></template>
+              批量删除 ({{ selectedDeleteKeys.length }})
+            </a-button>
+            <a-button v-if="canBatchDelete && selectedDeleteKeys.length" @click="selectedDeleteKeys = []">
+              取消选择
             </a-button>
             <a-tooltip title="刷新">
               <span class="action-icon" @click="throttledRefresh">
@@ -135,7 +154,7 @@
 
         <div class="table-scroll-container">
           <a-table :columns="columns" :data-source="tableData" :pagination="false"
-            :row-key="(record: any) => String(record.id)" bordered :loading="loading"
+            :row-key="(record: any) => String(record.id)" :row-selection="deleteRowSelection" bordered :loading="loading"
             :scroll="{ x: tableScrollX, y: tableBodyHeight }" :locale="tableLocale"
             :show-sorter-tooltip="showSortTooltip" :row-class-name="getRowClassName"
             :size="tableSize === 'default' ? undefined : tableSize">
@@ -143,6 +162,9 @@
               <template v-if="column && !canReadRecordField(record, column.dataIndex)">—</template>
               <template v-else-if="column && column.dataIndex === 'recordTenantId'">
                 {{ record.recordTenantId == null ? '平台' : record.recordTenantId }}
+              </template>
+              <template v-else-if="column && column.dataIndex === 'documentStatus'">
+                <a-tag>{{ documentStatusLabels[record.documentStatus as DocumentStatus] }}</a-tag>
               </template>
               <template v-else-if="column && column.dataIndex === 'status'">
                 <a-tag :color="statusColorMap[record.status] || 'default'">
@@ -235,23 +257,29 @@
               </template>
               <template v-else-if="column && column.dataIndex === 'action'">
                 <div class="action-buttons">
-                  <a-button v-if="presentation.visible('demo-usage-update') && (!isPlatformRuntime || record.recordTenantId == null)" type="link" size="small" @click.stop="openEditDrawer(record)" class="action-btn">
+                  <a-button v-if="presentation.visible('demo-usage-view')" type="link" size="small" @click.stop="throttledView(record)" class="action-btn">
+                    <template #icon>
+                      <EyeOutlined />
+                    </template>
+                    查看详情
+                  </a-button>
+                  <a-button v-if="presentation.visible('demo-usage-view')" type="link" size="small"
+                    class="action-btn" @click.stop="throttledApprovalView(record)">查看审批</a-button>
+                  <a-button v-if="presentation.visible('demo-usage-update') && canEditDocument(record as DemoExportUsage)" type="link" size="small" @click.stop="openEditDrawer(record)" class="action-btn">
                     <template #icon>
                       <EditOutlined />
                     </template>
                     编辑
                   </a-button>
-                  <a-button v-if="presentation.visible('demo-usage-delete') && (!isPlatformRuntime || record.recordTenantId == null)" type="link" size="small" danger @click.stop="handleDelete(record)" class="action-btn">
+                  <a-button v-for="transition in availableDocumentTransitions(record as DemoExportUsage)" :key="transition"
+                    type="link" size="small" :disabled="documentSubmitting" @click.stop="openDocumentTransition(record as DemoExportUsage, transition)">
+                    {{ transitionLabels[transition] }}
+                  </a-button>
+                  <a-button v-if="presentation.visible('demo-usage-delete') && isDeleteTarget(record)" type="link" size="small" danger @click.stop="handleDelete(record)" class="action-btn">
                     <template #icon>
                       <DeleteOutlined />
                     </template>
                     删除
-                  </a-button>
-                  <a-button v-if="presentation.visible('demo-usage-view')" type="link" size="small" @click.stop="throttledView(record)" class="action-btn">
-                    <template #icon>
-                      <EyeOutlined />
-                    </template>
-                    查看
                   </a-button>
                 </div>
               </template>
@@ -272,17 +300,17 @@
         <div class="pagination-container" ref="paginationRef">
           <div class="pagination-left">
             <div class="export-group">
-              <a-button v-if="presentation.visible('demo-export-sync')" :title="exportLimitsDescription" type="primary" :loading="exporting" @click="handleExportSync" class="export-btn">
+              <a-button v-if="presentation.visible('demo-export-sync')" type="primary" :loading="exportingPage" :disabled="!exportSelectionReady" @click="exportDemoRows('page')" class="export-btn">
                 <template #icon>
                   <DownloadOutlined />
                 </template>
                 导出当前页
               </a-button>
-              <a-button v-if="presentation.visible('demo-export-async')" :title="exportLimitsDescription" :loading="exportingAsync" @click="handleExportAsync" class="export-btn">
+              <a-button v-if="presentation.visible('demo-export-async')" :loading="exportingAll" :disabled="!exportSelectionReady" @click="exportDemoRows('all')" class="export-btn">
                 <template #icon>
                   <DownloadOutlined />
                 </template>
-                导出全部（异步）
+                导出全部筛选结果
               </a-button>
             </div>
           </div>
@@ -295,16 +323,103 @@
     </div>
 
     <a-drawer :open="drawerVisible"
-      :title="drawerMode === 'create' ? '新建测试数据' : drawerMode === 'edit' ? '编辑测试数据' : '查看测试数据'" width="50%"
+      :title="drawerMode === 'create' ? '新建测试数据' : drawerMode === 'edit' ? '编辑测试数据' : showingApproval ? '查看审批' : '查看详情'" width="50%"
       :get-container="false" :style="{ position: 'absolute' }" @close="handleDrawerClose">
       <a-alert v-if="drawerMode !== 'view' && (drawerWriteSession.pending || drawerWriteSession.attempt?.phase === 'unknown')" type="warning" show-icon
         message="上次保存结果尚未确认，当前草稿已保留"
         description="请检查原保存结果；不会再次提交或提交现在修改的内容。权限变化时会保留待确认状态，不能另建命令重复保存。" />
+      <a-alert v-else-if="drawerMode === 'create' && createSaveError" type="error" show-icon :message="createSaveError" />
       <a-alert v-else-if="drawerMode !== 'view' && drawerWriteSession.attempt?.phase === 'rejected'" type="info" show-icon
         message="上次保存未提交成功，草稿已保留" description="核对内容或完成所需验证后，可再次手动保存；不会自动提交。" />
       <a-alert v-else-if="drawerMode !== 'view' && drawerConfirmedResult" type="success" show-icon :message="drawerConfirmedResult"
         description="当前草稿没有再次提交。请关闭后重新读取已保存记录，或明确新建另一条记录。" />
-      <a-form :model="formState" layout="vertical">
+      <a-descriptions v-if="drawerMode !== 'view' || !showingApproval" size="small" :column="1">
+        <a-descriptions-item v-if="formState.id" label="单据编号">{{ formState.id }}</a-descriptions-item>
+        <a-descriptions-item label="单据状态">{{ documentStatusLabels[formState.documentStatus ?? 'OPEN'] }}</a-descriptions-item>
+      </a-descriptions>
+      <section v-if="drawerVisible && drawerMode === 'view' && showingApproval" class="document-history" aria-label="审批流转历史">
+        <section class="document-approval-panel" aria-label="当前使用的 BPMN 流程">
+          <h3>当前使用的 BPMN 流程</h3>
+          <p v-if="currentApprovalSubmission?.event.transition === 'SUBMIT'">
+            提交人：{{ currentApprovalSubmission.event.actorDisplayName?.trim() || `用户 ${currentApprovalSubmission.event.actorId}` }}
+          </p>
+          <p v-if="!currentApprovalSubmission">单据尚未提交审批</p>
+          <p v-else-if="!currentApprovalSubmission.instanceId">最近一轮没有可查看的流程实例</p>
+          <a-spin v-else-if="currentApprovalLoading" tip="正在读取流程图" />
+          <a-alert v-else-if="currentApprovalError" type="warning" show-icon :message="currentApprovalError" />
+          <template v-else-if="currentApprovalDiagram">
+            <p>{{ currentApprovalSubmission.round ? `第 ${currentApprovalSubmission.round} 轮` : '尚未提交' }} · 流程版本 {{ currentApprovalDiagram.version }}</p>
+            <ApprovalBpmnPreview :key="currentApprovalSubmission.instanceId" :xml="currentApprovalDiagram.bpmnXml"
+              :transitions="documentHistoryEntries.filter(entry => entry.instanceId === currentApprovalSubmission?.instanceId).map(({ event }) => event.transition)"
+              :selected-transition="selectedApprovalEvent?.event.transition" :selected-after-return="selectedApprovalEvent?.afterReturn"
+              @select="selectBpmnTransition" />
+          </template>
+        </section>
+        <section class="document-approval-panel" aria-label="单据审批流程">
+          <h3>单据审批流程</h3>
+          <p class="document-approval-status">单据状态：{{ documentStatusLabels[formState.documentStatus ?? 'OPEN'] }}</p>
+          <p v-if="!documentHistoryEntries.length">暂无审批流转记录</p>
+          <figure v-else class="document-flow" aria-label="单据审批流程图">
+            <ol class="document-flow-path">
+              <li v-if="['OPEN_DOCUMENT', 'SUBMIT'].includes(documentHistoryEntries[0]?.event.transition ?? '')"
+                class="document-flow-terminal document-flow-start">
+                <span>开始</span>
+              </li>
+              <li v-for="({ event, round, afterReturn }, index) in documentHistoryEntries" :key="index"
+                class="document-flow-step" :data-transition="event.transition">
+                <span v-if="index > 0" class="document-flow-arrow">
+                  <span aria-hidden="true">↓</span> {{ afterReturn ? '驳回后撤回' : event.transition === 'SUBMIT' && round === 1 ? '提交审核' : documentHistoryEdge[event.transition] }}
+                </span>
+                <details open class="document-flow-node" :aria-current="selectedApprovalEventIndex === index ? 'true' : undefined"
+                  @click="selectedApprovalEventIndex = index">
+                  <summary>
+                    <span v-if="event.transition === 'SUBMIT'" class="document-flow-round">第 {{ round }} 轮审批</span>
+                    <strong>{{ afterReturn ? '驳回后撤回至开立' : event.transition === 'SUBMIT' && round > 1 ? '重新提交审核' : documentHistoryLabels[event.transition] }}</strong>
+                    <span class="document-flow-status">{{ documentHistoryStatus[event.transition] }}</span>
+                  </summary>
+                  <dl class="document-flow-details">
+                    <dt>操作人</dt>
+                    <dd>{{ event.transition === 'APPROVE' || event.transition === 'RETURN' ? '审批人' : '申请人' }} · {{ event.actorDisplayName?.trim() || `用户 ${event.actorId}` }}</dd>
+                    <dt>操作时间</dt>
+                    <dd><time :datetime="event.occurredAt">{{ dayjs(event.occurredAt).format('YYYY-MM-DD HH:mm:ss') }}</time></dd>
+                    <template v-if="event.reason">
+                      <dt>{{ event.transition === 'RETURN' ? '退回原因' : '办理意见' }}</dt>
+                      <dd>{{ event.reason }}</dd>
+                    </template>
+                  </dl>
+                </details>
+              </li>
+              <li v-if="formState.documentStatus === 'APPROVED' && documentHistoryEntries.at(-1)?.event.transition === 'APPROVE'"
+                class="document-flow-terminal document-flow-end">
+                <span>办结</span>
+              </li>
+            </ol>
+          </figure>
+        </section>
+        <section class="document-approval-panel" aria-label="单据审批历史">
+          <h3>单据审批历史</h3>
+          <p v-if="!documentHistoryEntries.length">暂无审批历史</p>
+          <ol v-else class="document-history-events">
+            <li v-for="({ event, round, afterReturn }, index) in documentHistoryEntries" :key="index"
+              class="document-history-event" :data-transition="event.transition"
+              :aria-current="selectedApprovalEventIndex === index ? 'true' : undefined">
+              <button type="button" class="document-history-select" @click="selectedApprovalEventIndex = index">
+                <strong>{{ afterReturn ? '驳回后撤回至开立' : event.transition === 'SUBMIT' && round > 1 ? '重新提交审核' : documentHistoryLabels[event.transition] }}</strong>
+                <span v-if="round" class="document-history-event-meta"> · 第 {{ round }} 轮</span>
+              </button>
+              <div class="document-history-event-meta">
+                <time :datetime="event.occurredAt">{{ dayjs(event.occurredAt).format('YYYY-MM-DD HH:mm:ss') }}</time>
+                · {{ event.transition === 'APPROVE' || event.transition === 'RETURN' ? '审批人' : '申请人' }}
+                · {{ event.actorDisplayName?.trim() || `用户 ${event.actorId}` }}
+              </div>
+              <p v-if="event.reason" class="document-history-event-opinion">
+                {{ event.transition === 'RETURN' ? '退回原因' : '办理意见' }}：{{ event.reason }}
+              </p>
+            </li>
+          </ol>
+        </section>
+      </section>
+      <a-form v-if="drawerMode !== 'view' || !showingApproval" ref="usageForm" :model="formState" layout="vertical">
         <a-form-item label="记录归属">
           <a-input :value="formState.recordTenantId == null ? '平台' : `租户 ${formState.recordTenantId}`" disabled />
         </a-form-item>
@@ -313,47 +428,47 @@
           <a-select v-model:value="createOptionalFields" mode="multiple" :options="createOptionalFieldOptions"
             :disabled="drawerSaving || !!drawerConfirmedResult" data-testid="create-optional-fields" placeholder="选择本次需要填写的信息" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('usageDate')" label="用量日期">
+        <a-form-item v-if="canReadFormField('usageDate')" v-bind="requiredCreateField('usageDate')" label="用量日期">
           <a-date-picker v-model:value="formState.usageDate" style="width: 100%" :disabled="!canWriteFormField('usageDate')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('productCode')" label="产品编码">
+        <a-form-item v-if="canReadFormField('productCode')" v-bind="requiredCreateField('productCode')" label="产品编码">
           <a-input v-model:value="formState.productCode" :disabled="!canWriteFormField('productCode')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('productName')" label="产品名称">
+        <a-form-item v-if="canReadFormField('productName')" v-bind="requiredCreateField('productName')" label="产品名称">
           <a-input v-model:value="formState.productName" :disabled="!canWriteFormField('productName')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('planTier')" label="套餐档位">
+        <a-form-item v-if="canReadFormField('planTier')" v-bind="requiredCreateField('planTier')" label="套餐档位">
           <a-input v-model:value="formState.planTier" :disabled="!canWriteFormField('planTier')" />
         </a-form-item>
         <a-form-item v-if="canReadFormField('region')" label="区域">
           <a-input v-model:value="formState.region" :disabled="!canWriteFormField('region')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('usageQty')" label="用量数量">
+        <a-form-item v-if="canReadFormField('usageQty')" v-bind="requiredCreateField('usageQty')" label="用量数量">
           <a-input-number v-model:value="formState.usageQty" :min="0" style="width: 100%"
             :disabled="!canWriteFormField('usageQty')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('unit')" label="单位">
+        <a-form-item v-if="canReadFormField('unit')" v-bind="requiredCreateField('unit')" label="单位">
           <a-input v-model:value="formState.unit" :disabled="!canWriteFormField('unit')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('unitPrice')" label="单价">
+        <a-form-item v-if="canReadFormField('unitPrice')" v-bind="requiredCreateField('unitPrice')" label="单价">
           <a-input-number v-model:value="formState.unitPrice" :min="0" style="width: 100%"
             :disabled="!canWriteFormField('unitPrice')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('amount')" label="金额">
+        <a-form-item v-if="canReadFormField('amount')" v-bind="requiredCreateField('amount')" label="金额">
           <a-input-number v-model:value="formState.amount" :min="0" style="width: 100%"
             :disabled="!canWriteFormField('amount')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('currency')" label="币种">
+        <a-form-item v-if="canReadFormField('currency')" v-bind="requiredCreateField('currency')" label="币种">
           <a-input v-model:value="formState.currency" :disabled="!canWriteFormField('currency')" />
         </a-form-item>
         <a-form-item v-if="canReadFormField('taxRate')" label="税率">
           <a-input-number v-model:value="formState.taxRate" :min="0" :max="1" :step="0.0001" style="width: 100%"
             :disabled="!canWriteFormField('taxRate')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('billable')" label="是否计费">
+        <a-form-item v-if="canReadFormField('billable')" v-bind="requiredCreateField('billable')" label="是否计费">
           <a-switch v-model:checked="formState.billable" :disabled="!canWriteFormField('billable')" />
         </a-form-item>
-        <a-form-item v-if="canReadFormField('status')" label="状态">
+        <a-form-item v-if="canReadFormField('status')" v-bind="requiredCreateField('status')" label="数据状态">
           <a-select v-model:value="formState.status" :disabled="!canWriteFormField('status')">
             <a-select-option value="UNBILLED">UNBILLED</a-select-option>
             <a-select-option value="BILLED">BILLED</a-select-option>
@@ -502,12 +617,15 @@
       </template>
     </a-drawer>
 
-    <a-drawer v-model:open="generateDrawerVisible" title="生成测试数据（单次最多 10000 条）" width="50%" :get-container="false"
+    <a-drawer v-model:open="generateDrawerVisible" title="生成测试数据" width="42%" :get-container="false"
       :style="{ position: 'absolute' }" @close="handleGenerateDrawerClose">
-      <GenerationPlanSubmission v-if="generationSubmission" :session="generationSubmission" @submitted="onGenerationSubmitted" @new-plan="startNewGeneration" />
+      <GenerationPlanSubmission v-if="generationSubmission" ref="generationForm" :session="generationSubmission"
+        external-submit @submitted="onGenerationSubmitted" />
       <a-form layout="vertical">
-        <a-alert v-if="generationReceipt" :message="`生成状态：${generationReceipt.status}，已写入 ${generationReceipt.stagedRows}/${generationReceipt.expectedRows}`" />
-        <a-button v-if="generationReceipt" @click="refreshGeneration">查看生成进度</a-button>
+        <a-alert v-if="generationReceipt" :type="generationReceipt.status === 'PUBLISHED' ? 'success' : 'info'"
+          :message="`${generationStatusLabels[generationReceipt.status]}，已写入 ${generationReceipt.stagedRows}/${generationReceipt.expectedRows} 条`" />
+        <a-button v-if="generationReceipt && (generationReceipt.dispatchState === 'BLOCKED' || ['FAILED', 'EXPIRED'].includes(generationReceipt.status))"
+          :loading="generationRefreshing" @click="refreshGeneration">查看生成进度</a-button>
         <a-alert v-if="generationReceipt && ['FAILED', 'EXPIRED'].includes(generationReceipt.status)" data-testid="generation-cleanup-status"
           :type="(generationReceipt.privateRowsRemaining === 0 || generationReceipt.privateRowsRemaining === '0') ? 'success' : 'warning'"
           :message="(generationReceipt.privateRowsRemaining === 0 || generationReceipt.privateRowsRemaining === '0') ? '后台私有数据已清理' : generationReceipt.privateRowsRemaining == null ? '后台清理结果尚未确认' : `后台尚有 ${generationReceipt.privateRowsRemaining} 条私有数据待清理`"
@@ -523,64 +641,84 @@
         <a-button v-if="generationReceipt?.retryEligible && generationReceipt.dispatchState === 'BLOCKED' && generationReceipt.status === 'PENDING' && presentation.visible('demo-generation-retry')" :loading="generationRetrying" :disabled="generationRetryUncertain || generationRefreshing" @click="retryGeneration">恢复原任务</a-button>
       </a-form>
       <template #footer>
-        <div style="text-align: right;">
-          <a-button style="margin-right: 8px" @click="handleGenerateDrawerClose">取消</a-button>
-
+        <div class="generation-drawer-footer">
+          <a-button @click="handleGenerateDrawerClose">{{ generationSubmission?.phase === 'draft' ? '取消' : '关闭' }}</a-button>
+          <a-button v-if="generationForm?.showSubmit" type="primary" :loading="generationForm.busy"
+            @click="generationForm.submit()">生成测试数据</a-button>
         </div>
       </template>
     </a-drawer>
+    <a-modal :open="!!documentTarget" :title="documentTarget ? transitionLabels[documentTarget.transition] : ''"
+      :confirm-loading="documentSubmitting"
+      :closable="!documentSubmitting" :mask-closable="!documentSubmitting" :keyboard="!documentSubmitting"
+      @ok="confirmDocumentTransition" @cancel="closeDocumentTransition">
+      <p>{{ documentTarget?.row.productName?.trim() || '导出测试单据' }}</p>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, defineAsyncComponent, onMounted, onBeforeUnmount, onDeactivated, watch, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { PlusOutlined, ReloadOutlined, EditOutlined, DeleteOutlined, PoweroffOutlined, SettingOutlined, HolderOutlined, DownloadOutlined, DownOutlined, ColumnHeightOutlined, CopyOutlined, EyeOutlined, UploadOutlined } from '@ant-design/icons-vue'
-import { message, Modal } from 'ant-design-vue'
+import { message, Modal, type FormInstance } from 'ant-design-vue'
 import dayjs, { Dayjs } from 'dayjs'
 import VueDraggable from 'vuedraggable'
 import {
   demoExportUsageList,
-  getDemoExportUsage, getDemoExportUsageForEdit,
+  getDemoApprovalDiagram, type DemoApprovalDiagram, getDemoExportUsage, getDemoExportUsageForEdit,
   nativeDemoContext, nativeDemoContextUnchanged, getDemoUsageGenerationStatus, submitGenerationRetry, type GenerationRetryDraft,
-  type RuntimeStamp, type GenerationReceipt, type DemoUsageDefinition, type NativeDemoWriteSession,
+  type RuntimeStamp, type GenerationReceipt, type DemoUsageDefinition, type DemoExportUsage, type NativeDemoWriteSession,
   nativeDemoWriteUnresolved, restoreNativeDemoPending, checkNativeDemoWriteResult,
   createDemoExportUsage,
   updateDemoExportUsage,
   deleteDemoExportUsage,
-  clearDemoExportUsage,
+  bulkDeleteDemoExportUsage,
+  transitionDemoExportUsage, type DocumentStatus, type DocumentTransition, type DocumentApplicantTransition, type DocumentEvent,
 } from '@tiny-platform/export-ui/api/demoExportUsage'
 import GenerationPlanSubmission from './GenerationPlanSubmission.vue'
-import { newGenerationSubmission, restoreGenerationSubmission, discardGenerationSubmission, type GenerationSubmission } from '../../api/demoGeneration'
+import { newGenerationSubmission, restoreGenerationSubmission, discardGenerationSubmission, generationFinished, persistGenerationSubmission, type GenerationSubmission } from '../../api/demoGeneration'
 import { useThrottle } from '@tiny-platform/ui-infrastructure/utils/debounce'
-import request from '@tiny-platform/ui-infrastructure/utils/request'
-import { exportSync, exportAsync, nativeExportLimits } from '@tiny-platform/export-ui/api/export'
-import { getActiveTenantId, getLoginMode } from '@tiny-platform/ui-infrastructure/utils/tenant'
-import { usePlatformScope } from '@tiny-platform/ui-infrastructure/composables/usePlatformScope'
+import request, { isDeniedDemoListAfterCreate } from '@tiny-platform/ui-infrastructure/utils/request'
+import { useExportAction } from './useExportAction'
+import { downloadExportFile } from './downloadExportFile'
+import { exportDownload, isExportTaskId } from '@tiny-platform/export-ui/api/export'
 import { useAuth } from '@tiny-platform/ui-infrastructure/auth/auth'
+import { runtimeAuthorities } from '@tiny-platform/ui-infrastructure/auth/runtimeIdentity'
+import { usePageNavigation } from '@tiny-platform/access-control-ui/composables/pageNavigation'
 import { useUiActionProjection } from '@tiny-platform/access-control-ui/composables/useUiActionProjection'
 
 const router = useRouter()
-const { isPlatformScope } = usePlatformScope()
+const route = useRoute()
 const { refreshSessionPrincipal, user } = useAuth()
+const pages = usePageNavigation()
 const presentation = useUiActionProjection(ref('/export/testData'), ref(true))
 const drawerPreview = ref<RuntimeStamp | null>(null)
 const drawerCommandId = ref<string | null>(null)
+const generationForm = ref<InstanceType<typeof GenerationPlanSubmission> | null>(null)
 const generationRetryDraft = ref<GenerationRetryDraft | null>(null)
 const generationRefreshing = ref(false)
 const generationRetrying = ref(false)
 const generationRetryUncertain = ref(false)
 const generationReceipt = ref<GenerationReceipt | null>(null)
+const generationStatusLabels = { PENDING: '等待生成', RUNNING: '正在生成', PUBLISHED: '生成完成', FAILED: '生成失败', EXPIRED: '生成已过期' }
 const generationSubmission = ref<GenerationSubmission | null>(null)
-// 登录模式在认证 principal 异步恢复前即可读取，避免平台会话首屏误调用 TENANT API。
-const resolvedPlatformSession = ref(getLoginMode() === 'PLATFORM')
-const isPlatformRuntime = computed(() => isPlatformScope.value || resolvedPlatformSession.value)
+const verifiedContext = computed(() => {
+  try { return nativeDemoContext() } catch { return null }
+})
+const isPlatformRuntime = computed(() => verifiedContext.value?.scopeType === 'PLATFORM')
+const currentScopeLabel = computed(() => {
+  const context = verifiedContext.value
+  if (!context) return '待确认'
+  return context.scopeType === 'PLATFORM' ? '平台作用域' : `租户 ${context.scopeId}`
+})
 
 interface DemoUsageFormState {
   id?: string
   revision?: string
+  documentStatus?: DocumentStatus
   metadata?: unknown
-  recordTenantId: number | null
+  recordTenantId: string | null
   usageDate?: Dayjs
   productCode: string
   productName: string
@@ -617,6 +755,100 @@ interface DemoUsageFormState {
   attachmentInfo?: any[]
 }
 
+const documentStatusLabels: Record<DocumentStatus, string> = {
+  OPEN: '开立', PENDING_REVIEW: '待审核', APPROVED: '已审核', RETURNED: '退回',
+}
+const documentStatusOptions = Object.entries(documentStatusLabels).map(([value, label]) => ({ value, label }))
+const transitionLabels: Record<DocumentApplicantTransition, string> = {
+  SUBMIT: '提交审核', WITHDRAW: '撤回',
+}
+const documentHistoryLabels: Record<DocumentTransition, string> = {
+  OPEN_DOCUMENT: '开立单据',
+  SUBMIT: '提交审核', WITHDRAW: '撤回并结束本轮', APPROVE: '批准并办结', RETURN: '驳回并退回',
+}
+const documentHistoryStatus: Record<DocumentTransition, string> = {
+  OPEN_DOCUMENT: '开立',
+  SUBMIT: '待审核', WITHDRAW: '开立', APPROVE: '已审核', RETURN: '退回申请人',
+}
+const documentHistoryEdge: Record<DocumentTransition, string> = {
+  OPEN_DOCUMENT: '开立',
+  SUBMIT: '重新提交', WITHDRAW: '申请人撤回', APPROVE: '批准', RETURN: '驳回',
+}
+const documentHistory = ref<DocumentEvent[]>([])
+const documentHistoryEntries = computed(() => {
+  let round = 0
+  let instanceId: string | null = null
+  return [...documentHistory.value].reverse().map((event, index, ordered) => {
+    if (event.transition === 'SUBMIT') round += 1
+    if (event.transition === 'SUBMIT' || event.transition === 'OPEN_DOCUMENT') {
+      instanceId = event.workflowInstanceId ?? null
+    }
+    return { event, round, instanceId, afterReturn: event.transition === 'WITHDRAW' && ordered[index - 1]?.transition === 'RETURN' }
+  })
+})
+const ApprovalBpmnPreview = defineAsyncComponent(() => import('./ApprovalBpmnPreview.vue'))
+const currentApprovalSubmission = computed(() =>
+  documentHistoryEntries.value.filter(({ event }) => event.transition === 'SUBMIT' || event.transition === 'OPEN_DOCUMENT').at(-1))
+const currentApprovalDiagram = ref<DemoApprovalDiagram>()
+const currentApprovalLoading = ref(false)
+const currentApprovalError = ref('')
+const selectedApprovalEventIndex = ref<number | null>(null)
+const selectedApprovalEvent = computed(() => selectedApprovalEventIndex.value === null
+  ? undefined
+  : documentHistoryEntries.value[selectedApprovalEventIndex.value])
+
+function selectBpmnTransition(transition: DocumentTransition, afterReturn?: boolean) {
+  const entries = documentHistoryEntries.value
+  const currentInstance = currentApprovalSubmission.value?.instanceId
+  const matches = (entry: typeof entries[number]) =>
+    entry.event.transition === transition && (afterReturn === undefined || entry.afterReturn === afterReturn)
+  const currentIndex = entries.findLastIndex(entry => entry.instanceId === currentInstance && matches(entry))
+  const index = currentIndex >= 0
+    ? currentIndex
+    : entries.findLastIndex(matches)
+  if (index >= 0) selectedApprovalEventIndex.value = index
+}
+
+const documentTarget = ref<{ row: DemoExportUsage; transition: DocumentApplicantTransition }>()
+const documentSubmitting = ref(false)
+
+function canEditDocument(record: DemoExportUsage) {
+  return (!isPlatformRuntime.value || record.recordTenantId == null) &&
+    (record.documentStatus === 'OPEN' ||
+      (record.documentStatus === 'RETURNED' && record.documentTransitions.includes('SUBMIT')))
+}
+
+function availableDocumentTransitions(record: DemoExportUsage): DocumentApplicantTransition[] {
+  return presentation.visible('demo-usage-update') ? record.documentTransitions ?? [] : []
+}
+
+function openDocumentTransition(row: DemoExportUsage, transition: DocumentApplicantTransition) {
+  if (documentSubmitting.value) return
+  documentTarget.value = { row, transition }
+}
+
+function closeDocumentTransition() {
+  if (!documentSubmitting.value) documentTarget.value = undefined
+}
+
+async function confirmDocumentTransition() {
+  const target = documentTarget.value
+  if (!target || documentSubmitting.value) return
+  documentSubmitting.value = true
+  try {
+    await transitionDemoExportUsage(target.row, target.transition)
+    message.success('单据流转成功')
+  } catch (error) {
+    const response = (error as { response?: { status?: number } })?.response
+    if (response?.status === 403) message.error('当前账号无权对这条单据执行此操作')
+    else message.error('单据流转未确认，请查看刷新后的单据状态')
+  } finally {
+    documentTarget.value = undefined
+    documentSubmitting.value = false
+    await loadData()
+  }
+}
+
 const statusColorMap: Record<string, string> = {
   UNBILLED: 'orange',
   BILLED: 'green',
@@ -627,19 +859,8 @@ const query = ref({
 
   productCode: '',
   status: undefined as string | undefined,
+  documentStatus: undefined as DocumentStatus | undefined,
 })
-
-const activeTenantIdDisplay = computed(() => {
-  const activeTenantId = resolveActiveTenantId()
-  return activeTenantId != null ? `租户 ${activeTenantId}` : '-'
-})
-
-function resolveActiveTenantId(): number | undefined {
-  const raw = getActiveTenantId()
-  if (!raw) return undefined
-  const parsed = Number(raw)
-  return Number.isFinite(parsed) ? parsed : undefined
-}
 
 const tableData = ref<any[]>([])
 const loading = ref(false)
@@ -648,8 +869,6 @@ const showSortTooltip = ref(true)
 const zebraStripeEnabled = ref(true) // 斑马纹开关，默认开启
 const cellCopyEnabled = ref(false) // 单元格复制开关，默认关闭
 const tableSize = ref<'default' | 'small' | 'middle' | 'large'>('middle') // 表格密度，default 对应 undefined（组件默认值），middle 对应 'middle'，默认使用中等密度
-const exporting = ref(false)
-const exportingAsync = ref(false)
 
 const pagination = ref({
   current: 1,
@@ -672,7 +891,7 @@ const paginationConfig = computed(() => {
 })
 
 const INITIAL_COLUMNS = [
-  { title: 'ID', dataIndex: 'id', width: 80, sorter: true },
+  { title: '单据编号', dataIndex: 'id', width: 80, sorter: true },
   { title: '记录所属租户ID', dataIndex: 'recordTenantId', width: 160 },
   { title: '用量日期', dataIndex: 'usageDate', width: 120, sorter: true },
   { title: '产品编码', dataIndex: 'productCode', width: 120 },
@@ -682,7 +901,8 @@ const INITIAL_COLUMNS = [
   { title: '金额', dataIndex: 'amount', width: 100, sorter: true },
   { title: '币种', dataIndex: 'currency', width: 80 },
   { title: '是否计费', dataIndex: 'billable', width: 100 },
-  { title: '状态', dataIndex: 'status', width: 120 },
+  { title: '数据状态', dataIndex: 'status', width: 120 },
+  { title: '单据状态', dataIndex: 'documentStatus', width: 120 },
   // 新增字段列（默认隐藏，可通过列设置显示）
   { title: '描述', dataIndex: 'description', width: 200 },
   { title: '优先级', dataIndex: 'priority', width: 100 },
@@ -706,13 +926,13 @@ const INITIAL_COLUMNS = [
   { title: '支付方式', dataIndex: 'paymentMethod', width: 120 },
   { title: '备注', dataIndex: 'notes', width: 200 },
   { title: '附件信息', dataIndex: 'attachmentInfo', width: 150 },
-  { title: '操作', dataIndex: 'action', width: 160, fixed: 'right' as const },
+  { title: '操作', dataIndex: 'action', width: 225, fixed: 'right' as const },
 ]
 
 // 默认显示的列（基础字段 + 部分重要新字段）
 const DEFAULT_VISIBLE_COLUMNS = [
   'id', 'recordTenantId', 'usageDate', 'productCode', 'productName',
-  'usageQty', 'unit', 'amount', 'currency', 'billable', 'status',
+  'usageQty', 'unit', 'amount', 'currency', 'billable', 'status', 'documentStatus',
   'priority', 'qualityScore', 'customerName', 'action'
 ]
 
@@ -765,21 +985,41 @@ const canViewRows = computed(() => presentation.visible('demo-usage-view'))
 const canEditRows = computed(() => presentation.visible('demo-usage-update'))
 const listPurpose = computed<'view' | 'edit'>(() => canEditRows.value && (!canViewRows.value || preferredPurpose.value === 'edit') ? 'edit' : 'view')
 const pageReady = ref(false)
+const createdListDenied = ref(false)
 let listGeneration = 0
+const appliedList = ref<{ productCode: string; status?: string; documentStatus?: DocumentStatus; current: number; pageSize: number } | null>(null)
+const exportSelectionReady = computed(() => !loading.value &&
+  (appliedList.value !== null || (!canViewRows.value && !canEditRows.value)))
+const selectedDeleteKeys = ref<string[]>([])
+const canBatchDelete = computed(() => presentation.visible('demo-usage-clear'))
+
+function isDeleteTarget(record: Record<string, unknown>) {
+  return record.documentStatus === 'OPEN' && (!isPlatformRuntime.value || record.recordTenantId == null)
+}
+
+const deleteRowSelection = computed(() => canBatchDelete.value ? {
+  selectedRowKeys: selectedDeleteKeys.value,
+  onChange: (keys: (string | number)[]) => { selectedDeleteKeys.value = keys.map(String) },
+  getCheckboxProps: (record: DemoExportUsage) => ({ disabled: loading.value || !isDeleteTarget(record) }),
+} : undefined)
+
+watch([tableData, canBatchDelete, loading], () => { selectedDeleteKeys.value = [] }, { flush: 'sync' })
+
 watch(() => [pageReady.value, presentation.loading.value, canViewRows.value, canEditRows.value, listPurpose.value] as const, () => {
   ++listGeneration
+  appliedList.value = null
+  createdListDenied.value = false
   loading.value = false
   tableData.value = []
   pagination.value.total = 0
   pagination.value.current = 1
   if (pageReady.value && !presentation.loading.value) void loadData()
 })
-async function loadData() {
+async function loadData(afterConfirmedCreate = false) {
   const generation = ++listGeneration
   if (presentation.loading.value || (!canViewRows.value && !canEditRows.value)) { loading.value = false; return }
-  const activeTenantId = isPlatformRuntime.value ? undefined : resolveActiveTenantId()
-  if (!activeTenantId && !isPlatformRuntime.value) {
-    message.error('请先确定当前活动租户')
+  if (!verifiedContext.value) {
+    message.error('请刷新页面确认当前作用域')
     tableData.value = []
     pagination.value.total = 0
     return
@@ -790,15 +1030,24 @@ async function loadData() {
       purpose: listPurpose.value,
       productCode: query.value.productCode.trim(),
       status: query.value.status,
+      documentStatus: query.value.documentStatus,
       current: pagination.value.current,
       pageSize: pagination.value.pageSize,
     }
-    const res = await demoExportUsageList(params)
+    const res = await demoExportUsageList(params, afterConfirmedCreate)
     if (generation !== listGeneration) return
+    appliedList.value = params
+    createdListDenied.value = false
     tableData.value = res.records || []
     pagination.value.total = Number(res.total) || 0
   } catch (error: any) {
     if (generation !== listGeneration) return
+    if (afterConfirmedCreate && isDeniedDemoListAfterCreate(error)) {
+      tableData.value = []
+      pagination.value.total = 0
+      createdListDenied.value = true
+      return
+    }
     message.error('加载测试数据失败: ' + (error?.message || '未知错误'))
   } finally {
     if (generation === listGeneration) loading.value = false
@@ -815,6 +1064,7 @@ const throttledSearch = useThrottle(handleSearch, 800)
 function handleReset() {
   query.value.productCode = ''
   query.value.status = undefined
+  query.value.documentStatus = undefined
   pagination.value.current = 1
   loadData()
 }
@@ -861,7 +1111,26 @@ const parkedWriteDraft = ref<{
 let drawerReadGeneration = 0
 let drawerContextGeneration = 0
 const groupedFields: Record<string, string[]> = { minValue: ['minValue','maxValue'], dateRange: ['startDate','endDate'], timeRange: ['startTime','endTime'] }
-const createRequiredFields = new Set(['usageDate','productCode','productName','planTier','unit','usageQty','unitPrice','amount','currency','billable','status'])
+const createRequiredFields = ['usageDate','productCode','productName','planTier','unit','usageQty','unitPrice','amount','currency','billable','status'] as const
+type RequiredCreateField = typeof createRequiredFields[number]
+const usageForm = ref<FormInstance>()
+const showCreateValidation = ref(false)
+const createSaveError = ref('')
+const missingCreateFields = computed(() => createRequiredFields.filter(field => {
+  const value = formState.value[field]
+  return value == null || (typeof value === 'string' && value.trim() === '')
+}))
+function requiredCreateField(field: RequiredCreateField) {
+  if (drawerMode.value !== 'create') return {}
+  const missing = showCreateValidation.value && missingCreateFields.value.includes(field)
+  return {
+    name: field,
+    required: true,
+    validateTrigger: [],
+    validateStatus: missing ? 'error' as const : undefined,
+    help: missing ? '请填写此项' : undefined,
+  }
+}
 // This is a content selection, not a projection of create authority. The server checks each submitted field.
 const createOptionalFieldOptions = [
   { value: 'region', label: '区域' }, { value: 'taxRate', label: '税率' },
@@ -881,7 +1150,7 @@ const createSubmittedFields = computed(() => new Set([
   ...createRequiredFields,
   ...createOptionalFields.value.flatMap(field => groupedFields[field] || [field]),
 ]))
-function canReadRecordField(record: any, field: unknown) { if (typeof field !== 'string') return false; return ['id','revision','recordTenantId','action'].includes(field) || !!record.fieldAccess?.readable?.includes(field) }
+function canReadRecordField(record: any, field: unknown) { if (typeof field !== 'string') return false; return ['id','revision','recordTenantId','documentStatus','action'].includes(field) || !!record.fieldAccess?.readable?.includes(field) }
 function canReadFormField(field: string) { return (groupedFields[field] || [field]).every(key => drawerMode.value === 'create' ? createSubmittedFields.value.has(key) : formFieldAccess.value.readable.includes(key)) }
 function canWriteFormField(field: string) { return !drawerSaving.value && !drawerConfirmedResult.value && (drawerMode.value === 'create' ? canReadFormField(field) : drawerMode.value === 'edit' && (groupedFields[field] || [field]).every(key => formFieldAccess.value.writable.includes(key))) }
 const formState = ref<DemoUsageFormState>({
@@ -1056,20 +1325,22 @@ const generateDrawerVisible = ref(false)
 
 
 function openCreateDrawer() {
-  if (!startDrawerIntent()) return
-  const activeTenantId = isPlatformRuntime.value ? undefined : resolveActiveTenantId()
-  if (!activeTenantId && !isPlatformRuntime.value) {
-    message.error('请先确定当前活动租户')
+  const context = verifiedContext.value
+  if (!context) {
+    message.warning('请刷新页面确认当前作用域后再新建')
     return
   }
-  drawerPreview.value = nativeDemoContext()
+  if (!startDrawerIntent()) return
+  showCreateValidation.value = false
+  createSaveError.value = ''
+  drawerPreview.value = context
   drawerCommandId.value = crypto.randomUUID()
   drawerMode.value = 'create'
   createOptionalFields.value = []
   formState.value = {
-    recordTenantId: activeTenantId ?? null,
+    recordTenantId: context.scopeId,
     usageDate: dayjs(),
-    productCode: '',
+    productCode: query.value.productCode.trim(),
     productName: '',
     planTier: 'standard',
     region: '',
@@ -1118,8 +1389,9 @@ async function openEditDrawer(record: any) {
   formState.value = {
     id: record.id,
     revision: record.revision,
+    documentStatus: record.documentStatus,
     metadata: record.metadata,
-    recordTenantId: record.recordTenantId ?? (isPlatformRuntime.value ? null : resolveActiveTenantId() ?? null),
+    recordTenantId: record.recordTenantId ?? context.scopeId,
     usageDate: record.usageDate ? dayjs(record.usageDate) : undefined,
     productCode: record.productCode || '',
     productName: record.productName || '',
@@ -1158,7 +1430,34 @@ async function openEditDrawer(record: any) {
   drawerVisible.value = true
 }
 
-async function handleView(record: any) {
+const showingApproval = ref(false)
+
+watch(
+  () => [
+    drawerVisible.value && drawerMode.value === 'view' && showingApproval.value ? formState.value.id : undefined,
+    currentApprovalSubmission.value?.instanceId,
+  ] as const,
+  async ([id, instanceId], _, onCleanup) => {
+    let current = true
+    onCleanup(() => { current = false })
+    currentApprovalDiagram.value = undefined
+    currentApprovalError.value = ''
+    currentApprovalLoading.value = Boolean(id && instanceId)
+    if (!id || !instanceId) return
+    try {
+      const diagram = await getDemoApprovalDiagram(String(id), instanceId)
+      if (current) currentApprovalDiagram.value = diagram
+    } catch (error: any) {
+      if (current) currentApprovalError.value = error?.response?.status === 404
+        ? '最近一轮的原始 BPMN 图已不可用'
+        : '暂时无法读取当前 BPMN 流程'
+    } finally {
+      if (current) currentApprovalLoading.value = false
+    }
+  },
+)
+
+async function handleView(record: any, approval = false) {
   if (drawerSaving.value) return
   const read = ++drawerReadGeneration, context = nativeDemoContext()
   try { record = await getDemoExportUsage(record.id) }
@@ -1168,12 +1467,16 @@ async function handleView(record: any) {
   drawerPreview.value = record.preview
   drawerCommandId.value = null
   drawerMode.value = 'view'
+  showingApproval.value = approval
+  selectedApprovalEventIndex.value = null
+  documentHistory.value = record.documentHistory ?? []
   formFieldAccess.value = record.fieldAccess || { readable: [], writable: [] }
   formState.value = {
     id: record.id,
     revision: record.revision,
+    documentStatus: record.documentStatus,
     metadata: record.metadata,
-    recordTenantId: record.recordTenantId ?? (isPlatformRuntime.value ? null : resolveActiveTenantId() ?? null),
+    recordTenantId: record.recordTenantId ?? context.scopeId,
     usageDate: record.usageDate ? dayjs(record.usageDate) : undefined,
     productCode: record.productCode || '',
     productName: record.productName || '',
@@ -1211,7 +1514,8 @@ async function handleView(record: any) {
   drawerVisible.value = true
 }
 
-const throttledView = useThrottle(handleView, 500)
+const throttledView = useThrottle((record: unknown) => handleView(record as DemoExportUsage), 500)
+const throttledApprovalView = useThrottle((record: unknown) => handleView(record as DemoExportUsage, true), 500)
 
 function currentDrawerRead(read: number, context: RuntimeStamp) {
   if (read !== drawerReadGeneration) return false
@@ -1250,6 +1554,7 @@ function startDrawerIntent() {
 
 function handleDrawerClose() {
   if (drawerSaving.value) return
+  selectedApprovalEventIndex.value = null
   ++drawerReadGeneration
   if (drawerMode.value !== 'view') {
     if (nativeDemoWriteUnresolved(drawerWriteSession.value)) parkWriteDraft()
@@ -1269,7 +1574,7 @@ async function handleCheckOriginalResult() {
     if (result.status === 'APPLIED') {
       drawerConfirmedResult.value = `原提交已确认成功，记录 ${result.mutation!.affectedIds.join('、')}`
       message.success(drawerConfirmedResult.value)
-      loadData()
+      void loadData(result.verb === 'create')
     } else if (result.status === 'NOT_APPLIED_FINAL') {
       message.info('原保存已确认未执行；可核对草稿后手动保存')
     } else message.warning('原保存结果仍未确定，请稍后再次检查；不会重新提交')
@@ -1294,13 +1599,25 @@ function restorePendingResult() {
 
 async function handleSubmit() {
   if (drawerMode.value === 'view' || drawerSaving.value || drawerConfirmedResult.value || nativeDemoWriteUnresolved(drawerWriteSession.value)) return
-  const activeTenantId = isPlatformRuntime.value ? null : resolveActiveTenantId()
-  if (!isPlatformRuntime.value && !activeTenantId) {
-    message.error('请先确定当前活动租户')
+  if (!drawerPreview.value || !drawerCommandId.value) {
+    message.warning('请重新打开表单后保存')
     return
   }
-  if (!drawerPreview.value || !drawerCommandId.value) throw new Error('请先读取受控对象')
-  nativeDemoContextUnchanged(drawerPreview.value)
+  try { nativeDemoContextUnchanged(drawerPreview.value) }
+  catch {
+    message.warning('身份、作用域或权限已变化，请确认当前作用域并重新打开表单')
+    return
+  }
+  if (drawerMode.value === 'create') {
+    createSaveError.value = ''
+    showCreateValidation.value = true
+    const firstMissing = missingCreateFields.value[0]
+    if (firstMissing) {
+      usageForm.value?.scrollToField?.(firstMissing, { block: 'nearest' })
+      message.warning('请补齐标记的必填项后保存')
+      return
+    }
+  }
   const payload: any = {
     metadata: formState.value.metadata ?? null,
     usageDate: formState.value.usageDate ? formState.value.usageDate.format('YYYY-MM-DD') : null,
@@ -1365,9 +1682,20 @@ async function handleSubmit() {
       message.success('更新测试数据成功')
     }
     drawerVisible.value = false
-    loadData()
+    void loadData(drawerMode.value === 'create')
   } catch (error: any) {
     if (contextGeneration !== drawerContextGeneration) return
+    if (drawerMode.value === 'create' && error?.response?.status === 403 && !nativeDemoWriteUnresolved(drawerWriteSession.value)) {
+      const problem = error.response.data
+      if (problem?.reason === 'NO_COMPLETE_AUTHORIZATION') {
+        createSaveError.value = '当前授权未覆盖这条新记录。请核对记录归属、产品编码及其他创建条件后再保存。'
+      } else if (typeof problem?.detail === 'string' && problem.detail.endsWith('Creation field is not writable')) {
+        createSaveError.value = '本次填写的信息含无权写入的字段。请移除相应的可选信息。如涉及必填项，请联系管理员。'
+      } else if (typeof problem?.detail === 'string' && problem.detail.endsWith('Browser identity or scope changed')) {
+        createSaveError.value = '当前会话的身份或作用域与表单不一致。请刷新页面，确认作用域后重新打开表单。'
+      }
+      if (createSaveError.value) return
+    }
     message.error('保存测试数据失败: ' + (error?.message || '未知错误'))
   } finally { if (contextGeneration === drawerContextGeneration) drawerSaving.value = false }
 }
@@ -1377,6 +1705,7 @@ function handleDelete(record: any) {
   nativeDemoContextUnchanged(record.preview)
   Modal.confirm({
     title: '确认删除',
+    okButtonProps: { danger: true },
     content: `确定要删除记录 ${record.id} 吗？`,
     okText: '确认',
     cancelText: '取消',
@@ -1395,21 +1724,39 @@ function handleDelete(record: any) {
 }
 
 function freshGeneration() {
-  return newGenerationSubmission({firstDate:dayjs().format('YYYY-MM-DD'),days:7,rowsPerDay:1000,productCode:'native_demo'},dayjs().add(15,'minute').toISOString())
+  return newGenerationSubmission({
+    firstDate: dayjs().format('YYYY-MM-DD'), days: 7, rowsPerDay: 2000,
+  }, dayjs().add(15, 'minute').toISOString())
 }
 function openGenerateDrawer() {
   try {
     const current=nativeDemoContext(), old=generationSubmission.value
-    if(!old||old.owner.subjectId!==current.subjectId||old.owner.scopeType!==current.scopeType||old.owner.scopeId!==current.scopeId)generationSubmission.value=restoreGenerationSubmission()??freshGeneration()
+    const saved = old && old.owner.subjectId === current.subjectId && old.owner.scopeType === current.scopeType && old.owner.scopeId === current.scopeId
+      ? old : restoreGenerationSubmission()
+    if (saved?.owner.scopeType === 'PLATFORM' && saved.phase === 'draft' &&
+        saved.input.productCode !== undefined && !saved.reservation && !saved.prepared && !saved.receipt) {
+      const { firstDate, days, rowsPerDay, targetRows } = saved.input
+      discardGenerationSubmission(saved)
+      generationSubmission.value = newGenerationSubmission({ firstDate, days, rowsPerDay, targetRows },
+        dayjs().add(15, 'minute').toISOString())
+    } else {
+      if (saved && generationFinished(saved)) discardGenerationSubmission(saved)
+      generationSubmission.value = saved && !generationFinished(saved) ? saved : freshGeneration()
+    }
     generationReceipt.value=generationSubmission.value?.receipt??null
     generateDrawerVisible.value=true
   } catch(error:any){message.error(error?.message||'无法恢复原生成计划，请核对原命令')}
 }
-function startNewGeneration() {
-  try {if(generationSubmission.value)discardGenerationSubmission(generationSubmission.value);generationSubmission.value=freshGeneration();generationReceipt.value=null;generationRetryDraft.value=null;generationRetryUncertain.value=false}
-  catch(error:any){message.error(error?.message||'原计划尚未关闭，不能新建另一份计划')}
+function onGenerationSubmitted(receipt: GenerationReceipt) {
+  try { nativeDemoContextUnchanged(receipt.preview) } catch { return }
+  const previous = generationReceipt.value
+  if (previous?.jobId !== receipt.jobId) {
+    generationRetryDraft.value = null
+    generationRetryUncertain.value = false
+  }
+  generationReceipt.value = receipt
+  if (receipt.status === 'PUBLISHED' && previous?.status !== 'PUBLISHED') void loadData()
 }
-function onGenerationSubmitted(receipt:GenerationReceipt){try{nativeDemoContextUnchanged(receipt.preview);generationReceipt.value=receipt;generationRetryDraft.value=null;generationRetryUncertain.value=false}catch(error:any){message.error(error?.message||'原生成回执上下文已失效')}}
 function handleGenerateDrawerClose() { generateDrawerVisible.value=false }
 
 async function retryGeneration() {
@@ -1432,7 +1779,11 @@ async function refreshGeneration() {
   try {
     const current = await getDemoUsageGenerationStatus(previous)
     if (generationReceipt.value !== previous) return
-    generationReceipt.value = current
+    onGenerationSubmitted(current)
+    if (generationSubmission.value?.receipt?.jobId === current.jobId) {
+      generationSubmission.value.receipt = current
+      persistGenerationSubmission(generationSubmission.value)
+    }
     if (generationRetryDraft.value?.phase === 'rejected') {
       generationRetryDraft.value = null; generationRetryUncertain.value = false
       message.info('已重新读取原任务，请核对当前状态后手动确认；未重发恢复请求')
@@ -1440,7 +1791,6 @@ async function refreshGeneration() {
       generationRetryDraft.value = null
       message.warning('任务修订已变化，原恢复草稿已失效，请重新核对后手动确认')
     }
-    if (current.status === 'PUBLISHED') await loadData()
   } catch (error: any) { message.error(error?.message || '读取生成状态失败，原恢复状态已保留') }
   finally { generationRefreshing.value = false }
 }
@@ -1495,16 +1845,31 @@ function parseCategoryPath(categoryPath: any): string[] {
   return []
 }
 
-async function handleClearDemo() {
-  const targets = [...tableData.value]
-  if (targets.length < 1 || targets.length > 64) { message.warning('请将当前页限制为 1–64 条明确记录'); return }
+function handleBatchDelete() {
+  if (!canBatchDelete.value || loading.value) return
+  const selected = new Set(selectedDeleteKeys.value)
+  const targets = tableData.value.filter(row => selected.has(String(row.id)) && isDeleteTarget(row))
+  if (!targets.length || targets.length !== selected.size) return
+  if (targets.length > 64) { message.warning('每次最多删除 64 条记录'); return }
+
   const commandId = crypto.randomUUID()
-  for (const target of targets) nativeDemoContextUnchanged(target.preview)
-  Modal.confirm({ title: '删除当前页明确对象', content: `将逐项核验并删除当前页 ${targets.length} 条记录（${targets.map(row => row.id).join(', ')}），不影响其它记录。`, okText: '确认删除', okButtonProps: { danger: true }, cancelText: '取消', onOk: async () => {
-    await clearDemoExportUsage(targets, commandId)
-    message.success('明确对象已删除')
-    await loadData()
-  } })
+  Modal.confirm({
+    title: '确认批量删除',
+    content: `确定要删除选中的 ${targets.length} 条记录吗？（${targets.map(row => row.id).join('、')}）`,
+    okText: '确认删除',
+    okButtonProps: { danger: true },
+    cancelText: '取消',
+    onOk: async () => {
+      try {
+        await bulkDeleteDemoExportUsage(targets, commandId)
+        message.success('批量删除成功')
+        await loadData()
+      } catch (error) {
+        message.error('批量删除失败：' + (error instanceof Error ? error.message : '未知错误'))
+        throw error
+      }
+    },
+  })
 }
 
 function onCheckAllChange(e: any) {
@@ -1725,11 +2090,7 @@ function updateCopyIconVisibility() {
 }
 
 onMounted(async () => {
-  // 深链刷新时 principal 可能尚未恢复；先确定服务端作用域，再决定是否调用 TENANT API。
-  if (!isPlatformRuntime.value && !resolveActiveTenantId()) {
-    const principal = await refreshSessionPrincipal()
-    resolvedPlatformSession.value = principal?.activeScopeType === 'PLATFORM'
-  }
+  if (!verifiedContext.value) await refreshSessionPrincipal()
   pageReady.value = true
   restorePendingResult()
   updateTableBodyHeight()
@@ -1785,13 +2146,19 @@ onMounted(async () => {
 
 watch(() => JSON.stringify([user.value?.id, user.value?.userId, user.value?.activeScopeType, user.value?.activeScopeId, user.value?.permissionsVersion]), () => {
   ++listGeneration
+  appliedList.value = null
+  createdListDenied.value = false
   loading.value = false
   ++drawerReadGeneration; ++drawerContextGeneration
+  selectedApprovalEventIndex.value = null
+  if (drawerVisible.value && drawerMode.value !== 'view') {
+    message.warning('身份、作用域或权限已变化，请确认当前作用域并重新打开表单')
+  }
   parkedWriteDraft.value = null; drawerSaving.value = false; checkingResult.value = false; drawerConfirmedResult.value = ''
   formState.value = { recordTenantId: null, productCode: '', productName: '', planTier: '', region: '', unit: '', currency: '', billable: false, status: '' }
   formFieldAccess.value = { readable: [], writable: [] }; createOptionalFields.value = []; editFormBaseline.value = {}
   drawerWriteSession.value = {}; pendingRecoveryError.value = ''
-  drawerVisible.value = false; generateDrawerVisible.value = false; drawerPreview.value = null; drawerCommandId.value = null; generationReceipt.value = null; generationRetryDraft.value = null; generationRetryUncertain.value = false; tableData.value = []; pagination.value.total = 0
+  drawerVisible.value = false; generateDrawerVisible.value = false; drawerPreview.value = null; drawerCommandId.value = null; generationSubmission.value = null; generationReceipt.value = null; generationRetryDraft.value = null; generationRetryUncertain.value = false; tableData.value = []; pagination.value.total = 0
   restorePendingResult()
 }, { flush: 'sync' })
 
@@ -1929,127 +2296,361 @@ function fallbackCopyTextToClipboard(text: string, columnTitle: string) {
   }
 }
 
-// 单次导出最多 10000 行、250000 单元格；每项字段仍由服务器逐项裁决。
-const exportLimitsDescription = `单次最多 ${nativeExportLimits.maxTotalRows} 行、${nativeExportLimits.maxValueCells} 单元格`
-const getExportColumns = () => allColumns.value.filter(col => col.dataIndex !== 'action' && showColumnKeys.value.includes(col.dataIndex)).map(col => ({ title: col.title, field: col.dataIndex as string, children: [], metadata: {} }))
-const getExportFilters = () => {
-  const filters: Record<string, string | number> = {}
-  if (query.value.productCode?.trim()) filters.productCode = query.value.productCode.trim()
-  if (query.value.status) filters.status = query.value.status
-  return filters
+const platformTestDataExportColumns = new Set([
+  'id', 'recordTenantId', 'usageDate', 'productCode', 'productName', 'usageQty', 'unit',
+  'amount', 'currency', 'billable', 'status', 'documentStatus', 'priority', 'qualityScore', 'customerName',
+])
+const getExportColumns = () => allColumns.value
+  .filter(col => col.dataIndex !== 'action' && showColumnKeys.value.includes(col.dataIndex)
+    && (verifiedContext.value?.scopeType !== 'PLATFORM' || platformTestDataExportColumns.has(col.dataIndex)))
+  .map(col => ({ title: col.title, field: col.dataIndex as string, children: [], metadata: {} }))
+
+const checkingExportActions = () => presentation.loading.value
+const { submitting: exportingPage, submit: submitExportPage } = useExportAction(
+  user, () => presentation.visible('demo-export-sync'), checkingExportActions,
+)
+const { submitting: exportingAll, submit: submitExportAll } = useExportAction(
+  user, () => presentation.visible('demo-export-async'), checkingExportActions,
+)
+const exportTaskId = computed(() => {
+  const id = route.query.exportTaskId
+  return isExportTaskId(id) ? id : null
+})
+const exportTasksPath = '/export/task'
+const canOpenExportTasks = computed(() => !!verifiedContext.value && pages.visible(exportTasksPath))
+const canDownloadExportTask = computed(() => {
+  const scope = verifiedContext.value?.scopeType
+  return !!scope && runtimeAuthorities(user.value).includes(`${scope.toLowerCase()}:export:download`)
+})
+const downloadingExportTask = ref(false)
+const exportTaskDownloaded = ref(false)
+const exportTaskDownloadError = ref('')
+const exportTaskDescription = computed(() => exportTaskDownloadError.value
+  || (exportTaskDownloaded.value ? '文件已开始下载。' : '后台生成完成后可下载。'))
+let exportDownloadController: AbortController | undefined
+
+function cancelExportTaskDownload() {
+  exportDownloadController?.abort()
+  exportDownloadController = undefined
+  downloadingExportTask.value = false
 }
-let exportDisposed = false, exportContextGeneration = 0
-let exportSyncAbort: AbortController | undefined, exportAsyncAbort: AbortController | undefined
-onBeforeUnmount(() => { exportDisposed = true; exportContextGeneration++; exportSyncAbort?.abort(); exportAsyncAbort?.abort() })
-watch(user, () => { exportContextGeneration++; exportSyncAbort?.abort(); exportAsyncAbort?.abort(); exporting.value = false; exportingAsync.value = false }, { deep: true, flush: 'sync' })
-// 同步导出当前页数据
-async function handleExportSync() {
-  if (exporting.value) return
-  const controller = new AbortController(); exportSyncAbort = controller
-  const activeTenantId = isPlatformRuntime.value ? undefined : resolveActiveTenantId()
-  if (!activeTenantId && !isPlatformRuntime.value) {
-    message.error('请先确定当前活动租户')
-    return
-  }
-  const principal = user.value, generation = exportContextGeneration
-  const live = () => !exportDisposed && user.value === principal && exportContextGeneration === generation
-  exporting.value = true
+
+watch([exportTaskId, () => JSON.stringify(verifiedContext.value), canDownloadExportTask], () => {
+  cancelExportTaskDownload()
+  exportTaskDownloaded.value = false
+  exportTaskDownloadError.value = ''
+}, { flush: 'sync' })
+onBeforeUnmount(cancelExportTaskDownload)
+onDeactivated(cancelExportTaskDownload)
+
+async function downloadExportTask() {
+  const id = exportTaskId.value
+  const principal = user.value
+  if (!id || !principal || !canDownloadExportTask.value || downloadingExportTask.value || exportTaskDownloaded.value) return
+  const controller = new AbortController()
+  exportDownloadController = controller
+  downloadingExportTask.value = true
+  exportTaskDownloadError.value = ''
+  const live = () => exportDownloadController === controller && canDownloadExportTask.value
   try {
-    const baseFilters = getExportFilters()
-    const pageFilters: Record<string, any> = {
-      ...baseFilters,
-      __mode: 'page',
-      __page: pagination.value.current,
-      __pageSize: pagination.value.pageSize,
-    }
-
-    const exportRequest = {
-      fileName: 'demo_export_usage',
-      pageSize: pagination.value.pageSize,
-      sheets: [
-        {
-          name: '导出测试数据',
-          dataset: 'demo_export_usage',
-          // 导出当前页：在基础查询条件上增加分页信息
-          filters: pageFilters,
-          columns: getExportColumns(), aggregate: null, options: {},
-        },
-      ],
-    }
-
-    const blob = await exportSync({ commandId: crypto.randomUUID(), request: exportRequest }, principal, live, controller.signal)
-
+    const file = await exportDownload(id, principal, live, controller.signal)
     if (!live()) return
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `demo_export_usage_${dayjs().format('YYYYMMDD_HHmmss')}.xlsx`
-    a.click()
-    window.URL.revokeObjectURL(url)
-    message.success('导出成功，文件已开始下载')
-  } catch (error: any) {
-    if (live()) message.error('导出失败: ' + (error?.message || '未知错误'))
+    downloadExportFile(file, `export-${id}.xlsx`)
+    exportTaskDownloaded.value = true
+  } catch {
+    if (live()) exportTaskDownloadError.value = '文件暂时无法下载，请稍后重试。'
   } finally {
-    if (live()) exporting.value = false
+    if (live()) cancelExportTaskDownload()
   }
 }
 
-// 异步导出全部数据
-async function handleExportAsync() {
-  if (exportingAsync.value) return
-  const controller = new AbortController(); exportAsyncAbort = controller
-  const activeTenantId = isPlatformRuntime.value ? undefined : resolveActiveTenantId()
-  if (!activeTenantId && !isPlatformRuntime.value) {
-    message.error('请先确定当前活动租户')
-    return
+function exportDemoRows(selection: 'page' | 'all') {
+  if (!exportSelectionReady.value) return
+  const displayed = appliedList.value ?? {
+    productCode: query.value.productCode.trim(),
+    status: query.value.status,
+    documentStatus: query.value.documentStatus,
+    current: pagination.value.current,
+    pageSize: pagination.value.pageSize,
   }
-  const principal = user.value, generation = exportContextGeneration
-  const live = () => !exportDisposed && user.value === principal && exportContextGeneration === generation
-  exportingAsync.value = true
-  try {
-    const exportRequest = {
-      fileName: 'demo_export_usage',
-      pageSize: 5000, // 异步导出使用较大的分页大小
-      sheets: [
-        {
-          name: '导出测试数据',
-          dataset: 'demo_export_usage',
-          filters: getExportFilters(),
-          columns: getExportColumns(), aggregate: null, options: {},
-        },
-      ],
+  const submit = selection === 'page' ? submitExportPage : submitExportAll
+  return submit(() => {
+    if (!verifiedContext.value) throw new Error('请刷新页面确认当前作用域')
+    const filters: Record<string, string | number> = {}
+    if (displayed.productCode) filters.productCode = displayed.productCode
+    if (displayed.status) filters.status = displayed.status
+    if (displayed.documentStatus) filters.documentStatus = displayed.documentStatus
+    if (selection === 'page') {
+      Object.assign(filters, { __mode: 'page', __page: displayed.current, __pageSize: displayed.pageSize })
     }
-
-    const res = await exportAsync({ commandId: crypto.randomUUID(), request: exportRequest }, principal, live, controller.signal)
-    if (!live()) return
-    if (res.subjectId !== String(principal?.userId ?? principal?.id ?? '') || res.scopeType !== principal?.activeScopeType || res.scopeId !== (principal?.activeScopeId == null ? null : String(principal.activeScopeId))) throw new Error('导出回执与当前身份或作用域不一致')
-    const taskId = res.taskId
-    if (taskId) {
-      Modal.success({
-        title: '异步导出任务已创建',
-        content: `任务ID: ${taskId}，请在"导出任务"页面查看进度并下载文件`,
-        okText: '前往导出任务',
-        onOk: () => {
-          // 使用 Vue Router 导航到导出任务页面，并带上 taskId 作为查询参数进行过滤
-          if (!live()) return
-          router.push({
-            path: '/export/task',
-            query: { taskId }
-          })
-        },
-      })
+    return {
+      fileName: 'demo_export_usage',
+      pageSize: selection === 'page' ? displayed.pageSize : 5000,
+      sheets: [{
+        name: '导出测试数据', dataset: 'demo_export_usage', filters,
+        columns: getExportColumns(), aggregate: null, options: {},
+      }],
+    }
+  }, `demo_export_usage_${dayjs().format('YYYYMMDD_HHmmss')}.xlsx`, (taskId, isCurrent) => {
+    if (!isCurrent()) return
+    if (canOpenExportTasks.value) {
+      void router.push({ path: exportTasksPath, query: { taskId } })
     } else {
-      message.success('异步导出任务已提交，请在"导出任务"页面查看进度')
+      void router.replace({ query: { ...route.query, exportTaskId: taskId } })
     }
-  } catch (error: any) {
-    if (live()) message.error('异步导出失败: ' + (error?.message || '未知错误'))
-  } finally {
-    if (live()) exportingAsync.value = false
-  }
+  })
 }
 </script>
 
 <style scoped>
+
+.document-history {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.document-approval-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.document-approval-panel > h3 {
+  margin: 0 0 12px;
+}
+
+.document-approval-status {
+  color: var(--color-text-secondary, #595959);
+}
+
+.document-history-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.document-history-event {
+  position: relative;
+  margin-inline-start: 5px;
+  padding: 0 0 16px 18px;
+  border-inline-start: 1px solid #d9d9d9;
+  --event-color: #0958d9;
+}
+
+.document-history-event:last-child {
+  padding-bottom: 0;
+  border-inline-start-color: transparent;
+}
+
+.document-history-event::before {
+  position: absolute;
+  top: 5px;
+  inset-inline-start: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--event-color);
+  content: '';
+}
+
+.document-history-event[data-transition='APPROVE'] { --event-color: #237804; }
+.document-history-event[data-transition='RETURN'] { --event-color: #a8071a; }
+.document-history-event[data-transition='WITHDRAW'] { --event-color: #ad5300; }
+
+.document-history-event[aria-current='true'] {
+  border-radius: 0 6px 6px 0;
+  background: #f9f0ff;
+  box-shadow: inset 0 0 0 1px #d3adf7;
+}
+
+.document-history-event[aria-current='true']::before {
+  outline: 2px solid #d3adf7;
+  outline-offset: 2px;
+}
+
+.document-history-select {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.document-history-select:hover {
+  text-decoration: underline;
+}
+
+.document-history-event-meta {
+  color: var(--color-text-secondary, #595959);
+}
+
+.document-history-event-opinion {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.document-flow {
+  margin: 0;
+}
+
+.document-flow-path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.document-flow-terminal {
+  position: relative;
+  width: 50%;
+  text-align: center;
+}
+
+.document-flow-terminal span {
+  display: inline-block;
+  padding: 3px 14px;
+  border: 1px solid #8c8c8c;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.document-flow-start {
+  padding-bottom: 20px;
+}
+
+.document-flow-end {
+  margin-inline-start: 50%;
+}
+
+.document-flow-end span {
+  border-color: #389e0d;
+}
+
+.document-flow-start::after,
+.document-flow-end::before {
+  position: absolute;
+  left: 50%;
+  height: 20px;
+  border-left: 1px solid #8c8c8c;
+  content: '';
+}
+
+.document-flow-start::after {
+  bottom: 0;
+}
+
+.document-flow-end::before {
+  top: -20px;
+}
+
+.document-flow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0 0 20px;
+}
+
+.document-flow-step[data-transition='SUBMIT']:has(+ li)::after,
+.document-flow-step:not([data-transition='SUBMIT'], [data-transition='OPEN_DOCUMENT']):has(+ .document-flow-step)::after {
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 20px;
+  border-bottom: 1px solid #8c8c8c;
+  content: '';
+}
+
+.document-flow-step[data-transition='OPEN_DOCUMENT']:has(+ .document-flow-step)::after {
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  height: 20px;
+  border-left: 1px solid #8c8c8c;
+  content: '';
+}
+
+.document-flow-step[data-transition='SUBMIT']::after {
+  border-left: 1px solid #8c8c8c;
+}
+
+.document-flow-step:not([data-transition='SUBMIT'], [data-transition='OPEN_DOCUMENT']):has(+ .document-flow-step)::after {
+  border-right: 1px solid #8c8c8c;
+}
+
+.document-flow-round {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.document-flow-node {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #bfbfbf;
+  border-radius: 6px;
+}
+
+.document-flow-step:is([data-transition='SUBMIT'], [data-transition='OPEN_DOCUMENT']) .document-flow-node {
+  grid-column: 1;
+}
+
+.document-flow-arrow {
+  grid-column: 2;
+  justify-self: center;
+  color: #595959;
+}
+
+.document-flow-step:is([data-transition='SUBMIT'], [data-transition='OPEN_DOCUMENT']) .document-flow-arrow {
+  grid-column: 1;
+}
+
+.document-flow-step[data-transition='RETURN'] .document-flow-node {
+  border-inline-start: 3px solid #cf1322;
+}
+
+.document-flow-step[data-transition='APPROVE'] .document-flow-node {
+  border-inline-start: 3px solid #389e0d;
+}
+
+.document-flow-node[aria-current='true'] {
+  background: #f9f0ff;
+  outline: 2px solid #531dab;
+  outline-offset: 2px;
+}
+
+.document-flow-node summary {
+  cursor: pointer;
+}
+
+.document-flow-status {
+  display: block;
+  color: var(--color-text-secondary, #595959);
+}
+
+.document-flow-details {
+  margin: 8px 0 0;
+}
+
+
+.document-flow-details dd {
+  margin: 0 0 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.generation-drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .content-container {
   height: 100%;
   display: flex;

@@ -145,17 +145,17 @@
           </template>
           <template #footer>
             <div class="export-group">
-              <a-button v-if="hasRuntimeUiAction('export')" type="primary" :loading="exporting" @click="handleExportSync" class="export-btn">
+              <a-button v-if="hasRuntimeUiAction('export')" type="primary" :loading="exportingPage" @click="exportUsers('page')" class="export-btn">
                 <template #icon>
                   <DownloadOutlined />
                 </template>
                 导出当前页
               </a-button>
-              <a-button v-if="hasRuntimeUiAction('export-async')" :loading="exportingAsync" @click="handleExportAsync" class="export-btn">
+              <a-button v-if="hasRuntimeUiAction('export-async')" :loading="exportingAll" @click="exportUsers('all')" class="export-btn">
                 <template #icon>
                   <DownloadOutlined />
                 </template>
-                导出全部（异步）
+                导出全部筛选结果
               </a-button>
             </div>
           </template>
@@ -197,7 +197,7 @@ import RoleTransfer from './RoleTransfer.vue'
 import { getUserRoleAssignments, getUserRoleCandidates, changeUserRoles, type UserRoleAssignment, type UserRoleCandidate } from '@tiny-platform/identity-ui/api/user'
 import { usePlatformScope } from '@tiny-platform/ui-infrastructure/composables/usePlatformScope'
 import request from '@tiny-platform/ui-infrastructure/utils/request'
-import { exportSync, exportAsync } from '@tiny-platform/export-ui/api/export'
+import { useExportAction } from '@tiny-platform/export-ui/pages/export/useExportAction'
 import { runtimeAuthorities } from '@tiny-platform/ui-infrastructure/auth/runtimeIdentity'
 import {
   USER_MANAGEMENT_READ_AUTHORITIES,
@@ -232,8 +232,6 @@ const canEditUserManagement = computed(() => hasRuntimeUiAction('edit'))
 const canAssignUserRoles = computed(() => canAccessTenantScopedUserManagement.value && hasRuntimeUiAction('roles'))
 
 const loading = ref(false)
-const exporting = ref(false)
-const exportingAsync = ref(false)
 const cellCopyEnabled = ref(false)
 const tableSize = ref<'default' | 'small' | 'middle' | 'large'>('default')
 const zebraStripeEnabled = ref(true)
@@ -747,75 +745,30 @@ function fallbackCopy(text: string, columnTitle: string) {
   }
 }
 
-let exportSyncGeneration = 0, exportAsyncGeneration = 0
-let exportSyncAbort: AbortController | undefined, exportAsyncAbort: AbortController | undefined
-onBeforeUnmount(() => { exportSyncAbort?.abort(); exportAsyncAbort?.abort() })
-watch([listContext, () => user.value], () => {
-  exportSyncGeneration++; exportAsyncGeneration++; exportSyncAbort?.abort(); exportAsyncAbort?.abort()
-  exporting.value = false; exportingAsync.value = false
-}, { flush: 'sync' })
-async function handleExportSync() {
-  if (!hasRuntimeUiAction('export')) return
-  if (exporting.value) return
-  const controller = new AbortController(); exportSyncAbort = controller
-  const generation = ++exportSyncGeneration
-  const principal = user.value
-  const context = listContext.value
-  const live = () => !listDisposed && generation === exportSyncGeneration && user.value === principal && listContext.value === context
-  exporting.value = true
-  try {
+const { submitting: exportingPage, submit: submitExportPage } = useExportAction(user, () => hasRuntimeUiAction('export'))
+const { submitting: exportingAll, submit: submitExportAll } = useExportAction(user, () => hasRuntimeUiAction('export-async'))
+
+function exportUsers(selection: 'page' | 'all') {
+  const submit = selection === 'page' ? submitExportPage : submitExportAll
+  return submit(() => {
     const columns = getExportColumns()
     if (!columns.length) throw new Error('请先选择需要导出的列')
-    const exportRequest = {
-      commandId: crypto.randomUUID(),
-      request: {
-        fileName: 'user', pageSize: pagination.value.pageSize,
-        sheets: [{
-          name: '用户列表', dataset: 'user',
-          filters: { ...getExportFilters(), __mode: 'page', __page: pagination.value.current, __pageSize: pagination.value.pageSize },
-          columns, aggregate: null, options: {},
-        }],
-      },
+    const filters = selection === 'page'
+      ? { ...getExportFilters(), __mode: 'page', __page: pagination.value.current, __pageSize: pagination.value.pageSize }
+      : { ...getExportFilters(), __mode: 'all' }
+    return {
+      fileName: 'user',
+      pageSize: selection === 'page' ? pagination.value.pageSize : 5000,
+      sheets: [{ name: '用户列表', dataset: 'user', filters, columns, aggregate: null, options: {} }],
     }
-    const blob = await exportSync(exportRequest, principal, live, controller.signal)
-    if (!live()) return
-    const url = window.URL.createObjectURL(blob)
-    try { const a = document.createElement('a'); a.href = url; a.download = `user_${dayjs().format('YYYYMMDD_HHmmss')}.xlsx`; a.click() }
-    finally { window.URL.revokeObjectURL(url) }
-    message.success('导出成功，文件已开始下载')
-  } catch (error: any) { if (live()) message.error('导出失败: ' + (error?.message || '未知错误')) }
-  finally { if (live()) exporting.value = false }
-}
-async function handleExportAsync() {
-  if (!hasRuntimeUiAction('export-async')) return
-  if (exportingAsync.value) return
-  const controller = new AbortController(); exportAsyncAbort = controller
-  const generation = ++exportAsyncGeneration
-  const principal = user.value
-  const context = listContext.value
-  const live = () => !listDisposed && generation === exportAsyncGeneration && user.value === principal && listContext.value === context
-  exportingAsync.value = true
-  try {
-    const columns = getExportColumns()
-    if (!columns.length) throw new Error('请先选择需要导出的列')
-    const exportRequest = {
-      commandId: crypto.randomUUID(),
-      request: {
-        fileName: 'user', pageSize: 5000,
-        sheets: [{ name: '用户列表', dataset: 'user', filters: { ...getExportFilters(), __mode: 'all' }, columns, aggregate: null, options: {} }],
-      },
-    }
-    const res = await exportAsync(exportRequest, principal, live, controller.signal)
-    if (!live()) return
-    const actor = String(principal?.userId ?? principal?.id ?? '')
-    const scopeId = principal?.activeScopeId == null ? null : String(principal.activeScopeId)
-    if (!res?.taskId || res.subjectId !== actor || res.scopeType !== principal?.activeScopeType || res.scopeId !== scopeId) throw new Error('导出回执与当前身份或作用域不一致')
+  }, `user_${dayjs().format('YYYYMMDD_HHmmss')}.xlsx`, (taskId, isCurrent) => {
     Modal.success({
-      title: '异步导出任务已创建', content: `任务ID: ${res.taskId}，请在“导出任务”页面查看进度并下载文件`, okText: '前往导出任务',
-      onOk: () => { if (live()) window.location.href = '/export/task' },
+      title: '导出任务已创建',
+      content: `任务编号 ${taskId}，可在导出任务页面查看进度并下载文件。`,
+      okText: '前往导出任务',
+      onOk: () => { if (isCurrent()) window.location.href = '/export/task' },
     })
-  } catch (error: any) { if (live()) message.error('异步导出失败: ' + (error?.message || '未知错误')) }
-  finally { if (live()) exportingAsync.value = false }
+  })
 }
 
 const showBatchRoleTransfer = ref(false)
@@ -892,10 +845,6 @@ watch(roleContext, () => {
 })
 onBeforeUnmount(() => { roleGeneration++; candidateGeneration++; editingRoleUser = null })
 watch(showBatchRoleTransfer, open => { if (!open) { roleGeneration++; candidateGeneration++; editingRoleUser = null; roleSaving.value = false } })
-watch([() => hasRuntimeUiAction('export'), () => hasRuntimeUiAction('export-async')], ([sync, asyncAllowed]) => {
-  if (!sync) { exportSyncGeneration++; exportSyncAbort?.abort(); exporting.value = false }
-  if (!asyncAllowed) { exportAsyncGeneration++; exportAsyncAbort?.abort(); exportingAsync.value = false }
-}, { flush: 'sync' })
 watch([canReadUserManagement, canCreateUserManagement, canEditUserManagement, canAssignUserRoles], ([read, create, edit, roles]) => {
   if (drawerVisible.value && !(drawerMode.value === 'create' ? create : drawerMode.value === 'edit' ? edit : read)) {
     drawerVisible.value = false; currentUser.value = null

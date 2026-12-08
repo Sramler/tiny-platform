@@ -1,0 +1,160 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "导出交付方式", "version": "1.0.0", "description": "同源会话准备导出，服务端返回确认命令的执行方式。平台导出测试数据支持服务端定义的列集合，调用方可以选择该集合内的列。其他数据集仍按字段授权验证。"},
+  "paths": {
+    "/export/prepare/async": {
+      "post": {
+        "operationId": "prepareExportDelivery",
+        "summary": "准备导出并取得确认回执",
+        "description": "发送 delivery=AUTO 时，服务端按已授权的筛选范围合计各工作表的行数及值单元格。具备下载权限且在同步容量内可直接下载，默认最多 100,000 行和 2,500,000 个值单元格。超过同步容量时自动转为后台任务，后台默认最多 1,000,000 行和 25,000,000 个值单元格。部署可调低行数阈值。超过后台容量返回 422，调用者可缩小筛选范围或减少列。省略 delivery 的既有调用仍申请异步导出。准备成功后保留 commandId 和 previewId，按响应中的 mode 确认。SYNC 对应 POST /export/sync 的 XLSX 下载，ASYNC 对应 POST /export/async 的 202 任务回执。",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Prepare"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "已准备，可以用回执确认服务端返回的模式",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Prepared"}}}
+          },
+          "400": {"description": "准备请求参数无效"},
+          "401": {"description": "身份未通过验证"},
+          "403": {"description": "当前身份或授权无法执行此次导出"},
+          "422": {
+            "description": "已授权的导出范围超过单任务容量",
+            "content": {"application/problem+json": {
+              "schema": {"$ref": "#/components/schemas/CapacityExceeded"},
+              "example": {"status": 422, "error": "export_capacity_exceeded", "detail": "本次导出最多支持 1,000,000 行、25,000,000 个数据单元格，请缩小导出范围后重试。", "maxTotalRows": 1000000, "maxValueCells": 25000000}
+            }}
+          }
+        }
+      }
+    },
+    "/export/sync": {
+      "post": {
+        "operationId": "commitExportSync",
+        "description": "普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。策略要求的操作验证仍按原规则执行。",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Commit"}}}},
+        "responses": {
+          "200": {"description": "返回 XLSX 文件"},
+          "403": {"description": "当前身份或授权无法执行此次导出"},
+          "429": {"$ref": "#/components/responses/RetentionCapacityExhausted"},
+          "500": {"$ref": "#/components/responses/DelegationProofTooLarge"}
+        }
+      }
+    },
+    "/export/async": {
+      "post": {
+        "operationId": "commitExportAsync",
+        "description": "普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。后台执行仍复核原始凭据和授权来源。",
+        "security": [{"webSession": [], "csrfHeader": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Commit"}}}},
+        "responses": {
+          "202": {"description": "已创建后台导出任务"},
+          "403": {"description": "当前身份或授权无法执行此次导出"},
+          "429": {"$ref": "#/components/responses/RetentionCapacityExhausted"},
+          "500": {"$ref": "#/components/responses/DelegationProofTooLarge"}
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "RetentionCapacityExhausted": {
+        "description": "正在执行或保留的导出任务数量已达上限，或文件保留空间不足。响应详情说明当前限制及重试时机。同步下载执行器繁忙也可返回空正文的 429。",
+        "content": {"application/problem+json": {"example": {
+          "status": 429, "error": "export_retention_capacity_exhausted",
+          "detail": "导出文件的保留空间暂时不足，请等待空间释放后重试。"
+        }}}
+      },
+      "DelegationProofTooLarge": {
+        "description": "导出授权凭证超出内部容量，任务未创建",
+        "content": {"application/problem+json": {"example": {
+          "status": 500, "error": "export_delegation_proof_too_large",
+          "detail": "导出授权凭证超出系统容量，请联系管理员处理。"
+        }}}
+      }
+    },
+    "securitySchemes": {
+      "webSession": {"type": "apiKey", "in": "cookie", "name": "JSESSIONID"},
+      "csrfHeader": {"type": "apiKey", "in": "header", "name": "X-XSRF-TOKEN"}
+    },
+    "schemas": {
+      "Commit": {
+        "type": "object", "additionalProperties": false, "required": ["previewId", "commandId"],
+        "properties": {
+          "previewId": {"type": "string", "format": "uuid"},
+          "commandId": {"type": "string", "format": "uuid"}
+        }
+      },
+      "CapacityExceeded": {
+        "type": "object",
+        "required": ["status", "error", "detail", "maxTotalRows", "maxValueCells"],
+        "properties": {
+          "status": {"type": "integer", "const": 422},
+          "error": {"type": "string", "const": "export_capacity_exceeded"},
+          "detail": {"type": "string"},
+          "maxTotalRows": {"type": "integer", "minimum": 1},
+          "maxValueCells": {"type": "integer", "minimum": 1}
+        }
+      },
+      "Prepare": {
+        "type": "object", "additionalProperties": false,
+        "required": ["commandId", "expectedActorId", "expectedScopeType", "expectedScopeId", "request"],
+        "properties": {
+          "delivery": {"type": "string", "enum": ["AUTO"], "description": "请服务端选择交付方式。"},
+          "commandId": {"type": "string", "format": "uuid"},
+          "expectedActorId": {"$ref": "#/components/schemas/PositiveId"},
+          "expectedScopeType": {"type": "string", "enum": ["PLATFORM", "TENANT"]},
+          "expectedScopeId": {"oneOf": [{"$ref": "#/components/schemas/PositiveId"}, {"type": "null"}], "description": "租户作用域使用租户 ID，平台作用域传 null。"},
+          "request": {"$ref": "#/components/schemas/Export"}
+        }
+      },
+      "Export": {
+        "type": "object", "additionalProperties": false,
+        "required": ["fileName", "pageSize", "sheets"],
+        "properties": {
+          "fileName": {"type": "string", "minLength": 1, "maxLength": 128},
+          "pageSize": {"type": "integer", "minimum": 1, "maximum": 10000, "description": "分页大小。导出全部筛选结果时，任务可以跨页生成文件。"},
+          "sheets": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/components/schemas/Sheet"}}
+        }
+      },
+      "Sheet": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "dataset", "filters", "columns", "aggregate", "options"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 31},
+          "dataset": {"type": "string", "enum": ["user", "demo_export_usage"]},
+          "filters": {"type": "object", "properties": {"documentStatus": {"type": "string", "enum": ["OPEN", "PENDING_REVIEW", "APPROVED", "RETURNED"], "description": "仅 demo_export_usage 支持。columns 可选择 documentStatus，Excel 写入中文状态。"}}},
+          "columns": {"type": "array", "minItems": 1, "items": {"$ref": "#/components/schemas/Column"}},
+          "aggregate": {"type": ["string", "null"]},
+          "options": {"type": "object"}
+        }
+      },
+      "Column": {
+        "type": "object", "additionalProperties": false,
+        "required": ["title", "field", "children", "metadata"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1, "maxLength": 128},
+          "field": {"type": ["string", "null"]},
+          "children": {"type": "array", "items": {"$ref": "#/components/schemas/Column"}},
+          "metadata": {"type": "object", "additionalProperties": false, "properties": {"sum": {"type": "string"}, "format": {"type": "string"}}}
+        }
+      },
+      "PositiveId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+      "Prepared": {
+        "type": "object", "required": ["previewId", "commandId", "mode", "inputHash", "sourceHash", "releaseEpoch", "expiresAt"],
+        "properties": {
+          "previewId": {"type": "string", "format": "uuid"},
+          "commandId": {"type": "string", "format": "uuid"},
+          "mode": {"type": "string", "enum": ["SYNC", "ASYNC"]},
+          "inputHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "sourceHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "releaseEpoch": {"$ref": "#/components/schemas/PositiveId"},
+          "expiresAt": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  }
+}

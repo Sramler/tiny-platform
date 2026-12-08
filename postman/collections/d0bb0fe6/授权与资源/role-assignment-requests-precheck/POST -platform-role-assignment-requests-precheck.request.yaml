@@ -17,7 +17,7 @@ description: |-
   - `requestedEndTime`：`String`
   - `assignmentTargets`：`java.util.List<AssignmentTargetRequest>`
 
-  前端调用契约：Body：targetUserId 从账号搜索结果取得，roleIds 取选中的角色 ID，actionType 为 GRANT 或 REVOKE。reason 可用于说明申请。 GRANT 可传 requestedEndTime，使用带 Z 或偏移、秒精度的绝对时间。REVOKE 须对每个 roleId 提供 assignmentTargets 中的一条确切关系，assignmentId 和 expectedRevision 均为字符串。需要激活审查时传 activationReviewDigest。 预检通过返回 204，正式提交时仍会重新检查。
+  前端调用契约：Body：targetUserId 从账号搜索结果取得，roleIds 取选中的角色 ID，actionType 为 GRANT 或 REVOKE。reason 可用于说明申请。仅用于流程候选的角色会在预校验的 workflowCandidates 中显示流程用途；核对后按返回摘要确认。 GRANT 可传 requestedEndTime，使用带 Z 或偏移、秒精度的绝对时间。REVOKE 须对每个 roleId 提供 assignmentTargets 中的一条确切关系，assignmentId 和 expectedRevision 均为字符串。需要激活审查时传 activationReviewDigest。 预检通过返回 204，正式提交时仍会重新检查。
 
   使用获准的平台活动作用域。POST 需要同一会话的 CSRF。示例 ID、审查意见和修订号为虚构值。
 

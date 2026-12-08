@@ -705,6 +705,34 @@ describe('request.ts interceptors', () => {
     const error={response:{status:500,data:{detail:'Unknown result'},headers:{}},config:{url,method:'post',nativeDemoDraftErrorsLocally:true}}
     await expect(axiosState.responseRejected!(error)).rejects.toBe(error);expect(isNativeDemoDraftRejection(error,url)).toBe(false);expect(mocks.routerPush).not.toHaveBeenCalled();expect(axiosState.service.post).not.toHaveBeenCalled()
   })
+  it.each([
+    ['/demo/export-usage/reserve/generate', 'ECONNABORTED', 'timeout of 30000ms exceeded'],
+    ['/demo/export-usage/commit/generate', 'ERR_NETWORK', 'Network Error'],
+    ['/demo/export-usage/reservations/generate/12345678-1234-1234-1234-123456789abc/cancel', 'ECONNABORTED', 'timeout of 30000ms exceeded'],
+  ])('keeps uncertain generation writes on the page for reconciliation: %s', async (url, code, message) => {
+    const { isNativeDemoDraftRejection } = await import('@tiny-platform/ui-infrastructure/utils/request')
+    const error = { code, message, config: { url, method: 'post', nativeDemoDraftErrorsLocally: true } }
+    await expect(axiosState.responseRejected!(error)).rejects.toBe(error)
+    expect(error.message).toBe('本次生成请求已保留，正在核对提交结果。')
+    expect(isNativeDemoDraftRejection(error, url)).toBe(false)
+    expect(mocks.routerReplace).not.toHaveBeenCalled()
+    expect(axiosState.service.post).not.toHaveBeenCalled()
+  })
+  it.each(['/demo/export-usage', '/demo/export-usage/edit-candidates'])('keeps confirmed-create list denials local only for an explicit refresh of %s', async url => {
+    const { isDeniedDemoListAfterCreate } = await import('@tiny-platform/ui-infrastructure/utils/request')
+    const data = { type: 'about:blank', reason: 'NO_COMPLETE_AUTHORIZATION' }
+    const error = { response: { status: 403, headers: {}, data }, config: { url, method: 'get', nativeDemoListAfterCreate: true } }
+    await expect(axiosState.responseRejected!(error)).rejects.toBe(error)
+    expect(isDeniedDemoListAfterCreate(error)).toBe(true)
+    expect(mocks.routerPush).not.toHaveBeenCalled()
+    expect(mocks.routerReplace).not.toHaveBeenCalled()
+    expect(isDeniedDemoListAfterCreate({ ...error, config: { ...error.config, url: '/demo/export-usage/27' } })).toBe(false)
+    expect(isDeniedDemoListAfterCreate({ ...error, response: { ...error.response, data: { ...data, error: 'invalid_scope' } } })).toBe(false)
+    expect(isDeniedDemoListAfterCreate({ ...error, response: { ...error.response, data: { ...data, reason: 'ACCESS_DENIED' } } })).toBe(false)
+    const ordinaryRead = { ...error, config: { url, method: 'get' } }
+    await expect(axiosState.responseRejected!(ordinaryRead)).rejects.toBe(ordinaryRead)
+    expect(mocks.routerPush).toHaveBeenCalledWith(expect.objectContaining({ path: '/exception/403' }))
+  })
   it.each([[400,'missing_tenant'],[403,'invalid_scope'],[401,'token_revoked'],[409,'authorization_refresh_required']])('does not turn native draft context failures into rollback proof: %s %s',async(status,reason)=>{
     const {isNativeDemoDraftRejection}=await import('@tiny-platform/ui-infrastructure/utils/request')
     const url='/demo/export-usage/commit/create'
@@ -1039,6 +1067,40 @@ describe('request.ts interceptors', () => {
         traceId: 'trace-500',
       },
     })
+  })
+
+  it('shows the server problem and trace for a failed synchronous file request', async () => {
+    const rejected = axiosState.service.interceptors.response.use.mock.calls[0]?.[1] as ResponseRejected
+    const problem = { detail: '导出授权凭证超出系统容量', traceId: 'export-trace' }
+    const error = {
+      response: {
+        status: 500,
+        data: new Blob([JSON.stringify(problem)], { type: 'application/problem+json' }),
+        headers: {},
+      },
+      config: { url: '/export/sync' },
+    }
+
+    await expect(rejected(error)).rejects.toBe(error)
+    expect(mocks.routerPush).toHaveBeenCalledWith(expect.objectContaining({
+      path: '/exception/500',
+      query: expect.objectContaining({ message: problem.detail, traceId: problem.traceId }),
+    }))
+  })
+
+  it('keeps native download availability errors in the receipt and still enforces access denial', async () => {
+    const rejected = axiosState.responseRejected!
+    const config = {
+      method: 'get', url: '/export/task/00000000-0000-4000-8000-000000000007/download',
+      nativeExportDownloadErrorsLocally: true,
+    }
+    const unavailable = { config, response: { status: 500, data: {}, headers: {} } }
+    await expect(rejected(unavailable)).rejects.toBe(unavailable)
+    expect(mocks.routerPush).not.toHaveBeenCalled()
+
+    const denied = { config, response: { status: 403, data: {}, headers: {} } }
+    await expect(rejected(denied)).rejects.toBe(denied)
+    expect(mocks.routerPush).toHaveBeenCalledWith(expect.objectContaining({ path: '/exception/403' }))
   })
 
   it('should route 503 errors to service unavailable exception page', async () => {

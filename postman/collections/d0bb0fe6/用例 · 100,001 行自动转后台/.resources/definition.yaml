@@ -1,0 +1,4 @@
+$kind: collection
+id: 26f4d344-f097-58a0-895e-d310784582a8
+description: 在《用例运行指南》打开本用例，选用 tiny-platform dev 后开始运行。沿用原环境的平台账号。用例自动准备 AUTO 导出，读取实际下载并比对本机验收快照的 ID、产品编码和状态。
+order: 10000

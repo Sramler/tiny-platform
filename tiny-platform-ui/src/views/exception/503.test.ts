@@ -58,12 +58,13 @@ describe('503.vue', () => {
     expect(wrapper.text()).toContain('服务不可用')
   })
 
-  it('shows a client timeout without an HTTP status', () => {
+  it('reserves the status row for a client timeout without displaying an HTTP status', () => {
     routerMocks.route.query = { reason: 'timeout', redirect: '/system/role' }
     const wrapper = mount(Page503, {
       global: { stubs: { 'a-card': PassThrough, 'a-descriptions': PassThrough, 'a-button': ButtonStub } },
     })
     expect(wrapper.get('h2').text()).toBe('请求超时')
+    expect(wrapper.get('.error-code-space').text()).toBe('')
     expect(wrapper.find('.error-code').exists()).toBe(false)
   })
 

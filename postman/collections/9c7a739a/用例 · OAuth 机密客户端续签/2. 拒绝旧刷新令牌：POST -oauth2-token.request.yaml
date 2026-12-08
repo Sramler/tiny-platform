@@ -1,0 +1,28 @@
+$kind: http-request
+id: 07b83375-5cc9-5c71-8c6b-0539b0b4d19b
+name: 2. 拒绝旧刷新令牌：POST /oauth2/token
+description: 使用本地私有机密客户端和已签发的刷新令牌。开启 allowWrites 后运行。
+url: "{{baseUrl}}/oauth2/token"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: urlencoded
+  content:
+    grant_type: refresh_token
+    refresh_token: "{{oauthInitialRefreshToken}}"
+auth:
+  type: basic
+  credentials:
+    username: "{{oauthRegressionClientId}}"
+    password: "{{oauthRegressionClientSecret}}"
+scripts:
+  - type: beforeRequest
+    code: if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("拒绝旧刷新令牌", () => { pm.response.to.have.status(400);  });
+      pm.test("旧刷新令牌失效", () => { pm.response.to.have.status(400); pm.expect(pm.response.json().error).to.eql('invalid_grant'); });
+    language: text/javascript
+order: 2000

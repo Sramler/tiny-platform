@@ -19,4 +19,6 @@ public interface NativeExportCommands {
     Download prepareSubmittedDownload(UUID jobId);
     /** Fully verifies shared artifact and current manifest before first byte; repeats fences per chunk. */
     void transfer(Download certificate,NativeExportOutput destination)throws Exception;
+    /** Records a terminal server-side response. A failed immediate response may precede certificate creation. */
+    void finishDelivery(UUID jobId, UUID certificateId, boolean synchronous, boolean delivered);
 }

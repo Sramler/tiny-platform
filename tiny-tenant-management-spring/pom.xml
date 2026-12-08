@@ -7,6 +7,7 @@
   <name>tiny-tenant-management-spring</name>
   <description>Spring application and integration adapters for Tenant Management.</description>
   <dependencies>
+    <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-workflow-api</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-tenant-management</artifactId></dependency>
     <dependency><groupId>com.tiny</groupId><artifactId>tiny-tenant-management-jpa</artifactId></dependency>

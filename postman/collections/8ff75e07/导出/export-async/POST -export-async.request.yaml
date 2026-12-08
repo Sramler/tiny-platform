@@ -4,11 +4,11 @@ name: POST /export/async
 description: |-
   使用获准的同源会话 Cookie及同一会话的 CSRF。
 
-  仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。
+  仅提交同一次异步预检返回的 previewId 和 commandId，分别取本地 exportPreviewId 和 exportCommandId。202 表示任务已受理。使用 Location 查询状态，taskId 用于后续下载。 普通导出使用已通过准入的当前会话及有效导出授权，提交不额外要求近期密码验证。后台执行仍复核原始凭据和授权来源。
 
   示例标识为虚构，执行前替换。
 
-  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:35`。路由登记状态：registered-in-dev。
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/web/ExportController.java:96`。路由登记状态：registered-in-dev。
 url: "{{baseUrl}}/export/async"
 method: POST
 headers:

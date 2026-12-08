@@ -16,6 +16,9 @@ let tenantAttempt=0
 async function loadTenants() { const attempt=++tenantAttempt, identity=context.value; try { const result=await tenantScopeCandidates(tenantSearch.value,tenantPage.value); if(attempt===tenantAttempt&&identity===context.value&&!disposed){tenants.value=result.content ?? [];tenantUnavailable.value=false} } catch { if(attempt===tenantAttempt&&identity===context.value&&!disposed){tenants.value=[];tenantUnavailable.value=true} } }
 const targetScopeType=ref<'PLATFORM'|'TENANT'>('PLATFORM'), targetTenantId=ref<number|null>(null)
 const catalogueScope=computed<WorkloadCatalogueScope|null>(()=>targetScopeType.value==='PLATFORM'?{targetScopeType:'PLATFORM'}:Number.isSafeInteger(targetTenantId.value)&&Number(targetTenantId.value)>0?{targetScopeType:'TENANT',targetScopeId:Number(targetTenantId.value)}:null)
+const untilRevoked = ref(false)
+const supportsStanding = computed(() => targetScopeType.value === 'PLATFORM'
+  && ['demo-generator', 'export-worker'].includes(principal.value))
 const principal = ref(''), startsAt = ref(''), endsAt = ref(''), grants = ref<WorkloadGrant[]>([])
 const selected = ref<WorkloadProposal | null>(null), revokeTarget = ref<WorkloadCandidate | null>(null), reason = ref('')
 const busy = ref(false), loading = ref(false), error = ref(''), notice = ref('')
@@ -23,11 +26,34 @@ let generation = 0, detailAttempt = 0, disposed = false
 const candidate = computed(() => candidates.value.find(item => item.principalId === principal.value))
 const acceptsDraft = (item: WorkloadCandidate) => item.allowedActions.includes('propose') || item.conditionalActions?.includes('propose')
 const canPropose = computed(() => props.allowPropose && !!catalogueScope.value && !!candidate.value && acceptsDraft(candidate.value))
-const hasDraft=computed(()=>!!principal.value||!!startsAt.value||!!endsAt.value||grants.value.length>0||!!reason.value)
+const hasDraft=computed(()=>!!principal.value||!!startsAt.value||!!endsAt.value||untilRevoked.value||grants.value.length>0||!!reason.value)
+const canReuse = computed(() => {
+  const proposal = selected.value
+  if (!proposal || proposal.status !== 'APPROVED' || hasDraft.value || busy.value || !props.allowPropose) return false
+  const source = candidates.value.find(item => item.principalId === proposal.principalId)
+  return !!source && source.sourceId === proposal.sourceId && acceptsDraft(source)
+    && proposal.grants.length > 0
+    && proposal.grants.every(grant => grant.scopeType === targetScopeType.value && (grant.scopeId ?? null) === targetTenantId.value)
+})
+function reuseAsDraft() {
+  const proposal = selected.value
+  if (!proposal || !canReuse.value) return
+  principal.value = proposal.principalId
+  grants.value = proposal.grants.map(grant => ({
+    scopeType: grant.scopeType,
+    scopeId: grant.scopeId ?? null,
+    action: grant.action,
+    resourceType: grant.resourceType,
+    conditionDocument: grant.conditionDocument,
+  }))
+  untilRevoked.value = supportsStanding.value && proposal.endsAt == null
+  selected.value = null
+  notice.value = '已复制当前来源的授权条件。请选择生效时间，核对后提交新提案。'
+}
 const removeDraftGuard = registerResourceDraftGuard(() => hasDraft.value)
 const platform = computed(() => user.value?.activeScopeType === 'PLATFORM' && user.value?.activeScopeId == null && user.value?.activeTenantId == null)
 const context = computed(() => JSON.stringify([user.value?.userId ?? user.value?.id, user.value?.activeScopeType, user.value?.activeScopeId, user.value?.permissionsVersion, runtimeAuthorities(user.value)]))
-function reset() { targetScopeType.value='PLATFORM';targetTenantId.value=null;generation++; detailAttempt++; tenantAttempt++;tenantSearch.value='';tenantPage.value=0; tenants.value=[]; tenantUnavailable.value=false; candidates.value=[]; rows.value=[]; actions.value=[]; principal.value=''; startsAt.value=''; endsAt.value=''; grants.value=[]; selected.value=null; revokeTarget.value=null; reason.value=''; busy.value=false; error.value=''; notice.value='' }
+function reset() { targetScopeType.value='PLATFORM';targetTenantId.value=null;generation++; detailAttempt++; tenantAttempt++;tenantSearch.value='';tenantPage.value=0; tenants.value=[]; tenantUnavailable.value=false; candidates.value=[]; rows.value=[]; actions.value=[]; principal.value=''; startsAt.value=''; endsAt.value='';untilRevoked.value=false; grants.value=[]; selected.value=null; revokeTarget.value=null; reason.value=''; busy.value=false; error.value=''; notice.value='' }
 async function load() {
   if (!platform.value || disposed) return
   const current = ++generation, scope=catalogueScope.value; loading.value=true
@@ -35,7 +61,7 @@ async function load() {
   catch { if (current === generation) { candidates.value=[]; rows.value=[]; actions.value=[]; error.value='无法读取工作负载来源，请核对当前权限或刷新重试。' } }
   finally { if(current === generation) loading.value=false }
 }
-function discardDraft() { if(busy.value)return;principal.value='';startsAt.value='';endsAt.value='';grants.value=[];revokeTarget.value=null;reason.value='';error.value='';notice.value='草稿已放弃，可以重新选择目标作用域。' }
+function discardDraft() { if(busy.value)return;principal.value='';startsAt.value='';endsAt.value='';untilRevoked.value=false;grants.value=[];revokeTarget.value=null;reason.value='';error.value='';notice.value='草稿已放弃，可以重新选择目标作用域。' }
 function changeCatalogueScope(type: 'PLATFORM'|'TENANT', tenantId: number|null=null) {
   if(busy.value)return
   if(type===targetScopeType.value&&tenantId===targetTenantId.value)return
@@ -56,11 +82,12 @@ async function write(task: () => Promise<unknown>, success: string) {
 }
 async function propose() {
   if(!canPropose.value || !candidate.value) return
+  const standing = supportsStanding.value && untilRevoked.value
   const start=Date.parse(startsAt.value), end=Date.parse(endsAt.value)
-  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||!grants.value.length) { error.value='请设置有效起止时间并添加授权范围。'; return }
+  if(!Number.isFinite(start)||(!standing && (!Number.isFinite(end)||end<=start))||!grants.value.length) { error.value='请设置有效起止时间并添加授权范围。'; return }
   for(const row of grants.value) { const definition=actions.value.find(item=>item.action===row.action); if(!definition || (row.scopeType==='TENANT' && (!Number.isSafeInteger(row.scopeId)||Number(row.scopeId)<=0)) || conditionError(condition(row),definition.attributes)) { error.value='请完整配置业务动作、作用域及数据范围。'; return } }
-  const payload={principalId:principal.value,expectedHeadRevision:candidate.value.headRevision,startsAt:new Date(start).toISOString(),endsAt:new Date(end).toISOString(),grants:grants.value.map(row=>({...row,scopeId:row.scopeType==='PLATFORM'?null:row.scopeId}))}
-  if(await write(async()=>{await api.propose(payload)},'提案已提交，等待另一位授权人员独立审批。')) { principal.value=''; startsAt.value=''; endsAt.value=''; grants.value=[] }
+  const payload={principalId:principal.value,expectedHeadRevision:candidate.value.headRevision,startsAt:new Date(start).toISOString(),endsAt:standing ? null : new Date(end).toISOString(),untilRevoked:standing,grants:grants.value.map(row=>({...row,scopeId:row.scopeType==='PLATFORM'?null:row.scopeId}))}
+  if(await write(async()=>{await api.propose(payload)},'提案已提交，等待另一位授权人员独立审批。')) { principal.value=''; startsAt.value=''; endsAt.value='';untilRevoked.value=false; grants.value=[] }
 }
 function openProposal(id: string) { const row=rows.value.find(item=>item.proposalId===id); if(row)void detail(row) }
 function beginRevoke(id: string) { const row=candidates.value.find(item=>item.principalId===id); if(row)revokeTarget.value={...row} }
@@ -87,7 +114,10 @@ onBeforeUnmount(()=>{disposed=true;generation++;removeDraftGuard()})
       <a-alert v-if="candidate?.conditionalActions?.includes('propose')" type="info" message="提交时按所选业务动作及范围校验。" />
       <a-form layout="vertical">
         <a-form-item label="工作负载"><a-select v-model:value="principal" aria-label="工作负载" :options="candidates.filter(acceptsDraft).map(c=>({value:c.principalId,label:c.principalId}))" :disabled="busy" /></a-form-item>
-        <a-space><a-form-item label="生效时间"><input v-model="startsAt" aria-label="生效时间" type="datetime-local" :disabled="busy" /></a-form-item><a-form-item label="到期时间"><input v-model="endsAt" aria-label="到期时间" type="datetime-local" :disabled="busy" /></a-form-item></a-space>
+        <a-space><a-form-item label="生效时间"><input v-model="startsAt" aria-label="生效时间" type="datetime-local" :disabled="busy" /></a-form-item><a-form-item v-if="!(supportsStanding && untilRevoked)" label="到期时间"><input v-model="endsAt" aria-label="到期时间" type="datetime-local" :disabled="busy" /></a-form-item></a-space>
+        <a-form-item v-if="supportsStanding">
+          <a-checkbox v-model:checked="untilRevoked" :disabled="busy">主动撤销前有效</a-checkbox>
+        </a-form-item>
         <a-button :disabled="busy||!canPropose" @click="addGrant">增加授权范围</a-button>
         <div v-for="(row,index) in grants" :key="index" class="grant-row">
           <a-select aria-label="业务动作" :value="row.action||undefined" :options="actions.map(a=>({value:a.action,label:a.action}))" :disabled="busy" show-search option-filter-prop="label" @change="v=>chooseAction(row,v)" />
@@ -103,9 +133,9 @@ onBeforeUnmount(()=>{disposed=true;generation++;removeDraftGuard()})
     <h3>提案</h3>
     <a-table :data-source="rows" row-key="proposalId" :pagination="{pageSize:10}" :columns="[{title:'工作负载',dataIndex:'principalId'},{title:'状态',dataIndex:'status'},{title:'提案有效期',dataIndex:'expiresAt'},{title:'操作',key:'actions'}]"><template #bodyCell="{column,record}"><a-button v-if="column.key==='actions'" :disabled="busy" @click="openProposal(String(record.proposalId))">审阅</a-button></template></a-table>
     <h3>当前来源</h3>
-    <a-table :data-source="candidates" row-key="principalId" :pagination="{pageSize:10}" :columns="[{title:'工作负载',dataIndex:'principalId'},{title:'来源世代',dataIndex:'generation'},{title:'状态',dataIndex:'status'},{title:'截止时间',dataIndex:'endsAt'},{title:'操作',key:'actions'}]"><template #bodyCell="{column,record}"><a-button v-if="column.key==='actions'&&allowRevoke&&record.allowedActions.includes('revoke')" danger :disabled="busy" @click="beginRevoke(String(record.principalId))">撤销</a-button><span v-else-if="column.dataIndex==='status'&&!record.sourceId">未建立来源</span></template></a-table>
+    <a-table :data-source="candidates" row-key="principalId" :pagination="{pageSize:10}" :columns="[{title:'工作负载',dataIndex:'principalId'},{title:'来源世代',dataIndex:'generation'},{title:'状态',dataIndex:'status'},{title:'截止时间',dataIndex:'endsAt'},{title:'操作',key:'actions'}]"><template #bodyCell="{column,record}"><a-button v-if="column.key==='actions'&&allowRevoke&&record.allowedActions.includes('revoke')" danger :disabled="busy" @click="beginRevoke(String(record.principalId))">撤销</a-button><span v-else-if="column.dataIndex==='status'&&!record.sourceId">未建立来源</span><span v-else-if="column.dataIndex==='endsAt' && record.sourceId && !record.endsAt">主动撤销前有效</span></template></a-table>
     <a-modal :open="!!selected" title="审阅新工作负载来源" :footer="null" @cancel="!busy&&(selected=null)">
-      <template v-if="selected"><a-alert v-if="error" type="error" :message="error" /><a-descriptions :column="1" bordered><a-descriptions-item label="工作负载">{{selected.principalId}}</a-descriptions-item><a-descriptions-item label="提出人">{{selected.proposerId}}</a-descriptions-item><a-descriptions-item label="生效时间">{{selected.startsAt}}</a-descriptions-item><a-descriptions-item label="到期时间">{{selected.endsAt}}</a-descriptions-item><a-descriptions-item label="定义摘要">{{selected.definitionSha256}}</a-descriptions-item></a-descriptions><pre>{{selected.grants}}</pre><a-button v-if="allowApprove&&selected.allowedActions.includes('approve')" type="primary" :loading="busy" @click="approve">批准已审阅的新来源</a-button></template>
+      <template v-if="selected"><a-alert v-if="error" type="error" :message="error" /><a-descriptions :column="1" bordered><a-descriptions-item label="工作负载">{{selected.principalId}}</a-descriptions-item><a-descriptions-item label="提出人">{{selected.proposerId}}</a-descriptions-item><a-descriptions-item label="生效时间">{{selected.startsAt}}</a-descriptions-item><a-descriptions-item label="到期时间">{{selected.endsAt ?? '主动撤销前有效'}}</a-descriptions-item><a-descriptions-item label="定义摘要">{{selected.definitionSha256}}</a-descriptions-item></a-descriptions><pre>{{selected.grants}}</pre><a-button v-if="canReuse" @click="reuseAsDraft">复制为新来源草稿</a-button><a-button v-if="allowApprove&&selected.allowedActions.includes('approve')" type="primary" :loading="busy" @click="approve">批准已审阅的新来源</a-button></template>
     </a-modal>
     <a-modal :open="!!revokeTarget" title="永久撤销指定来源" :confirm-loading="busy" :ok-button-props="{disabled:!reason.trim()}" @ok="revoke" @cancel="!busy&&(revokeTarget=null)"><a-alert v-if="error" type="error" :message="error" /><p>{{revokeTarget?.principalId}} · 世代 {{revokeTarget?.generation}}</p><a-textarea v-model:value="reason" aria-label="撤销原因" placeholder="撤销原因" :maxlength="500" :disabled="busy" /></a-modal>
   </a-card>

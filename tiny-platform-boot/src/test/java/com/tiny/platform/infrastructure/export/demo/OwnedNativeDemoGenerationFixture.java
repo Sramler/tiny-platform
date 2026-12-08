@@ -75,9 +75,11 @@ class OwnedNativeDemoGenerationFixture {
         original(11L);
     }
     void audit(){assertTrue(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive());if(failMutation.get())throw new IllegalStateException("mutation-audit-down");}
-    void original(Long tenant){if(requestScope!=null)requestScope.close();TenantContext.clear();TenantContext.setActiveTenantId(tenant);TenantContext.setActiveScopeId(tenant);TenantContext.setActiveScopeType(tenant==null?"PLATFORM":"TENANT");
-        Instant now=clock.instant();var stamp=OwnedNativeAuthenticationFixture.accountOriginalIssuer(jdbc,7,tenant,clock,Set.of("FACTOR_PASSWORD","FACTOR_TOTP"),now.plusSeconds(300));requestScope=VerifiedCredentialContext.bind(stamp);
-        SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(new SecurityUser(7L,tenant,"owned_actor","",List.of(),true,true,true,true),null,com.tiny.platform.core.oauth.security.AuthenticationFactorAuthorities.recordVerifiedFactors(List.of(),stamp.originalFactors())));
+    void original(Long tenant){original(tenant,Duration.ofMinutes(5));}
+    void original(Long tenant, Duration lifetime){original(7L,tenant,lifetime);}
+    void original(long actor, Long tenant, Duration lifetime){if(requestScope!=null)requestScope.close();TenantContext.clear();TenantContext.setActiveTenantId(tenant);TenantContext.setActiveScopeId(tenant);TenantContext.setActiveScopeType(tenant==null?"PLATFORM":"TENANT");
+        Instant now=clock.instant();var stamp=OwnedNativeAuthenticationFixture.accountOriginalIssuer(jdbc,actor,tenant,clock,Set.of("FACTOR_PASSWORD","FACTOR_TOTP"),now.plus(lifetime));requestScope=VerifiedCredentialContext.bind(stamp);
+        SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(new SecurityUser(actor,tenant,actor == 7L ? "owned_actor" : "owned_target","",List.of(),true,true,true,true),null,com.tiny.platform.core.oauth.security.AuthenticationFactorAuthorities.recordVerifiedFactors(List.of(),stamp.originalFactors())));
     }
     void user(long id,String name){jdbc.update("INSERT INTO `user`(id,username,user_code,enabled,account_non_expired,account_non_locked,credentials_non_expired,failed_login_count) VALUES(?,?,?,TRUE,TRUE,TRUE,TRUE,0)",id,name,name);}
     void publish(Map<String,PolicyModel.Condition> overrides){var rules=new ArrayList<PolicyModel.Policy>();for(var operation:ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireModule("native-identity"),com.tiny.platform.testsupport.OperationConfigurationFixture.load()).operations()){
@@ -114,6 +116,9 @@ class OwnedNativeDemoGenerationFixture {
     static String digest(String...values){try{var bytes=new java.io.ByteArrayOutputStream();var out=new java.io.DataOutputStream(bytes);for(String value:values){if(value==null){out.writeInt(-1);continue;}byte[] data=value.getBytes(java.nio.charset.StandardCharsets.UTF_8);out.writeInt(data.length);out.write(data);}return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes.toByteArray()));}catch(Exception failure){throw new IllegalStateException(failure);}}
     static String env(String name,String fallback){String value=System.getenv(name);return value==null||value.isBlank()?fallback:value;}
     void installMaster()throws Exception{
+        installChangelog("db/changelog/db.changelog-master.yaml", source);
+    }
+    void installChangelog(String changelog, javax.sql.DataSource migrationSource)throws Exception{
         Path root=Path.of("").toAbsolutePath();while(root!=null&&!Files.isRegularFile(root.resolve("tiny-platform-boot/src/main/resources/db/changelog/db.changelog-master.yaml")))root=root.getParent();if(root==null)throw new IllegalStateException("Actual platform migration master required");final Path resources=root.resolve("tiny-platform-boot/src/main/resources");
         // Resolve the complete authoritative master from real source resources, including optional modules
         // which this deliberately minimal standalone application does not depend on at runtime.
@@ -144,7 +149,7 @@ class OwnedNativeDemoGenerationFixture {
             @Override public java.net.URL getResource(String name){try{var found=actualResources(name);if(found.size()>1)throw new IllegalStateException("Ambiguous authoritative resource: "+name);return found.isEmpty()?super.getResource(name):found.getFirst();}catch(java.io.IOException invalid){throw new IllegalStateException(invalid);}}
             @Override public java.util.Enumeration<java.net.URL> getResources(String name)throws java.io.IOException {var found=actualResources(name);return found.isEmpty()?super.getResources(name):Collections.enumeration(found);}
         }){
-            var migration=new SpringLiquibase();migration.setDataSource(source);migration.setResourceLoader(new DefaultResourceLoader(authorityResources));migration.setChangeLog("classpath:db/changelog/db.changelog-master.yaml");migration.afterPropertiesSet();
+            var migration=new SpringLiquibase();migration.setDataSource(migrationSource);migration.setResourceLoader(new DefaultResourceLoader(authorityResources));migration.setChangeLog("classpath:"+changelog);migration.afterPropertiesSet();
             if(!jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='user_auth_credential' AND column_name='realm_type'",Long.class).equals(1L))throw new IllegalStateException("Actual master must include native408 realm schema");
         }
     }

@@ -358,16 +358,12 @@ export const deploymentApi = {
     request.post<{ deploymentId: string; message: string }>('/process/deploy', data),
 
   // 获取部署列表
-  getDeployments: (query: DeploymentQuery = {}) => {
-    requireTenantWorkflowOperation()
-    return request.get<DeploymentPage>('/process/deployments', { params: query })
-  },
+  getDeployments: (query: DeploymentQuery = {}) =>
+    request.get<DeploymentPage>('/process/deployments', { params: query }),
 
   // 删除部署
-  deleteDeployment: (deploymentId: string) => {
-    requireTenantWorkflowOperation()
-    return request.delete<{ message: string }>(`/process/deployment/${encodeURIComponent(deploymentId)}`)
-  },
+  deleteDeployment: (deploymentId: string) =>
+    request.delete<{ message: string }>(`/process/deployment/${encodeURIComponent(deploymentId)}`),
 }
 
 // 流程实例管理

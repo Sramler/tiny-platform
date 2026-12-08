@@ -1,0 +1,32 @@
+$kind: http-request
+id: 1d08c468-4f68-5001-a735-4429ae7e8b6b
+name: 13. 注销后拒绝读取任务：GET /platform/export/tasks
+description: 注销后拒绝读取任务。在《用例运行指南》打开本用例，选用 tiny-platform dev 后开始运行。沿用原环境的平台账号。用例自动准备 AUTO 导出，读取实际下载并比对本机验收快照的 ID、产品编码和状态。
+url: "{{baseUrl}}/platform/export/tasks"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (run.boundaryEnabled !== true || !(run.phase === "closed")) { pm.execution.skipRequest(); } else {
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("注销后拒绝读取任务", () => {
+      (() => {
+              pm.response.to.have.status(401);
+              pm.expect(run.exportCompleted, '本轮 XLSX 校验及后台交付回查必须先完成').to.eql(true);
+            })();
+      run.phase = "complete";
+      save();
+      });
+    language: text/javascript
+order: 13000

@@ -22,10 +22,13 @@ import org.springframework.transaction.support.*;
 
 /** Current source fences and row policy filtering before any task state leaves the application. */
 public final class JdbcExportTaskQueries implements ExportTaskQueries {
+    private static final PolicyModel.Attribute OWNER_ID = new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "ownerId");
     private static final String TASK_PROJECTION = """
-        SELECT t.id,t.id AS task_id,t.scope_id AS tenant_id,t.subject_id AS user_id,t.status,
-               CASE WHEN t.status='PUBLISHED' THEN 100 WHEN t.status='PENDING' THEN 0 END AS progress,
-               CASE WHEN t.status='PUBLISHED' THEN t.row_count END AS total_rows,
+        SELECT t.id,t.id AS task_id,t.scope_id AS tenant_id,t.subject_id AS owner_id,t.status AS policy_status,
+               CASE WHEN t.delivery_state='DELIVERED' THEN 'DELIVERED' ELSE t.status END AS status,
+               CASE WHEN t.delivery_state='DELIVERED' OR t.status='PUBLISHED' THEN 100
+                    WHEN t.status='PENDING' THEN 0 END AS progress,
+               CASE WHEN t.delivery_state='DELIVERED' OR t.status='PUBLISHED' THEN t.row_count END AS total_rows,
                t.row_count AS processed_rows,JSON_LENGTH(t.request_document,'$.sheets') AS sheet_count,
                t.expires_at AS expire_at,t.created_at,t.updated_at,
                t.dispatch_reason,t.dispatch_next_at,t.retention_reason,t.retention_next_at
@@ -42,6 +45,7 @@ public final class JdbcExportTaskQueries implements ExportTaskQueries {
     private record Context(long actor, Long tenant, boolean platform, PolicyModel.Scope scope, String verb,
                            PolicyRelease release, List<PolicyModel.Grant> grants, Instant observed, Instant expires,
                            Map<PolicyModel.Attribute,PolicyModel.Value> facts) {}
+    private record Candidate(View view, String policyStatus, long ownerId) {}
 
     public JdbcExportTaskQueries(com.tiny.platform.core.oauth.config.AuthenticationFreshnessPolicy freshness,DataSource source, PlatformTransactionManager manager, JdbcPolicyReleaseStore releases,
                                  OperationRegistry registry, Clock clock, ZoneId zone,
@@ -92,22 +96,23 @@ public final class JdbcExportTaskQueries implements ExportTaskQueries {
         String action=((registry).requireExecutionPoints(switch(String.valueOf((c.platform())) + "|" + String.valueOf((c.verb()))){case "false|list" -> Set.of("tenant.export.task.list"); case "false|read" -> Set.of("tenant.export.task.read"); case "true|list" -> Set.of("platform.export.task.list"); case "true|read" -> Set.of("platform.export.task.read"); default -> throw new IllegalArgumentException("Unknown execution operation");}).action()), point=(((c.platform()) ? "platform." : "tenant.") + "export.task." + (c.verb()));
         if(!com.tiny.platform.accesscontrol.domain.pbac.PolicyDecisionPoint.hasAllowCandidate(c.scope(),action,("export-task"),c.grants(),c.release().policies())) throw new AccessDeniedException("Current task query policy required");
         var request=new PolicyModel.Request(Long.toString(c.actor()),c.scope(),c.scope(),action,("export-task"),true,c.facts(),c.observed());
-        var columns=Map.of((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("id"))),"t.id",(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("taskId"))),"t.id",(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("tenantId"))),"t.scope_id",(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("status"))),"t.status");
+        var columns=Map.of((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("id"))),"t.id",(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("taskId"))),"t.id",(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("tenantId"))),"t.scope_id",(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("status"))),"t.status",OWNER_ID,"t.subject_id");
         var plan=new SqlPolicyQueryCompiler().compile(request,c.grants(),c.release().policies(),c.release().platformConstraints(),new SqlPolicyQueryCompiler.Bindings("t.scope_id",columns,com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireExecutionPoint("tenant.export.task.list").attributeSchema()),c.expires());
         var params=new HashMap<String,Object>(plan.parameters());params.put("tenant",c.tenant());params.put("scopeType",c.platform()?"PLATFORM":"TENANT");if(taskId!=null)params.put("task",taskId);
-        var candidates = named.queryForList(TASK_PROJECTION
+        var candidateIds = named.queryForList("SELECT t.id"
             + " FROM pbac_export_job t WHERE t.scope_type=:scopeType AND t.scope_id <=> :tenant"
             + (taskId == null ? "" : " AND t.id=:task AND BINARY t.id=BINARY :task")
             + " AND (" + plan.predicate() + ") ORDER BY t.created_at DESC,t.id DESC LIMIT 5001",
-            params).stream().map(JdbcExportTaskQueries::view).toList();
-        if (candidates.size() > 5000) throw new AccessDeniedException("Task query result budget exceeded");
-        var rows = lockCurrentViews(c, candidates);
+            params, String.class);
+        if (candidateIds.size() > 5000) throw new AccessDeniedException("Task query result budget exceeded");
+        var rows = lockCurrentViews(c, candidateIds, plan, params);
         var records=new ArrayList<PbacExecutionService.AuditRecord>();long[] auditBytes={0};
         Consumer<PbacExecutionService.AuditRecord> collect=record->{long chars=record.invocation().resourceId().length()+record.subjectId().length()+record.decision().reason().length();for(String value:record.decision().grantIds())chars+=value.length();for(String value:record.decision().policyIds())chars+=value.length();auditBytes[0]+=2048+chars*6;if(auditBytes[0]>4*1024*1024)throw new AccessDeniedException("Task query audit budget exceeded");records.add(record);};
         var bundle=c.release().compile(registry,Set.of());
         try {
             var result=new ArrayList<View>();
-            for(var view:rows){var facts=new HashMap<>(c.facts());facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("id"))),new PolicyModel.Text(view.id()));facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("taskId"))),new PolicyModel.Text(view.taskId()));facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("status"))),new PolicyModel.Text(view.status()));if(view.tenantId()!=null)facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("tenantId"))),new PolicyModel.Text(view.tenantId()));
+            for(var candidate:rows){var view=candidate.view();var facts=new HashMap<>(c.facts());facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("id"))),new PolicyModel.Text(view.id()));facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("taskId"))),new PolicyModel.Text(view.taskId()));facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("status"))),new PolicyModel.Text(candidate.policyStatus()));if(view.tenantId()!=null)facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, ("tenantId"))),new PolicyModel.Text(view.tenantId()));
+                facts.put(OWNER_ID, new PolicyModel.Text(Long.toString(candidate.ownerId())));
                 var snapshot=new PbacExecutionService.Snapshot(view.taskId(),new PolicyModel.Request(Long.toString(c.actor()),c.scope(),c.scope(),action,("export-task"),true,facts,c.observed()),c.grants(),bundle,c.release().epoch(),c.observed(),c.expires());
                 result.add(new PbacExecutionService(registry,ignored->snapshot,clock,collect,Map.of()).execute(new PbacExecutionService.Invocation(point,view.taskId()),()->view));
             }
@@ -115,29 +120,28 @@ public final class JdbcExportTaskQueries implements ExportTaskQueries {
             fresh(c); return List.copyOf(result);
         } finally { if(!records.isEmpty())audit.accept(List.copyOf(records)); }
     }
-    private List<View> lockCurrentViews(Context c, List<View> candidates) {
-        var ids = candidates.stream().map(View::id).sorted().toList();
-        var current = new HashMap<String, View>();
-        var params = new HashMap<String, Object>();
-        params.put("scopeType", c.platform() ? "PLATFORM" : "TENANT");
-        params.put("tenant", c.tenant());
+    private List<Candidate> lockCurrentViews(Context c, List<String> candidateIds,
+                                             SqlPolicyQueryCompiler.Plan plan, Map<String, Object> parameters) {
+        var ids = candidateIds.stream().sorted().toList();
+        var current = new HashMap<String, Candidate>();
+        var params = new HashMap<>(parameters);
         for (int offset = 0; offset < ids.size(); offset += 128) {
             fresh(c);
             params.put("jobIds", ids.subList(offset, Math.min(offset + 128, ids.size())));
+            // Progress can advance after discovery. Reapply visibility under the lock and project only current values.
             var locked = named.queryForList(TASK_PROJECTION + """
                  FROM pbac_export_job t FORCE INDEX (PRIMARY)
                  WHERE t.id IN (:jobIds) AND t.scope_type=:scopeType AND t.scope_id <=> :tenant
-                 ORDER BY t.id FOR SHARE
-                """, params);
+                """ + " AND (" + plan.predicate() + ") ORDER BY t.id FOR SHARE", params);
             for (var row : locked) {
-                var view = view(row);
-                current.put(view.id(), view);
+                var candidate = candidate(row);
+                current.put(candidate.view().id(), candidate);
             }
         }
-        var result = new ArrayList<View>(candidates.size());
-        for (var candidate : candidates) {
-            var locked = current.get(candidate.id());
-            if (!candidate.equals(locked)) {
+        var result = new ArrayList<Candidate>(candidateIds.size());
+        for (var id : candidateIds) {
+            var locked = current.get(id);
+            if (locked == null) {
                 throw BusinessException.conflict("导出任务状态已变化，请刷新后重试");
             }
             result.add(locked);
@@ -146,7 +150,11 @@ public final class JdbcExportTaskQueries implements ExportTaskQueries {
     }
     private static PolicyModel.Grant grant(long actor,PolicyModel.Scope scope,long assignment,long role,long permission,String action,Instant start,Instant end,String source,String conditionDocument,String authorizationDocument){return new PolicyModel.Grant("assignment:"+assignment+":role:"+role+":permission:"+permission,source,Long.toString(actor),scope,action,("export-task"),com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.GrantSourceConditions.decode(conditionDocument),start,end,com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.GrantSourceConditions.authorization(authorizationDocument));}
     private void fresh(Context c){if(clock.instant().isBefore(c.observed())||!clock.instant().isBefore(c.expires()))throw new AccessDeniedException("Task query authority expired");}
-    private static View view(Map<String,Object> r){return new View(text(r.get("id")),text(r.get("task_id")),text(r.get("tenant_id")),text(r.get("user_id")),text(r.get("status")),integer(r.get("progress")),text(r.get("total_rows")),text(r.get("processed_rows")),integer(r.get("sheet_count")),local(r.get("expire_at")),local(r.get("created_at")),local(r.get("updated_at")),text(r.get("dispatch_reason")),local(r.get("dispatch_next_at")),text(r.get("retention_reason")),local(r.get("retention_next_at")));}
+    private static Candidate candidate(Map<String,Object> row) {
+        // The displayed delivery state must not change existing policy conditions on task status.
+        return new Candidate(view(row), text(row.get("policy_status")), ((Number) row.get("owner_id")).longValue());
+    }
+    private static View view(Map<String,Object> r){return new View(text(r.get("id")),text(r.get("task_id")),text(r.get("tenant_id")),text(r.get("owner_id")),text(r.get("status")),integer(r.get("progress")),text(r.get("total_rows")),text(r.get("processed_rows")),integer(r.get("sheet_count")),local(r.get("expire_at")),local(r.get("created_at")),local(r.get("updated_at")),text(r.get("dispatch_reason")),local(r.get("dispatch_next_at")),text(r.get("retention_reason")),local(r.get("retention_next_at")));}
     private static String text(Object value){return value==null?null:value.toString();}
     private static Integer integer(Object value){return value==null?null:((Number)value).intValue();}
     private static LocalDateTime local(Object value){return value==null?null:value instanceof LocalDateTime date?date:((java.sql.Timestamp)value).toLocalDateTime();}

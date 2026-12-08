@@ -8,7 +8,7 @@ export type PlatformRoleConstraintTab =
   | 'prerequisite'
   | 'cardinality'
   | 'violations'
-export type PlatformSchedulingTab = 'chain' | 'task' | 'taskType' | 'history' | 'audit'
+export type PlatformSchedulingTab = 'chain' | 'task' | 'taskType' | 'logs' | 'history' | 'audit' | 'cluster'
 export type PlatformProcessTab = 'modeling' | 'deployment' | 'definition' | 'instance' | 'task'
 export type PlatformDictTab = 'type' | 'item' | 'overrides'
 export type PlatformUserTab = 'platformUsers' | 'tenantStewardship'
@@ -25,8 +25,10 @@ const PLATFORM_SCHEDULING_TABS: PlatformSchedulingTab[] = [
   'chain',
   'task',
   'taskType',
+  'logs',
   'history',
   'audit',
+  'cluster',
 ]
 const PLATFORM_PROCESS_TABS: PlatformProcessTab[] = [
   'modeling',

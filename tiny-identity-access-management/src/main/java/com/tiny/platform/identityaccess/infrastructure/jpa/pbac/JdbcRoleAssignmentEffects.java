@@ -24,7 +24,21 @@ public final class JdbcRoleAssignmentEffects {
     public static Report assessBatch(JdbcTemplate jdbc,OperationRegistry registry,PolicyRelease release,Scope scope,Map<Long,List<Long>> additions) {
         return assessBatch(jdbc,registry,release,scope,additions,null);
     }
-    private static Report assessBatch(JdbcTemplate jdbc,OperationRegistry registry,PolicyRelease release,Scope scope,Map<Long,List<Long>> additions,java.time.Instant requestedEndTime) {
+    public static Report assessPlatformCandidate(JdbcTemplate jdbc,OperationRegistry registry,PolicyRelease release,
+            long target,Scope scope,long role,java.time.Instant requestedEndTime,WorkflowCandidate candidate) {
+        if (scope.kind() != ScopeKind.PLATFORM || candidate.roleId() != role) {
+            throw new IllegalArgumentException("Exact platform candidate role required");
+        }
+        return assessBatch(jdbc,registry,release,scope,Map.of(target,List.of(role)),requestedEndTime,List.of(candidate));
+    }
+
+    private static Report assessBatch(JdbcTemplate jdbc,OperationRegistry registry,PolicyRelease release,Scope scope,
+            Map<Long,List<Long>> additions,java.time.Instant requestedEndTime) {
+        return assessBatch(jdbc,registry,release,scope,additions,requestedEndTime,List.of());
+    }
+
+    private static Report assessBatch(JdbcTemplate jdbc,OperationRegistry registry,PolicyRelease release,Scope scope,
+            Map<Long,List<Long>> additions,java.time.Instant requestedEndTime,List<WorkflowCandidate> workflowCandidates) {
         if(!TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("Assignment effect review requires caller transaction");
         if(additions.isEmpty())throw new IllegalArgumentException("Explicit assignment targets required");
         var head=bounded(jdbc,"SELECT epoch FROM pbac_policy_head WHERE id=1 FOR SHARE");
@@ -32,6 +46,7 @@ public final class JdbcRoleAssignmentEffects {
         long owner=scope.kind()==ScopeKind.PLATFORM?0:Long.parseLong(scope.id());
         var evidence=new Evidence();evidence.add(scope);evidence.add(release.epoch());
         evidence.add("requestedEndTime");evidence.add(requestedEndTime==null?"UNBOUNDED":requestedEndTime.toString());
+        if (!workflowCandidates.isEmpty()) evidence.add(workflowCandidates);
         evidence.add(HexFormat.of().formatHex(new PolicyReleaseCodec().encode(release)));
         var closures=new TreeMap<Long,Set<Long>>();
         var allRequested=new TreeSet<Long>();additions.values().forEach(allRequested::addAll);
@@ -106,12 +121,14 @@ public final class JdbcRoleAssignmentEffects {
             }
             for(Long selectedRole:selected) {
                 var inherited=closures.get(selectedRole);
-                if(entries.stream().noneMatch(e->e.targetUserId()==target && inherited.contains(e.roleId()) && (e.status()==Status.AVAILABLE || e.status()==Status.CONDITIONAL)))everyRequestedRolePossible=false;
+                if (workflowCandidates.stream().noneMatch(candidate -> candidate.roleId() == selectedRole)
+                        && entries.stream().noneMatch(e->e.targetUserId()==target && inherited.contains(e.roleId())
+                            && (e.status()==Status.AVAILABLE || e.status()==Status.CONDITIONAL))) everyRequestedRolePossible=false;
             }
             if(selected.isEmpty())everyRequestedRolePossible=false;
         }
-        boolean possible=everyRequestedRolePossible && entries.stream().anyMatch(e->e.status()==Status.AVAILABLE || e.status()==Status.CONDITIONAL);
-        return new Report(sha(canonical(evidence)),additions.size()==1?additions.keySet().iterator().next():0,scope,new ArrayList<>(requested),release.epoch(),entries,possible,requestedEndTime);
+        boolean possible=everyRequestedRolePossible && (!workflowCandidates.isEmpty() || entries.stream().anyMatch(e->e.status()==Status.AVAILABLE || e.status()==Status.CONDITIONAL));
+        return new Report(sha(canonical(evidence)),additions.size()==1?additions.keySet().iterator().next():0,scope,new ArrayList<>(requested),release.epoch(),entries,possible,requestedEndTime,workflowCandidates);
     }
     private static void collect(JdbcTemplate jdbc,Scope scope,long owner,long role,boolean root,Set<Long> path,Set<Long> result,
                                 Map<Long,Map<String,Object>> roles,Map<Long,List<Map<String,Object>>> edges,List<Object> evidence) {

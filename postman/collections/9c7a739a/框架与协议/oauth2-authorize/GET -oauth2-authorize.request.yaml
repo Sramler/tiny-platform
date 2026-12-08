@@ -6,6 +6,10 @@ description: |-
 
   客户端须事先登记回调地址和授予范围。启用 allowWrites 后可发送。保留原始跳转响应以核对 Location。
 
+  平台按完整 issuer、注册客户端和稳定账号保存同意。历史同意记录缺少发行方与账号归属时，按客户端配置重新征求同意。
+
+  resource 可选。省略时用户 Access Token 面向平台 HTTP API。调用编号服务时启用此参数，令牌将面向编号 API。一次授权选择一个资源。未知、空值或重复的 resource 在授权端点返回 invalid_target，有效回调通过 Location 接收错误及 state。
+
   无请求体。查询参数 response_type 使用 code，client_id 为已登记客户端，redirect_uri 为其回调。scope 是空格分隔的范围，OIDC 请求包含 openid。state 使用本次请求的随机值。模板按 S256 提供 code_challenge，保存原始 verifier 供令牌交换。
 
   授权完成后，302 的 Location 指向登记回调并包含 code。核对回调 state 与原授权请求一致，再以 code 交换令牌。中间也可能先导航到登录或同意页。
@@ -14,13 +18,23 @@ description: |-
 url: "{{baseUrl}}/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256"
 method: GET
 queryParams:
-  response_type: code
-  client_id: "{{clientId}}"
-  redirect_uri: "{{redirectUri}}"
-  scope: openid
-  state: "{{oauthState}}"
-  code_challenge: "{{oauthCodeChallenge}}"
-  code_challenge_method: S256
+  - key: response_type
+    value: code
+  - key: client_id
+    value: "{{clientId}}"
+  - key: redirect_uri
+    value: "{{redirectUri}}"
+  - key: scope
+    value: openid
+  - key: state
+    value: "{{oauthState}}"
+  - key: code_challenge
+    value: "{{oauthCodeChallenge}}"
+  - key: code_challenge_method
+    value: S256
+  - key: resource
+    value: urn:tiny-platform:resource:numbering-api
+    disabled: true
 auth:
   type: noauth
 scripts:

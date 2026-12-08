@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="https://tiny-platform.local/workflow" typeLanguage="http://www.w3.org/2001/XMLSchema">
+    
+  <message id="withdrawMessage" name="demo_usage_document_withdraw"/>
+    
+  <message id="withdrawReturnedMessage" name="demo_usage_document_withdraw_returned"/>
+    
+  <process camunda:historyTimeToLive="30" id="tiny_demo_usage_approval" isClosed="false" isExecutable="true" name="导出测试单据生命周期（待确认）" processType="None">
+        
+    <startEvent id="opened" isInterrupting="true" name="单据开立" parallelMultiple="false">
+            
+      <extensionElements>
+                
+        <camunda:executionListener delegateExpression="${demoUsageApprovalWorkflow}" event="end"/>
+              
+      </extensionElements>
+          
+    </startEvent>
+        
+    <sequenceFlow id="openToDraft" sourceRef="opened" targetRef="awaitSubmission"/>
+        
+    <receiveTask completionQuantity="1" id="awaitSubmission" implementation="##WebService" instantiate="false" isForCompensation="false" name="申请人待提交" startQuantity="1">
+            
+      <extensionElements>
+                
+        <camunda:executionListener delegateExpression="${demoUsageApprovalWorkflow}" event="end"/>
+              
+      </extensionElements>
+          
+    </receiveTask>
+        
+    <sequenceFlow id="awaitReview" name="提交审核" sourceRef="awaitSubmission" targetRef="review"/>
+        
+    <userTask completionQuantity="1" id="review" implementation="##unspecified" isForCompensation="false" name="审核测试单据" startQuantity="1">
+            
+      <extensionElements>
+                
+        <camunda:taskListener delegateExpression="${demoUsageApprovalWorkflow}" event="create"/>
+                
+        <camunda:taskListener delegateExpression="${demoUsageApprovalWorkflow}" event="assignment"/>
+                
+        <camunda:taskListener delegateExpression="${demoUsageApprovalWorkflow}" event="complete"/>
+                
+        <camunda:taskListener delegateExpression="${demoUsageApprovalWorkflow}" event="delete"/>
+              
+      </extensionElements>
+          
+    </userTask>
+        
+    <sequenceFlow id="reviewResult" sourceRef="review" targetRef="decision"/>
+        
+    <exclusiveGateway gatewayDirection="Unspecified" id="decision" name="办理结果"/>
+        
+    <sequenceFlow id="approvedFlow" name="审核成功" sourceRef="decision" targetRef="approved">
+            
+      <conditionExpression xsi:type="tFormalExpression">${documentDecision == 'APPROVE'}</conditionExpression>
+          
+    </sequenceFlow>
+        
+    <sequenceFlow id="returnedFlow" name="审核失败" sourceRef="decision" targetRef="returned">
+            
+      <conditionExpression xsi:type="tFormalExpression">${documentDecision == 'RETURN'}</conditionExpression>
+          
+    </sequenceFlow>
+        
+    <boundaryEvent attachedToRef="review" cancelActivity="true" id="withdrawRequested" name="申请人撤回" parallelMultiple="false">
+            
+      <messageEventDefinition messageRef="withdrawMessage"/>
+          
+    </boundaryEvent>
+        
+    <sequenceFlow id="withdrawnFlow" sourceRef="withdrawRequested" targetRef="withdrawn"/>
+        
+    <endEvent id="approved" name="已审核办结">
+            
+      <extensionElements>
+                
+        <camunda:executionListener delegateExpression="${demoUsageApprovalWorkflow}" event="start"/>
+              
+      </extensionElements>
+          
+    </endEvent>
+        
+    <intermediateThrowEvent id="returned" name="退回申请人">
+            
+      <extensionElements>
+                
+        <camunda:executionListener delegateExpression="${demoUsageApprovalWorkflow}" event="start"/>
+              
+      </extensionElements>
+          
+    </intermediateThrowEvent>
+        
+    <intermediateThrowEvent id="withdrawn" name="撤回至开立">
+            
+      <extensionElements>
+                
+        <camunda:executionListener delegateExpression="${demoUsageApprovalWorkflow}" event="start"/>
+              
+      </extensionElements>
+          
+    </intermediateThrowEvent>
+        
+    <sequenceFlow id="returnToApplicant" sourceRef="returned" targetRef="awaitResubmission"/>
+        
+    <receiveTask completionQuantity="1" id="awaitResubmission" implementation="##WebService" instantiate="false" isForCompensation="false" name="提交人修改单据" startQuantity="1"/>
+        
+    <sequenceFlow id="returnToDraft" name="重新提交" sourceRef="awaitResubmission" targetRef="review"/>
+        
+    <sequenceFlow id="withdrawReturnedFlow" name="回到开立" sourceRef="withdrawReturned" targetRef="awaitSubmission"/>
+        
+    <sequenceFlow id="withdrawToDraft" name="可重新提交" sourceRef="withdrawn" targetRef="awaitSubmission"/>
+        
+    <intermediateCatchEvent id="withdrawReturned" name="提交人撤回" parallelMultiple="false">
+            
+      <outgoing>withdrawReturnedFlow</outgoing>
+            
+      <messageEventDefinition id="MessageEventDefinition_03ctvya" messageRef="withdrawReturnedMessage"/>
+          
+    </intermediateCatchEvent>
+      
+  </process>
+    
+  <bpmndi:BPMNDiagram id="DocumentLifecycleDiagram">
+        
+    <bpmndi:BPMNPlane bpmnElement="tiny_demo_usage_approval" id="DocumentLifecyclePlane">
+            
+      <bpmndi:BPMNShape bpmnElement="opened" id="opened_di">
+                
+        <dc:Bounds height="36" width="36" x="36" y="196"/>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="awaitSubmission" id="awaitSubmission_di">
+                
+        <dc:Bounds height="60" width="124" x="132" y="184"/>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="review" id="review_di">
+                
+        <dc:Bounds height="60" width="128" x="455" y="184"/>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="decision" id="decision_di" isMarkerVisible="true">
+                
+        <dc:Bounds height="50" width="50" x="664" y="189"/>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="approved" id="approved_di">
+                
+        <dc:Bounds height="36" width="36" x="839" y="196"/>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="withdrawn" id="withdrawn_di">
+                
+        <dc:Bounds height="36" width="36" x="312" y="362"/>
+                
+        <bpmndi:BPMNLabel>
+                    
+          <dc:Bounds height="14" width="55" x="303" y="398"/>
+                  
+        </bpmndi:BPMNLabel>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="withdrawReturned" id="Event_18r2haf_di">
+                
+        <dc:Bounds height="36" width="36" x="176" y="-48"/>
+                
+        <bpmndi:BPMNLabel>
+                    
+          <dc:Bounds height="14" width="55" x="166" y="-72"/>
+                  
+        </bpmndi:BPMNLabel>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="returned" id="returned_di">
+                
+        <dc:Bounds height="36" width="36" x="622" y="-88"/>
+                
+        <bpmndi:BPMNLabel>
+                    
+          <dc:Bounds height="14" width="55" x="613" y="-52"/>
+                  
+        </bpmndi:BPMNLabel>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="awaitResubmission" id="awaitResubmission_di">
+                
+        <dc:Bounds height="58" width="145" x="397" y="65"/>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNShape bpmnElement="withdrawRequested" id="withdrawRequested_di">
+                
+        <dc:Bounds height="36" width="36" x="501" y="226"/>
+              
+      </bpmndi:BPMNShape>
+            
+      <bpmndi:BPMNEdge bpmnElement="openToDraft" id="openToDraft_di">
+                
+        <di:waypoint x="72" y="214"/>
+                
+        <di:waypoint x="132" y="214"/>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="awaitReview" id="awaitReview_di">
+                
+        <di:waypoint x="256" y="214"/>
+                
+        <di:waypoint x="455" y="214"/>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="reviewResult" id="reviewResult_di">
+                
+        <di:waypoint x="583" y="214"/>
+                
+        <di:waypoint x="664" y="214"/>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="approvedFlow" id="approvedFlow_di">
+                
+        <di:waypoint x="714" y="214"/>
+                
+        <di:waypoint x="839" y="214"/>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="returnedFlow" id="returnedFlow_di">
+                
+        <di:waypoint x="689" y="189"/>
+                
+        <di:waypoint x="689" y="-70"/>
+                
+        <di:waypoint x="658" y="-70"/>
+                
+        <bpmndi:BPMNLabel>
+                    
+          <dc:Bounds height="14" width="44" x="682" y="46"/>
+                  
+        </bpmndi:BPMNLabel>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="withdrawnFlow" id="withdrawnFlow_di">
+                
+        <di:waypoint x="519" y="262"/>
+                
+        <di:waypoint x="519" y="380"/>
+                
+        <di:waypoint x="348" y="380"/>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="returnToApplicant" id="returnToApplicant_di">
+                
+        <di:waypoint x="622" y="-70"/>
+                
+        <di:waypoint x="566" y="-70"/>
+                
+        <di:waypoint x="566" y="85"/>
+                
+        <di:waypoint x="542" y="85"/>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="returnToDraft" id="returnToDraft_di">
+                
+        <di:waypoint x="502" y="123"/>
+                
+        <di:waypoint x="502" y="184"/>
+                
+        <bpmndi:BPMNLabel>
+                    
+          <dc:Bounds height="14" width="44" x="495" y="145"/>
+                  
+        </bpmndi:BPMNLabel>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="withdrawReturnedFlow" id="withdrawReturnedFlow_di">
+                
+        <di:waypoint x="194" y="-12"/>
+                
+        <di:waypoint x="194" y="184"/>
+                
+        <bpmndi:BPMNLabel>
+                    
+          <dc:Bounds height="14" width="44" x="190" y="79"/>
+                  
+        </bpmndi:BPMNLabel>
+              
+      </bpmndi:BPMNEdge>
+            
+      <bpmndi:BPMNEdge bpmnElement="withdrawToDraft" id="withdrawToDraft_di">
+                
+        <di:waypoint x="312" y="380"/>
+                
+        <di:waypoint x="194" y="380"/>
+                
+        <di:waypoint x="194" y="244"/>
+                
+        <bpmndi:BPMNLabel>
+                    
+          <dc:Bounds height="14" width="55" x="225" y="355"/>
+                  
+        </bpmndi:BPMNLabel>
+              
+      </bpmndi:BPMNEdge>
+          
+    </bpmndi:BPMNPlane>
+      
+  </bpmndi:BPMNDiagram>
+  
+</definitions>

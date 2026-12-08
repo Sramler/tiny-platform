@@ -1,0 +1,32 @@
+$kind: http-request
+id: e6efad9f-c787-570d-9538-959946b250a8
+name: 13. 注销后拒绝读取任务：GET /platform/export/tasks
+description: 注销后拒绝读取任务。在 Collection Runner 中运行整个文件夹。使用平台会话，将 allowWrites 置为 true 后，从列表的已应用筛选准备 AUTO 导出。迭代数据传 productCode、status、documentStatus（筛选可留空）、expectedRows、expectedMode（SYNC 或 ASYNC）和可选零基 page。单据审核验收先用同批两笔开立样本，由申请人提交其中一笔、另一有权主体批准，再以批次产品编码、APPROVED、expectedRows=1、expectedMode=SYNC、expectedDocumentId 和 excludedDocumentId 运行。先断言列表总数再提交，异步回查与下载仅针对本次任务。
+url: "{{baseUrl}}/platform/export/tasks"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (pm.variables.get('allowWrites') !== 'true' || !(run.phase === "closed")) { pm.execution.skipRequest(); } else {
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("注销后拒绝读取任务", () => {
+      (() => {
+              pm.response.to.have.status(401);
+              pm.expect(run.exportCompleted, '本轮 XLSX 校验及后台交付回查必须先完成').to.eql(true);
+            })();
+      run.phase = "complete";
+      save();
+      });
+    language: text/javascript
+order: 13000

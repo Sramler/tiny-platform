@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 621-native-export-delivery-lifecycle
+      author: tiny-platform
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE pbac_export_job
+                ADD COLUMN delivery_state VARCHAR(16) NULL,
+                ADD CONSTRAINT ck_pbac_export_delivery_state CHECK (
+                  delivery_state IN ('SYNC_OPEN','DELIVERED','SYNC_INTERRUPTED')
+                );
+      rollback:
+        - sql:
+            sql: |
+              ALTER TABLE pbac_export_job
+                DROP CHECK ck_pbac_export_delivery_state,
+                DROP COLUMN delivery_state;

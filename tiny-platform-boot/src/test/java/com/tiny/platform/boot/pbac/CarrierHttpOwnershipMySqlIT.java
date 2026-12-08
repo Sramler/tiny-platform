@@ -32,7 +32,7 @@ class CarrierHttpOwnershipMySqlIT extends PlatformApprovalPbacExecutionMySqlIT {
    mapping.registerMapping(RequestMappingInfo.paths(get==null?post.value():get.value()).methods(get==null?RequestMethod.POST:RequestMethod.GET).build(),controller,method);
   }
   var holder=new org.springframework.beans.factory.support.DefaultListableBeanFactory();holder.registerSingleton("mapping",mapping);
-  var guard=new CodeOwnedCarrierHttpBindingOwnership(holder.getBeanProvider(RequestMappingHandlerMapping.class),com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceBindingFixture.STANDARD,com.tiny.platform.testsupport.OperationConfigurationFixture::load);
+  var guard=new CodeOwnedCarrierHttpBindingOwnership(holder.getBeanProvider(RequestMappingHandlerMapping.class),com.tiny.platform.accesscontrol.adapter.web.pbac.HttpResourceBindingFixture.STANDARD,() -> HISTORICAL_OPERATIONS);
   return new PbacCarrierAdministration((javax.sql.DataSource)field("source"),(org.springframework.transaction.PlatformTransactionManager)field("manager"),
    (com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore)field("policies"),(com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry)field("registry"),
    (java.time.Clock)field("clock"),java.time.ZoneOffset.UTC,java.time.Duration.ofMinutes(5),new tools.jackson.databind.ObjectMapper(),r->{},(a,b,c,d,e,f,g)->{},(a,b,c)->{},guard);

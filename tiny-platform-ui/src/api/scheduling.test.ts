@@ -35,6 +35,15 @@ describe('scheduling API', () => {
     })
   })
 
+  it('omits empty task and chain filters when opening the execution log', async () => {
+    const { listExecutionLogs } = await import('@tiny-platform/scheduling-ui/api')
+    mocks.get.mockResolvedValueOnce({ content: [], totalElements: '0' })
+    await listExecutionLogs({ taskId: '', chainId: '', page: 0, size: 20 })
+    expect(mocks.get).toHaveBeenCalledWith('/scheduling/execution-log', { params: { page: 0, size: 20 } })
+    await listExecutionLogs({ taskId: '941', chainId: '', page: 0, size: 20 })
+    expect(mocks.get).toHaveBeenLastCalledWith('/scheduling/execution-log', { params: { taskId: '941', page: 0, size: 20 } })
+  })
+
   it('sends precise run-control actions with lossless revisions and no legacy action body', async () => {
     const { submitChainRunControl } = await import('@tiny-platform/scheduling-ui/api')
     const command = { commandId: '80211b79-0db9-4c51-a5f3-36c4a4cfd602', action: 'PAUSE' as const, expectedVersion: '9007199254740993', reason: 'maintenance' }

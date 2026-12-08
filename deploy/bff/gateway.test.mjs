@@ -85,7 +85,11 @@ test('real Nginx TLS/routing/headers/rate-limit contract (stub upstreams, NOT ap
       try { await request('/csrf'); ready = true; break } catch { await new Promise(r => setTimeout(r, 100)) }
     }
     assert.ok(ready, 'Nginx must become ready')
-    for (const path of ['/platform/roles', '/scheduling/dag/detail', '/process/task', '/export/task', '/self/security/totp-verify']) {
+    for (const path of [
+      '/login', '/platform/roles', '/scheduling/dag/detail', '/process/task', '/export/task', '/self/security/totp-verify',
+      '/platform/scheduling/dag', '/platform/scheduling/chain', '/platform/scheduling/chain/detail?id=7',
+      '/platform/scheduling/chain/history', '/platform/scheduling/logs?taskId=7', '/platform/scheduling/cluster',
+    ]) {
       assert.match((await request(path, 'GET', { Accept: 'text/html', 'Sec-Fetch-Dest': 'document' })).body, /tiny-spa-contract/, path)
       assert.equal(JSON.parse((await request(path, 'GET', { Accept: 'text/html', 'Sec-Fetch-Dest': 'empty' })).body).path, path)
       assert.equal(JSON.parse((await request(path, 'POST', { Accept: 'text/html' })).body).method, 'POST')
@@ -94,6 +98,8 @@ test('real Nginx TLS/routing/headers/rate-limit contract (stub upstreams, NOT ap
       assert.match(head.headers['content-type'], /text\/html/)
       assert.equal(head.body, '')
     }
+    const clusterApi = await request('/platform/scheduling/cluster', 'GET', { Accept: 'application/json' })
+    assert.equal(JSON.parse(clusterApi.body).path, '/platform/scheduling/cluster')
     for (const path of ['/sys/users/current', '/platform/users/123', '/export/task/123/download', '/oauth2/token', '/.well-known/openid-configuration']) {
       const response = await request(path, 'GET', { Accept: 'text/html', 'Sec-Fetch-Dest': 'document' })
       assert.equal(JSON.parse(response.body).path, path, 'real API/download must not fall back to SPA')
@@ -111,7 +117,7 @@ test('real Nginx TLS/routing/headers/rate-limit contract (stub upstreams, NOT ap
     assert.equal(spoof.forwarded, undefined)
     assert.equal((await request('/csrf', 'GET', { Host: 'evil.invalid' })).status, 421)
     assert.equal((await request('/api/sys/users/current')).status, 404)
-    const attempts = await Promise.all(Array.from({ length: 20 }, () => request('/auth/login', 'POST')))
+    const attempts = await Promise.all(Array.from({ length: 20 }, () => request('/login', 'POST')))
     assert.ok(attempts.some(r => r.status === 200), 'some requests must reach application nodes')
     assert.ok(attempts.some(r => r.status === 429), 'shared gateway auth limiter must reject bursts')
     assert.equal((await request('/csrf')).status, 200, 'safe bootstrap must not consume auth rate quota')

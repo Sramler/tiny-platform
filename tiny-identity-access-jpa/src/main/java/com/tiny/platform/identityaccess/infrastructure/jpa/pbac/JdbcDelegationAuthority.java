@@ -53,6 +53,19 @@ public final class JdbcDelegationAuthority implements DelegationAuthority {
         current.validateSubmission(planned,original.evidence(),workload);requireAlive(original);
     }
 
+    @Override public boolean verifyFixedPlanRange(UUID id, List<Binding> expectedParent, String workload) {
+        requireTransaction();
+        var original = load(Objects.requireNonNull(id));
+        var parent = DelegationAuthority.checkedBindings(expectedParent);
+        requireBinding(original,parent);
+        requireAlive(original);
+        if (parentOf(id) != null || original.evidence().purpose() != Purpose.INTERACTIVE)
+            throw new IllegalStateException("Original interactive submission required");
+        boolean covered = current.coversFixedPlan(parent,original.evidence(),workload);
+        requireAlive(original);
+        return covered;
+    }
+
     @Override public Delegation captureScheduleConsent(List<Binding> bindings,UUID commandId,Instant consentUntil,String workloadPrincipal) {
         requireTransaction();bindings=DelegationAuthority.checkedBindings(bindings);Objects.requireNonNull(commandId);Objects.requireNonNull(consentUntil);
         if(workloadPrincipal==null || workloadPrincipal.isBlank() || workloadPrincipal.length()>128)throw new IllegalArgumentException("Registered workload required for schedule consent");

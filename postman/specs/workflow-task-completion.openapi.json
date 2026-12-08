@@ -1,0 +1,52 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Workflow task completion",
+    "version": "1.0.0",
+    "description": "Completes a workflow task in the caller's active scope."
+  },
+  "servers": [{ "url": "http://localhost:5173", "description": "Local dev" }],
+  "paths": {
+    "/process/task/{taskId}/complete": {
+      "post": {
+        "operationId": "completeWorkflowTask",
+        "summary": "Complete a workflow task",
+        "description": "A same-origin session and CSRF protection are required. A caller whose eligibility for the exact ended task can still be verified receives a conflict. Requests lacking that eligibility remain forbidden. Retries of the same command continue to use the same idempotency key. For demo document approvals, comment is optional on approval and required on return. A supplied nonblank comment is at most 500 characters after trimming and is recorded in document history.",
+        "parameters": [
+          { "name": "taskId", "in": "path", "required": true, "schema": { "type": "string", "maxLength": 64 } },
+          { "name": "X-Idempotency-Key", "in": "header", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } }
+        },
+        "responses": {
+          "200": { "description": "Task completed" },
+          "400": { "description": "Invalid completion input" },
+          "401": { "description": "Authentication is required" },
+          "403": { "description": "Caller is not authorized for the task" },
+          "409": {
+            "description": "An authorized caller tried to complete a task that has already ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["success", "code", "message"],
+                  "properties": {
+                    "success": { "const": false },
+                    "code": { "const": "WORKFLOW_TASK_ENDED" },
+                    "message": { "type": "string" }
+                  }
+                },
+                "example": {
+                  "success": false,
+                  "code": "WORKFLOW_TASK_ENDED",
+                  "message": "该待办已结束，请刷新待办列表"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

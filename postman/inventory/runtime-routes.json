@@ -355,7 +355,7 @@
       "handlerMethod": "commit",
       "headers": "[]",
       "paths": [
-        "/demo/export-usage/commit/{verb:create|update|delete|clear|generate}"
+        "/demo/export-usage/commit/{verb:create|update|delete|bulk-delete|generate}"
       ],
       "produces": "[]",
       "mappingBean": "requestMappingHandlerMapping"
@@ -415,7 +415,7 @@
       "handlerMethod": "prepare",
       "headers": "[]",
       "paths": [
-        "/demo/export-usage/prepare/{verb:create|update|delete|clear|generate}"
+        "/demo/export-usage/prepare/{verb:create|update|delete|bulk-delete|generate}"
       ],
       "produces": "[]",
       "mappingBean": "requestMappingHandlerMapping"
@@ -6891,5 +6891,5 @@
     "dev"
   ],
   "collectedAt": "2026-12-02T03:35:08.875209Z",
-  "evidence": "IDEA DEBUG session 309, existing dev application; metadata only; probe breakpoint removed and execution resumed."
+  "evidence": "IDEA DEBUG session 309, existing dev application; metadata only; probe breakpoint removed and execution resumed. The two NativeDemoUsageController prepare/commit patterns were refreshed from deployed class metadata on 2026-12-07, IDEA DEBUG session 121, after Liquibase 625."
 }

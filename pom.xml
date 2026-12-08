@@ -57,8 +57,10 @@
     <protobuf-maven-plugin.version>5.1.8</protobuf-maven-plugin.version>
     <protobuf-java.version>4.35.1</protobuf-java.version>
     <grpc-java.version>1.83.1</grpc-java.version>
-    <fesod.version>2.0.1-incubating</fesod.version>
-    <poi.version>5.4.1</poi.version>
+    <!-- RC7 and the final release share commit 5a9a16b9e35060e9d80eede2d1a1dea63ebf9f3e. -->
+    <fesod.version>2.1.0-incubating</fesod.version>
+    <!-- The Fesod RC7 adapter bundles the XLS formula handler compatible with POI 6. -->
+    <poi.version>6.0.0</poi.version>
     <!-- Surefire late replacement keeps JaCoCo's agent while attaching Mockito explicitly for JDK 21+. -->
     <argLine></argLine>
   </properties>
@@ -158,6 +160,13 @@
         <groupId>com.tiny</groupId>
         <artifactId>tiny-access-control</artifactId>
         <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.tiny</groupId>
+        <artifactId>tiny-access-control</artifactId>
+        <type>test-jar</type>
+        <version>${project.version}</version>
+        <scope>test</scope>
       </dependency>
       <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-jpa</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.tiny</groupId><artifactId>tiny-access-control-spring</artifactId><version>${project.version}</version></dependency>
@@ -370,7 +379,17 @@
       </dependency>
       <dependency>
         <groupId>org.apache.poi</groupId>
+        <artifactId>poi</artifactId>
+        <version>${poi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.poi</groupId>
         <artifactId>poi-ooxml</artifactId>
+        <version>${poi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml-lite</artifactId>
         <version>${poi.version}</version>
       </dependency>
       <dependency>

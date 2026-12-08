@@ -1,0 +1,48 @@
+$kind: http-request
+id: 1d380d37-eaac-5b05-a52a-b7e3da576ca7
+description: 批量删除已选记录。预检后记录 commandId 和 previewId，使用同一会话提交。
+url: "{{baseUrl}}/demo/export-usage/prepare/bulk-delete"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "commandId": "{{demoCommandId}}",
+      "expectedActorId": "{{demoActorId}}",
+      "expectedScopeType": "PLATFORM",
+      "expectedScopeId": null,
+      "input": {
+        "targets": [
+          {
+            "id": "{{demoUsageId}}",
+            "revision": "{{demoUsageRevision}}"
+          }
+        ]
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (pm.variables.get('allowWrites') !== 'true') { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const request = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));
+      if (request.input.firstDate !== undefined) {
+        pm.test('直接准备返回本命令和确切的生成总数', () => {
+          pm.response.to.have.status(200);
+          const prepared = pm.response.json();
+          pm.expect(prepared.verb).to.eql('generate');
+          pm.expect(prepared.commandId).to.eql(request.commandId);
+          pm.expect(prepared.generationPlan.commandId).to.eql(request.commandId);
+          pm.expect(String(prepared.generationPlan.expectedRows)).to.eql(String(request.input.targetRows || request.input.days * request.input.rowsPerDay));
+        });
+      }
+    language: text/javascript
+order: 7000

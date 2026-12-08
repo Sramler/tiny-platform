@@ -1,0 +1,31 @@
+$kind: http-request
+id: e764d71d-2b3b-5649-a9a4-ae3cdd0277a3
+name: GET /demo/export-usage/{id:[1-9][0-9]*}
+description: |-
+  使用有权访问导出演示数据的同源会话 Cookie。无请求体。
+
+  路径参数 id 必填，从列表取得正整数 ID。可选 approvalInstanceId，填写本单据 OPEN_DOCUMENT 或 SUBMIT 事件绑定的实例 ID。传入时返回该实例部署的原始 BPMN 模型和流程版本，仍按同一单据查看权限校验。实例未绑定或模型已不可用时返回 404。
+
+  记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:72`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/:id"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: approvalInstanceId
+    value: demo-approval-instance
+    disabled: true
+    description: 可选。填写从实际单据 SUBMIT 历史取得的实例 ID 后启用。
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填，从列表或编辑候选读取目标的正整数十进制 ID。
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('导出演示查询响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); if (pm.request.url.query.all().some(param => param.key === 'approvalInstanceId' && !param.disabled)) { pm.expect(body.bpmnXml).to.be.a('string'); pm.expect(body.processDefinitionId).to.be.a('string'); pm.expect(body.version).to.be.a('number'); } else { pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); } });
+    language: text/javascript
+order: 8000

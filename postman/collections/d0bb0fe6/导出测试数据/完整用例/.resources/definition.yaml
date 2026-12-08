@@ -1,0 +1,4 @@
+$kind: collection
+id: a1fc3974-b4f7-5da8-9197-081116a27f86
+description: 沿用 100/101 行 Native Flow 的请求与验证逻辑。生成本轮样本，导出并校验 XLSX，然后精确批量删除并回查清零。按同步或异步分支运行。
+order: 3000

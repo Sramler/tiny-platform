@@ -30,16 +30,17 @@ import org.springframework.transaction.support.TransactionTemplate;
 /** Fenced policy-filtered task query. No raw Camunda list or client-side authorization fallback. */
 public final class WorkflowTaskQueryExecutor {
     private static final WorkflowQueryRows.Source TABLE = new WorkflowQueryRows.Source(
-        "t.*, t.TENANT_ID_ AS tenant_id, t.ASSIGNEE_ AS assignee_id, t.PROC_DEF_ID_ AS definition_id, (t.ASSIGNEE_ IS NULL) AS unassigned, "
+        "t.*, t.ID_ AS task_id, t.TENANT_ID_ AS tenant_id, t.ASSIGNEE_ AS assignee_id, t.PROC_DEF_ID_ AS definition_id, (t.ASSIGNEE_ IS NULL) AS unassigned, "
             + "CASE WHEN t.SUSPENSION_STATE_=1 THEN 0 WHEN t.SUSPENSION_STATE_=2 THEN 1 ELSE NULL END AS suspended",
         "ACT_RU_TASK", "t", "", "t.TENANT_ID_ <=> :queryTenant");
     private static final SqlPolicyQueryCompiler.Bindings BINDINGS = new SqlPolicyQueryCompiler.Bindings("w.tenant_id",
-        Map.of((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"assigneeId")), "w.assignee_id", (new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"processDefinitionId")), "w.definition_id",
+        Map.of(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"taskId"), "w.task_id", (new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"assigneeId")), "w.assignee_id", (new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"processDefinitionId")), "w.definition_id",
             (new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"unassigned")), "w.unassigned", (new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"suspended")), "w.suspended"), com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.requireExecutionPoint("workflow-task.claim").attributeSchema());
     private final NamedParameterJdbcTemplate jdbc;
     private final TransactionTemplate transaction;
     private final JdbcPolicyReleaseStore releases;
     private final WorkflowScopeAuthority sources;
+    private final DirectAssignmentAuthority directAssignments;
     private final OperationRegistry registry;
     private final Clock clock;
     private final Consumer<PbacExecutionService.AuditRecord> audit;
@@ -55,6 +56,16 @@ public final class WorkflowTaskQueryExecutor {
             com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence platformSources,
             com.tiny.platform.identityaccess.application.port.AuthorizationSourceProofReader proofs, OperationRegistry registry,
             Clock clock, Consumer<PbacExecutionService.AuditRecord> audit) {
+        this(dataSource, manager, releases, tenantSources, platformSources, proofs, registry, clock, audit,
+            new DirectAssignmentAuthority(java.util.List.of()));
+    }
+
+    WorkflowTaskQueryExecutor(DataSource dataSource, PlatformTransactionManager manager,
+            JdbcPolicyReleaseStore releases, JdbcTenantRoleGrantFence tenantSources,
+            com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence platformSources,
+            com.tiny.platform.identityaccess.application.port.AuthorizationSourceProofReader proofs, OperationRegistry registry,
+            Clock clock, Consumer<PbacExecutionService.AuditRecord> audit, DirectAssignmentAuthority directAssignments) {
+        this.directAssignments = Objects.requireNonNull(directAssignments);
         jdbc = new NamedParameterJdbcTemplate(Objects.requireNonNull(dataSource)); jdbc.getJdbcTemplate().setQueryTimeout(5);
         transaction = new TransactionTemplate(Objects.requireNonNull(manager));
         transaction.setIsolationLevel(TransactionDefinition.ISOLATION_REPEATABLE_READ); transaction.setTimeout(10);
@@ -70,7 +81,17 @@ public final class WorkflowTaskQueryExecutor {
         try { return transaction.execute(status -> {
             var release = releases.readActiveForExecution();
             var bundle = release.compile(registry, Set.of());
-            return sources.execute(subject, ((registry).requireExecutionPoints(Set.of("workflow-task.list")).action()), ("workflow-task"), current -> {
+            String listAction = registry.requireExecutionPoints(Set.of("workflow-task.list")).action();
+            boolean personalInbox = directAssignments.enabled() && "assigned".equals(query.status())
+                && actor.toString().equals(query.assignee());
+            var directDefinitions = personalInbox
+                ? directAssignments.definitions(jdbc.getJdbcTemplate(), subject.engineTenant()) : java.util.List.<String>of();
+            if (personalInbox && directDefinitions.isEmpty()) {
+                return new WorkflowTaskPage(java.util.List.of(), 0, query.page(), query.size());
+            }
+            var candidates = directAssignments.candidates(jdbc.getJdbcTemplate(), subject,
+                directDefinitions, clock.instant(), null, false);
+            java.util.function.Function<WorkflowScopeAuthority.Sources, WorkflowTaskPage> read = current -> {
                 var now = clock.instant();
                 var scope = subject.scope();
                 var invocation = new PbacExecutionService.Invocation(("workflow-task.list"), "active-scope");
@@ -88,7 +109,14 @@ public final class WorkflowTaskQueryExecutor {
                 if (current.validUntil().isBefore(expires)) expires = current.validUntil();
                 var plan = new SqlPolicyQueryCompiler().compile(request, grants, release.policies(), release.platformConstraints(), BINDINGS, expires);
                 var actionGrants = new HashMap<String, java.util.List<PolicyModel.Grant>>();
-                for (String action : java.util.List.of(((registry).requireExecutionPoints(Set.of("workflow-task.claim")).action()), ((registry).requireExecutionPoints(Set.of("workflow-task.complete")).action()))) {
+                if (!directDefinitions.isEmpty()) {
+                    String completeAction = registry.requireExecutionPoints(Set.of("workflow-task.complete")).action();
+                    var validUntil = expires;
+                    actionGrants.put(completeAction, java.util.stream.Stream.concat(
+                        directDefinitions.stream().map(id -> directAssignments.grant(subject, completeAction, id, null, now, validUntil)),
+                        candidates.stream().map(candidate -> directAssignments.candidateGrant(subject, completeAction, candidate, now, validUntil)))
+                        .toList());
+                } else for (String action : java.util.List.of(((registry).requireExecutionPoints(Set.of("workflow-task.claim")).action()), ((registry).requireExecutionPoints(Set.of("workflow-task.complete")).action()))) {
                     try {
                         actionGrants.put(action, sources.execute(subject, action, ("workflow-task"), WorkflowScopeAuthority.Sources::grants));
                     } catch (JdbcTenantRoleGrantFence.SourceRejected | com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence.SourceRejected | AccessDeniedException absent) { actionGrants.put(action, java.util.List.of()); }
@@ -99,8 +127,8 @@ public final class WorkflowTaskQueryExecutor {
                 // These intent filters can only narrow the mandatory authorization predicate.
                 if (query.name() != null) { predicate.append(" AND LOCATE(:name,w.NAME_)>0"); parameters.put("name", query.name()); }
                 if (query.processInstanceId() != null) { predicate.append(" AND BINARY w.PROC_INST_ID_=BINARY :instance"); parameters.put("instance", query.processInstanceId()); }
-                if (query.assignee() != null) { predicate.append(" AND BINARY w.ASSIGNEE_=BINARY :assignee"); parameters.put("assignee", query.assignee()); }
-                if ("assigned".equals(query.status())) predicate.append(" AND w.ASSIGNEE_ IS NOT NULL");
+                if (!personalInbox && query.assignee() != null) { predicate.append(" AND BINARY w.ASSIGNEE_=BINARY :assignee"); parameters.put("assignee", query.assignee()); }
+                if (!personalInbox && "assigned".equals(query.status())) predicate.append(" AND w.ASSIGNEE_ IS NOT NULL");
                 if ("unassigned".equals(query.status())) predicate.append(" AND w.ASSIGNEE_ IS NULL");
                 var result = WorkflowQueryRows.read(jdbc, TABLE, predicate.toString(), parameters,
                     "w.CREATE_TIME_ DESC,w.ID_ ASC", query.page(), query.size(),
@@ -111,8 +139,10 @@ public final class WorkflowTaskQueryExecutor {
                         int state = rs.getInt(10);
                         if (state == 1 && definition != null && !definition.isBlank()
                                 && (assignee == null || actor.toString().equals(assignee))) {
-                            String action = assignee == null ? ((registry).requireExecutionPoints(Set.of("workflow-task.claim")).action()) : ((registry).requireExecutionPoints(Set.of("workflow-task.complete")).action());
+                            boolean claim = assignee == null && !personalInbox;
+                            String action = claim ? ((registry).requireExecutionPoints(Set.of("workflow-task.claim")).action()) : ((registry).requireExecutionPoints(Set.of("workflow-task.complete")).action());
                             var facts = new HashMap<PolicyModel.Attribute,PolicyModel.Value>();
+                            facts.put(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "taskId"), new PolicyModel.Text(rs.getString(1)));
                             facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.SUBJECT,"id")), new PolicyModel.Text(actor.toString()));
                             facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"processDefinitionId")), new PolicyModel.Text(definition));
                             facts.put((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"unassigned")), new PolicyModel.Flag(assignee == null));
@@ -122,12 +152,19 @@ public final class WorkflowTaskQueryExecutor {
                                 ("workflow-task"), true, facts, clock.instant());
                             var decision = com.tiny.platform.accesscontrol.application.pbac.TrustedRiskDecisions.evaluate(actionRequest,
                                 actionGrants.get(action), bundle.candidates(actionRequest), bundle.platformConstraints(), Set.of(), plan.validUntil());
-                            if (decision.outcome() == PolicyModel.Outcome.ALLOW) actions.add(assignee == null ? "claim" : "complete");
+                            if (decision.outcome() == PolicyModel.Outcome.ALLOW) actions.add(claim ? "claim" : "complete");
                         }
                         return new WorkflowTaskPage.Item(rs.getString(1), rs.getString(2), assignee,
                             rs.getTimestamp(4) == null ? null : rs.getTimestamp(4).toInstant().toString(),
                             rs.getTimestamp(5) == null ? null : rs.getTimestamp(5).toInstant().toString(), rs.getInt(6), rs.getString(7), rs.getString(8), actions);
                     });
+                for (var row : result.rows()) {
+                    if (personalInbox && row.assignee().isEmpty()
+                            && directAssignments.candidates(jdbc.getJdbcTemplate(), subject, directDefinitions,
+                                clock.instant(), row.id(), true).isEmpty()) {
+                        throw new AccessDeniedException("Candidate role assignment changed");
+                    }
+                }
                 audit.accept(new PbacExecutionService.AuditRecord(invocation, actor.toString(), scope,
                     new PolicyModel.Decision(PolicyModel.Outcome.ALLOW, "QUERY_FILTER_REQUIRED", Set.of(), Set.of(), Set.of()), release.epoch(), now));
                 Runnable fresh = () -> {
@@ -139,7 +176,14 @@ public final class WorkflowTaskQueryExecutor {
                     @Override public void beforeCommit(boolean readOnly) { fresh.run(); }
                 });
                 return new WorkflowTaskPage(result.rows(), result.total(), query.page(), query.size());
-            });
+            };
+            if (directDefinitions.isEmpty()) return sources.execute(subject, listAction, "workflow-task", read);
+            var now = clock.instant();
+            var expires = now.plusSeconds(5);
+            return read.apply(new WorkflowScopeAuthority.Sources(java.util.stream.Stream.concat(
+                directDefinitions.stream().map(id -> directAssignments.grant(subject, listAction, id, null, now, expires)),
+                candidates.stream().map(candidate -> directAssignments.candidateGrant(subject, listAction, candidate, now, expires)))
+                .toList(), expires));
         }); } catch (JdbcTenantRoleGrantFence.SourceRejected | com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence.SourceRejected denied) {
             throw new AccessDeniedException("Task query requires a current authority source", denied);
         }

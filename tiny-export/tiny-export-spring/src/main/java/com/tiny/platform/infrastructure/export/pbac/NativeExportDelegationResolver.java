@@ -18,6 +18,10 @@ final class NativeExportDelegationResolver implements DelegationResourceResolver
     
     private Set<String> ownedActions(){var result=new HashSet<String>();for(boolean platform:List.of(true,false))for(String verb:List.of("submit","execute","publish","download","field"))result.add(((registry).requireExecutionPoints(switch(String.valueOf((platform)) + "|" + String.valueOf((verb))){case "false|user-row" -> Set.of("export.native.tenant.user-row"); case "false|publish" -> Set.of("export.native.tenant.publish"); case "false|field" -> Set.of("export.native.tenant.field"); case "false|download" -> Set.of("export.native.tenant.download"); case "false|usage-row" -> Set.of("export.native.tenant.usage-row"); case "false|execute" -> Set.of("export.native.tenant.execute"); case "false|submit" -> Set.of("export.native.tenant.submit","export.native.tenant.submit.commit","export.native.tenant.submit.prepare"); case "true|user-row" -> Set.of("export.native.platform.user-row"); case "true|publish" -> Set.of("export.native.platform.publish"); case "true|field" -> Set.of("export.native.platform.field"); case "true|download" -> Set.of("export.native.platform.download"); case "true|usage-row" -> Set.of("export.native.platform.usage-row"); case "true|execute" -> Set.of("export.native.platform.execute"); case "true|submit" -> Set.of("export.native.platform.submit","export.native.platform.submit.commit","export.native.platform.submit.prepare"); default -> throw new IllegalArgumentException("Unknown execution operation");}).action()));return Set.copyOf(result);}
     @Override public Set<String> actions(){return ownedActions();}
+    @Override public boolean usesOwningTransactionTimeout() { return true; }
+    @Override public boolean usesAdmittedCredentialLifetime(String workload) {
+        return NativeExportRowAuthority.WORKLOAD.equals(workload);
+    }
     private record Locked(JdbcNativeExportJobs.Job job,int sheet,String field,String verb,boolean platform,com.tiny.platform.infrastructure.export.core.NativeExportRequest.Sheet definition,JdbcNativeExportDownloads.Certificate certificate){}
     private record SheetKey(UUID job,int sheet) {}
     private final class Batch {
@@ -27,7 +31,7 @@ final class NativeExportDelegationResolver implements DelegationResourceResolver
         private final Map<UUID,com.tiny.platform.infrastructure.export.core.NativeExportRequest> requests=new HashMap<>();
         private final Map<UUID,Object> executions=new HashMap<>(),descriptors=new HashMap<>();
         private final Map<SheetKey,List<List<String>>> ranges=new HashMap<>();
-        private final Map<String,String> definitionHashes=new HashMap<>();
+        private final Map<List<Object>,String> definitionHashes=new HashMap<>();
         JdbcNativeExportJobs.Job job(UUID id){return jobRows.computeIfAbsent(id,key->{var row=jobs.lock(key).orElseThrow(()->new IllegalStateException("Native export job absent"));if(!documents.documentHash(row.request()).equals(row.requestHash())||!documents.documentHash(row.execution()).equals(row.inputHash())||!clock.instant().isBefore(row.expiresAt())||Set.of("FAILED","EXPIRED").contains(row.status()))throw new IllegalStateException("Native export immutable authority binding differs");return row;});}
     }
     private Locked locked(DelegationAuthority.Binding binding){return locked(binding,new Batch());}
@@ -72,13 +76,20 @@ final class NativeExportDelegationResolver implements DelegationResourceResolver
     @Override public List<SourceRange> sourceRanges(DelegationAuthority.Binding binding,DelegationAuthority.Stage stage){
         return ranges(locked(binding),new Batch());
     }
+    private String definitionHash(Locked locked, Batch batch) {
+        var sheet = locked.definition();
+        boolean documentStatus = NativeExportDatasetCatalog.usesDocumentStatus(sheet);
+        return batch.definitionHashes.computeIfAbsent(List.of(sheet.dataset(),documentStatus),
+                key -> new NativeExportDatasetCatalog().require(sheet.dataset(),locked.platform())
+                        .definitionHash(documents,documentStatus));
+    }
     private List<SourceRange> ranges(Locked locked,Batch batch){if(!Set.of("execute","publish","download").contains(locked.verb()))return List.of();
         var rows=batch.ranges.computeIfAbsent(new SheetKey(locked.job().id(),locked.sheet()),ignored->jdbc.query("SELECT dataset,range_document,range_sha256 FROM pbac_export_sheet WHERE job_id=:id AND sheet_no=:sheet FOR SHARE",Map.of("id",locked.job().id().toString(),"sheet",locked.sheet()),(rs,n)->List.of(rs.getString(1),rs.getString(2),rs.getString(3))));
         if(rows.size()!=1 || !rows.getFirst().get(0).equals(locked.definition().dataset()) || !documents.documentHash(rows.getFirst().get(1)).equals(rows.getFirst().get(2)))throw new IllegalStateException("Original dataset range receipt differs");
         Object document=batch.executions.computeIfAbsent(locked.job().id(),ignored->documents.decode(locked.job().execution()));
         if(!(document instanceof Map<?,?> execution) || !execution.keySet().equals(Set.of("version","mode","requestHash","ranges")) || !(execution.get("version") instanceof Number version) || new java.math.BigDecimal(version.toString()).intValueExact()!=1 || !Set.of("SYNC","ASYNC").contains(execution.get("mode")) || !locked.job().requestHash().equals(execution.get("requestHash")) || !(execution.get("ranges") instanceof List<?> ranges))throw new IllegalStateException("Immutable native execution document invalid");
         var expected=ranges.stream().filter(value->value instanceof Map<?,?> entry && entry.get("sheet") instanceof Number number && new java.math.BigDecimal(number.toString()).intValueExact()==locked.sheet()).toList();
-        if(expected.size()!=1 || !(expected.getFirst() instanceof Map<?,?> selected) || !selected.keySet().equals(Set.of("sheet","dataset","rangeHash","definitionHash")) || !locked.definition().dataset().equals(selected.get("dataset")) || !rows.getFirst().get(2).equals(selected.get("rangeHash")) || !batch.definitionHashes.computeIfAbsent(locked.definition().dataset(),key->new NativeExportDatasetCatalog().require(key,locked.platform()).definitionHash(documents)).equals(selected.get("definitionHash")))throw new IllegalStateException("Range differs from original hashed execution document");
+        if(expected.size()!=1 || !(expected.getFirst() instanceof Map<?,?> selected) || !selected.keySet().equals(Set.of("sheet","dataset","rangeHash","definitionHash")) || !locked.definition().dataset().equals(selected.get("dataset")) || !rows.getFirst().get(2).equals(selected.get("rangeHash")) || !definitionHash(locked,batch).equals(selected.get("definitionHash")))throw new IllegalStateException("Range differs from original hashed execution document");
         PolicyModel.Condition proposed=new PolicyReleaseCodec().decodeCondition(rows.getFirst().get(1).getBytes(java.nio.charset.StandardCharsets.UTF_8));
         if(locked.certificate()!=null){
             Object raw=documents.object(locked.certificate().descriptor()).get("ranges");

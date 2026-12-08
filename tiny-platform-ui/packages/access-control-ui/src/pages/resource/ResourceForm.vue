@@ -27,7 +27,7 @@
     <a-form-item v-if="!relationOnly" label="启用"><a-switch :disabled="readonly" v-model:checked="form.enabled" /></a-form-item>
     <a-alert v-if="identifierError" type="error" :message="identifierError" />
     <a-tabs v-if="!relationOnly && kind === 'API_ENDPOINT' && value" type="card">
-      <a-tab-pane key="deployment" tab="部署属性"><HttpResourceAttributesPanel :attributes="value.httpResource" /></a-tab-pane>
+      <a-tab-pane key="deployment" tab="部署属性"><HttpResourceAttributesPanel :attributes="value.httpResource" :resource-tenant-id="value.tenantId" /></a-tab-pane>
     </a-tabs>
 
 

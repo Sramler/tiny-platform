@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises as flushAsyncComponents } from '@vue/test-utils'
 import { computed, defineComponent, nextTick, ref } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -39,6 +39,12 @@ vi.mock('ant-design-vue', () => ({
   message: {
     error: mocks.messageError,
   },
+}))
+
+vi.mock('@/modules/registry', () => ({
+  resolveTinyUiPage: (key: string) => key === 'process/task.vue'
+    ? async () => ({ default: defineComponent({ props: ['inbox'], template: '<div>待办组件 {{ inbox }}</div>' }) })
+    : undefined,
 }))
 
 import HomeView from '@/views/HomeView.vue'
@@ -116,6 +122,14 @@ describe('HomeView.vue', () => {
     window.localStorage.clear()
     mocks.getIdempotentMetrics.mockResolvedValue(metricsSnapshot)
     mocks.getIdempotentTopKeys.mockResolvedValue([{ key: 'POST /sys/users', count: 4 }])
+  })
+
+  it('shows the personal inbox without a workflow role permission', async () => {
+    mocks.authUser.value = { ...createSessionPrincipal([]), userId: '3513' }
+    const wrapper = mountView()
+    await flushAsyncComponents()
+    expect(wrapper.get('[aria-label="我的待办"]').text()).toContain('待办组件 true')
+    wrapper.unmount()
   })
 
   it('ignores metric responses after current permission is revoked', async () => {

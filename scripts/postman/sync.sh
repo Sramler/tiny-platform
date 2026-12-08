@@ -24,5 +24,7 @@ for dependency in java node postman; do
 done
 
 node --test scripts/postman/inventory.test.mjs scripts/postman/http-sync-verification.test.mjs \
-  scripts/postman/sync-entrypoint.test.mjs scripts/postman/guide-links.test.mjs
+  scripts/postman/sync-entrypoint.test.mjs scripts/postman/guide-links.test.mjs \
+  scripts/postman/export-test-data.test.mjs scripts/postman/export-flow-fixture.test.mjs \
+  scripts/postman/export-flow-requests.test.mjs
 exec node scripts/postman/workspace.mjs "$mode" "${2:-}"

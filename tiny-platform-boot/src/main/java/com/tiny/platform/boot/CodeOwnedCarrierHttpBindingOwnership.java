@@ -2,7 +2,10 @@ package com.tiny.platform.boot;
 
 import com.tiny.platform.infrastructure.auth.resource.pbac.CarrierHttpBindingOwnership;
 import com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManager;
+import com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManager.Scope;
 import com.tiny.platform.accesscontrol.adapter.web.dto.HttpResourceView;
+import com.tiny.platform.accesscontrol.domain.pbac.ExecutionContract.WorkloadDependency;
+import com.tiny.platform.accesscontrol.domain.pbac.OperationContracts;
 import com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry;
 import com.tiny.platform.core.oauth.config.DefaultSecurityConfig;
 import com.tiny.platform.core.oauth.tenant.TenantContext;
@@ -41,11 +44,11 @@ public final class CodeOwnedCarrierHttpBindingOwnership implements CarrierHttpBi
    if(matches.size()!=1||!matches.getFirst().equals(route.bindingId()))continue;
    boolean direct=route.executionCommands().isEmpty();
    variants.add(new HttpResourceView.Variant(route.bindingId(),method,route.template(),route.scope().name(),direct?route.tenantExecutionPoint():null,direct?route.platformExecutionPoint():null,route.resourceExpression(),route.authenticationCheck().name(),
-       direct?operationAttributes(operationRegistry,route.tenantExecutionPoint(),route.scope()!=com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManager.Scope.PLATFORM):null,
-       direct?operationAttributes(operationRegistry,route.platformExecutionPoint(),route.scope()!=com.tiny.platform.accesscontrol.adapter.web.pbac.TinyAuthorizationManager.Scope.TENANT):null,
+       direct?operationAttributes(operationRegistry,route.tenantExecutionPoint(),route.scope(),Scope.TENANT,scope):null,
+       direct?operationAttributes(operationRegistry,route.platformExecutionPoint(),route.scope(),Scope.PLATFORM,scope):null,
        route.executionCommands().stream().map(command->new HttpResourceView.ExecutionCommand(command.commandKey(),
-           operationAttributes(operationRegistry,command.tenantExecutionPoint(),route.scope()!=TinyAuthorizationManager.Scope.PLATFORM),
-           operationAttributes(operationRegistry,command.platformExecutionPoint(),route.scope()!=TinyAuthorizationManager.Scope.TENANT))).toList()));
+           operationAttributes(operationRegistry,command.tenantExecutionPoint(),route.scope(),Scope.TENANT,scope),
+           operationAttributes(operationRegistry,command.platformExecutionPoint(),route.scope(),Scope.PLATFORM,scope))).toList()));
   }
   if(!variants.isEmpty()){
    var first=variants.getFirst();boolean single=variants.size()==1;
@@ -61,14 +64,16 @@ public final class CodeOwnedCarrierHttpBindingOwnership implements CarrierHttpBi
   }
   return ids.isEmpty()?attributeStatus("UNREGISTERED"):new com.tiny.platform.accesscontrol.adapter.web.dto.HttpResourceView("REGISTERED",String.join(",",ids),null,null,null,null,null,false);
  }
- private static HttpResourceView.OperationAttributes operationAttributes(OperationRegistry registry,String point,boolean applicable) {
-  if(!applicable)return HttpResourceView.OperationAttributes.unavailable("NOT_APPLICABLE",point);
+ private static HttpResourceView.OperationAttributes operationAttributes(OperationRegistry registry,String point,Scope routeScope,Scope operationScope,String carrierScope) {
+  if(routeScope!=Scope.PLATFORM_OR_TENANT && routeScope!=operationScope)
+      return HttpResourceView.OperationAttributes.unavailable("NOT_APPLICABLE",point);
   final OperationRegistry.Operation operation;
   try {operation=registry.requireExecutionPoint(point);}catch(IllegalArgumentException missing){return HttpResourceView.OperationAttributes.unavailable("UNREGISTERED",point);}
   var attributes=operation.attributeSchema().attributes().entrySet().stream()
       .map(entry->new HttpResourceView.Attribute(entry.getKey().namespace().name(),entry.getKey().name(),entry.getValue().name()))
       .sorted(Comparator.comparing(HttpResourceView.Attribute::namespace).thenComparing(HttpResourceView.Attribute::name)).toList();
-  return new HttpResourceView.OperationAttributes("REGISTERED",point,operation.action(),operation.resourceType(),attributes,"DIRECT_ENTRY_ONLY");
+  List<WorkloadDependency> dependencies=operationScope.name().equals(carrierScope)?OperationContracts.workloadDependencies(point):List.of();
+  return new HttpResourceView.OperationAttributes("REGISTERED",point,operation.action(),operation.resourceType(),attributes,"DIRECT_ENTRY_ONLY",dependencies);
  }
  private static boolean resolvesTo(RequestMappingHandlerMapping mapping,HttpServletRequest request,HandlerMethod handler){
   try {var selected=mapping.getHandler(request);return selected!=null&&selected.getHandler() instanceof HandlerMethod resolved&&sameRegisteredHandler(resolved,handler);}catch(Exception invalid){return false;}

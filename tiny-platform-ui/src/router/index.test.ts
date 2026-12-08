@@ -238,20 +238,26 @@ describe('router guards', () => {
     expect(referenceRouteError('/system/team-roles', router)).toBeUndefined()
   })
 
-  it('resolves platform process tab child routes and redirects base path to the default child route', async () => {
+  it('groups platform process routes into one workspace tab and lets the page choose its projected default', async () => {
     const { default: router } = await loadRouterModule()
 
-    const childRoute = router.resolve('/platform/process/modeling')
-    expect(childRoute.name).toBe('PlatformProcessModeling')
-
-    const baseRoute = router.resolve('/platform/process?activeTenantId=9')
-    expect(baseRoute.redirectedFrom).toBeUndefined()
-    const redirect = baseRoute.matched[baseRoute.matched.length - 1]?.redirect
-    expect(typeof redirect).toBe('function')
-    expect((redirect as RedirectFn)(baseRoute)).toEqual({
-      path: '/platform/process/definition',
-      query: {},
-    })
+    const routes = [
+      ['/platform/process', 'PlatformProcessModule'],
+      ['/platform/process/modeling', 'PlatformProcessModeling'],
+      ['/platform/process/definition', 'PlatformProcessDefinition'],
+      ['/platform/process/instance', 'PlatformProcessInstance'],
+      ['/platform/process/task', 'PlatformProcessTask'],
+      ['/platform/process/deployment', 'PlatformProcessDeployment'],
+    ] as const
+    for (const [path, name] of routes) {
+      const resolved = router.resolve(path)
+      expect(resolved.name).toBe(name)
+      expect(resolved.matched.at(-1)?.redirect).toBeUndefined()
+      expect(resolved.meta).toMatchObject({
+        navigationTabGroup: 'platform-process',
+        navigationTabTitle: '平台流程管理',
+      })
+    }
   })
 
   it('resolves platform dict tab child routes and redirects base path to the default child route', async () => {
@@ -269,19 +275,44 @@ describe('router guards', () => {
     })
   })
 
-  it('resolves platform scheduling tab child routes and redirects base path to the default child route', async () => {
+  it('groups platform scheduling tabs and detail routes into one workspace without a fixed default', async () => {
     const { default: router } = await loadRouterModule()
 
-    const childRoute = router.resolve('/platform/scheduling/task-type')
-    expect(childRoute.name).toBe('PlatformSchedulingTaskType')
-
     const baseRoute = router.resolve('/platform/scheduling?activeTenantId=9')
-    const redirect = baseRoute.matched[baseRoute.matched.length - 1]?.redirect
-    expect(typeof redirect).toBe('function')
-    expect((redirect as RedirectFn)(baseRoute)).toEqual({
-      path: '/platform/scheduling/chain',
-      query: {},
-    })
+    const baseRecord = baseRoute.matched.at(-1)!
+    expect(baseRecord.redirect).toBeUndefined()
+    expect(baseRecord.components?.default).toBeDefined()
+
+    const tabs = [
+      ['chain', 'PlatformSchedulingChain'],
+      ['task', 'PlatformSchedulingTask'],
+      ['task-type', 'PlatformSchedulingTaskType'],
+      ['logs', 'PlatformSchedulingLogs'],
+      ['history', 'PlatformSchedulingHistory'],
+      ['audit', 'PlatformSchedulingAudit'],
+      ['cluster', 'PlatformSchedulingCluster'],
+    ] as const
+    const workspace = {
+      navigationTabGroup: 'platform-scheduling',
+      navigationTabTitle: '平台调度管理',
+      reusePageShell: true,
+    }
+    expect(baseRoute.meta).toMatchObject(workspace)
+    for (const [path, name] of tabs) {
+      const resolved = router.resolve(`/platform/scheduling/${path}`)
+      expect(resolved.name).toBe(name)
+      expect(resolved.meta).toMatchObject(workspace)
+      expect(resolved.matched.at(-1)?.components?.default).toBe(baseRecord.components?.default)
+    }
+    for (const [path, name] of [
+      ['chain/detail', 'PlatformChainDetail'],
+      ['chain/history', 'PlatformChainHistory'],
+    ] as const) {
+      const resolved = router.resolve(`/platform/scheduling/${path}`)
+      expect(resolved.name).toBe(name)
+      expect(resolved.meta).toMatchObject(workspace)
+      expect(resolved.matched.at(-1)?.components?.default).toBeDefined()
+    }
   })
 
   it('resolves platform user child routes without hardcoding an ungranted default child', async () => {

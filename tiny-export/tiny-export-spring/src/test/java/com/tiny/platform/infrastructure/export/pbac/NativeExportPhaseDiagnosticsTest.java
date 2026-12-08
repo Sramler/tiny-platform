@@ -21,6 +21,80 @@ class NativeExportPhaseDiagnosticsTest {
     private static final Clock CLOCK = Clock.fixed(Instant.EPOCH, ZoneOffset.UTC);
 
     @Test
+    void downloadReceiptDistinguishesReuseFromAuthorityAndConservativelyReadsLegacyReceipts() {
+        var reuseUntil = Instant.EPOCH.plusSeconds(1);
+        var authorityUntil = Instant.EPOCH.plusSeconds(5);
+        assertEquals(reuseUntil, NativeExportArtifactAuthorization.receiptAuthorityUntil(
+                Map.of("version", 1), reuseUntil));
+        assertEquals(authorityUntil, NativeExportArtifactAuthorization.receiptAuthorityUntil(
+                Map.of("version", 2, "authorityUntil", authorityUntil.toString()), reuseUntil));
+        assertThrows(IllegalStateException.class, () -> NativeExportArtifactAuthorization.receiptAuthorityUntil(
+                Map.of("version", 2, "authorityUntil", Instant.EPOCH.toString()), reuseUntil));
+    }
+
+    @Test
+    void decisionAuditStoresEveryRowInOneStatementOnTheOwningTransaction() throws Exception {
+        var source = mock(DataSource.class);
+        var connection = mock(java.sql.Connection.class);
+        var statement = mock(java.sql.PreparedStatement.class);
+        when(source.getConnection()).thenReturn(connection);
+        when(connection.prepareStatement(anyString())).thenReturn(statement);
+        when(statement.executeUpdate()).thenReturn(2);
+
+        var audit = new NativeExportDecisionAudit(source, new tools.jackson.databind.ObjectMapper());
+        var scope = new com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.Scope(
+                com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM, "platform");
+        var decision = new com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.Decision(
+                com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.Outcome.ALLOW, "allowed", Set.of(), Set.of(), Set.of());
+        var records = List.of(
+                new com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService.AuditRecord(
+                        new com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService.Invocation("export.native.platform.usage-row", "11"),
+                        "7", scope, decision, 3, Instant.EPOCH),
+                new com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService.AuditRecord(
+                        new com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService.Invocation("export.native.platform.usage-row", "12"),
+                        "7", scope, decision, 3, Instant.EPOCH));
+        assertThrows(IllegalStateException.class, () -> audit.accept(records));
+        var transaction = new org.springframework.transaction.support.TransactionTemplate(new DataSourceTransactionManager(source));
+        transaction.executeWithoutResult(status -> {
+            audit.accept(records);
+            status.setRollbackOnly();
+        });
+        verify(source).getConnection();
+        verify(connection).prepareStatement(argThat(sql -> sql.indexOf("('PBAC_DECISION'") != sql.lastIndexOf("('PBAC_DECISION'")));
+        verify(statement).executeUpdate();
+        verify(statement).setString(eq(6), contains("\"target\":\"11\""));
+        verify(statement).setString(eq(14), contains("\"target\":\"12\""));
+        verify(connection).rollback();
+        verify(connection, never()).commit();
+    }
+
+    @Test
+    void systemDisposalRequiresExactFailedJobOrMatchingRunningLease() {
+        var owner = UUID.randomUUID();
+        var running = failureJob("RUNNING", owner, Instant.EPOCH.plusSeconds(1), null);
+        NativeExportTechnicalOperations.validateFailureDisposal(running, "fail", owner, 4, false, Instant.EPOCH);
+        NativeExportTechnicalOperations.validateFailureDisposal(running, "fail", owner, 4, true, Instant.EPOCH.plusSeconds(1));
+        assertThrows(org.springframework.security.access.AccessDeniedException.class, () ->
+                NativeExportTechnicalOperations.validateFailureDisposal(running, "fail", owner, 4, true, Instant.EPOCH));
+        assertThrows(org.springframework.security.access.AccessDeniedException.class, () ->
+                NativeExportTechnicalOperations.validateFailureDisposal(running, "fail", UUID.randomUUID(), 4, false, Instant.EPOCH));
+
+        var failed = failureJob("FAILED", owner, null, null);
+        NativeExportTechnicalOperations.validateFailureDisposal(failed, "cleanup", null, 4, false, Instant.EPOCH);
+        assertThrows(org.springframework.security.access.AccessDeniedException.class, () ->
+                NativeExportTechnicalOperations.validateFailureDisposal(failed, "cleanup", null, 3, false, Instant.EPOCH));
+        var published = failureJob("PUBLISHED", owner, null, "a".repeat(64));
+        assertThrows(org.springframework.security.access.AccessDeniedException.class, () ->
+                NativeExportTechnicalOperations.validateFailureDisposal(published, "cleanup", null, 4, false, Instant.EPOCH));
+    }
+
+    private static JdbcNativeExportJobs.Job failureJob(String status, UUID owner, Instant lease, String manifest) {
+        return new JdbcNativeExportJobs.Job(UUID.randomUUID(), UUID.randomUUID(), 1L, "PLATFORM", null,
+                "{}", "a".repeat(64), "{}", "b".repeat(64), UUID.randomUUID(), status, owner, 4, lease,
+                Instant.EPOCH, null, null, null, manifest, 0, Instant.MAX);
+    }
+
+    @Test
     void reviewedRecoveryOnlyClearsTheExactRetentionDiagnostic() {
         var jdbc = mock(JdbcTemplate.class);
         var command = new NativeExportRetentionRecovery.Command(UUID.randomUUID(), UUID.randomUUID(),

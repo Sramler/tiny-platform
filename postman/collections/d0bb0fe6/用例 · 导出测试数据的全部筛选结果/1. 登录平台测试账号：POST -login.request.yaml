@@ -1,0 +1,84 @@
+$kind: http-request
+id: 6b537554-74fa-589a-95aa-09d02e59ed65
+name: 1. 登录平台测试账号：POST /login
+description: 登录平台测试账号。在 Collection Runner 中运行整个文件夹。使用平台会话，将 allowWrites 置为 true 后，从列表的已应用筛选准备 AUTO 导出。迭代数据传 productCode、status、documentStatus（筛选可留空）、expectedRows、expectedMode（SYNC 或 ASYNC）和可选零基 page。单据审核验收先用同批两笔开立样本，由申请人提交其中一笔、另一有权主体批准，再以批次产品编码、APPROVED、expectedRows=1、expectedMode=SYNC、expectedDocumentId 和 excludedDocumentId 运行。先断言列表总数再提交，异步回查与下载仅针对本次任务。
+url: "{{baseUrl}}/login"
+method: POST
+body:
+  type: urlencoded
+  content:
+    - key: username
+      value: "{{username}}"
+      description: 必填，账号名
+    - key: password
+      value: "{{password}}"
+      description: 必填，账号密码，仅保存在私有变量
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      for (const key of Object.keys(run)) delete run[key];
+      run.phase = "start"; save();
+      pm.test('本轮已开启 allowWrites', () => pm.expect(pm.variables.get('allowWrites')).to.eql('true'));
+      if (pm.variables.get('allowWrites') !== 'true' || !(run.phase === "start")) { pm.execution.skipRequest(); } else {
+      try { (function start() {
+        const data = pm.iterationData;
+        const filters = {};
+        for (const key of ['productCode', 'status', 'documentStatus']) {
+          const value = data.get(key);
+          if (value != null && String(value).trim()) filters[key] = String(value).trim();
+        }
+        const count = data.get('expectedRows');
+        if (!/^(0|[1-9][0-9]*)$/.test(String(count)) || !Number.isSafeInteger(Number(count))) {
+          throw new Error('自定义行须给出非负整数 expectedRows，校验成功后才可准备导出');
+        }
+        const mode = data.get('expectedMode');
+        if (!['SYNC', 'ASYNC'].includes(mode)) throw new Error('expectedMode 须为 SYNC 或 ASYNC');
+        const page = data.get('page') ?? 0;
+        if (!/^\d+$/.test(String(page)) || Number(page) > 100000) throw new Error('无效的零基页码');
+        const expectedDocumentId = data.get('expectedDocumentId');
+        const excludedDocumentId = data.get('excludedDocumentId');
+        if (filters.documentStatus &&
+            !['OPEN', 'PENDING_REVIEW', 'APPROVED', 'RETURNED'].includes(filters.documentStatus)) {
+          throw new Error('无效单据状态筛选');
+        }
+        if (expectedDocumentId != null || excludedDocumentId != null) {
+          if (!/^[1-9][0-9]*$/.test(String(expectedDocumentId)) ||
+              !/^[1-9][0-9]*$/.test(String(excludedDocumentId)) ||
+              String(expectedDocumentId) === String(excludedDocumentId) ||
+              filters.documentStatus !== 'APPROVED' || Number(count) !== 1 || mode !== 'SYNC' || Number(page) !== 0) {
+            throw new Error('单据审核用例需要两个不同的单据编号、已审核筛选、单行同步导出及第一页');
+          }
+          run.expectedDocumentId = String(expectedDocumentId);
+          run.excludedDocumentId = String(excludedDocumentId);
+        }
+        Object.assign(run, {phase:'login', filters, page:Number(page), expectedRows:Number(count), mode});
+        save();
+      })(); } catch (error) { pm.test("迭代数据有效", () => { throw error; }); pm.execution.skipRequest(); throw error; }
+      pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); });
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("登录平台测试账号", () => {
+      (() => {
+            if (run.verifyAll && pm.response.code === 200) {
+              pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\/html/i);
+            } else {
+              pm.response.to.have.status(302);
+              pm.expect(pm.response.headers.get('Location')).to.match(/^(?:https?:\/\/[^/]+)?\/$/);
+            }
+            run.opened = true;
+          })();
+      run.phase = "identity";
+      save();
+      });
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 1000

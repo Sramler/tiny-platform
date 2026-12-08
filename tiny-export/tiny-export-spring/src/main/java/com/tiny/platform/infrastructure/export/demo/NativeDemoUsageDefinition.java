@@ -7,10 +7,11 @@ import static com.tiny.platform.infrastructure.export.core.NativeDemoUsageFields
 
 /** Complete owned mutation value. Identity, scope, revisions and authority never come from its JSON. */
 final class NativeDemoUsageDefinition {
+    private static final List<String> ORDERED_FIELDS = FIELDS.stream().sorted().toList();
     private final Map<String,Object> values;
     NativeDemoUsageDefinition(Map<String,Object> supplied){
         Objects.requireNonNull(supplied);if(!supplied.keySet().equals(FIELDS))throw new IllegalArgumentException("Complete exact demo definition fields required");
-        var result=new LinkedHashMap<String,Object>();for(String name:FIELDS.stream().sorted().toList()){
+        var result=new LinkedHashMap<String,Object>();for(String name:ORDERED_FIELDS){
             Object raw=supplied.get(name);Object value=raw;
             if(raw!=null){
                 if(TEXT.containsKey(name)){if(!(raw instanceof String text)||text.length()>TEXT.get(name))throw invalid(name);value=text;}
@@ -19,7 +20,11 @@ final class NativeDemoUsageDefinition {
                 else if(TIMES.contains(name)){if(!(raw instanceof String text))throw invalid(name);value=LocalTime.parse(text);}
                 else if(name.equals("billable")){if(!(raw instanceof Boolean))throw invalid(name);}
                 else if(name.equals("departmentId")){if(!(raw instanceof String text)||!text.matches("[1-9][0-9]*")||Long.parseLong(text)<1)throw invalid(name);value=text;}
-                else if(name.equals("qualityScore")){if(!(raw instanceof Integer)||((Integer)raw)<-128||((Integer)raw)>127)throw invalid(name);}
+                else if(name.equals("qualityScore")){
+                    if (!(raw instanceof Integer || raw instanceof Long || raw instanceof java.math.BigInteger || raw instanceof BigDecimal)) throw invalid(name);
+                    try { value = (int) new BigDecimal(raw.toString()).byteValueExact(); }
+                    catch (ArithmeticException invalidNumber) { throw invalid(name); }
+                }
                 else if(JSON.contains(name)){value=freezeJson(raw,0,new int[]{0});}
             }
             result.put(name,value);

@@ -1,0 +1,26 @@
+$kind: http-request
+id: 2f7ec95b-f5ad-5ac0-b1a6-62b2225bf69c
+name: GET /demo/export-usage/{id:[1-9][0-9]*}/edit
+description: |-
+  使用有权访问导出演示数据的同源会话 Cookie。无请求体。
+
+  路径参数 id 必填，从列表取得正整数 ID。无查询参数。保存时使用返回的 revision 和可写字段。
+
+  记录的 id、revision 均为十进制字符串。definition 按当前授权投影返回，fieldAccess.readable 和 writable 表示可读与可写字段。documentStatus 为单据状态，documentTransitions 表示当前状态与申请人关系允许的动作，执行时还需更新功能权限。查看详情时 documentHistory 返回最近流转优先的记录，审批事件包含 workflowInstanceId 和当前作用域内可用的 actorDisplayName，生命周期单据开立、提交、撤回及重提共享实例 ID，旧单据保留各轮原实例。
+
+  实现来源：`tiny-export/tiny-export-web/src/main/java/com/tiny/platform/infrastructure/export/demo/NativeDemoUsageController.java:82`。路由登记状态：registered-in-dev。
+url: "{{baseUrl}}/demo/export-usage/:id/edit"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: 必填，从列表或编辑候选读取目标的正整数十进制 ID。
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('导出演示查询响应符合预期', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.id).to.be.a('string'); pm.expect(body.revision).to.be.a('string'); pm.expect(body.definition).to.be.an('object'); });
+    language: text/javascript
+order: 9000

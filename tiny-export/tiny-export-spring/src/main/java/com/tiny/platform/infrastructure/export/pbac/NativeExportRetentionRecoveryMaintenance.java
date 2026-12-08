@@ -34,10 +34,21 @@ public final class NativeExportRetentionRecoveryMaintenance {
 
     public NativeExportRetentionRecovery.Receipt recover(NativeExportRetentionRecovery.Command command,
             NativeDemoCleanupRecoveryMaintenance.Review review, Runnable fence, Instant deadline, boolean rollback) {
+        return recover(command, review, fence, deadline, rollback, false);
+    }
+
+    public NativeExportRetentionRecovery.Receipt disposeTestArtifact(NativeExportRetentionRecovery.Command command,
+            NativeDemoCleanupRecoveryMaintenance.Review review, Runnable fence, Instant deadline, boolean rollback) {
+        return recover(command, review, fence, deadline, rollback, true);
+    }
+
+    private NativeExportRetentionRecovery.Receipt recover(NativeExportRetentionRecovery.Command command,
+            NativeDemoCleanupRecoveryMaintenance.Review review, Runnable fence, Instant deadline,
+            boolean rollback, boolean disposeTest) {
         Objects.requireNonNull(review);
         Objects.requireNonNull(fence).run();
         var result = new AtomicReference<NativeExportRetentionRecovery.Receipt>();
-        technical.recoverRetention(command, fence, deadline, rollback, receipt -> {
+        technical.recoverRetention(command, fence, deadline, rollback, disposeTest, receipt -> {
             jdbc.update("""
                     INSERT INTO pbac_export_retention_recovery_receipt
                       (command_id,job_id,operator_identity,ticket,target_sha256,runtime_sha256,plan_sha256,result_document)

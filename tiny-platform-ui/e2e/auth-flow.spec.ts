@@ -50,7 +50,8 @@ test.describe('auth flow pages', () => {
   }) => {
     const submissions: URLSearchParams[] = []
 
-    await page.route('**/auth/login', async (route) => {
+    await page.route(url => url.pathname === '/login', async (route) => {
+      if (route.request().method() !== 'POST') return route.fallback()
       expect(route.request().method()).toBe('POST')
       submissions.push(new URLSearchParams(route.request().postData() ?? ''))
       await route.fulfill({

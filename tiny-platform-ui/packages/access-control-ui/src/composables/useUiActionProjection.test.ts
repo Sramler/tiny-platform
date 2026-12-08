@@ -44,14 +44,24 @@ it('clears previously visible buttons when the optional projection returns 403',
   expect(projection.visible('edit')).toBe(false)
 })
 
-it('keeps valid hints during an event refresh but removes them at their deadline', async () => {
+it('marks a pending refresh before removing hints at their deadline', async () => {
   start(); await flushPromises()
-  api.read.mockImplementation(() => new Promise(() => {}))
+  let complete!: (value: unknown) => void
+  api.read.mockResolvedValue({ ...result(), items: [] })
+  api.read.mockImplementationOnce(() => new Promise(resolve => { complete = resolve }))
   window.dispatchEvent(new CustomEvent('tiny-platform:authorization-recheck', { detail: { projections: true } }))
   await vi.advanceTimersByTimeAsync(5000)
   expect(projection.visible('edit')).toBe(true)
+  expect(projection.loading.value).toBe(false)
   await vi.advanceTimersByTimeAsync(25000)
   expect(projection.visible('edit')).toBe(false)
+  expect(projection.loading.value).toBe(true)
+  expect(api.read).toHaveBeenCalledTimes(2)
+
+  complete({ ...result(), items: [] })
+  await flushPromises()
+  expect(projection.visible('edit')).toBe(false)
+  expect(projection.loading.value).toBe(false)
 })
 
 it('distinguishes pending, successful empty permissions and request failure', async () => {

@@ -20,6 +20,7 @@ export const DEV_BACKEND_PROXY_PATHS = [
   '^/export(?:/|$)',
   '^/idempotent(?:/|$)',
   '^/auth(?:/|$)',
+  '^/login(?:[?]|$)',
   '^/csrf(?:/|$)',
   '^/oauth2(?:/|$)',
   '^/connect(?:/|$)',
@@ -33,10 +34,11 @@ export type DevProxyRequestHeaders = Record<string, string | string[] | undefine
  * HTML Accept 请求都回退到 index，否则 `/export/task/{id}/download` 等下载导航会被吞掉。
  */
 export const DEV_SPA_BACKEND_COLLISIONS = [
+  { backendRoot: '/login', spaPath: /^\/login$/ },
   {
     backendRoot: '/platform',
     spaPath:
-      /^\/platform(?:\/(?:audit(?:\/(?:authentication|authorization))?|token-debug|tenants(?:\/[^/]+)?|permissions|policies|(?:template-)?roles|users(?:\/(?:governance|tenant-stewardship))?|role-assignment-requests|role-constraints(?:\/(?:hierarchy|mutex|prerequisite|cardinality|violations))?|dicts(?:\/(?:type|item|overrides))?|scheduling(?:\/(?:(?:chain|chain)(?:\/(?:detail|history))?|task|task-type|history|audit))?|process(?:\/(?:modeling|deployment|definition|instance|task))?))?$/,
+      /^\/platform(?:\/(?:audit(?:\/(?:authentication|authorization))?|token-debug|tenants(?:\/[^/]+)?|permissions|policies|(?:template-)?roles|users(?:\/(?:governance|tenant-stewardship))?|role-assignment-requests|role-constraints(?:\/(?:hierarchy|mutex|prerequisite|cardinality|violations))?|dicts(?:\/(?:type|item|overrides))?|scheduling(?:\/(?:chain(?:\/(?:detail|history))?|task|task-type|logs|history|audit|cluster))?|process(?:\/(?:modeling|deployment|definition|instance|task))?))?$/,
   },
   {
     backendRoot: '/scheduling',

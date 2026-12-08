@@ -1,0 +1,91 @@
+$kind: http-request
+id: 31af0d05-c178-55c8-b79e-386f775b0e6d
+name: 4. 拒绝无效交付方式：POST /export/prepare/async
+description: 拒绝无效交付方式。在《用例运行指南》打开本用例，选用 tiny-platform dev 后开始运行。沿用原环境的平台账号。用例自动准备 AUTO 导出，读取实际下载并比对本机验收快照的 ID、产品编码和状态。
+url: "{{baseUrl}}/export/prepare/async"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "delivery": "MANUAL",
+      "commandId": "{{exportCommandId}}",
+      "expectedActorId": "{{exportActorId}}",
+      "expectedScopeType": "PLATFORM",
+      "expectedScopeId": null,
+      "request": {
+        "fileName": "demo_export_usage",
+        "pageSize": 5000,
+        "sheets": [
+          {
+            "name": "导出测试数据",
+            "dataset": "demo_export_usage",
+            "filters": {},
+            "columns": [
+              {
+                "title": "ID",
+                "field": "id",
+                "children": [],
+                "metadata": {}
+              },
+              {
+                "title": "产品编码",
+                "field": "productCode",
+                "children": [],
+                "metadata": {}
+              },
+              {
+                "title": "状态",
+                "field": "status",
+                "children": [],
+                "metadata": {}
+              }
+            ],
+            "aggregate": null,
+            "options": {}
+          }
+        ]
+      }
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      if (run.boundaryEnabled !== true || !(run.phase === "invalid")) { pm.execution.skipRequest(); } else {
+      function prepareEnvelope(delivery, actor, command, filters) {
+        const fields = [['ID','id'], ['产品编码','productCode'], ['状态','status']];
+        if (filters.documentStatus) fields.push(['单据状态','documentStatus']);
+        const columns = fields.map(([title,field]) => ({title,field,children:[],metadata:{}}));
+        return {delivery, commandId:command, expectedActorId:actor,
+          expectedScopeType:'PLATFORM', expectedScopeId:null,
+          request:{fileName:'demo_export_usage', pageSize:5000, sheets:[{
+            name:'导出测试数据', dataset:'demo_export_usage', filters, columns, aggregate:null, options:{}
+          }]}};
+      }
+      pm.request.body.update({mode:"raw",raw:JSON.stringify(prepareEnvelope("MANUAL",run.actor,run.command,run.filters))});
+      if (run.boundaryEnabled !== true) { pm.execution.skipRequest(); }
+      else { pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/csrf'), method: 'GET'}, function (error, response) { if (error || !response || response.code !== 200) { pm.execution.skipRequest(); throw new Error('Cannot obtain CSRF token for this session'); } const token = response.json(); if (!token.headerName || !token.token) { pm.execution.skipRequest(); throw new Error('Invalid CSRF response'); } pm.request.headers.upsert({key: token.headerName, value: token.token}); }); }
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const run = JSON.parse(pm.variables.get('tinyExportTestDataRun') || '{}');
+      const save = () => pm.variables.set('tinyExportTestDataRun', JSON.stringify(run));
+      pm.test("拒绝无效交付方式", () => {
+      (() => {
+              // The negative probe owns its command. Exercise AUTO independently even if the probe fails.
+              run.command = pm.variables.replaceIn('{{$guid}}').toLowerCase();
+              run.phase = 'prepare';
+              save();
+              pm.response.to.have.status(400);
+            })();
+      save();
+      });
+    language: text/javascript
+order: 4000

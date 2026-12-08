@@ -23,6 +23,6 @@ response:
         "bearer_methods_supported": [
           "header"
         ],
-        "tls_client_certificate_bound_access_tokens": true
+        "tls_client_certificate_bound_access_tokens": false
       }
 order: 1000

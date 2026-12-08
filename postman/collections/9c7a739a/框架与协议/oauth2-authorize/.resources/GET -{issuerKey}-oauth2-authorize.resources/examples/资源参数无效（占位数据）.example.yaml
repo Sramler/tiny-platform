@@ -1,0 +1,27 @@
+$kind: http-example
+id: 07571c14-3e1e-5d7e-8f83-8bfb58a374ba
+request:
+  url: "{{baseUrl}}/:issuerKey/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state={{oauthState}}&code_challenge={{oauthCodeChallenge}}&code_challenge_method=S256&resource=urn:tiny-platform:resource:unknown"
+  method: GET
+  queryParams:
+    response_type: code
+    client_id: "{{clientId}}"
+    redirect_uri: "{{redirectUri}}"
+    scope: openid
+    state: "{{oauthState}}"
+    code_challenge: "{{oauthCodeChallenge}}"
+    code_challenge_method: S256
+    resource: urn:tiny-platform:resource:unknown
+  pathVariables:
+    - key: issuerKey
+      value: "{{issuerKey}}"
+      description: 必填
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: https://client.example.invalid/callback?error=invalid_target&state=example-state
+  body:
+    type: text
+    content: ""
+order: 2000
