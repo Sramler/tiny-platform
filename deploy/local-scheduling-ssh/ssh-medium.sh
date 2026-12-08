@@ -19,8 +19,14 @@ cleanup_files() {
     "$STATE_DIR/scan.pub" "$STATE_DIR/scan.first"
   rm -f "$SECRET_DIR/host" "$SECRET_DIR/host.pub" \
     "$SECRET_DIR/host_key" "$SECRET_DIR/authorized_keys"
-  rmdir "$SECRET_DIR" 2>/dev/null || true
-  rmdir "$STATE_DIR" 2>/dev/null || true
+  retry=0
+  while [ "$retry" -lt 20 ]; do
+    rm -d "$SECRET_DIR" || true
+    rm -d "$STATE_DIR" || true
+    [ ! -e "$STATE_DIR" ] && break
+    retry=$((retry + 1))
+    sleep 0.1
+  done
 }
 
 valid_name() {
@@ -73,26 +79,27 @@ start() {
     }
   fi
   if [ -e "$STATE_DIR" ] || [ -L "$STATE_DIR" ]; then
-    [ -f "$STATE_DIR/name" ] && [ -f "$STATE_DIR/image" ] || {
-      echo "Incomplete SSH state; run stop first: $STATE_DIR" >&2; exit 1;
-    }
-    name=$(sed -n '1p' "$STATE_DIR/name")
-    valid_name "$name" || { echo 'Invalid saved container identity' >&2; exit 1; }
-    saved_image=$(sed -n '1p' "$STATE_DIR/image")
-    saved_scripts_dir=$(sed -n '1p' "$STATE_DIR/scripts-dir" 2>/dev/null || true)
-    if [ "$saved_image" = "$image" ] && [ "$saved_scripts_dir" = "$scripts_dir" ] \
-        && "$CONTAINER" inspect "$name" >/dev/null 2>&1 \
-        && ssh-keyscan -T 1 -p "$PORT" 127.0.0.1 >"$STATE_DIR/scan.pub" 2>/dev/null; then
-      awk 'NF >= 3 && $1 !~ /^#/ { print; exit }' "$STATE_DIR/scan.pub" >"$STATE_DIR/scan.first"
-      if [ -s "$STATE_DIR/scan.first" ] \
-          && [ "$(fingerprint "$STATE_DIR/scan.first")" = "$(sed -n '1p' "$STATE_DIR/fingerprint")" ]; then
-        rm -f "$STATE_DIR/scan.pub" "$STATE_DIR/scan.first"
-        echo "READY existing name=$name ssh=127.0.0.1:$PORT connection=$STATE_DIR/connection.properties"
-        return
+    if [ ! -f "$STATE_DIR/name" ] || [ ! -f "$STATE_DIR/image" ]; then
+      cleanup_files
+    else
+      name=$(sed -n '1p' "$STATE_DIR/name")
+      valid_name "$name" || { echo 'Invalid saved container identity' >&2; exit 1; }
+      saved_image=$(sed -n '1p' "$STATE_DIR/image")
+      saved_scripts_dir=$(sed -n '1p' "$STATE_DIR/scripts-dir" 2>/dev/null || true)
+      if [ "$saved_image" = "$image" ] && [ "$saved_scripts_dir" = "$scripts_dir" ] \
+          && "$CONTAINER" inspect "$name" >/dev/null 2>&1 \
+          && ssh-keyscan -T 1 -p "$PORT" 127.0.0.1 >"$STATE_DIR/scan.pub" 2>/dev/null; then
+        awk 'NF >= 3 && $1 !~ /^#/ { print; exit }' "$STATE_DIR/scan.pub" >"$STATE_DIR/scan.first"
+        if [ -s "$STATE_DIR/scan.first" ] \
+            && [ "$(fingerprint "$STATE_DIR/scan.first")" = "$(sed -n '1p' "$STATE_DIR/fingerprint")" ]; then
+          rm -f "$STATE_DIR/scan.pub" "$STATE_DIR/scan.first"
+          echo "READY existing name=$name ssh=127.0.0.1:$PORT connection=$STATE_DIR/connection.properties"
+          return
+        fi
       fi
+      echo "SSH state does not match this request; run status/stop first: $STATE_DIR" >&2
+      exit 1
     fi
-    echo "SSH state does not match this request; run status/stop first: $STATE_DIR" >&2
-    exit 1
   fi
   if nc -z -G 1 127.0.0.1 "$PORT" >/dev/null 2>&1; then
     echo "Loopback port $PORT is already in use" >&2; exit 1
