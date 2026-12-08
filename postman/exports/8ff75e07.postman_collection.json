@@ -6989,7 +6989,7 @@
                     }
                   ]
                 },
-                "description": "Deletes only an independently authorized deployment without instances or business history. \n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `deploymentId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path deploymentId 取部署列表 content[].id。无请求体。仅删除获准且没有实例或业务历史的部署。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:74`。路由登记状态：registered-in-dev。"
+                "description": "Deletes only an independently authorized deployment without instances or business history. \n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `deploymentId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path deploymentId 取部署列表 content[].id。无请求体。仅删除当前作用域内通过授权的部署。存在实例、业务历史，或仍关联平台流程模型的部署返回 409。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:74`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -7022,7 +7022,7 @@
                         }
                       ]
                     },
-                    "description": "Deletes only an independently authorized deployment without instances or business history. \n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `deploymentId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path deploymentId 取部署列表 content[].id。无请求体。仅删除获准且没有实例或业务历史的部署。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。"
+                    "description": "Deletes only an independently authorized deployment without instances or business history. \n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n路径参数\n- `deploymentId`（必填 · Java 类型 String）\n\n此请求模板未配置请求体。\n\n调用契约：Path deploymentId 取部署列表 content[].id。无请求体。仅删除当前作用域内通过授权的部署。存在实例、业务历史，或仍关联平台流程模型的部署返回 409。\n\n使用同源会话。提交需要当前会话的 CSRF。示例数据为虚构。"
                   },
                   "header": [
                     {
@@ -7111,7 +7111,7 @@
                   ],
                   "variable": []
                 },
-                "description": " 查询部署列表（分页 + 按租户过滤）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `source`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n调用契约：Query name、source 可省略，page 从 0 开始，size 默认 20。使用当前租户作用域，响应 content[].id 用于部署操作。\n\n使用同源会话。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:65`。路由登记状态：registered-in-dev。"
+                "description": " 查询部署列表（分页 + 按租户过滤）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `source`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n调用契约：Query name、source 可省略，page 从 0 开始，size 默认 20。平台会话仅查询平台部署，租户会话仅查询当前租户部署。响应 content[].id 用于部署操作。\n\n使用同源会话。示例数据为虚构。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:65`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -7162,7 +7162,7 @@
                       ],
                       "variable": []
                     },
-                    "description": " 查询部署列表（分页 + 按租户过滤）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `source`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n调用契约：Query name、source 可省略，page 从 0 开始，size 默认 20。使用当前租户作用域，响应 content[].id 用于部署操作。\n\n使用同源会话。示例数据为虚构。"
+                    "description": " 查询部署列表（分页 + 按租户过滤）\n\n\nWeb 调用使用同源会话 Cookie。是否允许访问取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\n查询参数 `name`（String · 可选）。\n\n查询参数 `source`（String · 可选）。\n\n查询参数 `page`（int · 可选，默认 0）。\n\n查询参数 `size`（int · 可选，默认 20）。\n\n此请求模板未配置请求体。\n\n调用契约：Query name、source 可省略，page 从 0 开始，size 默认 20。平台会话仅查询平台部署，租户会话仅查询当前租户部署。响应 content[].id 用于部署操作。\n\n使用同源会话。示例数据为虚构。"
                   },
                   "header": [
                     {
@@ -9782,7 +9782,7 @@
                     }
                   ]
                 },
-                "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=approved 或 rejected，批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:253`。路由登记状态：registered-in-dev。"
+                "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=APPROVE 或 RETURN（即 DemoUsageDocument.Transition 枚举名，旧值 approved/rejected 已不再接受），批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。\n\n实现来源：`tiny-workflow/tiny-workflow-web/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java:253`。路由登记状态：registered-in-dev。"
               },
               "response": [
                 {
@@ -9835,7 +9835,7 @@
                         }
                       ]
                     },
-                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=approved 或 rejected，批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
+                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=APPROVE 或 RETURN（即 DemoUsageDocument.Transition 枚举名，旧值 approved/rejected 已不再接受），批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
                   },
                   "header": [
                     {
@@ -9899,7 +9899,7 @@
                         }
                       ]
                     },
-                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=approved 或 rejected，批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
+                    "description": " 完成任务\n\n\nWeb 调用使用同源会话 Cookie 和该会话的 CSRF token。是否允许操作取决于当前作用域和接口授权。\n\n启用条件：`[{\"name\": \"ConditionalOnProperty\", \"args\": {\"prefix\": \"camunda.bpm\", \"name\": \"enabled\", \"havingValue\": \"true\", \"matchIfMissing\": true}}]`\n\nJSON 请求体可省略。\n\n路径参数\n- `taskId`（必填 · Java 类型 String）\n\n前端调用契约：Path taskId 取当前由本人办理的任务。对已启用指派授权的流程，直接指派和共享候选任务无需单独领取。办理时复核指派或候选角色，并在同一事务中完成任务。Body 直接发送该任务的 variables 对象，字段由流程定义决定。无流程变量时可用空对象。完成后重新查询任务。可核实办理资格的用户再次办理已结束待办时，返回 HTTP 409 和 WORKFLOW_TASK_ENDED；无权办理返回 403。导出测试单据审批使用 result=APPROVE 或 RETURN（即 DemoUsageDocument.Transition 枚举名，旧值 approved/rejected 已不再接受），批准可填写 comment，退回必须填写 comment（去除首尾空白后不超过 500 字符），意见写入单据流转历史。\n\n使用同源会话。提交需同一会话的 CSRF。前端通过 X-Idempotency-Key 提交，重试同一操作时复用键。示例使用虚构数据。"
                   },
                   "header": [
                     {

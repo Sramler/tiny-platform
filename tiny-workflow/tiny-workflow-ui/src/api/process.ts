@@ -127,6 +127,12 @@ export interface InstancePage {
 
 export interface Task {
   allowedActions: Array<'view' | 'claim' | 'complete'>
+  /**
+   * 流程定义声明的可选审批决策值，按声明顺序渲染。
+   * 为空时表示该流程未声明，页面按 APPROVE/RETURN 兜底。
+   */
+  allowedDecisions?: string[]
+  processDefinitionKey?: string
   id: string
   name: string
   processInstanceId: string

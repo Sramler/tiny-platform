@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "sourceDigest": "da57ce03df018ad0021151447ea1a67355ab6cae01a003011c100850ec26d658",
-  "sourceFiles": 1383,
+  "sourceDigest": "d1d9f36ac86f280c83b9b7869eb4bceacb569e0d441c398466eaaf31fa2a6808",
+  "sourceFiles": 1385,
   "controllerFiles": [
     "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/PermissionLookupController.java",
     "tiny-access-control-web/src/main/java/com/tiny/platform/accesscontrol/adapter/web/permission/PermissionManagementController.java",

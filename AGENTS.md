@@ -16,6 +16,32 @@ tiny-platform 是插件化单体、多租户平台。默认开发分支为 `sb4`
 - 变更保持最小、可回滚。安全、权限和租户隔离不得弱化。Web 固定使用同源 HttpOnly Session 与 CSRF，最终对象授权由后端执行。不得从展示状态、账号名或老角色推导授权，不自动激活旧来源。
 - 当前设计、实施状态及历史验收分别维护。当前入口只引用适用证据。未跑通的范围明确标注，验证结果绑定实际代码和运行环境。
 
+## 术语
+
+审批决策全链路只有两个值，不得再引入同义词或别名：
+
+| 中文 | 契约值 | 领域状态 | 含义 |
+|---|---|---|---|
+| 同意 | `APPROVE` | `APPROVED`（已审核） | 唯一的通过路径 |
+| 退回 | `RETURN` | `RETURNED`（退回） | 退回申请人，可修改后重提；系统**没有**终态"拒绝" |
+
+- 契约值即 `DemoUsageDocument.Transition` 的枚举名，也是 BPMN 网关条件 `documentDecision` 比较的字面量，也是流转历史记录的 transition。三者必须同名，禁止在前端或 adapter 里再翻译一次。
+- 合法决策集由流程定义声明（实现 `WorkflowTaskDecisionSource`），后端随任务列表下发 `allowedDecisions`，任务页只渲染下发的值，默认 `APPROVE`/`RETURN`。新增决策应改声明，不要改页面。
+- **BPMN activity id `returned` 与决策值无关**：它是流程节点标识，`grep returned` 命中的节点分支 switch 不代表审批接受 `returned` 这个取值。
+
+## 工作流任务的两种授权路径
+
+`GET /process/tasks` 有两个互不推导的入口，排障前先看调用形状，别只打裸列表就下结论：
+
+| 调用形状 | 授权来源 | 未满足时 |
+|---|---|---|
+| `status=assigned` 且 `assignee=<自己>`（个人待办：`Task.vue` inbox、首页待办） | 流程把任务直指派给该人时，临时合成 `workflow-task.list` 来源；若无直指派定义，直接返回空页 | 不会 403 |
+| 其余形状（管理台「任务列表」，不带 `assignee`） | 必须由**角色**授予 `workflow:task:list`（权限 id 20144） | 403 `Current native workflow authority required` |
+
+- 判定在 `WorkflowTaskQueryExecutor`：`personalInbox` 三个分量（直指派启用、`status=assigned`、`assignee` 等于当前用户）同时成立才走直指派分支，否则落到 `sources.execute(...)` 的角色闸门；闸门 fail-closed 发生在查库之前（`WorkflowScopeAuthority`），所以拒绝而不是返回空列表。
+- **"能办这一个任务"不等于"能查任务清单"**：`workflow-task.complete` 由直指派按任务实例授予，`workflow-task.list` 只能来自角色，两者不互相推导。给业务角色补 20144 等于放开当前作用域的全量任务可见面，属越权面变更，需单独评估而不是当作补漏。
+- 因此"审批人看不到待办"与"审批人查管理台列表 403"是两回事：前者是缺陷，后者是预期行为。
+
 ## 本地验证
 
 - 默认使用现有 IDEA DEBUG（dev）后端、`tiny-platform-ui npm run dev` 与本机 `tiny_web`。[测试规则](.agent/src/rules/50-testing.rules.md) · [测试手册](docs/TINY_PLATFORM_TESTING_PLAYBOOK.md) · [CI 规则](.agent/src/rules/58-cicd.rules.md)

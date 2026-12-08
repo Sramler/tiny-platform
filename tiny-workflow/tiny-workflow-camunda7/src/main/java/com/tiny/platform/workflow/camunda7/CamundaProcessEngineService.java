@@ -43,6 +43,9 @@ public class CamundaProcessEngineService implements ProcessEngineService {
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowHistoryQueryExecutor historyQueryExecutor;
     @org.springframework.beans.factory.annotation.Autowired
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskQueryExecutor taskQueryExecutor;
+    /** Decision sets published by process definitions; the default keeps direct construction usable. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private WorkflowTaskDecisionResolver taskDecisionResolver = new WorkflowTaskDecisionResolver(java.util.List.of());
     @Autowired
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskCompletionExecutor taskCompletionExecutor;
     @Autowired
@@ -114,7 +117,7 @@ public class CamundaProcessEngineService implements ProcessEngineService {
     // ------------------- 任务管理 -------------------
     @Override
     public com.tiny.platform.workflow.api.WorkflowTaskPage getTasks(com.tiny.platform.workflow.api.WorkflowTaskQuery query) {
-        return taskQueryExecutor.query(query);
+        return taskDecisionResolver.apply(taskQueryExecutor.query(query));
     }
 
     @Override

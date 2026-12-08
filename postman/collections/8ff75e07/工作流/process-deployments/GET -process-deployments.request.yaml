@@ -19,7 +19,7 @@ description: |2-
 
   此请求模板未配置请求体。
 
-  调用契约：Query name、source 可省略，page 从 0 开始，size 默认 20。使用当前租户作用域，响应 content[].id 用于部署操作。
+  调用契约：Query name、source 可省略，page 从 0 开始，size 默认 20。平台会话仅查询平台部署，租户会话仅查询当前租户部署。响应 content[].id 用于部署操作。
 
   使用同源会话。示例数据为虚构。
 

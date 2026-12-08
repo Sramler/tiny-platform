@@ -32,4 +32,12 @@ public class WorkflowAutoConfiguration {
     return new CamundaProcessEngineService();
   }
 
+  /** Collects the decision declarations published by process definitions; none is mandatory. */
+  @Bean
+  @ConditionalOnMissingBean
+  com.tiny.platform.workflow.camunda7.WorkflowTaskDecisionResolver workflowTaskDecisionResolver(
+      org.springframework.beans.factory.ObjectProvider<com.tiny.platform.workflow.api.WorkflowTaskDecisionSource> sources) {
+    return new com.tiny.platform.workflow.camunda7.WorkflowTaskDecisionResolver(sources.orderedStream().toList());
+  }
+
 }

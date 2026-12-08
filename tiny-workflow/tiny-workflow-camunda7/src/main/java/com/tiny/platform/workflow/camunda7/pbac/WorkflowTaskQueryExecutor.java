@@ -154,9 +154,12 @@ public final class WorkflowTaskQueryExecutor {
                                 actionGrants.get(action), bundle.candidates(actionRequest), bundle.platformConstraints(), Set.of(), plan.validUntil());
                             if (decision.outcome() == PolicyModel.Outcome.ALLOW) actions.add(claim ? "claim" : "complete");
                         }
+                        // The decision set is process metadata; the resolver fills it once the owning
+                        // process definition is known. Never derived here, so no policy is duplicated.
                         return new WorkflowTaskPage.Item(rs.getString(1), rs.getString(2), assignee,
                             rs.getTimestamp(4) == null ? null : rs.getTimestamp(4).toInstant().toString(),
-                            rs.getTimestamp(5) == null ? null : rs.getTimestamp(5).toInstant().toString(), rs.getInt(6), rs.getString(7), rs.getString(8), actions);
+                            rs.getTimestamp(5) == null ? null : rs.getTimestamp(5).toInstant().toString(), rs.getInt(6), rs.getString(7), rs.getString(8), actions,
+                            definitionKey(definition), java.util.List.of());
                     });
                 for (var row : result.rows()) {
                     if (personalInbox && row.assignee().isEmpty()
@@ -187,5 +190,11 @@ public final class WorkflowTaskQueryExecutor {
         }); } catch (JdbcTenantRoleGrantFence.SourceRejected | com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence.SourceRejected denied) {
             throw new AccessDeniedException("Task query requires a current authority source", denied);
         }
+    }
+
+    /** Camunda definition ids are {@code key:version:uuid}; the key itself never contains a colon. */
+    private static String definitionKey(String definitionId) {
+        int separator = definitionId == null ? -1 : definitionId.indexOf(':');
+        return separator <= 0 ? "" : definitionId.substring(0, separator);
     }
 }

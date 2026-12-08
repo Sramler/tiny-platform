@@ -45,7 +45,7 @@ public class DemoUsageApprovalWorkflowTest {
             String instance = opened.instanceId();
             assertFalse(fixture.workflow.canWithdrawReturned(null, 85, instance));
             fixture.advance(new Command(null, 85, 7, instance, Transition.SUBMIT, null));
-            fixture.complete(instance, 8, "rejected", "请修改");
+            fixture.complete(instance, 8, "RETURN", "请修改");
             assertTrue(fixture.workflow.canWithdrawReturned(null, 85, instance));
             assertFalse(fixture.workflow.canWithdrawReturned(null, 86, instance));
             var runtime = fixture.engine.getRuntimeService();
@@ -58,7 +58,7 @@ public class DemoUsageApprovalWorkflowTest {
             assertFalse(fixture.workflow.canWithdrawReturned(null, 85, instance));
             assertNotNull(runtime.createExecutionQuery().processInstanceId(instance).activityId("awaitSubmission").singleResult());
             fixture.advance(new Command(null, 85, 7, instance, Transition.SUBMIT, null));
-            fixture.complete(instance, 8, "approved", "通过");
+            fixture.complete(instance, 8, "APPROVE", "通过");
             verify(documents).applyWorkflowDecision(null, 85, 8, instance, Transition.APPROVE, "通过");
         }
     }
@@ -80,11 +80,11 @@ public class DemoUsageApprovalWorkflowTest {
             assertEquals(Status.PENDING_REVIEW, fixture.advance(new Command(null, 84, 7, instance, Transition.SUBMIT, null)).status());
             assertEquals(Status.OPEN, fixture.advance(new Command(null, 84, 7, instance, Transition.WITHDRAW, null)).status());
             fixture.advance(new Command(null, 84, 7, instance, Transition.SUBMIT, null));
-            fixture.complete(instance, 8, "rejected", "请修改");
+            fixture.complete(instance, 8, "RETURN", "请修改");
             assertNotNull(engine.getRuntimeService().createExecutionQuery()
                 .processInstanceId(instance).activityId("awaitResubmission").singleResult());
             assertEquals(instance, fixture.advance(new Command(null, 84, 7, instance, Transition.SUBMIT, null)).instanceId());
-            fixture.complete(instance, 8, "approved", "通过");
+            fixture.complete(instance, 8, "APPROVE", "通过");
             verify(documents).applyWorkflowDecision(null, 84, 8, instance, Transition.APPROVE, "通过");
             assertEquals(0, engine.getRuntimeService().createProcessInstanceQuery().processInstanceId(instance).count());
         }
@@ -106,7 +106,7 @@ public class DemoUsageApprovalWorkflowTest {
             var review = tasks.createTaskQuery().processInstanceId(first.instanceId()).singleResult();
             assertEquals("8",review.getAssignee());
             String taskId = review.getId();
-            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),7,"approved",null));
+            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),7,"APPROVE",null));
             assertThrows(RuntimeException.class, () -> fixture.advance(new Command(null, 81, 8, null, Transition.SUBMIT, null)));
             assertThrows(RuntimeException.class, () -> fixture.claim(first.instanceId(),9));
             assertThrows(RuntimeException.class, () -> tasks.complete(taskId, Map.of("documentDecision", "APPROVE")));
@@ -116,9 +116,9 @@ public class DemoUsageApprovalWorkflowTest {
 
             doThrow(new IllegalStateException("writeback failed")).when(documents)
                     .applyWorkflowDecision(null,80,8,first.instanceId(),Transition.APPROVE,null);
-            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),8,"approved",null));
+            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),8,"APPROVE",null));
             assertEquals(1, tasks.createTaskQuery().taskId(taskId).count());
-            fixture.complete(first.instanceId(),8,"rejected","核对数量");
+            fixture.complete(first.instanceId(),8,"RETURN","核对数量");
             verify(documents).applyWorkflowDecision(null,80,8,first.instanceId(),Transition.RETURN,"核对数量");
             assertEquals(0, tasks.createTaskQuery().taskId(taskId).count());
             assertEquals(original, fixture.workflow.diagram(null, 80, first.instanceId()).orElseThrow());
@@ -129,7 +129,7 @@ public class DemoUsageApprovalWorkflowTest {
 
             var third = fixture.advance(new Command(null, 80, 7, null, Transition.SUBMIT, null));
             assertNotEquals(second.instanceId(), third.instanceId());
-            fixture.complete(third.instanceId(),8,"approved","用量核对通过");
+            fixture.complete(third.instanceId(),8,"APPROVE","用量核对通过");
             verify(documents).applyWorkflowDecision(null,80,8,third.instanceId(),Transition.APPROVE,"用量核对通过");
             assertEquals(0, runtime.createProcessInstanceQuery().processInstanceId(third.instanceId()).count());
             assertEquals("8", fixture.engine.getHistoryService().createHistoricTaskInstanceQuery()
@@ -157,11 +157,11 @@ public class DemoUsageApprovalWorkflowTest {
                     AuthorizedWorkflowTask.Operation.ASSIGN_CANDIDATE, 8, null, task.getId(), pending.instanceId(), Map.of()),
                     () -> tasks.claim(task.getId(), "8"));
                 WorkflowTaskProofFixture.execute(new AuthorizedWorkflowTask.Decision(
-                    AuthorizedWorkflowTask.Operation.COMPLETE, 8, null, task.getId(), pending.instanceId(), Map.of("result", "approved")),
-                    () -> tasks.complete(task.getId(), Map.of("result", "approved")));
+                    AuthorizedWorkflowTask.Operation.COMPLETE, 8, null, task.getId(), pending.instanceId(), Map.of("result", "APPROVE")),
+                    () -> tasks.complete(task.getId(), Map.of("result", "APPROVE")));
             });
             assertEquals(0, tasks.createTaskQuery().taskId(task.getId()).count());
-            assertThrows(RuntimeException.class, () -> fixture.complete(pending.instanceId(), 9, "approved", null));
+            assertThrows(RuntimeException.class, () -> fixture.complete(pending.instanceId(), 9, "APPROVE", null));
             verify(documents).applyWorkflowDecision(null, 81, 8, pending.instanceId(), Transition.APPROVE, null);
         }
     }
@@ -200,13 +200,13 @@ public class DemoUsageApprovalWorkflowTest {
             assertEquals(id, fixture.advance(new Command(null, 80, 7, id, Transition.SUBMIT, null)).instanceId());
             String secondTask = tasks.createTaskQuery().processInstanceId(id).singleResult().getId();
             assertNotEquals(firstTask, secondTask);
-            fixture.complete(id, 8, "rejected", "请修改");
+            fixture.complete(id, 8, "RETURN", "请修改");
             verify(documents).applyWorkflowDecision(null, 80, 8, id, Transition.RETURN, "请修改");
             assertNotNull(runtime.createExecutionQuery().processInstanceId(id).activityId("awaitSubmission").singleResult());
 
             assertEquals(id, fixture.advance(new Command(null, 80, 7, id, Transition.SUBMIT, null)).instanceId());
             assertNotEquals(secondTask, tasks.createTaskQuery().processInstanceId(id).singleResult().getId());
-            fixture.complete(id, 8, "approved", "通过");
+            fixture.complete(id, 8, "APPROVE", "通过");
             verify(documents).applyWorkflowDecision(null, 80, 8, id, Transition.APPROVE, "通过");
             assertEquals(0, runtime.createProcessInstanceQuery().processInstanceId(id).count());
             assertTrue(fixture.workflow.diagram(null, 80, id).orElseThrow().bpmnXml().contains("DocumentLifecycleDiagram"));

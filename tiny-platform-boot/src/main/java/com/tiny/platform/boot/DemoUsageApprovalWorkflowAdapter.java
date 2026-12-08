@@ -6,6 +6,7 @@ import com.tiny.platform.infrastructure.export.core.DemoUsageDocument.Status;
 import com.tiny.platform.infrastructure.export.core.DemoUsageDocument.Transition;
 import com.tiny.platform.infrastructure.export.core.DemoUsageApprovalWriteback;
 import com.tiny.platform.workflow.api.WorkflowDirectAssignment;
+import com.tiny.platform.workflow.api.WorkflowTaskDecisionSource;
 import com.tiny.platform.workflow.camunda7.pbac.AuthorizedWorkflowTask;
 import java.io.IOException;
 import java.util.Arrays;
@@ -34,7 +35,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 
 /** The export module authorizes the document command before entering this engine adapter. */
 @Component("demoUsageApprovalWorkflow")
-public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApprovalWorkflow, ExecutionListener, TaskListener, WorkflowDirectAssignment, RoleAssignmentEffects.WorkflowCandidateRoles {
+public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApprovalWorkflow, ExecutionListener, TaskListener, WorkflowDirectAssignment, RoleAssignmentEffects.WorkflowCandidateRoles, WorkflowTaskDecisionSource {
     private static final String KEY = "tiny_demo_usage_approval";
     private static final String REVIEW = "review";
     private static final String WAITING = "awaitSubmission";
@@ -47,6 +48,11 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
     // The approved designer deployment is pinned by its exact BPMN bytes.
     private static final String REVIEWED_RESOURCE = "processes/demo-usage-approval-reviewed.xml";
     private static final String RETURN_WITHDRAW_RESOURCE = "processes/demo-usage-approval-return-withdraw.xml";
+    // The only reviewer decisions a document in PENDING_REVIEW offers a non-applicant
+    // (DemoUsageDocument.Status.transitions). Values are Transition enum names, so the
+    // submitted variable, the BPMN gateway condition and the recorded history share one vocabulary.
+    private static final java.util.List<Transition> REVIEW_DECISIONS =
+            java.util.List.of(Transition.APPROVE, Transition.RETURN);
 
     private final ObjectProvider<RuntimeService> runtime;
     private final ObjectProvider<HistoryService> history;
@@ -443,15 +449,35 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         }
     }
 
+    /**
+     * Publishes the reviewer decisions to the task page. The same list validates the submitted
+     * result, so the rendered options and the accepted values cannot drift apart.
+     */
+    @Override
+    public String processDefinitionKey() {
+        return KEY;
+    }
+
+    @Override
+    public List<String> allowedDecisions() {
+        return REVIEW_DECISIONS.stream().map(Enum::name).toList();
+    }
+
     private static Transition reviewDecision(AuthorizedWorkflowTask.Decision task) {
         if (!java.util.Set.of("result","comment").containsAll(task.variables().keySet())) {
             throw new IllegalArgumentException("Document approval accepts only result and comment");
         }
-        return switch (Objects.toString(task.variables().get("result"),"")) {
-            case "approved" -> Transition.APPROVE;
-            case "rejected" -> Transition.RETURN;
-            default -> throw new IllegalArgumentException("Document approval requires an explicit result");
-        };
+        String result = Objects.toString(task.variables().get("result"),"");
+        Transition decision;
+        try {
+            decision = Transition.valueOf(result);
+        } catch (IllegalArgumentException unknown) {
+            throw new IllegalArgumentException("Document approval result must be one of " + REVIEW_DECISIONS, unknown);
+        }
+        if (!REVIEW_DECISIONS.contains(decision)) {
+            throw new IllegalArgumentException("Document approval result must be one of " + REVIEW_DECISIONS);
+        }
+        return decision;
     }
 
     private static String reviewReason(AuthorizedWorkflowTask.Decision task, Transition decision) {

@@ -214,9 +214,9 @@
             </a-form-item>
             <a-form-item label="审批结果">
               <a-radio-group v-model:value="taskForm.result">
-                <a-radio value="approved">同意</a-radio>
-                <a-radio value="rejected">{{ inbox ? '驳回' : '拒绝' }}</a-radio>
-                <a-radio value="returned">退回</a-radio>
+                <a-radio v-for="decision in decisionOptions" :key="decision" :value="decision">
+                  {{ decisionLabel(decision) }}
+                </a-radio>
               </a-radio-group>
             </a-form-item>
             <a-form-item :wrapper-col="{ offset: 6, span: 18 }">
@@ -337,10 +337,21 @@ const query = reactive({
   status: '',
 })
 
-// 任务表单
+// 审批决策的合法值由后端按流程定义下发（task.allowedDecisions），页面不再硬编码决策集。
+// 这里只负责把值翻译成中文；未登记的值直接显示原值，新增决策不必改前端。
+const DECISION_LABELS: Record<string, string> = { APPROVE: '同意', RETURN: '退回' }
+const FALLBACK_DECISIONS = ['APPROVE', 'RETURN']
+const decisionLabel = (value: string) => DECISION_LABELS[value] ?? value
+const decisionOptions = computed<string[]>(() => {
+  const declared = currentTask.value?.allowedDecisions
+  return declared && declared.length > 0 ? declared : FALLBACK_DECISIONS
+})
+const defaultDecision = computed(() => decisionOptions.value[0] ?? 'APPROVE')
+
+// 任务表单。result 的取值只能来自 decisionOptions，即流程定义声明的那套词表。
 const taskForm = reactive({
   comment: '',
-  result: 'approved',
+  result: defaultDecision.value,
 })
 
 const presentation = useWorkflowHost().usePresentation?.(() => useWorkflowHost().getCurrentPrincipal()?.activeScopeType === 'PLATFORM' ? '/platform/process' : '/process/task') ?? { visible: () => false }
@@ -353,6 +364,10 @@ const mayShow = (action: string) => props.inbox
 const user = computed(() => useWorkflowHost().getCurrentPrincipal())
 function hasTaskAction(task: Task | Record<string, any>, action: 'claim' | 'complete') {
   return mayShow(action) && task.allowedActions?.includes(action) === true
+}
+/** 每条任务按自己流程声明的首个决策提交，批量完成不跨流程猜词。 */
+function firstDecisionOf(taskId: string) {
+  return dataSource.value.find(task => task.id === taskId)?.allowedDecisions?.[0] ?? 'APPROVE'
 }
 const canBatchClaim = computed(() => mayShow('batch-claim') && selectedRowKeys.value.length > 0 && selectedRowKeys.value.every(
   id => dataSource.value.some(task => task.id === id && task.allowedActions?.includes('claim'))))
@@ -555,9 +570,9 @@ async function completeTask(task: Task | Record<string, any>) {
 function viewTaskDetail(task: Task | Record<string, any>) {
   currentTask.value = task as Task
   showTaskDetail.value = true
-  // 重置表单
+  // 重置表单：默认选中流程声明的首个决策
   taskForm.comment = ''
-  taskForm.result = 'approved'
+  taskForm.result = defaultDecision.value
 }
 
 // 查看流程实例
@@ -575,7 +590,7 @@ async function runSelectedTasks(action: 'claim' | 'complete') {
     for (const taskId of ids) {
       if (disposed || generation !== taskRequestGeneration || !mayShow(`batch-${action}`)) throw new Error('授权视图已变化')
       if (action === 'claim') await taskApi.claimTask(taskId)
-      else await taskApi.completeTask({ taskId, variables: { result: 'approved' } })
+      else await taskApi.completeTask({ taskId, variables: { result: firstDecisionOf(taskId) } })
       succeeded++
     }
     if (!disposed && generation === taskRequestGeneration) message.success(`已处理 ${succeeded} 个任务`)
