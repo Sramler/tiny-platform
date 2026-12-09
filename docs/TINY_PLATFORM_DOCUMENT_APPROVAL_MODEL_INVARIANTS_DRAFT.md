@@ -5,9 +5,11 @@
 > `discardFlow` 逻辑删除出口、移除 `platform-reviewer-id` / `platform-candidate-role-id`
 > 配置锚点、审批人只由部署模型声明、设计器里可按「处理用户 / 候选组」配置）。
 > 后端门禁 **74 用例零失败**（第 12 节），前端定向单测 **6/6 通过**（第 13 节）。
-> **运行态已用新 class 重启验证**（最新一次 2026-12-09 18:37，PID 43954，9000/9090
-> LISTEN、health 401；此前 14:39 那次为 PID 72941，v6 自动部署、3513 待办 200、
-> 0 条启动异常）；库里唯一活跃 v4 实例按 14:33 拍板**不物理迁移**，靠
+> **运行态已用新 class 重启验证**（最新一次 2026-12-09 23:47 由 IDE 重启，
+> PID 40986，9000 LISTEN / health 401；此前 21:16 为 PID 92509、18:37 为
+> PID 43954、14:39 为 PID 72941，v6 自动部署、3513 待办 200、0 条启动异常）；
+> §17 的 P0/P1 修复已在该重启后的运行时完成回归，见 §17.6。库里唯一活跃 v4
+> 实例按 14:33 拍板**不物理迁移**，靠
 > `reviewerDeclaration()` 回退到带声明的 v6 生效。
 > `assignee="3513"` 按 14:41 拍板**保留为示例默认值**（面板提示 + XML 注释已标注，
 > 理由见 12.4 / 13.6）。仅剩 11.1 末尾死代码清单复核后的单项可选清理（见 12.5）。
@@ -1199,8 +1201,9 @@ index.esm.js?v=5c8c790d:583 Uncaught (in promise) TypeError: debounceFn is not a
 前置实测（第 16 节拍板当时）：项目根 `/Users/bliu/code/tiny-platform`
 （会话 cwd 只是 WorkBuddy 工作区），HEAD=`edbda054`，**13 个文件未提交**；
 dev 后端 PID `72941` 仍健康（9000 LISTEN / health 401），跑的是 14:39 旧 class。
-该轮不重启、不动运行态。上述改动已随 `971b0d7c` 提交，当前 HEAD=`971b0d7c`、
-工作区干净；dev 后端已 18:37 重启为 PID `43954` 新 class。
+该轮不重启、不动运行态。上述改动已随 `971b0d7c` 提交，此后 HEAD 又推进到
+`ba6dc00d`（§17），工作区仍干净；dev 后端 18:37 重启为 PID `43954` 新 class，
+21:16 重启为 PID `92509`（IDEA 调试启动），23:47 再由 IDE 重启为 PID `40986`。
 
 ### 16.2 走 A：消除 v7 隐患
 
@@ -1339,4 +1342,36 @@ symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式�
   `GET /process/models/groups` 不再出现 `currentRuntimeVersion=2`；
   `GET /process/definitions` 最高版本 6；PBAC 审批链路（1481 建单 /
   3513 APPROVE）不受影响。
-- dev 后端由 IntelliJ IDEA 调试方式启动（PID 92509），运行时回归需重启后执行。
+- 该轮 dev 后端由 IntelliJ IDEA 调试方式启动（PID 92509），**未重启**；
+  运行时回归顺延至 23:47 IDE 重启（PID 40986）后执行，结果见 §17.6。
+
+### 17.6 重启后运行时回归（2026-12-09 23:47~23:55，全部通过）
+
+后端由 IDE 重启为 PID `40986`（9000 LISTEN / health 401 / `/csrf` 200），加载
+`ba6dc00d` 新 class；前端 Vite `node 83379` @ `[::1]:5173`。会话重建用 1481 /
+3513 平台登录，`X-XSRF-TOKEN` 取 `GET /csrf` 返回的 token。
+
+| 基线（§17.5） | 实测 |
+|---|---|
+| groups 不再出现 `currentRuntimeVersion=2` | demo 分组已无该字段；设计稿 id=55 由误标的 `CURRENT_RUNTIME` 降为 `HISTORICAL_DEPLOYED`，证明 `CURRENT_RUNTIME` 的 `ACT_RE_PROCDEF` EXISTS 判定已生效 |
+| `/process/definitions` 最高版本 6 | `tiny_demo_usage_approval` v1~v6 全 ACTIVE，v6 deployment `4bc24866…`，重启未升版 |
+| 新单据仍绑 v6 | 401070 的 `ACT_HI_PROCINST.PROC_DEF_ID_ = tiny_demo_usage_approval:6:4bd27508-…`，`ACT_RU_TASK` assignee=3513 |
+| PBAC 审批链路不受影响 | 1481 APPROVE 403 `Only the active task assignee`；3513 APPROVE 200 → 401070 `APPROVED/rev3`，历史 `OPEN_DOCUMENT(1481)→SUBMIT(1481)→APPROVE(3513)` |
+
+补充验证：
+
+- **WITHDRAW / RETURN 分支**（401071，非白名单编码 `RV20261209BR2347`）：
+  建单 → SUBMIT → WITHDRAW → 再 SUBMIT → 3513 RETURN → 再 SUBMIT →
+  3513 APPROVE，终态 `APPROVED/rev7`，7 条 history 完整，全部 200。
+- **角色治理状态**：3513 `/sys/users/current` roles 仅 `ROLE_PLATFORM_DEMO_REVIEWER`、
+  demo authorities 5 项齐全（含 read），查单据 200；`role` 表 4459 `enabled=0`、
+  4542 `enabled=1`。
+- **前端草稿列表 UI**（浏览器实测）：登录跳 `/self/security/totp-bind?redirect=/`，
+  点「暂不设置，继续访问」后直达 `/platform/process/modeling`；
+  「导出测试单据审批」行显示「最新可见模型版本 v2 / **当前运行 v6**」，
+  其余流程 v1/v2 正常；「从平台模板」为禁用态，说明 `currentRuntimeVersion`
+  抑制「部署平台模板」误判重新部署生效。证据截图已在会话中呈现。
+
+结论：`ba6dc00d` 的 P0/P1 修复在重启后的真实运行时全部生效，写链路与 PBAC
+无回归。回归本身只做验证、未改运行代码；本节与上面的状态同步合为一次独立的
+文档提交（`ba6dc00d` 之后）。P2 / P3（§17.4）仍未实施。
