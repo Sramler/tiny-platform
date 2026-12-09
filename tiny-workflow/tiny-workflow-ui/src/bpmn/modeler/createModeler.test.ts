@@ -56,7 +56,12 @@ vi.mock('@tiny-platform/workflow-ui/translate-utils', () => ({
   getTranslateModule: vi.fn(() => Promise.resolve({ translate: ['value', vi.fn()] })),
 }))
 
-import { APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY, setModelProperty } from './approvalAssignmentProvider'
+import { TextFieldEntry } from '@bpmn-io/properties-panel'
+import {
+  APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY,
+  SAMPLE_ASSIGNEE,
+  setModelProperty,
+} from './approvalAssignmentProvider'
 import { createModeler } from './createModeler'
 
 describe('createModeler', () => {
@@ -170,6 +175,34 @@ describe('createModeler', () => {
     ])
     expect(result[1]).toEqual({ id: 'general', entries: [] })
     expect(loadApprovalRoles).toHaveBeenCalledTimes(1)
+  })
+
+  it('flags the sample default approver so designers know to replace it', async () => {
+    await createModeler({ container: document.createElement('div') })
+    const [, provider] = registerProvider.mock.calls[0] as [
+      number,
+      { getGroups: (element: unknown) => (groups: unknown[]) => Array<Record<string, any>> },
+    ]
+    const groups = provider.getGroups({ type: 'bpmn:UserTask' })([
+      { id: 'CamundaPlatform__UserAssignment', entries: [] },
+    ])
+    const entry = groups[0].entries.find(
+      (candidate: { id: string }) => candidate.id === 'tinyApprovalAssignee',
+    ) as { component: (props: { element: unknown }) => unknown }
+
+    entry.component({
+      element: {
+        businessObject: { get: (key: string) => (key === 'camunda:assignee' ? SAMPLE_ASSIGNEE : undefined) },
+      },
+    })
+    expect(TextFieldEntry).toHaveBeenLastCalledWith(
+      expect.objectContaining({ description: expect.stringContaining('示例默认审批人') }),
+    )
+
+    entry.component({ element: { businessObject: { get: () => '4711' } } })
+    expect(TextFieldEntry).toHaveBeenLastCalledWith(
+      expect.objectContaining({ description: expect.not.stringContaining('示例默认审批人') }),
+    )
   })
 
   it('leaves non-user-task elements untouched and writes through commandStack', async () => {

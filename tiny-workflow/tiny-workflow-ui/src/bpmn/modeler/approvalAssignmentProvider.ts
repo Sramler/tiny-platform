@@ -38,6 +38,18 @@ const LEGACY_ENTRY_IDS = new Set(['assignee', 'candidateGroups', 'candidateUsers
 const ASSIGNEE_ID = /^[1-9][0-9]{0,18}$/
 const ROLE_REF = /^platform-role:[1-9][0-9]{0,18}$/
 
+/**
+ * canonical 资源里的示例默认审批人。它不是配置锚点：审批人仍只由 *.bpmn 声明，
+ * 且部署期校验要求 assignee / candidateGroups 至少其一，运行态也按模型解析，
+ * 所以这个声明必须保留。这里只让设计者一眼看出「该换人了」。
+ */
+export const SAMPLE_ASSIGNEE = '3513'
+const ASSIGNEE_HINT =
+  '指定审批人的平台用户 ID（纯数字）。不能用 ${...} 表达式或账号名；' +
+  '提交人不能同时是审批人。留空表示按「候选组」的角色审批。'
+const SAMPLE_ASSIGNEE_HINT =
+  '当前是仓库示例默认审批人（3513），交付到新环境前请在这里替换为实际人员 id。'
+
 const NO_ROLE = { label: '不指定（用「处理用户」指定人员）', value: '' }
 
 export function createApprovalAssignmentProvider(services: ApprovalAssignmentServices) {
@@ -89,23 +101,26 @@ export function setModelProperty(
 function assigneeEntry(services: ApprovalAssignmentServices) {
   return {
     id: 'tinyApprovalAssignee',
-    component: (props: { element: unknown }) =>
-      TextFieldEntry({
+    component: (props: { element: unknown }) => {
+      const current = read(props.element, 'camunda:assignee') ?? ''
+      const description =
+        current.trim() === SAMPLE_ASSIGNEE ? SAMPLE_ASSIGNEE_HINT + ASSIGNEE_HINT : ASSIGNEE_HINT
+      return TextFieldEntry({
         element: props.element,
         id: 'tinyApprovalAssignee',
         label: '处理用户',
-        description:
-          '指定审批人的平台用户 ID（纯数字，例如 3513）。不能用 ${...} 表达式或账号名；提交人不能同时是审批人。留空表示按「候选组」的角色审批。',
-        getValue: () => read(props.element, 'camunda:assignee') ?? '',
+        description,
+        getValue: () => current,
         setValue: (value: string) =>
           setModelProperty(services.commandStack, props.element, 'camunda:assignee', value),
         validate: (value: string) => {
           if (!value) return null
           return ASSIGNEE_ID.test(value.trim())
             ? null
-            : '请填具体人员的数字 ID（如 3513），不支持表达式或账号名。'
+            : '请填具体人员的数字 ID，不支持表达式或账号名。'
         },
-      }),
+      })
+    },
     isEdited: isTextFieldEntryEdited,
   }
 }

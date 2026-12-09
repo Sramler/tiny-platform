@@ -4,9 +4,12 @@
 > 第 6 步的模型侧、后端侧、前端属性面板均已落地**（canonical 升级到 v4 骨架、恢复
 > `discardFlow` 逻辑删除出口、移除 `platform-reviewer-id` / `platform-candidate-role-id`
 > 配置锚点、审批人只由部署模型声明、设计器里可按「处理用户 / 候选组」配置）。
-> 后端门禁 **74 用例零失败**（第 12 节），前端定向单测 **5/5 通过**（第 13 节）。
-> **仅剩运行态收口**：重部署新 canonical 并处理库里唯一活跃 v4 实例、去掉 canonical
-> 里写死的 `assignee="3513"` 默认值、清理 11.1 末尾三处测试死代码。
+> 后端门禁 **74 用例零失败**（第 12 节），前端定向单测 **6/6 通过**（第 13 节）。
+> **运行态已用新 class 重启验证**（14:39，PID 72941，v6 自动部署，3513 待办 200，
+> 0 条启动异常）；库里唯一活跃 v4 实例按 14:33 拍板**不物理迁移**，靠
+> `reviewerDeclaration()` 回退到带声明的 v6 生效。
+> `assignee="3513"` 按 14:41 拍板**保留为示例默认值**（面板提示 + XML 注释已标注，
+> 理由见 12.4 / 13.6）。仅剩 11.1 末尾死代码清单复核后的单项可选清理（见 12.5）。
 > **拍板（2026-12-09 10:02）**：属性面板「指定人员」生成 `camunda:assignee`（选 A）。
 > 已落地：2a（assignee / candidateUsers / `platform-role:<id>` 解析与部署期规则）、
 > formKey 与 10.3 修订、2b（v4 骨架校验 SPI 按 processKey 分发 + 接入部署期门禁）、
@@ -783,19 +786,30 @@ create 之前到达的 assignment 仍被拒（单测覆盖）。
 
 ### 12.4 边界（对用户说清）
 
-- **前端属性面板已在第 13 节落地**，但 `camunda:assignee="3513"` 仍是写死在
-  canonical 资源里的默认样例（dev 审批人 id）。面板可以改它，但仓库默认值会让所有
-  环境都先用同一人；下一步应去掉这个默认值、由设计者显式配置。
-- 库里 v4 的 1 个活跃实例仍绑定旧定义；`reviewerDeclaration` 的回退路径覆盖它，
-  但**没有物理迁移或重部署**。
-- 11.1 末尾列的三处测试死代码仍未清理。
+- **`camunda:assignee="3513"` 按 14:41 拍板保留为示例默认值**，不做删除。它是模型
+  声明、不是配置锚点：审批人仍只由 `*.bpmn` 决定。不能删的硬约束有两条——
+  ① canonical 带 `tp:*` 元数据，部署期规则 `!assigned && candidateGroups.isEmpty()
+  && hasTpMetadata` 判 **error**；② 删掉后库里 v4 与 v6 都没有审批人声明，
+  `reviewerDeclaration()` 的 fallback 找不到带声明的定义，提交会全部 `rejected()`。
+  现由属性面板在值等于 3513 时提示「替换为实际人员 id」，并在 canonical XML 的
+  review 节点上方注释说明；交付到新环境时由设计者显式改。
+- 库里 v4 的 1 个活跃实例仍绑定旧定义，**按 14:33 拍板不物理迁移**。14:39 重启后
+  v6 已自动部署并成为带声明的当前可信定义，部署字节实查 v4 = 无 assignee / 无
+  candidateGroups / 无 discardFlow、v6 = 有 assignee / 有 discardFlow，
+  所以回退路径在运行态**真实生效，不是死代码**。
+- 11.1 末尾三项「死代码」经复核两项已不成立（见 12.5），仅剩一项可选。
 
 ### 12.5 剩余顺序（第 13 节之后）
 
-1. 运行态：用新代码重启后端、重部署新 canonical，并收口库里唯一活跃 v4 实例
-   （当前回退路径已覆盖功能，是否物理迁移需单独拍板）。
-2. 去掉 canonical 里写死的 `assignee="3513"`，改为由属性面板生成。
-3. 低风险清理：11.1 末尾三项死代码。
+1. ~~运行态重启~~：**已完成**（14:39，PID 72941，31.2s，health 401，0 条启动异常，
+   新 canonical 自动部署为 v6，3513 待办 200）。活跃 v4 实例按拍板不物理迁移。
+2. ~~去掉 `assignee="3513"`~~：**改为保留为示例默认值**（14:41 拍板），理由见 12.4
+   与 13.6；面板提示与 XML 注释已落地。
+3. 11.1 末尾三项「死代码」重新评估：`Result.lifecycle` 被
+   `JdbcNativeDemoUsageRows.transitionHeld` 真实消费；`discard()` 里的
+   `documentDiscard=true` 现在被 v6 的 `discardFlow` 消费——两者都不是死代码。
+   仅 `notify(DelegateTask)` 的 `EVENTNAME_COMPLETE` / WITHDRAW 分支可能可删，
+   但删它要动 adapter、重跑门禁并再重启一轮，单独排期，不在本轮动刚重启的后端。
 
 ---
 
@@ -858,3 +872,23 @@ create 之前到达的 assignment 仍被拒（单测覆盖）。
   需要后端提供分页/全量选项或另加一个搜索 entry（第 9 章阶段 3 范围）。
 - `camunda:formKey` 仍走官方 Camunda 分组，未纳入本批；部署期已要求非空。
 - 属性面板改动只写到 `tiny-workflow-ui` 源码，主应用需重新构建/热更新才能看到。
+
+### 13.6 示例默认审批人的处置（拍板 2026-12-09 14:41）
+
+结论：**保留 `camunda:assignee="3513"`，不删除**，理由是 12.4 的两条硬约束
+（部署期判 error、运行态 fallback 断链）。它不是「写死在配置里」：审批人已经
+只由 `*.bpmn` 声明、属性面板可改，剩下的只是「仓库示例默认值」问题。
+
+落地：
+
+- `approvalAssignmentProvider.ts:36` 定义 `SAMPLE_ASSIGNEE = '3513'`；
+  `assigneeEntry()` 在 `camunda:assignee` 等于该值时，把字段说明换成
+  「当前是仓库示例默认审批人（3513），交付到新环境前请在这里替换为实际人员 id」，
+  换成其它值后恢复常规说明。
+- `processes/demo-usage-approval.bpmn` 的 `review` 节点上方加注释，写明
+  「该声明必须保留：部署期校验要求 assignee / candidateGroups 至少其一，
+  运行态 `readReviewerDeclaration()` 也只从已部署模型解析审批人」。
+- `createModeler.test.ts` 新增一例，验证示例值触发提示、非示例值不触发。
+
+注：canonical 资源因注释字节变化，下次构建/重启会自动部署为 v7（合规，
+仅注释差异）；库里 v6 已是当前可信定义，活跃 v4 实例仍不迁移。

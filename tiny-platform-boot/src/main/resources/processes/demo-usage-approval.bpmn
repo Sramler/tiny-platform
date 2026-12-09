@@ -28,7 +28,10 @@
       <conditionExpression xsi:type="tFormalExpression">${documentDiscard == true}</conditionExpression>
     </sequenceFlow>
     <endEvent id="discarded" name="已删除"/>
-    <!-- 审批人由模型声明：属性面板「处理用户」写人员 id，或「候选组」写 platform-role:<id> -->
+    <!-- 审批人由模型声明：属性面板「处理用户」写人员 id，或「候选组」写 platform-role:<id>。
+         3513 是仓库示例默认审批人（dev 账号），交付到新环境前请在属性面板里替换为实际人员 id。
+         该声明必须保留：部署期校验要求 assignee / candidateGroups 至少其一，
+         运行态 readReviewerDeclaration() 也只从已部署模型解析审批人，不再读任何配置。 -->
     <userTask id="review" name="审核单据" camunda:formKey="forms/document/review" camunda:assignee="3513">
       <extensionElements>
         <camunda:taskListener event="create" delegateExpression="${demoUsageApprovalWorkflow}"/>
