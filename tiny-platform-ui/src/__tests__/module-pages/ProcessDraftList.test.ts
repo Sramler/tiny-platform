@@ -13,6 +13,10 @@ const processModelApiMocks = vi.hoisted(() => ({
   deleteModel: vi.fn(),
 }))
 
+const processApiMocks = vi.hoisted(() => ({
+  getProcessDefinitions: vi.fn(),
+}))
+
 const messageMocks = vi.hoisted(() => ({
   error: vi.fn(),
   success: vi.fn(),
@@ -25,6 +29,7 @@ const modalMocks = vi.hoisted(() => ({
 
 vi.mock('@tiny-platform/workflow-ui/api', () => ({
   processModelApi: processModelApiMocks,
+  processApi: processApiMocks,
 }))
 
 vi.mock('@tiny-platform/workflow-ui/modeler', () => ({
@@ -263,6 +268,7 @@ describe('ProcessDraftList.vue', () => {
       message: '部署成功',
     })
     processModelApiMocks.deleteModel.mockResolvedValue(undefined)
+    processApiMocks.getProcessDefinitions.mockResolvedValue(page([]))
   })
 
   it('does not fetch an unselected draft tab or expose its write operations', async () => {
@@ -299,6 +305,49 @@ describe('ProcessDraftList.vue', () => {
     await confirmation.onOk()
     expect(processModelApiMocks.deleteModel).not.toHaveBeenCalled()
     expect(messageMocks.warning).toHaveBeenCalledWith('授权视图已变化，请重新确认')
+  })
+
+  it('renders the highest engine definition version when no design row is current', async () => {
+    // Classpath auto-deployment (v6) has no process_model row: currentDeploymentId is null
+    // and matching definitions by deployment id would hide the real runtime version.
+    const historical = {
+      ...expenseV1,
+      modelKey: 'tiny_demo_usage_approval',
+      name: '单据审批生命周期',
+      runtimeState: 'HISTORICAL_DEPLOYED' as const,
+    }
+    processModelApiMocks.listModelGroups.mockResolvedValue(page([{
+      modelKey: 'tiny_demo_usage_approval',
+      name: '单据审批生命周期',
+      scopeType: 'TENANT',
+      recordTenantId: '11',
+      latestVersion: 2,
+      latestDesignVersion: 2,
+      latestStatus: 'DEPLOYED',
+      currentRuntimeVersion: null,
+      currentDeploymentId: null,
+      hasUndeployedChanges: null,
+      versionCount: 1,
+      updatedAt: '2026-12-09T14:39:34',
+      updatedBy: 'alice',
+      latestModel: historical,
+      versions: [historical],
+    }]))
+    processApiMocks.getProcessDefinitions.mockResolvedValue({
+      content: [
+        { id: 'pd-4', key: 'tiny_demo_usage_approval', name: '单据审批生命周期', version: 4, deploymentId: 'dep-v4', allowedActions: [] },
+        { id: 'pd-6', key: 'tiny_demo_usage_approval', name: '单据审批生命周期', version: 6, deploymentId: 'dep-v6', allowedActions: [] },
+      ],
+      totalElements: 2,
+      number: 0,
+      size: 100,
+    })
+    const wrapper = mountDraftList()
+    await flushPromises()
+
+    expect(processApiMocks.getProcessDefinitions).toHaveBeenCalled()
+    expect(wrapper.text()).toContain('v6')
+    expect(wrapper.text()).not.toContain('部署版本不可见')
   })
 
   it('should load and render process model drafts', async () => {

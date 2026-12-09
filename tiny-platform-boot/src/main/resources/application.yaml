@@ -164,6 +164,9 @@ authentication:
 # Camunda BPM 配置
 camunda:
   bpm:
+    # 运行时流程定义事实源：classpath processes/*.bpmn 由 SpringAutoDeployment
+    # 在启动时部署到 ACT_RE_PROCDEF（v5/v6），不写 process_model 草稿表；
+    # 当前生效版本以 ACT_RE_PROCDEF 为准，详见文档 §17。
     #admin-user:
     #  id: admin
     #  password: admin

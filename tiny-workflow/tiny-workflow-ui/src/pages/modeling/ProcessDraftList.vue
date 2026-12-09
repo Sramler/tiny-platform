@@ -585,19 +585,25 @@ async function loadModels() {
 }
 
 async function loadDeployedDefinitionVersions(generation: number) {
-  const groupsByDeployment = new Map(draftGroups.value
-    .filter(group => group.currentDeploymentId && !group.deployedDefinitionVersion)
-    .map(group => [group.currentDeploymentId, group]))
-  if (!groupsByDeployment.size) return
+  // Runtime truth is ACT_RE_PROCDEF (GET /process/definitions), matched by process key.
+  // Classpath auto-deployments have no process_model row, so matching currentDeploymentId
+  // would hide the real runtime version (v6). Keep the highest engine version per key.
+  const groupsByKey = new Map(draftGroups.value
+    .filter(group => !group.deployedDefinitionVersion)
+    .map(group => [group.modelKey, group]))
+  if (!groupsByKey.size) return
   try {
-    for (let page = 0; groupsByDeployment.size; page++) {
+    for (let page = 0; ; page++) {
       const definitions = await processApi.getProcessDefinitions({ page, size: 100 })
       if (disposed || generation !== requestGeneration || !presentation.visible('process-definition')) return
       for (const definition of definitions.content) {
-        const group = groupsByDeployment.get(definition.deploymentId)
-        if (group?.modelKey !== definition.key) continue
-        group.deployedDefinitionVersion = definition.version
-        groupsByDeployment.delete(definition.deploymentId)
+        const group = groupsByKey.get(definition.key)
+        if (!group) continue
+        const known = group.deployedDefinitionVersion
+        if (known === undefined || known === null || definition.version > known) {
+          group.deployedDefinitionVersion = definition.version
+          if (group.currentRuntimeVersion == null) group.currentRuntimeVersion = definition.version
+        }
       }
       if (!definitions.content.length || (definitions.number + 1) * definitions.size >= definitions.totalElements) return
     }

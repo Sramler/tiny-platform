@@ -93,9 +93,15 @@ public final class WorkflowModelQueryExecutor implements ProcessModelQueries {
 
     private static final String COLUMNS="id,model_key,name,description,scope_type,tenant_id,status,version,validation_status,"
         +"deployment_id,process_definition_id,process_definition_key,process_definition_version,created_by,created_at,updated_by,updated_at,deployed_by,deployed_at,lock_version";
-    private static final String CURRENT_RUNTIME="CASE WHEN m0.id=(SELECT r.id FROM process_model r WHERE r.scope_type=m0.scope_type AND r.normalized_tenant_id=m0.normalized_tenant_id AND BINARY r.scope_type=BINARY m0.scope_type AND r.tenant_id <=> m0.tenant_id "
-        +"AND r.model_key=m0.model_key AND BINARY r.model_key=BINARY m0.model_key AND BINARY r.status=BINARY 'DEPLOYED' AND COALESCE(r.deployment_id,'')<>'' "
-        +"ORDER BY r.deployed_at DESC,r.process_definition_version DESC,r.version DESC,r.id DESC LIMIT 1) THEN 1 ELSE 0 END";
+    // Runtime truth is the engine's ACT_RE_PROCDEF, not process_model.deployed_at. A design
+    // row is CURRENT_RUNTIME only when its deployment produced the highest active engine
+    // version for that key. Classpath auto-deployments (v5/v6) have no process_model row,
+    // so no design row is mislabelled as current; the UI reads engine versions separately.
+    private static final String CURRENT_RUNTIME="CASE WHEN COALESCE(m0.deployment_id,'')<>'' AND EXISTS ("
+        +"SELECT 1 FROM ACT_RE_PROCDEF p WHERE p.DEPLOYMENT_ID_=m0.deployment_id AND BINARY p.KEY_=BINARY m0.model_key "
+        +"AND p.SUSPENSION_STATE_=1 AND p.VERSION_=(SELECT MAX(p2.VERSION_) FROM ACT_RE_PROCDEF p2 "
+        +"WHERE BINARY p2.KEY_=BINARY m0.model_key AND p2.TENANT_ID_ <=> p.TENANT_ID_ AND p2.SUSPENSION_STATE_=1)) "
+        +"THEN 1 ELSE 0 END";
     private static final String TABLE="(SELECT "+COLUMNS+",CAST(id AS CHAR) AS model_id,"
         +"CASE WHEN COALESCE(deployment_id,'')<>'' OR COALESCE(process_definition_id,'')<>'' THEN 1 ELSE 0 END AS deployed,"+CURRENT_RUNTIME+" AS current_runtime FROM process_model m0 WHERE m0.scope_type=:scope AND m0.normalized_tenant_id=:normalizedTenant) m";
     private static final SqlPolicyQueryCompiler.Bindings BINDINGS=new SqlPolicyQueryCompiler.Bindings("m.tenant_id",Map.of(

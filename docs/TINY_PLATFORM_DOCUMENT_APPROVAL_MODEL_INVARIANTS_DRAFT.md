@@ -1281,3 +1281,62 @@ symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式�
 - **活跃 v4 单据实例**仍未迁移（按既有拍板）。
 - 提交后曾需一次真实重启以加载 adapter 改动；该重启已在 18:37 完成，
   是与本次提交分离的独立一轮。
+
+## 17. 运行时定义单一事实源（P0 / P1 收口，2026-12-09）
+
+### 17.1 事实
+
+- 当前生效定义是 `tiny_demo_usage_approval` **v6**（`ACT_RE_PROCDEF` 最高版本，
+  deployment `4bc24866-f39b-11f1-bc86-020000000000`，2026-12-09 14:39:34），
+  由 classpath **`SpringAutoDeployment`** 产生。21:32 重启未升版：资源字节未变，
+  Camunda 不重复部署。
+- v1/v2/v5/v6 的 `ACT_RE_DEPLOYMENT.SOURCE_` 为 NULL、`NAME_=SpringAutoDeployment`；
+  v3/v4 为 `SAVED_MODEL`（治理轨 `POST /process/models/{id}/deploy`）。
+- `process_model` 里该 key 只有 id=54(v3)、55(v4) 两条，**没有 v5/v6**；
+  `process_definition_id` / `process_definition_version` 全为 NULL ——
+  治理轨 `ProcessModelService.deploy` 只回填 `deployment_id` + `process_definition_key`。
+
+### 17.2 本轮修复（P1）
+
+- `WorkflowModelQueryExecutor.CURRENT_RUNTIME` 不再按 `process_model.deployed_at DESC`
+  取第一条，改为：只有当某设计稿的 `deployment_id` 在 `ACT_RE_PROCDEF` 里对应
+  **该 key 最高 active 版本**时才标 `CURRENT_RUNTIME`。v3/v4 因此降为
+  `HISTORICAL_DEPLOYED`，`groups()` 的 `visible_runtime` / `visible_deployment`
+  不再误标 v4 为当前运行。
+- 前端 `ProcessDraftList.loadDeployedDefinitionVersions` 不再按
+  `currentDeploymentId` 匹配引擎定义（v6 没有 `process_model` 行，永远匹配不到），
+  改为按 `modelKey` 从 `GET /process/definitions` 取**最高版本**，
+  「当前运行」列因此显示 `v6`；同时避免 `currentRuntimeVersion=null`
+  触发「部署平台模板」误判需要重新部署。
+- **运行时版本唯一事实源 = `ACT_RE_PROCDEF`**；`process_model` 只表示设计态与发布记录。
+
+### 17.3 P0 标注（部署通道未收敛前）
+
+- **禁止**从设计器对 `tiny_demo_usage_approval` 新建草稿版本并执行
+  `POST /process/models/{id}/deploy`：会生成 v7，`findDefinition()` 按版本倒序
+  会选中它顶掉 v6。现有 `canDeleteDraft()` 已拦住「直接重新部署 id=55」
+  （DEPLOYED 且 `deployment_id` 非空），但拦不住「新建版本再部署」。
+- classpath `processes/demo-usage-approval.bpmn` 仍是当前唯一可信源；
+  `application.yaml` 未显式声明自动部署策略（starter 默认行为）。
+- 旧定义不可挂起/删除：v4 上仍有 ACTIVE 实例 400144。
+
+### 17.4 留待 P2 / P3（本轮未做）
+
+- **P2 部署通道收敛**：显式收敛 `SpringAutoDeployment`，让所有新版本走
+  `/validate` → `/deploy`；在部署回执里回填 `process_definition_id` /
+  `process_definition_version`，并加「运行时定义来源不是治理轨时拒绝设计器部署」
+  的通用守卫。本轮按「不动部署链路」原则不扩面，避免两次改动同一条链。
+- **P2 门禁前置**：`DemoUsageApprovalModelInvariants` / `verifiesSkeleton`
+  由运行时过滤提升为部署前置校验。
+- **P3 清理**：3 个 ACTIVE 测试残留实例走 `discard()`；
+  `process_definition_version` 二选一（回填或删列，走 liquibase）。
+- 表结构/字段变更只走 `db/changelog/db.changelog-master.yaml`；
+  不手写 SQL、不改 `ACT_*`（自定义 fork + `schema-update:false`）。
+
+### 17.5 回归基线
+
+- 新建单据仍绑 `tiny_demo_usage_approval:6:…`；
+  `GET /process/models/groups` 不再出现 `currentRuntimeVersion=2`；
+  `GET /process/definitions` 最高版本 6；PBAC 审批链路（1481 建单 /
+  3513 APPROVE）不受影响。
+- dev 后端由 IntelliJ IDEA 调试方式启动（PID 92509），运行时回归需重启后执行。
