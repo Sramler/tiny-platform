@@ -23,6 +23,7 @@
     "preview:prod": "vite preview --mode production",
     "type-check": "vue-tsc --build",
     "test:unit": "vitest run",
+    "test:unit:workflow-ui": "vitest run --config vitest.workflow-ui.config.mjs",
     "test:unit:coverage": "vitest run --coverage.enabled true --coverage.provider v8 --coverage.reporter=text-summary --coverage.reporter=json-summary",
     "test:unit:coverage:scheduling": "VITEST_SCHEDULING_COVERAGE=1 vitest run src/__tests__/module-pages/Chain.test.ts src/__tests__/module-pages/ChainDetail.test.ts src/__tests__/module-pages/ChainHistory.test.ts src/__tests__/module-pages/SchedulingTask.test.ts src/__tests__/module-pages/TaskType.test.ts src/__tests__/module-pages/Audit.test.ts src/api/scheduling.test.ts src/api/schedulingIdempotency.test.ts --coverage.enabled true --coverage.provider v8 --coverage.reporter=text-summary --coverage.reporter=json-summary --coverage.reportsDirectory coverage/scheduling",
     "test:unit:watch": "vitest",

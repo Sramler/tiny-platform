@@ -855,6 +855,24 @@ onMounted(async () => {
             value: `platform-role:${role.id}`,
           }))
       },
+      // 「处理用户」旁的搜索选择器：后端 GET /platform/users/reference-options 要求
+      // 非空 keyword、最多 20 条，因此做成按需搜索而非全量下拉。选中项最终写入
+      // camunda:assignee 的仍是纯数字 ID；接口不可用时搜索框降级提示，手填 ID 不受影响。
+      searchApprovalUsers: async (keyword: string) => {
+        const trimmed = keyword.trim()
+        if (!trimmed) return []
+        const users = await workflowRequest.get<
+          Array<{ userId: string | number; username?: string; displayName?: string }>
+        >('/platform/users/reference-options', { params: { keyword: trimmed } })
+        return (users ?? [])
+          .filter((user) => /^[1-9][0-9]{0,18}$/.test(String(user.userId)))
+          .map((user) => {
+            const id = String(user.userId)
+            const name = user.displayName || user.username || id
+            const account = user.username && user.username !== name ? `（${user.username}）` : ''
+            return { label: `${name}${account} · ID ${id}`, value: id }
+          })
+      },
       onDirtyChange: (dirty) => {
         if(disposed || generation!==authorityGeneration) return
         isModelDirty.value = dirty

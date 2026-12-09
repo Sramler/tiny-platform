@@ -157,6 +157,7 @@ export async function createModeler(
 /**
  * 用低优先级 provider 覆盖官方 Camunda Platform 的「用户分配」分组。
  * 角色选项异步拉取后 push 进同一个数组，下拉每次渲染重新读取，不阻塞建模器初始化。
+ * 人员搜索是按需触发的函数，直接透传给 provider，不在初始化时发请求。
  */
 function registerApprovalAssignmentProvider(
   rawModeler: BpmnModelerLike,
@@ -188,7 +189,11 @@ function registerApprovalAssignmentProvider(
 
   propertiesPanel.registerProvider(
     APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY,
-    createApprovalAssignmentProvider({ commandStack, roles }),
+    createApprovalAssignmentProvider({
+      commandStack,
+      roles,
+      searchApprovalUsers: options.searchApprovalUsers,
+    }),
   )
 }
 

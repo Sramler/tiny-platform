@@ -539,7 +539,10 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
             case "withdrawn", "withdrawReturned" -> Status.OPEN;
             default -> throw rejected();
         };
-        if ((!invocation.completedTask && !invocation.interruptingReview) || invocation.outcome != null
+        // v4 withdraws by interrupting the review task with a message event (delete), never by
+        // completing it. The legacy "task completed -> allow outcome" arm was unreachable and
+        // has been removed; only an interrupting review may reach an outcome node here.
+        if (!invocation.interruptingReview || invocation.outcome != null
                 || outcome != invocation.command.transition().destination()) throw rejected();
         invocation.outcome = outcome;
     }
@@ -580,11 +583,11 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         if (TaskListener.EVENTNAME_ASSIGNMENT.equals(task.getEventName())) {
             if (invocation.reviewer == null || !invocation.reviewer.equals(task.getAssignee())
                     || invocation.command.transition() != Transition.SUBMIT) throw rejected();
-        } else if (TaskListener.EVENTNAME_COMPLETE.equals(task.getEventName())) {
-            if (!Transition.WITHDRAW.name().equals(task.getVariable(DECISION))) throw rejected();
-            invocation.completedTask = true;
-        } else if (!invocation.completedTask && !(invocation.interruptingReview
+        } else if (!(invocation.interruptingReview
                 && TaskListener.EVENTNAME_DELETE.equals(task.getEventName()))) {
+            // v4 withdraws by interrupting the review task with a message event (delete). The
+            // legacy "complete with documentDecision=WITHDRAW" arm was unreachable inside an
+            // adapter invocation and has been removed; every other event here is denied.
             throw rejected();
         }
     }
@@ -681,7 +684,7 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         String reviewer;
         Long role;
         boolean started;
-        boolean completedTask;
+        /** Set when advance() withdraws via a message boundary event, which deletes the review task. */
         boolean interruptingReview;
         Status outcome;
 

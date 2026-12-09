@@ -8,6 +8,7 @@
  * 这里用低优先级 provider 在官方分组之后执行（getGroups 返回的是 groups updater，
  * 见 @bpmn-io/properties-panel 5.65 的行为），把三个裸文本框换成产品化字段：
  *   - 处理用户 -> camunda:assignee，只接受具体人员数字 ID
+ *   - 搜索人员 -> 自定义远程搜索 entry，把姓名/账号映射成上面那个数字 ID
  *   - 候选组   -> camunda:candidateGroups，只接受 platform-role:<id>，选项来自 /sys/roles/all
  *   - 候选用户 -> 置灰，明确第一版不支持（部署期判 error）
  * 其余官方条目（到期日期 / 跟进日期 / 权重）保留。
@@ -21,13 +22,25 @@ import {
   isSelectEntryEdited,
   isTextFieldEntryEdited,
 } from '@bpmn-io/properties-panel'
+import { useService } from 'bpmn-js-properties-panel'
 
-import type { ApprovalRoleOption } from './modelerTypes'
+import { ASSIGNEE_ID, setModelProperty, type ApprovalAssignmentCommandStack } from './approvalAssignmentWrite'
+import { createUserSearchEntry } from './approvalUserSearchEntry'
+import type { ApprovalRoleOption, ApprovalUserOption } from './modelerTypes'
+
+// 保持原有单测/宿主的 import 路径不变：写入原语已抽到独立模块便于脱离 Preact 单测。
+export { setModelProperty, selectApprovalUser } from './approvalAssignmentWrite'
 
 export interface ApprovalAssignmentServices {
-  commandStack: { execute(command: string, context: Record<string, unknown>): void }
+  commandStack: ApprovalAssignmentCommandStack
   /** 可变数组：宿主异步拉到角色后 push 进来，下拉每次渲染重新读取。 */
   roles: ApprovalRoleOption[]
+  /**
+   * 宿主注入的远程人员搜索。GET /platform/users/reference-options 要求非空 keyword、
+   * 最多返回 20 条，所以这里做成搜索选择器而非全量下拉。未注入时搜索框给出降级提示，
+   * 「处理用户」仍可直接填数字 ID。
+   */
+  searchApprovalUsers?: (keyword: string) => Promise<ApprovalUserOption[]>
 }
 
 /** 小于官方 CamundaPlatform provider 的 500，保证本 updater 最后执行、能覆盖它的分组。 */
@@ -35,7 +48,6 @@ export const APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY = 400
 
 const OFFICIAL_GROUP_ID = 'CamundaPlatform__UserAssignment'
 const LEGACY_ENTRY_IDS = new Set(['assignee', 'candidateGroups', 'candidateUsers'])
-const ASSIGNEE_ID = /^[1-9][0-9]{0,18}$/
 const ROLE_REF = /^platform-role:[1-9][0-9]{0,18}$/
 
 /**
@@ -46,11 +58,31 @@ const ROLE_REF = /^platform-role:[1-9][0-9]{0,18}$/
 export const SAMPLE_ASSIGNEE = '3513'
 const ASSIGNEE_HINT =
   '指定审批人的平台用户 ID（纯数字）。不能用 ${...} 表达式或账号名；' +
-  '提交人不能同时是审批人。留空表示按「候选组」的角色审批。'
+  '提交人不能同时是审批人。留空表示按「候选组」的角色审批。' +
+  '不知道 ID 时，用下面的「按姓名/账号搜索审批人」自动填入。'
 const SAMPLE_ASSIGNEE_HINT =
   '当前是仓库示例默认审批人（3513），交付到新环境前请在这里替换为实际人员 id。'
 
 const NO_ROLE = { label: '不指定（用「处理用户」指定人员）', value: '' }
+
+/**
+ * 官方 TextFieldEntry 内部的 Textfield 会无条件调用
+ * `useDebounce(onInput, debounce)`，`debounce` 必须由调用方传入；
+ * bpmn-js-properties-panel 的官方 entry 都是用
+ * `useService('debounceInput')` 从 DI 容器取的。
+ *
+ * 漏传时运行时报 `debounceFn is not a function`，并连带 Preact
+ * `insertBefore ... not a child` DOM 异常（该分组每个文本域各报一次）。
+ * 这里沿用同一个 DI 服务，保证与官方字段的防抖行为、延迟配置完全一致。
+ *
+ * 若宿主未注册 BpmnPropertiesPanelModule 导致取不到服务，降级为恒等函数：
+ * 输入即时提交而不是崩溃，本包在其它宿主里也能安全渲染。
+ * 注意这是 Preact hook，只能在 entry 的 component 顶层无条件调用。
+ */
+function approvalDebounce(): (callback: unknown) => unknown {
+  const debounce = useService('debounceInput')
+  return typeof debounce === 'function' ? debounce : (callback: unknown) => callback
+}
 
 export function createApprovalAssignmentProvider(services: ApprovalAssignmentServices) {
   return {
@@ -71,6 +103,7 @@ export function createApprovalAssignmentProvider(services: ApprovalAssignmentSer
             label: '审批分配',
             entries: [
               assigneeEntry(services),
+              createUserSearchEntry(services),
               candidateGroupEntry(services),
               candidateUsersEntry(services),
               ...kept,
@@ -82,26 +115,11 @@ export function createApprovalAssignmentProvider(services: ApprovalAssignmentSer
   }
 }
 
-/** 供单测直接验证：写入必须经过 commandStack，且空值要从 XML 移除属性。 */
-export function setModelProperty(
-  commandStack: ApprovalAssignmentServices['commandStack'],
-  element: unknown,
-  property: string,
-  value: string,
-): void {
-  const moddleElement = (element as { businessObject?: unknown } | undefined)?.businessObject ?? element
-  const trimmed = typeof value === 'string' ? value.trim() : value
-  commandStack.execute('element.updateModdleProperties', {
-    element,
-    moddleElement,
-    properties: { [property]: trimmed || undefined },
-  })
-}
-
 function assigneeEntry(services: ApprovalAssignmentServices) {
   return {
     id: 'tinyApprovalAssignee',
     component: (props: { element: unknown }) => {
+      const debounce = approvalDebounce()
       const current = read(props.element, 'camunda:assignee') ?? ''
       const description =
         current.trim() === SAMPLE_ASSIGNEE ? SAMPLE_ASSIGNEE_HINT + ASSIGNEE_HINT : ASSIGNEE_HINT
@@ -119,6 +137,7 @@ function assigneeEntry(services: ApprovalAssignmentServices) {
             ? null
             : '请填具体人员的数字 ID，不支持表达式或账号名。'
         },
+        debounce,
       })
     },
     isEdited: isTextFieldEntryEdited,
@@ -151,8 +170,9 @@ function candidateGroupEntry(services: ApprovalAssignmentServices) {
 function candidateUsersEntry(services: ApprovalAssignmentServices) {
   return {
     id: 'tinyApprovalCandidateUsers',
-    component: (props: { element: unknown }) =>
-      TextFieldEntry({
+    component: (props: { element: unknown }) => {
+      const debounce = approvalDebounce()
+      return TextFieldEntry({
         element: props.element,
         id: 'tinyApprovalCandidateUsers',
         label: '候选用户',
@@ -162,7 +182,9 @@ function candidateUsersEntry(services: ApprovalAssignmentServices) {
         setValue: (value: string) =>
           setModelProperty(services.commandStack, props.element, 'camunda:candidateUsers', value),
         disabled: true,
-      }),
+        debounce,
+      })
+    },
     isEdited: isTextFieldEntryEdited,
   }
 }

@@ -1212,6 +1212,11 @@ npm run test:unit -- src/views/process/modeling/ProcessDraftList.test.ts
 > `GET /sys/roles/all`（提前落地了 9.2 的一部分），「处理用户」因人员接口要求
 > 非空 keyword 而暂留文本框 + 数字 id 校验。验收记录见
 > [TINY_PLATFORM_DOCUMENT_APPROVAL_MODEL_INVARIANTS_DRAFT.md](TINY_PLATFORM_DOCUMENT_APPROVAL_MODEL_INVARIANTS_DRAFT.md) 第 13 节。
+>
+> **补充落地（2026-12-09 15:41）**：9.2 的「用户接 API」已补齐——属性面板新增
+> 「按姓名/账号搜索审批人」entry，按需调 `GET /platform/users/reference-options`、
+> 最多取 20 条、选中后回填纯数字 `camunda:assignee`；原文本框保留为直接编辑与
+> 离线降级入口。实现与验收见验收记录第 14 节。
 
 ### 8.2 字段落点
 
@@ -1219,12 +1224,19 @@ Camunda 7 原生字段：
 
 | UI 字段 | BPMN XML 字段 | 适用元素 | 第一批状态 |
 | --- | --- | --- | --- |
-| 处理用户 | `camunda:assignee` | `bpmn:UserTask` | 已落地，只收具体人员数字 id |
+| 处理用户 | `camunda:assignee` | `bpmn:UserTask` | 已落地，只收具体人员数字 id；另配搜索选择器（第 14 节）；自定义 entry 漏传 `debounce` 导致的运行时报错已修（主线草案第 15 节） |
 | 候选组 | `camunda:candidateGroups` | `bpmn:UserTask` | 已落地，角色下拉写 `platform-role:<id>` |
 | 候选用户 | `camunda:candidateUsers` | `bpmn:UserTask` | 已落地为**置灰只读**（10.3 判 error） |
 | 表单 Key | `camunda:formKey` | `bpmn:UserTask` / `bpmn:StartEvent` | 仍走官方 Camunda 分组，未纳入本批 |
 
 这些字段不使用 `tp:*`。
+
+> **补充落地（2026-12-09，验收记录第 16 节）**：workflow-ui 的属性面板单测已有
+> 正式入口 `tiny-platform-ui/vitest.workflow-ui.config.mjs` + `npm run
+> test:unit:workflow-ui`（5 文件 / 40 用例），不再依赖临时脚手架与 node_modules
+> symlink；主应用 `type-check` 三条命令已归零（补 ES2023 lib + 补
+> `@bpmn-io/properties-panel` 根模块 ambient 声明）；canonical bpmn 注释差异
+> 触发自动部署 v7 的隐患也已通过「挪注释回单行、字节与库里 v6 一致」消除。
 
 ### 8.3 自定义属性面板模块
 

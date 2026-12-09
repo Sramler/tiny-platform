@@ -41,6 +41,7 @@ vi.mock('bpmn-js-properties-panel', () => ({
   BpmnPropertiesPanelModule: {},
   BpmnPropertiesProviderModule: {},
   CamundaPlatformPropertiesProviderModule: {},
+  useService: vi.fn(),
 }))
 vi.mock('@bpmn-io/properties-panel', () => ({
   Group: vi.fn(),
@@ -169,6 +170,7 @@ describe('createModeler', () => {
     expect(result[0].label).toBe('审批分配')
     expect(result[0].entries.map((entry) => entry.id)).toEqual([
       'tinyApprovalAssignee',
+      'tinyApprovalUserSearch',
       'tinyApprovalCandidateGroup',
       'tinyApprovalCandidateUsers',
       'dueDate',

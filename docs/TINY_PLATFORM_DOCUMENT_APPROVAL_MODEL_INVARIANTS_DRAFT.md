@@ -868,8 +868,9 @@ create 之前到达的 assignment 仍被拒（单测覆盖）。
 ### 13.5 仍需注意
 
 - 人员接口 `GET /platform/users/reference-options` 要求非空 `keyword` 且最多返回 20 条，
-  所以「处理用户」第一版是带校验的文本输入，不是远程搜索下拉；若要做成搜索选择器，
-  需要后端提供分页/全量选项或另加一个搜索 entry（第 9 章阶段 3 范围）。
+  所以第一版把「处理用户」做成带校验的文本输入，不是全量下拉。远程搜索选择器已在
+  **第 14 节**落地：另加一个搜索 entry，按需调接口、最多取 20 条、选中后回填数字 ID；
+  原文本框保留，作为直接编辑与未注入搜索函数时的降级入口。
 - `camunda:formKey` 仍走官方 Camunda 分组，未纳入本批；部署期已要求非空。
 - 属性面板改动只写到 `tiny-workflow-ui` 源码，主应用需重新构建/热更新才能看到。
 
@@ -888,7 +889,387 @@ create 之前到达的 assignment 仍被拒（单测覆盖）。
 - `processes/demo-usage-approval.bpmn` 的 `review` 节点上方加注释，写明
   「该声明必须保留：部署期校验要求 assignee / candidateGroups 至少其一，
   运行态 `readReviewerDeclaration()` 也只从已部署模型解析审批人」。
+  （此 4 行注释已在 §16 走 A 时精简回单行，说明信息移到属性面板 hint 与本文档。）
 - `createModeler.test.ts` 新增一例，验证示例值触发提示、非示例值不触发。
 
-注：canonical 资源因注释字节变化，下次构建/重启会自动部署为 v7（合规，
-仅注释差异）；库里 v6 已是当前可信定义，活跃 v4 实例仍不迁移。
+注（历史状态，隐患已在 §16 消除）：canonical 资源当时因注释字节变化，曾在
+下次构建/重启自动部署为 v7（合规，仅注释差异）。§16 走 A 把注释改回单行，
+字节回到与库里 v6 一致，该隐患已消除。库里 v6 仍是当前可信定义，活跃 v4
+实例仍不迁移。
+
+---
+
+## 14. 第 7 步：三项收口（已落地，2026-12-09 15:41）
+
+### 14.1 范围（拍板 2026-12-09）
+
+用户拍板「三项都修改」。按上一轮显式约定，范围 = 第 13 节之后的 B 类三项小尾巴：
+
+1. 属性面板「处理用户」接入远程人员搜索选择器；
+2. `notify(DelegateTask)` 里 adapter invocation 分支的遗留死代码清理；
+3. 前端构建可见性验证/收口。
+
+**明确不在本轮**：C 的 v7 隐患（canonical 资源注释差异会在下次构建/重启触发
+自动部署 v7）。按约定先不动，单独拍板。
+
+### 14.2 改了什么
+
+下表中 `.../` = `tiny-workflow/tiny-workflow-ui/src/bpmn/modeler/`；
+`ProcessDesigner.vue` 在 `.../../pages/modeling/`。③ 是纯验证/收口，无源码改动。
+
+| 文件 | 改动 | 归属 |
+| --- | --- | --- |
+| `.../approvalAssignmentWrite.ts`（新增） | 把写模型原语从 Preact UI 抽离：`ASSIGNEE_ID` 校验、`setModelProperty()`、`selectApprovalUser()` | ① |
+| `.../approvalUserSearchEntry.ts`（新增） | 自定义搜索 entry：`h` + `useState/useRef`，请求序号丢弃过期响应，选中后回填纯数字 ID | ① |
+| `.../approvalAssignmentWrite.test.ts`（新增） | 15 例：合法/非法 ID、trim、空值移除、entry 元信息 | ① |
+| `.../approvalAssignmentProvider.ts` | 引入上述两个模块；entries 加 `tinyApprovalUserSearch`；`services` 加 `searchApprovalUsers`；重新导出旧符号保持宿主 import 路径不变 | ① |
+| `.../modelerTypes.ts` | 新增 `ApprovalUserOption`、`searchApprovalUsers?` | ① |
+| `.../createModeler.ts` | `searchApprovalUsers` 透传给 provider（按需触发，初始化不发请求） | ① |
+| `.../createModeler.test.ts` | entries 断言加 `tinyApprovalUserSearch` | ① |
+| `.../types/properties-panel.d.ts` | 补 `/preact`、`/preact/hooks` 最小 ambient 声明 | ① |
+| `pages/modeling/ProcessDesigner.vue` | 注入真实实现：`GET /platform/users/reference-options?keyword=`，过滤纯数字 ID，拼「姓名（账号）· ID」标签 | ① |
+| `DemoUsageApprovalWorkflowAdapter.java` | 删 `EVENTNAME_COMPLETE` / WITHDRAW 不可达分支与 `Invocation.completedTask`；`notify(DelegateExecution)` 收紧为只认中断路径 | ② |
+
+工作区共 **12 个文件**：7 个源码修改、3 个源码新增、2 个文档修改；
+临时脚手架 `tiny-platform-ui/.tmp-wf-vitest.config.mjs` 已在收口时删除，不进仓库。
+
+### 14.3 大白话
+
+**① 搜索选择器。** 以前设计器只给一个要背数字 ID 的文本框。现在下面多一个搜索框：
+输姓名或账号、点一下结果，自动把那个人的数字 ID 填进同一个 `camunda:assignee`。
+后端一次最多返回 20 条，所以是「搜了再选」不是「全量下拉」；关键词限 1–128 字符，
+连续搜索时旧响应会被丢掉，不会把过期结果盖回来。结果只认纯数字 ID，`${starter}`、
+账号名、`0`、`01`、负数、20 位以上都拒掉。没注入搜索函数或接口挂了会给出提示，
+但仍可直接在文本框填 ID——不把人卡死。审批人的真源依旧是 `*.bpmn` 里的数字 ID。
+
+**② 后端死代码清理。** v4 撤回是靠消息边界事件打断审核任务（delete），不是把任务
+complete 掉，所以 adapter invocation 里 `EVENTNAME_COMPLETE` / WITHDRAW 那两条分支
+永远走不到。删掉它们，只留 assignment 与「中断 review 的 delete」两条合法路径；
+PBAC 活代码（`active.get() == null` 分支里 complete 时写 `documentDecision`、
+`documentReturnReason`）一条没动。
+
+**③ 构建可见性。** 直接跑 `npm run build:dev` 会失败，但失败点是 Vite 清空
+`dist/assets` 时撞上沙箱的批量删除保护（310 个文件 > 阈值 50），不是编译不过：
+日志里已有 `✓ 7445 modules transformed`。换一个全新的空输出目录后正常产出。
+
+### 14.4 验收实录（2026-12-09 15:23–15:41）
+
+| 项 | 命令 | 结果 |
+| --- | --- | --- |
+| 后端顺序门禁 | `scripts/platform/mvn-platform-boot-gate-sequential.sh`，`JAVA_HOME=jdk-21.0.5` | `BUILD SUCCESS`，`GATE_EXIT=0` |
+| 后端相关用例 | 5 个测试类 | 36 run / 0 failures / 0 errors |
+| workflow-ui 单测 | 临时 vitest 配置跑 `src/**/*.test.ts` | 4 文件 / 34 用例全过（含新增 15 例） |
+| 主应用宿主单测 | `vitest run ProcessDesigner.test.ts Modeling.test.ts` | 2 文件 / 16 用例全过，基线保持 |
+| 前端打包 | `vite build --mode development --outDir /tmp/tiny-build-check-dist --emptyOutDir` | `✓ built in 3.20s`，294 个 assets + `index.html` |
+| 新增文件静态检查 | `oxlint -D correctness`（5 个 .ts） | 0 warnings / 0 errors |
+
+后端 5 个测试类明细：`DemoUsageApprovalWorkflowTest` 6、
+`DemoUsageApprovalDefinitionTrustTest` 7、`DemoUsageApprovalModelDeclaredAssigneeTest` 2、
+`DemoUsageApprovalAssignmentTimingTest` 9、`DemoUsageApprovalModelInvariantsTest` 12。
+
+### 14.5 `TS7016` 判定：历史基线，不是本轮回归
+
+主应用 `vue-tsc --build --force` 共 46 条错误：2 × TS2550、43 × TS7006、
+1 × TS7016。前 45 条全在 `packages/*` 历史文件；唯一指向本次改动的是
+
+```text
+node_modules/@tiny-platform/workflow-ui/src/bpmn/modeler/approvalAssignmentProvider.ts(24,8):
+error TS7016: Could not find a declaration file for module '@bpmn-io/properties-panel'.
+```
+
+判定依据（三条静态实证，不需要回滚对比）：
+
+1. `git show HEAD:.../approvalAssignmentProvider.ts` 显示改动前**已有完全相同**的
+   `import { SelectEntry, TextFieldEntry, ... } from '@bpmn-io/properties-panel'`；
+2. 主应用 `tsconfig.app.json` 的 include 只覆盖 `src/**/*`、`packages/**/*`，
+   **不含** `node_modules/@tiny-platform/workflow-ui/src/types/properties-panel.d.ts`；
+   workflow-ui 的 ambient `declare module` 是 `.d.ts`，不会被任何 `.ts` import。
+   用 TypeScript API 复核 `createProgram()`：`properties-panel.d.ts` 在主应用
+   program 中为 0 个，声明根本没生效；
+3. 本轮没改任何 tsconfig，也没移动/删掉该声明文件（`git diff` 显示 d.ts 只新增
+   22 行），所以产生这条错误的条件在 HEAD 与当前版本**完全一致**。
+
+结论：**HEAD 跑同一条命令也会得到同一条 TS7016**，属历史/环境基线，本轮不动。
+新增的 `approvalAssignmentWrite.ts` / `approvalUserSearchEntry.ts` 在主应用 program
+里零诊断，workflow-ui 独立 `vue-tsc` 也零错误指向它们。
+
+顺带查清一个细节：`@bpmn-io/properties-panel/preact` 实际落到包内 `preact/`
+目录，该目录自带 `src/index.d.ts`，所以主应用 tsc 不报它的 TS7016；workflow-ui
+没有本地 `node_modules`，独立 tsc 靠 `types/properties-panel.d.ts` 里新增的两条
+最小 ambient 声明才不报 TS2307——这两条声明是给「独立类型检查」用的，不是
+给主应用用的，保留。
+
+### 14.6 已知边界 / 本轮没做
+
+- workflow-ui 独立 `vue-tsc` 仍有 2 条 `TS2688`（`node`、`vite/client` 类型库），
+  原因是该包没有本地 `node_modules`，`types: ["vite/client", "node"]` 解析不到；
+  **不指向任何改动文件**，属环境基线。
+- 主应用 `type-check` 的 46 条历史错误（含上述 TS7016）未修，单独排期。
+- `.tmp-wf-vitest.config.mjs` 是本轮为跑 workflow-ui 单测临时搭的脚手架，
+  收口时**已删除**，不进仓库；复跑方式见 14.7。
+- **没有重启 dev 后端**：本轮 ② 只改源码、未触碰运行态 class 文件；如需让
+  运行中的 PID `72941` 加载新 adapter，要单独重启一轮（拍板项）。
+- C 的 v7 隐患未动；活跃 v4 实例仍靠 `reviewerDeclaration()` 回退 v6 生效。
+- 本轮**未提交**。
+
+### 14.7 workflow-ui 单测复跑方式（临时配置已删除）
+
+在 `tiny-platform-ui/` 下临时放一份等价的 `vitest` 配置，执行
+`npx vitest run --config <该文件>`，验完删掉。要点：`root` 指向主应用、
+`resolve.preserveSymlinks: true`、`server.fs.allow` 含仓库根、`test.include`
+指向 workflow-ui 的 `src/**/*.test.ts`，并把 `@tiny-platform/workflow-ui`
+与 `bpmn-js*` / `@bpmn-io/*` / `diagram-js*` 等 alias 到主应用 `node_modules`
+（否则从 workflow-ui 目录解析不到依赖）。
+
+```js
+import { defineConfig } from 'vitest/config'
+const ROOT = '<repo>/tiny-platform-ui'
+const UI_SRC = '<repo>/tiny-workflow/tiny-workflow-ui/src'
+const PACKAGES = ['@bpmn-io/properties-panel', 'bpmn-js-properties-panel',
+  'bpmn-js-i18n', 'bpmn-js', 'camunda-bpmn-moddle', 'diagram-js-minimap',
+  'diagram-js', 'min-dash', 'min-dom', 'classnames']
+export default defineConfig({
+  root: ROOT,
+  resolve: { preserveSymlinks: true, alias: [
+    { find: '@tiny-platform/workflow-ui', replacement: UI_SRC },
+    ...PACKAGES.map((p) => ({ find: p, replacement: ROOT + '/node_modules/' + p })),
+  ] },
+  server: { fs: { allow: ['<repo>'] } },
+  test: {
+    environment: 'jsdom', globals: true,
+    include: [UI_SRC + '/**/*.test.ts'], css: false,
+    server: { deps: { inline: [
+      /@tiny-platform\/workflow-ui/, /bpmn-js/, /diagram-js/,
+      /camunda-bpmn-moddle/, /@bpmn-io\/properties-panel/,
+    ] } },
+  },
+})
+```
+
+### 14.8 下一步 + 拍板项
+
+**下一步（默认动作）**：把 12 个文件的改动提交到当前分支，提交信息按
+「改了哪几行」写清；提交不动运行态。
+
+**需要你拍板的三件**：
+
+1. 直接提交，还是先补一轮「重启 dev 后端 + 完整链路验证」再提交？
+   （② 改了 adapter 源码，运行中的 PID `72941` 仍是旧 class。）
+2. 主应用 `TS7016` 与另外 45 条历史 `type-check` 错误是否单独排期修？
+   本轮按历史基线不动。
+3. C 的 v7 隐患（canonical 注释差异 → 下次构建/重启自动部署 v7）现在处理，
+   还是继续按约定搁置？
+
+**一个可选项**：是否给 workflow-ui 补一个**正式**测试入口（把 14.7 的临时配置
+正式化 + `package.json` 加 script），让新增的 15 例单测不依赖临时脚手架。
+
+---
+
+## 15. 属性面板运行时报错修复（`debounceFn is not a function`）
+
+用户拍板「修」，本轮把浏览器里稳定复现的属性面板报错收干净。**这一节同时更正
+14.8 / 上一轮口头判断里的错误结论**，以本节实测为准。
+
+### 15.1 现象
+
+在「审核测试单据」（设计器 `modelId=55`）里选中 `review` 节点、点开「执行监听器」
+分组，控制台报：
+
+```text
+Uncaught (in promise) NotFoundError: Failed to execute 'insertBefore' on 'Node':
+  The node before which the new node is to be inserted is not a child of this node.
+index.esm.js?v=5c8c790d:583 Uncaught (in promise) TypeError: debounceFn is not a function
+```
+
+用户补充「没碰但是有数据」：执行监听器分组里已配置条目，展开时每条都要渲染。
+
+### 15.2 根因（实测证据链，非推理）
+
+1. 堆栈：`useDebounce`（`@bpmn-io/properties-panel/dist/index.esm.js:583`）
+   ← `Textfield`（同文件 `:4385`）← Preact。`useDebounce(callback, debounceFn)`
+   直接执行 `debounceFn(callback)`，所以 `debounceFn` 不是函数就炸。
+2. `Textfield` 的 `debounce` 是 props，来自 `TextfieldEntry`（`:4483`）向下传递
+   （`:4524` 有 `debounce: debounce`）。`bpmn-js-properties-panel` 的 88 处
+   `TextFieldEntry({...})` 调用**全部**传了 `debounce`，官方组件没问题。
+3. 给 `Textfield` 注入日志实测：唯二拿到 `debounce === undefined` 的字段是
+   **`tinyApprovalAssignee`**（我们自己的「处理用户」）。
+4. 回溯源码：`approvalAssignmentProvider.ts` 的 `assigneeEntry` 与
+   `candidateUsersEntry` 两处 `TextFieldEntry({...})` **漏传 `debounce`**。
+   官方 entry 用 `useService('debounceInput')` 从 DI 取工厂函数，我们没接。
+5. 排除项（逐个实测否定，避免误修）：
+   - 不是 DI 缺服务：`injector.get('debounceInput', false)` 返回 **function**，
+     `useService('debounceInput')` 10 次调用全返回 `function debounce$1(fn)`。
+   - 不是 context 断裂：给默认 `getService(){return null}` 打标记后调用 0 次，
+     真实 `injector.get(...)` 路径 46 次。
+   - 不是两份 Preact 实例：浏览器确实加载了内嵌 `/preact/*` 与顶层
+     `node_modules/preact/*` 两份，但把顶层请求 alias 到内嵌后报错依旧，
+     且 bpmn 面板所有模块（含我们新增的搜索组件）都只用内嵌实例。
+   - 不是 HMR 残留 / dev server 缓存：硬刷新、reload、清 route 后稳定复现。
+6. `insertBefore` 是同一轮渲染崩掉的连带反应：Preact 从
+   `CamundaPlatform__UserAssignment` 分组开始渲染失败，后面 6 个分组
+   （Form / TaskListener / Input / Output 等）连带没渲染出来；展开执行监听器
+   又触发一轮渲染，所以用户是在点它时看到的报错。
+7. **A/B 结论更正**：上一轮把 12 个改动 stash 回 HEAD 对比，HEAD 也报同一条错，
+   当时判断为「第三方库集成历史缺陷、非本轮引入、单独排期」。**这个判断错了**——
+   HEAD 里本来就有 `approvalAssignmentProvider.ts`（属性面板产品化那轮落地的），
+   缺陷从那时就存在；A/B 对比的是「三项小尾巴」而不是「属性面板产品化」，
+   两边都含缺陷才会看起来一样。它是我们自己的代码缺陷，已在本轮修复。
+
+### 15.3 修复内容
+
+| 文件 | 改动 |
+| --- | --- |
+| `approvalAssignmentProvider.ts` | 从 `bpmn-js-properties-panel` 引入 `useService`；新增 `approvalDebounce()`，在 entry 的 component 顶层无条件取 `useService('debounceInput')`，取不到时降级为恒等函数；`assigneeEntry` / `candidateUsersEntry` 两处 `TextFieldEntry` 补 `debounce` |
+| `src/types/properties-panel.d.ts` | 删掉误加的 `useService` 声明（该包不导出它；`useService` 由 `bpmn-js-properties-panel` 导出，其 d.ts 已声明） |
+| `createModeler.test.ts` | `bpmn-js-properties-panel` 的 mock 补 `useService` |
+| `approvalAssignmentProvider.test.ts`（新增） | 6 例回归：两个 TextFieldEntry 都带 debounce、DI 取不到时降级不崩、SelectEntry 契约不变 |
+
+降级设计：其它宿主若没注册 `BpmnPropertiesPanelModule`，取不到服务时退回
+「输入即时提交」而不是崩溃，本包仍可安全渲染；本仓库宿主已注册该模块，
+实际走的是与官方字段**完全相同**的 `debounceInput` 服务与延迟配置。
+
+### 15.4 验收
+
+| 项 | 结果 |
+| --- | --- |
+| workflow-ui 单测 | **40/40**（34 基线 + 新增 6） |
+| 主应用 `ProcessDesigner + Modeling` | **16/16**（基线保持） |
+| oxlint（改动文件） | 0 warning / 0 error |
+| `vite build --mode development`（新 outDir） | `BUILD_EXIT=0`，`✓ built in 3.13s`，294 assets + `index.html` |
+| 主应用 TS 诊断 | 目标文件仍只有 1 条历史 `TS7016`（HEAD 既有、声明可见性问题），**新增 import 零新错误** |
+| 浏览器实测（已登录 Chrome，真实路径） | 选中 `review` 报错 **0**；点开执行监听器报错 **0**；分组从崩掉的 4 个**恢复到 10 个**；审批分配 4 个字段 + 搜索框全部渲染；执行监听器 3 个输入正常；搜索 `admin` 出 4 条结果（ID 1301/1304/1481/1495），全程 `errTotal=0` |
+
+浏览器验证用 `performance.setResourceTimingBufferSize`、`page.route` 注入探针、
+`page.evaluate` 读 DI 容器完成，**没有改仓库源码**；所有实验性 route 已
+`unrouteAll()` 清除，临时探针未落盘。
+
+### 15.5 边界
+
+- 没动 `createModeler.ts` 的模块注册、没动 `additionalModules`、没动官方
+  provider、没动属性面板容器 DOM、没动后端、没重启 dev 后端（PID `72941` 仍是
+  上一轮 class）。
+- 顶层 `node_modules/preact` 与内嵌 `/preact` 两份实例**仍然存在**，但与本报错
+  无因果关系（实测已排除），本轮不顺手改 Vite alias，避免把范围扩到依赖解析。
+- 14.8 的四个拍板项（提交 / 46 条历史 type-check / v7 隐患 / 正式测试入口）
+  仍然悬着，用户本轮只说了「修」，未对它们拍板。
+- 工作区现为 **13 个文件**（12 + 新增 `approvalAssignmentProvider.test.ts`），
+  未提交。临时脚手架 `.tmp-wf-vitest.config.mjs` 已删除，复跑方式见 14.7。
+
+### 15.6 下一步 + 拍板项
+
+**下一步（默认动作）**：等你明确说「提交」，把 13 个文件一次性提交，提交信息
+按「改了哪几行」写清；提交不动运行态。
+
+需要你拍板（可只回编号）：
+
+1. **提交**：直接提交，还是先补一轮「重启 dev 后端 + 完整链路验证」再提交？
+   （adapter 源码在上一轮改过，运行中的 PID `72941` 仍是旧 class。）
+2. **46 条历史 type-check 错误**（含 `TS7016`）：现在修 / 单独排期 / 不管。
+3. **v7 隐患**：走 A 挪注释 / 走 B 受控重启复核 / 继续搁置。
+4. **workflow-ui 正式测试入口**：补 / 不补（现有 21 例新测试仍靠 14.7 临时配置复跑）。
+5. **两份 Preact 实例**：既然已确认与本报错无关，要不要另开一轮统一 Vite alias
+   （潜在风险项，非必需）。
+
+建议：1 直接提交、2 单独排期、3 走 A、4 补、5 暂不动。
+
+**拍板结果（2026-12-09 16:53，见 §16）**：1 直接提交、2 **本轮就修**（用户改了
+「单独排期」的建议）、3 走 A、4 补、5 按默认不动。
+
+---
+
+## 16. 四个拍板项一次性收口（已落地，2026-12-09）
+
+### 16.1 范围与拍板
+
+用户「继续 上一轮四个拍板项仍悬着」，一次性收口 15.6 的四项。拍板结果：
+
+| # | 项 | 拍板 | 与建议的差异 |
+| --- | --- | --- | --- |
+| 1 | 提交节奏 | **直接提交** | 同建议 |
+| 2 | 46 条历史 type-check | **本轮就修** | 用户改为本轮修，非「单独排期」 |
+| 3 | v7 隐患 | **走 A 挪注释** | 同建议 |
+| 4 | workflow-ui 正式测试入口 | **补** | 同建议 |
+| 5 | 两份 Preact 实例 | 不动（用户未列，按默认） | 同建议 |
+
+前置实测：项目根 `/Users/bliu/code/tiny-platform`（会话 cwd 只是 WorkBuddy 工作区），
+HEAD=`edbda054`，**13 个文件未提交**；dev 后端 PID `72941` 仍健康（9000 LISTEN /
+health 401），跑的是 14:39 旧 class。本轮不重启、不动运行态。
+
+### 16.2 走 A：消除 v7 隐患
+
+`edbda054` 曾把 `review` 节点上方 1 行注释扩成 4 行，canonical bpmn 字节
+9124→9470；库里 v6 是改注释前的字节，所以每次构建/重启 duplicate filtering
+不命中，自动部署 v7。
+
+改动：`tiny-platform-boot/src/main/resources/processes/demo-usage-approval.bpmn:31`
+把 4 行注释改回单行。**逐字节校验**：`wc -c` = 9124，且
+`diff <(git show edbda054^:<file>) <file>` 为空 —— 与 v6 部署时的资源完全一致，
+下次重启不再产生 v7。「声明必须保留/示例默认值」的信息仍由属性面板
+`SAMPLE_ASSIGNEE` hint 与本文档承载，不丢。
+
+一个此前没点破的耦合：**走 A 必须在重启之前做**。若先重启再提交，重启会立刻
+按 9470 字节部署出 v7，之后再挪注释就来不及撤销已落地的版本。这也是本次
+「直接提交、不重启」比「先重启再提交」更稳的一个额外理由。
+
+### 16.3 本轮修掉主应用 type-check 错误
+
+实测基线（两条独立命令一致）：`vue-tsc --build --force` 与
+`vue-tsc --noEmit -p tsconfig.app.json` 均 **4 条**，不是文档早前记的 46 条
+（2×TS2550 + 43×TS7006 + 1×TS7016 是更早环境/依赖解析状态下的快照，错误数
+随环境波动；§14.5 已出现过 153→46 的变化）。目标是让**所有** type-check
+命令归零，而非照数字盲修。
+
+| 错误 | 根因 | 改动 |
+| --- | --- | --- |
+| 2×TS2550 `findLastIndex` | `@vue/tsconfig/tsconfig.dom.json` 把 lib 钉在 ES2022，注释明确说「新版内建 API 由用户自行在 lib 补」；`testData.vue:805/808` 用了 ES2023 的 `Array.prototype.findLastIndex` | `tsconfig.app.json` 补 `"lib": ["ES2023","DOM","DOM.Iterable"]`（保留 base 的 DOM 两项），按框架约定 opt-in |
+| 1×TS7006 `entry` 隐式 any | 上一条的连带：方法签名缺失导致回调参数推断不出来 | 补 lib 后随签名恢复自动消失，未单独改代码 |
+| 1×TS7016 `@bpmn-io/properties-panel` | 该包根路径只有 `dist/index.js` 无 `.d.ts`（`/preact` 子路径自带类型）；主应用 `tsconfig.app.json` include 不含 workflow-ui 的 `types/properties-panel.d.ts`（纯 ambient、未被 import 进不了 program），而 symlink 进来的 workflow-ui 源码要 import 根模块 | 新增 `src/types/bpmn-io-properties-panel.d.ts`，按项目现有 `src/types/*.d.ts` 约定补最小 ambient 声明；`/preact` 子路径不重复声明以免冲突 |
+
+验收：`vue-tsc --build --force`、`npm run type-check`（`vue-tsc --build`）、
+`vue-tsc --noEmit -p tsconfig.app.json` **三条命令均 0 错误**。新增声明只进
+主应用 program，不改变 workflow-ui 独立 tsc（其 `src/types/properties-panel.d.ts`
+保持不变，自带 `/preact` 声明）。
+
+### 16.4 workflow-ui 正式测试入口
+
+此前 40 例单测靠 §14.7 的临时 `vitest` 配置复跑，还要临时建 node_modules
+symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式化方案 =
+**独立配置 + 独立 script**，不碰主 `vite.config.ts`、不改 `test:unit` 行为、
+不建任何 symlink：
+
+- 新增 `tiny-platform-ui/vitest.workflow-ui.config.mjs`：`root` 指向主应用、
+  `resolve.preserveSymlinks: true`、`test.include` 指向 workflow-ui 的
+  `src/**/*.test.ts`、`server.fs.allow` 含仓库根；把 `@tiny-platform/workflow-ui`
+  alias 到其源码目录、把 10 个 bpmn/UI 第三方包 alias 到主应用 `node_modules`
+  （因为 workspace 包无本地 node_modules），`server.deps.inline` 保持 bpmn 相关。
+  路径用 `import.meta.url` 动态推导，无硬编码仓库绝对路径。
+- `package.json` 加 `"test:unit:workflow-ui": "vitest run --config vitest.workflow-ui.config.mjs"`。
+
+验收：`npm run test:unit:workflow-ui` **5 文件 / 40 用例全过**（4.29s）；主应用
+`ProcessDesigner.test.ts + Modeling.test.ts` **16/16** 保持；主应用 `type-check`
+仍 0 错误（新文件名 `vitest.workflow-ui.config.mjs` 不匹配 `tsconfig.node.json`
+的 `vitest.config.*` include，不会卷入类型检查）。
+
+### 16.5 全套复验
+
+| 项 | 结果 |
+| --- | --- |
+| 后端顺序门禁（JDK21，5 个相关测试类） | `BUILD SUCCESS`，**36 用例 0 失败 0 错误** |
+| workflow-ui 正式入口 | 5 文件 / 40 用例全过 |
+| 主应用设计器单测 | 16/16 |
+| 主应用 type-check（3 条命令） | 均 0 错误 |
+| oxlint（改动文件，96 rules） | 0 warning / 0 error |
+| `vite build --mode development`（全新 outDir） | `✓ built in 5.04s`，298 文件，exit 0 |
+| canonical bpmn 字节 | 9124，与 v6 逐字节一致 |
+
+浏览器回归不在本轮范围：本轮只改了 bpmn 注释、tsconfig、ambient 声明与测试配置，
+未触碰运行时前端源码；属性面板运行时修复（§15）的浏览器实测结论继续有效。
+
+### 16.6 边界 / 没做的事
+
+- **没重启 dev 后端**：PID `72941` 仍跑 14:39 旧 class。按拍板「直接提交」，
+  提交不动运行态。adapter 源码改动已在后端门禁覆盖。
+- **两份 Preact 实例**未统一 Vite alias（已证与 §15 报错无关，非必需）。
+- **活跃 v4 单据实例**仍未迁移（按既有拍板）。
+- 提交后仍需一次真实重启，才能让运行态加载本轮之前的 adapter 改动；那是
+  独立的一轮，不属于本次提交。

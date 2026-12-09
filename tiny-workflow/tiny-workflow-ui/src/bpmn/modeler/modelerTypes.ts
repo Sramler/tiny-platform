@@ -32,6 +32,12 @@ export interface ApprovalRoleOption {
   value: string
 }
 
+/** 属性面板「搜索人员」结果的一项，value 必须是平台用户的纯数字 ID。 */
+export interface ApprovalUserOption {
+  label: string
+  value: string
+}
+
 export interface CreateTinyBpmnModelerOptions {
   container: HTMLElement
   propertiesPanel?: HTMLElement
@@ -43,6 +49,13 @@ export interface CreateTinyBpmnModelerOptions {
    * 不传或失败时下拉只有「不指定」，「处理用户」仍可用。
    */
   loadApprovalRoles?: () => Promise<ApprovalRoleOption[]>
+  /**
+   * 按关键词远程搜索当前范围下的平台用户，供「处理用户」旁的搜索 entry 使用。
+   * GET /platform/users/reference-options 要求非空 keyword、最多返回 20 条，
+   * 所以是搜索选择器而非全量下拉。不传或失败时搜索框给出降级提示，
+   * 「处理用户」仍可直接填数字 ID。
+   */
+  searchApprovalUsers?: (keyword: string) => Promise<ApprovalUserOption[]>
 }
 
 export type BpmnModelerService = {

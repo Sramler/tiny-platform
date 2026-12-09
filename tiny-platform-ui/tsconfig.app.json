@@ -6,6 +6,10 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "types": ["vite/client", "node"],
     "preserveSymlinks": true,
+    // @vue/tsconfig/tsconfig.dom.json pins ES2022; newer built-ins are left for the
+    // app to opt in (see its comment). testData.vue uses Array.prototype.findLastIndex
+    // (ES2023), so include the ES2023 lib while keeping the DOM libs from the base.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
 
     "paths": {
       "@/*": ["./src/*"]
