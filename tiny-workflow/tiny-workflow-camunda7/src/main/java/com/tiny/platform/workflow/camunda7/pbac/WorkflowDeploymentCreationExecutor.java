@@ -9,6 +9,7 @@ import com.tiny.platform.core.oauth.tenant.TenantContext;
 import com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence;
 import com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcTenantRoleGrantFence;
 import com.tiny.platform.workflow.api.WorkflowDeploymentCommand;
+import com.tiny.platform.workflow.api.WorkflowDeploymentReceipt;
 import com.tiny.platform.workflow.core.BpmnValidationHelper;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -54,7 +55,7 @@ public final class WorkflowDeploymentCreationExecutor {
         transaction.setTimeout(10);
     }
 
-    public String create(WorkflowDeploymentCommand command) {
+    public WorkflowDeploymentReceipt create(WorkflowDeploymentCommand command) {
         Objects.requireNonNull(command);
         var authentication=SecurityContextHolder.getContext().getAuthentication();
         Long actor=CurrentActorResolver.resolveUserId(authentication);
@@ -110,7 +111,7 @@ public final class WorkflowDeploymentCreationExecutor {
         }
     }
 
-    private String execute(WorkflowDeploymentCommand command,byte[] bytes,String digest,Long actor,PolicyModel.Scope scope,
+    private WorkflowDeploymentReceipt execute(WorkflowDeploymentCommand command,byte[] bytes,String digest,Long actor,PolicyModel.Scope scope,
             Map<PolicyModel.Attribute,PolicyModel.Value> facts,List<PolicyModel.Grant> grants,
             com.tiny.platform.accesscontrol.domain.pbac.PolicyBundle bundle,long epoch,Instant deadline) {
         var now=clock.instant();
@@ -122,7 +123,12 @@ public final class WorkflowDeploymentCreationExecutor {
             var builder=repository.createDeployment().name(command.name()).source(command.source().name())
                 .addInputStream("process.bpmn",new java.io.ByteArrayInputStream(bytes));
             if(scope.kind()==PolicyModel.ScopeKind.TENANT) builder.tenantId(scope.id());
-            return builder.deploy().getId();
+            var deployment=builder.deploy();
+            var definitions=repository.createProcessDefinitionQuery().deploymentId(deployment.getId()).list();
+            var first=definitions.isEmpty()?null:definitions.get(0);
+            return new WorkflowDeploymentReceipt(deployment.getId(),
+                first==null?null:first.getId(),first==null?null:first.getVersion(),
+                first==null?null:first.getKey());
         });
     }
 }

@@ -185,10 +185,13 @@ public class ProcessModelService {
         }
 
         try {
-            String deploymentId = processEngineService.deployProcess(new com.tiny.platform.workflow.api.WorkflowDeploymentCommand(
+            var receipt = processEngineService.deployProcess(new com.tiny.platform.workflow.api.WorkflowDeploymentCommand(
                 entity.getBpmnXml(),entity.getName(),com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.SAVED_MODEL));
-            entity.setDeploymentId(deploymentId);
-            entity.setProcessDefinitionKey(entity.getModelKey());
+            entity.setDeploymentId(receipt.deploymentId());
+            entity.setProcessDefinitionId(receipt.processDefinitionId());
+            entity.setProcessDefinitionVersion(receipt.processDefinitionVersion());
+            entity.setProcessDefinitionKey(receipt.processDefinitionKey() != null
+                ? receipt.processDefinitionKey() : entity.getModelKey());
             entity.setStatus(ProcessModelStatus.DEPLOYED);
             entity.setValidationStatus(ProcessModelValidationStatus.PASSED);
             entity.setValidationSummary(toValidationSummary(validation));
@@ -198,8 +201,10 @@ public class ProcessModelService {
             saveModel(entity);
             return new ProcessModelDeployResponse(
                 entity.getId(),
-                deploymentId,
+                receipt.deploymentId(),
                 entity.getProcessDefinitionKey(),
+                entity.getProcessDefinitionId(),
+                entity.getProcessDefinitionVersion(),
                 entity.getStatus().name(),
                 "流程模型部署成功"
             );

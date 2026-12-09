@@ -102,7 +102,7 @@ class ProcessControllerTest {
         @Test void passesOnlyContentAndNameWithServerOrigin() {
             var command=new com.tiny.platform.workflow.api.WorkflowDeploymentCommand("<bpmn/>","Example",
                 com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.MANUAL_UPLOAD);
-            when(processEngineService.deployProcess(command)).thenReturn("dep-123");
+            when(processEngineService.deployProcess(command)).thenReturn(new com.tiny.platform.workflow.api.WorkflowDeploymentReceipt("dep-123",null,null,null));
             assertThat(controller.deploy(new ProcessController.DeploymentRequest("<bpmn/>","Example")).getBody())
                 .containsEntry("deploymentId","dep-123");
             verify(processEngineService).deployProcess(command);

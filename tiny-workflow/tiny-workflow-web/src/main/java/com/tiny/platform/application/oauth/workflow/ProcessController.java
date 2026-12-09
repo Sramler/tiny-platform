@@ -55,7 +55,7 @@ public class ProcessController {
     @PostMapping("/deploy")
     public ResponseEntity<Map<String, Object>> deploy(@RequestBody DeploymentRequest request) {
         String id=processEngineService.deployProcess(new com.tiny.platform.workflow.api.WorkflowDeploymentCommand(
-            request.bpmnXml(),request.name(),com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.MANUAL_UPLOAD));
+            request.bpmnXml(),request.name(),com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.MANUAL_UPLOAD)).deploymentId();
         return ResponseEntity.ok(Map.of("success",true,"deploymentId",id,"message","流程部署成功"));
     }
 

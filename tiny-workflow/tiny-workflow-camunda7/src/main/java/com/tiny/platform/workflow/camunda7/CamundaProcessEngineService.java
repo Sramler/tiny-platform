@@ -57,7 +57,7 @@ public class CamundaProcessEngineService implements ProcessEngineService {
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowDeploymentCreationExecutor deploymentCreationExecutor;
 
     @Override
-    public String deployProcess(com.tiny.platform.workflow.api.WorkflowDeploymentCommand command) {
+    public com.tiny.platform.workflow.api.WorkflowDeploymentReceipt deployProcess(com.tiny.platform.workflow.api.WorkflowDeploymentCommand command) {
         return deploymentCreationExecutor.create(command);
     }
 

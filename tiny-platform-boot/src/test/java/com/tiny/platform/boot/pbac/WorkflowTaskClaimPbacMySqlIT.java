@@ -409,7 +409,7 @@ class WorkflowTaskClaimPbacMySqlIT {
             failAudit=true;
             assertThrows(IllegalStateException.class,()->creator.create(deploymentCommand()));
             assertEquals(0,repository.createDeploymentQuery().count());failAudit=false;
-            String id=creator.create(deploymentCommand());
+            String id=creator.create(deploymentCommand()).deploymentId();
             assertEquals("1",repository.createDeploymentQuery().deploymentId(id).singleResult().getTenantId());
         } finally { engine.close(); }
     }
@@ -458,9 +458,9 @@ class WorkflowTaskClaimPbacMySqlIT {
                     new JdbcTenantRoleGrantFence(source,ZoneOffset.UTC,clock),new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence(source,ZoneOffset.UTC,clock),
                     REGISTRY,clock,audit::add,engine.getRepositoryService(),bpmn);
                 when(enginePort.deployProcess(any())).thenAnswer(invocation->{
-                    String id=creator.create(invocation.getArgument(0));
+                    var receipt=creator.create(invocation.getArgument(0));
                     if(expireAfterEngine) clock.now=clock.now.plusSeconds(2);
-                    return id;
+                    return receipt;
                 });
             }
             var target=new com.tiny.platform.infrastructure.workflow.service.ProcessModelService(repository,

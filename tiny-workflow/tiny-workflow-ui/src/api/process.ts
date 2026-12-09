@@ -261,6 +261,8 @@ export interface ProcessModelDeployResponse {
   id: number
   deploymentId: string
   processDefinitionKey: string
+  processDefinitionId?: string | null
+  processDefinitionVersion?: number | null
   status: ProcessModelStatus
   message: string
 }

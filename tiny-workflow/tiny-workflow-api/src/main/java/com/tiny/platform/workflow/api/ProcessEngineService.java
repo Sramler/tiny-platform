@@ -9,7 +9,7 @@ import java.util.Map;
 public interface ProcessEngineService {
 
     // 部署管理
-    String deployProcess(WorkflowDeploymentCommand command);
+    WorkflowDeploymentReceipt deployProcess(WorkflowDeploymentCommand command);
     WorkflowDeploymentPage listDeployments(WorkflowDeploymentQuery query);
     void deleteDeployment(String deploymentId);
 
