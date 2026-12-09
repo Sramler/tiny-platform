@@ -5,11 +5,13 @@
 > `discardFlow` 逻辑删除出口、移除 `platform-reviewer-id` / `platform-candidate-role-id`
 > 配置锚点、审批人只由部署模型声明、设计器里可按「处理用户 / 候选组」配置）。
 > 后端门禁 **74 用例零失败**（第 12 节），前端定向单测 **6/6 通过**（第 13 节）。
-> **运行态已用新 class 重启验证**（最新一次 2026-12-09 23:47 由 IDE 重启，
-> PID 40986，9000 LISTEN / health 401；此前 21:16 为 PID 92509、18:37 为
+> **运行态已用新 class 重启验证并收敛部署通道**（最新一次 2026-12-10 00:42 由
+> IDE 重启，PID 61180，9000 LISTEN；启动日志 0 条 `STARTER-SB021`，
+> `camunda.bpm.auto-deployment-enabled: false` 在该进程生效，见 §17.8；此前
+> 00:27 为 PID 55981、23:47 为 PID 40986、21:16 为 PID 92509、18:37 为
 > PID 43954、14:39 为 PID 72941，v6 自动部署、3513 待办 200、0 条启动异常）；
-> §17 的 P0/P1 修复已在该重启后的运行时完成回归，见 §17.6。库里唯一活跃 v4
-> 实例按 14:33 拍板**不物理迁移**，靠
+> §17 的 P0/P1 修复已在该重启后的运行时完成回归，见 §17.6；收敛后的完整回归
+> 见 §17.8。库里唯一活跃 v4 实例按 14:33 拍板**不物理迁移**，靠
 > `reviewerDeclaration()` 回退到带声明的 v6 生效。
 > `assignee="3513"` 按 14:41 拍板**保留为示例默认值**（面板提示 + XML 注释已标注，
 > 理由见 12.4 / 13.6）。仅剩 11.1 末尾死代码清单复核后的单项可选清理（见 12.5）。
@@ -1444,10 +1446,47 @@ P3 仍留待。
 | 当前运行版本 | `/process/definitions` 仍 v1~v6、MAX=6；groups 的 demo 分组无 `currentRuntimeVersion`（其他分组返回该字段属正常）、id=55 `HISTORICAL_DEPLOYED`；隔离 key v1 已入引擎 |
 | 写链路 / PBAC | 401072 建单 → SUBMIT → 1481 APPROVE 403 `Only the active task assignee` → 3513 APPROVE 200 → `APPROVED/rev3`，history 三条完整；`ACT_HI_PROCINST.PROC_DEF_ID_ = tiny_demo_usage_approval:6:4bd27508-…` |
 
-> **注意**：dev 后端 PID 55981 是 00:27:40 启动的，早于 `4063916d` 的配置写入，
-> 因此该进程仍按旧配置挂着自动部署（资源字节未变，未产生新版本）。收敛将在
-> **下一次 IDE 重启**后在该进程上生效；隔离实例已证明配置正确，重启后 v6
-> 持久化在 `ACT_RE_PROCDEF`、行为不变。
+> **状态更新（2026-12-10 00:42）**：dev 后端已由 IDE 重启为 PID 61180，加载
+> `4063916d` 的配置；本次启动日志 **0 条** `STARTER-SB021`，收敛在该进程上
+> 真正生效，完整回归见 §17.8。上表的隔离实例对照是重启前的配置证据，保留。
 >
 > 验证产生的隔离草稿 id=56、定义 `tiny_deploy_receipt_e2e:1` 与一条
-> `SAVED_MODEL` 部署记录作为证据保留，modelKey 非主流程，不会顶掉 v6。
+> `SAVED_MODEL` 部署记录作为证据保留，modelKey 非主流程，不会顶掉 v6；
+> §17.8 另留 id=57 / `tiny_deploy_receipt_e2e2:1` 一条。
+
+### 17.8 dev 后端收敛重启与完整回归（2026-12-10 00:42~00:46）
+
+用户要求「dev 后端现在就收敛，顺手跑一遍完整回归」。00:41:51 日志出现
+`SpringApplicationShutdownHook`（旧 PID 55981 停），00:42:08 新 PID 61180
+`Starting TinyPlatformBootApplication`，00:42:40 `Started ... in 33.4 seconds`。
+
+**收敛硬证据**
+
+- 最后一次 `Starting`（日志行 1768）之后 `STARTER-SB021 Auto-Deploying
+  resources` 计数 **0**；同段 `ENGINE-00001 Process Engine default created`、
+  `Tomcat started on port 9000`、`Started ...` 均正常。00:27 那次启动有该日志
+  （行 396），形成同库同 classpath 的前后对照。
+- DB 复查：`ACT_RE_DEPLOYMENT` 中 `SpringAutoDeployment` 仍 4 条、最后
+  12-09 14:39:34；`ACT_RE_PROCDEF` 的 `tiny_demo_usage_approval` 仍 MAX=6、
+  6 个版本 `SUSPENSION_STATE_=1`；最新部署仍是 00:35:59 的 `SAVED_MODEL`
+  （隔离 key），重启未产生任何新部署行。
+
+**完整回归结果（全部通过）**
+
+| 检查项 | 实测 |
+|---|---|
+| 只读基线 | `/process/definitions` v1~v6、MAX=6、无 suspended；groups 的 demo 分组 `latestModel.runtimeState=HISTORICAL_DEPLOYED`、无 `currentRuntimeVersion`（其余 9 个分组返回该字段属正常：它们的治理部署行确实对应引擎最高 active 版本） |
+| 角色治理 | 3513 `/sys/users/current` 仅 `ROLE_PLATFORM_DEMO_REVIEWER` + 5 项 demo 权限（含 read）；`role` 表 4459 `enabled=0`、4542 `enabled=1`；`role_assignment` 中 3513 仅绑 4542 ACTIVE |
+| 第一步回填（重启后复验） | 隔离 key `tiny_deploy_receipt_e2e2` 草稿 id=57 → `/validate` 200（PASSED）→ `/deploy` 200，回执 `processDefinitionId=tiny_deploy_receipt_e2e2:1:cd4106ae-…`、`processDefinitionVersion=1`；`process_model` 两列与 `ACT_RE_PROCDEF` 完全一致 |
+| 写链路 / PBAC | 401073 建单 → SUBMIT → 任务绑 `tiny_demo_usage_approval:6:4bd27508-…` → 1481 APPROVE 403 `Only the active task assignee` → 3513 APPROVE 200 → `APPROVED/rev3`，history 3 条；3513 读同一单据 200 |
+| WITHDRAW / RETURN 分支 | 401074：SUBMIT → WITHDRAW → SUBMIT → 3513 RETURN → SUBMIT → 3513 APPROVE → `APPROVED/rev7`，7 条 history 完整、全 200 |
+| 前端 UI | 浏览器实测草稿列表「导出测试单据审批」显示「最新可见模型版本 v2 / **当前运行 v6**」；两条隔离 key 行 v1/v1 正常；截图 `/tmp/tcb_converged_draft_list.png`（临时文件，不入仓库） |
+
+结论：`4063916d` 的收敛配置、`e2de334f` 的回执回填、以及 `ba6dc00d` 的
+P0/P1 修复在重启后的真实运行时全部生效，写链路与 PBAC 无回归。本轮只做
+运行态验证与文档同步，未改运行代码；工作区干净、HEAD=`edc3ddea`。
+
+**P3 仍留待**（§17.4）：收敛后空库冷启动需先经治理轨做一次初始化部署，
+种子策略（启动引导 / liquibase 预置）未定；存量 `process_model` v3/v4 两列
+仍 NULL、3 个残留 ACTIVE 实例、`process_definition_version` 表结构二选一。
+dev 库已有 v6 持久化在 `ACT_RE_PROCDEF`，不受影响。
