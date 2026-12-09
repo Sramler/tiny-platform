@@ -1,6 +1,6 @@
-import { configureWorkflowUi } from '@tiny-platform/workflow-ui/host'
+import { configureWorkflowUi, type WorkflowPrincipal } from '@tiny-platform/workflow-ui/host'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { defineComponent, nextTick, reactive } from 'vue'
+import { defineComponent, nextTick, reactive, shallowRef } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ProcessModel } from '@tiny-platform/workflow-ui/api'
 
@@ -291,6 +291,27 @@ describe('ProcessDraftList.vue', () => {
     finish(page(draftGroups))
     await flushPromises()
     expect(wrapper.find('[data-group-key="TENANT:11:leave_process"]').exists()).toBe(false)
+  })
+
+  it('keeps the content area stable when a session refresh replaces the principal with identical values', async () => {
+    // App.vue 每 15s 的 refreshSessionPrincipal 无条件执行 user.value = principal，
+    // normalizeIdentityProjection 每次都返回新对象；身份/授权字段其实没变。
+    const holder = shallowRef<WorkflowPrincipal>({
+      id: '7', activeTenantId: '11', activeScopeType: 'TENANT', permissionsVersion: 1,
+    })
+    const request = { get: async <T>()=>undefined as T, post: async <T>()=>undefined as T, put: async <T>()=>undefined as T, delete: async <T>()=>undefined as T }
+    configureWorkflowUi({ usePresentation: () => ({ visible: () => true }), request,
+      getCurrentPrincipal: () => holder.value, getCurrentUser: async ()=>({ id:'7', username:'alice' }) })
+    const wrapper = mountDraftList()
+    await flushPromises()
+    const baseline = processModelApiMocks.listModelGroups.mock.calls.length
+    holder.value = { ...holder.value } // 语义完全相同的新对象：不得清空/重载内容区
+    await flushPromises()
+    expect(processModelApiMocks.listModelGroups.mock.calls.length).toBe(baseline)
+    expect(wrapper.find('[data-group-key="TENANT:11:leave_process"]').exists()).toBe(true)
+    holder.value = { ...holder.value, permissionsVersion: 2 } // 真变化仍须作废旧读并重载
+    await flushPromises()
+    expect(processModelApiMocks.listModelGroups.mock.calls.length).toBeGreaterThan(baseline)
   })
 
   it('invalidates old delete confirmations after authority refresh', async () => {

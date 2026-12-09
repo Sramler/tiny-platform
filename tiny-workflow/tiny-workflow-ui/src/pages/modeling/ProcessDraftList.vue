@@ -1039,10 +1039,14 @@ watch(() => ['drafts', 'create', 'validate', 'deploy', 'delete', 'design'].map(s
 }, { flush: 'sync' })
 onMounted(loadModels)
 onBeforeUnmount(()=>{ disposed=true;requestGeneration++ })
-watch(()=>{
+// 与用户治理（identity-ui user.vue）一致：用值稳定的字符串上下文作 watch 源。
+// 会话再校验会周期性用语义相同的新对象替换 principal，若 watch 源是数组，
+// 每次都会产生新引用而被误判为「授权上下文已变化」，导致内容区无故自动刷新。
+const authorizationContext = computed(() => {
   const principal=useWorkflowHost().getCurrentPrincipal()
-  return [principal?.id,principal?.userId,principal?.activeScopeType,principal?.activeTenantId,principal?.permissionsVersion]
-},()=>{
+  return JSON.stringify([principal?.id,principal?.userId,principal?.activeScopeType,principal?.activeTenantId,principal?.permissionsVersion])
+})
+watch(authorizationContext,()=>{
   requestGeneration++;draftGroups.value=[];modelsLoaded.value=false;expandedGroupKey.value=null
   modelPagination.current=1;modelPagination.total=0
   void loadModels()

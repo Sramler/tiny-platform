@@ -961,12 +961,14 @@ onBeforeUnmount(() => {
   window.removeEventListener('showProcessSaveResult', handleShowSaveResult as EventListener)
 })
 
+// 与用户治理一致：值稳定的字符串上下文，避免会话再校验替换 principal 对象时误刷新。
+const authorizationContext = computed(() => {
+  const principal = useWorkflowHost().getCurrentPrincipal()
+  return JSON.stringify([principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
+    principal?.permissionsVersion, route.query.activeTenantId])
+})
 watch(
-  () => {
-    const principal = useWorkflowHost().getCurrentPrincipal()
-    return [principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
-      principal?.permissionsVersion, route.query.activeTenantId]
-  },
+  authorizationContext,
   () => {
     definitionRequestGeneration++
     businessStart.value = null
