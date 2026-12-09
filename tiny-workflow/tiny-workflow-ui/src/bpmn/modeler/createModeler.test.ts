@@ -6,6 +6,10 @@ const saveXML = vi.hoisted(() => vi.fn(() => Promise.resolve({ xml: '<bpmn />' }
 const saveSVG = vi.hoisted(() => vi.fn(() => Promise.resolve({ svg: '<svg />' })))
 const destroy = vi.hoisted(() => vi.fn())
 const zoom = vi.hoisted(() => vi.fn())
+const registerProvider = vi.hoisted(() => vi.fn())
+const execute = vi.hoisted(() => vi.fn())
+const propertiesPanel = vi.hoisted(() => ({ registerProvider }))
+const commandStack = vi.hoisted(() => ({ execute }))
 const eventBus = vi.hoisted(() => ({
   on: vi.fn((eventName: string, callback: (event?: unknown) => void) => {
     eventHandlers.set(eventName, callback)
@@ -23,6 +27,8 @@ const MockModeler = vi.hoisted(() =>
     get = vi.fn((serviceName: string) => {
       if (serviceName === 'eventBus') return eventBus
       if (serviceName === 'canvas') return { zoom }
+      if (serviceName === 'propertiesPanel') return propertiesPanel
+      if (serviceName === 'commandStack') return commandStack
       return undefined
     })
   },
@@ -36,12 +42,21 @@ vi.mock('bpmn-js-properties-panel', () => ({
   BpmnPropertiesProviderModule: {},
   CamundaPlatformPropertiesProviderModule: {},
 }))
+vi.mock('@bpmn-io/properties-panel', () => ({
+  Group: vi.fn(),
+  TextFieldEntry: vi.fn(),
+  SelectEntry: vi.fn(),
+  isTextFieldEntryEdited: vi.fn(),
+  isSelectEntryEdited: vi.fn(),
+  useService: vi.fn(),
+}))
 vi.mock('diagram-js-minimap', () => ({ default: {} }))
 vi.mock('camunda-bpmn-moddle/resources/camunda.json', () => ({ default: {} }))
 vi.mock('@tiny-platform/workflow-ui/translate-utils', () => ({
   getTranslateModule: vi.fn(() => Promise.resolve({ translate: ['value', vi.fn()] })),
 }))
 
+import { APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY, setModelProperty } from './approvalAssignmentProvider'
 import { createModeler } from './createModeler'
 
 describe('createModeler', () => {
@@ -116,5 +131,69 @@ describe('createModeler', () => {
     expect(eventBus.off).toHaveBeenCalledWith('commandStack.changed', expect.any(Function))
     expect(eventBus.off).toHaveBeenCalledWith('selection.changed', expect.any(Function))
     expect(destroy).toHaveBeenCalledTimes(1)
+  })
+
+  it('registers an approval-assignment provider that replaces the raw Camunda text fields', async () => {
+    const roles = [{ label: '审批角色（REVIEWER）', value: 'platform-role:44' }]
+    const loadApprovalRoles = vi.fn(() => Promise.resolve(roles))
+    await createModeler({ container: document.createElement('div'), loadApprovalRoles })
+
+    expect(registerProvider).toHaveBeenCalledTimes(1)
+    const [priority, provider] = registerProvider.mock.calls[0] as [
+      number,
+      { getGroups: (element: unknown) => (groups: unknown[]) => Array<Record<string, unknown>> },
+    ]
+    expect(priority).toBe(APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY)
+    expect(priority).toBeLessThan(500)
+
+    const updater = provider.getGroups({ type: 'bpmn:UserTask' })
+    const result = updater([
+      {
+        id: 'CamundaPlatform__UserAssignment',
+        label: '用户分配',
+        entries: [
+          { id: 'assignee' },
+          { id: 'candidateGroups' },
+          { id: 'candidateUsers' },
+          { id: 'dueDate' },
+        ],
+      },
+      { id: 'general', entries: [] },
+    ]) as Array<{ label?: string; entries: Array<{ id: string }> }>
+
+    expect(result[0].label).toBe('审批分配')
+    expect(result[0].entries.map((entry) => entry.id)).toEqual([
+      'tinyApprovalAssignee',
+      'tinyApprovalCandidateGroup',
+      'tinyApprovalCandidateUsers',
+      'dueDate',
+    ])
+    expect(result[1]).toEqual({ id: 'general', entries: [] })
+    expect(loadApprovalRoles).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves non-user-task elements untouched and writes through commandStack', async () => {
+    await createModeler({ container: document.createElement('div') })
+    const [, provider] = registerProvider.mock.calls[0] as [
+      number,
+      { getGroups: (element: unknown) => (groups: unknown[]) => unknown },
+    ]
+    const groups = [{ id: 'general', entries: [] }]
+    expect(provider.getGroups({ type: 'bpmn:StartEvent' })(groups)).toBe(groups)
+
+    const element = { businessObject: { get: vi.fn() } }
+    setModelProperty({ execute }, element, 'camunda:assignee', ' 3513 ')
+    expect(execute).toHaveBeenCalledWith('element.updateModdleProperties', {
+      element,
+      moddleElement: element.businessObject,
+      properties: { 'camunda:assignee': '3513' },
+    })
+
+    setModelProperty({ execute }, element, 'camunda:candidateGroups', '')
+    expect(execute).toHaveBeenLastCalledWith('element.updateModdleProperties', {
+      element,
+      moddleElement: element.businessObject,
+      properties: { 'camunda:candidateGroups': undefined },
+    })
   })
 })

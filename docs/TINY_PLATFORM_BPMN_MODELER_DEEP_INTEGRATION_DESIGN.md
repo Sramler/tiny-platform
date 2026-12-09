@@ -1200,15 +1200,29 @@ npm run test:unit -- src/views/process/modeling/ProcessDraftList.test.ts
 
 这些字段必须写入 BPMN XML，刷新页面后可从 XML 完整恢复。
 
+> **落地状态（2026-12-09 14:30，实际与本节早期规划有偏差，以本段为准）**：
+> 第一批产品化字段调整为「处理用户 / 候选组 / 候选用户」，不是最初的
+> `candidateUsers / candidateGroups / formKey` 三件套，原因是 10.3 规则已把
+> `camunda:candidateUsers` 定为**第一版 error**（不解析也不校验是静默盲区），
+> 因此把它做成只读置灰而不是可填字段；`camunda:assignee` 则是拍板 A 的落点。
+> `formKey` 仍走官方 Camunda 分组，本批未动。实现见
+> `tiny-workflow/tiny-workflow-ui/src/bpmn/modeler/approvalAssignmentProvider.ts`，
+> 通过低优先级 provider 覆盖官方 `CamundaPlatform__UserAssignment` 分组，
+> 写入用 `element.updateModdleProperties`（满足 8.4），候选组选项已接
+> `GET /sys/roles/all`（提前落地了 9.2 的一部分），「处理用户」因人员接口要求
+> 非空 keyword 而暂留文本框 + 数字 id 校验。验收记录见
+> [TINY_PLATFORM_DOCUMENT_APPROVAL_MODEL_INVARIANTS_DRAFT.md](TINY_PLATFORM_DOCUMENT_APPROVAL_MODEL_INVARIANTS_DRAFT.md) 第 13 节。
+
 ### 8.2 字段落点
 
 Camunda 7 原生字段：
 
-| UI 字段 | BPMN XML 字段 | 适用元素 |
-| --- | --- | --- |
-| 候选用户 | `camunda:candidateUsers` | `bpmn:UserTask` |
-| 候选组 | `camunda:candidateGroups` | `bpmn:UserTask` |
-| 表单 Key | `camunda:formKey` | `bpmn:UserTask` / `bpmn:StartEvent` |
+| UI 字段 | BPMN XML 字段 | 适用元素 | 第一批状态 |
+| --- | --- | --- | --- |
+| 处理用户 | `camunda:assignee` | `bpmn:UserTask` | 已落地，只收具体人员数字 id |
+| 候选组 | `camunda:candidateGroups` | `bpmn:UserTask` | 已落地，角色下拉写 `platform-role:<id>` |
+| 候选用户 | `camunda:candidateUsers` | `bpmn:UserTask` | 已落地为**置灰只读**（10.3 判 error） |
+| 表单 Key | `camunda:formKey` | `bpmn:UserTask` / `bpmn:StartEvent` | 仍走官方 Camunda 分组，未纳入本批 |
 
 这些字段不使用 `tp:*`。
 

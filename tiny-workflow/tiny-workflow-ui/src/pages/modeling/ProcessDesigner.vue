@@ -115,7 +115,7 @@
 import { ref, onMounted, onBeforeUnmount, reactive, watch } from 'vue'
 import { message } from 'ant-design-vue'
 import { useModelPresentation } from '../../composables/useModelPresentation'
-import { useWorkflowHost } from '../../host'
+import { useWorkflowHost, workflowRequest } from '../../host'
 import type { Rule } from 'ant-design-vue/es/form'
 import { useRoute, useRouter } from 'vue-router'
 import {
@@ -840,6 +840,21 @@ onMounted(async () => {
     const created = await createModeler({
       container: bpmnContainer.value,
       propertiesPanel: propertiesPanel.value,
+      // 「候选组」下拉只列出当前范围下已启用的角色，值统一写成 platform-role:<角色ID>，
+      // 与后端 readReviewerDeclaration / 部署期校验使用的格式一致。
+      loadApprovalRoles: async () => {
+        const roles = await workflowRequest.get<
+          Array<{ id: number | string; name?: string; code?: string; enabled?: boolean }>
+        >('/sys/roles/all')
+        return (roles ?? [])
+          .filter((role) => role.enabled !== false)
+          .map((role) => ({
+            label: role.name
+              ? `${role.name}${role.code ? `（${role.code}）` : ''}`
+              : `${role.code ?? role.id}`,
+            value: `platform-role:${role.id}`,
+          }))
+      },
       onDirtyChange: (dirty) => {
         if(disposed || generation!==authorityGeneration) return
         isModelDirty.value = dirty

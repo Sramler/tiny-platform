@@ -1,10 +1,12 @@
 # 单据审批模型：结构校验不变量清单（草案）
 
 > **状态：设计已拍板（A），按第 7 节顺序分步落地。2a / 2b / 3 / 4 / 5 步均已落地；
-> 第 6 步的「模型侧 + 后端侧」也已落地**（canonical 升级到 v4 骨架、恢复 `discardFlow`
-> 逻辑删除出口、移除 `platform-reviewer-id` / `platform-candidate-role-id` 配置锚点、
-> 审批人只由部署模型声明），**仅剩前端属性面板产品化**（处理用户接人员选择器 /
-> 候选组接角色选择器 / 候选用户第一版置灰）。门禁 **67 用例零失败**，见第 12 节。
+> 第 6 步的模型侧、后端侧、前端属性面板均已落地**（canonical 升级到 v4 骨架、恢复
+> `discardFlow` 逻辑删除出口、移除 `platform-reviewer-id` / `platform-candidate-role-id`
+> 配置锚点、审批人只由部署模型声明、设计器里可按「处理用户 / 候选组」配置）。
+> 后端门禁 **74 用例零失败**（第 12 节），前端定向单测 **5/5 通过**（第 13 节）。
+> **仅剩运行态收口**：重部署新 canonical 并处理库里唯一活跃 v4 实例、去掉 canonical
+> 里写死的 `assignee="3513"` 默认值、清理 11.1 末尾三处测试死代码。
 > **拍板（2026-12-09 10:02）**：属性面板「指定人员」生成 `camunda:assignee`（选 A）。
 > 已落地：2a（assignee / candidateUsers / `platform-role:<id>` 解析与部署期规则）、
 > formKey 与 10.3 修订、2b（v4 骨架校验 SPI 按 processKey 分发 + 接入部署期门禁）、
@@ -781,16 +783,78 @@ create 之前到达的 assignment 仍被拒（单测覆盖）。
 
 ### 12.4 边界（对用户说清）
 
-- **前端属性面板仍未动**：设计器里还不能选人/选角色，当前 `camunda:assignee="3513"`
-  是写死在 canonical 资源里的默认样例（dev 审批人 id）。产品化时应由面板生成，
-  否则所有环境都会用同一人。
+- **前端属性面板已在第 13 节落地**，但 `camunda:assignee="3513"` 仍是写死在
+  canonical 资源里的默认样例（dev 审批人 id）。面板可以改它，但仓库默认值会让所有
+  环境都先用同一人；下一步应去掉这个默认值、由设计者显式配置。
 - 库里 v4 的 1 个活跃实例仍绑定旧定义；`reviewerDeclaration` 的回退路径覆盖它，
   但**没有物理迁移或重部署**。
 - 11.1 末尾列的三处测试死代码仍未清理。
 
-### 12.5 剩余顺序
+### 12.5 剩余顺序（第 13 节之后）
 
-1. 前端属性面板（人员选择器 / 角色选择器 / 候选用户置灰），并把 canonical 的
-   `assignee="3513"` 改为面板生成、去掉写死值。
-2. 运行态：重部署 v4 并迁移唯一活跃实例（可选，当前回退路径已覆盖功能）。
+1. 运行态：用新代码重启后端、重部署新 canonical，并收口库里唯一活跃 v4 实例
+   （当前回退路径已覆盖功能，是否物理迁移需单独拍板）。
+2. 去掉 canonical 里写死的 `assignee="3513"`，改为由属性面板生成。
 3. 低风险清理：11.1 末尾三项死代码。
+
+---
+
+## 13. 第 6 步（前端侧）：审批分配属性面板（已落地，2026-12-09 14:30）
+
+### 13.1 为什么必须做这一层
+
+第 12 节之前的所有改造都是「地下工程」：模型、部署校验、运行态解析都改对了，
+但设计器里仍是官方 Camunda Platform provider 的三个裸文本框
+（`Assignee` / `Candidate users` / `Candidate groups`）。用户可以随便写 `${starter}`、
+`ROLE_XXX`、逗号分隔多人，而这些值在 10.3 规则和 `readReviewerDeclaration` 里
+会直接判 error —— 属于「看着能配、其实配不生效」。用户看到的「从写死到动态配置」
+必须发生在属性面板上，否则产品化没有闭环。
+
+### 13.2 实现（文件:行号）
+
+- `tiny-workflow/tiny-workflow-ui/src/bpmn/modeler/approvalAssignmentProvider.ts:1`
+  新增低优先级 provider。`bpmn-js-properties-panel` 5.65 的 `getGroups(element)`
+  返回的是 **groups updater 函数**（不是数组），官方 Camunda Platform provider 以
+  `LOW_PRIORITY = 500` 注册；本 provider 以 `400` 注册，updater 最后执行，因此能把
+  id 为 `CamundaPlatform__UserAssignment` 的分组整体替换，同时保留官方的
+  `dueDate` / `followUpDate` / `priority` 条目。
+- 三个产品化字段（`approvalAssignmentProvider.ts:75/104/130`）：
+  - 「处理用户」→ `camunda:assignee`，只接受 `[1-9][0-9]{0,18}`，说明里明确不能用
+    `${...}` 表达式、提交人不能是审批人；
+  - 「候选组」→ `camunda:candidateGroups`，`SelectEntry` 只接受
+    `platform-role:<id>`，选项来自当前范围下已启用角色；
+  - 「候选用户」→ 置灰只读，说明第一版不支持（部署期判 error），旧模型有值时可见可清。
+- 写入统一走 `commandStack.execute('element.updateModdleProperties', ...)`，
+  空值写 `undefined` 以从 XML 移除属性；因此撤销/重做与 dirty 状态与其它字段一致。
+- `createModeler.ts:74` 在建模器创建后注册 provider；`modelerTypes.ts:29` 增加
+  `loadApprovalRoles?: () => Promise<ApprovalRoleOption[]>`，角色异步拉到后 push 进
+  同一个数组，下拉每次渲染重读，**不阻塞建模器初始化**。
+- `ProcessDesigner.vue:840` 传入 `loadApprovalRoles`，用 `GET /sys/roles/all`
+  过滤 `enabled !== false`，映射为 `platform-role:<id>`。
+- `i18n/properties-panel/index.ts:42` 把 `Assignee` 统一为「处理用户」，与
+  `AGENTS.md` 术语表一致。
+- `types/properties-panel.d.ts:1` 为 `@bpmn-io/properties-panel` 补最小类型声明。
+
+### 13.3 大白话
+
+以前设计器里给你三个空文本框，填什么后端都不认。现在只留两条能真正生效的路：
+要么在「处理用户」里填一个具体人员的数字 id，要么在「候选组」下拉里选一个角色。
+第三个框变灰并写明「第一版别用」。选完保存草稿/部署，审批人就从流程图里来，
+不再依赖 JVM 参数、`.local/dev/application.yaml` 或后端硬编码。
+
+### 13.4 验收
+
+- 前端定向单测 `createModeler.test.ts`：**5/5 通过**（新增两例：provider 以低于 500
+  的优先级注册并替换官方三个裸文本框、非 UserTask 不改动、`setModelProperty` 写入
+  经过 commandStack 且空值移除属性）。
+- `vue-tsc` 全量 153 条错误均为历史基线（151 × ant-design-vue `GlobalComponents`
+  TS2344、1 × `vue-router` 声明、1 × `diagram-js-minimap` 声明），**没有一条指向本次
+  新增或修改的文件**。
+
+### 13.5 仍需注意
+
+- 人员接口 `GET /platform/users/reference-options` 要求非空 `keyword` 且最多返回 20 条，
+  所以「处理用户」第一版是带校验的文本输入，不是远程搜索下拉；若要做成搜索选择器，
+  需要后端提供分页/全量选项或另加一个搜索 entry（第 9 章阶段 3 范围）。
+- `camunda:formKey` 仍走官方 Camunda 分组，未纳入本批；部署期已要求非空。
+- 属性面板改动只写到 `tiny-workflow-ui` 源码，主应用需重新构建/热更新才能看到。

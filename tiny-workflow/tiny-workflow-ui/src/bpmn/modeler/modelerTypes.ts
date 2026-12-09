@@ -26,12 +26,23 @@ export interface TinyBpmnModelerHandle {
   getRawModeler(): unknown
 }
 
+/** 属性面板「候选组」下拉的一项，value 必须是 platform-role:<角色ID>。 */
+export interface ApprovalRoleOption {
+  label: string
+  value: string
+}
+
 export interface CreateTinyBpmnModelerOptions {
   container: HTMLElement
   propertiesPanel?: HTMLElement
   enableMinimap?: boolean
   onDirtyChange?: (dirty: boolean) => void
   onSelectionChange?: (context: TinyBpmnSelectionContext) => void
+  /**
+   * 异步拉取当前范围下已启用角色，供「候选组」下拉使用。
+   * 不传或失败时下拉只有「不指定」，「处理用户」仍可用。
+   */
+  loadApprovalRoles?: () => Promise<ApprovalRoleOption[]>
 }
 
 export type BpmnModelerService = {

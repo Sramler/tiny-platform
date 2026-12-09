@@ -9,7 +9,13 @@ import camundaModdleDescriptor from 'camunda-bpmn-moddle/resources/camunda.json'
 
 import { getTranslateModule } from '../utils/translateUtils'
 
+import {
+  APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY,
+  createApprovalAssignmentProvider,
+  type ApprovalAssignmentServices,
+} from './approvalAssignmentProvider'
 import type {
+  ApprovalRoleOption,
   BpmnModelerLike,
   BpmnModelerService,
   CreateTinyBpmnModelerOptions,
@@ -64,6 +70,8 @@ export async function createModeler(
             width: 280,
           },
   }) as BpmnModelerLike
+
+  registerApprovalAssignmentProvider(rawModeler, options)
 
   let dirty = false
   let destroyed = false
@@ -144,6 +152,44 @@ export async function createModeler(
   }
 
   return handle
+}
+
+/**
+ * 用低优先级 provider 覆盖官方 Camunda Platform 的「用户分配」分组。
+ * 角色选项异步拉取后 push 进同一个数组，下拉每次渲染重新读取，不阻塞建模器初始化。
+ */
+function registerApprovalAssignmentProvider(
+  rawModeler: BpmnModelerLike,
+  options: CreateTinyBpmnModelerOptions,
+): void {
+  const propertiesPanel = rawModeler.get?.('propertiesPanel') as unknown as
+    | { registerProvider?: (priority: number, provider: unknown) => void }
+    | undefined
+  const commandStack = rawModeler.get?.('commandStack') as unknown as
+    | ApprovalAssignmentServices['commandStack']
+    | undefined
+  if (!propertiesPanel?.registerProvider || typeof commandStack?.execute !== 'function') {
+    return
+  }
+
+  const roles: ApprovalRoleOption[] = []
+  if (options.loadApprovalRoles) {
+    options
+      .loadApprovalRoles()
+      .then((loaded) => {
+        if (Array.isArray(loaded)) {
+          roles.push(...loaded)
+        }
+      })
+      .catch(() => {
+        // 角色列表不可用不阻塞建模：处理用户仍可填写，下拉只有「不指定」。
+      })
+  }
+
+  propertiesPanel.registerProvider(
+    APPROVAL_ASSIGNMENT_PROVIDER_PRIORITY,
+    createApprovalAssignmentProvider({ commandStack, roles }),
+  )
 }
 
 async function loadTranslateModule(): Promise<unknown | null> {
