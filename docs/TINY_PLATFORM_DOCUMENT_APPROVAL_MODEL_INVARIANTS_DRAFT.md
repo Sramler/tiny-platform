@@ -1313,25 +1313,51 @@ symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式�
   触发「部署平台模板」误判需要重新部署。
 - **运行时版本唯一事实源 = `ACT_RE_PROCDEF`**；`process_model` 只表示设计态与发布记录。
 
-### 17.3 P0 标注（部署通道未收敛前）
+### 17.3 当前运行版本的保护约束（通道收敛后仍适用）
 
-- **禁止**从设计器对 `tiny_demo_usage_approval` 新建草稿版本并执行
-  `POST /process/models/{id}/deploy`：会生成 v7，`findDefinition()` 按版本倒序
-  会选中它顶掉 v6。现有 `canDeleteDraft()` 已拦住「直接重新部署 id=55」
-  （DEPLOYED 且 `deployment_id` 非空），但拦不住「新建版本再部署」。
-- classpath `processes/demo-usage-approval.bpmn` 仍是当前唯一可信源；
-  `application.yaml` 未显式声明自动部署策略（starter 默认行为）。
+- 部署通道已于 §17.7 收敛：`application.yaml` 显式设置
+  `camunda.bpm.auto-deployment-enabled: false`；classpath
+  `processes/demo-usage-approval.bpmn` 降级为「初始种子模板」，启动时不再部署。
+- **但 P0 禁令保留**：仍禁止从设计器对 `tiny_demo_usage_approval` 新建草稿并
+  执行 `POST /process/models/{id}/deploy`。收敛只改变「以后新版本从哪来」，
+  不改变「当前最高 active 版本是 v6」；治理轨部署会生成 v7，
+  `findDefinition()` 按版本倒序会选中它顶掉 v6。`canDeleteDraft()` 只能拦住
+  「直接重新部署 id=55」，拦不住「新建版本再部署」。
+- 运行时事实源仍是 `ACT_RE_PROCDEF`。v6 是关闭自动部署前由 classpath 轨遗留的
+  定义，不因其来源降低可信度 —— **不要**加「只信任 `SAVED_MODEL`」的通用来源
+  守卫，否则 v6 会被判为不可信、`findDefinition()` 回退到 v4。
 - 旧定义不可挂起/删除：v4 上仍有 ACTIVE 实例 400144。
 
-### 17.4 留待 P2 / P3（本轮未做）
+### 17.4 P2 已实施 / P3 留待
 
-- **P2 部署通道收敛**：显式收敛 `SpringAutoDeployment`，让所有新版本走
-  `/validate` → `/deploy`；在部署回执里回填 `process_definition_id` /
-  `process_definition_version`，并加「运行时定义来源不是治理轨时拒绝设计器部署」
-  的通用守卫。本轮按「不动部署链路」原则不扩面，避免两次改动同一条链。
-- **P2 门禁前置**：`DemoUsageApprovalModelInvariants` / `verifiesSkeleton`
-  由运行时过滤提升为部署前置校验。
-- **P3 清理**：3 个 ACTIVE 测试残留实例走 `discard()`；
+**已实施（2026-12-10，见 §17.7）**
+
+- **部署回执回填**（`e2de334f`）：`deployProcess()` 返回
+  `WorkflowDeploymentReceipt`（deploymentId + procdef id/version/key），
+  `ProcessModelService.deployAuthorized()` 写回 `process_model` 两列并放进回执。
+  存量 v3/v4 两列仍 NULL，属 P3 存量回填。
+- **部署通道收敛**：`auto-deployment-enabled: false`，所有新版本只走
+  `/validate` → `/deploy`。classpath BPMN 降级为种子模板，不删文件（门禁单测
+  仍从该资源读取骨架声明）。
+- **门禁前置（措辞修正）**：治理轨的骨架门禁**本就前置** ——
+  `deployAuthorized()` L178 先调 `validateModelXml()`，
+  `ProcessModelBusinessValidationService.validate()` L78 调
+  `WorkflowModelInvariantResolver.validate()`（`DemoUsageApprovalModelInvariants`）。
+  缺门禁的是 classpath 轨（绕过 `/validate`），随该轨关闭而消失，
+  **不是**能独立于收敛提前摘出的改动。本次补
+  `ProcessModelServiceTest.deploy_whenSkeletonGateFails_neverReachesEngineDeployment`
+  作为前置回归，并**保留** `findDefinition()` 的运行时 `verifiesSkeleton` 过滤
+  （历史 v1/v2/v3 不合规定义仍需被挡住）。
+- **明确不做**：「运行时定义来源不是治理轨时拒绝设计器部署」的通用来源守卫。
+  当前 v6 来自 `SpringAutoDeployment`，该守卫会把它判为不可信，
+  `findDefinition()` 回退 v4，审批行为反而改变。
+
+**P3 留待**
+
+- 全新空库环境的初始化种子：收敛后冷启动不会有任何流程定义，需定
+  「治理轨初始化部署 / 启动引导 / liquibase 预置」之一；dev 库 v6 持久化在
+  `ACT_RE_PROCDEF`，重启不丢。
+- 存量 `process_model` v3/v4 两列回填；3 个 ACTIVE 测试残留实例 `discard()`；
   `process_definition_version` 二选一（回填或删列，走 liquibase）。
 - 表结构/字段变更只走 `db/changelog/db.changelog-master.yaml`；
   不手写 SQL、不改 `ACT_*`（自定义 fork + `schema-update:false`）。
@@ -1374,4 +1400,36 @@ symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式�
 
 结论：`ba6dc00d` 的 P0/P1 修复在重启后的真实运行时全部生效，写链路与 PBAC
 无回归。回归本身只做验证、未改运行代码；本节与上面的状态同步合为一次独立的
-文档提交（`ba6dc00d` 之后）。P2 / P3（§17.4）仍未实施。
+文档提交（`ba6dc00d` 之后）。P2 部署通道收敛已于 2026-12-10 实施（§17.7），
+P3 仍留待。
+
+### 17.7 部署通道收敛与两步合并验证（2026-12-10）
+
+按「合并成一次重启验证」执行：第一步 `e2de334f`（部署回执回填）与第二步
+（通道收敛 + 门禁说明）共同加载于同一次 IDE 重启，避免重启两遍。
+
+**实施**
+
+- `application.yaml`：`camunda.bpm.auto-deployment-enabled: false`。fork 的
+  `DefaultDeploymentConfiguration` 直接读 `isAutoDeploymentEnabled()` 决定是否
+  `setDeploymentResources(...)`，确认该开关生效；classpath
+  `processes/demo-usage-approval.bpmn` 保留为初始种子模板，不再启动部署。
+- `ProcessModelServiceTest`：新增
+  `deploy_whenSkeletonGateFails_neverReachesEngineDeployment`，证明校验失败时
+  `processEngineService` 零调用（治理轨门禁前置）。
+- `CamundaDeploymentChannelTest`：直接绑定主 `application.yaml`，断言
+  `autoDeploymentEnabled == false`，防止配置被误删。
+- 文档 §17.3 / §17.4 同步；`findDefinition()` 的运行时 `verifiesSkeleton` 过滤、
+  `processes/demo-usage-approval.bpmn` 文件、以及 §17.3 的 P0 禁令均**未改动**。
+
+**合并验证口径**（重启后一次跑完）
+
+| 检查项 | 期望 |
+|---|---|
+| 自动部署已关闭 | 重启后 `ACT_RE_PROCDEF` 无新增版本、`ACT_RE_DEPLOYMENT` 无新 `SpringAutoDeployment` 行 |
+| 第一步回填 | 用**隔离 modelKey**（非 `tiny_demo_usage_approval`）走一次治理轨 `/validate` → `/deploy`，回执含 procdef id/version，`process_model` 两列非空且与引擎一致 |
+| 当前运行版本 | `GET /process/definitions` 最高仍 v6；草稿列表「导出测试单据审批」仍显示「当前运行 v6」 |
+| 写链路 / PBAC | 新单据实例绑 `tiny_demo_usage_approval:6`；1481 APPROVE 403、3513 APPROVE 200 → `APPROVED/rev3` |
+
+> 隔离 key 是必需的：对 `tiny_demo_usage_approval` 新建草稿部署会生成 v7 顶掉 v6
+> （§17.3 P0）。第一步的运行时验证因此不能碰主流程 key。

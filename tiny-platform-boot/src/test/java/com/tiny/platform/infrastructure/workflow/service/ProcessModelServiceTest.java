@@ -220,6 +220,25 @@ class ProcessModelServiceTest {
     }
 
     @Test
+    void deploy_whenSkeletonGateFails_neverReachesEngineDeployment() {
+        TenantContext.setActiveScopeType(TenantContextContract.SCOPE_TYPE_PLATFORM);
+        ProcessModelEntity entity = draftEntity(ProcessModelScopeType.PLATFORM, null);
+        when(repository.findByIdInScope(10L, ProcessModelScopeType.PLATFORM, null)).thenReturn(Optional.of(entity));
+        when(bpmnValidationHelper.validateBpmnXml(BPMN_XML)).thenReturn(validationResult(true));
+        // The governed rail gates on the shared skeleton invariants BEFORE any engine call.
+        // (DemoUsageApprovalModelInvariants / WorkflowModelInvariantResolver.validate, L78.)
+        when(businessValidationService.validate(any(), any(), any()))
+            .thenReturn(new ProcessModelBusinessValidationService.BusinessValidationResult(
+                List.of("骨架不变量校验失败: 缺少 documentDecision 网关"), List.of()));
+
+        assertThatThrownBy(() -> service.deploy(10L))
+            .isInstanceOf(BusinessException.class);
+
+        verifyNoInteractions(processEngineService);
+        assertThat(entity.getValidationStatus()).isEqualTo(ProcessModelValidationStatus.FAILED);
+    }
+
+    @Test
     void validate_doesNotDemoteDeployedModelToDraftOrValidated() {
         TenantContext.setActiveScopeType(TenantContextContract.SCOPE_TYPE_PLATFORM);
         var entity=draftEntity(ProcessModelScopeType.PLATFORM,null);entity.setStatus(ProcessModelStatus.DEPLOYED);

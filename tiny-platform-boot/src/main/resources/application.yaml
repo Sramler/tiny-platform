@@ -164,9 +164,13 @@ authentication:
 # Camunda BPM 配置
 camunda:
   bpm:
-    # 运行时流程定义事实源：classpath processes/*.bpmn 由 SpringAutoDeployment
-    # 在启动时部署到 ACT_RE_PROCDEF（v5/v6），不写 process_model 草稿表；
-    # 当前生效版本以 ACT_RE_PROCDEF 为准，详见文档 §17。
+    # 部署通道已收敛为单一治理轨（文档 §17.7）：关闭 SpringAutoDeployment，
+    # classpath processes/*.bpmn 降级为「初始种子模板」，启动时不再自动部署。
+    # 所有新版本必须走 POST /process/models/{id}/validate → /deploy，经 PBAC、
+    # 骨架门禁与审计，并由部署回执回填 process_definition_id / version。
+    # 运行时流程定义事实源仍是 ACT_RE_PROCDEF；历史 v1/v2/v5/v6 为关闭前遗留。
+    # 全新空库环境需先经治理轨做一次初始化部署，否则不会有任何流程定义。
+    auto-deployment-enabled: false
     #admin-user:
     #  id: admin
     #  password: admin
