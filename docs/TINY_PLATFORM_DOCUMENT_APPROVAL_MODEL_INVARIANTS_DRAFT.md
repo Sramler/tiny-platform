@@ -1433,3 +1433,21 @@ P3 仍留待。
 
 > 隔离 key 是必需的：对 `tiny_demo_usage_approval` 新建草稿部署会生成 v7 顶掉 v6
 > （§17.3 P0）。第一步的运行时验证因此不能碰主流程 key。
+
+**实测结果（2026-12-10 00:35~00:39，全部通过）**
+
+| 检查项 | 实测 |
+|---|---|
+| 第一步：部署回执回填 | 隔离 key `tiny_deploy_receipt_e2e` 草稿 id=56 → `/validate` 200（valid=true）→ `/deploy` 200，回执 `processDefinitionId=tiny_deploy_receipt_e2e:1:9d250152-…`、`processDefinitionVersion=1`；DB `process_model` id=56 的 `deployment_id` / `process_definition_id` / `process_definition_version` 全部回填，与 `ACT_RE_PROCDEF` 一致 |
+| 门禁前置 / 静态验证 | `ProcessModelServiceTest` 18/18（新增 `deploy_whenSkeletonGateFails_neverReachesEngineDeployment`：校验失败时 `processEngineService` 零调用）；`CamundaDeploymentChannelTest` 1/1（主配置绑定 `autoDeploymentEnabled=false`）；`WorkflowModelDeploymentDispatchTest` 1/1、`ProcessControllerTest` / `ProcessModelTemplateRuntimeIntegrationTest` 全绿；前端 `vue-tsc --build` 0 错误 |
+| 自动部署已关闭 | **对照实测**：dev 进程 PID 55981 于 00:27:40 启动（早于配置写入），日志有 `STARTER-SB021 Auto-Deploying resources: [.../demo-usage-approval.bpmn]`；用同一 classpath、加载 `target/classes/application.yaml`（含 `false`）启动隔离实例（9001/9091/9092、关 job-execution 与 liquibase），`Started ... in 18.288s`，**0 条** `STARTER-SB021`，引擎正常 `ENGINE-00001`；DB `SpringAutoDeployment` 记录仍 4 条、最后 12-09 14:39:34，无新增 |
+| 当前运行版本 | `/process/definitions` 仍 v1~v6、MAX=6；groups 的 demo 分组无 `currentRuntimeVersion`（其他分组返回该字段属正常）、id=55 `HISTORICAL_DEPLOYED`；隔离 key v1 已入引擎 |
+| 写链路 / PBAC | 401072 建单 → SUBMIT → 1481 APPROVE 403 `Only the active task assignee` → 3513 APPROVE 200 → `APPROVED/rev3`，history 三条完整；`ACT_HI_PROCINST.PROC_DEF_ID_ = tiny_demo_usage_approval:6:4bd27508-…` |
+
+> **注意**：dev 后端 PID 55981 是 00:27:40 启动的，早于 `4063916d` 的配置写入，
+> 因此该进程仍按旧配置挂着自动部署（资源字节未变，未产生新版本）。收敛将在
+> **下一次 IDE 重启**后在该进程上生效；隔离实例已证明配置正确，重启后 v6
+> 持久化在 `ACT_RE_PROCDEF`、行为不变。
+>
+> 验证产生的隔离草稿 id=56、定义 `tiny_deploy_receipt_e2e:1` 与一条
+> `SAVED_MODEL` 部署记录作为证据保留，modelKey 非主流程，不会顶掉 v6。
