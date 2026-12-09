@@ -1354,11 +1354,21 @@ symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式�
   当前 v6 来自 `SpringAutoDeployment`，该守卫会把它判为不可信，
   `findDefinition()` 回退 v4，审批行为反而改变。
 
-**P3 留待**
+**P3：种子策略已定（2026-12-10）**
 
-- 全新空库环境的初始化种子：收敛后冷启动不会有任何流程定义，需定
-  「治理轨初始化部署 / 启动引导 / liquibase 预置」之一；dev 库 v6 持久化在
-  `ACT_RE_PROCDEF`，重启不丢。
+- **已定：治理轨初始化部署**。全新空库由具备 `workflow-model.create` /
+  `validate` / `deploy` 权限的平台管理员**显式**走治理轨部署一次，复用现成的
+  「部署平台模板」机制与 classpath 种子模板；完整 runbook 与禁区见 §17.9。
+  - 排除「启动引导」：`WorkflowModelMutationExecutor.run()` 要求非匿名认证、
+    actor>0、`TenantContext` scope 一致，且要有活跃策略发布与当前授权源；
+    启动阶段不具备，自动化必须伪造系统身份，脏且脆弱。
+  - 排除「liquibase 预置」：会绕过 `/validate` → `/deploy` 单一部署通道，
+    且违反「不手写 SQL 改 `ACT_*`」。
+  - 不新增初始化端点：治理轨入口保持唯一，初始化只是治理轨的一次普通调用。
+  - dev 库 v6 持久化在 `ACT_RE_PROCDEF`，重启不丢，**禁止在该库执行初始化**。
+
+**P3 其余留待**
+
 - 存量 `process_model` v3/v4 两列回填；3 个 ACTIVE 测试残留实例 `discard()`；
   `process_definition_version` 二选一（回填或删列，走 liquibase）。
 - 表结构/字段变更只走 `db/changelog/db.changelog-master.yaml`；
@@ -1486,7 +1496,98 @@ P3 仍留待。
 P0/P1 修复在重启后的真实运行时全部生效，写链路与 PBAC 无回归。本轮只做
 运行态验证与文档同步，未改运行代码；工作区干净、HEAD=`edc3ddea`。
 
-**P3 仍留待**（§17.4）：收敛后空库冷启动需先经治理轨做一次初始化部署，
-种子策略（启动引导 / liquibase 预置）未定；存量 `process_model` v3/v4 两列
-仍 NULL、3 个残留 ACTIVE 实例、`process_definition_version` 表结构二选一。
-dev 库已有 v6 持久化在 `ACT_RE_PROCDEF`，不受影响。
+**P3 种子策略已定、其余留待**（§17.4 / §17.9）：初始化部署确定为「治理轨
+初始化部署」，runbook 见 §17.9；存量 `process_model` v3/v4 两列仍 NULL、
+3 个残留 ACTIVE 实例、`process_definition_version` 表结构二选一仍未做。
+dev 库已有 v6 持久化在 `ACT_RE_PROCDEF`，不受影响，且**禁止执行初始化 runbook**。
+
+### 17.9 空库初始化 runbook：治理轨初始化部署（2026-12-10 拍板）
+
+**适用范围**：仅 `ACT_RE_PROCDEF` 中目标 key **无任何版本**的全新空库。
+收敛后冷启动不自动部署任何流程定义，必须由平台管理员显式执行一次治理轨
+部署；dev 库已有 v6 与 8 个 `platform_*` 定义，**禁止执行本 runbook**
+（重复执行会生成新版本顶掉当前运行版本，§17.3 P0）。
+
+#### 0) 前置检查（返回任何行就停止）
+
+```sql
+SELECT KEY_, MAX(VERSION_) FROM ACT_RE_PROCDEF
+ WHERE KEY_ IN ('tiny_demo_usage_approval','platform_tenant_onboarding',
+   'platform_tenant_plan_change','platform_tenant_suspend_restore',
+   'platform_permission_publish','platform_role_baseline_change',
+   'platform_connector_publish','platform_template_publish','platform_config_change')
+ GROUP BY KEY_;
+SELECT COUNT(*) FROM process_model WHERE status='DEPLOYED';
+```
+
+两个查询都必须为空 / 0。若已有定义，说明不是空库：要走普通治理轨升级
+（新建草稿版本 → 部署，会升版本），**不要**做初始化。
+
+#### A) 平台治理流程：复用「部署平台模板」
+
+- 入口：流程建模 → 流程草稿 → 「部署平台模板」按钮（存在可部署模板时可用）。
+- 行为：`deployPlatformTemplates()` 对 8 个内置 `platform_*` 模板逐个
+  「创建草稿 → `/validate` → `/deploy`」，与手工治理轨调用完全等价。
+- 幂等：`templateNeedsRuntimeDeployment()` 跳过已有当前运行版本的模板；
+  回归用例 `ProcessDraftList.test.ts`
+  `skips governed-rail redeployment when every platform template already has a runtime version`
+  钉死「已有运行时版本时零 create / validate / deploy 调用」。
+- 预期：`process_model` 8 行 DEPLOYED、8 个 key 各 v1、
+  `ACT_RE_DEPLOYMENT` 对应行 `SOURCE_=SAVED_MODEL`。
+
+#### B) demo 审批流程：classpath 种子模板走治理轨
+
+内置模板清单不含 `tiny_demo_usage_approval`，需单独用 classpath 种子模板
+`tiny-platform-boot/src/main/resources/processes/demo-usage-approval.bpmn`
+（process id = `tiny_demo_usage_approval`）走一次治理轨。
+
+`DemoUsageApprovalModelInvariantsTest.canonicalSeedTemplatePassesGovernedRailValidation`
+已钉死：**原始 XML 不需要 `fixBpmnValidationErrors`**，同时通过
+`BpmnValidationHelper.validateBpmnXml` 与 `ProcessModelBusinessValidationService.validate`
+（含 v4 骨架门禁），因此 `/validate` 会返回 PASSED。
+
+```bash
+BASE=http://127.0.0.1:9000
+JAR=/tmp/bootstrap.cookies
+SEED=/Users/bliu/code/tiny-platform/tiny-platform-boot/src/main/resources/processes/demo-usage-approval.bpmn
+
+# 1) 会话：凭据由运维注入 BOOTSTRAP_USER / BOOTSTRAP_PASSWORD，勿写入仓库
+T=$(curl -s -c "$JAR" "$BASE/csrf" | python3 -c 'import json,sys;print(json.load(sys.stdin)["token"])')
+curl -s -b "$JAR" -c "$JAR" -X POST "$BASE/login" -H "X-XSRF-TOKEN: $T" \
+  --data-urlencode "username=$BOOTSTRAP_USER" --data-urlencode "password=$BOOTSTRAP_PASSWORD" \
+  --data-urlencode "_csrf=$T" -o /dev/null
+T=$(curl -s -b "$JAR" -c "$JAR" "$BASE/csrf" | python3 -c 'import json,sys;print(json.load(sys.stdin)["token"])')
+
+# 2) 用种子模板创建草稿
+python3 - "$SEED" > /tmp/bootstrap-model.json <<'PY'
+import json,sys
+bpmn=open(sys.argv[1],encoding="utf-8").read()
+print(json.dumps({"modelKey":"tiny_demo_usage_approval","name":"导出测试单据审批",
+ "description":"governed-rail initial seed","bpmnXml":bpmn},ensure_ascii=False))
+PY
+ID=$(curl -s -b "$JAR" -c "$JAR" -X POST "$BASE/process/models" \
+  -H "Content-Type: application/json" -H "X-XSRF-TOKEN: $T" \
+  --data-binary @/tmp/bootstrap-model.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')
+
+# 3) 治理轨：/validate -> /deploy
+curl -s -b "$JAR" -c "$JAR" -X POST "$BASE/process/models/$ID/validate" -H "X-XSRF-TOKEN: $T"
+curl -s -b "$JAR" -c "$JAR" -X POST "$BASE/process/models/$ID/deploy"   -H "X-XSRF-TOKEN: $T"
+```
+
+预期：`/deploy` 回执带 `processDefinitionId=tiny_demo_usage_approval:1:…`
+与 `processDefinitionVersion=1`（§17.7 第一步回填）；`process_model` 两列非空；
+部署记录 `SOURCE_=SAVED_MODEL`。
+
+#### 验收清单
+
+- `GET /process/definitions`：9 个 key 各 v1，无 suspended。
+- `GET /process/models/groups`：各分组 `currentRuntimeVersion=1`、
+  demo 分组不出现误标（§17.2 的 `ACT_RE_PROCDEF` 事实源口径）。
+- 建单 → SUBMIT → 审批链路可用，实例绑 `tiny_demo_usage_approval:1:…`。
+- 任一步失败：不要重复建单；草稿已存在则复用其 id 从失败步骤继续。
+
+#### 禁区
+
+- dev 库（已有 v6）执行本 runbook；对任何已有定义的 key 重复执行。
+- 用 liquibase / 手写 SQL 预置 `ACT_RE_PROCDEF`；改 `ACT_*`。
+- 用隔离 key 代替主流程 key 做初始化（那样审批链路仍然找不到定义）。

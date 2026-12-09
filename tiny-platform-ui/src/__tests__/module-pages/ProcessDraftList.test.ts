@@ -551,6 +551,64 @@ describe('ProcessDraftList.vue', () => {
     expect(messageMocks.success).toHaveBeenCalledWith('已创建并部署 8 个平台模板')
   })
 
+  it('skips governed-rail redeployment when every platform template already has a runtime version', async () => {
+    // P3 seed strategy: initializing an empty database through the governed rail must be
+    // idempotent. A library that already has runtime versions must never create v2/v7 drafts.
+    const templateKeys = [
+      'platform_tenant_onboarding',
+      'platform_tenant_plan_change',
+      'platform_tenant_suspend_restore',
+      'platform_permission_publish',
+      'platform_role_baseline_change',
+      'platform_connector_publish',
+      'platform_template_publish',
+      'platform_config_change',
+    ]
+    const deployedTemplateGroups = templateKeys.map((modelKey, index) => {
+      const latestModel = model({
+        id: 200 + index,
+        modelKey,
+        name: modelKey,
+        scopeType: 'PLATFORM',
+        recordTenantId: null,
+        status: 'DEPLOYED',
+        runtimeState: 'CURRENT_RUNTIME',
+        deploymentId: `dep-template-${index}`,
+        version: 1,
+      })
+      return {
+        modelKey,
+        name: modelKey,
+        scopeType: 'PLATFORM',
+        recordTenantId: null,
+        latestVersion: 1,
+        latestDesignVersion: 1,
+        latestStatus: 'DEPLOYED',
+        currentRuntimeVersion: 1,
+        currentDeploymentId: `dep-template-${index}`,
+        hasUndeployedChanges: false,
+        versionCount: 1,
+        updatedAt: '2026-05-13T12:51:07',
+        updatedBy: 'alice',
+        latestModel,
+        versions: [latestModel],
+      }
+    })
+    processModelApiMocks.listModelGroups.mockResolvedValueOnce(page(deployedTemplateGroups))
+    const wrapper = mountDraftList()
+    await flushPromises()
+
+    const batchDeployButton = wrapper.findAll('button').find((button) => button.text().includes('部署平台模板'))
+    expect(batchDeployButton).toBeDefined()
+    expect(batchDeployButton!.attributes('disabled')).toBeDefined()
+    await batchDeployButton!.trigger('click')
+    await flushPromises()
+
+    expect(processModelApiMocks.createModel).not.toHaveBeenCalled()
+    expect(processModelApiMocks.validateModel).not.toHaveBeenCalled()
+    expect(processModelApiMocks.deployModel).not.toHaveBeenCalled()
+  })
+
   it('should render platform templates as verifiable rows when there are no persisted drafts', async () => {
     processModelApiMocks.listModelGroups.mockResolvedValueOnce(page([]))
     const wrapper = mountDraftList()

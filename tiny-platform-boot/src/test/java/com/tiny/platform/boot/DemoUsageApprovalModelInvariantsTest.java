@@ -47,6 +47,20 @@ class DemoUsageApprovalModelInvariantsTest {
         assertThat(invariants.validate(parse(read("processes/demo-usage-approval.bpmn")))).isEmpty();
     }
 
+    @Test void canonicalSeedTemplatePassesGovernedRailValidation() throws Exception {
+        // P3 seed strategy: on an empty database the classpath template is deployed through the
+        // governed rail (POST /process/models -> /validate -> /deploy). Pin that the unchanged
+        // resource passes both checks that deployAuthorized() runs before touching the engine.
+        String seed = read("processes/demo-usage-approval.bpmn");
+        var service = new ProcessModelBusinessValidationService(mock(RoleRepository.class),
+            new WorkflowModelInvariantResolver(List.of(invariants)));
+
+        assertThat(new BpmnValidationHelper().validateBpmnXml(seed).isValid())
+            .as("seed template must pass BPMN structure validation").isTrue();
+        assertThat(service.validate(seed, ProcessModelScopeType.PLATFORM, null).errors())
+            .as("seed template must pass business/skeleton validation").isEmpty();
+    }
+
     @Test void missingNodeIsRejected() throws Exception {
         String tampered = read(V4).replace("id=\"awaitResubmission\"", "id=\"awaitResubmissionX\"");
 
