@@ -1367,10 +1367,23 @@ symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式�
   - 不新增初始化端点：治理轨入口保持唯一，初始化只是治理轨的一次普通调用。
   - dev 库 v6 持久化在 `ACT_RE_PROCDEF`，重启不丢，**禁止在该库执行初始化**。
 
-**P3 其余留待**
+**P3 其余项（2026-12-10 收敛）**
 
-- 存量 `process_model` v3/v4 两列回填；3 个 ACTIVE 测试残留实例 `discard()`；
-  `process_definition_version` 二选一（回填或删列，走 liquibase）。
+- 存量 `process_model` 三列已回填：10 行 DEPLOYED（8 个 `platform_*` +
+  demo 草稿 v1/v2 对应引擎 v3/v4）按 `deployment_id` 关联 `ACT_RE_PROCDEF`
+  写回 `process_definition_id` / `version` / `key`；剩余 NULL=0、与引擎
+  不一致=0，备份 `/tmp/process_model_backfill_backup_20261210.tsv`。
+- `process_definition_version` 二选一**已定「保留列 + 回填」**：与
+  `deployAuthorized` 的部署回执一致，新增部署本就写这三列，无需删列、
+  无需 liquibase 改表（删列要同步改实体/接口/前端，收益为负）。
+- ACTIVE 测试残留：`401064` / `401065` 已走业务
+  `prepare/delete → commit/delete` 触发 `discard()`，`ACT_HI_PROCINST.END_TIME_`
+  落库、单据软删；`400144` 绑 `tiny_demo_usage_approval:4`（v4 骨架
+  `discardFlow` 无出口），`discard()` 失败且 `USER_CANCEL` 需要 TOTP
+  二次验证，按「不绕过门禁」原则保留，待运维完成 TOTP 后走
+  `/process/instance/{id}` DELETE。
+- 另有 3 个 2026-04-29 无 business key 的 `SimpleLeaveProcess` 历史
+  孤儿实例，按本轮范围保留不动。
 - 表结构/字段变更只走 `db/changelog/db.changelog-master.yaml`；
   不手写 SQL、不改 `ACT_*`（自定义 fork + `schema-update:false`）。
 
@@ -1496,10 +1509,11 @@ P3 仍留待。
 P0/P1 修复在重启后的真实运行时全部生效，写链路与 PBAC 无回归。本轮只做
 运行态验证与文档同步，未改运行代码；工作区干净、HEAD=`edc3ddea`。
 
-**P3 种子策略已定、其余留待**（§17.4 / §17.9）：初始化部署确定为「治理轨
-初始化部署」，runbook 见 §17.9；存量 `process_model` v3/v4 两列仍 NULL、
-3 个残留 ACTIVE 实例、`process_definition_version` 表结构二选一仍未做。
-dev 库已有 v6 持久化在 `ACT_RE_PROCDEF`，不受影响，且**禁止执行初始化 runbook**。
+**P3 种子策略已定、其余项已收敛**（§17.4 / §17.9）：初始化部署确定为
+「治理轨初始化部署」，runbook 见 §17.9；存量 `process_model` 三列已回填、
+`process_definition_version` 定为保留列、2 个 demo ACTIVE 实例已作废
+（400144 因 v4 骨架 + TOTP 门禁保留）。dev 库仍有 v6 持久化在
+`ACT_RE_PROCDEF`，不受影响，且**禁止执行初始化 runbook**。
 
 ### 17.9 空库初始化 runbook：治理轨初始化部署（2026-12-10 拍板）
 
@@ -1507,6 +1521,20 @@ dev 库已有 v6 持久化在 `ACT_RE_PROCDEF`，不受影响，且**禁止执�
 收敛后冷启动不自动部署任何流程定义，必须由平台管理员显式执行一次治理轨
 部署；dev 库已有 v6 与 8 个 `platform_*` 定义，**禁止执行本 runbook**
 （重复执行会生成新版本顶掉当前运行版本，§17.3 P0）。
+
+**环境前置（2026-12-10 隔离空库演练补充）**
+
+- Camunda 引擎表结构必须已存在，且 `ACT_GE_PROPERTY` 需含 `schema.version=fox`、
+  `schema.history`、`next.dbid` 等元数据行；只有空表结构而无元数据会触发
+  `ENGINE-03055 Version mismatch ... db version is 'null'`，实例无法启动。
+- 从零跑全套 Liquibase 会在 `462-resource-presentation-lineage-repair`、
+  `463-resource-api-dependency-closure` 等「历史数据修复」changeset 的
+  `sqlCheck` precondition 上 HALT（空库没有历史菜单/权限数据）。即全新空库
+  **不能只靠当前 changelog 从零初始化**，需由运维提供已执行基线
+  （导入 `DATABASECHANGELOG` 或等价基线快照），让实例跳过修复类 changeset。
+- 演练环境构造：克隆 dev 库完整表结构 + 非流程业务数据，排除全部 `ACT_*`
+  数据与 `process_model`，补回 `ACT_GE_PROPERTY` 元数据并保留
+  `DATABASECHANGELOG` 全部已执行记录；全程不碰 dev 库。
 
 #### 0) 前置检查（返回任何行就停止）
 
@@ -1534,6 +1562,13 @@ SELECT COUNT(*) FROM process_model WHERE status='DEPLOYED';
   钉死「已有运行时版本时零 create / validate / deploy 调用」。
 - 预期：`process_model` 8 行 DEPLOYED、8 个 key 各 v1、
   `ACT_RE_DEPLOYMENT` 对应行 `SOURCE_=SAVED_MODEL`。
+- **模板 XML 必须取前端当前生成器** `platformDraftTemplates.ts` 的
+  `PLATFORM_DRAFT_TEMPLATES[].bpmnXml`（只含 `tp:businessModule` /
+  `tp:roleCodes`）。**禁止复用 dev 库 `process_model.bpmn_xml` 的历史行**：
+  其中残留 `tp:startPermission` / `tp:approvePermission` /
+  `tp:managePermission`，会被 `ProcessModelBusinessValidationService` 判为
+  「BPMN 不再承载权限表达式」，`/validate` FAILED、`/deploy` 400。
+  演练首次即因取错数据源在 8 个模板上全部失败，换当前前端模板后 8/8 通过。
 
 #### B) demo 审批流程：classpath 种子模板走治理轨
 
@@ -1577,6 +1612,22 @@ curl -s -b "$JAR" -c "$JAR" -X POST "$BASE/process/models/$ID/deploy"   -H "X-XS
 预期：`/deploy` 回执带 `processDefinitionId=tiny_demo_usage_approval:1:…`
 与 `processDefinitionVersion=1`（§17.7 第一步回填）；`process_model` 两列非空；
 部署记录 `SOURCE_=SAVED_MODEL`。
+
+#### 隔离空库演练结果（2026-12-10 01:25~01:27，全部通过）
+
+| 检查项 | 实测 |
+|---|---|
+| 冷启动 | 9001 隔离实例 `Started in 25.3s`，`STARTER-SB021`=0；部署前 `ACT_RE_PROCDEF` / `ACT_RE_DEPLOYMENT` / `process_model` 均为 0；Liquibase `Run: 0 / Previously run: 729` |
+| A) 8 个平台模板 | 当前前端模板 XML 逐个 create → `/validate` PASSED → `/deploy` 200，各 v1，回执带 `processDefinitionId` / `processDefinitionVersion` |
+| B) demo 种子 | classpath `demo-usage-approval.bpmn` 原样 `/validate` PASSED → `/deploy` 200，`tiny_demo_usage_approval:1:…` |
+| 部署来源 | `ACT_RE_DEPLOYMENT` 9 条全部 `SOURCE_=SAVED_MODEL`，无 SpringAutoDeployment |
+| 回填 | `process_model` 9 行 DEPLOYED，三列全部非空且 `process_definition_version=1` |
+| 幂等 | `GET /process/models/groups` 9/9 有 `currentRuntimeVersion=1` → `templateNeedsRuntimeDeployment()` 判定 8 个模板全部跳过；按 §17.3 P0 **不做重复部署**，零调用由 `ProcessDraftList.test.ts` 钉死 |
+| 写链路 | 单据 `401075` 建单 → SUBMIT 全 200，实例绑 `tiny_demo_usage_approval:1:…`，活跃任务 assignee=3513 |
+
+证据：`/tmp/bootstrap_e2e_evidence.txt`、`/tmp/bootstrap_e2e5.log`、
+`/tmp/bootstrap_templates_current.json`。演练结束后隔离库已 drop、9001
+实例已停止，dev 库未受影响。
 
 #### 验收清单
 
