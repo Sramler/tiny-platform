@@ -6,15 +6,18 @@ import com.tiny.platform.infrastructure.export.core.DemoUsageDocument.Status;
 import com.tiny.platform.infrastructure.export.core.DemoUsageDocument.Transition;
 import com.tiny.platform.infrastructure.export.core.DemoUsageApprovalWriteback;
 import com.tiny.platform.workflow.api.WorkflowDirectAssignment;
+import com.tiny.platform.workflow.api.WorkflowModelInvariantResolver;
 import com.tiny.platform.workflow.api.WorkflowTaskDecisionSource;
 import com.tiny.platform.workflow.camunda7.pbac.AuthorizedWorkflowTask;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.nio.charset.StandardCharsets;
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilderFactory;
 import org.camunda.bpm.engine.HistoryService;
 import org.camunda.bpm.engine.IdentityService;
 import org.camunda.bpm.engine.RepositoryService;
@@ -27,11 +30,13 @@ import org.camunda.bpm.engine.delegate.TaskListener;
 import org.camunda.bpm.engine.repository.ProcessDefinition;
 import org.camunda.bpm.engine.task.Task;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.core.env.Environment;
-import org.springframework.core.io.ClassPathResource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 
 /** The export module authorizes the document command before entering this engine adapter. */
 @Component("demoUsageApprovalWorkflow")
@@ -42,12 +47,10 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
     private static final String WAITING_AFTER_RETURN = "awaitResubmission";
     private static final String WITHDRAW_MESSAGE = "demo_usage_document_withdraw";
     private static final String RETURN_WITHDRAW_MESSAGE = "demo_usage_document_withdraw_returned";
-    private static final String LEGACY_RESOURCE = "processes/demo-usage-approval-legacy.xml";
     private static final String DECISION = "documentDecision";
-    private static final String RESOURCE = "processes/demo-usage-approval.bpmn";
-    // The approved designer deployment is pinned by its exact BPMN bytes.
-    private static final String REVIEWED_RESOURCE = "processes/demo-usage-approval-reviewed.xml";
-    private static final String RETURN_WITHDRAW_RESOURCE = "processes/demo-usage-approval-return-withdraw.xml";
+    private static final String DISCARD = "documentDiscard";
+    private static final String CAMUNDA_NS = "http://camunda.org/schema/1.0/bpmn";
+    private static final String ROLE_GROUP_PREFIX = "platform-role:";
     // The only reviewer decisions a document in PENDING_REVIEW offers a non-applicant
     // (DemoUsageDocument.Status.transitions). Values are Transition enum names, so the
     // submitted variable, the BPMN gateway condition and the recorded history share one vocabulary.
@@ -60,20 +63,31 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
     private final ObjectProvider<RepositoryService> repository;
     private final ObjectProvider<IdentityService> identity;
     private final ObjectProvider<DemoUsageApprovalWriteback> documents;
-    private final Environment settings;
+    private final WorkflowModelInvariantResolver invariantResolver;
     private final ThreadLocal<Invocation> active = new ThreadLocal<>();
 
+    /** Test-only form: no skeleton declaration is published unless a resolver is supplied. */
     DemoUsageApprovalWorkflowAdapter(ObjectProvider<RuntimeService> runtime, ObjectProvider<HistoryService> history,
                                      ObjectProvider<TaskService> tasks,
                                      ObjectProvider<RepositoryService> repository, ObjectProvider<IdentityService> identity,
-                                     ObjectProvider<DemoUsageApprovalWriteback> documents, Environment settings) {
+                                     ObjectProvider<DemoUsageApprovalWriteback> documents) {
+        this(runtime, history, tasks, repository, identity, documents,
+            new WorkflowModelInvariantResolver(List.of()));
+    }
+
+    @Autowired
+    DemoUsageApprovalWorkflowAdapter(ObjectProvider<RuntimeService> runtime, ObjectProvider<HistoryService> history,
+                                     ObjectProvider<TaskService> tasks,
+                                     ObjectProvider<RepositoryService> repository, ObjectProvider<IdentityService> identity,
+                                     ObjectProvider<DemoUsageApprovalWriteback> documents,
+                                     WorkflowModelInvariantResolver invariantResolver) {
         this.runtime = runtime;
         this.history = history;
         this.tasks = tasks;
         this.repository = repository;
         this.identity = identity;
         this.documents = documents;
-        this.settings = settings;
+        this.invariantResolver = Objects.requireNonNull(invariantResolver);
     }
 
     @Override
@@ -124,7 +138,10 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
             if (!verifyDefinition(repository.getObject().getProcessDefinition(instance.getProcessDefinitionId()), invocation.tenant)) {
                 throw rejected();
             }
-            engine.signal(waitingExecution(engine, instanceId), Map.of("documentDiscard", true));
+            // The canonical model routes an OPEN instance through draftDecision; documentDiscard=true
+            // takes discardFlow -> discarded, ending the instance. (v4's direct edge has no outlet,
+            // so the count assertion below still rejects it — the model decides whether delete works.)
+            engine.signal(waitingExecution(engine, instanceId), Map.of(DISCARD, true));
             if (engine.createProcessInstanceQuery().processInstanceId(instanceId).count() != 0) throw rejected();
             return null;
         });
@@ -155,63 +172,78 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         return execute(command, (engine, invocation) -> {
             if (command.transition() == Transition.SUBMIT) return submit(engine, invocation);
             var instance = boundInstance(engine, invocation);
-            boolean lifecycle = verifyDefinition(repository.getObject().getProcessDefinition(instance.getProcessDefinitionId()), invocation.tenant);
-            if (lifecycle) {
-                var returned = engine.createExecutionQuery().processInstanceId(instance.getId())
-                        .messageEventSubscriptionName(RETURN_WITHDRAW_MESSAGE).singleResult();
-                if (returned != null) {
-                    invocation.interruptingReview = true;
-                    engine.messageEventReceived(RETURN_WITHDRAW_MESSAGE, returned.getId());
-                    if (invocation.outcome != Status.OPEN) throw rejected();
-                    waitingExecution(engine, instance.getId());
-                    return new Result(instance.getId(), Status.OPEN, true);
-                }
+            if (!verifyDefinition(repository.getObject().getProcessDefinition(instance.getProcessDefinitionId()), invocation.tenant)) {
+                throw rejected();
+            }
+            var returned = engine.createExecutionQuery().processInstanceId(instance.getId())
+                    .messageEventSubscriptionName(RETURN_WITHDRAW_MESSAGE).singleResult();
+            if (returned != null) {
+                invocation.interruptingReview = true;
+                engine.messageEventReceived(RETURN_WITHDRAW_MESSAGE, returned.getId());
+                if (invocation.outcome != Status.OPEN) throw rejected();
+                waitingExecution(engine, instance.getId());
+                return new Result(instance.getId(), Status.OPEN, true);
             }
             var task = reviewTask(instance.getId(), invocation.tenant);
             invocation.taskId = task.getId();
-            if (lifecycle) {
-                var subscription = engine.createExecutionQuery().processInstanceId(instance.getId())
-                        .messageEventSubscriptionName(WITHDRAW_MESSAGE).singleResult();
-                if (subscription == null) throw rejected();
-                invocation.interruptingReview = true;
-                engine.messageEventReceived(WITHDRAW_MESSAGE, subscription.getId());
-            } else {
-                tasks.getObject().complete(task.getId(), Map.of(DECISION, Transition.WITHDRAW.name()));
-            }
+            var subscription = engine.createExecutionQuery().processInstanceId(instance.getId())
+                    .messageEventSubscriptionName(WITHDRAW_MESSAGE).singleResult();
+            if (subscription == null) throw rejected();
+            invocation.interruptingReview = true;
+            engine.messageEventReceived(WITHDRAW_MESSAGE, subscription.getId());
             if (invocation.outcome != Status.OPEN) throw rejected();
-            if (lifecycle) waitingExecution(engine, instance.getId());
-            else if (engine.createProcessInstanceQuery().processInstanceId(instance.getId()).count() != 0) throw rejected();
-            return new Result(instance.getId(), Status.OPEN, lifecycle);
+            waitingExecution(engine, instance.getId());
+            return new Result(instance.getId(), Status.OPEN, true);
         });
     }
 
     private Result submit(RuntimeService engine, Invocation invocation) {
         var command = invocation.command;
-        Long role = command.tenantId() == null
-                ? settings.getProperty("tiny.export.demo.approval.platform-candidate-role-id", Long.class) : null;
-        if (role != null && role <= 0) throw rejected();
-        if (role == null) invocation.reviewer = configuredReviewer(command);
         var model = command.instanceId() == null ? definition(invocation.tenant) : null;
         var instance = model == null ? boundInstance(engine, invocation) : start(engine, invocation, model);
         var boundModel = model == null ? repository.getObject().getProcessDefinition(instance.getProcessDefinitionId()) : model;
-        boolean lifecycle = verifyDefinition(boundModel, invocation.tenant);
-        if (command.instanceId() != null && !lifecycle) throw rejected();
-        if (lifecycle) engine.signal(submissionExecution(engine, instance.getId()), Map.of("documentDiscard", false));
+        if (!verifyDefinition(boundModel, invocation.tenant)) throw rejected();
+        // Step 6: the deployed model is the single source of truth for the approver. No JVM
+        // property or .local/dev/application.yaml anchor is read any more.
+        var declaration = reviewerDeclaration(boundModel, invocation.tenant);
+        if (declaration.assignee() != null) {
+            // Self-approval is forbidden even when the model itself names the submitter.
+            if (declaration.assignee().equals(Long.toString(command.actorId()))) throw rejected();
+            invocation.reviewer = declaration.assignee();
+        } else {
+            invocation.role = declaration.roleId();
+        }
+        // Restore documentDiscard=false: the canonical model routes submission through the
+        // draftDecision gateway, whose discardFlow condition must evaluate false on a normal
+        // submit. The direct-edge v4 baseline simply ignores the extra variable.
+        engine.signal(submissionExecution(engine, instance.getId()), Map.of(DISCARD, false));
         var task = reviewTask(instance.getId(), invocation.tenant);
-        if (task.getAssignee() != null) throw rejected();
-        invocation.taskId = task.getId();
+        // A v4 model carries a create taskListener, which publishes taskId before the engine can
+        // fire assignment for a model-declared camunda:assignee. Some older models have no create
+        // listener at all, so fall back to the original post-creation publication here.
+        if (invocation.taskId == null) invocation.taskId = task.getId();
+        else if (!Objects.equals(invocation.taskId, task.getId())) throw rejected();
+        verifyReviewerDeclaration(command.transition(), REVIEW, invocation.reviewer,
+                task.getAssignee(), command.actorId());
         if (command.documentName() != null && !command.documentName().isBlank()) {
             task.setName(command.documentName());
             tasks.getObject().saveTask(task);
         }
-        if (role != null) {
+        if (invocation.role != null) {
+            // Role mode: camunda:candidateGroups already creates the engine identity link.
+            // setOwner marks the submitter so PBAC's OWNER_ <> actor keeps self-approval out.
+            String group = ROLE_GROUP_PREFIX + invocation.role;
             tasks.getObject().setOwner(task.getId(), Long.toString(command.actorId()));
-            tasks.getObject().addCandidateGroup(task.getId(), "platform-role:" + role);
-        } else {
+            boolean linked = tasks.getObject().getIdentityLinksForTask(task.getId()).stream()
+                    .anyMatch(link -> "candidate".equals(link.getType()) && group.equals(link.getGroupId()));
+            if (!linked) tasks.getObject().addCandidateGroup(task.getId(), group);
+        } else if (task.getAssignee() == null) {
+            // Model declared an assignee but the engine did not apply it (older model without a
+            // create listener): keep the post-creation assignment as a compatibility fallback.
             tasks.getObject().setAssignee(task.getId(), invocation.reviewer);
             if (!invocation.reviewer.equals(reviewTask(instance.getId(), invocation.tenant).getAssignee())) throw rejected();
         }
-        return new Result(instance.getId(), Status.PENDING_REVIEW, lifecycle);
+        return new Result(instance.getId(), Status.PENDING_REVIEW, true);
     }
 
     private org.camunda.bpm.engine.runtime.ProcessInstance start(RuntimeService engine, Invocation invocation, ProcessDefinition model) {
@@ -269,42 +301,43 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         }
     }
 
-    private String configuredReviewer(Command command) {
-        String property = command.tenantId() == null
-                ? "tiny.export.demo.approval.platform-reviewer-id"
-                : "tiny.export.demo.approval.tenant-reviewers." + command.tenantId();
-        Long reviewer = settings.getProperty(property, Long.class);
-        if (reviewer == null || reviewer <= 0 || reviewer == command.actorId()) {
-            throw new AccessDeniedException("An independent document approval assignee must be configured for this scope");
-        }
-        return reviewer.toString();
-    }
-
     private Optional<ProcessDefinition> findDefinition(String tenant) {
         var models = repository.getIfAvailable();
         if (models == null) return Optional.empty();
         var query = models.createProcessDefinitionQuery().processDefinitionKey(KEY).active();
         if (tenant == null) query.withoutTenantId();
         else query.tenantIdIn(tenant);
-        return query.orderByProcessDefinitionVersion().desc().listPage(0, 1).stream().findFirst();
+        // A deployment whose bytes do not satisfy the v4 skeleton (including an auto-deployed
+        // legacy model) must never shadow the newest trusted definition. The trust root is now
+        // structural, so a compliant model becomes eligible without a Java whitelist edit.
+        return query.orderByProcessDefinitionVersion().desc().list().stream()
+                .filter(definition -> verifiesSkeleton(models, definition, tenant, invariantResolver))
+                .findFirst();
     }
 
     private ProcessDefinition definition(String tenant) {
         var definition = findDefinition(tenant)
-                .orElseThrow(() -> new AccessDeniedException("No active document approval model for the current scope"));
-        verifyDefinition(definition, tenant);
+                .orElseThrow(() -> new AccessDeniedException("No active trusted document approval model for the current scope"));
+        if (!verifyDefinition(definition, tenant)) throw rejected();
         return definition;
     }
 
     @Override
     public java.util.Optional<RoleAssignmentEffects.WorkflowCandidate> platformRole(long roleId) {
-        Long configured = settings.getProperty("tiny.export.demo.approval.platform-candidate-role-id", Long.class);
-        if (configured == null || configured != roleId || repository.getIfAvailable() == null) {
-            return java.util.Optional.empty();
-        }
+        // Step 6: a role is a workflow candidate only if the currently trusted model actually
+        // declares it as platform-role:<roleId> on the review task. No config anchor any more.
+        var models = repository.getIfAvailable();
+        if (models == null || roleId <= 0) return java.util.Optional.empty();
         try {
-            return java.util.Optional.of(new RoleAssignmentEffects.WorkflowCandidate(roleId, KEY, definition(null).getId()));
-        } catch (AccessDeniedException unavailable) {
+            var definition = findDefinition(null).orElse(null);
+            if (definition == null) return java.util.Optional.empty();
+            var declaration = reviewerDeclaration(definition, null);
+            if (declaration.roleId() == null || declaration.roleId() != roleId) {
+                return java.util.Optional.empty();
+            }
+            return java.util.Optional.of(new RoleAssignmentEffects.WorkflowCandidate(
+                    roleId, KEY, definition.getId()));
+        } catch (RuntimeException unavailable) {
             return java.util.Optional.empty();
         }
     }
@@ -317,34 +350,156 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
     @Override
     public boolean verifiesDefinition(String definitionId, String engineTenant) {
         try {
-            verifyDefinition(repository.getObject().getProcessDefinition(definitionId), engineTenant);
-            return true;
-        } catch (AccessDeniedException denied) {
+            RepositoryService models = repository.getObject();
+            return verifiesSkeleton(models, models.getProcessDefinition(definitionId),
+                engineTenant, invariantResolver);
+        } catch (RuntimeException unavailable) {
             return false;
         }
     }
 
+    /**
+     * Single runtime trust root, shared by PBAC direct assignment and the document lifecycle
+     * (step 5 removed the byte whitelist, closing the two-predicate window). The deployed model
+     * must satisfy the declared v4 skeleton. Any failure is a denial, never an exception leaking
+     * into a task query or lifecycle transaction.
+     */
+    static boolean verifiesSkeleton(RepositoryService models, ProcessDefinition definition,
+                                    String tenant, WorkflowModelInvariantResolver resolver) {
+        if (definition == null || !KEY.equals(definition.getKey())
+                || !Objects.equals(tenant, definition.getTenantId())) {
+            return false;
+        }
+        // A renamed process@id must not silently fall through to "no declaration -> no errors".
+        if (resolver == null || !resolver.declares(KEY)) {
+            return false;
+        }
+        try (var deployed = models.getResourceAsStream(
+                definition.getDeploymentId(), definition.getResourceName())) {
+            if (deployed == null) return false;
+            return resolver.validate(KEY, parseSafely(deployed.readAllBytes())).isEmpty();
+        } catch (Exception failure) {
+            return false;
+        }
+    }
+
+    private static Document parseSafely(byte[] bytes) throws Exception {
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+        factory.setXIncludeAware(false);
+        factory.setExpandEntityReferences(false);
+        var builder = factory.newDocumentBuilder();
+        // Malformed deployment bytes are a denial, not a stack trace on stderr.
+        builder.setErrorHandler(new org.xml.sax.helpers.DefaultHandler() {
+            @Override public void error(org.xml.sax.SAXParseException failure)
+                throws org.xml.sax.SAXException { throw failure; }
+            @Override public void fatalError(org.xml.sax.SAXParseException failure)
+                throws org.xml.sax.SAXException { throw failure; }
+        });
+        try (var in = new ByteArrayInputStream(bytes)) {
+            return builder.parse(in);
+        }
+    }
+
     private boolean verifyDefinition(ProcessDefinition definition, String tenant) {
-        if (definition == null || !KEY.equals(definition.getKey()) || !Objects.equals(tenant, definition.getTenantId())) {
+        return verifiesSkeleton(repository.getObject(), definition, tenant, invariantResolver);
+    }
+
+    /**
+     * Step 6: the approver is declared by the deployed model, never by JVM properties or
+     * .local/dev/application.yaml. camunda:assignee (a plain numeric user id) wins; otherwise a
+     * single camunda:candidateGroups = platform-role:&lt;numeric roleId&gt; selects role mode.
+     * Expressions, candidateUsers and plain role codes are denied; a model with no declaration
+     * is reported as undeclared so pre-step-6 deployments can fall back to the current trusted
+     * definition (see {@link #reviewerDeclaration}).
+     */
+    record ReviewerDeclaration(String assignee, Long roleId) {
+        boolean isDeclared() { return assignee != null || roleId != null; }
+    }
+
+    private static final java.util.regex.Pattern PLATFORM_ROLE_REF =
+            java.util.regex.Pattern.compile(ROLE_GROUP_PREFIX + "([1-9][0-9]{0,18})");
+
+    /**
+     * Reads the approver from the definition actually bound to the instance. Definitions deployed
+     * before step 6 carry no declaration; rather than physically migrating their live instances,
+     * their approver is resolved from the current trusted definition (still a model, never config).
+     * A fresh instance always starts on the trusted definition, so this fallback cannot be used to
+     * smuggle an unvalidated model into a new document.
+     */
+    private ReviewerDeclaration reviewerDeclaration(ProcessDefinition boundModel, String tenant) {
+        var declaration = readDeployedDeclaration(boundModel);
+        if (declaration.isDeclared()) return declaration;
+        var current = findDefinition(tenant)
+                .filter(definition -> !definition.getId().equals(boundModel.getId()))
+                .orElseThrow(DemoUsageApprovalWorkflowAdapter::rejected);
+        var fallback = readDeployedDeclaration(current);
+        if (!fallback.isDeclared()) throw rejected();
+        return fallback;
+    }
+
+    private ReviewerDeclaration readDeployedDeclaration(ProcessDefinition definition) {
+        RepositoryService models = repository.getObject();
+        try (var deployed = models.getResourceAsStream(
+                definition.getDeploymentId(), definition.getResourceName())) {
+            if (deployed == null) throw rejected();
+            return readReviewerDeclaration(parseSafely(deployed.readAllBytes()));
+        } catch (AccessDeniedException denied) {
+            throw denied;
+        } catch (Exception failure) {
             throw rejected();
         }
-        try (var deployed = repository.getObject().getResourceAsStream(definition.getDeploymentId(), definition.getResourceName());
-             var canonical = new ClassPathResource(RESOURCE).getInputStream();
-             var reviewed = new ClassPathResource(REVIEWED_RESOURCE).getInputStream();
-             var corrected = new ClassPathResource(RETURN_WITHDRAW_RESOURCE).getInputStream();
-             var legacy = new ClassPathResource(LEGACY_RESOURCE).getInputStream()) {
-            byte[] model = deployed.readAllBytes();
-            if (Arrays.equals(model, canonical.readAllBytes()) || Arrays.equals(model, reviewed.readAllBytes())) return true;
-            if (Arrays.equals(model, legacy.readAllBytes())) return false;
-            byte[] approvedCorrection = corrected.readAllBytes();
-            if (Arrays.equals(model, approvedCorrection)) return true;
-            String normalized = new com.tiny.platform.workflow.core.BpmnValidationHelper()
-                    .fixBpmnValidationErrors(new String(approvedCorrection, StandardCharsets.UTF_8));
-            if (Arrays.equals(model, normalized.getBytes(StandardCharsets.UTF_8))) return true;
-            throw rejected();
-        } catch (IOException failure) {
-            throw new IllegalStateException("Document approval model cannot be verified", failure);
+    }
+
+    static ReviewerDeclaration readReviewerDeclaration(Document bpmn) {
+        Element review = null;
+        NodeList tasks = bpmn.getElementsByTagNameNS("*", "userTask");
+        for (int index = 0; index < tasks.getLength(); index++) {
+            if (tasks.item(index) instanceof Element element && REVIEW.equals(element.getAttribute("id"))) {
+                review = element;
+                break;
+            }
         }
+        if (review == null) throw rejected();
+        // humanPerformer and candidateUsers are rejected by the deployment gate; refuse them at
+        // runtime too, so a hand-edited deployment cannot open an unvalidated assignment path.
+        if (review.getElementsByTagNameNS("*", "humanPerformer").getLength() > 0) throw rejected();
+        if (blankToNull(camundaAttribute(review, "candidateUsers")) != null) throw rejected();
+        String assignee = blankToNull(camundaAttribute(review, "assignee"));
+        if (assignee != null) {
+            // Only a concrete numeric user id is safe: expressions (${starter}) would bypass the
+            // self-review rule and the PBAC direct-assignment join.
+            if (!assignee.matches("[1-9][0-9]{0,18}")) throw rejected();
+            return new ReviewerDeclaration(assignee, null);
+        }
+        String groups = blankToNull(camundaAttribute(review, "candidateGroups"));
+        if (groups == null) return new ReviewerDeclaration(null, null); // pre-step-6 definition
+        java.util.List<String> tokens = new java.util.ArrayList<>();
+        for (String token : groups.split("[,;]")) {
+            String value = token.trim();
+            if (!value.isEmpty() && !tokens.contains(value)) tokens.add(value);
+        }
+        if (tokens.size() != 1) throw rejected();
+        java.util.regex.Matcher role = PLATFORM_ROLE_REF.matcher(tokens.get(0));
+        if (!role.matches()) throw rejected();
+        return new ReviewerDeclaration(null, Long.parseLong(role.group(1)));
+    }
+
+    private static String camundaAttribute(Element element, String localName) {
+        String namespaced = element.getAttributeNS(CAMUNDA_NS, localName);
+        if (namespaced != null && !namespaced.isBlank()) return namespaced;
+        return element.getAttribute("camunda:" + localName);
+    }
+
+    private static String blankToNull(String value) {
+        if (value == null) return null;
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     private Task reviewTask(String instance, String tenant) {
@@ -367,7 +522,7 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         var invocation = requireInvocation(execution);
         String activity = execution.getCurrentActivityId();
         var transition = invocation.command.transition();
-        if ("opened".equals(activity) || "submitted".equals(activity)) {
+        if ("opened".equals(activity)) {
             if (invocation.started || invocation.command.instanceId() != null
                     || transition != Transition.SUBMIT && transition != Transition.OPEN_DOCUMENT) throw rejected();
             invocation.started = true;
@@ -413,7 +568,12 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         }
         var invocation = requireInvocation(task.getExecution());
         if (TaskListener.EVENTNAME_CREATE.equals(task.getEventName())) {
-            if (invocation.command.transition() != Transition.SUBMIT || !REVIEW.equals(task.getTaskDefinitionKey())) throw rejected();
+            if (invocation.taskId != null) throw rejected();
+            verifyReviewerDeclaration(invocation.command.transition(), task.getTaskDefinitionKey(),
+                    invocation.reviewer, task.getAssignee(), invocation.command.actorId());
+            // Publish early: with camunda:assignee the engine fires assignment immediately after
+            // create, before submit() regains control. Both context branches then match one task id.
+            invocation.taskId = task.getId();
             return;
         }
         if (!Objects.equals(invocation.taskId, task.getId())) throw rejected();
@@ -427,6 +587,21 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
                 && TaskListener.EVENTNAME_DELETE.equals(task.getEventName()))) {
             throw rejected();
         }
+    }
+
+    /**
+     * Reviewer invariant shared by the create listener and submit(). A model-declared
+     * camunda:assignee must equal the platform-expected reviewer and must not be the submitter;
+     * when the model declares nobody the platform still assigns after creation. Extracted as a
+     * pure function so the rule is testable without booting an engine (step 4).
+     */
+    static void verifyReviewerDeclaration(Transition transition, String taskDefinitionKey,
+                                          String expectedReviewer, String declaredAssignee, long actorId) {
+        if (transition != Transition.SUBMIT || !REVIEW.equals(taskDefinitionKey)) throw rejected();
+        if (declaredAssignee == null) return;
+        if (expectedReviewer == null || declaredAssignee.isBlank()
+                || !expectedReviewer.equals(declaredAssignee)
+                || declaredAssignee.equals(Long.toString(actorId))) throw rejected();
     }
 
     private AuthorizedWorkflowTask.Decision requireReview(DelegateExecution execution, AuthorizedWorkflowTask.Operation operation) {
@@ -504,6 +679,7 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
         final String key;
         String taskId;
         String reviewer;
+        Long role;
         boolean started;
         boolean completedTask;
         boolean interruptingReview;

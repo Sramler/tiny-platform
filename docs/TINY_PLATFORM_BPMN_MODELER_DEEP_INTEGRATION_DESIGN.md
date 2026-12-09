@@ -1404,8 +1404,12 @@ npm run type-check
 
 - 流程必须有且仅有一个 executable process。
 - `process id` 必须符合命名规范。
-- 用户任务若需要处理人，则必须配置候选用户或候选组。
-- 配置了表单的节点，其 `formKey` 必须存在于平台表单列表。
+- 用户任务若需要处理人，必须配置 `camunda:candidateGroups` 或 `camunda:assignee`（至少其一）；
+  第一版不开放 `camunda:candidateUsers`，部署期直接判 error。
+- `camunda:assignee` 不得与 `humanPerformer` 共存，也不得引用流程发起人（防自审）；
+  与 `candidateGroups` 共存只报 warning，因为有 assignee 的任务只进入该人的个人任务列表，候选组会被遮蔽。
+- 用户任务必须配置 `camunda:formKey` 并符合命名规范；表单注册中心接入校验链之前，
+  仅校验非空与格式（见 `ProcessModelBusinessValidationService`）。
 - 服务任务必须配置平台支持的 connector key 或 delegate expression。
 - 平台自定义字段必须使用 `tp:*` namespace。
 - tenant scope 下不得配置 platform-only 资源。

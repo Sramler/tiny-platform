@@ -122,4 +122,123 @@ class ProcessModelBusinessValidationServiceTest {
                 .contains("BPMN 不再承载权限表达式，请迁移到 PBAC 策略: "+key);
         }
     }
+
+    private static final String ASSIGNEE_TASK =
+        "<bpmn:userTask id=\"review\" name=\"审核\" camunda:assignee=\"3513\" camunda:formKey=\"forms/document/review\"/>";
+
+    private static String documentBpmn(String startEventAttributes, String userTaskXml) {
+        return """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                              xmlns:camunda="http://camunda.org/schema/1.0/bpmn">
+              <bpmn:process id="document_approval" name="单据审批" isExecutable="true">
+                <bpmn:startEvent id="opened" %s/>
+                %s
+                <bpmn:endEvent id="approved"/>
+              </bpmn:process>
+            </bpmn:definitions>
+            """.formatted(startEventAttributes, userTaskXml);
+    }
+
+    @Test
+    void validate_whenAssigneeDeclared_doesNotRequireCandidateGroup() {
+        var result = service.validate(documentBpmn("", ASSIGNEE_TASK), ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.valid()).isTrue();
+        assertThat(result.errors()).isEmpty();
+        assertThat(result.warnings()).doesNotContain("用户任务 审核(review) 未配置候选组");
+    }
+
+    @Test
+    void validate_whenCandidateUsersDeclared_returnsExplicitError() {
+        String xml = documentBpmn("", "<bpmn:userTask id=\"review\" name=\"审核\" "
+            + "camunda:candidateUsers=\"3513, 3514\" camunda:formKey=\"forms/document/review\"/>");
+
+        var result = service.validate(xml, ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.valid()).isFalse();
+        assertThat(result.errors()).contains("用户任务 审核(review) 声明了 camunda:candidateUsers，"
+            + "第一版不支持，请改用 camunda:assignee 或 camunda:candidateGroups");
+    }
+
+    @Test
+    void validate_whenAssigneeAndHumanPerformerCoexist_returnsEngineConstraintError() {
+        String xml = documentBpmn("", """
+            <bpmn:userTask id="review" name="审核" camunda:assignee="3513" camunda:formKey="forms/document/review">
+              <bpmn:humanPerformer/>
+            </bpmn:userTask>
+            """);
+
+        var result = service.validate(xml, ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.errors()).contains("用户任务 审核(review) 同时声明 camunda:assignee "
+            + "与 humanPerformer（Camunda 引擎禁止）");
+    }
+
+    @Test
+    void validate_whenAssigneeAndCandidateGroupsCoexist_returnsWarningNotError() {
+        String xml = documentBpmn("", "<bpmn:userTask id=\"review\" name=\"审核\" "
+            + "camunda:assignee=\"3513\" camunda:candidateGroups=\"PLATFORM_ADMIN\" "
+            + "camunda:formKey=\"forms/document/review\"/>");
+        when(roleRepository.findEnabledRoleCodesByTenantIdAndCodes(isNull(), anyList()))
+            .thenAnswer(invocation -> invocation.getArgument(1));
+
+        var result = service.validate(xml, ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.valid()).isTrue();
+        assertThat(result.warnings()).anySatisfy(warning ->
+            assertThat(warning).contains("候选组将被遮蔽"));
+    }
+
+    @Test
+    void validate_whenAssigneeReferencesInitiator_returnsAntiSelfReviewError() {
+        String xml = documentBpmn("camunda:initiator=\"starter\"",
+            "<bpmn:userTask id=\"review\" name=\"审核\" camunda:assignee=\"${starter}\" "
+                + "camunda:formKey=\"forms/document/review\"/>");
+
+        var result = service.validate(xml, ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.errors()).anySatisfy(error ->
+            assertThat(error).contains("引用了流程发起人", "违反防自审约束"));
+    }
+
+    @Test
+    void validate_whenExpressionAssigneeIsNotInitiator_passes() {
+        String xml = documentBpmn("camunda:initiator=\"starter\"",
+            "<bpmn:userTask id=\"review\" name=\"审核\" "
+                + "camunda:assignee=\"${approvalResolver.findReviewer(document)}\" "
+                + "camunda:formKey=\"forms/document/review\"/>");
+
+        var result = service.validate(xml, ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.errors()).isEmpty();
+    }
+
+    @Test
+    void validate_whenPlatformRoleRefExists_resolvesById() {
+        String xml = documentBpmn("", "<bpmn:userTask id=\"review\" name=\"审核\" "
+            + "camunda:candidateGroups=\"platform-role:4091\" camunda:formKey=\"forms/document/review\"/>");
+        when(roleRepository.findEnabledRoleIdsByTenantIdAndIds(isNull(), anyList()))
+            .thenReturn(List.of("4091"));
+
+        var result = service.validate(xml, ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.valid()).isTrue();
+        assertThat(result.errors()).isEmpty();
+        assertThat(result.errors()).doesNotContain("角色不存在、未启用或不属于当前 scope: ROLE_PLATFORM-ROLE:4091");
+    }
+
+    @Test
+    void validate_whenPlatformRoleRefMissing_returnsRoleError() {
+        String xml = documentBpmn("", "<bpmn:userTask id=\"review\" name=\"审核\" "
+            + "camunda:candidateGroups=\"platform-role:4091\" camunda:formKey=\"forms/document/review\"/>");
+        when(roleRepository.findEnabledRoleIdsByTenantIdAndIds(isNull(), anyList()))
+            .thenReturn(List.of());
+
+        var result = service.validate(xml, ProcessModelScopeType.PLATFORM, null);
+
+        assertThat(result.valid()).isFalse();
+        assertThat(result.errors())
+            .contains("平台角色不存在、未启用或不属于当前 scope: platform-role:4091");
+    }
 }
