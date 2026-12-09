@@ -77,47 +77,18 @@ describe('process Deployment.vue', () => {
     tenantContextMocks.getActiveTenantId.mockReturnValue('9')
   })
 
-  it('does not expose upload or submit it after its display selection is revoked', async () => {
+  it('never exposes the manual upload entry nor reaches the direct deploy endpoint', async () => {
+    // 单一部署通道（§17.7）：/process/deploy (MANUAL_UPLOAD) 不再是 UI 可达入口。
+    // 部署只能走流程建模页的 /validate → /deploy 治理轨。
     const wrapper=shallowMount(Deployment)
     await flushPromises()
-    const submit=wrapper.findComponent({name:'AUpload'}).props('customRequest')
+    expect(wrapper.findComponent({name:'AUpload'}).exists()).toBe(false)
+    expect(deployMocks.deployProcess).not.toHaveBeenCalled()
     presentationState.enabled=false
     await flushPromises()
     expect(wrapper.findComponent({name:'AUpload'}).exists()).toBe(false)
-    submit({file:{name:'test.bpmn',text:async()=>'<bpmn/>'}})
-    await flushPromises()
     expect(deployMocks.deployProcess).not.toHaveBeenCalled()
     expect(deployMocks.getDeployments).toHaveBeenCalled()
-    wrapper.unmount()
-  })
-
-  it('uploads explicit JSON content and enforces the server content limit', async () => {
-    const wrapper=shallowMount(Deployment)
-    await flushPromises()
-    const upload=wrapper.findComponent({ name: 'AUpload' })
-    const before=upload.props('beforeUpload')
-    expect(before({ name: 'test.bpmn', size: 4*1024*1024+1 })).toBe(false)
-    const onSuccess=vi.fn()
-    upload.props('customRequest')({ file: { name: 'test.bpmn', text: async () => '<bpmn/>' }, onSuccess })
-    await flushPromises()
-    expect(deployMocks.deployProcess).toHaveBeenCalledWith({ bpmnXml: '<bpmn/>', name: 'test.bpmn' })
-    expect(onSuccess).toHaveBeenCalled()
-    wrapper.unmount()
-  })
-
-  it('does not submit a pending upload into a changed authority context', async () => {
-    const wrapper=shallowMount(Deployment)
-    await flushPromises()
-    let finish!: (value: string) => void
-    const content=new Promise<string>(resolve => { finish=resolve })
-    const onError=vi.fn()
-    wrapper.findComponent({ name: 'AUpload' }).props('customRequest')({ file: { name: 'test.bpmn', text: () => content }, onError })
-    principal.permissionsVersion++
-    await flushPromises()
-    finish('<bpmn/>')
-    await flushPromises()
-    expect(deployMocks.deployProcess).not.toHaveBeenCalled()
-    expect(onError).toHaveBeenCalled()
     wrapper.unmount()
   })
 
@@ -165,9 +136,8 @@ describe('process Deployment.vue', () => {
           'a-tag': PassThrough,
           'a-typography-text': PassThrough,
           'a-badge': PassThrough,
-          'a-upload': PassThrough,
           VueDraggable: PassThrough,
-          UploadOutlined: PassThrough,
+          InfoCircleOutlined: PassThrough,
           ReloadOutlined: PassThrough,
           DeleteOutlined: PassThrough,
           CloseOutlined: PassThrough,

@@ -1642,3 +1642,63 @@ curl -s -b "$JAR" -c "$JAR" -X POST "$BASE/process/models/$ID/deploy"   -H "X-XS
 - dev 库（已有 v6）执行本 runbook；对任何已有定义的 key 重复执行。
 - 用 liquibase / 手写 SQL 预置 `ACT_RE_PROCDEF`；改 `ACT_*`。
 - 用隔离 key 代替主流程 key 做初始化（那样审批链路仍然找不到定义）。
+
+### 17.10 MANUAL_UPLOAD 直传入口收口（2026-12-10）
+
+**发现**：平台流程管理「流程部署」页（`Deployment.vue`）带「部署流程文件」
+上传按钮，经 `deploymentApi.deployProcess()` 直传 `POST /process/deploy`
+（`ProcessController.deploy` 用 `WorkflowDeploymentCommand.Source.MANUAL_UPLOAD`）。
+该路径不经过 `/validate` 骨架门禁、`ProcessModelService.deployAuthorized()`
+授权与 `process_model` 三列回填，可生成无设计态记录的部署版本，与
+§17.7「单一部署通道」冲突，且是可用的旁路而非死按钮。
+
+**本轮收口（仅前端 UI 层）**
+
+- `Deployment.vue`：移除 `<a-upload>` 及 `beforeUpload` / `handleUpload` /
+  `fileList` / `UploadFileLike` / `UploadOutlined`，改为治理轨提示
+  （「部署须经『流程建模』→ 校验 → 部署」）。`deploymentApi` 仍用于
+  部署记录查询与删除。
+- `Deployment.test.ts`：三个上传用例收敛为
+  `never exposes the manual upload entry nor reaches the direct deploy endpoint`，
+  断言任何权限状态下 `AUpload` 都不存在、`deployProcess` 零调用。
+
+**保留并明确列为待裁决（不在本轮删除）**
+
+| 残留 | 位置 | 原因 |
+|---|---|---|
+| `POST /process/deploy`（`MANUAL_UPLOAD`） | `ProcessController.deploy` | `TINY_PLATFORM_BPMN_MODELER_DEEP_INTEGRATION_DESIGN.md` §474 把它定为「保留的运行态/兼容部署入口」，§1718 要求「若后续重构 `/process/deploy*` 必须先写兼容迁移计划」 |
+| 设计器「保存并部署」 | `ProcessDesigner.vue:524`（旧 TENANT `/process/modeling` 页面，非平台流程管理链路） | 同一兼容入口约定；改造为治理轨需单独设计 |
+| `deploymentApi.deployProcess` | `workflow-ui/src/api/process.ts:365` | 上面两处的 API 封装，随端点一并处置 |
+| PBAC `process-deployment-create` / `/process/deploy` 资源 | `db/changelog/303-pbac-workflow-deployment-create.yaml` | 端点下线后才需要清理 |
+
+**文档冲突待裁决**：设计文档 §474/§475 允许 `/process/deploy*` 作为兼容
+部署入口，§17.7 要求「所有部署必须走治理轨」。二选一：
+
+1. 按 §17 彻底单一通道 —— 先写兼容迁移计划，下线端点、改造
+   `ProcessDesigner.vue` 走 `/process/models` → `/validate` → `/deploy`、
+   清理 PBAC 资源与 `MANUAL_UPLOAD` 枚举；
+2. 修订设计文档，把该端点正式纳入治理轨约束（保留端点但强制
+   `/validate` 门禁与 `process_model` 回填）。
+
+在裁决前，**禁止在 UI 上重新暴露任何 `/process/deploy` 直传入口**。
+
+### 17.11 平台流程管理页签顺序（2026-12-10 讨论结论）
+
+页签显示顺序的唯一事实源是 `PlatformProcessModule.vue` 的 `definitions`
+数组（`modeling → deployment → definition → instance → task`）。该顺序是
+Camunda 数据链的因果顺序：`process_model`（设计态草稿）→
+`ACT_RE_DEPLOYMENT` → `ACT_RE_PROCDEF`（运行时事实源）→
+`ACT_HI_PROCINST` → `ACT_RU_TASK`。
+
+**「流程定义」是部署后引擎注册的可执行版本，不是「定义流程」这个设计
+动作**，因此它必须排在「流程部署」之后；先建模、后定义，两者隔着一层
+部署。当前顺序与 §17.7 的治理轨同向，**保持不动**。
+
+其余三处顺序巧合一致但均无语义：`platformRuntime.ts` 的
+`PLATFORM_PROCESS_TABS`（仅 `includes` 白名单）、`menuVisibility.ts` 的
+tab 数组（仅生成 `detailParents` Map）、DB `menu` 表 `/process` 下 5 个
+TENANT 级旧页面子菜单（另一套页面）。默认落点是 `definition`
+（`PlatformProcessModule.vue:80` 及 `inferPlatformProcessTabFromPath` /
+`buildPlatformProcessTabPath` 兜底），与数组首位 `modeling` 不一致，属
+可用但非缺陷；若要改须同步这三处与相关单测，并接受平台侧与租户侧
+菜单顺序分叉。
