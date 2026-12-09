@@ -5,7 +5,8 @@
 > `discardFlow` 逻辑删除出口、移除 `platform-reviewer-id` / `platform-candidate-role-id`
 > 配置锚点、审批人只由部署模型声明、设计器里可按「处理用户 / 候选组」配置）。
 > 后端门禁 **74 用例零失败**（第 12 节），前端定向单测 **6/6 通过**（第 13 节）。
-> **运行态已用新 class 重启验证**（14:39，PID 72941，v6 自动部署，3513 待办 200，
+> **运行态已用新 class 重启验证**（最新一次 2026-12-09 18:37，PID 43954，9000/9090
+> LISTEN、health 401；此前 14:39 那次为 PID 72941，v6 自动部署、3513 待办 200、
 > 0 条启动异常）；库里唯一活跃 v4 实例按 14:33 拍板**不物理迁移**，靠
 > `reviewerDeclaration()` 回退到带声明的 v6 生效。
 > `assignee="3513"` 按 14:41 拍板**保留为示例默认值**（面板提示 + XML 注释已标注，
@@ -1007,8 +1008,9 @@ error TS7016: Could not find a declaration file for module '@bpmn-io/properties-
 - 主应用 `type-check` 的 46 条历史错误（含上述 TS7016）未修，单独排期。
 - `.tmp-wf-vitest.config.mjs` 是本轮为跑 workflow-ui 单测临时搭的脚手架，
   收口时**已删除**，不进仓库；复跑方式见 14.7。
-- **没有重启 dev 后端**：本轮 ② 只改源码、未触碰运行态 class 文件；如需让
-  运行中的 PID `72941` 加载新 adapter，要单独重启一轮（拍板项）。
+- **本轮（第 14 节）没有重启 dev 后端**：当时只改源码、未触碰运行态 class 文件，
+  运行中的 PID `72941` 仍是旧 class；后续已在 **18:37 重启为 PID `43954`**（新 class，
+  9000/9090 LISTEN、health 401），并补跑完整链路验证，详见文档末尾「状态更新」。
 - C 的 v7 隐患未动；活跃 v4 实例仍靠 `reviewerDeclaration()` 回退 v6 生效。
 - 本轮**未提交**。
 
@@ -1054,7 +1056,8 @@ export default defineConfig({
 **需要你拍板的三件**：
 
 1. 直接提交，还是先补一轮「重启 dev 后端 + 完整链路验证」再提交？
-   （② 改了 adapter 源码，运行中的 PID `72941` 仍是旧 class。）
+   （② 改了 adapter 源码，当时运行中的 PID `72941` 仍是旧 class；
+   后续已 18:37 重启为 PID `43954` 新 class 并补跑完整链路验证。）
 2. 主应用 `TS7016` 与另外 45 条历史 `type-check` 错误是否单独排期修？
    本轮按历史基线不动。
 3. C 的 v7 隐患（canonical 注释差异 → 下次构建/重启自动部署 v7）现在处理，
@@ -1146,24 +1149,26 @@ index.esm.js?v=5c8c790d:583 Uncaught (in promise) TypeError: debounceFn is not a
 ### 15.5 边界
 
 - 没动 `createModeler.ts` 的模块注册、没动 `additionalModules`、没动官方
-  provider、没动属性面板容器 DOM、没动后端、没重启 dev 后端（PID `72941` 仍是
-  上一轮 class）。
+  provider、没动属性面板容器 DOM、没动后端；本轮（第 15 节）未重启 dev 后端，
+  当时 PID `72941` 仍是上一轮 class，后续已 18:37 重启为 PID `43954` 新 class。
 - 顶层 `node_modules/preact` 与内嵌 `/preact` 两份实例**仍然存在**，但与本报错
   无因果关系（实测已排除），本轮不顺手改 Vite alias，避免把范围扩到依赖解析。
 - 14.8 的四个拍板项（提交 / 46 条历史 type-check / v7 隐患 / 正式测试入口）
-  仍然悬着，用户本轮只说了「修」，未对它们拍板。
-- 工作区现为 **13 个文件**（12 + 新增 `approvalAssignmentProvider.test.ts`），
-  未提交。临时脚手架 `.tmp-wf-vitest.config.mjs` 已删除，复跑方式见 14.7。
+  在第 15 节当时仍悬着，用户该轮只说了「修」；拍板结果见 §16。
+- 第 15 节当时工作区为 **13 个文件**（12 + 新增 `approvalAssignmentProvider.test.ts`），
+  该批改动已随提交 `971b0d7c` 落地，当前工作区干净。临时脚手架
+  `.tmp-wf-vitest.config.mjs` 已删除，复跑方式见 14.7。
 
 ### 15.6 下一步 + 拍板项
 
-**下一步（默认动作）**：等你明确说「提交」，把 13 个文件一次性提交，提交信息
-按「改了哪几行」写清；提交不动运行态。
+**下一步（当时）**：等你明确说「提交」，把 13 个文件一次性提交，提交信息
+按「改了哪几行」写清；提交不动运行态。**该提交已完成**：`971b0d7c`，工作区干净。
 
 需要你拍板（可只回编号）：
 
 1. **提交**：直接提交，还是先补一轮「重启 dev 后端 + 完整链路验证」再提交？
-   （adapter 源码在上一轮改过，运行中的 PID `72941` 仍是旧 class。）
+   （当时 adapter 源码在上一轮改过，运行中的 PID `72941` 仍是旧 class；
+   后续已 18:37 重启为 PID `43954` 新 class 并补跑完整链路验证。）
 2. **46 条历史 type-check 错误**（含 `TS7016`）：现在修 / 单独排期 / 不管。
 3. **v7 隐患**：走 A 挪注释 / 走 B 受控重启复核 / 继续搁置。
 4. **workflow-ui 正式测试入口**：补 / 不补（现有 21 例新测试仍靠 14.7 临时配置复跑）。
@@ -1191,9 +1196,11 @@ index.esm.js?v=5c8c790d:583 Uncaught (in promise) TypeError: debounceFn is not a
 | 4 | workflow-ui 正式测试入口 | **补** | 同建议 |
 | 5 | 两份 Preact 实例 | 不动（用户未列，按默认） | 同建议 |
 
-前置实测：项目根 `/Users/bliu/code/tiny-platform`（会话 cwd 只是 WorkBuddy 工作区），
-HEAD=`edbda054`，**13 个文件未提交**；dev 后端 PID `72941` 仍健康（9000 LISTEN /
-health 401），跑的是 14:39 旧 class。本轮不重启、不动运行态。
+前置实测（第 16 节拍板当时）：项目根 `/Users/bliu/code/tiny-platform`
+（会话 cwd 只是 WorkBuddy 工作区），HEAD=`edbda054`，**13 个文件未提交**；
+dev 后端 PID `72941` 仍健康（9000 LISTEN / health 401），跑的是 14:39 旧 class。
+该轮不重启、不动运行态。上述改动已随 `971b0d7c` 提交，当前 HEAD=`971b0d7c`、
+工作区干净；dev 后端已 18:37 重启为 PID `43954` 新 class。
 
 ### 16.2 走 A：消除 v7 隐患
 
@@ -1267,9 +1274,10 @@ symlink（会破坏主应用 vue-types CJS 解析，见 §13 记录）。正式�
 
 ### 16.6 边界 / 没做的事
 
-- **没重启 dev 后端**：PID `72941` 仍跑 14:39 旧 class。按拍板「直接提交」，
-  提交不动运行态。adapter 源码改动已在后端门禁覆盖。
+- **本轮（第 16 节）没重启 dev 后端**：当时 PID `72941` 仍跑 14:39 旧 class。
+  按拍板「直接提交」，提交不动运行态。adapter 源码改动已在后端门禁覆盖。
+  后续已于 18:37 独立重启为 PID `43954` 新 class，并补跑完整链路验证。
 - **两份 Preact 实例**未统一 Vite alias（已证与 §15 报错无关，非必需）。
 - **活跃 v4 单据实例**仍未迁移（按既有拍板）。
-- 提交后仍需一次真实重启，才能让运行态加载本轮之前的 adapter 改动；那是
-  独立的一轮，不属于本次提交。
+- 提交后曾需一次真实重启以加载 adapter 改动；该重启已在 18:37 完成，
+  是与本次提交分离的独立一轮。
