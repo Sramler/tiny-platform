@@ -14,6 +14,8 @@
 ## 2. 按任务选择专题
 
 - [分层摘要](./TINY_PLATFORM_AUTHORIZATION_LAYERED_MODEL.md)：资源展示、业务许可、数据执行与授予治理。
+- [PBAC 表结构复杂度评审与上手地图](./TINY_PLATFORM_PBAC_SCHEMA_COMPLEXITY_REVIEW.md)：70 张 `pbac_` 表按域拆解、读路径仅 2 张表、L0–L5 分层；静态盘点，不改变运行时语义。
+- [授权域标准化 / 规范化评审](./TINY_PLATFORM_AUTHORIZATION_STANDARDIZATION_REVIEW.md)：对照 NIST / XACML / Zanzibar / OWASP / RFC 9700 / NN-g，按架构 · 产品 UX · 测试给出成熟度与差距清单；外部对照评审，不构成实施授权。
 - [权限标识](./TINY_PLATFORM_PERMISSION_IDENTIFIER_SPEC.md)：标识规范。
 - [Session/Bearer](./TINY_PLATFORM_SESSION_BEARER_AUTH_MATRIX.md)：认证来源与M4读写边界。
 - [API覆盖](./TINY_PLATFORM_API_ENDPOINT_GUARD_COVERAGE.md)：登记与覆盖证据，不等于全部业务授权。
