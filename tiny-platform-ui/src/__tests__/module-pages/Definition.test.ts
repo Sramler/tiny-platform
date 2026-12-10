@@ -66,6 +66,30 @@ async function flushPromises() {
   await nextTick()
 }
 
+const definitionStubs = {
+  'a-form': PassThrough,
+  'a-form-item': PassThrough,
+  'a-input': PassThrough,
+  'a-select': PassThrough,
+  'a-select-option': PassThrough,
+  'a-button': ButtonStub,
+  'a-tooltip': PassThrough,
+  'a-popover': PassThrough,
+  'a-checkbox': PassThrough,
+  'a-table': defineComponent({ props: ['dataSource'], template: '<div class="table" />' }),
+  'a-tag': PassThrough,
+  'a-typography-text': PassThrough,
+  'a-badge': PassThrough,
+  VueDraggable: PassThrough,
+  PlusOutlined: PassThrough,
+  ReloadOutlined: PassThrough,
+  DeleteOutlined: PassThrough,
+  CloseOutlined: PassThrough,
+  PoweroffOutlined: PassThrough,
+  SettingOutlined: PassThrough,
+  HolderOutlined: PassThrough,
+}
+
 const presentationState = reactive({enabled:true})
 const principal = reactive({id: '7', activeTenantId: '9', activeScopeType: 'TENANT', permissionsVersion: 1})
 
@@ -213,31 +237,7 @@ describe('process Definition.vue', () => {
     routerMocks.routeQuery.activeTenantId = '11'
 
     const wrapper = mount(Definition, {
-      global: {
-        stubs: {
-          'a-form': PassThrough,
-          'a-form-item': PassThrough,
-          'a-input': PassThrough,
-          'a-select': PassThrough,
-          'a-select-option': PassThrough,
-          'a-button': ButtonStub,
-          'a-tooltip': PassThrough,
-          'a-popover': PassThrough,
-          'a-checkbox': PassThrough,
-          'a-table': defineComponent({ props: ['dataSource'], template: '<div class="table" />' }),
-          'a-tag': PassThrough,
-          'a-typography-text': PassThrough,
-          'a-badge': PassThrough,
-          VueDraggable: PassThrough,
-          PlusOutlined: PassThrough,
-          ReloadOutlined: PassThrough,
-          DeleteOutlined: PassThrough,
-          CloseOutlined: PassThrough,
-          PoweroffOutlined: PassThrough,
-          SettingOutlined: PassThrough,
-          HolderOutlined: PassThrough,
-        },
-      },
+      global: { stubs: definitionStubs },
     })
     await flushPromises()
 
@@ -249,5 +249,30 @@ describe('process Definition.vue', () => {
       path: '/workflowDesign',
       query: { activeTenantId: '11' },
     })
+  })
+
+  it('shows name and description as two distinct columns', async () => {
+    processMocks.getProcessDefinitions.mockResolvedValue({
+      content: [{ id: 'definition-1', name: 'Review', description: '导出测试单据审批说明', allowedActions: ['view'] }],
+      totalElements: 1, number: 0, size: 10,
+    })
+    const TableColumnsStub = defineComponent({
+      props: ['columns'],
+      data: () => ({ record: { name: 'Review', description: '导出测试单据审批说明' } }),
+      template: `<div><div v-for="c in columns" :key="c.dataIndex" :class="'cell-' + c.dataIndex"><slot name="bodyCell" :column="c" :record="record" /></div></div>`,
+    })
+    const wrapper = mount(Definition, {
+      global: { stubs: { ...definitionStubs, 'a-table': TableColumnsStub } },
+    })
+    await flushPromises()
+    const state = wrapper.vm.$.setupState as { columns: Array<{ dataIndex?: string }> }
+    const indexes = state.columns.map((col) => col.dataIndex)
+    expect(indexes).toContain('name')
+    expect(indexes).toContain('description')
+    expect(indexes.filter((key) => key === 'description')).toHaveLength(1)
+    expect(wrapper.find('.cell-name').text()).toContain('Review')
+    expect(wrapper.find('.cell-name').text()).not.toContain('导出测试单据审批说明')
+    expect(wrapper.find('.cell-description').text()).toContain('导出测试单据审批说明')
+    wrapper.unmount()
   })
 })
