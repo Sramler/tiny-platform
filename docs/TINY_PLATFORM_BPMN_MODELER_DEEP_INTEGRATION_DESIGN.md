@@ -42,11 +42,10 @@
   - 已接入 `CamundaPlatformPropertiesProviderModule`
   - 已接入 `camunda-bpmn-moddle`
   - 已有导入、导出、部署、SVG 导出入口
-- 前端 API：`tiny-platform-ui/src/api/process.ts`
-  - 已有 `/process/deploy`
-  - 已有 `/process/deploy-with-info`
-  - 已有 `/process/validate`
-  - 已有流程定义、部署、实例、任务相关 API 封装
+- 前端 API：`tiny-platform-ui/src/api/process.ts`（阶段 1.5 前的历史清单）
+  - 曾有 `/process/deploy` 与 `/process/deploy-with-info`，均已按 §12.1.1 下线
+  - 已有 `/process/validate`（无状态兼容校验入口，非设计态主门禁）
+  - 已有流程定义、部署记录、实例、任务相关 API 封装
 - 后端控制器：`tiny-oauth-server/src/main/java/com/tiny/platform/application/oauth/workflow/ProcessController.java`
   - 已有 `/process` 控制面
   - 已有 `@workflowAccessGuard.canView(authentication)`
@@ -465,14 +464,14 @@ DELETE /process/models/{id}
 
 `/process/models/**` 是设计态资产控制面，只负责 Tiny Platform 的流程模型、草稿、版本、校验摘要和设计态部署编排。
 
-`/process/deploy`、`/process/deploy-with-info`、`/process/start`、`/process/instances`、`/process/tasks` 等现有 `/process/**` 接口是运行态或兼容控制面，面向 Camunda 部署、流程定义、流程实例、任务和历史数据。
+`/process/start`、`/process/instances`、`/process/tasks` 等现有 `/process/**` 接口是运行态控制面，面向流程实例、任务和历史数据；部署写入只能经设计态 `POST /process/models/{id}/deploy`（见 §12.1.1）。
 
 强约束：
 
 - `ProcessModelController` 负责设计态模型资产，不得把草稿保存逻辑放回 `ProcessController`。
 - `/process/models/{id}/deploy` 可以调用运行态部署服务，但必须以模型 ID 为唯一设计态入口，部署成功后只回写该模型的部署关联字段。
-- `/process/deploy` 与 `/process/deploy-with-info` 保留为运行态/兼容部署入口，不得写入或隐式创建 `process_model` 记录。
-- 同一次用户操作不得同时调用 `/process/models/{id}/deploy` 与 `/process/deploy*` 形成双写。
+- `/process/deploy` 与 `/process/deploy-with-info` 已按 §12.1.1 的兼容迁移计划下线；部署唯一入口是 `POST /process/models/{id}/deploy`，必须先经 `POST /process/models/{id}/validate`，部署成功后回写 `process_model` 的 `deployment_id` / `process_definition_id` / `process_definition_version`。
+- 同一次用户操作不得同时调用设计态部署编排与其他部署写入路径形成双写。
 - `process_model` 是设计态真相源；Camunda repository 是运行态真相源；两者通过 `deployment_id`、`process_definition_id`、`process_definition_version` 做显式关联。
 - 设计态列表、草稿编辑、版本查看只能读取 `/process/models/**`。
 - 运行态实例、任务、历史和引擎信息只能读取现有运行态接口。
@@ -1712,10 +1711,39 @@ tiny-oauth-server/src/main/java/com/tiny/platform/infrastructure/workflow/model/
 边界要求：
 
 - `ProcessModelController` 只承载设计态模型控制面。
-- `ProcessController` 继续承载现有运行态/兼容控制面。
+- `ProcessController` 继续承载运行态控制面（实例、任务、历史、定义、部署记录查询与删除），不再承载任何部署写入端点。
 - 阶段 1.5 不迁移实例、任务、历史、引擎信息接口。
 - 新增草稿、版本、模型校验、模型部署编排不得落入 `ProcessController`。
-- 若后续重构 `/process/deploy*`，必须先写兼容迁移计划，不得在同一接口中同时承担“直接部署 XML”和“保存/部署模型”两种职责。
+- `/process/deploy*` 已按 §12.1.1 的兼容迁移计划下线，不得在同一接口中同时承担“直接部署 XML”和“保存/部署模型”两种职责。
+
+#### 12.1.1 `/process/deploy*` 兼容迁移计划（2026-12-10 裁决与执行）
+
+**裁决**：不保留兼容入口。§17.7 的「单一部署通道」为唯一口径：`/validate` → `/deploy` → `ProcessModelService.deployAuthorized()` → `deployProcess()`，`ACT_RE_DEPLOYMENT.SOURCE_` 恒为 `SAVED_MODEL`。本节即为 §1718 要求的兼容迁移计划，先于代码下线上线。
+
+**下线清单**
+
+| 类别 | 内容 | 处置 |
+|---|---|---|
+| 运行态端点 | `POST /process/deploy`（`ProcessController.deploy`）、`POST /process/deploy-with-info`（此前已删除） | 删除控制器方法与 `DeploymentRequest`；保留部署记录查询/删除接口 |
+| 来源枚举 | `WorkflowDeploymentCommand.Source.MANUAL_UPLOAD` | 删除该常量，`Source` 仅保留 `SAVED_MODEL`；命令来源由服务端唯一确定 |
+| 前端 API | `deploymentApi.deployProcess`（`workflow-ui/src/api/process.ts`） | 删除；`deploymentApi` 仅保留部署记录查询与删除 |
+| 旧设计器 | `ProcessDesigner.vue` 的「部署流程」直传 | 改造为 `processModelApi.createModel/saveModel` → `validateModel` → `deployModel`，用回执展示部署结果 |
+| PBAC 资源 | `POST /process/deploy` 的 `api_endpoint` / `api_endpoint_permission_requirement`、`api_resource_binding` 行，及平台 `process-deployment-create` UI action 的依赖 | 由新增 changeset 幂等删除；`workflow:deployment:create` 权限本身**保留**（`303` 同时用于 `/process/models/{id}/deploy`） |
+
+**迁移路径与兼容窗口**
+
+- 平台流程管理侧的「部署流程文件」上传按钮已于 `cb65fe29` 移除，UI 上不存在 `/process/deploy` 调用方；旧 TENANT 设计器是最后一个前端调用方，本次一并改造。
+- 无外部 HTTP 调用方依赖该端点（Postman collection / inventory 中的记录为历史快照，**不改写**，仅作证据），因此不设过渡期双写、不做 301 重定向、不保留 fallback。
+- 历史 `ACT_RE_DEPLOYMENT.SOURCE_='MANUAL_UPLOAD'` 行是既成事实的运行态记录，**保留不改写**，不得被误判为不可信并回退版本；`process_model` 三列回填只作用于新增部署。
+- 部署来源的 PBAC fact `RESOURCE.source` 固定为 `SAVED_MODEL`；现存授权策略中无 `MANUAL_UPLOAD` 条件依赖（已核对全部 changelog），故下线不破坏治理轨授权。
+
+**回归口径**
+
+- 后端：`POST /process/deploy` 与 `/process/deploy-with-info` 均无控制器映射；`ProcessControllerTest` 覆盖无映射与 `DeploymentRequest` 不存在；`WorkflowDeploymentCreationExecutor` 相关 IT 改用 `SAVED_MODEL`。
+- 前端：`processIdempotency.test.ts` 不再断言 `/process/deploy`；`Deployment.test.ts` / `Definition.test.ts` 移除 `deployProcess` mock；`vue-tsc --build` 0 错误。
+- 运行时：治理轨部署仍产生 `SAVED_MODEL` 部署、`ACT_RE_PROCDEF` 新版本、`process_model` 三列回填；dev 当前 `tiny_demo_usage_approval:6` 不被顶掉（§17.3 P0）。
+
+**审批与证据**：本计划与 §17.10 的裁决记录互为索引；执行结果、单测与类型检查结果写入 `TINY_PLATFORM_DOCUMENT_APPROVAL_MODEL_INVARIANTS_DRAFT.md` §17.10。历史验收快照（`docs/acceptance/**`、`postman/**`、`test-support/**`、`506-api-dependency-classification.json`）按证据链保持原样。
 
 ### 12.2 必须保留的安全约束
 
@@ -1870,8 +1898,8 @@ src/utils/bpmn/viewer/**
 
 阶段 1.5：
 
-- 新增 `/process/models` 不影响现有 `/process/deploy`。
-- 若草稿模型不可用，保留当前直接部署入口作为临时 fallback。
+- 新增 `/process/models` 不改变运行态只读接口；直传部署入口已按 §12.1.1 下线。
+- 若草稿模型不可用，应提示用户先在建模页保存草稿，不得回退到直传部署。
 
 阶段 1.6：
 

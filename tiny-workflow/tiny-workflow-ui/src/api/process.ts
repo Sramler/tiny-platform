@@ -360,11 +360,8 @@ export const processApi = {
     }),
 }
 
-// 流程部署管理
+// 流程部署记录管理（只读 + 删除；部署写入只走 processModelApi.deployModel，见设计文档 §12.1.1）
 export const deploymentApi = {
-  deployProcess: (data: { bpmnXml: string; name: string }) =>
-    request.post<{ deploymentId: string; message: string }>('/process/deploy', data),
-
   // 获取部署列表
   getDeployments: (query: DeploymentQuery = {}) =>
     request.get<DeploymentPage>('/process/deployments', { params: query }),

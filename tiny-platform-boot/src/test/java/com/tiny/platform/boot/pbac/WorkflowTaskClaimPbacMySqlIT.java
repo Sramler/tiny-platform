@@ -311,7 +311,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     private com.tiny.platform.workflow.api.WorkflowDeploymentCommand deploymentCommand() {
         return new com.tiny.platform.workflow.api.WorkflowDeploymentCommand(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"test\"><process id=\"created\" isExecutable=\"true\"><startEvent id=\"start\"/><endEvent id=\"end\"/><sequenceFlow id=\"flow\" sourceRef=\"start\" targetRef=\"end\"/></process></definitions>",
-            "Created",com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.MANUAL_UPLOAD);
+            "Created",com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.SAVED_MODEL);
     }
     private void allowDeploymentCreate(PolicyModel.Scope target,PolicyModel.Condition condition) {
         Long tenant=target.kind()==PolicyModel.ScopeKind.TENANT?1L:null;
@@ -349,7 +349,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         String digest=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(normalized.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         allowDeploymentCreate(scope,new PolicyModel.All(List.of(
             new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"contentSha256")),new PolicyModel.Text(digest)),
-            new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"source")),new PolicyModel.Text("MANUAL_UPLOAD")))));
+            new PolicyModel.Equal((new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE,"source")),new PolicyModel.Text("SAVED_MODEL")))));
         var repository=mock(org.camunda.bpm.engine.RepositoryService.class);
         var builder=mock(org.camunda.bpm.engine.repository.DeploymentBuilder.class,RETURNS_SELF);
         var deployment=mock(org.camunda.bpm.engine.repository.Deployment.class);

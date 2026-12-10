@@ -39,11 +39,12 @@ class ProcessDisabledFallbackControllerTest {
 
     @Test
     void processMutatingRequestsShouldReturnSameExplicitDisabledResponse() throws Exception {
-        mockMvc.perform(post("/process/deploy")
-                .contentType(MediaType.APPLICATION_XML)
-                .content("<bpmn/>"))
+        // Design doc §12.1.1: the governed model rail is the only deployment write entry.
+        mockMvc.perform(post("/process/models")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"bpmnXml\":\"<bpmn/>\",\"name\":\"Example\"}"))
             .andExpect(status().isServiceUnavailable())
             .andExpect(jsonPath("$.error").value("workflow_engine_disabled"))
-            .andExpect(jsonPath("$.path").value("/process/deploy"));
+            .andExpect(jsonPath("$.path").value("/process/models"));
     }
 }

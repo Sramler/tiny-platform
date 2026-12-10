@@ -469,86 +469,102 @@ const saveFormRules: Record<string, Rule[]> = {
   description: [{ max: 500, message: '流程描述不能超过500个字符', trigger: 'blur' }],
 }
 
-// 处理保存 XML 的通用函数
-
+// 部署：只走设计态治理轨（§17.7 / 设计文档 §12.1.1）
+// createModel/saveModel → validateModel → deployModel，禁止再直传 /process/deploy。
 const handleSaveXML = async (err: Error | null, xml: string, processInfo: ProcessInfoInput, generation: number) => {
   requireCurrentIntent(generation)
-  console.log('🔍 handleSaveXML 被调用')
-  console.log('🔍 err:', err)
-  console.log('🔍 xml 长度:', xml ? xml.length : 'null')
-  console.log('🔍 processInfo:', processInfo)
   if (processInfo?.key) {
     currentProcessKey.value = processInfo.key
   }
 
   if (err) {
-    console.error('❌ saveXML 错误:', err)
     message.error('保存失败：' + err.message)
     return
   }
-
-  console.log('✅ saveXML 成功，开始验证流程信息...')
-
-  // 验证必填信息
-  console.log('🔍 验证流程信息...')
-  console.log('🔍 processInfo.deploymentName:', processInfo.deploymentName)
-  // 已移除流程Key校验
-
   if (!processInfo.deploymentName?.trim()) {
-    console.error('❌ 部署名称为空')
     message.error('请输入部署名称')
     return
   }
-  // 已移除流程Key校验
 
-  console.log('✅ 流程信息验证通过')
+  const name = processInfo.deploymentName.trim()
+  const description = processInfo.description || ''
+  const { processModelApi } = await import('../../api/process')
+  const loadingMessage = message.loading('正在校验并部署流程...')
 
   try {
-    console.log('🔍 开始调用后端 API...')
-    // 调用后端 API 保存流程
-    const { deploymentApi } = await import('../../api/process')
-    console.log('✅ deploymentApi 导入成功:', deploymentApi)
-
-    const saveData = {
-      bpmnXml: xml,
-      name: processInfo.deploymentName.trim(),
-    }
-
-
-    const loadingMessage = message.loading('正在部署流程...')
-    console.log('🔍 显示加载消息')
-
+    requireCurrentIntent(generation)
+    let svg: string | undefined
     try {
-      console.log('🔍 开始调用 deployProcess...')
-      requireCurrentIntent(generation)
-      const result = await deploymentApi.deployProcess(saveData)
-      requireCurrentIntent(generation)
-      console.log('✅ API 调用成功，返回结果:', result)
-
-      loadingMessage()
-      message.success(`流程部署成功！部署ID: ${result.deploymentId}`)
-
-      // 在当前页展示结果弹窗，由用户选择跳转位置
-      lastSaveResult.deploymentId = result.deploymentId
-      lastSaveResult.deploymentName = processInfo.deploymentName
-      lastSaveResult.description = processInfo.description || ''
-      saveResultOpen.value = true
-
-      // 触发保存事件（可选）
-      emit('save', xml, { ...processInfo, deploymentId: result.deploymentId })
-    } catch (apiError: any) {
-      loadingMessage()
-      console.error('部署流程到后端失败:', apiError)
-
-      const errorMessage = apiError.response?.data?.error || apiError.message || '部署失败'
-      message.error('部署到后端失败：' + errorMessage)
-
-      // 即使后端部署失败，也触发保存事件（用于本地保存）
-      emit('save', xml, { ...processInfo })
+      svg = await modeler.value?.saveSvg()
+    } catch (error) {
+      console.warn('保存 SVG 快照失败，继续部署 BPMN XML:', error)
     }
-  } catch (error) {
-    console.error('部署流程失败:', error)
-    message.error('部署失败：' + (error as Error).message)
+
+    // 1) 设计态草稿：已有草稿则更新，否则创建
+    let modelId: number
+    let modelKey = currentProcessKey.value
+    if (currentModelId.value) {
+      if (currentModelLockVersion.value == null) throw new Error('模型版本缺失，请重新加载')
+      const saved = await processModelApi.saveModel(currentModelId.value, {
+        name, description, bpmnXml: xml, svg, lockVersion: currentModelLockVersion.value,
+      })
+      requireCurrentIntent(generation)
+      modelId = saved.id
+      modelKey = saved.modelKey
+      currentModelLockVersion.value = saved.lockVersion
+      currentModelVersion.value = saved.version
+    } else {
+      const created = await processModelApi.createModel({
+        modelKey: modelKey || undefined, name, description, bpmnXml: xml, svg,
+      })
+      requireCurrentIntent(generation)
+      modelId = created.id
+      modelKey = created.modelKey
+      currentModelId.value = created.id
+      currentModelLockVersion.value = created.lockVersion
+      currentModelVersion.value = created.version
+    }
+    currentProcessKey.value = modelKey
+
+    // 2) 骨架门禁：校验失败时中止，不进入引擎
+    const validation = await processModelApi.validateModel(modelId)
+    requireCurrentIntent(generation)
+    if (!validation.valid) {
+      throw new Error(validation.message || '流程校验未通过，请修正后重新部署')
+    }
+
+    // 3) 授权部署：回执含 deploymentId 与 procdef 三列
+    const deployed = await processModelApi.deployModel(modelId)
+    requireCurrentIntent(generation)
+
+    deployedBase.value = {
+      deploymentId: deployed.deploymentId,
+      modelKey: deployed.processDefinitionKey || modelKey,
+      definitionId: deployed.processDefinitionId ?? undefined,
+      version: deployed.processDefinitionVersion ?? undefined,
+    }
+    revisionBaseVersion.value = undefined
+    currentModelId.value = null
+    currentModelLockVersion.value = undefined
+    currentModelVersion.value = undefined
+    modeler.value?.markClean()
+    isModelDirty.value = false
+    emit('dirty-change', false)
+
+    loadingMessage()
+    message.success(`流程部署成功！部署ID: ${deployed.deploymentId}`)
+    lastSaveResult.deploymentId = deployed.deploymentId
+    lastSaveResult.deploymentName = name
+    lastSaveResult.description = description
+    saveResultOpen.value = true
+    emit('save', xml, { ...processInfo, deploymentId: deployed.deploymentId })
+  } catch (apiError: any) {
+    loadingMessage()
+    console.error('治理轨部署流程失败:', apiError)
+    const errorMessage = apiError.response?.data?.error || apiError.message || '部署失败'
+    message.error('部署到后端失败：' + errorMessage)
+    // 即使后端部署失败，也触发保存事件（用于本地保存）
+    emit('save', xml, { ...processInfo })
   }
 }
 

@@ -1643,44 +1643,78 @@ curl -s -b "$JAR" -c "$JAR" -X POST "$BASE/process/models/$ID/deploy"   -H "X-XS
 - 用 liquibase / 手写 SQL 预置 `ACT_RE_PROCDEF`；改 `ACT_*`。
 - 用隔离 key 代替主流程 key 做初始化（那样审批链路仍然找不到定义）。
 
-### 17.10 MANUAL_UPLOAD 直传入口收口（2026-12-10）
+### 17.10 MANUAL_UPLOAD 直传入口收口与兼容入口下线（2026-12-10）
 
-**发现**：平台流程管理「流程部署」页（`Deployment.vue`）带「部署流程文件」
-上传按钮，经 `deploymentApi.deployProcess()` 直传 `POST /process/deploy`
-（`ProcessController.deploy` 用 `WorkflowDeploymentCommand.Source.MANUAL_UPLOAD`）。
-该路径不经过 `/validate` 骨架门禁、`ProcessModelService.deployAuthorized()`
-授权与 `process_model` 三列回填，可生成无设计态记录的部署版本，与
-§17.7「单一部署通道」冲突，且是可用的旁路而非死按钮。
+**裁决（2026-12-10 11:22，用户「不保留兼容」）**：按方案 1 落地，§17.7
+「单一部署通道」为唯一口径；设计文档 §474/§475/§1718 的 `/process/deploy*`
+兼容约定一并废止。方案 2（保留端点、只加门禁）**不采用**——端点存在本身
+就是一个可绕过 `/validate` 骨架门禁、`deployAuthorized()` 授权与
+`process_model` 三列回填的旁路。执行前置条件「先写兼容迁移计划」已由
+设计文档 **§12.1.1** 满足。
 
-**本轮收口（仅前端 UI 层）**
+**发现（`cb65fe29`）**：平台流程管理「流程部署」页（`Deployment.vue`）带
+「部署流程文件」上传按钮，经 `deploymentApi.deployProcess()` 直传
+`POST /process/deploy`（`ProcessController.deploy` 用
+`WorkflowDeploymentCommand.Source.MANUAL_UPLOAD`）。该路径不经过骨架门禁、
+授权与三列回填，可生成无设计态记录的部署版本，是可用旁路而非死按钮。
+
+**第一轮收口（仅前端 UI 层，`cb65fe29`）**
 
 - `Deployment.vue`：移除 `<a-upload>` 及 `beforeUpload` / `handleUpload` /
   `fileList` / `UploadFileLike` / `UploadOutlined`，改为治理轨提示
-  （「部署须经『流程建模』→ 校验 → 部署」）。`deploymentApi` 仍用于
-  部署记录查询与删除。
+  （「部署须经『流程建模』→ 校验 → 部署」）。
 - `Deployment.test.ts`：三个上传用例收敛为
-  `never exposes the manual upload entry nor reaches the direct deploy endpoint`，
-  断言任何权限状态下 `AUpload` 都不存在、`deployProcess` 零调用。
+  `never exposes the manual upload entry nor reaches the direct deploy endpoint`。
 
-**保留并明确列为待裁决（不在本轮删除）**
+**第二轮：兼容入口彻底下线（本轮）**
 
-| 残留 | 位置 | 原因 |
-|---|---|---|
-| `POST /process/deploy`（`MANUAL_UPLOAD`） | `ProcessController.deploy` | `TINY_PLATFORM_BPMN_MODELER_DEEP_INTEGRATION_DESIGN.md` §474 把它定为「保留的运行态/兼容部署入口」，§1718 要求「若后续重构 `/process/deploy*` 必须先写兼容迁移计划」 |
-| 设计器「保存并部署」 | `ProcessDesigner.vue:524`（旧 TENANT `/process/modeling` 页面，非平台流程管理链路） | 同一兼容入口约定；改造为治理轨需单独设计 |
-| `deploymentApi.deployProcess` | `workflow-ui/src/api/process.ts:365` | 上面两处的 API 封装，随端点一并处置 |
-| PBAC `process-deployment-create` / `/process/deploy` 资源 | `db/changelog/303-pbac-workflow-deployment-create.yaml` | 端点下线后才需要清理 |
+| 层 | 处置 |
+|---|---|
+| 后端端点 | 删除 `ProcessController.deploy` 与 `DeploymentRequest`；`POST /process/deploy`、`/process/deploy-with-info` 均无映射；控制器只保留部署记录查询/删除 |
+| 来源枚举 | 删除 `WorkflowDeploymentCommand.Source.MANUAL_UPLOAD`，`Source` 仅剩 `SAVED_MODEL`；引擎 `RESOURCE.source` fact 与 `ACT_RE_DEPLOYMENT.SOURCE_` 恒为 `SAVED_MODEL` |
+| 旧设计器 | `ProcessDesigner.vue` 的「部署流程」由直传改为 `createModel/saveModel` → `validateModel` → `deployModel`；成功后用回执设置 `deployedBase`、清空草稿指针，再次部署须走「从运行版本创建修订稿」 |
+| 前端 API | 删除 `deploymentApi.deployProcess`；`deploymentApi` 仅保留部署记录查询与删除 |
+| PBAC | 新增 `db/changelog/631-retire-process-deploy-compat.yaml` 幂等删除 `/process/deploy` 的 `api_endpoint` / `api_endpoint_permission_requirement` / `api_resource_binding`，以及平台 `process-deployment-create` UI action 及其依赖；`workflow:deployment:create` 权限**保留**（`303` 同时绑定 `/process/models/{id}/deploy`） |
+| 单测 | `ProcessControllerTest` 改为断言无映射 + `DeploymentRequest` 不存在 + `Source` 仅 `SAVED_MODEL`；`ProcessDisabledFallbackControllerTest` 改测 `POST /process/models`；`WorkflowTaskClaimPbacMySqlIT` 改用 `SAVED_MODEL`；前端 `Deployment.test.ts` / `Definition.test.ts` / `processIdempotency.test.ts` 移除 `deployProcess` |
 
-**文档冲突待裁决**：设计文档 §474/§475 允许 `/process/deploy*` 作为兼容
-部署入口，§17.7 要求「所有部署必须走治理轨」。二选一：
+**文档统一**：设计文档 §12.1.1 为兼容迁移计划（§1718 前置要求），
+§40–47 / §468 / §474–475 / §1715 / §1718 / §1873 已改为单一治理轨口径；
+本节由「待裁决」改为「已裁决：方案 1」。两份文档不再冲突。
 
-1. 按 §17 彻底单一通道 —— 先写兼容迁移计划，下线端点、改造
-   `ProcessDesigner.vue` 走 `/process/models` → `/validate` → `/deploy`、
-   清理 PBAC 资源与 `MANUAL_UPLOAD` 枚举；
-2. 修订设计文档，把该端点正式纳入治理轨约束（保留端点但强制
-   `/validate` 门禁与 `process_model` 回填）。
+**保留（历史证据，不改写）**
 
-在裁决前，**禁止在 UI 上重新暴露任何 `/process/deploy` 直传入口**。
+- `postman/**`、`docs/acceptance/**`、`test-support/**`、迁移
+  `506-api-dependency-classification.json` 中的 `/process/deploy` 记录是历史快照，
+  保留作为证据链，**不代表当前运行时接口**。
+- 已执行的 `db/changelog/175`、`303`、`630` 不修改（Liquibase checksum 约束），
+  由 `631` 以幂等 DELETE 覆盖。
+- 历史 `ACT_RE_DEPLOYMENT.SOURCE_='MANUAL_UPLOAD'` 行保留不改写；禁止据此
+  把当前 v6 判为不可信并回退 v4（§17.3）。
+
+**验证（2026-12-10 11:42）**
+
+| 检查 | 结果 |
+|---|---|
+| 前端类型检查 | `tiny-platform-ui` 的 `vue-tsc --build` **0 错误** |
+| 前端全量单测 | `vitest run` **227 文件 / 2204 用例全过**（流程相关 7 文件 74 用例全过） |
+| 后端定向测试 | `mvn -pl tiny-workflow/tiny-workflow-web -am clean test -Dtest=ProcessControllerTest,ProcessDisabledFallbackControllerTest` → **22 tests / 0 failures / BUILD SUCCESS** |
+| 无映射回归 | `POST /process/deploy` 与 `/process/deploy-with-info` 均 404；`DeploymentRequest` 类型与 `deploy` 方法不存在；`Source.values()` 仅 `SAVED_MODEL` |
+| 631 SQL | YAML 语法校验通过；在 dev 库以 `START TRANSACTION … ROLLBACK` 实跑：幽灵 `api_endpoint` 6→0、`api_resource_binding` 1→0、平台 `process-deployment-create` UI action 1→0；`workflow:deployment:create` 6 行与治理轨 `/process/models/{id}/deploy` 6 行均**保留**；回滚后基线不变 |
+| 历史数据 | dev 库 `ACT_RE_DEPLOYMENT.SOURCE_='MANUAL_UPLOAD'` 为 0 行，不做来源守卫（§17.3） |
+
+> **生效边界**：`631` 是新增 changeset，将在 dev 后端**下次重启**时对库生效；
+> 本轮未重启 dev（PID 61180 仍在运行），也未改写任何 DB 行。若需立即生效，
+> 按 §17.8 的收敛重启流程执行一次并复核 6/1/1 → 0。
+> 单独 `-pl tiny-workflow/tiny-workflow-api install` 会因本地 ~/.m2 旧
+> `tiny-access-control` jar 缺 `ExecutionContract` 编译失败（既存环境基线），
+> 后端测试必须用 `-am` reactor。
+
+**禁区（长期）**
+
+- 禁止在 UI 或控制器上重新暴露任何 `/process/deploy*` 直传入口。
+- 禁止在 `WorkflowDeploymentCommand.Source` 重新加入 `MANUAL_UPLOAD` 或任何
+  调用方可选来源；部署来源只能由服务端确定为 `SAVED_MODEL`。
+- 禁止对已有运行版本的 key 重复部署（§17.3 P0）。
 
 ### 17.11 平台流程管理页签顺序（2026-12-10 讨论结论）
 

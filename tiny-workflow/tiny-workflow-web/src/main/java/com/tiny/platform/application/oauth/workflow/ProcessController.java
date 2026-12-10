@@ -38,25 +38,14 @@ public class ProcessController {
     @Autowired
     private WorkflowBusinessRequestService workflowBusinessRequestService;
 
-    // ------------------- 1. 部署管理 -------------------
+    // ------------------- 1. 部署记录管理 -------------------
+    // 部署写入唯一入口是设计态 POST /process/models/{id}/deploy（治理轨）。
+    // 直传端点 /process/deploy 与 /process/deploy-with-info 已按设计文档 §12.1.1 下线，
+    // 禁止在此控制器恢复任何「直接部署 XML」的映射。
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String,String>> invalidWorkflowCommand(){
         return ResponseEntity.badRequest().cacheControl(org.springframework.http.CacheControl.noStore()).body(Map.of("error","INVALID_WORKFLOW_COMMAND"));
-    }
-
-    public record DeploymentRequest(String bpmnXml, String name) {
-        @com.fasterxml.jackson.annotation.JsonAnySetter
-        public void rejectUnknown(String field, Object value) {
-            throw new IllegalArgumentException("Unsupported deployment field: " + field);
-        }
-    }
-
-    @PostMapping("/deploy")
-    public ResponseEntity<Map<String, Object>> deploy(@RequestBody DeploymentRequest request) {
-        String id=processEngineService.deployProcess(new com.tiny.platform.workflow.api.WorkflowDeploymentCommand(
-            request.bpmnXml(),request.name(),com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.MANUAL_UPLOAD)).deploymentId();
-        return ResponseEntity.ok(Map.of("success",true,"deploymentId",id,"message","流程部署成功"));
     }
 
     /**

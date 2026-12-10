@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const deployMocks = vi.hoisted(() => ({
   getDeployments: vi.fn(),
-  deployProcess: vi.fn(),
 }))
 
 const tenantMocks = vi.hoisted(() => ({
@@ -31,7 +30,7 @@ vi.mock('vue-router', () => ({
 }))
 
 vi.mock('@tiny-platform/workflow-ui/api', () => ({
-  deploymentApi: { getDeployments: deployMocks.getDeployments, deleteDeployment: vi.fn(), deployProcess: deployMocks.deployProcess },
+  deploymentApi: { getDeployments: deployMocks.getDeployments, deleteDeployment: vi.fn() },
 }))
 
 vi.mock('@tiny-platform/ui-infrastructure/utils/debounce', () => ({
@@ -49,6 +48,7 @@ vi.mock('@tiny-platform/workflow-ui/tenant-utils', async (importOriginal) => {
 const PassThrough = defineComponent({ template: '<div><slot /></div>' })
 
 import Deployment from '@tiny-platform/workflow-ui/pages/deployment'
+import { deploymentApi } from '@tiny-platform/workflow-ui/api'
 
 async function flushPromises() {
   await Promise.resolve()
@@ -78,16 +78,14 @@ describe('process Deployment.vue', () => {
   })
 
   it('never exposes the manual upload entry nor reaches the direct deploy endpoint', async () => {
-    // 单一部署通道（§17.7）：/process/deploy (MANUAL_UPLOAD) 不再是 UI 可达入口。
-    // 部署只能走流程建模页的 /validate → /deploy 治理轨。
+    // 设计文档 §12.1.1：/process/deploy 已下线，部署写入只走 /process/models/{id}/deploy 治理轨。
+    expect('deployProcess' in deploymentApi).toBe(false)
     const wrapper=shallowMount(Deployment)
     await flushPromises()
     expect(wrapper.findComponent({name:'AUpload'}).exists()).toBe(false)
-    expect(deployMocks.deployProcess).not.toHaveBeenCalled()
     presentationState.enabled=false
     await flushPromises()
     expect(wrapper.findComponent({name:'AUpload'}).exists()).toBe(false)
-    expect(deployMocks.deployProcess).not.toHaveBeenCalled()
     expect(deployMocks.getDeployments).toHaveBeenCalled()
     wrapper.unmount()
   })

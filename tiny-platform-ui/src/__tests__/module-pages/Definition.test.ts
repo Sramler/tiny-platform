@@ -36,7 +36,7 @@ vi.mock('vue-router', () => ({
 
 vi.mock('@tiny-platform/workflow-ui/api', () => ({
   processApi: { getProcessDefinitions: processMocks.getProcessDefinitions, deleteProcessDefinition: processMocks.deleteProcessDefinition },
-  deploymentApi: { deleteDeployment: processMocks.deleteDeployment, getDeployments: vi.fn(), deployProcess: vi.fn() },
+  deploymentApi: { deleteDeployment: processMocks.deleteDeployment, getDeployments: vi.fn() },
 }))
 
 vi.mock('@tiny-platform/ui-infrastructure/utils/debounce', () => ({
