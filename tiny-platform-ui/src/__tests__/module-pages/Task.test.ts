@@ -106,12 +106,14 @@ describe('process task.vue', () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
   })
 
-  it('queries assigned tasks for the current principal in the personal inbox', async () => {
+  it('queries the inbox by view instead of an assignee heuristic', async () => {
     const wrapper = mountTaskPage(true)
     await flushPromises()
+    // 收件箱不再靠 assignee/status 推断行集，视图是唯一口径；默认落在混合待办。
     expect(taskMocks.getTasks).toHaveBeenCalledWith(expect.objectContaining({
-      assignee: '7',
-      status: 'assigned',
+      view: 'mixed',
+      assignee: undefined,
+      status: undefined,
     }))
     expect(wrapper.text()).toContain('我的待办')
     wrapper.unmount()

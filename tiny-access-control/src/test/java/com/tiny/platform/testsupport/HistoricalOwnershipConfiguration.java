@@ -36,6 +36,7 @@ final class HistoricalOwnershipConfiguration {
         addMembershipOperations(definitions);
         addRetryOperations(definitions);
         addWorkloadOperations(definitions);
+        addReleaseOperation(definitions);
         return new OperationRegistry(definitions, "frozen-test-configuration", tenantTemplateActions);
     }
 
@@ -108,6 +109,13 @@ final class HistoricalOwnershipConfiguration {
             definitions.add(new Operation("platform:tenant:membership:" + verb, tenantCommand.resourceType(),
                 Set.of("platform-tenant-membership." + verb), tenantCommand.attributeSchema()));
         }
+    }
+
+    private static void addReleaseOperation(List<Operation> definitions) {
+        // Migration 632 registers an independent task-release action with the claim action's facts.
+        var claim = findByPoint(definitions, "workflow-task.claim");
+        definitions.add(new Operation("workflow:task:release", claim.resourceType(),
+            Set.of("workflow-task.release"), claim.attributeSchema()));
     }
 
     private static Operation findByPoint(List<Operation> definitions, String point) {

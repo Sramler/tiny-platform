@@ -101,7 +101,13 @@ public final class OperationConfigurationFixture {
         }
         if (!bindings.isEmpty() || !ownerPoints.equals(EXPORT_QUERY_POINTS))
             throw new IllegalStateException("Incomplete fresh-install operation configuration");
-        return new OperationRegistry(operations, "test-fresh-install-614+622+628", templateActions);
+        // Migration 632 registers an independent release action after the frozen snapshot.
+        // Its trusted facts are copied from the claim action, which already carries the 628 taskId.
+        var claim = operations.stream().filter(operation -> "workflow:task:claim".equals(operation.action()))
+            .findFirst().orElseThrow();
+        operations.add(new OperationRegistry.Operation("workflow:task:release", claim.resourceType(),
+            Set.of("workflow-task.release"), claim.attributeSchema(), claim.fieldCapabilities()));
+        return new OperationRegistry(operations, "test-fresh-install-614+622+628+632", templateActions);
     }
 
     // The versioned dump writes one tuple per line. Refuse an unexpected tuple shape instead of skipping it.

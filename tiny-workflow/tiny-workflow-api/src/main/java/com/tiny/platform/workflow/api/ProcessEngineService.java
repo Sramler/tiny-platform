@@ -25,6 +25,8 @@ public interface ProcessEngineService {
     // 任务管理
     WorkflowTaskPage getTasks(WorkflowTaskQuery query);
     void claimTask(String taskId);
+    /** Returns a task claimed by the current actor to the candidate pool (release / unclaim). */
+    void releaseTask(String taskId);
     void completeTask(String taskId, Map<String, Object> variables);
     <T> T executeTaskCompletion(String taskId, java.util.function.Function<WorkflowTaskCompletion, T> operation);
 

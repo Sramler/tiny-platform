@@ -120,6 +120,30 @@ class ProcessControllerTest {
     }
 
     @Nested
+    class TaskRelease {
+        @Test void releasesClaimedTaskThroughTheEngine() {
+            var response = controller.releaseTask("task-1");
+            assertThat(response.getStatusCode().value()).isEqualTo(200);
+            assertThat(response.getBody()).containsEntry("success", true);
+            verify(processEngineService).releaseTask("task-1");
+        }
+        @Test void propagatesAccessDeniedWithoutSwallowingIt() {
+            doThrow(new org.springframework.security.access.AccessDeniedException("denied"))
+                .when(processEngineService).releaseTask("task-1");
+            assertThatThrownBy(() -> controller.releaseTask("task-1"))
+                .isInstanceOf(org.springframework.security.access.AccessDeniedException.class);
+        }
+        @Test void releaseMappingDoesNotTriggerTaskCompletion() throws Exception {
+            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup(controller).build();
+            mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                    .post("/process/task/task-1/release"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+            verify(processEngineService).releaseTask("task-1");
+            verify(processEngineService, never()).executeTaskCompletion(anyString(), any());
+        }
+    }
+
+    @Nested
     class ListDeployments {
         @Test void passesOnlyBoundedSearchIntent() {
             var query=new com.tiny.platform.workflow.api.WorkflowDeploymentQuery("Test","manual",1,10);

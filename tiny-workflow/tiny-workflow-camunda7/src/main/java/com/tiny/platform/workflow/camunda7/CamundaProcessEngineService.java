@@ -34,6 +34,9 @@ public class CamundaProcessEngineService implements ProcessEngineService {
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskClaimExecutor taskClaimExecutor;
 
     @Autowired
+    private com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskReleaseExecutor taskReleaseExecutor;
+
+    @Autowired
     private com.tiny.platform.workflow.camunda7.pbac.WorkflowInstanceStateExecutor instanceStateExecutor;
 
     @Autowired
@@ -123,6 +126,11 @@ public class CamundaProcessEngineService implements ProcessEngineService {
     @Override
     public void claimTask(String taskId) {
         taskClaimExecutor.claim(taskId);
+    }
+
+    @Override
+    public void releaseTask(String taskId) {
+        taskReleaseExecutor.release(taskId);
     }
 
     @Override

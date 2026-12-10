@@ -551,6 +551,14 @@ public final class DemoUsageApprovalWorkflowAdapter implements DemoUsageApproval
     public void notify(DelegateTask task) {
         if (active.get() == null) {
             var execution = task.getExecution();
+            // Standard release/unclaim: clearing the assignee fires an assignment event with a
+            // null assignee. It is a task-lifecycle operation, not a reviewer decision: no
+            // document state, decision variable or reviewer admission may be written here.
+            if (TaskListener.EVENTNAME_ASSIGNMENT.equals(task.getEventName()) && task.getAssignee() == null) {
+                var release = requireReview(execution, AuthorizedWorkflowTask.Operation.RELEASE);
+                if (!release.taskId().equals(task.getId()) || !REVIEW.equals(task.getTaskDefinitionKey())) throw rejected();
+                return;
+            }
             boolean assignment = TaskListener.EVENTNAME_ASSIGNMENT.equals(task.getEventName());
             var assignmentOperation = task.getOwner() == null ? AuthorizedWorkflowTask.Operation.CLAIM
                 : AuthorizedWorkflowTask.Operation.ASSIGN_CANDIDATE;

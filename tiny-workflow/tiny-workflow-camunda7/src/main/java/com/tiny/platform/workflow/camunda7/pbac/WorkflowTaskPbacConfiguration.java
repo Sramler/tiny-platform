@@ -180,6 +180,24 @@ public class WorkflowTaskPbacConfiguration {
     }
 
     @Bean
+    public WorkflowTaskReleaseExecutor workflowTaskReleaseExecutor(DataSource dataSource,
+            PlatformTransactionManager transactionManager, JdbcPolicyReleaseStore releases,
+            OperationRegistry registry, AuthorizationAuditService audit, ObjectMapper mapper, TaskService tasks,
+            @Value("${tiny.pbac.stored-time-zone}") String storedTimeZone) {
+        Clock clock = Clock.systemUTC();
+        return new WorkflowTaskReleaseExecutor(dataSource, transactionManager, releases,
+            new JdbcTenantRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcPlatformRoleGrantFence(dataSource, ZoneId.of(storedTimeZone), clock),
+            new com.tiny.platform.identityaccess.infrastructure.jpa.pbac.JdbcAuthorizationSourceProofReader(dataSource, ZoneId.of(storedTimeZone)), registry, clock,
+            record -> audit.log("PBAC_DECISION", record.scope().kind()==com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM?null:Long.valueOf(record.scope().id()), null, null,
+                record.scope().kind().name(), record.scope().kind()==com.tiny.platform.accesscontrol.domain.pbac.PolicyModel.ScopeKind.PLATFORM?null:Long.valueOf(record.scope().id()), "workflow-task", ((registry).requireExecutionPoints(Set.of("workflow-task.release")).action()),
+                mapper.writeValueAsString(Map.of("policyEpoch", record.policyEpoch(), "resourceId", record.invocation().resourceId(),
+                    "subjectId", record.subjectId(), "grantIds", record.decision().grantIds(),
+                    "policyIds", record.decision().policyIds(), "decidedAt", record.at())),
+                record.decision().outcome().name(), record.decision().reason()), tasks);
+    }
+
+    @Bean
     public WorkflowInstanceQueryExecutor workflowInstanceQueryExecutor(DataSource dataSource,
             PlatformTransactionManager transactionManager, JdbcPolicyReleaseStore releases,
             OperationRegistry registry, AuthorizationAuditService audit, ObjectMapper mapper,

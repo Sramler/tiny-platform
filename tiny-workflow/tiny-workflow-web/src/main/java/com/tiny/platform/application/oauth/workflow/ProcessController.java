@@ -200,6 +200,9 @@ public class ProcessController {
 
     /**
      * 查询任务列表（按处理人）
+     *
+     * <p>{@code view} 选收件箱：shared=共享待办（可领取的候选池）、mine=我的待办（已指派给我）、
+     * mixed=混合待办（两者并集）。不传时保持既有推断行为，任务列表页与既有集合不受影响。
      */
     @GetMapping("/tasks")
     public ResponseEntity<com.tiny.platform.workflow.api.WorkflowTaskPage> tasks(
@@ -208,9 +211,19 @@ public class ProcessController {
             @RequestParam(required = false) String assignee,
             @RequestParam(required = false) String status,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(required = false) String view) {
         return ResponseEntity.ok(processEngineService.getTasks(
-            new com.tiny.platform.workflow.api.WorkflowTaskQuery(name, processInstanceId, assignee, status, page, size)));
+            new com.tiny.platform.workflow.api.WorkflowTaskQuery(name, processInstanceId, assignee, status, page, size, view)));
+    }
+
+    /**
+     * 直接调用时的旧签名：不带视图，等价于不传 view 参数的请求。
+     * 不加映射注解，Spring 只认上面那个带 {@code @GetMapping} 的方法。
+     */
+    public ResponseEntity<com.tiny.platform.workflow.api.WorkflowTaskPage> tasks(
+            String name, String processInstanceId, String assignee, String status, int page, int size) {
+        return tasks(name, processInstanceId, assignee, status, page, size, null);
     }
 
     /**
@@ -228,6 +241,30 @@ public class ProcessController {
             throw e;
         } catch (com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService.AuthorizationRejected e) {
             throw new org.springframework.security.access.AccessDeniedException("Task claim denied", e);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                "success", false,
+                "error", e.getMessage() != null ? e.getMessage() : "未知错误"
+            ));
+        }
+    }
+
+    /**
+     * 取消领取 / 放回候选池（WS-HumanTask release）。
+     * 与审批决策「退回申请人」无关：不写单据状态，仅把当前办理人清空。
+     */
+    @PostMapping("/task/{taskId}/release")
+    public ResponseEntity<Map<String, Object>> releaseTask(@PathVariable String taskId) {
+        try {
+            processEngineService.releaseTask(taskId);
+            return ResponseEntity.ok(Map.of(
+                "success", true,
+                "message", "任务已放回候选池"
+            ));
+        } catch (org.springframework.security.access.AccessDeniedException e) {
+            throw e;
+        } catch (com.tiny.platform.accesscontrol.application.pbac.PbacExecutionService.AuthorizationRejected e) {
+            throw new org.springframework.security.access.AccessDeniedException("Task release denied", e);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(Map.of(
                 "success", false,

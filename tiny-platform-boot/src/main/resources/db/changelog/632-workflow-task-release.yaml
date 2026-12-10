@@ -1,0 +1,69 @@
+databaseChangeLog:
+  - changeSet:
+      id: 632-workflow-task-release-configuration
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      comment: Register the independent workflow-task.release action and its trusted fact schema; no grants, ALLOW policies or role permissions are inferred.
+      changes:
+        - customChange:
+            class: com.tiny.platform.migration.WorkflowTaskReleaseConfigurationMigration
+  - changeSet:
+      id: 632-workflow-task-release-carriers
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      comment: Register the release endpoint, its PBAC requirement and runtime route binding. No UI action is added yet; the button/action belongs to the presentation phase.
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              -- 1) Dedicated permission, one row per tenant plus the platform row.
+              --    No role_permission / pbac_source_authorization rows are written here:
+              --    release authority must be granted through the role governance rail.
+              INSERT INTO permission (permission_code,permission_name,module_code,action_code,permission_type,
+                description,enabled,built_in_flag,tenant_id,created_at,updated_at)
+              SELECT 'workflow:task:release','取消领取工作流任务','workflow','release','BUTTON',
+                'PBAC release of a task claimed by the current actor; policy required',1,0,t.id,NOW(),NOW()
+              FROM (SELECT id FROM tenant UNION ALL SELECT NULL) t
+              WHERE NOT EXISTS (SELECT 1 FROM permission p WHERE p.tenant_id <=> t.id
+                AND p.permission_code='workflow:task:release');
+
+              -- 2) Endpoint carrier and its single positive requirement (idempotent).
+              INSERT INTO api_endpoint (tenant_id,resource_level,name,title,uri,method,
+                permission,required_permission_id,enabled,created_at,updated_at)
+              SELECT p.tenant_id,IF(p.tenant_id IS NULL,'PLATFORM','TENANT'),
+                'process-task-release-post','流程任务取消领取','/process/task/{taskId}/release','POST',
+                p.permission_code,p.id,1,NOW(),NOW()
+              FROM permission p WHERE p.permission_code='workflow:task:release'
+                AND NOT EXISTS (SELECT 1 FROM api_endpoint e WHERE e.tenant_id <=> p.tenant_id
+                  AND e.uri='/process/task/{taskId}/release' AND e.method='POST');
+              UPDATE api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='workflow:task:release'
+              SET e.permission=p.permission_code,e.required_permission_id=p.id,e.updated_at=NOW()
+              WHERE e.uri='/process/task/{taskId}/release' AND e.method='POST';
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/process/task/{taskId}/release' AND e.method='POST';
+              INSERT INTO api_endpoint_permission_requirement (tenant_id,api_endpoint_id,requirement_group,
+                sort_order,permission_id,negated,created_at,updated_at)
+              SELECT e.tenant_id,e.id,0,1,p.id,0,NOW(),NOW()
+              FROM api_endpoint e JOIN permission p ON p.tenant_id <=> e.tenant_id
+                AND p.permission_code='workflow:task:release'
+              WHERE e.uri='/process/task/{taskId}/release' AND e.method='POST';
+
+              -- 3) Runtime route -> execution point binding (same shape as the claim route).
+              INSERT INTO api_resource_binding(id,binding_id,http_method,route_template,variable_types,
+                tenant_execution_point,platform_execution_point,resource_expression,scope,credential_admission)
+              SELECT (SELECT MAX(existing.id)+1 FROM api_resource_binding existing),
+                'Workflow','POST','/process/task/{id}/release','{"id":"WORKFLOW_ID"}',
+                'workflow-task.release','workflow-task.release','{id}','PLATFORM_OR_TENANT','SCOPE_ONLY'
+              WHERE NOT EXISTS (SELECT 1 FROM api_resource_binding b
+                WHERE b.http_method='POST' AND b.route_template='/process/task/{id}/release');
+
+              -- 4) Invalidate cached menu/permission presentation.
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='632-workflow-task-release',updated_at=NOW(6)
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL AND scope_id IS NULL;
+      rollback:
+        - sql:
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Workflow task release configuration must not be rolled back implicitly; see docs/TINY_PLATFORM_DOCUMENT_APPROVAL_MODEL_INVARIANTS_DRAFT.md section 17'

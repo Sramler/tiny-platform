@@ -126,7 +126,7 @@ export interface InstancePage {
 }
 
 export interface Task {
-  allowedActions: Array<'view' | 'claim' | 'complete'>
+  allowedActions: Array<'view' | 'claim' | 'complete' | 'release'>
   /**
    * 流程定义声明的可选审批决策值，按声明顺序渲染。
    * 为空时表示该流程未声明，页面按 APPROVE/RETURN 兜底。
@@ -418,6 +418,14 @@ export const instanceApi = {
       withSubmitIdempotency(`process-task:claim:${taskId}`, { taskId }),
     ),
 
+  // 取消领取 / 放回候选池
+  releaseTask: (taskId: string) =>
+    request.post<{ message: string }>(
+      `/process/task/${taskId}/release`,
+      null,
+      withSubmitIdempotency(`process-task:release:${taskId}`, { taskId }),
+    ),
+
   // 完成任务
   completeTask: (taskId: string, variables: Record<string, unknown>) =>
     request.post<{ message: string }>(
@@ -433,6 +441,11 @@ export interface TaskQuery {
   processInstanceId?: string
   assignee?: string
   status?: 'assigned' | 'unassigned'
+  /**
+   * 收件箱视图：shared=共享待办（可领取的候选池）、mine=我的待办（已指派给我）、
+   * mixed=混合待办（两者并集）。不传时后端按既有规则推断，任务列表页行为不变。
+   */
+  view?: 'shared' | 'mine' | 'mixed'
   page: number
   size: number
 }
@@ -455,6 +468,14 @@ export const taskApi = {
       `/process/task/${taskId}/claim`,
       null,
       withSubmitIdempotency(`process-task:claim:${taskId}`, { taskId }),
+    ),
+
+  // 取消领取 / 放回候选池
+  releaseTask: (taskId: string) =>
+    request.post<{ message: string }>(
+      `/process/task/${taskId}/release`,
+      null,
+      withSubmitIdempotency(`process-task:release:${taskId}`, { taskId }),
     ),
 
   // 完成任务

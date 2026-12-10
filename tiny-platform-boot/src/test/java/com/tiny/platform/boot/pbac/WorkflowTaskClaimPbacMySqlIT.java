@@ -51,7 +51,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     private String database;
     private boolean databaseCreated;
     private String databasePrefix;
-    private DriverManagerDataSource source;
+    private javax.sql.DataSource source;
     private JdbcPolicyReleaseStore releases;
     private WorkflowTaskClaimExecutor executor;
     private WorkflowTaskCompletionExecutor completionExecutor;
@@ -75,7 +75,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         database = databasePrefix + UUID.randomUUID().toString().replace("-", "");
         admin.execute("CREATE DATABASE `" + database + "`");
         databaseCreated = true;
-        source = new DriverManagerDataSource(base + database + options, user, password); jdbc = new NativeGrantFixtureJdbcTemplate(source);
+        source = new OwnedSourceDataSource(new DriverManagerDataSource(base + database + options, user, password)); jdbc = new NativeGrantFixtureJdbcTemplate(source);
         migrate("279-pbac-policy-release.yaml");
         migrate("426-human-policy-governance-entitlement.yaml");
         jdbc.execute("CREATE TABLE tenant (id BIGINT PRIMARY KEY AUTO_INCREMENT, enabled BOOLEAN, lifecycle_status VARCHAR(16), expires_at DATETIME)");
@@ -84,22 +84,38 @@ class WorkflowTaskClaimPbacMySqlIT {
         jdbc.update("INSERT INTO tenant VALUES (1,TRUE,'ACTIVE',NULL),(2,TRUE,'ACTIVE',NULL)");
         jdbc.update("INSERT INTO `user`(id,enabled,account_non_expired,account_non_locked,credentials_non_expired) VALUES (7,TRUE,TRUE,TRUE,TRUE)");
         jdbc.update("INSERT INTO tenant_user(id,user_id,tenant_id,status,joined_at,left_at) VALUES (71,7,1,'ACTIVE','2026-09-19 00:00:00',NULL)");
-        jdbc.execute("CREATE TABLE role (id BIGINT PRIMARY KEY, tenant_id BIGINT, role_level VARCHAR(16), enabled BOOLEAN)");
+        jdbc.execute("CREATE TABLE role (id BIGINT PRIMARY KEY, tenant_id BIGINT, role_level VARCHAR(16), enabled BOOLEAN, description VARCHAR(255) NULL)");
         jdbc.execute("CREATE TABLE role_assignment (id BIGINT PRIMARY KEY, principal_type VARCHAR(16), principal_id BIGINT, role_id BIGINT, scope_type VARCHAR(16), scope_id BIGINT, tenant_id BIGINT, status VARCHAR(16), start_time DATETIME, end_time DATETIME)");
         jdbc.execute("CREATE TABLE role_hierarchy (id BIGINT PRIMARY KEY AUTO_INCREMENT,child_role_id BIGINT, parent_role_id BIGINT, tenant_id BIGINT)");
+        // Production carries these keys (041-add-tenant-user-and-role-assignment.yaml and
+        // 483-local-resource-lock-indexes.yaml) and JdbcTenantRoleGrantFence / ExplicitNavigationSelections
+        // address them with FORCE INDEX, so a fixture without them fails with BadSqlGrammarException
+        // instead of exercising the authorization path.
+        jdbc.execute("ALTER TABLE tenant_user ADD UNIQUE KEY uk_tenant_user_tenant_user (tenant_id, user_id)");
+        jdbc.execute("CREATE INDEX idx_role_assignment_scope_subject ON role_assignment(tenant_id,principal_type,principal_id,scope_type,scope_id,role_id)");
+        jdbc.execute("CREATE INDEX idx_role_hierarchy_tenant_child ON role_hierarchy(tenant_id,child_role_id,parent_role_id)");
         jdbc.execute("CREATE TABLE role_permission (id BIGINT PRIMARY KEY AUTO_INCREMENT,role_id BIGINT, permission_id BIGINT, tenant_id BIGINT,normalized_tenant_id BIGINT GENERATED ALWAYS AS(IFNULL(tenant_id,0)) STORED,UNIQUE(role_id,permission_id))");
+        jdbc.execute("ALTER TABLE role_permission ADD UNIQUE KEY uk_role_permission_tenant (normalized_tenant_id, role_id, permission_id)");
+        // 479-source-authorization.yaml cannot run here (its reviewed customChange pins the production
+        // schema and release), so the fence's LEFT JOIN targets are created directly.
+        jdbc.execute("CREATE TABLE pbac_source_authorization_receipt (receipt_id VARCHAR(128) NOT NULL PRIMARY KEY, role_permission_id BIGINT NOT NULL, binding_generation BIGINT NOT NULL, condition_generation BIGINT NOT NULL, condition_revision BIGINT NOT NULL, condition_sha256 CHAR(64) NOT NULL, scope_kind VARCHAR(16) NOT NULL, scope_id VARCHAR(64) NOT NULL, action VARCHAR(160) NOT NULL, resource_type VARCHAR(128) NOT NULL, authorization_document LONGTEXT NOT NULL, authorization_sha256 CHAR(64) NOT NULL, activated_epoch BIGINT NOT NULL, provenance_kind VARCHAR(32) NOT NULL, provenance_id VARCHAR(128) NOT NULL, created_at DATETIME(6) NOT NULL)");
+        jdbc.execute("CREATE TABLE pbac_source_authorization (role_permission_id BIGINT NOT NULL PRIMARY KEY, receipt_id VARCHAR(128) NOT NULL, binding_generation BIGINT NOT NULL, condition_generation BIGINT NOT NULL, condition_revision BIGINT NOT NULL, condition_sha256 CHAR(64) NOT NULL, scope_kind VARCHAR(16) NOT NULL, scope_id VARCHAR(64) NOT NULL, action VARCHAR(160) NOT NULL, resource_type VARCHAR(128) NOT NULL, authorization_document LONGTEXT NOT NULL, authorization_sha256 CHAR(64) NOT NULL, activated_epoch BIGINT NOT NULL, provenance_kind VARCHAR(32) NOT NULL, provenance_id VARCHAR(128) NOT NULL, created_at DATETIME(6) NOT NULL)");
         jdbc.execute("CREATE TABLE permission (id BIGINT AUTO_INCREMENT PRIMARY KEY, permission_code VARCHAR(128), permission_name VARCHAR(128), module_code VARCHAR(64), action_code VARCHAR(64), permission_type VARCHAR(32), description VARCHAR(255), enabled BOOLEAN, built_in_flag BOOLEAN, tenant_id BIGINT, normalized_tenant_id BIGINT GENERATED ALWAYS AS (IFNULL(tenant_id,0)) STORED, created_at DATETIME, updated_at DATETIME)");
         jdbc.execute("CREATE TABLE api_endpoint (id BIGINT AUTO_INCREMENT PRIMARY KEY,tenant_id BIGINT,resource_level VARCHAR(32),name VARCHAR(128),title VARCHAR(128),uri VARCHAR(255),method VARCHAR(16),permission VARCHAR(128),required_permission_id BIGINT,enabled BOOLEAN,created_at DATETIME,updated_at DATETIME)");
         jdbc.execute("CREATE TABLE api_endpoint_permission_requirement (tenant_id BIGINT,api_endpoint_id BIGINT,requirement_group INT,sort_order INT,permission_id BIGINT,negated BOOLEAN,created_at DATETIME,updated_at DATETIME)");
         migrate("386-pbac-durable-delegation-source-proof.yaml");migrate("183-user-token-security-state.yaml");
         jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (1,?,TRUE,1)", ((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-task.claim")).action()));
-        jdbc.update("INSERT INTO role VALUES (1,1,'TENANT',TRUE)");
+        jdbc.update("INSERT INTO role (id,tenant_id,role_level,enabled,description) VALUES (1,1,'TENANT',TRUE,NULL)");
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,1,1)");
         jdbc.update("INSERT INTO role_assignment VALUES (10,'USER',7,1,'TENANT',1,1,'ACTIVE','2026-09-19 00:00:00',NULL)");
         jdbc.execute("CREATE TABLE ACT_RU_TASK (ID_ VARCHAR(64) PRIMARY KEY,TENANT_ID_ VARCHAR(64),ASSIGNEE_ VARCHAR(64),SUSPENSION_STATE_ INT,PROC_DEF_ID_ VARCHAR(64),NAME_ VARCHAR(128),TASK_DEF_KEY_ VARCHAR(128),PROC_INST_ID_ VARCHAR(64))");
         jdbc.update("INSERT INTO ACT_RU_TASK VALUES ('task-1','1',NULL,1,'definition-1','Review','ReviewTask','instance-1')");
         jdbc.execute("CREATE TABLE ACT_RE_PROCDEF (ID_ VARCHAR(64) PRIMARY KEY, KEY_ VARCHAR(255), TENANT_ID_ VARCHAR(64))");
         jdbc.update("INSERT INTO ACT_RE_PROCDEF VALUES ('definition-1','native_review','1')");
+        // WorkflowTaskCompletionExecutor locks the exact process root before any task mutation, so the owned
+        // task fixture needs its root execution row; fixtures that assert on runtime instances recreate it.
+        jdbc.execute("CREATE TABLE ACT_RU_EXECUTION (ID_ VARCHAR(64) PRIMARY KEY,PROC_INST_ID_ VARCHAR(64),PARENT_ID_ VARCHAR(64),TENANT_ID_ VARCHAR(64),SUSPENSION_STATE_ INT,PROC_DEF_ID_ VARCHAR(64))");
+        jdbc.update("INSERT INTO ACT_RU_EXECUTION VALUES ('instance-1','instance-1',NULL,'1',1,'definition-1')");
         releases = new JdbcPolicyReleaseStore(source, REGISTRY, Set.of());
         releases.bootstrapIsolatedValidation(0, release(1, PolicyModel.Effect.ALLOW), "isolated-fixture");
         tasks = mock(TaskService.class);
@@ -319,7 +335,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         if(tenant==null) {
             jdbc.execute("CREATE TABLE IF NOT EXISTS platform_user_profile (id BIGINT PRIMARY KEY AUTO_INCREMENT,user_id BIGINT NOT NULL UNIQUE,status VARCHAR(16),display_name VARCHAR(100))");
             jdbc.update("INSERT INTO platform_user_profile(user_id,status) VALUES (7,'ACTIVE')");
-            jdbc.update("INSERT INTO role VALUES (2,NULL,'PLATFORM',TRUE)");
+            jdbc.update("INSERT INTO role (id,tenant_id,role_level,enabled,description) VALUES (2,NULL,'PLATFORM',TRUE,NULL)");
             jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (2,176,0)");
             jdbc.update("INSERT INTO role_assignment VALUES (20,'USER',7,2,'PLATFORM',NULL,NULL,'ACTIVE','2026-09-19',NULL)");
             var principal=new SecurityUser(7L,null,"alice","",List.of(),true,true,true,true);
@@ -354,7 +370,10 @@ class WorkflowTaskClaimPbacMySqlIT {
         var builder=mock(org.camunda.bpm.engine.repository.DeploymentBuilder.class,RETURNS_SELF);
         var deployment=mock(org.camunda.bpm.engine.repository.Deployment.class);
         when(repository.createDeployment()).thenReturn(builder);when(builder.deploy()).thenReturn(deployment);when(deployment.getId()).thenReturn("created");
-        assertEquals("created",creationExecutor(repository).create(command));verify(builder).tenantId("1");
+        // The receipt now reads the deployed definitions back, so the owned repository double must answer that query.
+        var definitions=mock(org.camunda.bpm.engine.repository.ProcessDefinitionQuery.class,RETURNS_SELF);
+        when(repository.createProcessDefinitionQuery()).thenReturn(definitions);when(definitions.list()).thenReturn(List.of());
+        assertEquals("created",creationExecutor(repository).create(command).deploymentId());verify(builder).tenantId("1");
         assertEquals(digest,audit.getLast().invocation().resourceId());
         clearInvocations(repository);
         var changed=new com.tiny.platform.workflow.api.WorkflowDeploymentCommand(command.bpmnXml().replace("id=\"created\"","id=\"changed\""),command.name(),command.source());
@@ -369,7 +388,9 @@ class WorkflowTaskClaimPbacMySqlIT {
         var builder=mock(org.camunda.bpm.engine.repository.DeploymentBuilder.class,RETURNS_SELF);
         var deployment=mock(org.camunda.bpm.engine.repository.Deployment.class);
         when(repository.createDeployment()).thenReturn(builder);when(builder.deploy()).thenReturn(deployment);when(deployment.getId()).thenReturn("platform-created");
-        assertEquals("platform-created",creationExecutor(repository).create(deploymentCommand()));verify(builder,never()).tenantId(anyString());
+        var definitions=mock(org.camunda.bpm.engine.repository.ProcessDefinitionQuery.class,RETURNS_SELF);
+        when(repository.createProcessDefinitionQuery()).thenReturn(definitions);when(definitions.list()).thenReturn(List.of());
+        assertEquals("platform-created",creationExecutor(repository).create(deploymentCommand()).deploymentId());verify(builder,never()).tenantId(anyString());
         clearInvocations(repository);jdbc.update("UPDATE platform_user_profile SET status='DISABLED'");
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->creationExecutor(repository).create(deploymentCommand()));
         verifyNoInteractions(repository);
@@ -382,8 +403,9 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM role_permission",Integer.class));
     }
     @Test void realDeploymentCreationRollsBackWithModelAndCommitExpiry() {
+        expireOwnedAssignmentsAfter(2);
         allowDeploymentCreate(scope,new PolicyModel.Constant(true));
-        jdbc.execute("DROP TABLE ACT_RU_TASK");jdbc.execute("DROP TABLE ACT_RE_PROCDEF");
+        jdbc.execute("DROP TABLE ACT_RU_TASK");jdbc.execute("DROP TABLE ACT_RE_PROCDEF");jdbc.execute("DROP TABLE IF EXISTS ACT_RU_EXECUTION");
         var manager=new DataSourceTransactionManager(source);
         var config=new org.camunda.bpm.engine.spring.SpringTransactionsProcessEngineConfiguration();
         config.setProcessEngineName(database);config.setDataSource(source);config.setTransactionManager(manager);
@@ -448,7 +470,7 @@ class WorkflowTaskClaimPbacMySqlIT {
             var business=mock(com.tiny.platform.infrastructure.workflow.service.ProcessModelBusinessValidationService.class);
             when(business.validate(any(),any(),any())).thenReturn(com.tiny.platform.infrastructure.workflow.service.ProcessModelBusinessValidationService.BusinessValidationResult.empty());
             if(realEngine) {
-                jdbc.execute("DROP TABLE ACT_RU_TASK");jdbc.execute("DROP TABLE ACT_RE_PROCDEF");
+                jdbc.execute("DROP TABLE ACT_RU_TASK");jdbc.execute("DROP TABLE ACT_RE_PROCDEF");jdbc.execute("DROP TABLE IF EXISTS ACT_RU_EXECUTION");
                 var config=new org.camunda.bpm.engine.spring.SpringTransactionsProcessEngineConfiguration();
                 config.setProcessEngineName(database);config.setDataSource(source);config.setTransactionManager(manager);
                 config.setDatabaseSchemaUpdate("true");config.setJobExecutorActivate(false);config.setDbMetricsReporterActivate(false);
@@ -527,6 +549,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
 
     @Test void modelDeploymentRequiresBothIndependentSourcesAndRollsBackRealJpaAndEngine() {
+        expireOwnedAssignmentsAfter(2);
         allowDrafts();
         jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (182,'workflow:model:deploy',TRUE,1),(183,'workflow:deployment:create',TRUE,1)");
         jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,182,1)");
@@ -544,7 +567,7 @@ class WorkflowTaskClaimPbacMySqlIT {
             assertThrows(org.springframework.security.access.AccessDeniedException.class,()->fixture.service.deploy(created.id()));
             jdbc.update("INSERT INTO role_permission(role_id,permission_id,tenant_id) VALUES (1,182,1)");
             fixture.expireAfterEngine=true;Instant before=clock.now;
-            assertThrows(IllegalStateException.class,()->fixture.service.deploy(created.id()));
+            assertExpiredTenantSource(assertThrows(org.springframework.security.access.AccessDeniedException.class,()->fixture.service.deploy(created.id())));
             assertEquals(0,fixture.engine.getRepositoryService().createDeploymentQuery().count());
             assertEquals("DRAFT",jdbc.queryForObject("SELECT status FROM process_model WHERE id=?",String.class,created.id()));
             assertNull(jdbc.queryForObject("SELECT deployment_id FROM process_model WHERE id=?",String.class,created.id()));
@@ -568,7 +591,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         if(platform) {
             jdbc.execute("CREATE TABLE IF NOT EXISTS platform_user_profile (id BIGINT PRIMARY KEY AUTO_INCREMENT,user_id BIGINT NOT NULL UNIQUE,status VARCHAR(16),display_name VARCHAR(100))");
             jdbc.update("INSERT INTO platform_user_profile(user_id,status) VALUES (7,'ACTIVE')");
-            jdbc.update("INSERT INTO role VALUES (2,NULL,'PLATFORM',TRUE)");
+            jdbc.update("INSERT INTO role (id,tenant_id,role_level,enabled,description) VALUES (2,NULL,'PLATFORM',TRUE,NULL)");
             jdbc.update("INSERT INTO role_assignment VALUES (20,'USER',7,2,'PLATFORM',NULL,NULL,'ACTIVE','2026-09-19 00:00:00',NULL)");
             TenantContext.setActiveScopeType("PLATFORM");TenantContext.setActiveScopeId(null);TenantContext.setActiveTenantId(null);
             var principal=new SecurityUser(7L,null,"alice","",List.of(),true,true,true,true);
@@ -693,15 +716,16 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.execute(point,4L,writes::incrementAndGet));
     }
     @Test void modelMutationRollsBackCallbackAuditFailureAndExpiry() {
+        expireOwnedAssignmentsAfter(2);
         modelMutationFixture();allowModelMutation(1,((HISTORICAL_OPERATIONS).requireExecutionPoints(Set.of("workflow-model.validate")).action()),scope);
         String point=("workflow-model.validate");var executor=modelMutationExecutor();
         assertThrows(IllegalStateException.class,()->executor.execute(point,1L,()->{
             jdbc.update("UPDATE process_model SET status='VALIDATED' WHERE id=1");throw new IllegalStateException("save failed");
         }));
         Instant before=clock.now;
-        assertThrows(IllegalStateException.class,()->executor.execute(point,1L,()->{
+        assertExpiredTenantSource(assertThrows(org.springframework.security.access.AccessDeniedException.class,()->executor.execute(point,1L,()->{
             jdbc.update("UPDATE process_model SET status='VALIDATED' WHERE id=1");clock.now=clock.now.plusSeconds(2);return true;
-        }));
+        })));
         assertEquals("DRAFT",jdbc.queryForObject("SELECT status FROM process_model WHERE id=1",String.class));clock.now=before;
         failAudit=true;
         assertThrows(IllegalStateException.class,()->executor.execute(point,1L,()->jdbc.update("DELETE FROM process_model WHERE id=1")));
@@ -731,6 +755,16 @@ class WorkflowTaskClaimPbacMySqlIT {
             +"ADD process_definition_key VARCHAR(128),ADD process_definition_version INT,ADD created_by VARCHAR(128),ADD created_at DATETIME,ADD updated_by VARCHAR(128),"
             +"ADD updated_at DATETIME,ADD deployed_by VARCHAR(128),ADD deployed_at DATETIME,ADD lock_version BIGINT NOT NULL DEFAULT 0,ADD bpmn_xml LONGTEXT,ADD svg LONGTEXT,ADD validation_summary TEXT,ADD KEY idx_process_model_scope_updated (scope_type,normalized_tenant_id,updated_at),ADD UNIQUE KEY uk_process_model_scope_key_version (scope_type,normalized_tenant_id,model_key,version)");
         jdbc.update("UPDATE process_model SET name='Allowed',bpmn_xml='<secret-model/>',svg='<secret-svg/>',updated_at='2026-09-20'");
+        // The summary projection joins ACT_RE_PROCDEF on DEPLOYMENT_ID_/SUSPENSION_STATE_/VERSION_ to decide the
+        // current runtime version, and several fixtures already add some of these columns themselves.
+        ensureColumn("ACT_RE_PROCDEF","DEPLOYMENT_ID_","VARCHAR(64)");
+        ensureColumn("ACT_RE_PROCDEF","SUSPENSION_STATE_","INT DEFAULT 1");
+        ensureColumn("ACT_RE_PROCDEF","VERSION_","INT DEFAULT 1");
+    }
+    /** Fixtures compose Camunda-shaped tables incrementally, so a shared column is added only when absent. */
+    private void ensureColumn(String table,String column,String definition) {
+        Integer present=jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name=? AND column_name=?",Integer.class,table,column);
+        if(present==null||present==0) jdbc.execute("ALTER TABLE `"+table+"` ADD COLUMN `"+column+"` "+definition);
     }
     private void allowModelRead(long epoch,PolicyModel.Scope target,PolicyModel.Condition condition) {
         jdbc.update("INSERT INTO permission (id,permission_code,enabled,tenant_id) VALUES (179,?,TRUE,?)",
@@ -854,6 +888,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         jdbc.update("INSERT INTO ACT_RE_DEPLOYMENT VALUES ('deployment-1','Owned','manual','1','2026-09-01'),('foreign','Foreign','manual','2','2026-09-01')");
         jdbc.execute("ALTER TABLE ACT_RE_PROCDEF ADD DEPLOYMENT_ID_ VARCHAR(64)");
         jdbc.update("UPDATE ACT_RE_PROCDEF SET DEPLOYMENT_ID_='deployment-1'");
+        jdbc.execute("DROP TABLE IF EXISTS ACT_RU_EXECUTION");
         jdbc.execute("CREATE TABLE ACT_RU_EXECUTION (ID_ VARCHAR(64) PRIMARY KEY,PROC_DEF_ID_ VARCHAR(64))");
         jdbc.execute("CREATE TABLE ACT_HI_PROCINST (ID_ VARCHAR(64) PRIMARY KEY,PROC_DEF_ID_ VARCHAR(64))");
         return mock(org.camunda.bpm.engine.RepositoryService.class);
@@ -927,11 +962,12 @@ class WorkflowTaskClaimPbacMySqlIT {
         verifyNoInteractions(repository);assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM ACT_HI_PROCINST",Integer.class));
     }
     @Test void deploymentDeletionRollsBackEngineWritesWhenAuthorityExpires() {
+        expireOwnedAssignmentsAfter(2);
         var repository=deploymentDeleteFixture();allowDeploymentDelete(1,new PolicyModel.Constant(true));
         doAnswer(call->{jdbc.update("DELETE FROM ACT_RE_PROCDEF WHERE DEPLOYMENT_ID_='deployment-1'");
             jdbc.update("DELETE FROM ACT_RE_DEPLOYMENT WHERE ID_='deployment-1'");clock.now=clock.now.plusSeconds(2);return null;
         }).when(repository).deleteDeployment("deployment-1",false);
-        assertThrows(IllegalStateException.class,()->deploymentDeletionExecutor(repository).delete("deployment-1"));
+        assertExpiredTenantSource(assertThrows(org.springframework.security.access.AccessDeniedException.class,()->deploymentDeletionExecutor(repository).delete("deployment-1")));
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM ACT_RE_DEPLOYMENT WHERE ID_='deployment-1'",Integer.class));
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM ACT_RE_PROCDEF WHERE DEPLOYMENT_ID_='deployment-1'",Integer.class));
     }
@@ -951,6 +987,7 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
 
     private org.camunda.bpm.engine.RuntimeService instanceFixture() {
+        jdbc.execute("DROP TABLE IF EXISTS ACT_RU_EXECUTION");
         jdbc.execute("CREATE TABLE ACT_RU_EXECUTION (ID_ VARCHAR(64) PRIMARY KEY,PROC_INST_ID_ VARCHAR(64),PARENT_ID_ VARCHAR(64),TENANT_ID_ VARCHAR(64),SUSPENSION_STATE_ INT,PROC_DEF_ID_ VARCHAR(64))");
         jdbc.update("INSERT INTO ACT_RU_EXECUTION VALUES ('instance-1','instance-1',NULL,'1',1,'definition-1')");
         var runtime = mock(org.camunda.bpm.engine.RuntimeService.class);
@@ -1018,6 +1055,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         assertEquals(1, instanceState()); verifyNoInteractions(runtime);
     }
     @Test void instanceStateAuditAndExpiredSourceNeverCommitEngineChanges() {
+        expireOwnedAssignmentsAfter(2);
         var runtime = instanceFixture(); allowInstanceState(1); var executor = instanceExecutor(runtime);
         failAudit=true;
         assertThrows(IllegalStateException.class, () -> executor.suspend("instance-1"));
@@ -1025,7 +1063,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         failAudit=false;
         doAnswer(call -> { jdbc.update("UPDATE ACT_RU_EXECUTION SET SUSPENSION_STATE_=2"); clock.now=clock.now.plusSeconds(2); return null; })
             .when(runtime).suspendProcessInstanceById(anyString());
-        assertThrows(IllegalStateException.class, () -> executor.suspend("instance-1"));
+        assertExpiredTenantSource(assertThrows(org.springframework.security.access.AccessDeniedException.class, () -> executor.suspend("instance-1")));
         assertEquals(1, instanceState());
     }
     @Test void concurrentInstanceSuspensionCannotReuseTheEarlierObjectState() throws Exception {
@@ -1241,6 +1279,24 @@ class WorkflowTaskClaimPbacMySqlIT {
         var migration = new SpringLiquibase(); migration.setDataSource(source); migration.setChangeLog("classpath:db/changelog/" + file); migration.afterPropertiesSet();
     }
     private String assignee() { return jdbc.queryForObject("SELECT ASSIGNEE_ FROM ACT_RU_TASK WHERE ID_='task-1'",String.class); }
+    /**
+     * An expiry rollback case must fail because the commit fence rejected the source, not because some other
+     * check happened to deny. The executor reports SourceRejected as an authorization denial and keeps it as
+     * the cause, so the cause chain is walked until the fence verdict itself is found.
+     */
+    private static void assertExpiredTenantSource(org.springframework.security.access.AccessDeniedException denied) {
+        Throwable cause=denied;
+        while(cause!=null && !(cause instanceof JdbcTenantRoleGrantFence.SourceRejected))cause=cause.getCause();
+        assertInstanceOf(JdbcTenantRoleGrantFence.SourceRejected.class,cause);
+    }
+    /**
+     * The commit fence's deadline is the earliest grant end, so an expiring-source case needs a real assignment
+     * end; without one every source stays valid until 9999-12-31 and the rollback under test never fires.
+     */
+    private void expireOwnedAssignmentsAfter(long seconds) {
+        jdbc.update("UPDATE role_assignment SET end_time=? WHERE status='ACTIVE'",
+            java.time.LocalDateTime.ofInstant(clock.instant().plusSeconds(seconds),ZoneOffset.UTC));
+    }
 
     @Test void claimsOnlyUsingCurrentSourcesAndPolicyWithoutSessionAuthorities() {
         executor.claim("task-1"); assertEquals("7", assignee());
@@ -1275,6 +1331,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         failAudit=true; assertThrows(RuntimeException.class,()->executor.claim("task-1")); assertNull(assignee()); verifyNoInteractions(tasks);
     }
     @Test void sourceDeadlineRollsBackEngineWrite() {
+        expireOwnedAssignmentsAfter(1);
         doAnswer(invocation -> { jdbc.update("UPDATE ACT_RU_TASK SET ASSIGNEE_='7'"); clock.now=clock.now.plusSeconds(1); return null; }).when(tasks).claim(anyString(),anyString());
         assertThrows(RuntimeException.class,()->executor.claim("task-1")); assertNull(assignee());
     }
@@ -1634,6 +1691,7 @@ class WorkflowTaskClaimPbacMySqlIT {
         allowCompletion();
         jdbc.execute("DROP TABLE ACT_RU_TASK");
         jdbc.execute("DROP TABLE ACT_RE_PROCDEF");
+        jdbc.execute("DROP TABLE IF EXISTS ACT_RU_EXECUTION");
         var manager = new DataSourceTransactionManager(source);
         var config = new org.camunda.bpm.engine.spring.SpringTransactionsProcessEngineConfiguration();
         // Match application READ_COMMITTED connections; PEP owns its explicit RR transaction.
@@ -1834,7 +1892,10 @@ class WorkflowTaskClaimPbacMySqlIT {
             if (relation) {
                 sql=sql.replace(",0)",",NULL)");
                 arguments=arguments.clone();
-                for(int i=2;i<arguments.length;i+=3)if(arguments[i] instanceof Number owner && owner.longValue()==0)arguments[i]=null;
+                // Platform bindings carry no tenant. Literal forms are rewritten above; parameterized forms
+                // (VALUES (?,190,?), VALUES (?,179,?)) must null their own zero owner, otherwise the row keeps
+                // tenant_id=0 and every reader derives a TENANT:0 scope for a platform binding.
+                for(int i=0;i<arguments.length;i++)if(arguments[i] instanceof Number owner && owner.longValue()==0)arguments[i]=null;
             }
             int result=super.update(sql,arguments);
             if(relation) {
@@ -1845,6 +1906,93 @@ class WorkflowTaskClaimPbacMySqlIT {
             return result;
         }
     }
+
+    /**
+     * 479-source-authorization.yaml cannot run in an isolated fixture (its reviewed customChange pins the
+     * production schema and release), yet every grant reader keeps only bindings that carry a current activation
+     * proof, and an activated source owns its own positives: PolicyDecisionPoint skips published ALLOW policies
+     * once a grant carries an authorization. So each owned binding is activated through the production writer
+     * with the reviewed allow intersection of the release under test, exactly like the migration's
+     * LEGACY_INTERSECTION plan, and re-derived once per published epoch.
+     *
+     * A binding the release describes only through prohibitions stays current with no positive authority, which
+     * keeps published DENY policies observable instead of turning the row into a fence-level denial. A binding the
+     * release stops describing at all loses its activation, so a projection that requires an allow candidate fails
+     * closed. A binding the fixture has just inserted is activated against the release in force at insert time,
+     * because the fixture inserts the relation first and publishes the governing release afterwards.
+     */
+    private final class OwnedSourceDataSource extends org.springframework.jdbc.datasource.DelegatingDataSource {
+        private final javax.sql.DataSource raw;
+        private final java.util.Map<Long,Long> derivedAt=new java.util.HashMap<>();
+        private PolicyRelease currentRelease;
+        private long releaseEpoch=-1;
+        OwnedSourceDataSource(javax.sql.DataSource target) { super(target); this.raw=target; }
+        @Override public java.sql.Connection getConnection() throws java.sql.SQLException { sync(); return super.getConnection(); }
+        @Override public java.sql.Connection getConnection(String username,String password) throws java.sql.SQLException { sync(); return super.getConnection(username,password); }
+        private void sync() {
+            if(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive())return;
+            var plain=new JdbcTemplate(raw);
+            Integer ready=plain.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name IN "
+                +"('role_permission','permission','pbac_grant_condition','pbac_authorization_source_revision','pbac_source_authorization','pbac_source_authorization_receipt','pbac_policy_head','pbac_policy_release')",Integer.class);
+            if(ready==null||ready<8)return;
+            var heads=plain.queryForList("SELECT epoch FROM pbac_policy_head WHERE id=1",Long.class);
+            if(heads.size()!=1)return;
+            long epoch=heads.getFirst();
+            var rows=plain.queryForList("SELECT rp.id binding, p.permission_code action, rp.tenant_id owner FROM role_permission rp JOIN permission p ON p.id=rp.permission_id ORDER BY rp.id");
+            var present=new java.util.HashSet<Long>();
+            for(var row:rows)present.add(((Number)row.get("binding")).longValue());
+            derivedAt.keySet().retainAll(present);
+            boolean pending=false;
+            for(var row:rows) {
+                long binding=((Number)row.get("binding")).longValue();
+                Long previous=derivedAt.get(binding);
+                if(previous!=null&&previous==epoch)continue;
+                pending=true;break;
+            }
+            if(!pending)return;
+            if(releaseEpoch!=epoch) {
+                var documents=plain.queryForList("SELECT document FROM pbac_policy_release WHERE epoch=?",byte[].class,epoch);
+                if(documents.size()!=1)return;
+                currentRelease=new com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.PolicyReleaseCodec().decode(documents.getFirst());
+                releaseEpoch=epoch;
+            }
+            var release=currentRelease;
+            for(var row:rows) {
+                long binding=((Number)row.get("binding")).longValue();
+                Long previous=derivedAt.get(binding);
+                if(previous!=null&&previous==epoch)continue;
+                boolean fresh=previous==null;
+                String action=(String)row.get("action");
+                Number owner=(Number)row.get("owner");
+                var bindingScope=owner==null
+                    ?new PolicyModel.Scope(PolicyModel.ScopeKind.PLATFORM,"platform")
+                    :new PolicyModel.Scope(PolicyModel.ScopeKind.TENANT,owner.toString());
+                String resource=REGISTRY.requireAction(action).resourceType();
+                var described=release.policies().stream()
+                    .filter(policy->policy.scope().equals(bindingScope)&&policy.action().equals(action)).toList();
+                var reviewed=described.stream().filter(policy->policy.effect()==PolicyModel.Effect.ALLOW).toList();
+                if(reviewed.isEmpty()&&described.isEmpty()&&!fresh) {
+                    plain.update("DELETE FROM pbac_source_authorization WHERE role_permission_id=?",binding);
+                    derivedAt.put(binding,epoch);
+                    continue;
+                }
+                var allows=reviewed.isEmpty()
+                    ?List.of(new PolicyModel.Policy("fixture:no-reviewed-allow:"+binding,bindingScope,action,resource,
+                        PolicyModel.Effect.ALLOW,new PolicyModel.Constant(false),Set.of()))
+                    :reviewed;
+                plain.update("INSERT INTO pbac_authorization_source_revision(source_kind,source_id,generation) VALUES('ROLE_PERMISSION',?,1),('CONDITION',?,1)"
+                    +" ON DUPLICATE KEY UPDATE generation=generation",binding,binding);
+                plain.update("INSERT INTO pbac_grant_condition(role_permission_id,condition_document,revision) SELECT rp.id,'{\"kind\":\"constant\",\"value\":true}',0 "
+                    +"FROM role_permission rp LEFT JOIN pbac_grant_condition c ON c.role_permission_id=rp.id WHERE rp.id=? AND c.role_permission_id IS NULL",binding);
+                plain.update("DELETE FROM pbac_source_authorization WHERE role_permission_id=?",binding);
+                new org.springframework.transaction.support.TransactionTemplate(new DataSourceTransactionManager(raw))
+                    .executeWithoutResult(tx->com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcSourceAuthorizationStore.activateInherited(
+                        plain,REGISTRY,binding,bindingScope,action,resource,allows,
+                        UUID.randomUUID().toString(),epoch,java.time.LocalDateTime.ofInstant(clock.instant(),ZoneOffset.UTC)));
+                derivedAt.put(binding,epoch);
+            }
+        }
+    }
     private static String env(String key,String fallback) { String value=System.getenv(key);return value==null||value.isBlank()?fallback:value; }
     private static final class MutableClock extends Clock {
         Instant now=Instant.parse("2026-09-20T00:00:00Z");
@@ -1852,7 +2000,9 @@ class WorkflowTaskClaimPbacMySqlIT {
     }
     /** Each fixture login fixes the original strong credential version; subsequent revocation does not refresh it. */
     private void bindVerifiedFixtureCredential(Long tenant,String scope,Long scopeId){
-        var original=OwnedNativeAuthenticationFixture.originalIssuer(jdbc,7L,tenant,clock,Set.of("FACTOR_PASSWORD"),clock.instant().plusSeconds(300));
+        // JdbcCredentialRealmProofFence requires PASSWORD/TOTP material to live in the GLOBAL realm, so the
+        // account-level issuer is the only shape this fence admits; scope-realm proofs are rejected at L76.
+        var original=OwnedNativeAuthenticationFixture.accountOriginalIssuer(jdbc,7L,tenant,clock,Set.of("FACTOR_PASSWORD"),clock.instant().plusSeconds(300));
         com.tiny.platform.identityaccess.application.port.VerifiedCredentialContext.bind(original);
         var authentication=SecurityContextHolder.getContext().getAuthentication();
         SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(authentication.getPrincipal(),null,
