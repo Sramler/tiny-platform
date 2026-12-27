@@ -302,6 +302,57 @@ final class NumberingHistorical493Fixture {
         }
     }
 
+    static void restoreV614ClientKey(JdbcTemplate jdbc) {
+        String database = jdbc.queryForObject("SELECT DATABASE()", String.class);
+        require(database != null && database.matches("tp_pbac_[a-f0-9]{32}"), "Owned 614 fixture required");
+        // 025b created this column using unicode_ci. The reviewed v614 schema already
+        // had general_ci on the registration PK referenced by the consent FK in 616.
+        jdbc.execute("""
+            ALTER TABLE oauth2_registered_client
+            MODIFY id VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL
+            """);
+    }
+
+    static void seedSchedulingAndWorkflowPrerequisites(JdbcTemplate jdbc) {
+        String database = jdbc.queryForObject("SELECT DATABASE()", String.class);
+        require(database != null && database.matches("tp_pbac_[a-f0-9]{32}"), "Owned 623 fixture required");
+        // 465 created the tabs. The predecessor of 623 also had their six role links,
+        // without selecting the tabs or activating any authorization source in this replay.
+        require(jdbc.update("""
+            INSERT INTO role_permission(role_id,permission_id,tenant_id)
+            SELECT r.id,p.id,NULL FROM role r
+            JOIN menu m ON m.id=320 AND m.path='/platform/scheduling' AND m.enabled
+              AND m.tenant_id IS NULL AND m.resource_level='PLATFORM'
+            JOIN ui_action a ON a.parent_menu_id=m.id AND a.page_path=m.path AND a.enabled
+              AND a.tenant_id IS NULL AND a.resource_level='PLATFORM'
+              AND a.presentation_kind='TAB' AND a.parent_ui_action_id IS NULL
+            JOIN ui_action_permission_requirement q ON q.ui_action_id=a.id AND q.tenant_id IS NULL
+              AND q.requirement_group=0 AND NOT q.negated
+            JOIN permission p ON p.id=q.permission_id AND p.tenant_id IS NULL AND p.enabled
+            WHERE r.id=3 AND r.tenant_id IS NULL AND r.role_level='PLATFORM'
+              AND r.code='ROLE_SUPER_ADMIN' AND r.enabled AND r.builtin
+              AND (a.action_key,p.permission_code) IN (
+                ('scheduling-chain','platform:scheduling:chain:list'),
+                ('scheduling-task','platform:scheduling:task:list'),
+                ('scheduling-logs','platform:scheduling:instance:list'),
+                ('scheduling-history','platform:scheduling:run:list'),
+                ('scheduling-audit','platform:scheduling:audit:list'),
+                ('scheduling-cluster','platform:scheduling:cluster:read'))
+              AND NOT EXISTS (SELECT 1 FROM role_permission rp WHERE rp.role_id=r.id AND rp.permission_id=p.id)
+            ORDER BY p.id
+            """) == 6, "Unexpected platform scheduling predecessor for 623");
+        jdbc.update("INSERT INTO role_navigation_grant(role_id,carrier_type,carrier_id,created_at) VALUES(3,'MENU',320,NOW(6))");
+        // 629 adds group 2 to the existing definition-list entry. It owns the task-list group.
+        require(jdbc.update("""
+            INSERT INTO menu_permission_requirement(tenant_id,menu_id,requirement_group,sort_order,permission_id,negated)
+            SELECT NULL,m.id,1,0,p.id,FALSE FROM menu m
+            JOIN permission p ON p.tenant_id IS NULL AND p.enabled AND p.permission_code='workflow:definition:list'
+            WHERE m.id=139 AND m.tenant_id IS NULL AND m.resource_level='PLATFORM'
+              AND m.path='/platform/process' AND m.enabled
+              AND NOT EXISTS (SELECT 1 FROM menu_permission_requirement q WHERE q.menu_id=m.id)
+            """) == 1, "Unexpected platform workflow predecessor for 629");
+    }
+
     private void replay() {
         JsonNode receipt = read("migration-493-receipt.json");
         require(receipt.path("roleId").asLong() == ROLE && receipt.path("priorRevision").asLong() == 15,
