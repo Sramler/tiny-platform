@@ -5,7 +5,7 @@ vi.mock('vue-router',()=>({useRoute:()=>({path:'/platform/process/deployment',qu
 vi.mock('@tiny-platform/ui-infrastructure/auth/auth',()=>({useAuth:()=>({user:{value:{activeScopeType:'PLATFORM',authorities:['workflow:model:read','workflow:definition:read','workflow:instance:read','workflow:task:read']}}})}))
 vi.mock('@tiny-platform/ui-infrastructure/composables/usePlatformScope',()=>({usePlatformScope:()=>({isPlatformScope:computed(()=>true)})}))
 vi.mock('@tiny-platform/access-control-ui/composables/useUiActionProjection', () => ({
-  useUiActionProjection: () => ({ loading: computed(() => false), visible: () => true }),
+  useUiActionProjection: () => ({ loading: computed(() => false), visible: (key: string) => key !== 'process-deployment' }),
 }))
 vi.mock('@tiny-platform/workflow-ui/pages/definition',()=>({default:{template:'<div>definitions</div>'}}))
 vi.mock('@tiny-platform/workflow-ui/pages/modeling',()=>({default:{template:'<div>models</div>'}}))

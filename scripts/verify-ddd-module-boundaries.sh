@@ -968,6 +968,7 @@ while IFS= read -r source; do
     tiny-platform-boot/src/main/java/com/tiny/platform/boot/TinyPlatformBootApplication.java|\
     tiny-platform-boot/src/main/java/com/tiny/platform/boot/EmbeddedUiConfiguration.java|\
     tiny-platform-boot/src/main/java/com/tiny/platform/boot/HttpAuditIdentityResolverAdapter.java|\
+    tiny-platform-boot/src/main/java/com/tiny/platform/boot/DemoUsageApprovalWorkflowAdapter.java|\
     tiny-platform-boot/src/main/java/com/tiny/platform/boot/StandardExtendProbes.java|\
     tiny-platform-boot/src/main/java/com/tiny/platform/boot/DevPbacAcceptanceEvidence.java|\
     tiny-platform-boot/src/main/java/com/tiny/platform/boot/CarrierHttpOwnershipConfiguration.java|\
