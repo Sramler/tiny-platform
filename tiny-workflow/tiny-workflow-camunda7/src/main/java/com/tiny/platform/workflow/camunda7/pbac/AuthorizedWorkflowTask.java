@@ -7,7 +7,7 @@ import java.util.Objects;
 
 /** Proof of the synchronous engine command after the native task PEP. */
 public final class AuthorizedWorkflowTask {
-    public enum Operation { CLAIM, ASSIGN_CANDIDATE, COMPLETE }
+    public enum Operation { CLAIM, ASSIGN_CANDIDATE, COMPLETE, RELEASE }
 
     public record Decision(Operation operation, long actor, Long tenant, String taskId,
                            String instanceId, Map<String, Object> variables) {

@@ -39,8 +39,8 @@ const propertiesPanelTranslations: TranslationMap = {
   'Toggle list item': '展开/折叠列表项',
   'Delete item': '删除项',
 
-  // 用户分配
-  Assignee: '受理人',
+  // 用户分配（「处理用户」是单据审批的交付术语，见 AGENTS.md）
+  Assignee: '处理用户',
   'Candidate users': '候选用户',
   'Candidate groups': '候选组',
   'Due date': '到期日期',

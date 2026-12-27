@@ -33,15 +33,11 @@
                         </a-button>
                     </div>
 
-                    <a-upload v-if="presentation.visible('process-deployment-create')" :file-list="fileList" :before-upload="beforeUpload" :custom-request="handleUpload"
-                        accept=".bpmn,.xml" :show-upload-list="false">
-                        <a-button type="link" class="toolbar-btn">
-                            <template #icon>
-                                <UploadOutlined />
-                            </template>
-                            部署流程文件
-                        </a-button>
-                    </a-upload>
+                    <a-tooltip title="部署须经「流程建模」→ 校验 → 部署（治理轨）">
+                        <span class="action-icon">
+                            <InfoCircleOutlined />
+                        </span>
+                    </a-tooltip>
                     <a-tooltip title="刷新">
                         <span class="action-icon" @click="throttledRefresh">
                             <ReloadOutlined :spin="refreshing" />
@@ -167,10 +163,8 @@ import { ref, computed, onMounted, watch, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { message, Modal } from 'ant-design-vue'
 import type { ColumnsType } from 'ant-design-vue/es/table'
-import type { UploadFile } from 'ant-design-vue/es/upload/interface'
-import type { UploadRequestOption } from 'ant-design-vue/es/vc-upload/interface'
 import {
-    UploadOutlined,
+    InfoCircleOutlined,
     ReloadOutlined,
     EyeOutlined,
     DeleteOutlined,
@@ -199,10 +193,6 @@ const selectedRowKeys = ref<string[]>([])
 const showDeploymentDetail = ref(false)
 const selectedDeployment = ref<Deployment | null>(null)
 const showSortTooltip = ref(true)
-type UploadFileLike = { uid?: string; name?: string; type?: string; size?: number }
-const fileList = ref<UploadFile[]>([])
-
-
 // 分页配置
 const pagination = ref({
     current: 1,
@@ -525,48 +515,6 @@ function handleDelete(record: Deployment) {
 
 const throttledDelete = useThrottle((record: unknown) => handleDelete(record as Deployment), 500)
 
-const beforeUpload = (file: UploadFileLike) => {
-    if (!presentation.visible('process-deployment-create')) return false
-    const fileName = file.name || ''
-    if (!fileName) {
-        message.error('文件名无效!')
-        return false
-    }
-    const isBpmn = file.type === 'application/xml' || fileName.endsWith('.bpmn') || fileName.endsWith('.xml')
-    if (!isBpmn) {
-        message.error('只能上传 BPMN 或 XML 文件!')
-        return false
-    }
-    const fileSize = file.size ?? 0
-    const isLt10M = fileSize / 1024 / 1024 <= 4
-    if (!isLt10M) {
-        message.error('文件大小不能超过 4MiB!')
-        return false
-    }
-    return true
-}
-
-const handleUpload = (options: UploadRequestOption) => {
-    if (!presentation.visible('process-deployment-create')) return
-    const currentFile = options.file as File
-    const generation = deploymentRequestGeneration
-    void (async () => {
-        try {
-            const bpmnXml = await currentFile.text()
-            if (disposed || generation !== deploymentRequestGeneration || !presentation.visible('process-deployment-create')) throw new Error('授权上下文已变化，请重新选择文件')
-            await deploymentApi.deployProcess({ bpmnXml, name: currentFile.name || 'process.bpmn' })
-            message.success('流程部署成功!')
-            options.onSuccess?.({})
-            loadData()
-        } catch (error: unknown) {
-            console.error('部署失败:', error)
-            const errorMessage = error instanceof Error ? error.message : '未知错误'
-            message.error('部署失败：' + errorMessage)
-            options.onError?.(error as Error)
-        }
-    })()
-}
-
 const formatDate = (dateString: string | Date) => {
     if (!dateString) return '-'
     const date = typeof dateString === 'string' ? new Date(dateString) : dateString
@@ -612,11 +560,13 @@ onBeforeUnmount(() => {
     window.removeEventListener('resize', updateTableBodyHeight)
 })
 
-watch(() => {
+// 与用户治理一致：值稳定的字符串上下文，避免会话再校验替换 principal 对象时误刷新。
+const authorizationContext = computed(() => {
     const principal = useWorkflowHost().getCurrentPrincipal()
-    return [principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
-        principal?.permissionsVersion, route.query.activeTenantId]
-}, () => {
+    return JSON.stringify([principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
+        principal?.permissionsVersion, route.query.activeTenantId])
+})
+watch(authorizationContext, () => {
     deploymentRequestGeneration++
     tableData.value = []; selectedRowKeys.value = []; selectedDeployment.value = null
     showDeploymentDetail.value = false; pagination.value.total = 0; pagination.value.current = 1

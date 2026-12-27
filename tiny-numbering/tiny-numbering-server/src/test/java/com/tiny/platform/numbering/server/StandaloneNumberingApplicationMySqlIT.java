@@ -213,7 +213,8 @@ class StandaloneNumberingApplicationMySqlIT {
                     "594-tenant-user-list-identity", "614-oidc-freeze-issued-subjects",
                     "616-issuer-subject-oauth-consent", "623-platform-scheduling-tab-selection",
                     "624-platform-process-tab-selection", "629-platform-inbox-entry",
-                    "630-platform-workflow-deployment-scope")) {
+                    "630-platform-workflow-deployment-scope", "631-retire-process-deploy-compat",
+                    "632-workflow-task-release-configuration", "632-workflow-task-release-carriers")) {
                 assertExecuted(id);
             }
             var applied = migrationLedger();

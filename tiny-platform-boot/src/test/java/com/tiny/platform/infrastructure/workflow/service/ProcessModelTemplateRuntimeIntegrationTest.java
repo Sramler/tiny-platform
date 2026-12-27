@@ -260,8 +260,12 @@ class ProcessModelTemplateRuntimeIntegrationTest {
         when(service.deployProcess(any(com.tiny.platform.workflow.api.WorkflowDeploymentCommand.class))).thenAnswer(invocation->{
             com.tiny.platform.workflow.api.WorkflowDeploymentCommand command=invocation.getArgument(0);
             assertThat(command.source()).isEqualTo(com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.SAVED_MODEL);
-            return repositoryService.createDeployment().name(command.name()).source("isolated-model-test")
-                .addString("process.bpmn",bpmnValidationHelper.fixBpmnValidationErrors(command.bpmnXml())).deploy().getId();
+            var deployment=repositoryService.createDeployment().name(command.name()).source("isolated-model-test")
+                .addString("process.bpmn",bpmnValidationHelper.fixBpmnValidationErrors(command.bpmnXml())).deploy();
+            var definitions=repositoryService.createProcessDefinitionQuery().deploymentId(deployment.getId()).list();
+            var first=definitions.isEmpty()?null:definitions.get(0);
+            return new com.tiny.platform.workflow.api.WorkflowDeploymentReceipt(deployment.getId(),
+                first==null?null:first.getId(),first==null?null:first.getVersion(),first==null?null:first.getKey());
         });
         return service;
     }

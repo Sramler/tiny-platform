@@ -1,0 +1,111 @@
+Running your collection...
+postman
+
+tiny-platform · 工作流任务领取/退回（claim → release）正向 E2E
+
+Folder A0 · 平台会话与授权前置
+Sub-folder 1. GET /csrf（匿名取 token）
+
+  GET http://localhost:9000/csrf [200 OK, 1.54 KB, 63 ms]
+  Pass  CSRF 端点返回 headerName 与 token
+
+Sub-folder 2. POST /login（平台账号）
+
+  POST http://localhost:9000/login [302 Found, 800 B, 157 ms]
+  Pass  平台登录成功（302 重定向）
+
+Sub-folder 3. GET /csrf（登录后刷新 token）
+
+  GET http://localhost:9000/csrf [200 OK, 1012 B, 41 ms]
+  Pass  会话内 token 可刷新
+
+Sub-folder 4. GET /sys/users/current（平台作用域核对）
+
+  GET http://localhost:9000/sys/users/current [200 OK, 7.62 KB, 151 ms]
+  Pass  当前主体为平台作用域且是预期账号
+
+Sub-folder 5. GET 角色授权前置（release 已由治理轨补齐）
+
+  GET http://localhost:9000/sys/roles/1040/permission-grants/22357 [200 OK, 1.64 KB, 154 ms]
+  Pass  release 授权已生效且条件通用恒真
+  Pass  执行点属性表包含 628 引入的 taskId
+
+Folder A1 · 任务发现
+Sub-folder 1. GET /process/tasks 并选出未领取任务
+
+  GET http://localhost:9000/process/tasks?page=0&size=5 [200 OK, 1.83 KB, 197 ms]
+  Pass  任务列表可读且存在可领取任务
+
+Folder A2 · 正向 E2E：领取 → 退回 → 再领 → 复原
+Sub-folder 1. POST /claim（领取成功）
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/claim [200 OK, 881 B, 163 ms]
+  Pass  领取返回 200 与成功消息
+
+Sub-folder 2. GET /process/tasks（ASSIGNEE_ 已写回）
+
+  GET http://localhost:9000/process/tasks?page=0&size=5 [200 OK, 1.84 KB, 211 ms]
+  Pass  任务已指派给当前账号且不再可领取
+
+Sub-folder 3. POST /claim（重复领取被拒绝）
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/claim [403 Forbidden, 1.17 KB, 141 ms]
+  Pass  重复领取返回结构化 403
+
+Sub-folder 4. POST /release（退回候选池成功）
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [200 OK, 890 B, 150 ms]
+  Pass  退回返回 200 与「任务已放回候选池」
+
+Sub-folder 5. GET /process/tasks（ASSIGNEE_ 已清空、可再领取）
+
+  GET http://localhost:9000/process/tasks?page=0&size=5 [200 OK, 1.83 KB, 217 ms]
+  Pass  任务回到候选池
+
+Sub-folder 6. POST /release（无指派时重复退回被拒绝）
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [403 Forbidden, 1.18 KB, 146 ms]
+  Pass  非当前指派人退回返回结构化 403
+
+Sub-folder 7. POST /claim（回池后可再次领取）
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/claim [200 OK, 881 B, 190 ms]
+  Pass  回池后再次领取成功
+
+Sub-folder 8. POST /release（最终复原为未领取）
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [200 OK, 890 B, 183 ms]
+  Pass  最终复原成功
+
+Sub-folder 9. GET /process/tasks（确认闭环后状态复原）
+
+  GET http://localhost:9000/process/tasks?page=0&size=5 [200 OK, 1.83 KB, 247 ms]
+  Pass  全流程结束后任务仍未领取
+
+Folder A3 · 注销
+Sub-folder 1. POST /auth/logout
+
+  POST http://localhost:9000/auth/logout [302 Found, 791 B, 63 ms]
+  Pass  注销重定向
+
+------------------------------------------------------------------------
+|                         |             executed |              failed |
+--------------------------+----------------------+----------------------
+|              iterations |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|                requests |                   16 |                   0 |
+--------------------------+----------------------+----------------------
+|            test-scripts |                   16 |                   0 |
+--------------------------+----------------------+----------------------
+|      prerequest-scripts |                    0 |                   0 |
+--------------------------+----------------------+----------------------
+|              assertions |                   17 |                   0 |
+------------------------------------------------------------------------
+| total run duration: 2.8 s                                            |
+------------------------------------------------------------------------
+| total data received: 12.99 KB (approx)                               |
+------------------------------------------------------------------------
+| average response time: 154 ms [min: 41 ms, max: 247 ms, s.d.: 55 ms] |
+------------------------------------------------------------------------
+Publishing run details to postman cloud is currently supported only for collections specified via postman collection id or collections belonging to git linked APIs
+Refer: https://go.pstmn.io/postman-cli-faq

@@ -1077,12 +1077,14 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', updateTableBodyHeight)
 })
 
+// 与用户治理一致：值稳定的字符串上下文，避免会话再校验替换 principal 对象时误刷新。
+const authorizationContext = computed(() => {
+  const principal = useWorkflowHost().getCurrentPrincipal()
+  return JSON.stringify([principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
+    principal?.permissionsVersion, principal?.tokenSecurityVersion, principal?.tokenNotBefore, route.query.activeTenantId])
+})
 watch(
-  () => {
-    const principal = useWorkflowHost().getCurrentPrincipal()
-    return [principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
-      principal?.permissionsVersion, principal?.tokenSecurityVersion, principal?.tokenNotBefore, route.query.activeTenantId]
-  },
+  authorizationContext,
   () => {
     closeTaskList()
     instanceRequestGeneration++

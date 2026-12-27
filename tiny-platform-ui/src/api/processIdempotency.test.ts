@@ -29,7 +29,6 @@ describe('process API idempotency', () => {
 
   it('should attach idempotency config for process mutations', async () => {
     const { processApi, processModelApi, deploymentApi, instanceApi, taskApi } = await import('@tiny-platform/workflow-ui/api')
-    const deployInfo = { bpmnXml: '<xml />', name: 'demo' }
     const startData = { processKey: 'demo', expectedDefinitionId: 'definition-1', variables: { orderId: 'A-1' } }
     const completeData = { taskId: 'task-2', variables: { approved: true } }
     const modelCreate = { name: 'Demo', bpmnXml: '<xml />' }
@@ -40,7 +39,7 @@ describe('process API idempotency', () => {
     await processModelApi.saveModel(7, modelUpdate)
     await processModelApi.deployModel(7)
     await processModelApi.deleteModel(7)
-    await deploymentApi.deployProcess(deployInfo)
+    expect('deployProcess' in deploymentApi).toBe(false)
     await deploymentApi.deleteDeployment('dep-1')
     await instanceApi.startProcess(startData)
     await instanceApi.suspendInstance('inst-1')
@@ -59,7 +58,7 @@ describe('process API idempotency', () => {
     expect(mocks.put).toHaveBeenCalledWith('/process/models/7', modelUpdate)
     expect(mocks.post).toHaveBeenCalledWith('/process/models/7/deploy', null)
     expect(mocks.delete).toHaveBeenCalledWith('/process/models/7')
-    expect(mocks.post).toHaveBeenCalledWith('/process/deploy', deployInfo)
+    expect(mocks.post.mock.calls.every(([url]) => url !== '/process/deploy')).toBe(true)
     expect(mocks.delete).toHaveBeenCalledWith('/process/deployment/dep-1')
     expect(mocks.post).toHaveBeenCalledWith('/process/start', startData.variables, {
       params: { processKey: 'demo', expectedDefinitionId: 'definition-1', phase: 'COMMIT' },

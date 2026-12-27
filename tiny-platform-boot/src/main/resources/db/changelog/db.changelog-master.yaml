@@ -2412,3 +2412,11 @@ databaseChangeLog:
   - include:
       file: 630-platform-workflow-deployment-scope.yaml
       relativeToChangelogFile: true
+
+  - include:
+      file: 631-retire-process-deploy-compat.yaml
+      relativeToChangelogFile: true
+
+  - include:
+      file: 632-workflow-task-release.yaml
+      relativeToChangelogFile: true

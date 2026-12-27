@@ -9,7 +9,7 @@ import java.util.Map;
 public interface ProcessEngineService {
 
     // 部署管理
-    String deployProcess(WorkflowDeploymentCommand command);
+    WorkflowDeploymentReceipt deployProcess(WorkflowDeploymentCommand command);
     WorkflowDeploymentPage listDeployments(WorkflowDeploymentQuery query);
     void deleteDeployment(String deploymentId);
 
@@ -25,6 +25,8 @@ public interface ProcessEngineService {
     // 任务管理
     WorkflowTaskPage getTasks(WorkflowTaskQuery query);
     void claimTask(String taskId);
+    /** Returns a task claimed by the current actor to the candidate pool (release / unclaim). */
+    void releaseTask(String taskId);
     void completeTask(String taskId, Map<String, Object> variables);
     <T> T executeTaskCompletion(String taskId, java.util.function.Function<WorkflowTaskCompletion, T> operation);
 

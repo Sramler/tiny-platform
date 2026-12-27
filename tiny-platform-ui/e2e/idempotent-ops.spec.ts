@@ -61,7 +61,8 @@ async function mockAuthenticatedApis(page: Page, permissions: string[]) {
   }))
   await page.route('**/process/tasks?**', route => {
     const params = new URL(route.request().url()).searchParams
-    if (params.get('assignee') !== '1' || params.get('status') !== 'assigned') return route.fallback()
+    if (route.request().method() !== 'GET' || params.get('view') !== 'mixed'
+      || params.has('assignee') || params.has('status')) return route.fallback()
     return route.fulfill({ json: { content: [], totalElements: 0, number: 0, size: 10 } })
   })
 
@@ -188,7 +189,8 @@ test.describe('idempotent ops access', () => {
       json: { message: '指标汇总暂不可用' },
     }), { times: 1 })
 
-    await page.goto('/')
+    const [inbox] = await Promise.all([page.waitForResponse('**/process/tasks?**'), page.goto('/')])
+    expect(inbox.status()).toBe(200)
     await expect(page.getByRole('alert')).toHaveText('指标汇总暂时无法加载。')
     await expect(page).toHaveURL(/\/$/)
     await expect(page.getByText('POST /sys/users', { exact: true })).toBeVisible()

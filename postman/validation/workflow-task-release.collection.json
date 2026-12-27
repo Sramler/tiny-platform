@@ -1,0 +1,476 @@
+{
+  "info": {
+    "name": "tiny-platform · 工作流任务取消领取（release）运行时用例",
+    "description": "632-workflow-task-release 在 dev 重启后的 Postman 运行时回归。独立的验证集合，不参与 scripts/postman/sync.sh 的生成资产同步。环境文件含私有凭据与空 Cookie jar，仅在本地临时目录创建，不入库。A 组（门禁/契约/对照/会话）可立即实跑；B 组（正向 E2E）需先经角色治理轨授予 workflow:task:release 且存在 ASSIGNEE_=当前账号的活跃任务，默认由 releaseE2EEnabled=false 跳过。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:9000" },
+    { "key": "taskId", "value": "346a1169-43c9-11f1-ab37-c6ae64fb20fb" },
+    { "key": "missingTaskId", "value": "ZZZ-NOT-EXIST-9999" },
+    { "key": "csrfHeader", "value": "X-XSRF-TOKEN" },
+    { "key": "csrfToken", "value": "" },
+    { "key": "releaseE2EEnabled", "value": "false" }
+  ],
+  "item": [
+    {
+      "name": "A0 · 前置：匿名探测与平台会话",
+      "item": [
+        {
+          "name": "A0-1 匿名 POST release（无会话、无 CSRF）→ 通用 403，路由已注册",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('匿名请求被拒绝且端点存在（非 404）', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.status).to.eql(403);",
+                  "  pm.expect(b.path).to.include('/process/task/');",
+                  "  pm.expect(b.path).to.include('/release');",
+                  "});",
+                  "pm.test('通用 403 不带 PBAC 业务码（安全链先于控制器）', function () {",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.message).to.eql('Forbidden');",
+                  "  pm.expect(b.code).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/release"
+          }
+        },
+        {
+          "name": "A0-2 GET /csrf（登录前，建立同源 Cookie）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('CSRF 端点返回 token 与 header 名', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.headerName).to.be.a('string').and.not.empty;",
+                  "  pm.expect(b.token).to.be.a('string').and.not.empty;",
+                  "});",
+                  "var body = pm.response.json();",
+                  "pm.environment.set('csrfHeader', body.headerName);",
+                  "pm.environment.set('csrfToken', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/csrf" }
+        },
+        {
+          "name": "A0-3 POST /login（平台账号，302 无 error）",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('登录返回 302 且未跳转错误页', function () {",
+                  "  pm.response.to.have.status(302);",
+                  "  var loc = pm.response.headers.get('Location') || '';",
+                  "  pm.expect(loc).to.be.a('string').and.not.empty;",
+                  "  pm.expect(loc).to.not.include('error=true');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "username", "value": "{{username}}" },
+                { "key": "password", "value": "{{password}}" }
+              ]
+            },
+            "url": "{{baseUrl}}/login"
+          }
+        },
+        {
+          "name": "A0-4 GET /csrf（登录后刷新 token）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('登录后 CSRF 可用', function () { pm.response.to.have.status(200); });",
+                  "var body = pm.response.json();",
+                  "pm.environment.set('csrfHeader', body.headerName);",
+                  "pm.environment.set('csrfToken', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/csrf" }
+        },
+        {
+          "name": "A0-5 GET /sys/users/current（确认平台作用域与未授权）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('会话已建立且为平台作用域', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.activeScopeType).to.eql('PLATFORM');",
+                  "  pm.expect(b.userCode).to.eql('platform_governance_reviewer');",
+                  "});",
+                  "pm.test('当前主体未被授予 workflow:task:release（632 不预置授权）', function () {",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.authorities).to.not.include('workflow:task:release');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/sys/users/current" }
+        }
+      ]
+    },
+    {
+      "name": "A1 · 门禁与契约（632 核心）",
+      "item": [
+        {
+          "name": "A1-1 已登录 + 有效 CSRF，无授权 → 结构化 403 / code 40301",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')});"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('返回 application/problem+json 的结构化 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/problem+json');",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.status).to.eql(403);",
+                  "  pm.expect(b.code).to.eql(40301);",
+                  "});",
+                  "pm.test('拒绝原因是缺少原生工作流授权（证明已进入 PBAC 执行点，非空 403）', function () {",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.detail).to.include('Current native workflow authority required');",
+                  "  pm.expect(b.instance).to.eql(b.path);",
+                  "  pm.expect(b.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(b.requestId).to.be.a('string').and.not.empty;",
+                  "});",
+                  "pm.test('path 精确回显 release 路由', function () {",
+                  "  pm.expect(pm.response.json().path).to.eql('/process/task/' + pm.variables.get('taskId') + '/release');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/process/task/{{taskId}}/release" }
+        },
+        {
+          "name": "A1-2 已登录但缺 CSRF → 通用 403（安全链拦截）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('缺 CSRF 被安全链拒绝，不进入 PBAC 执行点', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.message).to.eql('Forbidden');",
+                  "  pm.expect(b.code).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/process/task/{{taskId}}/release" }
+        },
+        {
+          "name": "A1-3 不存在的 taskId → 同样 40301（门禁先于业务，不泄露任务存在性）",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')});"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('虚构 taskId 也被同一门禁拒绝', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.code).to.eql(40301);",
+                  "  pm.expect(b.path).to.include(pm.variables.get('missingTaskId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/process/task/{{missingTaskId}}/release" }
+        },
+        {
+          "name": "A1-4 GET 方法（未注册的 HTTP 动词）→ 403 空 body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('仅 POST 被注册，GET 不映射到任何控制器', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  pm.expect(pm.response.text().trim()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/process/task/{{taskId}}/release" }
+        },
+        {
+          "name": "A1-5 携带 X-Idempotency-Key → 授权结论不变",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')});"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('幂等键不改变 PBAC 拒绝结论', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  pm.expect(pm.response.json().code).to.eql(40301);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-Idempotency-Key", "value": "release-regression-20261210-0001" }],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/release"
+          }
+        }
+      ]
+    },
+    {
+      "name": "A2 · 对照：同构 claim 门禁与已下线的兼容部署入口",
+      "item": [
+        {
+          "name": "A2-1 POST /claim（对照）→ 同构结构化 403 / code 40301",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')});"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('release 与 claim 走同一执行点门禁形态', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.code).to.eql(40301);",
+                  "  pm.expect(b.path).to.include('/claim');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/process/task/{{taskId}}/claim" }
+        },
+        {
+          "name": "A2-2 POST /process/deploy（退役兼容端点对照）→ 空 403，未随 632 复活",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')});"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('兼容部署入口仍为控制器前拒绝的空 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  pm.expect(pm.response.text().trim()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/process/deploy" }
+        }
+      ]
+    },
+    {
+      "name": "A3 · 注销与会话失效",
+      "item": [
+        {
+          "name": "A3-1 POST /auth/logout → 302",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')});"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('注销返回导航响应', function () { pm.response.to.have.status(302); });"]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/auth/logout" }
+        },
+        {
+          "name": "A3-2 注销后 GET /sys/users/current → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('旧会话不可继续读取当前账号', function () { pm.response.to.have.status(401); });"]
+              }
+            }
+          ],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/sys/users/current" }
+        }
+      ]
+    },
+    {
+      "name": "B · 正向 E2E（需先经角色治理轨授权，默认跳过）",
+      "description": "前置：① 通过 /platform/role-assignment-requests 授予 workflow:task:release（632 明确不预置角色授权）；② 活跃策略发布含 workflow-task.release 的 ALLOW 并生成 pbac_source_authorization；③ 存在 ASSIGNEE_ = 当前账号 ID 的活跃任务。三项齐备后把 releaseE2EEnabled 设为 true 才会发送请求。",
+      "item": [
+        {
+          "name": "B-1 claim 领取候选任务（前置造数）",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.variables.get('releaseE2EEnabled') !== 'true') { pm.execution.skipRequest(); }",
+                  "else { pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')}); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('领取成功', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().success).to.eql(true); });"]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/process/task/{{taskId}}/claim" }
+        },
+        {
+          "name": "B-2 POST release 放回候选池 → 200 success/message",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.variables.get('releaseE2EEnabled') !== 'true') { pm.execution.skipRequest(); }",
+                  "else { pm.request.headers.upsert({key: pm.variables.get('csrfHeader'), value: pm.variables.get('csrfToken')}); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('取消领取成功', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.success).to.eql(true);",
+                  "  pm.expect(b.message).to.eql('任务已放回候选池');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/process/task/{{taskId}}/release" }
+        },
+        {
+          "name": "B-3 重新查询任务列表，确认已不在本人已指派待办",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["if (pm.variables.get('releaseE2EEnabled') !== 'true') { pm.execution.skipRequest(); }"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('任务已回到候选池', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  var b = pm.response.json();",
+                  "  pm.expect(b.content).to.be.an('array');",
+                  "  var ids = b.content.map(function (t) { return t.id; });",
+                  "  pm.expect(ids).to.not.include(pm.variables.get('taskId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/process/tasks?status=assigned&page=0&size=20" }
+        }
+      ]
+    }
+  ]
+}

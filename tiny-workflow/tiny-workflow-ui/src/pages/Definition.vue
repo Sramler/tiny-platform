@@ -127,7 +127,8 @@
             <template #bodyCell="{ column, record }">
               <template v-if="column.dataIndex === 'name'">
                 <a-typography-text strong>{{ record.name }}</a-typography-text>
-                <br />
+              </template>
+              <template v-else-if="column.dataIndex === 'description'">
                 <a-typography-text type="secondary" style="font-size: 12px">
                   {{ record.description || '无描述' }}
                 </a-typography-text>
@@ -480,6 +481,7 @@ const paginationConfig = computed(() => {
 const INITIAL_COLUMNS = [
   { title: 'ID', dataIndex: 'id', sorter: true, width: 80 },
   { title: '流程名称', dataIndex: 'name', sorter: true, width: 200 },
+  { title: '描述', dataIndex: 'description', width: 200, ellipsis: true },
   { title: '流程Key', dataIndex: 'key', sorter: true, width: 150 },
   { title: '版本', dataIndex: 'version', sorter: true, width: 80 },
   { title: '状态', dataIndex: 'suspended', sorter: true, width: 100 },
@@ -961,12 +963,14 @@ onBeforeUnmount(() => {
   window.removeEventListener('showProcessSaveResult', handleShowSaveResult as EventListener)
 })
 
+// 与用户治理一致：值稳定的字符串上下文，避免会话再校验替换 principal 对象时误刷新。
+const authorizationContext = computed(() => {
+  const principal = useWorkflowHost().getCurrentPrincipal()
+  return JSON.stringify([principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
+    principal?.permissionsVersion, route.query.activeTenantId])
+})
 watch(
-  () => {
-    const principal = useWorkflowHost().getCurrentPrincipal()
-    return [principal?.id, principal?.userId, principal?.activeTenantId, principal?.activeScopeType,
-      principal?.permissionsVersion, route.query.activeTenantId]
-  },
+  authorizationContext,
   () => {
     definitionRequestGeneration++
     businessStart.value = null

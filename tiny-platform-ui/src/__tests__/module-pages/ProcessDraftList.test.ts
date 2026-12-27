@@ -1,6 +1,6 @@
-import { configureWorkflowUi } from '@tiny-platform/workflow-ui/host'
+import { configureWorkflowUi, type WorkflowPrincipal } from '@tiny-platform/workflow-ui/host'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { defineComponent, nextTick, reactive } from 'vue'
+import { defineComponent, nextTick, reactive, shallowRef } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ProcessModel } from '@tiny-platform/workflow-ui/api'
 
@@ -11,6 +11,10 @@ const processModelApiMocks = vi.hoisted(() => ({
   validateModel: vi.fn(),
   deployModel: vi.fn(),
   deleteModel: vi.fn(),
+}))
+
+const processApiMocks = vi.hoisted(() => ({
+  getProcessDefinitions: vi.fn(),
 }))
 
 const messageMocks = vi.hoisted(() => ({
@@ -25,6 +29,7 @@ const modalMocks = vi.hoisted(() => ({
 
 vi.mock('@tiny-platform/workflow-ui/api', () => ({
   processModelApi: processModelApiMocks,
+  processApi: processApiMocks,
 }))
 
 vi.mock('@tiny-platform/workflow-ui/modeler', () => ({
@@ -263,6 +268,7 @@ describe('ProcessDraftList.vue', () => {
       message: '部署成功',
     })
     processModelApiMocks.deleteModel.mockResolvedValue(undefined)
+    processApiMocks.getProcessDefinitions.mockResolvedValue(page([]))
   })
 
   it('does not fetch an unselected draft tab or expose its write operations', async () => {
@@ -287,6 +293,27 @@ describe('ProcessDraftList.vue', () => {
     expect(wrapper.find('[data-group-key="TENANT:11:leave_process"]').exists()).toBe(false)
   })
 
+  it('keeps the content area stable when a session refresh replaces the principal with identical values', async () => {
+    // App.vue 每 15s 的 refreshSessionPrincipal 无条件执行 user.value = principal，
+    // normalizeIdentityProjection 每次都返回新对象；身份/授权字段其实没变。
+    const holder = shallowRef<WorkflowPrincipal>({
+      id: '7', activeTenantId: '11', activeScopeType: 'TENANT', permissionsVersion: 1,
+    })
+    const request = { get: async <T>()=>undefined as T, post: async <T>()=>undefined as T, put: async <T>()=>undefined as T, delete: async <T>()=>undefined as T }
+    configureWorkflowUi({ usePresentation: () => ({ visible: () => true }), request,
+      getCurrentPrincipal: () => holder.value, getCurrentUser: async ()=>({ id:'7', username:'alice' }) })
+    const wrapper = mountDraftList()
+    await flushPromises()
+    const baseline = processModelApiMocks.listModelGroups.mock.calls.length
+    holder.value = { ...holder.value } // 语义完全相同的新对象：不得清空/重载内容区
+    await flushPromises()
+    expect(processModelApiMocks.listModelGroups.mock.calls.length).toBe(baseline)
+    expect(wrapper.find('[data-group-key="TENANT:11:leave_process"]').exists()).toBe(true)
+    holder.value = { ...holder.value, permissionsVersion: 2 } // 真变化仍须作废旧读并重载
+    await flushPromises()
+    expect(processModelApiMocks.listModelGroups.mock.calls.length).toBeGreaterThan(baseline)
+  })
+
   it('invalidates old delete confirmations after authority refresh', async () => {
     const wrapper=mountDraftList()
     await flushPromises()
@@ -299,6 +326,49 @@ describe('ProcessDraftList.vue', () => {
     await confirmation.onOk()
     expect(processModelApiMocks.deleteModel).not.toHaveBeenCalled()
     expect(messageMocks.warning).toHaveBeenCalledWith('授权视图已变化，请重新确认')
+  })
+
+  it('renders the highest engine definition version when no design row is current', async () => {
+    // Classpath auto-deployment (v6) has no process_model row: currentDeploymentId is null
+    // and matching definitions by deployment id would hide the real runtime version.
+    const historical = {
+      ...expenseV1,
+      modelKey: 'tiny_demo_usage_approval',
+      name: '单据审批生命周期',
+      runtimeState: 'HISTORICAL_DEPLOYED' as const,
+    }
+    processModelApiMocks.listModelGroups.mockResolvedValue(page([{
+      modelKey: 'tiny_demo_usage_approval',
+      name: '单据审批生命周期',
+      scopeType: 'TENANT',
+      recordTenantId: '11',
+      latestVersion: 2,
+      latestDesignVersion: 2,
+      latestStatus: 'DEPLOYED',
+      currentRuntimeVersion: null,
+      currentDeploymentId: null,
+      hasUndeployedChanges: null,
+      versionCount: 1,
+      updatedAt: '2026-12-09T14:39:34',
+      updatedBy: 'alice',
+      latestModel: historical,
+      versions: [historical],
+    }]))
+    processApiMocks.getProcessDefinitions.mockResolvedValue({
+      content: [
+        { id: 'pd-4', key: 'tiny_demo_usage_approval', name: '单据审批生命周期', version: 4, deploymentId: 'dep-v4', allowedActions: [] },
+        { id: 'pd-6', key: 'tiny_demo_usage_approval', name: '单据审批生命周期', version: 6, deploymentId: 'dep-v6', allowedActions: [] },
+      ],
+      totalElements: 2,
+      number: 0,
+      size: 100,
+    })
+    const wrapper = mountDraftList()
+    await flushPromises()
+
+    expect(processApiMocks.getProcessDefinitions).toHaveBeenCalled()
+    expect(wrapper.text()).toContain('v6')
+    expect(wrapper.text()).not.toContain('部署版本不可见')
   })
 
   it('should load and render process model drafts', async () => {
@@ -500,6 +570,64 @@ describe('ProcessDraftList.vue', () => {
     expect(processModelApiMocks.validateModel).toHaveBeenCalledTimes(8)
     expect(processModelApiMocks.deployModel).toHaveBeenCalledTimes(8)
     expect(messageMocks.success).toHaveBeenCalledWith('已创建并部署 8 个平台模板')
+  })
+
+  it('skips governed-rail redeployment when every platform template already has a runtime version', async () => {
+    // P3 seed strategy: initializing an empty database through the governed rail must be
+    // idempotent. A library that already has runtime versions must never create v2/v7 drafts.
+    const templateKeys = [
+      'platform_tenant_onboarding',
+      'platform_tenant_plan_change',
+      'platform_tenant_suspend_restore',
+      'platform_permission_publish',
+      'platform_role_baseline_change',
+      'platform_connector_publish',
+      'platform_template_publish',
+      'platform_config_change',
+    ]
+    const deployedTemplateGroups = templateKeys.map((modelKey, index) => {
+      const latestModel = model({
+        id: 200 + index,
+        modelKey,
+        name: modelKey,
+        scopeType: 'PLATFORM',
+        recordTenantId: null,
+        status: 'DEPLOYED',
+        runtimeState: 'CURRENT_RUNTIME',
+        deploymentId: `dep-template-${index}`,
+        version: 1,
+      })
+      return {
+        modelKey,
+        name: modelKey,
+        scopeType: 'PLATFORM',
+        recordTenantId: null,
+        latestVersion: 1,
+        latestDesignVersion: 1,
+        latestStatus: 'DEPLOYED',
+        currentRuntimeVersion: 1,
+        currentDeploymentId: `dep-template-${index}`,
+        hasUndeployedChanges: false,
+        versionCount: 1,
+        updatedAt: '2026-05-13T12:51:07',
+        updatedBy: 'alice',
+        latestModel,
+        versions: [latestModel],
+      }
+    })
+    processModelApiMocks.listModelGroups.mockResolvedValueOnce(page(deployedTemplateGroups))
+    const wrapper = mountDraftList()
+    await flushPromises()
+
+    const batchDeployButton = wrapper.findAll('button').find((button) => button.text().includes('部署平台模板'))
+    expect(batchDeployButton).toBeDefined()
+    expect(batchDeployButton!.attributes('disabled')).toBeDefined()
+    await batchDeployButton!.trigger('click')
+    await flushPromises()
+
+    expect(processModelApiMocks.createModel).not.toHaveBeenCalled()
+    expect(processModelApiMocks.validateModel).not.toHaveBeenCalled()
+    expect(processModelApiMocks.deployModel).not.toHaveBeenCalled()
   })
 
   it('should render platform templates as verifiable rows when there are no persisted drafts', async () => {

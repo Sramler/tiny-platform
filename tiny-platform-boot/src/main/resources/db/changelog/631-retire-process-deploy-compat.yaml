@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 631-retire-process-deploy-compat
+      author: tiny-platform
+      dbms: mysql
+      runInTransaction: true
+      comment: Retire the direct /process/deploy compat rail; deployment writes only through /process/models/{id}/deploy (design doc 12.1.1).
+      changes:
+        - sql:
+            splitStatements: true
+            sql: |
+              -- Idempotent removal only. Historical ACT_RE_DEPLOYMENT rows with
+              -- SOURCE_='MANUAL_UPLOAD' are kept as immutable runtime history.
+              -- workflow:deployment:create permission is KEPT: 303 also binds it
+              -- to /process/models/{id}/deploy (governed rail).
+
+              -- 1) Drop UI dependencies that pointed at the retired endpoint.
+              DELETE d FROM ui_action_api_dependency d
+              WHERE d.api_endpoint_id IN (
+                SELECT id FROM api_endpoint WHERE uri='/process/deploy' AND method='POST');
+              DELETE d FROM menu_api_dependency d
+              WHERE d.api_endpoint_id IN (
+                SELECT id FROM api_endpoint WHERE uri='/process/deploy' AND method='POST');
+
+              -- 2) Drop the platform "deploy process file" UI action (button removed in cb65fe29).
+              DELETE r FROM ui_action_permission_requirement r JOIN ui_action u ON u.id=r.ui_action_id
+              WHERE u.tenant_id IS NULL AND u.resource_level='PLATFORM'
+                AND u.page_path='/platform/process' AND u.action_key='process-deployment-create';
+              DELETE FROM ui_action
+              WHERE tenant_id IS NULL AND resource_level='PLATFORM'
+                AND page_path='/platform/process' AND action_key='process-deployment-create';
+
+              -- 3) Drop PBAC endpoint requirements and the phantom /process/deploy endpoint rows.
+              DELETE r FROM api_endpoint_permission_requirement r JOIN api_endpoint e ON e.id=r.api_endpoint_id
+              WHERE e.uri='/process/deploy' AND e.method='POST';
+              DELETE FROM api_endpoint WHERE uri='/process/deploy' AND method='POST';
+
+              -- 4) Drop the runtime route binding for the retired POST route.
+              DELETE FROM api_resource_binding
+              WHERE http_method='POST' AND route_template='/process/deploy';
+
+              -- 5) Invalidate cached menu/permission presentation.
+              UPDATE runtime_version_signal SET version_seq=version_seq+1,version_value=UUID(),
+                reason='631-retire-process-deploy-compat',updated_at=NOW(6)
+              WHERE version_domain='MENU_CONFIG' AND scope_type='PLATFORM' AND tenant_id IS NULL AND scope_id IS NULL;
+      rollback:
+        - sql:
+            sql: SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Direct deployment compat rail must not be restored implicitly; see design doc 12.1.1'

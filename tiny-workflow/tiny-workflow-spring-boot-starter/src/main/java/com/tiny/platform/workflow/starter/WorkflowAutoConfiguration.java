@@ -32,4 +32,23 @@ public class WorkflowAutoConfiguration {
     return new CamundaProcessEngineService();
   }
 
+  /** Collects the decision declarations published by process definitions; none is mandatory. */
+  @Bean
+  @ConditionalOnMissingBean
+  com.tiny.platform.workflow.camunda7.WorkflowTaskDecisionResolver workflowTaskDecisionResolver(
+      org.springframework.beans.factory.ObjectProvider<com.tiny.platform.workflow.api.WorkflowTaskDecisionSource> sources) {
+    return new com.tiny.platform.workflow.camunda7.WorkflowTaskDecisionResolver(sources.orderedStream().toList());
+  }
+
+  /**
+   * Collects the per-process skeleton declarations. Shared by the deployment validation chain
+   * and the runtime PBAC trust root, so both sides always enforce the same invariants.
+   */
+  @Bean
+  @ConditionalOnMissingBean
+  com.tiny.platform.workflow.api.WorkflowModelInvariantResolver workflowModelInvariantResolver(
+      org.springframework.beans.factory.ObjectProvider<com.tiny.platform.workflow.api.WorkflowModelInvariantSource> sources) {
+    return new com.tiny.platform.workflow.api.WorkflowModelInvariantResolver(sources.orderedStream().toList());
+  }
+
 }

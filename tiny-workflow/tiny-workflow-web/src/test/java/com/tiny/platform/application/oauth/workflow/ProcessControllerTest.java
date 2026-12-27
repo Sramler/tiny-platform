@@ -98,34 +98,48 @@ class ProcessControllerTest {
     }
 
     @Nested
-    class Deploy {
-        @Test void passesOnlyContentAndNameWithServerOrigin() {
-            var command=new com.tiny.platform.workflow.api.WorkflowDeploymentCommand("<bpmn/>","Example",
-                com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.MANUAL_UPLOAD);
-            when(processEngineService.deployProcess(command)).thenReturn("dep-123");
-            assertThat(controller.deploy(new ProcessController.DeploymentRequest("<bpmn/>","Example")).getBody())
-                .containsEntry("deploymentId","dep-123");
-            verify(processEngineService).deployProcess(command);
-        }
-        @Test void preservesAuthorizationFailure() {
-            when(processEngineService.deployProcess(any())).thenThrow(new org.springframework.security.access.AccessDeniedException("denied"));
-            org.junit.jupiter.api.Assertions.assertThrows(org.springframework.security.access.AccessDeniedException.class,
-                ()->controller.deploy(new ProcessController.DeploymentRequest("<bpmn/>","Example")));
-        }
-        @Test void rejectsUnknownAuthorityFields() throws Exception {
-            var mapper=new tools.jackson.databind.ObjectMapper();
-            for(String field:java.util.List.of("tenantId","deployer","source")) {
-                org.junit.jupiter.api.Assertions.assertThrows(Exception.class,()->mapper.readValue(
-                    "{\"bpmnXml\":\"<bpmn/>\",\"name\":\"Example\",\""+field+"\":\"spoofed\"}",ProcessController.DeploymentRequest.class));
+    class RetiredDirectDeployRail {
+        /** Design doc §12.1.1: deployment writes only through POST /process/models/{id}/deploy. */
+        @Test void directDeployEndpointsHaveNoControllerMapping() throws Exception {
+            var mvc=org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup(controller).build();
+            for(String path:java.util.List.of("/process/deploy","/process/deploy-with-info")) {
+                mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post(path)
+                        .contentType("application/json").content("{\"bpmnXml\":\"<bpmn/>\",\"name\":\"Example\"}"))
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNotFound());
             }
             org.mockito.Mockito.verifyNoInteractions(processEngineService);
         }
-        @Test void removedLegacyRouteHasNoMapping() throws Exception {
-            org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup(controller).build()
-                .perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/process/deploy-with-info")
-                    .contentType("application/json").content("{}"))
-                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNotFound());
-            org.mockito.Mockito.verifyNoInteractions(processEngineService);
+        @Test void deploymentRequestTypeAndDeployMethodAreGone() {
+            assertThat(java.util.Arrays.stream(ProcessController.class.getDeclaredClasses())
+                .map(Class::getSimpleName)).doesNotContain("DeploymentRequest");
+            assertThat(java.util.Arrays.stream(ProcessController.class.getDeclaredMethods())
+                .map(java.lang.reflect.Method::getName)).doesNotContain("deploy");
+            assertThat(java.util.Arrays.stream(com.tiny.platform.workflow.api.WorkflowDeploymentCommand.Source.values())
+                .map(Enum::name)).containsExactly("SAVED_MODEL");
+        }
+    }
+
+    @Nested
+    class TaskRelease {
+        @Test void releasesClaimedTaskThroughTheEngine() {
+            var response = controller.releaseTask("task-1");
+            assertThat(response.getStatusCode().value()).isEqualTo(200);
+            assertThat(response.getBody()).containsEntry("success", true);
+            verify(processEngineService).releaseTask("task-1");
+        }
+        @Test void propagatesAccessDeniedWithoutSwallowingIt() {
+            doThrow(new org.springframework.security.access.AccessDeniedException("denied"))
+                .when(processEngineService).releaseTask("task-1");
+            assertThatThrownBy(() -> controller.releaseTask("task-1"))
+                .isInstanceOf(org.springframework.security.access.AccessDeniedException.class);
+        }
+        @Test void releaseMappingDoesNotTriggerTaskCompletion() throws Exception {
+            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup(controller).build();
+            mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                    .post("/process/task/task-1/release"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+            verify(processEngineService).releaseTask("task-1");
+            verify(processEngineService, never()).executeTaskCompletion(anyString(), any());
         }
     }
 

@@ -8,7 +8,6 @@ import com.tiny.platform.infrastructure.export.core.DemoUsageApprovalWriteback;
 import com.tiny.platform.workflow.camunda7.pbac.AuthorizedWorkflowTask;
 import com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskProofFixture;
 import org.springframework.transaction.TransactionDefinition;
-import org.springframework.mock.env.MockEnvironment;
 import static org.mockito.Mockito.*;
 import java.util.UUID;
 import javax.sql.DataSource;
@@ -27,7 +26,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DemoUsageApprovalWorkflowTest {
-    private static final String RESOURCE = "processes/demo-usage-approval.bpmn";
+    /** Pre-step-6 v2 byte snapshot: structurally non-compliant, used as a negative sample. */
+    private static final String PREVIOUS = "processes/demo-usage-approval-v2.xml";
     private static final String LEGACY = "processes/demo-usage-approval-legacy.xml";
     private static final String REVIEWED = "processes/demo-usage-approval-reviewed.xml";
     private static final String RETURN_WITHDRAW = "processes/demo-usage-approval-return-withdraw.xml";
@@ -36,16 +36,16 @@ public class DemoUsageApprovalWorkflowTest {
     void returnedDocumentCanWithdrawToOpenAndSubmitAgainInTheSameInstance() throws Exception {
         var source = new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1", "sa", "");
         var documents = mock(DemoUsageApprovalWriteback.class);
-        try (var fixture = new EngineFixture(source, null, documents);
-             var model = DemoUsageApprovalWorkflowTest.class.getClassLoader().getResourceAsStream(RETURN_WITHDRAW)) {
-            String normalized = new com.tiny.platform.workflow.core.BpmnValidationHelper().fixBpmnValidationErrors(
-                    new String(model.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
-            fixture.engine.getRepositoryService().createDeployment().addString("return-withdraw.bpmn", normalized).deploy();
+        try (var fixture = new EngineFixture(source, null, documents)) {
+            // Step 6: every trusted definition must declare its approver on the model.
+            String declared = new String(EngineFixture.v4Baseline("camunda:assignee=\"8\""),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            fixture.engine.getRepositoryService().createDeployment().addString("return-withdraw.bpmn", declared).deploy();
             var opened = fixture.transaction.execute(status -> fixture.workflow.open(null, 85, 7).orElseThrow());
             String instance = opened.instanceId();
             assertFalse(fixture.workflow.canWithdrawReturned(null, 85, instance));
             fixture.advance(new Command(null, 85, 7, instance, Transition.SUBMIT, null));
-            fixture.complete(instance, 8, "rejected", "请修改");
+            fixture.complete(instance, 8, "RETURN", "请修改");
             assertTrue(fixture.workflow.canWithdrawReturned(null, 85, instance));
             assertFalse(fixture.workflow.canWithdrawReturned(null, 86, instance));
             var runtime = fixture.engine.getRuntimeService();
@@ -58,40 +58,43 @@ public class DemoUsageApprovalWorkflowTest {
             assertFalse(fixture.workflow.canWithdrawReturned(null, 85, instance));
             assertNotNull(runtime.createExecutionQuery().processInstanceId(instance).activityId("awaitSubmission").singleResult());
             fixture.advance(new Command(null, 85, 7, instance, Transition.SUBMIT, null));
-            fixture.complete(instance, 8, "approved", "通过");
+            fixture.complete(instance, 8, "APPROVE", "通过");
             verify(documents).applyWorkflowDecision(null, 85, 8, instance, Transition.APPROVE, "通过");
         }
     }
 
     @Test
-    void reviewedDeploymentKeepsOneInstanceThroughWithdrawalReturnAndResubmission() {
+    void nonCompliantDeploymentsNeverShadowTheTrustedV4Definition() {
         var source = new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1", "sa", "");
         var documents = mock(DemoUsageApprovalWriteback.class);
         try (var fixture = new EngineFixture(source, null, documents)) {
             var engine = fixture.engine;
-            engine.getRepositoryService().createDeployment().addClasspathResource(RESOURCE).deploy();
+            // Two structurally non-compliant definitions get higher version numbers.
+            engine.getRepositoryService().createDeployment().addClasspathResource(PREVIOUS).deploy();
             engine.getRepositoryService().createDeployment().addInputStream("reviewed.bpmn",
                 DemoUsageApprovalWorkflowTest.class.getClassLoader().getResourceAsStream(REVIEWED)).deploy();
 
             var opened = fixture.transaction.execute(status -> fixture.workflow.open(null, 84, 7).orElseThrow());
             String instance = opened.instanceId();
             assertEquals(Status.OPEN, opened.status());
-            assertEquals(3, fixture.workflow.diagram(null, 84, instance).orElseThrow().version());
+            // Step 5: findDefinition() skips non-compliant versions, so the bound definition is
+            // still the trusted v4 baseline (version 1), not the newer version 3.
+            assertEquals(1, fixture.workflow.diagram(null, 84, instance).orElseThrow().version());
             assertEquals(Status.PENDING_REVIEW, fixture.advance(new Command(null, 84, 7, instance, Transition.SUBMIT, null)).status());
             assertEquals(Status.OPEN, fixture.advance(new Command(null, 84, 7, instance, Transition.WITHDRAW, null)).status());
             fixture.advance(new Command(null, 84, 7, instance, Transition.SUBMIT, null));
-            fixture.complete(instance, 8, "rejected", "请修改");
+            fixture.complete(instance, 8, "RETURN", "请修改");
             assertNotNull(engine.getRuntimeService().createExecutionQuery()
                 .processInstanceId(instance).activityId("awaitResubmission").singleResult());
             assertEquals(instance, fixture.advance(new Command(null, 84, 7, instance, Transition.SUBMIT, null)).instanceId());
-            fixture.complete(instance, 8, "approved", "通过");
+            fixture.complete(instance, 8, "APPROVE", "通过");
             verify(documents).applyWorkflowDecision(null, 84, 8, instance, Transition.APPROVE, "通过");
             assertEquals(0, engine.getRuntimeService().createProcessInstanceQuery().processInstanceId(instance).count());
         }
     }
 
     @Test
-    void realEngineReturnsWithdrawsAndApprovesSeparateRoundsAndRollsBackAFailedWriteback() {
+    void realEngineReusesOneV4InstanceAcrossRoundsAndRollsBackAFailedWriteback() {
         var source = new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1", "sa", "");
         var documents = mock(DemoUsageApprovalWriteback.class);
         try (var fixture = new EngineFixture(source, null,documents)) {
@@ -106,7 +109,7 @@ public class DemoUsageApprovalWorkflowTest {
             var review = tasks.createTaskQuery().processInstanceId(first.instanceId()).singleResult();
             assertEquals("8",review.getAssignee());
             String taskId = review.getId();
-            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),7,"approved",null));
+            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),7,"APPROVE",null));
             assertThrows(RuntimeException.class, () -> fixture.advance(new Command(null, 81, 8, null, Transition.SUBMIT, null)));
             assertThrows(RuntimeException.class, () -> fixture.claim(first.instanceId(),9));
             assertThrows(RuntimeException.class, () -> tasks.complete(taskId, Map.of("documentDecision", "APPROVE")));
@@ -116,24 +119,26 @@ public class DemoUsageApprovalWorkflowTest {
 
             doThrow(new IllegalStateException("writeback failed")).when(documents)
                     .applyWorkflowDecision(null,80,8,first.instanceId(),Transition.APPROVE,null);
-            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),8,"approved",null));
+            assertThrows(RuntimeException.class, () -> fixture.complete(first.instanceId(),8,"APPROVE",null));
             assertEquals(1, tasks.createTaskQuery().taskId(taskId).count());
-            fixture.complete(first.instanceId(),8,"rejected","核对数量");
+            fixture.complete(first.instanceId(),8,"RETURN","核对数量");
             verify(documents).applyWorkflowDecision(null,80,8,first.instanceId(),Transition.RETURN,"核对数量");
             assertEquals(0, tasks.createTaskQuery().taskId(taskId).count());
             assertEquals(original, fixture.workflow.diagram(null, 80, first.instanceId()).orElseThrow());
 
-            var second = fixture.advance(new Command(null, 80, 7, null, Transition.SUBMIT, null));
-            assertNotEquals(first.instanceId(), second.instanceId());
-            assertEquals(Status.OPEN, fixture.advance(new Command(null, 80, 7, second.instanceId(), Transition.WITHDRAW, null)).status());
+            // v4 keeps one instance alive across withdrawal / return / resubmission rounds.
+            var second = fixture.advance(new Command(null, 80, 7, first.instanceId(), Transition.SUBMIT, null));
+            assertEquals(first.instanceId(), second.instanceId());
+            assertEquals(Status.OPEN, fixture.advance(new Command(null, 80, 7, first.instanceId(), Transition.WITHDRAW, null)).status());
 
-            var third = fixture.advance(new Command(null, 80, 7, null, Transition.SUBMIT, null));
-            assertNotEquals(second.instanceId(), third.instanceId());
-            fixture.complete(third.instanceId(),8,"approved","用量核对通过");
-            verify(documents).applyWorkflowDecision(null,80,8,third.instanceId(),Transition.APPROVE,"用量核对通过");
-            assertEquals(0, runtime.createProcessInstanceQuery().processInstanceId(third.instanceId()).count());
-            assertEquals("8", fixture.engine.getHistoryService().createHistoricTaskInstanceQuery()
-                    .processInstanceId(third.instanceId()).singleResult().getAssignee());
+            var third = fixture.advance(new Command(null, 80, 7, first.instanceId(), Transition.SUBMIT, null));
+            assertEquals(first.instanceId(), third.instanceId());
+            fixture.complete(first.instanceId(),8,"APPROVE","用量核对通过");
+            verify(documents).applyWorkflowDecision(null,80,8,first.instanceId(),Transition.APPROVE,"用量核对通过");
+            assertEquals(0, runtime.createProcessInstanceQuery().processInstanceId(first.instanceId()).count());
+            assertTrue(fixture.engine.getHistoryService().createHistoricTaskInstanceQuery()
+                    .processInstanceId(first.instanceId()).list().stream()
+                    .allMatch(task -> "8".equals(task.getAssignee())));
         }
     }
 
@@ -141,8 +146,9 @@ public class DemoUsageApprovalWorkflowTest {
     void sharedRoleTaskKeepsItsSubmitterAndCanOnlyBeAssignedInsideCandidateCompletion() {
         var source = new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1", "sa", "");
         var documents = mock(DemoUsageApprovalWriteback.class);
+        // Step 6: role mode is declared by the model (candidateGroups), not by a JVM property.
         try (var fixture = new EngineFixture(source, null, documents,
-                new MockEnvironment().withProperty("tiny.export.demo.approval.platform-candidate-role-id", "44"))) {
+                "camunda:candidateGroups=\"platform-role:44\"")) {
             var pending = fixture.advance(new Command(null, 81, 7, null, Transition.SUBMIT, null, "角色候选审批验收单"));
             var tasks = fixture.engine.getTaskService();
             var task = tasks.createTaskQuery().processInstanceId(pending.instanceId()).singleResult();
@@ -157,31 +163,23 @@ public class DemoUsageApprovalWorkflowTest {
                     AuthorizedWorkflowTask.Operation.ASSIGN_CANDIDATE, 8, null, task.getId(), pending.instanceId(), Map.of()),
                     () -> tasks.claim(task.getId(), "8"));
                 WorkflowTaskProofFixture.execute(new AuthorizedWorkflowTask.Decision(
-                    AuthorizedWorkflowTask.Operation.COMPLETE, 8, null, task.getId(), pending.instanceId(), Map.of("result", "approved")),
-                    () -> tasks.complete(task.getId(), Map.of("result", "approved")));
+                    AuthorizedWorkflowTask.Operation.COMPLETE, 8, null, task.getId(), pending.instanceId(), Map.of("result", "APPROVE")),
+                    () -> tasks.complete(task.getId(), Map.of("result", "APPROVE")));
             });
             assertEquals(0, tasks.createTaskQuery().taskId(task.getId()).count());
-            assertThrows(RuntimeException.class, () -> fixture.complete(pending.instanceId(), 9, "approved", null));
+            assertThrows(RuntimeException.class, () -> fixture.complete(pending.instanceId(), 9, "APPROVE", null));
             verify(documents).applyWorkflowDecision(null, 81, 8, pending.instanceId(), Transition.APPROVE, null);
         }
     }
 
     @Test
-    void lifecycleWaitsForSubmissionAndReusesOneInstanceUntilApproved() {
+    void v4LifecycleWaitsForSubmissionAndReusesOneInstanceUntilApproved() {
         var source = new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1", "sa", "");
         var documents = mock(DemoUsageApprovalWriteback.class);
         try (var fixture = new EngineFixture(source, null, documents)) {
             var engine = fixture.engine;
             var runtime = engine.getRuntimeService();
             var tasks = engine.getTaskService();
-            var oldPending = fixture.advance(new Command(null, 79, 7, null, Transition.SUBMIT, null));
-            assertFalse(oldPending.lifecycle());
-            engine.getRepositoryService().createDeployment().addClasspathResource(RESOURCE).deploy();
-            assertEquals(Status.OPEN, fixture.advance(
-                    new Command(null, 79, 7, oldPending.instanceId(), Transition.WITHDRAW, null)).status());
-            assertTrue(runtime.createProcessInstanceQuery().processInstanceId(oldPending.instanceId()).list().isEmpty());
-            assertTrue(fixture.workflow.diagram(null, 79, oldPending.instanceId()).orElseThrow().bpmnXml().contains("withdrawnFlow"));
-
             var open = fixture.transaction.execute(status -> fixture.workflow.open(null, 80, 7).orElseThrow());
             String id = open.instanceId();
             assertEquals(Status.OPEN, open.status());
@@ -200,20 +198,39 @@ public class DemoUsageApprovalWorkflowTest {
             assertEquals(id, fixture.advance(new Command(null, 80, 7, id, Transition.SUBMIT, null)).instanceId());
             String secondTask = tasks.createTaskQuery().processInstanceId(id).singleResult().getId();
             assertNotEquals(firstTask, secondTask);
-            fixture.complete(id, 8, "rejected", "请修改");
+            fixture.complete(id, 8, "RETURN", "请修改");
             verify(documents).applyWorkflowDecision(null, 80, 8, id, Transition.RETURN, "请修改");
-            assertNotNull(runtime.createExecutionQuery().processInstanceId(id).activityId("awaitSubmission").singleResult());
+            assertNotNull(runtime.createExecutionQuery().processInstanceId(id).activityId("awaitResubmission").singleResult());
 
             assertEquals(id, fixture.advance(new Command(null, 80, 7, id, Transition.SUBMIT, null)).instanceId());
             assertNotEquals(secondTask, tasks.createTaskQuery().processInstanceId(id).singleResult().getId());
-            fixture.complete(id, 8, "approved", "通过");
+            fixture.complete(id, 8, "APPROVE", "通过");
             verify(documents).applyWorkflowDecision(null, 80, 8, id, Transition.APPROVE, "通过");
             assertEquals(0, runtime.createProcessInstanceQuery().processInstanceId(id).count());
             assertTrue(fixture.workflow.diagram(null, 80, id).orElseThrow().bpmnXml().contains("DocumentLifecycleDiagram"));
+        }
+    }
 
-            var discarded = fixture.transaction.execute(status -> fixture.workflow.open(null, 82, 7).orElseThrow());
-            fixture.transaction.executeWithoutResult(status -> fixture.workflow.discard(null, 82, 7, discarded.instanceId()));
-            assertEquals(0, runtime.createProcessInstanceQuery().processInstanceId(discarded.instanceId()).count());
+    @Test
+    void logicalDeletionEndsTheInstanceOnceTheDraftDecisionExitIsRestored() throws Exception {
+        // Step 6 restored draftDecision/discardFlow on the canonical model, so documentDiscard=true
+        // reaches the discarded endEvent instead of silently advancing the instance to review.
+        var source = new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1", "sa", "");
+        var documents = mock(DemoUsageApprovalWriteback.class);
+        try (var fixture = new EngineFixture(source, null, documents)) {
+            try (var in = getClass().getClassLoader().getResourceAsStream("processes/demo-usage-approval.bpmn")) {
+                assertNotNull(in);
+                String normalized = new com.tiny.platform.workflow.core.BpmnValidationHelper()
+                        .fixBpmnValidationErrors(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+                fixture.engine.getRepositoryService().createDeployment()
+                        .addInputStream("discard.bpmn", new java.io.ByteArrayInputStream(
+                                normalized.getBytes(java.nio.charset.StandardCharsets.UTF_8))).deploy();
+            }
+            var open = fixture.transaction.execute(status -> fixture.workflow.open(null, 82, 7).orElseThrow());
+            fixture.transaction.executeWithoutResult(
+                    status -> fixture.workflow.discard(null, 82, 7, open.instanceId()));
+            assertEquals(0, fixture.engine.getRuntimeService().createProcessInstanceQuery()
+                    .processInstanceId(open.instanceId()).count());
         }
     }
 
@@ -223,22 +240,28 @@ public class DemoUsageApprovalWorkflowTest {
         final TransactionTemplate transaction;
 
         private final Long tenant;
+        /** Default: the deployed model declares reviewer 8 on the review node (camunda:assignee). */
         public EngineFixture(DataSource source, String tenant, DemoUsageApprovalWriteback documents) {
-            this(source, tenant, documents, new MockEnvironment().withProperty(
-                tenant == null ? "tiny.export.demo.approval.platform-reviewer-id" : "tiny.export.demo.approval.tenant-reviewers." + tenant, "8"));
+            this(source, tenant, documents, "camunda:assignee=\"8\"");
         }
 
-        private EngineFixture(DataSource source, String tenant, DemoUsageApprovalWriteback documents, MockEnvironment environment) {
+        /** @param reviewerDeclaration camunda attribute(s) injected into the review userTask. */
+        private EngineFixture(DataSource source, String tenant, DemoUsageApprovalWriteback documents,
+                              String reviewerDeclaration) {
             this.tenant=tenant == null ? null : Long.valueOf(tenant);
             var manager = new DataSourceTransactionManager(source);
             transaction = new TransactionTemplate(manager);
             transaction.setIsolationLevel(TransactionDefinition.ISOLATION_REPEATABLE_READ);
             var services = new StaticListableBeanFactory();
+            // Step 5: the lifecycle trust root is structural, so tests must publish the v4
+            // skeleton declaration as well as deploy a compliant model.
+            // Step 6: the Environment/settings parameter is gone; the approver comes from the model.
             workflow = new DemoUsageApprovalWorkflowAdapter(services.getBeanProvider(RuntimeService.class),
                     services.getBeanProvider(org.camunda.bpm.engine.HistoryService.class),
                     services.getBeanProvider(TaskService.class), services.getBeanProvider(RepositoryService.class),
                     services.getBeanProvider(IdentityService.class),services.getBeanProvider(DemoUsageApprovalWriteback.class),
-                    environment);
+                    new com.tiny.platform.workflow.api.WorkflowModelInvariantResolver(
+                        java.util.List.of(new DemoUsageApprovalModelInvariants())));
             services.addBean("documents",documents);
             var configuration = new SpringTransactionsProcessEngineConfiguration();
             configuration.setProcessEngineName("document-approval-" + UUID.randomUUID());
@@ -256,10 +279,27 @@ public class DemoUsageApprovalWorkflowTest {
             services.addBean("tasks", engine.getTaskService());
             services.addBean("repository", engine.getRepositoryService());
             services.addBean("identity", engine.getIdentityService());
-            var deployment = engine.getRepositoryService().createDeployment().addInputStream("legacy.bpmn",
-                    DemoUsageApprovalWorkflowTest.class.getClassLoader().getResourceAsStream(LEGACY));
+            var deployment = engine.getRepositoryService().createDeployment()
+                    .addInputStream("v4.bpmn", new java.io.ByteArrayInputStream(v4Baseline(reviewerDeclaration)));
             if (tenant != null) deployment.tenantId(tenant);
             deployment.deploy();
+        }
+
+        /** Normalized v4 model with the step-6 approver declaration injected on the review node. */
+        private static byte[] v4Baseline(String reviewerDeclaration) {
+            try (var in = DemoUsageApprovalWorkflowTest.class.getClassLoader().getResourceAsStream(RETURN_WITHDRAW)) {
+                String xml = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).replace(
+                    "id=\"review\" implementation=\"##unspecified\"",
+                    "id=\"review\" implementation=\"##unspecified\" " + reviewerDeclaration);
+                if (!xml.contains(reviewerDeclaration)) {
+                    throw new IllegalStateException("step-6 approver declaration was not injected into review");
+                }
+                String normalized = new com.tiny.platform.workflow.core.BpmnValidationHelper()
+                        .fixBpmnValidationErrors(xml);
+                return normalized.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            } catch (java.io.IOException failure) {
+                throw new IllegalStateException("v4 baseline model cannot be read", failure);
+            }
         }
 
         public void claim(String instance, long actor) {

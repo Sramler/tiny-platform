@@ -35,6 +35,22 @@ public interface RoleRepository extends JpaRepository<Role, Long>, JpaSpecificat
     List<String> findEnabledRoleCodesByTenantIdAndCodes(@Param("tenantId") Long tenantId,
                                                         @Param("roleCodes") List<String> roleCodes);
 
+    /**
+     * Resolves the {@code platform-role:<roleId>} candidate-group form used by the
+     * PBAC direct-assignment task query. Returns the ids that are enabled and
+     * visible in the given tenant scope.
+     */
+    @Query(value = """
+        SELECT CAST(r.id AS CHAR)
+        FROM role r
+        WHERE r.tenant_id <=> :tenantId
+          AND r.enabled = 1
+          AND r.id IN (:roleIds)
+        ORDER BY r.id ASC
+        """, nativeQuery = true)
+    List<String> findEnabledRoleIdsByTenantIdAndIds(@Param("tenantId") Long tenantId,
+                                                    @Param("roleIds") List<Long> roleIds);
+
     @Query(value = """
         SELECT p.permission_code
         FROM permission p

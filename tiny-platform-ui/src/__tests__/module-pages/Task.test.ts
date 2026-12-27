@@ -106,12 +106,14 @@ describe('process task.vue', () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
   })
 
-  it('queries assigned tasks for the current principal in the personal inbox', async () => {
+  it('queries the inbox by view instead of an assignee heuristic', async () => {
     const wrapper = mountTaskPage(true)
     await flushPromises()
+    // 收件箱不再靠 assignee/status 推断行集，视图是唯一口径；默认落在混合待办。
     expect(taskMocks.getTasks).toHaveBeenCalledWith(expect.objectContaining({
-      assignee: '7',
-      status: 'assigned',
+      view: 'mixed',
+      assignee: undefined,
+      status: undefined,
     }))
     expect(wrapper.text()).toContain('我的待办')
     wrapper.unmount()
@@ -128,9 +130,40 @@ describe('process task.vue', () => {
     const wrapper = mountTaskPage(true)
     await flushPromises()
     await wrapper.findAll('button').find(button => button.text() === '办理')!.trigger('click')
-    expect(wrapper.text()).toContain('驳回')
+    // Decision values are the domain Transition names, not ad-hoc UI words.
+    expect(wrapper.html()).toContain('value="APPROVE"')
+    expect(wrapper.html()).toContain('value="RETURN"')
+    expect(wrapper.html()).not.toContain('value="returned"')
+    expect(wrapper.text()).toContain('同意')
+    expect(wrapper.text()).toContain('退回')
     expect(wrapper.text()).not.toContain('assigned-review')
     expect(taskMocks.completeTask).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('renders the decisions the process definition publishes instead of a built-in pair', async () => {
+    taskMocks.getTasks.mockResolvedValueOnce({
+      content: [{
+        id: 'declared-review', name: '会签单据', assignee: '7', processDefinitionKey: 'custom_flow',
+        processInstanceId: 'instance-1', createTime: '', allowedActions: ['view', 'complete'],
+        allowedDecisions: ['SIGN', 'VETO'],
+      }],
+      totalElements: 1, number: 0, size: 10,
+    })
+    const wrapper = mountTaskPage(true)
+    await flushPromises()
+    await wrapper.findAll('button').find(button => button.text() === '办理')!.trigger('click')
+    const html = wrapper.html()
+    expect(html).toContain('value="SIGN"')
+    expect(html).toContain('value="VETO"')
+    expect(html).not.toContain('value="APPROVE"')
+    // A value without a registered label shows the raw value, never an empty option.
+    expect(wrapper.text()).toContain('SIGN')
+    await wrapper.findAll('form').at(-1)!.trigger('submit')
+    await flushPromises()
+    expect(taskMocks.completeTask).toHaveBeenCalledWith(expect.objectContaining({
+      variables: expect.objectContaining({ result: 'SIGN' }),
+    }))
     wrapper.unmount()
   })
 

@@ -585,19 +585,25 @@ async function loadModels() {
 }
 
 async function loadDeployedDefinitionVersions(generation: number) {
-  const groupsByDeployment = new Map(draftGroups.value
-    .filter(group => group.currentDeploymentId && !group.deployedDefinitionVersion)
-    .map(group => [group.currentDeploymentId, group]))
-  if (!groupsByDeployment.size) return
+  // Runtime truth is ACT_RE_PROCDEF (GET /process/definitions), matched by process key.
+  // Classpath auto-deployments have no process_model row, so matching currentDeploymentId
+  // would hide the real runtime version (v6). Keep the highest engine version per key.
+  const groupsByKey = new Map(draftGroups.value
+    .filter(group => !group.deployedDefinitionVersion)
+    .map(group => [group.modelKey, group]))
+  if (!groupsByKey.size) return
   try {
-    for (let page = 0; groupsByDeployment.size; page++) {
+    for (let page = 0; ; page++) {
       const definitions = await processApi.getProcessDefinitions({ page, size: 100 })
       if (disposed || generation !== requestGeneration || !presentation.visible('process-definition')) return
       for (const definition of definitions.content) {
-        const group = groupsByDeployment.get(definition.deploymentId)
-        if (group?.modelKey !== definition.key) continue
-        group.deployedDefinitionVersion = definition.version
-        groupsByDeployment.delete(definition.deploymentId)
+        const group = groupsByKey.get(definition.key)
+        if (!group) continue
+        const known = group.deployedDefinitionVersion
+        if (known === undefined || known === null || definition.version > known) {
+          group.deployedDefinitionVersion = definition.version
+          if (group.currentRuntimeVersion == null) group.currentRuntimeVersion = definition.version
+        }
       }
       if (!definitions.content.length || (definitions.number + 1) * definitions.size >= definitions.totalElements) return
     }
@@ -1033,10 +1039,14 @@ watch(() => ['drafts', 'create', 'validate', 'deploy', 'delete', 'design'].map(s
 }, { flush: 'sync' })
 onMounted(loadModels)
 onBeforeUnmount(()=>{ disposed=true;requestGeneration++ })
-watch(()=>{
+// 与用户治理（identity-ui user.vue）一致：用值稳定的字符串上下文作 watch 源。
+// 会话再校验会周期性用语义相同的新对象替换 principal，若 watch 源是数组，
+// 每次都会产生新引用而被误判为「授权上下文已变化」，导致内容区无故自动刷新。
+const authorizationContext = computed(() => {
   const principal=useWorkflowHost().getCurrentPrincipal()
-  return [principal?.id,principal?.userId,principal?.activeScopeType,principal?.activeTenantId,principal?.permissionsVersion]
-},()=>{
+  return JSON.stringify([principal?.id,principal?.userId,principal?.activeScopeType,principal?.activeTenantId,principal?.permissionsVersion])
+})
+watch(authorizationContext,()=>{
   requestGeneration++;draftGroups.value=[];modelsLoaded.value=false;expandedGroupKey.value=null
   modelPagination.current=1;modelPagination.total=0
   void loadModels()

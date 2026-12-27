@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const deployMocks = vi.hoisted(() => ({
   getDeployments: vi.fn(),
-  deployProcess: vi.fn(),
 }))
 
 const tenantMocks = vi.hoisted(() => ({
@@ -31,7 +30,7 @@ vi.mock('vue-router', () => ({
 }))
 
 vi.mock('@tiny-platform/workflow-ui/api', () => ({
-  deploymentApi: { getDeployments: deployMocks.getDeployments, deleteDeployment: vi.fn(), deployProcess: deployMocks.deployProcess },
+  deploymentApi: { getDeployments: deployMocks.getDeployments, deleteDeployment: vi.fn() },
 }))
 
 vi.mock('@tiny-platform/ui-infrastructure/utils/debounce', () => ({
@@ -49,6 +48,7 @@ vi.mock('@tiny-platform/workflow-ui/tenant-utils', async (importOriginal) => {
 const PassThrough = defineComponent({ template: '<div><slot /></div>' })
 
 import Deployment from '@tiny-platform/workflow-ui/pages/deployment'
+import { deploymentApi } from '@tiny-platform/workflow-ui/api'
 
 async function flushPromises() {
   await Promise.resolve()
@@ -77,47 +77,16 @@ describe('process Deployment.vue', () => {
     tenantContextMocks.getActiveTenantId.mockReturnValue('9')
   })
 
-  it('does not expose upload or submit it after its display selection is revoked', async () => {
+  it('never exposes the manual upload entry nor reaches the direct deploy endpoint', async () => {
+    // 设计文档 §12.1.1：/process/deploy 已下线，部署写入只走 /process/models/{id}/deploy 治理轨。
+    expect('deployProcess' in deploymentApi).toBe(false)
     const wrapper=shallowMount(Deployment)
     await flushPromises()
-    const submit=wrapper.findComponent({name:'AUpload'}).props('customRequest')
+    expect(wrapper.findComponent({name:'AUpload'}).exists()).toBe(false)
     presentationState.enabled=false
     await flushPromises()
     expect(wrapper.findComponent({name:'AUpload'}).exists()).toBe(false)
-    submit({file:{name:'test.bpmn',text:async()=>'<bpmn/>'}})
-    await flushPromises()
-    expect(deployMocks.deployProcess).not.toHaveBeenCalled()
     expect(deployMocks.getDeployments).toHaveBeenCalled()
-    wrapper.unmount()
-  })
-
-  it('uploads explicit JSON content and enforces the server content limit', async () => {
-    const wrapper=shallowMount(Deployment)
-    await flushPromises()
-    const upload=wrapper.findComponent({ name: 'AUpload' })
-    const before=upload.props('beforeUpload')
-    expect(before({ name: 'test.bpmn', size: 4*1024*1024+1 })).toBe(false)
-    const onSuccess=vi.fn()
-    upload.props('customRequest')({ file: { name: 'test.bpmn', text: async () => '<bpmn/>' }, onSuccess })
-    await flushPromises()
-    expect(deployMocks.deployProcess).toHaveBeenCalledWith({ bpmnXml: '<bpmn/>', name: 'test.bpmn' })
-    expect(onSuccess).toHaveBeenCalled()
-    wrapper.unmount()
-  })
-
-  it('does not submit a pending upload into a changed authority context', async () => {
-    const wrapper=shallowMount(Deployment)
-    await flushPromises()
-    let finish!: (value: string) => void
-    const content=new Promise<string>(resolve => { finish=resolve })
-    const onError=vi.fn()
-    wrapper.findComponent({ name: 'AUpload' }).props('customRequest')({ file: { name: 'test.bpmn', text: () => content }, onError })
-    principal.permissionsVersion++
-    await flushPromises()
-    finish('<bpmn/>')
-    await flushPromises()
-    expect(deployMocks.deployProcess).not.toHaveBeenCalled()
-    expect(onError).toHaveBeenCalled()
     wrapper.unmount()
   })
 
@@ -165,9 +134,8 @@ describe('process Deployment.vue', () => {
           'a-tag': PassThrough,
           'a-typography-text': PassThrough,
           'a-badge': PassThrough,
-          'a-upload': PassThrough,
           VueDraggable: PassThrough,
-          UploadOutlined: PassThrough,
+          InfoCircleOutlined: PassThrough,
           ReloadOutlined: PassThrough,
           DeleteOutlined: PassThrough,
           CloseOutlined: PassThrough,

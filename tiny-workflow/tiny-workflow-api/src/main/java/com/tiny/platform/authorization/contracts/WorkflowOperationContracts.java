@@ -77,7 +77,10 @@ public final class WorkflowOperationContracts implements ExecutionContractProvid
         result.add(new ExecutionContract.Module("workflow-task", List.of(
                 familyChecks(new ExecutionContract("workflow-task", Set.of("workflow-task.claim"), schema10),"workflow-task.claim","approve",result),
                 completionChecks(new ExecutionContract("workflow-task", Set.of("workflow-task.complete"), schema10),result),
-                new ExecutionContract("workflow-task", Set.of("workflow-task.list"), schema10).withPrimaryChecks()
+                new ExecutionContract("workflow-task", Set.of("workflow-task.list"), schema10).withPrimaryChecks(),
+                // Independent lifecycle action: only the current assignee may return a claimed
+                // task to the candidate pool. It carries no business-family approve branch.
+                new ExecutionContract("workflow-task", Set.of("workflow-task.release"), schema10).withPrimaryChecks()
             )));
         result.add(new ExecutionContract.Module("workflow-model", List.of(
                 new ExecutionContract("workflow-model", Set.of("workflow-model.create"), schema11).withPrimaryChecks(),

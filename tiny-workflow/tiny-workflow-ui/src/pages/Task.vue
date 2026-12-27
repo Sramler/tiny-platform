@@ -71,6 +71,16 @@
         </div>
       </div>
 
+      <!-- 收件箱视图：共享待办（可领取的候选池）/ 我的待办（已指派给我）/ 混合待办（两者并集）。
+           选择按用户记住在本地，下次进入沿用；三个视图都按行提供领取、退回、办理。 -->
+      <div v-if="inbox" class="view-tabs-container">
+        <a-tabs v-model:activeKey="view" size="small">
+          <a-tab-pane key="shared" tab="共享待办" />
+          <a-tab-pane key="mine" tab="我的待办" />
+          <a-tab-pane key="mixed" tab="混合待办" />
+        </a-tabs>
+      </div>
+
       <div class="table-container" ref="tableContentRef">
         <div class="table-scroll-container" ref="tableScrollContainerRef">
           <a-table
@@ -114,6 +124,11 @@
                 <a-tag v-else color="orange">未分配</a-tag>
               </template>
 
+              <!-- 持有状态：区分「可领取」「我持有」「他人持有」，退回后行仍留在列表里 -->
+              <template v-if="column.key === 'ownership'">
+                <a-tag :color="ownershipColor(record)">{{ ownershipText(record) }}</a-tag>
+              </template>
+
               <!-- 创建时间 -->
               <template v-if="column.key === 'createTime'">
                 {{ formatDateTime(record.createTime) }}
@@ -138,6 +153,17 @@
                     v-if="hasTaskAction(record, 'claim')"
                   >
                     领取
+                  </a-button>
+
+                  <!-- 退回候选池：只对「我持有」的行出现，后端会再校验一次 -->
+                  <a-button
+                    type="link"
+                    size="small"
+                    danger
+                    @click="confirmRelease(record)"
+                    v-if="hasTaskAction(record, 'release')"
+                  >
+                    退回
                   </a-button>
 
                   <!-- 完成任务 -->
@@ -214,9 +240,9 @@
             </a-form-item>
             <a-form-item label="审批结果">
               <a-radio-group v-model:value="taskForm.result">
-                <a-radio value="approved">同意</a-radio>
-                <a-radio value="rejected">{{ inbox ? '驳回' : '拒绝' }}</a-radio>
-                <a-radio value="returned">退回</a-radio>
+                <a-radio v-for="decision in decisionOptions" :key="decision" :value="decision">
+                  {{ decisionLabel(decision) }}
+                </a-radio>
               </a-radio-group>
             </a-form-item>
             <a-form-item :wrapper-col="{ offset: 6, span: 18 }">
@@ -235,7 +261,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, onBeforeUnmount, nextTick, watch, computed } from 'vue'
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
-import { message } from 'ant-design-vue'
+import { message, Modal } from 'ant-design-vue'
 import type { ColumnsType } from 'ant-design-vue/es/table'
 import {
   UserAddOutlined,
@@ -337,22 +363,84 @@ const query = reactive({
   status: '',
 })
 
-// 任务表单
+// 审批决策的合法值由后端按流程定义下发（task.allowedDecisions），页面不再硬编码决策集。
+// 这里只负责把值翻译成中文；未登记的值直接显示原值，新增决策不必改前端。
+const DECISION_LABELS: Record<string, string> = { APPROVE: '同意', RETURN: '退回' }
+const FALLBACK_DECISIONS = ['APPROVE', 'RETURN']
+const decisionLabel = (value: string) => DECISION_LABELS[value] ?? value
+const decisionOptions = computed<string[]>(() => {
+  const declared = currentTask.value?.allowedDecisions
+  return declared && declared.length > 0 ? declared : FALLBACK_DECISIONS
+})
+const defaultDecision = computed(() => decisionOptions.value[0] ?? 'APPROVE')
+
+// 任务表单。result 的取值只能来自 decisionOptions，即流程定义声明的那套词表。
 const taskForm = reactive({
   comment: '',
-  result: 'approved',
+  result: defaultDecision.value,
 })
 
 const presentation = useWorkflowHost().usePresentation?.(() => useWorkflowHost().getCurrentPrincipal()?.activeScopeType === 'PLATFORM' ? '/platform/process' : '/process/task') ?? { visible: () => false }
 const props = defineProps<{ inbox?: boolean }>()
+// 任务列表页仍按 UI action 判定；收件箱的三个视图按行能力判定，行级授权由后端 allowedActions 给出。
 const mayShow = (action: string) => props.inbox
-  ? action === 'complete'
+  ? ['claim', 'complete', 'release'].includes(action)
   : presentation.visible(`process-task-${action}`)
 
 // 获取认证状态
 const user = computed(() => useWorkflowHost().getCurrentPrincipal())
-function hasTaskAction(task: Task | Record<string, any>, action: 'claim' | 'complete') {
+
+type InboxView = 'shared' | 'mine' | 'mixed'
+type TaskAction = 'claim' | 'complete' | 'release'
+const INBOX_VIEWS: readonly InboxView[] = ['shared', 'mine', 'mixed']
+const VIEW_STORAGE_KEY = 'tiny-workflow:inbox-view'
+const view = ref<InboxView>('mixed')
+
+function viewStorageKey() {
+  return `${VIEW_STORAGE_KEY}:${user.value?.id ?? user.value?.userId ?? 'anonymous'}`
+}
+function isInboxView(value: unknown): value is InboxView {
+  return typeof value === 'string' && (INBOX_VIEWS as readonly string[]).includes(value)
+}
+/** 深链优先，其次是本机记住的偏好，最后落到混合待办。 */
+function resolveInitialView(): InboxView {
+  if (isInboxView(route.query.view)) return route.query.view
+  try {
+    const stored = globalThis.localStorage?.getItem(viewStorageKey())
+    if (isInboxView(stored)) return stored
+  } catch {
+    // 隐私模式下 localStorage 不可用，退回默认视图即可
+  }
+  return 'mixed'
+}
+function persistView(next: InboxView) {
+  try {
+    globalThis.localStorage?.setItem(viewStorageKey(), next)
+  } catch {
+    // 存不下不影响本次使用
+  }
+}
+
+function hasTaskAction(task: Task | Record<string, any>, action: TaskAction) {
   return mayShow(action) && task.allowedActions?.includes(action) === true
+}
+
+/** 退回后行不会消失：它回到候选池，同角色成员都能再看到，所以必须把持有状态摆出来。 */
+function ownershipText(record: Task | Record<string, any>) {
+  const assignee = record.assignee
+  if (!assignee) return '未领取'
+  const me = String(user.value?.id ?? user.value?.userId ?? '')
+  return String(assignee) === me ? '我持有' : `他人持有（${assignee}）`
+}
+function ownershipColor(record: Task | Record<string, any>) {
+  const assignee = record.assignee
+  if (!assignee) return 'orange'
+  const me = String(user.value?.id ?? user.value?.userId ?? '')
+  return String(assignee) === me ? 'blue' : 'default'
+}
+/** 每条任务按自己流程声明的首个决策提交，批量完成不跨流程猜词。 */
+function firstDecisionOf(taskId: string) {
+  return dataSource.value.find(task => task.id === taskId)?.allowedDecisions?.[0] ?? 'APPROVE'
 }
 const canBatchClaim = computed(() => mayShow('batch-claim') && selectedRowKeys.value.length > 0 && selectedRowKeys.value.every(
   id => dataSource.value.some(task => task.id === id && task.allowedActions?.includes('claim'))))
@@ -415,6 +503,11 @@ const columns: ColumnsType<Task> = [
     width: 120,
   },
   {
+    title: '持有状态',
+    key: 'ownership',
+    width: 130,
+  },
+  {
     title: '状态',
     dataIndex: 'status',
     key: 'status',
@@ -441,13 +534,13 @@ const columns: ColumnsType<Task> = [
   {
     title: '操作',
     key: 'action',
-    width: 200,
+    width: 240,
     fixed: 'right' as const,
   },
 ]
 
 const visibleColumns = computed(() => props.inbox
-  ? columns.filter(column => ['name', 'priority', 'createTime', 'dueDate', 'action'].includes(String(column.key)))
+  ? columns.filter(column => ['name', 'priority', 'ownership', 'createTime', 'dueDate', 'action'].includes(String(column.key)))
   : columns)
 
 // 行选择配置
@@ -466,8 +559,8 @@ let taskRequestGeneration = 0
 let disposed = false
 async function fetchTasks() {
   if (disposed) return
-  const assignee = props.inbox ? (user.value?.id ?? user.value?.userId) : query.assignee
-  if (props.inbox && assignee == null) return
+  // 收件箱按视图取行，不再靠 assignee/status 推断；任务列表页保持原有筛选。
+  if (props.inbox && (user.value?.id ?? user.value?.userId) == null) return
   const generation = ++taskRequestGeneration
   loading.value = true
   dataSource.value = []
@@ -477,8 +570,9 @@ async function fetchTasks() {
     const result = await taskApi.getTasks({
       name: query.name || undefined,
       processInstanceId: props.inbox ? undefined : query.processInstanceId || undefined,
-      assignee: assignee ? String(assignee) : undefined,
-      status: props.inbox ? 'assigned' : query.status === 'assigned' || query.status === 'unassigned' ? query.status : undefined,
+      assignee: props.inbox ? undefined : query.assignee || undefined,
+      status: props.inbox ? undefined : query.status === 'assigned' || query.status === 'unassigned' ? query.status : undefined,
+      view: props.inbox ? view.value : undefined,
       page: pagination.value.current - 1,
       size: pagination.value.pageSize,
     })
@@ -514,6 +608,13 @@ async function handleReset() {
   await fetchTasks()
 }
 
+/** 后端拒绝时把原因带出来；领取冲突最常见的原因是别人先一步领走了。 */
+function taskErrorText(error: unknown, fallback: string) {
+  const response = (error as { response?: { data?: { error?: string; message?: string } } })?.response
+  const detail = response?.data?.error || response?.data?.message
+  return detail ? `${fallback}：${detail}` : fallback
+}
+
 // 领取任务
 async function claimTask(task: Task | Record<string, any>) {
   if (!hasTaskAction(task, 'claim')) return
@@ -525,8 +626,38 @@ async function claimTask(task: Task | Record<string, any>) {
     await fetchTasks()
   } catch (error) {
     console.error('领取任务失败:', error)
-    message.error('领取任务失败')
+    message.error(taskErrorText(error, '领取任务失败，该任务可能已被他人领取'))
+    // 冲突后必须刷新：行上的能力已经变了，继续显示旧按钮只会诱导重复点击。
+    if (!disposed) await fetchTasks()
   }
+}
+
+// 退回候选池
+async function releaseTask(task: Task | Record<string, any>) {
+  if (!hasTaskAction(task, 'release')) return
+  const generation = taskRequestGeneration
+  try {
+    await taskApi.releaseTask(task.id)
+    if (disposed || generation !== taskRequestGeneration) return
+    message.success('任务已放回候选池')
+    await fetchTasks()
+  } catch (error) {
+    console.error('退回任务失败:', error)
+    message.error(taskErrorText(error, '退回任务失败'))
+    if (!disposed) await fetchTasks()
+  }
+}
+
+function confirmRelease(task: Task | Record<string, any>) {
+  if (!hasTaskAction(task, 'release')) return
+  Modal.confirm({
+    title: '退回这条待办？',
+    content: '退回后任务回到候选池，同角色的其他成员可以领取；弹窗里未提交的办理意见会丢失。',
+    okText: '退回',
+    okType: 'danger',
+    cancelText: '取消',
+    onOk: () => releaseTask(task),
+  })
 }
 
 // 完成任务
@@ -555,9 +686,9 @@ async function completeTask(task: Task | Record<string, any>) {
 function viewTaskDetail(task: Task | Record<string, any>) {
   currentTask.value = task as Task
   showTaskDetail.value = true
-  // 重置表单
+  // 重置表单：默认选中流程声明的首个决策
   taskForm.comment = ''
-  taskForm.result = 'approved'
+  taskForm.result = defaultDecision.value
 }
 
 // 查看流程实例
@@ -575,7 +706,7 @@ async function runSelectedTasks(action: 'claim' | 'complete') {
     for (const taskId of ids) {
       if (disposed || generation !== taskRequestGeneration || !mayShow(`batch-${action}`)) throw new Error('授权视图已变化')
       if (action === 'claim') await taskApi.claimTask(taskId)
-      else await taskApi.completeTask({ taskId, variables: { result: 'approved' } })
+      else await taskApi.completeTask({ taskId, variables: { result: firstDecisionOf(taskId) } })
       succeeded++
     }
     if (!disposed && generation === taskRequestGeneration) message.success(`已处理 ${succeeded} 个任务`)
@@ -800,6 +931,9 @@ onMounted(async () => {
   console.log('任务页面组件挂载，开始获取任务数据')
   await syncActiveTenantContextToRoute(resolveInitialActiveTenantId())
 
+  // 视图偏好必须在取数前定下来，否则会用默认视图取一次再切。
+  if (props.inbox) view.value = resolveInitialView()
+
   // 先获取用户信息，再获取任务数据
   await fetchTasks()
 
@@ -842,6 +976,16 @@ watch(
     updateTableBodyHeight()
   },
 )
+
+// 切视图等于换了一整个列表：回到第一页、收起弹窗、清掉勾选，再重新取数。
+watch(view, (next) => {
+  persistView(next)
+  showTaskDetail.value = false
+  currentTask.value = null
+  selectedRowKeys.value = []
+  pagination.value.current = 1
+  void fetchTasks()
+})
 </script>
 
 <style scoped>
@@ -883,6 +1027,15 @@ watch(
   flex-direction: column;
   flex: 1;
   min-height: 0;
+}
+
+.view-tabs-container {
+  padding: 0 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.view-tabs-container :deep(.ant-tabs-nav) {
+  margin-bottom: 0;
 }
 
 .table-scroll-container {

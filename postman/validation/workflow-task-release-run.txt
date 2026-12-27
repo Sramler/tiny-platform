@@ -1,0 +1,120 @@
+Running your collection...
+postman
+
+tiny-platform · 工作流任务取消领取（release）运行时用例
+
+Folder A0 · 前置：匿名探测与平台会话
+Sub-folder A0-1 匿名 POST release（无会话、无 CSRF）→ 通用 403，路由已注册
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [403 Forbidden, 813 B, 22 ms]
+  Pass  匿名请求被拒绝且端点存在（非 404）
+  Pass  通用 403 不带 PBAC 业务码（安全链先于控制器）
+
+Sub-folder A0-2 GET /csrf（登录前，建立同源 Cookie）
+
+  GET http://localhost:9000/csrf [200 OK, 1.47 KB, 36 ms]
+  Pass  CSRF 端点返回 token 与 header 名
+
+Sub-folder A0-3 POST /login（平台账号，302 无 error）
+
+  POST http://localhost:9000/login [302 Found, 800 B, 279 ms]
+  Pass  登录返回 302 且未跳转错误页
+
+Sub-folder A0-4 GET /csrf（登录后刷新 token）
+
+  GET http://localhost:9000/csrf [200 OK, 1.95 KB, 34 ms]
+  Pass  登录后 CSRF 可用
+
+Sub-folder A0-5 GET /sys/users/current（确认平台作用域与未授权）
+
+  GET http://localhost:9000/sys/users/current [200 OK, 2.69 KB, 93 ms]
+  Pass  会话已建立且为平台作用域
+  Pass  当前主体未被授予 workflow:task:release（632 不预置授权）
+
+Folder A1 · 门禁与契约（632 核心）
+Sub-folder A1-1 已登录 + 有效 CSRF，无授权 → 结构化 403 / code 40301
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [403 Forbidden, 2.14 KB, 99 ms]
+  Pass  返回 application/problem+json 的结构化 403
+  Pass  拒绝原因是缺少原生工作流授权（证明已进入 PBAC 执行点，非空 403）
+  Pass  path 精确回显 release 路由
+
+Sub-folder A1-2 已登录但缺 CSRF → 通用 403（安全链拦截）
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [403 Forbidden, 744 B, 13 ms]
+  Pass  缺 CSRF 被安全链拒绝，不进入 PBAC 执行点
+
+Sub-folder A1-3 不存在的 taskId → 同样 40301（门禁先于业务，不泄露任务存在性）
+
+  POST http://localhost:9000/process/task/ZZZ-NOT-EXIST-9999/release [403 Forbidden, 2.1 KB, 122 ms]
+  Pass  虚构 taskId 也被同一门禁拒绝
+
+Sub-folder A1-4 GET 方法（未注册的 HTTP 动词）→ 403 空 body
+
+  GET http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [403 Forbidden, 1.89 KB, 98 ms]
+  Pass  仅 POST 被注册，GET 不映射到任何控制器
+
+Sub-folder A1-5 携带 X-Idempotency-Key → 授权结论不变
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/release [403 Forbidden, 2.14 KB, 124 ms]
+  Pass  幂等键不改变 PBAC 拒绝结论
+
+Folder A2 · 对照：同构 claim 门禁与已下线的兼容部署入口
+Sub-folder A2-1 POST /claim（对照）→ 同构结构化 403 / code 40301
+
+  POST http://localhost:9000/process/task/346a1169-43c9-11f1-ab37-c6ae64fb20fb/claim [403 Forbidden, 2.13 KB, 123 ms]
+  Pass  release 与 claim 走同一执行点门禁形态
+
+Sub-folder A2-2 POST /process/deploy（退役兼容端点对照）→ 空 403，未随 632 复活
+
+  POST http://localhost:9000/process/deploy [403 Forbidden, 1.89 KB, 84 ms]
+  Pass  兼容部署入口仍为控制器前拒绝的空 403
+
+Folder A3 · 注销与会话失效
+Sub-folder A3-1 POST /auth/logout → 302
+
+  POST http://localhost:9000/auth/logout [302 Found, 791 B, 30 ms]
+  Pass  注销返回导航响应
+
+Sub-folder A3-2 注销后 GET /sys/users/current → 401
+
+  GET http://localhost:9000/sys/users/current [401 Unauthorized, 1.51 KB, 48 ms]
+  Pass  旧会话不可继续读取当前账号
+
+Folder B · 正向 E2E（需先经角色治理轨授权，默认跳过）
+Sub-folder B-1 claim 领取候选任务（前置造数）
+
+
+Sub-folder B-2 POST release 放回候选池 → 200 success/message
+
+
+Sub-folder B-3 重新查询任务列表，确认已不在本人已指派待办
+
+
+-----------------------------------------------------------------------
+|                         |            executed |              failed |
+--------------------------+---------------------+----------------------
+|              iterations |                   1 |                   0 |
+--------------------------+---------------------+----------------------
+|                requests |                  14 |                   0 |
+--------------------------+---------------------+----------------------
+|            test-scripts |                  14 |                   0 |
+--------------------------+---------------------+----------------------
+|      prerequest-scripts |                  10 |                   0 |
+--------------------------+---------------------+----------------------
+|              assertions |                  18 |                   0 |
+-----------------------------------------------------------------------
+| total run duration: 1443 ms                                         |
+-----------------------------------------------------------------------
+| total data received: 2.93 KB (approx)                               |
+-----------------------------------------------------------------------
+| average response time: 86 ms [min: 13 ms, max: 279 ms, s.d.: 65 ms] |
+-----------------------------------------------------------------------
+Publishing run details to postman cloud is currently supported only for collections specified via postman collection id or collections belonging to git linked APIs
+Refer: https://go.pstmn.io/postman-cli-faq
+
+A new version of Postman CLI is available (v1.97.3). Refer https://go.pstmn.io/cli-release-notes for changelogs.
+To update your Postman CLI, run:
+
+postman update
+

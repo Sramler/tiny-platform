@@ -38,7 +38,7 @@ class WorkflowAutoConfigurationTest {
       .withBean(com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore.class,
           () -> mock(com.tiny.platform.accesscontrol.infrastructure.jpa.pbac.JdbcPolicyReleaseStore.class))
       .withBean(com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry.class,
-          () -> ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-task.claim","workflow-task.complete","workflow-task.list")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()))
+          () -> ExecutionContract.materialize(com.tiny.platform.accesscontrol.domain.pbac.OperationContracts.forExecutionPoints(java.util.Set.of("workflow-task.claim","workflow-task.complete","workflow-task.list","workflow-task.release")),com.tiny.platform.testsupport.OperationConfigurationFixture.load()))
       .withBean(com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditService.class,
           () -> mock(com.tiny.platform.infrastructure.auth.audit.service.AuthorizationAuditService.class))
       .withBean(tools.jackson.databind.ObjectMapper.class, tools.jackson.databind.ObjectMapper::new);
@@ -51,6 +51,7 @@ class WorkflowAutoConfigurationTest {
       assertThat(context).hasSingleBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowInstanceStateExecutor.class);
       assertThat(context).hasSingleBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowInstanceQueryExecutor.class);
       assertThat(context).hasSingleBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskClaimExecutor.class);
+      assertThat(context).hasSingleBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskReleaseExecutor.class);
       assertThat(context).hasSingleBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskCompletionExecutor.class);
       assertThat(context).hasSingleBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskQueryExecutor.class);
     });
@@ -65,6 +66,7 @@ class WorkflowAutoConfigurationTest {
           assertThat(context).doesNotHaveBean(ProcessEngineService.class);
           assertThat(context).doesNotHaveBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowInstanceStateExecutor.class);
           assertThat(context).doesNotHaveBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskClaimExecutor.class);
+          assertThat(context).doesNotHaveBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskReleaseExecutor.class);
           assertThat(context).doesNotHaveBean(com.tiny.platform.workflow.camunda7.pbac.WorkflowTaskQueryExecutor.class);
         });
   }

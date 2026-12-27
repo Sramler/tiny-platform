@@ -63,6 +63,24 @@ final class WorkflowScopeAuthority {
             throw new AccessDeniedException("Current native workflow authority required", denied);
         }
     }
+
+    /**
+     * Same fenced sources as {@link #execute} without running a command, so a caller that must
+     * merge this authority with an additional source (the shared inbox unions the role-permission
+     * pool with the role-candidate pool) can still take the fence verdict on its own.
+     * A denial stays a denial: callers may drop these grants, never substitute them.
+     */
+    Sources sourcesFor(Subject subject,String action,String resource){
+        try {
+            if(subject.tenant()==null){
+                if(platform==null)throw new AccessDeniedException("Platform workflow authority is unavailable");
+                return platform.execute(subject.actor(),action,current->new Sources(grants(subject,action,resource),current.validUntil()));
+            }
+            return tenant.execute(subject.actor(),subject.tenant(),action,current->new Sources(grants(subject,action,resource),current.validUntil()));
+        } catch (JdbcTenantRoleGrantFence.SourceRejected | JdbcPlatformRoleGrantFence.SourceRejected denied) {
+            throw new AccessDeniedException("Current native workflow authority required", denied);
+        }
+    }
     <T> T business(Subject subject,String definitionId,String instanceId,
             com.tiny.platform.workflow.api.WorkflowBusinessDomainCommands.Phase phase,
             org.springframework.jdbc.core.JdbcTemplate jdbc,com.tiny.platform.accesscontrol.domain.pbac.OperationRegistry registry,

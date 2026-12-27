@@ -1,0 +1,271 @@
+{
+  "info": {
+    "name": "tiny-platform · 工作流任务领取/退回（claim → release）正向 E2E",
+    "description": "632-workflow-task-release 的完整 API 全流程回归：平台会话 → 授权前置校验 → 发现可领取任务 → claim → 校验 ASSIGNEE_ → release → 校验回池 → 重复操作拒绝 → 再领 → 最终复原。独立的验证集合，不参与 scripts/postman/sync.sh 的生成资产同步。凭据仅放在本地 0600 临时环境文件与空 Cookie jar，跑完删除，不入库。授权前置由角色治理轨 PUT /sys/roles/{roleId}/permission-grants 补入（恒真 condition + grant: 回执），本集合只做只读校验，不改写治理态。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "csrfToken", "value": "" },
+    { "key": "taskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "A0 · 平台会话与授权前置",
+      "item": [
+        {
+          "name": "1. GET /csrf（匿名取 token）",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/csrf" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('CSRF 端点返回 headerName 与 token', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var b = pm.response.json();",
+            "  pm.expect(b.headerName).to.be.a('string').and.not.empty;",
+            "  pm.expect(b.token).to.be.a('string').and.not.empty;",
+            "  pm.collectionVariables.set('csrfHeader', b.headerName);",
+            "  pm.collectionVariables.set('csrfToken', b.token);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "2. POST /login（平台账号）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "body": { "mode": "urlencoded", "urlencoded": [
+              { "key": "username", "value": "{{username}}", "type": "text" },
+              { "key": "password", "value": "{{password}}", "type": "text" }
+            ] },
+            "url": "{{baseUrl}}/login"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('平台登录成功（302 重定向）', function () {",
+            "  pm.expect(pm.response.code).to.be.oneOf([302, 303]);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "3. GET /csrf（登录后刷新 token）",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/csrf" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('会话内 token 可刷新', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.collectionVariables.set('csrfToken', pm.response.json().token);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "4. GET /sys/users/current（平台作用域核对）",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/sys/users/current" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('当前主体为平台作用域且是预期账号', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var b = pm.response.json();",
+            "  pm.expect(String(b.id)).to.eql(String(pm.environment.get('actorId')));",
+            "  pm.expect(b.activeScopeType).to.eql('PLATFORM');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "5. GET 角色授权前置（release 已由治理轨补齐）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sys/roles/{{roleId}}/permission-grants/{{permissionId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('release 授权已生效且条件通用恒真', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var b = pm.response.json();",
+            "  pm.expect(b.revision).to.not.eql('ABSENT');",
+            "  pm.expect(b.resourceType).to.eql('workflow-task');",
+            "  pm.expect(b.conditionDocument).to.include('constant');",
+            "  pm.expect(b.conditionDocument).to.include('true');",
+            "});",
+            "pm.test('执行点属性表包含 628 引入的 taskId', function () {",
+            "  var names = (pm.response.json().attributes || []).map(function (a) { return a.name; });",
+            "  pm.expect(names).to.include('taskId');",
+            "  pm.expect(names).to.include('assigneeId');",
+            "});"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "A1 · 任务发现",
+      "item": [
+        {
+          "name": "1. GET /process/tasks 并选出未领取任务",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/process/tasks?page=0&size=5" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('任务列表可读且存在可领取任务', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var body = pm.response.json();",
+            "  pm.expect(body.content).to.be.an('array');",
+            "  var t = body.content.find(function (x) { return (x.allowedActions || []).indexOf('claim') >= 0; });",
+            "  pm.expect(t, '至少一条 allowedActions 含 claim').to.not.be.undefined;",
+            "  pm.expect(t.assignee).to.eql('');",
+            "  pm.collectionVariables.set('taskId', t.id);",
+            "});"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "A2 · 正向 E2E：领取 → 退回 → 再领 → 复原",
+      "item": [
+        {
+          "name": "1. POST /claim（领取成功）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/claim"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('领取返回 200 与成功消息', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var b = pm.response.json();",
+            "  pm.expect(b.success).to.eql(true);",
+            "  pm.expect(b.message).to.eql('任务已领取');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "2. GET /process/tasks（ASSIGNEE_ 已写回）",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/process/tasks?page=0&size=5" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('任务已指派给当前账号且不再可领取', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var id = pm.collectionVariables.get('taskId');",
+            "  var t = pm.response.json().content.find(function (x) { return x.id === id; });",
+            "  pm.expect(t).to.not.be.undefined;",
+            "  pm.expect(t.assignee).to.eql(String(pm.environment.get('actorId')));",
+            "  pm.expect(t.allowedActions).to.not.include('claim');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "3. POST /claim（重复领取被拒绝）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/claim"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('重复领取返回结构化 403', function () {",
+            "  pm.response.to.have.status(403);",
+            "  var b = pm.response.json();",
+            "  pm.expect(b.code).to.eql(40301);",
+            "  pm.expect(b.detail).to.include('unassigned');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "4. POST /release（退回候选池成功）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/release"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('退回返回 200 与「任务已放回候选池」', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var b = pm.response.json();",
+            "  pm.expect(b.success).to.eql(true);",
+            "  pm.expect(b.message).to.eql('任务已放回候选池');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "5. GET /process/tasks（ASSIGNEE_ 已清空、可再领取）",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/process/tasks?page=0&size=5" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('任务回到候选池', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var id = pm.collectionVariables.get('taskId');",
+            "  var t = pm.response.json().content.find(function (x) { return x.id === id; });",
+            "  pm.expect(t).to.not.be.undefined;",
+            "  pm.expect(t.assignee).to.eql('');",
+            "  pm.expect(t.allowedActions).to.include('claim');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "6. POST /release（无指派时重复退回被拒绝）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/release"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('非当前指派人退回返回结构化 403', function () {",
+            "  pm.response.to.have.status(403);",
+            "  var b = pm.response.json();",
+            "  pm.expect(b.code).to.eql(40301);",
+            "  pm.expect(b.detail).to.include('current assignee');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "7. POST /claim（回池后可再次领取）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/claim"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('回池后再次领取成功', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().success).to.eql(true);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "8. POST /release（最终复原为未领取）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "url": "{{baseUrl}}/process/task/{{taskId}}/release"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('最终复原成功', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().success).to.eql(true);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "9. GET /process/tasks（确认闭环后状态复原）",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/process/tasks?page=0&size=5" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('全流程结束后任务仍未领取', function () {",
+            "  pm.response.to.have.status(200);",
+            "  var id = pm.collectionVariables.get('taskId');",
+            "  var t = pm.response.json().content.find(function (x) { return x.id === id; });",
+            "  pm.expect(t).to.not.be.undefined;",
+            "  pm.expect(t.assignee).to.eql('');",
+            "  pm.expect(t.allowedActions).to.include('claim');",
+            "});"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "A3 · 注销",
+      "item": [
+        {
+          "name": "1. POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-XSRF-TOKEN", "value": "{{csrfToken}}", "type": "text" }],
+            "url": "{{baseUrl}}/auth/logout"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('注销重定向', function () {",
+            "  pm.expect(pm.response.code).to.be.oneOf([302, 303, 200, 204]);",
+            "});"
+          ] } }]
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class OperationContractOwnershipTest {
-    // Migrations 513, 521, 525, 534, 538 and 541 register separate actions after the frozen snapshot.
+    // Migrations 513, 521, 525, 534, 538, 541 and 632 register separate actions after the frozen snapshot.
     private static final Map<String, String> NEW_ACTION_POINTS = Map.ofEntries(
         Map.entry("scheduling:result:discard", "tenant.scheduling.execution.discard-result"),
         Map.entry("platform:scheduling:result:discard", "platform.scheduling.execution.discard-result"),
@@ -27,7 +27,8 @@ class OperationContractOwnershipTest {
         Map.entry("platform:tenant:membership:join", "platform-tenant-membership.join"),
         Map.entry("platform:tenant:membership:remove", "platform-tenant-membership.remove"),
         Map.entry("identity:membership:invite", "tenant-membership.invite"),
-        Map.entry("identity:membership:accept", "tenant-membership.invitation.accept"));
+        Map.entry("identity:membership:accept", "tenant-membership.invitation.accept"),
+        Map.entry("workflow:task:release", "workflow-task.release"));
 
     private static final Map<String, String> ADDED_BINDINGS = Map.of(
         "platform:identity:update", "identity.global.edit-read",
@@ -72,6 +73,9 @@ class OperationContractOwnershipTest {
         OperationContracts.validate(configured);
         var actual = new HashMap<String, String>();
         var exportOwner = new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "ownerId");
+        // 628 adds the trusted taskId fact to every workflow-task action after the frozen
+        // evidence snapshot; keep the frozen comparison free of that reviewed migration.
+        var workflowTaskId = new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "taskId");
         int exportTaskQueries = 0;
         for (var op : configured.operations()) {
             boolean exportTaskQuery = "export-task".equals(op.resourceType());
@@ -79,8 +83,10 @@ class OperationContractOwnershipTest {
                 exportTaskQueries++;
                 assertEquals(AttributeSchema.Type.TEXT, op.attributeSchema().attributes().get(exportOwner));
             }
+            boolean workflowTaskQuery = "workflow-task".equals(op.resourceType());
             var attrs = op.attributeSchema().attributes().entrySet().stream()
                     .filter(e -> !exportTaskQuery || !e.getKey().equals(exportOwner))
+                    .filter(e -> !workflowTaskQuery || !e.getKey().equals(workflowTaskId))
                     .map(e -> e.getKey().toString() + "=" + e.getValue()).sorted().toList();
             actual.put(op.action(), op.action() + "\t" + op.resourceType() + "\t"
                     + op.executionPoints().stream().sorted().toList() + "\t" + attrs);
@@ -106,7 +112,7 @@ class OperationContractOwnershipTest {
     @Test void installedProvidersOwnUniquePointsAndUseCurrentConfiguredMappings() throws Exception {
         var original = com.tiny.platform.testsupport.OperationConfigurationFixture.load();
         OperationContracts.validate(original);
-        assertEquals(426, original.operations().size(), "Fresh-install operation definitions");
+        assertEquals(427, original.operations().size(), "Fresh-install operation definitions");
         assertEquals(232, original.tenantTemplateActions().size(), "Fresh-install tenant template eligibility");
         var exportOwner = new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "ownerId");
         for (String point : List.of("platform.export.task.list", "platform.export.task.read",
