@@ -89,6 +89,4 @@ databaseChangeLog:
       file: ../changelog/628-workflow-task-id-attribute.yaml
       relativeToChangelogFile: true
 
-  - include:
-      file: ../changelog/629-platform-inbox-entry.yaml
-      relativeToChangelogFile: true
+  # 629 updates existing customer menus only. The empty baseline has no menu carriers.

@@ -62,7 +62,7 @@ public final class CrudEditActionMigration implements CustomTaskChange {
         long epoch = jdbc.queryForObject("SELECT epoch FROM pbac_policy_head WHERE id=1 FOR UPDATE", Long.class);
         var head = jdbc.queryForMap("SELECT revision,digest FROM operation_configuration_head WHERE id=1 AND enabled=TRUE FOR UPDATE");
         long revision = ((Number) head.get("revision")).longValue();
-        var originalRegistry = configuration.readInExistingJdbcTransaction();
+        var originalRegistry = configuration.readForCrudMigration();
         var releases = jdbc.queryForList("SELECT document,digest FROM pbac_policy_release WHERE epoch=? FOR SHARE", epoch);
         PolicyRelease original = null;
         if (epoch != 0) {
@@ -126,7 +126,7 @@ public final class CrudEditActionMigration implements CustomTaskChange {
         String digest = ConfiguredActionAuthorizationMigration.digest(jdbc, next);
         require(jdbc.update("UPDATE operation_configuration_head SET revision=?,digest=? WHERE id=1 AND revision=? AND digest=?",
             next, digest, revision, head.get("digest")) == 1, "Operation head changed");
-        var registry = configuration.readInExistingJdbcTransaction();
+        var registry = configuration.readForCrudMigration();
         long successorEpoch = epoch;
         if (original != null) {
             var successor = new PolicyRelease(Math.addExact(epoch, 1), original.policies().stream().map(policy -> rename(policy, actions)).toList(),

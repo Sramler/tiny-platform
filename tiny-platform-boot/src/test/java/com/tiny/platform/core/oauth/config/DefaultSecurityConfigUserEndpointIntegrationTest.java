@@ -222,9 +222,46 @@ class DefaultSecurityConfigUserEndpointIntegrationTest {
  private static String version(Long tenant){return (tenant==null?"c":tenant==1L?"a":"b").repeat(64);}
  private MultiFactorAuthenticationToken authentication(Long tenant){var proof=NativeAuthenticationUnitFixture.proof(7L,tenant,"FACTOR_PASSWORD");var authorities=AuthenticationFactorAuthorities.recordVerifiedFactors(List.of(),List.of(proof));var token=new MultiFactorAuthenticationToken("alice",null,MultiFactorAuthenticationToken.AuthenticationProviderType.LOCAL,Set.of(MultiFactorAuthenticationToken.AuthenticationFactorType.PASSWORD),authorities);token.setDetails(new SecurityUser(7L,tenant,"alice",null,List.of(),Set.of(),true,true,true,true,"perm-v1"));var until=CLOCK.instant().plusSeconds(300);token.setOriginalAuthentication(new VerifiedCredentialContext.Snapshot(7L,tenant,tenant==null?"PLATFORM":"TENANT",tenant,version(tenant),Instant.EPOCH,until,until,List.of(proof),VerifiedCredentialContext.Kind.REQUEST));return token;}
  private MockHttpSession session(Long tenant){var session=new MockHttpSession();var auth=authentication(tenant);NativeAuthenticationUnitFixture.stamp(session,auth);session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,new SecurityContextImpl(auth));return session;}
+ @Test void numberingAccessTokenCannotReadPlatformUser() throws Exception {
+  var original = authentication(1L).getOriginalAuthentication();
+  String token = signed(original, original.scopeId(), Map.of("aud", List.of(NativeAccessTokenAudience.NUMBERING)));
+  mvc.perform(get("/sys/users/current").header("Authorization", "Bearer " + token))
+      .andExpect(status().isUnauthorized());
+ }
+ @Test void genericJwtCannotActAsPlatformAccessToken() throws Exception {
+  var original = authentication(1L).getOriginalAuthentication();
+  String token = signed(original, original.scopeId(), Map.of(), "JWT");
+  mvc.perform(get("/sys/users/current").header("Authorization", "Bearer " + token))
+      .andExpect(status().isUnauthorized());
+ }
  private String signed(VerifiedCredentialContext.Snapshot original){return signed(original,original.scopeId());}
  private String signed(VerifiedCredentialContext.Snapshot original,Long declaredScopeId){return signed(original,declaredScopeId,Map.of());}
- private String signed(VerifiedCredentialContext.Snapshot original,Long declaredScopeId,Map<String,Object> accessClaims){var factors=original.originalFactors().stream().map(proof->Map.<String,Object>of("authority",proof.factorAuthority(),"verifiedAt",proof.verifiedAt().toString(),"credentialId",Long.toString(proof.credentialId()),"credentialGeneration",Long.toString(proof.credentialGeneration()),"realmKey",proof.realm().key(),"verificationOrigin",VerifiedJwtFactorClaims.encodeOrigin(proof.verificationOrigin()))).toList();var claims=JwtClaimsSet.builder().issuer("https://owned-http.example").subject("opaque-public-sub-for-7").issuedAt(CLOCK.instant().truncatedTo(java.time.temporal.ChronoUnit.SECONDS)).expiresAt(original.authenticationUntil()).claim("userId",7L).claim("username","alice").claim("activeScopeType",original.scopeType()).claims(values -> { if(original.tenantId()!=null)values.put("activeTenantId",original.tenantId());if(declaredScopeId!=null)values.put("activeScopeId",declaredScopeId); }).claim("permissionsVersion","perm-v1").claim("tokenSecurityVersion",original.tokenSecurityVersion()).claim("tokenNotBefore",original.tokenNotBefore().toString()).claim("verified_factors",factors).claims(values->values.putAll(accessClaims)).build();return encoder.encode(JwtEncoderParameters.from(JwsHeader.with(SignatureAlgorithm.RS256).keyId("owned-http-key").build(),claims)).getTokenValue();}
+ private String signed(VerifiedCredentialContext.Snapshot original, Long declaredScopeId, Map<String,Object> accessClaims) {
+  return signed(original, declaredScopeId, accessClaims, NativeAccessTokenAudience.JWT_TYPE);
+ }
+ private String signed(VerifiedCredentialContext.Snapshot original, Long declaredScopeId, Map<String,Object> accessClaims, String type) {
+  var factors = original.originalFactors().stream().map(proof -> Map.<String,Object>of(
+      "authority", proof.factorAuthority(), "verifiedAt", proof.verifiedAt().toString(),
+      "credentialId", Long.toString(proof.credentialId()),
+      "credentialGeneration", Long.toString(proof.credentialGeneration()),
+      "realmKey", proof.realm().key(),
+      "verificationOrigin", VerifiedJwtFactorClaims.encodeOrigin(proof.verificationOrigin()))).toList();
+  var claims = JwtClaimsSet.builder().audience(List.of(NativeAccessTokenAudience.PLATFORM))
+      .issuer("https://owned-http.example").subject("opaque-public-sub-for-7")
+      .issuedAt(CLOCK.instant().truncatedTo(java.time.temporal.ChronoUnit.SECONDS))
+      .expiresAt(original.authenticationUntil())
+      .claim("userId", 7L).claim("username", "alice").claim("activeScopeType", original.scopeType())
+      .claims(values -> {
+       if (original.tenantId() != null) values.put("activeTenantId", original.tenantId());
+       if (declaredScopeId != null) values.put("activeScopeId", declaredScopeId);
+      })
+      .claim("permissionsVersion", "perm-v1").claim("tokenSecurityVersion", original.tokenSecurityVersion())
+      .claim("tokenNotBefore", original.tokenNotBefore().toString()).claim("verified_factors", factors)
+      .claims(values -> values.putAll(accessClaims)).build();
+  var header = JwsHeader.with(SignatureAlgorithm.RS256).type(type)
+      .keyId("owned-http-key").build();
+  return encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
+ }
  @SpringBootConfiguration @org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
  @Import({DefaultSecurityConfig.class,AdmissionProbeController.class,UserController.class,SecurityController.class,NativeIdentityExceptionHandler.class,org.springframework.boot.http.converter.autoconfigure.HttpMessageConvertersAutoConfiguration.class,org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration.class})
  static class SecurityTestApp {
@@ -259,7 +296,10 @@ class DefaultSecurityConfigUserEndpointIntegrationTest {
   @Bean UserSessionService sessions(){var service=mock(UserSessionService.class);when(service.registerOrTouch(any())).thenReturn(UserSessionState.ACTIVE);return service;}
   @Bean UserSessionActivityFilter activity(UserSessionService sessions){return new UserSessionActivityFilter(sessions);}
   @Bean RSAKey ownedKey()throws Exception{var generator=java.security.KeyPairGenerator.getInstance("RSA");generator.initialize(2048);var pair=generator.generateKeyPair();return new RSAKey.Builder((java.security.interfaces.RSAPublicKey)pair.getPublic()).privateKey((java.security.interfaces.RSAPrivateKey)pair.getPrivate()).keyID("owned-http-key").build();}
-  @Bean JwtDecoder decoder(RSAKey key)throws Exception{return NimbusJwtDecoder.withPublicKey(key.toRSAPublicKey()).signatureAlgorithm(SignatureAlgorithm.RS256).build();}
+  @Bean JwtDecoder decoder(RSAKey key) {
+   return new AuthorizationServerConfig(new ClientProperties(), cors())
+       .jwtDecoder(new ImmutableJWKSet<>(new JWKSet(key.toPublicJWK())));
+  }
   @Bean JwtEncoder encoder(RSAKey key){return new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(key)));}
  }
 }
