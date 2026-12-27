@@ -51,6 +51,20 @@ function buildTenantListResponse() {
 }
 
 async function mockAuthenticatedApis(page: Page, permissions: string[]) {
+  // The dashboard also subscribes to authorization changes and renders the personal inbox.
+  await page.route('**/self/authorization/events', route => route.fulfill({ status: 204 }))
+  await page.route('**/sys/navigation/ui-actions?pagePath=%2Fplatform%2Fprocess', route => route.fulfill({
+    json: {
+      actorId: 1, tenantId: null, policyEpoch: 1, items: [],
+      validUntil: new Date(Date.now() + 120_000).toISOString(),
+    },
+  }))
+  await page.route('**/process/tasks?**', route => {
+    const params = new URL(route.request().url()).searchParams
+    if (params.get('assignee') !== '1' || params.get('status') !== 'assigned') return route.fallback()
+    return route.fulfill({ json: { content: [], totalElements: 0, number: 0, size: 10 } })
+  })
+
   const metricsRequestUrls: string[] = []
   page.on('request', request => {
     if (new URL(request.url()).pathname.startsWith('/metrics/idempotent')) {

@@ -91,6 +91,12 @@ class StandaloneNumberingApplicationMySqlIT {
                     runner.setChangeExecListener(new liquibase.changelog.visitor.AbstractChangeExecListener(){
                         @Override public void ran(liquibase.changelog.ChangeSet change,liquibase.changelog.DatabaseChangeLog log,
                                 liquibase.database.Database database,liquibase.changelog.ChangeSet.ExecType result){
+                            if ("614-oidc-freeze-issued-subjects".equals(change.getId()) && result==liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
+                                NumberingHistorical493Fixture.restoreV614ClientKey(jdbc);
+                            }
+                            if ("621-native-export-delivery-lifecycle".equals(change.getId()) && result==liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
+                                NumberingHistorical493Fixture.seedSchedulingAndWorkflowPrerequisites(jdbc);
+                            }
                             if("462-resource-lineage-repair-receipt".equals(change.getId()) && result==liquibase.changelog.ChangeSet.ExecType.EXECUTED) {
                                 seedLineageRepairInputs();
                             }
@@ -204,7 +210,11 @@ class StandaloneNumberingApplicationMySqlIT {
             configureMigration(migration, source, loader);
             migration.afterPropertiesSet();
             for (String id : List.of("462-resource-presentation-lineage-repair", "591-crud-read-action-split",
-                    "594-tenant-user-list-identity", "614-oidc-freeze-issued-subjects")) {
+                    "594-tenant-user-list-identity", "614-oidc-freeze-issued-subjects",
+                    "616-issuer-subject-oauth-consent", "623-platform-scheduling-tab-selection",
+                    "624-platform-process-tab-selection", "629-platform-inbox-entry",
+                    "630-platform-workflow-deployment-scope", "631-retire-process-deploy-compat",
+                    "632-workflow-task-release-configuration", "632-workflow-task-release-carriers")) {
                 assertExecuted(id);
             }
             var applied = migrationLedger();

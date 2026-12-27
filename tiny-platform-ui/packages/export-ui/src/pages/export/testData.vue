@@ -802,11 +802,17 @@ function selectBpmnTransition(transition: DocumentTransition, afterReturn?: bool
   const currentInstance = currentApprovalSubmission.value?.instanceId
   const matches = (entry: typeof entries[number]) =>
     entry.event.transition === transition && (afterReturn === undefined || entry.afterReturn === afterReturn)
-  const currentIndex = entries.findLastIndex(entry => entry.instanceId === currentInstance && matches(entry))
-  const index = currentIndex >= 0
-    ? currentIndex
-    : entries.findLastIndex(matches)
-  if (index >= 0) selectedApprovalEventIndex.value = index
+  let fallbackIndex = -1
+  for (let index = entries.length - 1; index >= 0; index--) {
+    const entry = entries[index]
+    if (!entry || !matches(entry)) continue
+    if (entry.instanceId === currentInstance) {
+      selectedApprovalEventIndex.value = index
+      return
+    }
+    if (fallbackIndex < 0) fallbackIndex = index
+  }
+  if (fallbackIndex >= 0) selectedApprovalEventIndex.value = fallbackIndex
 }
 
 const documentTarget = ref<{ row: DemoExportUsage; transition: DocumentApplicantTransition }>()

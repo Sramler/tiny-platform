@@ -89,6 +89,24 @@ databaseChangeLog:
       file: ../changelog/628-workflow-task-id-attribute.yaml
       relativeToChangelogFile: true
 
+  # 629 updates existing customer menus only. The empty baseline has no menu carriers.
+  # 630 requires existing deployment permissions. The baseline does include the old deployment route.
   - include:
-      file: ../changelog/629-platform-inbox-entry.yaml
+      file: ../changelog/631-retire-process-deploy-compat.yaml
       relativeToChangelogFile: true
+
+  - include:
+      file: ../changelog/632-workflow-task-release.yaml
+      relativeToChangelogFile: true
+
+  # The v614 schema dump has no 483 trigger to normalize the endpoint added by 632.
+  - changeSet:
+      id: fresh-install-632-release-uri-shape
+      author: tiny-platform
+      dbms: mysql
+      changes:
+        - sql:
+            sql: |
+              UPDATE api_endpoint SET uri_shape='/process/task/{}/release'
+              WHERE method='POST' AND uri='/process/task/{taskId}/release'
+                AND permission='workflow:task:release' AND uri_shape='';

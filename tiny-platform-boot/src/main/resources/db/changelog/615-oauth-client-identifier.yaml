@@ -11,7 +11,7 @@ databaseChangeLog:
             expectedResult: '0'
             sql: |
               SELECT COUNT(*) FROM (
-                SELECT client_id
+                SELECT COUNT(*) AS registrations
                 FROM oauth2_registered_client
                 GROUP BY client_id COLLATE utf8mb4_general_ci
                 HAVING COUNT(*) > 1

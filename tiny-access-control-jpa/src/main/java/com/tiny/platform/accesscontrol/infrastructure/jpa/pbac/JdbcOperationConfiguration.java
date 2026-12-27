@@ -36,10 +36,14 @@ public final class JdbcOperationConfiguration implements Supplier<OperationRegis
     public JdbcOperationConfiguration(DataSource source) {this(source,new DataSourceTransactionManager(source));}
     /** Offline tools already own and fence their JDBC transaction; never commit it here. */
     public OperationRegistry readInExistingJdbcTransaction() {
+        return inExistingTransaction(this::read);
+    }
+
+    private OperationRegistry inExistingTransaction(Supplier<OperationRegistry> reader) {
         var connection=org.springframework.jdbc.datasource.DataSourceUtils.getConnection(source);
         try {
             if(connection.getAutoCommit())throw new IllegalStateException("Existing JDBC transaction required");
-            return read();
+            return reader.get();
         } catch(java.sql.SQLException failure){throw new IllegalStateException(failure);}
         finally {org.springframework.jdbc.datasource.DataSourceUtils.releaseConnection(connection,source);}
     }
@@ -57,7 +61,9 @@ public final class JdbcOperationConfiguration implements Supplier<OperationRegis
         }
         return transaction.execute(status->read());
     }
-    private OperationRegistry read() {
+    private record ConfigurationHead(long revision, String digest) {}
+
+    private ConfigurationHead lockConfigurationHead() {
         // Publication owns policy-head -> configuration-head. Metadata can be resolved before
         // the business release read, so every configuration reader must keep that same order.
         var policyHeads=jdbc.queryForList("SELECT epoch FROM pbac_policy_head WHERE id=1 FOR SHARE");
@@ -67,7 +73,21 @@ public final class JdbcOperationConfiguration implements Supplier<OperationRegis
         if(heads.size()!=1 || !Boolean.TRUE.equals(heads.getFirst().get("enabled")))throw new IllegalStateException("Enabled operation configuration required");
         long revision=((Number)heads.getFirst().get("revision")).longValue();String digest=heads.getFirst().get("digest").toString();
         if(revision<1||!digest.matches("[0-9a-f]{64}"))throw new IllegalStateException("Invalid operation configuration head");
+        return new ConfigurationHead(revision, digest);
+    }
+
+    private OperationRegistry read() {
+        var head = lockConfigurationHead();
+        long revision = head.revision();
+        String digest = head.digest();
         Cached previous=cached;if(previous!=null&&previous.revision==revision&&previous.digest.equals(digest))return previous.registry;
+        var registry = decode(revision, digest);
+        validateExecutableContracts(registry);
+        cached = new Cached(revision, digest, registry);
+        return registry;
+    }
+
+    private OperationRegistry decode(long revision, String digest) {
         var definitions=jdbc.query("SELECT action,resource_type,attribute_document,revision,tenant_template_allowed,field_capabilities_document FROM operation_definition ORDER BY action FOR SHARE",(r,n)->new Definition(r.getString(1),r.getString(2),r.getString(3),r.getLong(4),r.getBoolean(5),r.getString(6)));
         var bindings=jdbc.query("SELECT execution_point,action,revision FROM operation_execution_binding ORDER BY execution_point FOR SHARE",(r,n)->new Binding(r.getString(1),r.getString(2),r.getLong(3)));
         var templateAllowed=new HashSet<String>();var points=new HashMap<String,Set<String>>();var canonical=new StringBuilder();var operations=new ArrayList<OperationRegistry.Operation>();
@@ -90,14 +110,47 @@ public final class JdbcOperationConfiguration implements Supplier<OperationRegis
         if(!points.isEmpty())throw new IllegalArgumentException("Binding references unknown permission");
         for(var binding:bindings)canonical.append(binding.point).append('\t').append(binding.action).append('\t').append(revision).append('\n');
         if(!sha(canonical.toString()).equals(digest))throw new IllegalStateException("Operation configuration digest mismatch");
-        var registry=new OperationRegistry(operations,revision+":"+digest,templateAllowed);
+        return new OperationRegistry(operations,revision+":"+digest,templateAllowed);
+    }
+
+    private void validateExecutableContracts(OperationRegistry registry) {
         OperationContracts.validateEntryChecks(contracts);
         var expected=new HashSet<String>();for(var module:contracts)for(var contract:module.operations()){
             expected.addAll(contract.executionPoints());var operation=registry.requireExecutionPoints(contract.executionPoints());
             if(!operation.resourceType().equals(contract.resourceType())||!operation.attributeSchema().equals(contract.attributeSchema())||!Objects.equals(operation.fieldCapabilities(),contract.fieldCapabilities()))throw new IllegalArgumentException("Configuration disagrees with executable object types");
         }
-        var actual=new HashSet<String>();operations.forEach(o->actual.addAll(o.executionPoints()));if(!actual.equals(expected))throw new IllegalArgumentException("Unknown or missing executable binding");
-        cached=new Cached(revision,digest,registry);return registry;
+        var actual=new HashSet<String>();registry.operations().forEach(o->actual.addAll(o.executionPoints()));if(!actual.equals(expected))throw new IllegalArgumentException("Unknown or missing executable binding");
+    }
+
+    // Only for Liquibase 590-606, before 628 adds workflow taskId. Never cache historical schemas.
+    public OperationRegistry readForCrudMigration() {
+        return inExistingTransaction(() -> {
+            var head = lockConfigurationHead();
+            var registry = decode(head.revision(), head.digest());
+            verifyHistoricalCrudSchemas(registry);
+            return registry;
+        });
+    }
+
+    // 591 split role/menu/platform-user reads, then 598 split permission reads.
+    // Use the first point of each group as its stable identity across action renames.
+    private static final Set<String> HISTORICAL_CRUD_SCHEMAS = Set.of(
+            "22f248622f3346ea073c9508be87bd9c38768565a7068b3b9232643abc1cf042", // 590
+            "16583bf079e0940f6011c47aeb503fa1c2390126c3df8972c197905a73c3921e", // 591
+            "04e8a6d2ad78e718d45132a6056d1092028e835bed1d5369a097448db8799fca"  // 598
+    );
+    static void verifyHistoricalCrudSchemas(OperationRegistry registry) {
+        var points = new TreeMap<String,List<String>>();
+        for (var operation : registry.operations()) {
+            var schema = List.of(operation.resourceType(), attributes(operation.attributeSchema()),
+                    operation.fieldCapabilities() == null ? "" : fields(operation.fieldCapabilities()),
+                    Collections.min(operation.executionPoints()));
+            operation.executionPoints().forEach(point -> points.put(point, schema));
+        }
+        var actual = sha(OperationConfigurationJson.MAPPER.writeValueAsString(points));
+        if (!HISTORICAL_CRUD_SCHEMAS.contains(actual)) {
+            throw new IllegalStateException("Unexpected historical CRUD execution schemas: " + actual);
+        }
     }
     public static String attributes(AttributeSchema schema) {
         var rows=new ArrayList<Map<String,String>>();schema.attributes().entrySet().stream().sorted(Comparator.comparing((Map.Entry<PolicyModel.Attribute,AttributeSchema.Type> e)->e.getKey().namespace().name()).thenComparing(e->e.getKey().name())).forEach(e->{var row=new LinkedHashMap<String,String>();row.put("namespace",e.getKey().namespace().name());row.put("name",e.getKey().name());row.put("type",e.getValue().name());rows.add(row);});

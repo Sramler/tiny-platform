@@ -135,7 +135,7 @@ jobs:
       - name: Verify historical authorization rollout data
         run: bash scripts/platform/verify-authorization-model-rollout.sh
 
-      - name: Replay the historical upgrade from the checkpoint through 614
+      - name: Replay the historical upgrade from the checkpoint through 632
         env:
           DB_HOST: 127.0.0.1
           DB_PORT: 3306

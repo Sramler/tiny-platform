@@ -118,7 +118,7 @@ public final class CrudReadActionMigration implements CustomTaskChange {
         String digest = ConfiguredActionAuthorizationMigration.digest(jdbc, next);
         require(jdbc.update("UPDATE operation_configuration_head SET revision=?,digest=? WHERE id=1 AND revision=? AND digest=?",
             next, digest, revision, head.get("digest")) == 1, "Operation head changed");
-        var registry = configuration.readInExistingJdbcTransaction();
+        var registry = configuration.readForCrudMigration();
         long successorEpoch = epoch;
         if (epoch != 0) {
             var row = jdbc.queryForMap("SELECT document,digest FROM pbac_policy_release WHERE epoch=? FOR SHARE", epoch);

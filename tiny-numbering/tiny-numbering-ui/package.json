@@ -41,16 +41,16 @@
   "peerDependencies": {
     "@tiny-platform/ui-contracts": "^0.1.0",
     "ant-design-vue": "^4.2.6",
-    "vue": "^3.5.43",
+    "vue": "^3.5.48",
     "vue-router": ">=4.0.0 <6.0.0"
   },
   "devDependencies": {
     "@tiny-platform/ui-contracts": "file:../../tiny-ui-contracts",
-    "@vitejs/plugin-vue": "^6.0.9",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/tsconfig": "^0.9.1",
     "typescript": "~6.0.3",
-    "vite": "^8.3.1",
-    "vitest": "^5.0.2",
-    "vue-tsc": "^3.3.11"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.5"
   }
 }

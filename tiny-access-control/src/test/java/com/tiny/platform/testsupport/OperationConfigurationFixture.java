@@ -47,7 +47,7 @@ public final class OperationConfigurationFixture {
     }
 
     private static final class Current {
-        private static final OperationRegistry REGISTRY = readCurrentConfiguration();
+        private static final OperationRegistry REGISTRY = readConfiguration(true);
     }
 
     private static final class Historical {
@@ -66,7 +66,11 @@ public final class OperationConfigurationFixture {
         }
     }
 
-    private static OperationRegistry readCurrentConfiguration() {
+    public static OperationRegistry historicalCrud() {
+        return readConfiguration(false);
+    }
+
+    private static OperationRegistry readConfiguration(boolean includeTaskId) {
         var lines = resourceLines("contracts-v614.sql");
         var bindings = new HashMap<String, Set<String>>();
         for (var row : rows(lines, "operation_execution_binding", BINDING)) {
@@ -92,7 +96,7 @@ public final class OperationConfigurationFixture {
                 attributes.put(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "ownerId"), AttributeSchema.Type.TEXT);
                 ownerPoints.addAll(points);
             }
-            if ("workflow-task".equals(resource)) {
+            if (includeTaskId && "workflow-task".equals(resource)) {
                 attributes.put(new PolicyModel.Attribute(PolicyModel.Namespace.RESOURCE, "taskId"), AttributeSchema.Type.TEXT);
             }
             var capabilities = row.group(5) == null ? null : JSON.readValue(json(row.group(5)), FieldAccess.Capabilities.class);
@@ -101,6 +105,10 @@ public final class OperationConfigurationFixture {
         }
         if (!bindings.isEmpty() || !ownerPoints.equals(EXPORT_QUERY_POINTS))
             throw new IllegalStateException("Incomplete fresh-install operation configuration");
+        // The historical CRUD fixture stops before both the taskId and release migrations.
+        if (!includeTaskId) {
+            return new OperationRegistry(operations, "test-614+622", templateActions);
+        }
         // Migration 632 registers an independent release action after the frozen snapshot.
         // Its trusted facts are copied from the claim action, which already carries the 628 taskId.
         var claim = operations.stream().filter(operation -> "workflow:task:claim".equals(operation.action()))

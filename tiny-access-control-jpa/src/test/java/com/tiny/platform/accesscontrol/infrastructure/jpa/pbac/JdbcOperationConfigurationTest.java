@@ -34,6 +34,33 @@ class JdbcOperationConfigurationTest {
         jdbc.heads=List.of(Map.of("revision",revision,"digest",JdbcOperationConfiguration.sha(text.toString()),"enabled",true));
     }
     @AfterEach void clear(){if(TransactionSynchronizationManager.isSynchronizationActive())TransactionSynchronizationManager.clearSynchronization();TransactionSynchronizationManager.setActualTransactionActive(false);}
+    @Test void historicalCrudAcceptsOnlyTheFrozenExecutionSchemas() {
+        var archived = com.tiny.platform.testsupport.OperationConfigurationFixture.historicalCrud();
+        JdbcOperationConfiguration.verifyHistoricalCrudSchemas(archived);
+        assertThrows(IllegalStateException.class, () -> JdbcOperationConfiguration.verifyHistoricalCrudSchemas(
+            com.tiny.platform.testsupport.OperationConfigurationFixture.load()));
+        var changes = new ArrayList<>(archived.operations());
+        var first = changes.removeFirst();
+        assertThrows(IllegalStateException.class,
+            () -> JdbcOperationConfiguration.verifyHistoricalCrudSchemas(new OperationRegistry(changes)));
+        changes.add(new OperationRegistry.Operation(first.action(), "other-resource", first.executionPoints(),
+            first.attributeSchema(), first.fieldCapabilities()));
+        assertThrows(IllegalStateException.class,
+            () -> JdbcOperationConfiguration.verifyHistoricalCrudSchemas(new OperationRegistry(changes)));
+    }
+    @Test void historicalCrudRejectsUnrelatedActionSplitEvenWithIdenticalFields() {
+        var archived = com.tiny.platform.testsupport.OperationConfigurationFixture.historicalCrud();
+        var navigation = archived.requireAction("navigation:menu:read");
+        var changes = new ArrayList<>(archived.operations());
+        assertTrue(changes.remove(navigation));
+        for (String point : navigation.executionPoints()) {
+            changes.add(new OperationRegistry.Operation("navigation:menu:" + point.substring(point.lastIndexOf('.') + 1),
+                    navigation.resourceType(), Set.of(point), navigation.attributeSchema(), navigation.fieldCapabilities()));
+        }
+        var split = new OperationRegistry(changes);
+        assertThrows(IllegalStateException.class, () -> JdbcOperationConfiguration.verifyHistoricalCrudSchemas(split));
+    }
+
     @Test void missingOrDisabledConfigurationDoesNotUseCodePermissions() {
         var reader=reader(Set.of("object.read"));
         assertThrows(IllegalStateException.class,reader::get);

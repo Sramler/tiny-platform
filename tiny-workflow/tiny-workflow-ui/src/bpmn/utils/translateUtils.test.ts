@@ -16,6 +16,8 @@ describe('translateUtils', () => {
   it('translates common properties panel list actions', () => {
     expect(translateUtils.translate('Create')).toBe('新增')
     expect(translateUtils.translate('Create new list item')).toBe('新增列表项')
+    expect(translateUtils.translate('Section contains an error')).toBe('分组包含错误')
+    expect(translateUtils.translate('Section contains a warning')).toBe('分组包含警告')
     expect(translateUtils.translate('Section contains edits')).toBe('分组包含已编辑项')
     expect(translateUtils.translate('Toggle section')).toBe('展开/折叠分组')
     expect(translateUtils.translate('Start Event')).toBe('开始事件')
